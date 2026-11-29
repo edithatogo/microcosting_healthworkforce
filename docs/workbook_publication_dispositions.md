@@ -63,3 +63,19 @@ LibreOffice recalculation. All 900 stored publication figures are numeric
 literals. The original generating calculation or a source artifact containing
 it is needed to qualify the remaining bounds. The exact matches establish
 value correspondence.
+
+## Published supplement cross-check
+
+Table 4 of the medRxiv v3 supplementary DOCX, posted on 17 September 2024,
+matches all 330 workbook display triplets as whole-dollar values. This covers
+five personnel types, eleven axes including Base Salary, and six jurisdiction
+columns including ALL. Joining the two sources required three label mappings
+for attraction and retention, leave loading and professional development.
+[medRxiv v3 supplement](https://www.medrxiv.org/content/10.1101/2024.04.09.24305541v3.supplementary-material)
+
+The DOCX retrieved on 29 November 2026 has SHA-256
+`b692f5fe68e2e4ceb5e06b1c01b7b4668351965be0abc7907e7cd5364fe0e59e`.
+The source file and cell-by-cell crosswalk are held privately. Both known
+workbook editions contain numeric literals at D2:F301. The supplement records
+rounded results. Qualifying the 285 unmatched bounds requires a generating
+workbook or calculation with traceable input and formula lineage.

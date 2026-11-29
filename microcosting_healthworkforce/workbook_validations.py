@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from posixpath import normpath
 from typing import Protocol, cast
 from zipfile import ZipFile
+lazy from io import BytesIO
 lazy from pathlib import Path
 
 from openpyxl.formula.translate import Translator
@@ -75,7 +76,7 @@ def _read_xml_part(archive: ZipFile, member: str) -> bytes:
     return data
 
 
-def read_workbook_validations(path: Path) -> tuple[WorkbookValidation, ...]:
+def read_workbook_validations(path: Path | BytesIO) -> tuple[WorkbookValidation, ...]:
     """Retain standard and extended rules, including targets and formulas."""
     with ZipFile(path) as archive:
         workbook = fromstring(_read_xml_part(archive, "xl/workbook.xml"))
