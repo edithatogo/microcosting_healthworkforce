@@ -63,7 +63,39 @@ def test_archive_reports_missing_exact_header(
 ) -> None:
     """Surface the skipped historical comparison without adding a result."""
     runner = WorkforceRun(argparse.Namespace(output_dir=str(tmp_path)))
-    runner.values = [("Leave Loading (%)\t\t",)]
+    runner.values = [("Unrelated group",)]
     runner.validate_delivered_scenario("Annual Leave Loading +10%", pl.DataFrame())
     assert_that("no exact header" in caplog.text)
     assert_that(runner.validations == [])
+
+
+@pytest.mark.parametrize("variant", ["+10%", "-10%"])
+@pytest.mark.parametrize("header", ["Leave Loading (%)", "Leave Loading (%)\t\t"])
+def test_archive_compares_the_literal_leave_loading_header(
+    tmp_path: Path,
+    variant: str,
+    header: str,
+) -> None:
+    """Both variants select the midpoint next to the workbook's literal header."""
+    runner = WorkforceRun(argparse.Namespace(output_dir=str(tmp_path)))
+    runner.values = [
+        (None, None, header, None),
+        (),
+        (),
+        ("QLD", "Example role", 150, 200),
+    ]
+    scenario = f"Annual Leave Loading {variant}"
+    runner.validate_delivered_scenario(
+        scenario,
+        pl.DataFrame(
+            {
+                "Jurisdiction": ["QLD"],
+                "Personnel type": ["Example role"],
+                "Calculated_Cost_Mid_Y0": [201],
+            },
+        ),
+    )
+    assert_that(
+        runner.validations
+        == [{"scenario": scenario, "maximum_difference": 1, "within_cent": False}],
+    )

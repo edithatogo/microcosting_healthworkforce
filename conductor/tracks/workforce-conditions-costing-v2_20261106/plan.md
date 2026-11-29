@@ -1334,3 +1334,44 @@ The related workbook intake, projection, inaccessibility and vehicle
 changes are represented by their integrated implementations. The
 reconciliation retains later intake and costing behavior on main.
 All 38 focused tests passed on Python 3.15.2.
+
+## Publication bounds and costing replay — 29 November 2026
+
+The [publication bounds command](../../../docs/workbook_publication_dispositions.md)
+checks all 900 numeric literals by address on the pinned original workbook.
+Exact comparison found 310 sensitivity archive matches and 555 base case
+matches, including 250 cells that match both. The other 285 bounds also
+differ from the corresponding live DSA results after LibreOffice 26.8.3.1
+recalculation. The original calculation for those literals remains open.
+The recalculated copy preserved the publication values within
+AUD 0.000000000000512 of the original.
+
+The archive diagnostic now recognises the exact leave-loading group at
+`BK1`, including its two trailing tabs, and continues to accept the
+unadorned label. Both leave-loading variants now appear in the output.
+The installed replay recorded 19 archived midpoint differences above a
+cent. It reproduced the preceding live DSA and base case files byte for
+byte. The fresh live comparison passed all 20 scenarios and 500 state-role
+values. An independent check of all 150 primary annual and hourly base
+values against the recalculated copy found a maximum absolute difference
+below AUD 0.000000001.
+
+The [fortnight case](../../../tests/test_roster_costing.py) uses a hypothetical
+full-time Level 1 support-services roster within the July 2025 rate period.
+The supplied history and 76-hour threshold leave half an ordinary hour
+before the first overtime hour. Workforce's threshold ledger and Dapane's
+independently declared segments agree on AUD 38.61 of base pay, AUD 12.87
+of overtime premium and AUD 51.48 in total. The price references are
+MA000027 clauses 13.1 and 25.1–25.2 and PR786565 part A items 1 and 14.
+[Award](https://awards.fairwork.gov.au/MA000027.html) · [2025 determination](https://www.fwc.gov.au/documents/awardsandorders/pdf/pr786565.pdf)
+
+Two further checks used the same installed packages and wage example. The
+exclusive quote path returned AUD 38.61 including base pay for one declared
+Saturday overtime hour and rejected overlapping weekend and overtime
+premiums. Half an hour of declared paid absence retained the salary and
+reduced productive time by half an hour. Separately priced replacement cover
+added AUD 12.87 and used the full declared half-hour absence balance.
+
+`make all` passed on Python 3.15.2 with 1,092 tests and two optional native
+skips. A clean wheel install with Dapane 0.1.0 passed all 24 focused tests,
+including the native replay, and reproduced the publication comparison JSON.
