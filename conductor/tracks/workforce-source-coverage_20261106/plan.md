@@ -558,3 +558,40 @@ examples to compare calculation categories and seek template-owner confirmation
 of edition, scope and reuse rights. Keep the 2018 workbook as historical
 context. Verify employer, classification and effective dates against the
 governing instrument before applying any condition.
+
+## Queensland Health HP3 pay point 2 — 29 November 2026
+
+- [x] Qualify one adjacent published hourly reference and replay it against HP3.1.
+  [HP3.2 source release](../../../examples/dapane/qld-hp3p2-release.json)
+
+The 1 September 2026 table lists HP3.1 at AUD 3,501 per fortnight and
+46.0658 per hour, and HP3.2 at AUD 3,700 per fortnight and 48.6842 per hour.
+The example uses the published four-decimal hourly reference under note 3.
+The source digest identifies the held 29 November rendered table extract.
+[Queensland Health wage table](https://www.health.qld.gov.au/hrpolicies/wage-rates/health-practitioners#table36083)
+
+The award reprint operative 1 September 2026 corroborates both fortnightly
+amounts in clause 12.3(a) and the 38-hour weekly average and 76-hour work
+cycle of up to 14 days in clause 15.1(a)–(b). The Commission delivered the
+State Wage Case ruling on 4 September with effect from 1 September.
+HPDO4 clause 1.7 links the agreement and award. Clause 2.2.4 preserves the
+award floor. The 17 October 2024 Schedule 1 amounts for these pay points
+are AUD 3,319.70 and AUD 3,519.20 per fortnight.
+[Award reprint](https://www.qirc.qld.gov.au/sites/default/files/2026-09/health_practitioners_010926.pdf)
+· [2026 State Wage Case](https://www.qirc.qld.gov.au/sites/default/files/2026-09/2026_b59_b60_declaration_0.pdf)
+· [HPDO4 reprint](https://www.qirc.qld.gov.au/sites/default/files/2024-11/2023_cb43_reprint_230924.pdf)
+
+The synthetic activity covers 09:00–09:45 Brisbane time on 13 November
+2026. The 29 November knowledge cutoff admits both source editions.
+HP3.2's exclusive verification horizon is 30 November. The example
+covers the base-pay reference for a declared pay point and duration.
+
+| Pay point | Static and dated exact AUD | Dapane rounded AUD |
+| --- | ---: | ---: |
+| HP3.1 | 690987/20000 | 34.55 |
+| HP3.2 | 730263/20000 | 36.51 |
+
+Four replay cases passed from clean Workforce and native Dapane wheel
+installs outside the checkout on Python 3.15.2. The local `make all` gate
+passed with 1,094 tests and four optional native-consumer skips.
+[Reproducible replay](../../../tests/test_qld_hp3_replay.py)
