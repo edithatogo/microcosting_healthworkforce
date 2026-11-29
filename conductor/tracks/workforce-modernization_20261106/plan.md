@@ -287,3 +287,22 @@ run produced three PSA draws across 25 rows. Recomputed digests matched the
 workbook, scenario file and output CSV in the provenance file. The DSA
 summary and comparison tables also matched the prior replay byte for byte.
 The empirical distribution, dependence and weighting decisions remain open.
+
+## Published PSA comparison
+
+The September 2024 manuscript describes fitting gamma distributions from
+range estimates using moment estimates and likelihood optimisation. It
+reports 10,000 Monte Carlo samples and bootstrap intervals. Tables 5 and 6
+of the accompanying supplement provide 60 result triplets across five
+roles, five jurisdictions and the aggregate, for total and hourly costs.
+Those tables give whole-dollar means and limits. Reproduction requires the
+original fit inputs, distribution parameters, weights, resampling units
+and settings used to generate them.
+[September 2024 manuscript](https://www.medrxiv.org/content/10.1101/2024.04.09.24305541v3.full.pdf)
+
+The shared PSA sampler accepts caller-supplied gamma shape and scale.
+The same scenario through the library and workbook runner agrees with
+independent calculations using three seeded gamma draws. Zero shape
+and nonfinite scale fail validation. Four focused tests passed on
+CPython 3.15.2. The exploratory configurations shipped in the repository
+retain their existing parameter definitions.

@@ -56,6 +56,14 @@ class UniformDistribution(StrictPSAModel):
         return self
 
 
+class GammaDistribution(StrictPSAModel):
+    """Accept explicit finite positive gamma shape and scale parameters."""
+
+    kind: Literal["gamma"] = Field(alias="type")
+    shape: FiniteFloat = Field(gt=0)
+    scale: FiniteFloat = Field(gt=0)
+
+
 class TriangularDistribution(StrictPSAModel):
     """Retain ordered finite triangular endpoints and mode."""
 
@@ -74,7 +82,10 @@ class TriangularDistribution(StrictPSAModel):
 
 
 Distribution = Annotated[
-    NormalDistribution | UniformDistribution | TriangularDistribution,
+    NormalDistribution
+    | UniformDistribution
+    | GammaDistribution
+    | TriangularDistribution,
     Field(discriminator="kind"),
 ]
 
@@ -95,6 +106,8 @@ def sample_distribution(distribution: Distribution, rng: np.random.Generator) ->
         value = float(rng.normal(distribution.mean, distribution.std_dev))
     elif isinstance(distribution, UniformDistribution):
         value = float(rng.uniform(distribution.lower, distribution.upper))
+    elif isinstance(distribution, GammaDistribution):
+        value = float(rng.gamma(distribution.shape, distribution.scale))
     else:
         value = float(
             rng.triangular(

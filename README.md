@@ -181,6 +181,12 @@ recalculated workbook's source bytes, the prepared table, formula definitions,
 scenario file and results. Keep the provenance file with the corresponding
 private inputs and use the recorded package versions when comparing runs.
 
+An explicit `gamma` scenario declares positive finite `shape` and `scale` values
+for an absolute parameter draw. The caller supplies the fitted values and their
+provenance. The published workforce analysis describes gamma fitting and
+bootstrap intervals. The original fit inputs, weighting and resampling settings
+are needed to reproduce those tables. [Published methods and results](https://www.medrxiv.org/content/10.1101/2024.04.09.24305541v3.full.pdf)
+
 ## Static and dynamic microcosting
 
 The original command preserves the legacy workbook model. The separate
