@@ -1,11 +1,13 @@
 # Quality gates and applicability
 
-Run `make all` with the repo-local Python 3.15.2 environment. It checks formatting,
-Ruff, strict typing, all tests and Bandit. CI additionally verifies the actual
-interpreter, installs and exercises the built wheel away from the checkout,
-profiles synthetic formulas and uploads full-suite coverage (75% minimum; the
-qualified local baseline is 77%). Do not substitute
-partial coverage or a skipped suite for this gate.
+Use focused local checks for small PRs and verify the full Actions `build` at the
+submitted commit. Run `make all` locally for releases, broad changes and offline
+verification. It checks formatting, Ruff, strict typing, all tests and Bandit.
+[Conductor verification workflow](../conductor/workflow.md#verification-and-release)
+
+CI verifies Python 3.15.2, builds and exercises a wheel outside the checkout,
+and uploads full-suite coverage. CI enforces a 75% minimum. The qualified local
+baseline is 77%.
 
 Hypothesis tests check annual/hourly inversion. Metamorphic tests check monetary
 scaling, row permutation, partition independence and inverse productive-hour

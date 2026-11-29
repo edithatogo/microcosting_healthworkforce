@@ -17,7 +17,7 @@ Use the integration preflight at the decision point for frozen source packets.
 2. Record the concrete behavior and acceptance boundary. Add a regression test
    before a behavioral fix where useful; do not add artificial tests for trivial
    reversible documentation changes.
-3. Implement the bounded change, preserve unrelated work and run affected tests.
+3. Implement the bounded change, preserve unrelated work and run affected checks.
 4. Use the worktree's Python 3.15.2 and keep pytest cacheprovider enabled.
    Failure-only reruns use --lf --last-failed-no-failures=none; an empty selection
    proves no tests. Default to zero retries and never retry native mutations.
@@ -30,10 +30,15 @@ Use the integration preflight at the decision point for frozen source packets.
 
 ## Verification and release
 
-Use `make all` for the local format, lint, typing, test and security gate. Build
-with `uv build`, inspect package contents and exercise the installed distribution
-outside the source checkout. Full original-workbook reconciliation and scientific
-PSA acceptance remain separate; only the designated owner performs native replays.
+For small PRs, run focused local checks and use the required Actions `build`
+for the full pre-merge test run. Run `make all` locally for releases, broad
+changes and offline verification.
+
+For packaging changes, build with `uv build`, inspect the package and run one
+smoke test of the affected entry point from an installed wheel outside the
+checkout. Follow the release plan for release qualification. Original-workbook
+reconciliation and scientific PSA acceptance have their own qualification.
+Only the designated owner performs native replays.
 
 Before a public push inspect the entire outgoing range, including intermediate
 commits, and run local Gitleaks and Presidio. Review flagged occurrences against
