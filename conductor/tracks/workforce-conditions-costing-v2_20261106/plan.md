@@ -1410,3 +1410,13 @@ jurisdiction. This includes 30 base-salary triplets. The two available workbook
 editions store the publication figures as literals. The 285 unmatched bounds
 still require the original workbook or code that generated them.
 [Supplement comparison](../../../docs/workbook_publication_dispositions.md#published-supplement-cross-check)
+
+## Executable weighted workbook replay — 30 November 2026
+
+A clean Python 3.15.2 wheel reproduced all ten annual and hourly midpoint
+results in the original workbook's weighted sheet using the five recorded
+state enrolment counts. The replay binds the base-case output and original
+workbook by hash. It retains exact rational calculations and the original
+cell addresses, using the documented AUD 0.00000001 comparison tolerance
+for the recalculated workbook values.
+[Installed weighted replay](../../../docs/workbook_medicare_method_change.md#replay-the-weighted-annual-and-hourly-costs)

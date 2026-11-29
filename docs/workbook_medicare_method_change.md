@@ -37,3 +37,23 @@ All ten weighted labour outputs in Z46:Z50 and AC46:AC50 on
 `Labour - Prices (WM)` use the column H weights. Independent weighted
 sums reproduced the annual and hourly results within 0.00000001.
 The formula scan found 50 references to column H and none to column D.
+
+## Replay the weighted annual and hourly costs
+
+Generate `base_case_results.csv` with the installed Workforce command. Then
+run the weighted replay against the reviewed original workbook and write the
+report into the same private output directory.
+
+```sh
+python -m microcosting_healthworkforce.workbook_weighted_replay \
+  'data/Labour Model - v3, 20240328.xlsx' results/base_case_results.csv \
+  > results/workbook_weighted_comparison.json
+```
+
+The command reads the five state enrolment counts in `Weightings!F2:G6` and
+weights each set of five Year-0 midpoint costs. It compares the annual and
+hourly totals for all five personnel types with the recalculated WM sheet.
+The report records the original workbook and input CSV hashes, counts, cell
+addresses and exact rational results. A discrepancy above AUD 0.00000001
+exits nonzero. The workbook uses a deterministic population weighting. The
+published PSA requires its own fit, aggregation and resampling evidence.
