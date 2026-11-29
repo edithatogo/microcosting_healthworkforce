@@ -69,6 +69,8 @@ def run_psa_analysis(
         if "name" in output
     ]
     base_inputs = base_case_df.drop(derived, strict=False)
+    keys = [key for key in ("Jurisdiction", "Personnel type") if key in base_inputs]
+    expected_identity = base_inputs.select(keys) if keys else None
 
     draws = parameter_draws(scenarios, param_to_col_map, set(base_inputs.columns), spec)
     for i, sampled in enumerate(draws):
@@ -79,7 +81,11 @@ def run_psa_analysis(
         )
 
         result_df = calculation_pipeline(iter_df, formulas_data)
-        mean_cost = complete_mean_cost(result_df, base_inputs.height)
+        mean_cost = complete_mean_cost(
+            result_df,
+            base_inputs.height,
+            expected_identity=expected_identity,
+        )
         all_results.append({"iteration": i + 1, "mean_cost": mean_cost})
 
     return pl.DataFrame(all_results)

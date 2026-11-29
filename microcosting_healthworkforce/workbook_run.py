@@ -4,7 +4,11 @@
 import json
 import logging
 import tempfile
+from hashlib import sha256
+from importlib.metadata import version
+from io import BytesIO
 from pathlib import Path
+from platform import python_version
 from typing import TYPE_CHECKING, Any
 lazy import argparse
 
@@ -96,6 +100,7 @@ class WorkforceRun:
         self.args = args
         self.dest = Path(args.output_dir)
         self.source = Path(config.DATA_FILE_PATH)
+        self.workbook_sha256: str | None = None
         self.validations = []
         self.oracle_inputs = []
 
@@ -104,7 +109,11 @@ class WorkforceRun:
         self.dest.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            recalculate([self.source], root, root / "profile")
+            snapshot = root / "source" / self.source.name
+            snapshot.parent.mkdir()
+            source_bytes = self.source.read_bytes()
+            snapshot.write_bytes(source_bytes)
+            recalculate([snapshot], root, root / "profile")
             book = openpyxl.load_workbook(
                 root / self.source.name,
                 read_only=True,
@@ -115,6 +124,7 @@ class WorkforceRun:
                 self.values = list(book[config.DSA_VALIDATION_SHEET].values)
             finally:
                 book.close()
+            self.workbook_sha256 = sha256(source_bytes).hexdigest()
         self.formulas = load_formulas(config.FORMULAS_FILE_PATH)
         primary_output = self.formulas["outputs"][1]
         if "parameter_mapping" not in primary_output:
@@ -249,7 +259,11 @@ class WorkforceRun:
     def run_psa(self) -> None:
         """Retain the seeded distributions and positive-iteration contract."""
         spec = SimulationSpec(iterations=self.args.psa_iterations, seed=self.args.seed)
-        scenarios = json.loads(Path(config.PSA_SCENARIOS_FILE_PATH).read_text())
+        scenario_bytes = Path(config.PSA_SCENARIOS_FILE_PATH).read_bytes()
+        scenarios = json.loads(scenario_bytes)
+        prepared = BytesIO()
+        self.frame.serialize(prepared)
+        formulas = json.dumps(self.formulas, sort_keys=True).encode("utf-8")
         simulations = run_psa_analysis(
             self.frame,
             dict(self.formulas),
@@ -260,8 +274,35 @@ class WorkforceRun:
         )
         psa = PSA_SCHEMA.validate(simulations)
         report_psa_results(psa)
-        psa.write_csv(self.dest / "psa_results.csv")
+        results = self.dest / "psa_results.csv"
+        psa.write_csv(results)
         plot_psa(psa, self.dest)
+        receipt = {
+            "schema_version": 1,
+            "qualification": "exploratory",
+            "iterations": spec.iterations,
+            "seed": spec.seed,
+            "workforce_rows": self.frame.height,
+            "aggregation": "unweighted_workforce_row_mean",
+            "sampler": "numpy.random.default_rng",
+            "runtime": {
+                "python": python_version(),
+                "numpy": version("numpy"),
+                "polars": pl.__version__,
+                "workforce": version("microcosting-healthworkforce"),
+            },
+            "sha256": {
+                "workbook": self.workbook_sha256,
+                "prepared_polars_table": sha256(prepared.getbuffer()).hexdigest(),
+                "formula_definitions": sha256(formulas).hexdigest(),
+                "scenario_file": sha256(scenario_bytes).hexdigest(),
+                "results_csv": sha256(results.read_bytes()).hexdigest(),
+            },
+        }
+        (self.dest / "psa_provenance.json").write_text(
+            json.dumps(receipt, indent=2) + "\n",
+            encoding="utf-8",
+        )
 
     def verify(self) -> None:
         """Require all independent scenario-oracle comparisons to pass."""

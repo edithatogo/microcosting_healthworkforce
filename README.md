@@ -161,6 +161,8 @@ sampling. Unknown or duplicate parameters, unsupported distributions, malformed
 bounds, nonfinite values and missing target columns fail before a successful
 result can be written. This intentionally replaces the legacy API's warning-and-
 skip behavior. Every calculated row must have a finite cost before aggregation.
+When the input supplies jurisdiction or personnel type, every iteration must
+also retain those labels and their original multiplicities.
 Relative and absolute reference tolerances are explicit (defaults 1e-3 and 1e-8);
 set both to zero for exact equality. A single draw is valid for execution checks,
 but its report does not claim an estimable sample deviation or percentile interval.
@@ -173,6 +175,11 @@ aggregation constitute an approved uncertainty specification. No clipping or
 replacement priors are implied by software parity.
 The PSA summary labels the results as exploratory; the CSV retains its existing
 numeric columns and does not embed the scenario's scientific qualification.
+The workbook command writes `psa_provenance.json` alongside the CSV. It records
+the seed, iteration count, row count, calculation runtime and hashes of the
+recalculated workbook's source bytes, the prepared table, formula definitions,
+scenario file and results. Keep the provenance file with the corresponding
+private inputs and use the recorded package versions when comparing runs.
 
 ## Static and dynamic microcosting
 

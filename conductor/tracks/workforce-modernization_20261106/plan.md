@@ -160,11 +160,13 @@ parity, the conditional precision diagnostic or the migration closure:
 - [ ] Task: Write regression tests for API/CLI common draws and raw/costed inputs.
   - [ ] Include unknown parameters/distributions, empty/nonfinite results and
     reporting percentile interpolation; reuse the owner's completed regressions.
-- [ ] Task: Consolidate sampling/calculation paths without changing the estimand.
+- [~] Task: Consolidate sampling/calculation paths without changing the estimand.
   - [ ] Preserve RNG identity, parameter dependence and shared-across-row draws.
-  - [ ] Retain iteration/workforce identity and optional private draw records.
-- [ ] Task: Complete private provenance and reporting semantics.
-  - [ ] Record input/config/source/runtime/sampler identity and failure receipts.
+  - [x] Retain iteration and workforce-row identity in the PSA API and workbook command.
+  - [ ] Retain optional private per-parameter draw records.
+- [~] Task: Complete private provenance and reporting semantics.
+  - [x] Record input, configuration, source, runtime and sampler identity for successful workbook runs.
+  - [ ] Record failure receipts.
   - [ ] Keep scientific reference and prior/dependence approval blockers explicit.
 - [x] Task: Verify common-draw numerical parity and independent model evidence.
 - [ ] Task: Phase verification and checkpoint under canonical workflow.
@@ -269,3 +271,19 @@ tests. The full local run passes 1,082 tests with 91.17% coverage; three native
 workbook tests require the unavailable LibreOffice executable. The unchanged
 hosted gate installs that dependency and retains all three tests. PR #305 and the
 coordinating track record subsequent exact-head and installed-wheel evidence.
+
+## PSA workforce identity and run provenance
+
+Each PSA iteration now checks the original jurisdiction and personnel labels
+and their multiplicities before averaging. The shared implementation rejects
+a duplicate replacing a different role through both the library API and the
+workbook command. The command saves a private provenance file with the seed,
+runtime, workbook snapshot and input and output hashes.
+
+On CPython 3.15.2, 45 focused PSA and command tests passed. A clean wheel
+installed outside the checkout replayed 20 DSA scenarios and 500 state-role
+comparisons against the recalculated original workbook. The seed-20261103
+run produced three PSA draws across 25 rows. Recomputed digests matched the
+workbook, scenario file and output CSV in the provenance file. The DSA
+summary and comparison tables also matched the prior replay byte for byte.
+The empirical distribution, dependence and weighting decisions remain open.
