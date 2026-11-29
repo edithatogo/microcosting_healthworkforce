@@ -70,8 +70,6 @@ jobs:
           name = "workbook_candidate_profile.json"
           assert files("src").joinpath(name).read_bytes() == files("microcosting_healthworkforce").joinpath(name).read_bytes()
           PY
-      - name: Profile synthetic formula contracts
-        run: uv run --no-sync python -m cProfile -o profile.out -m pytest tests/test_formula_engine.py --disable-socket --allow-unix-socket --timeout=120 -q
       - name: Upload coverage using GitHub OIDC
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:

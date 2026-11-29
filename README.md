@@ -100,7 +100,7 @@ Note: Percentage-like inputs must be provided in consistent units (e.g., fractio
     make format
     ```
 
--   **Run all checks (lint, format, type-check, security):**
+-   **Run the full local suite for release, broad changes or offline verification:**
     ```bash
     make all
     ```
@@ -116,13 +116,16 @@ Note: Percentage-like inputs must be provided in consistent units (e.g., fractio
 ## CI and local verification
 
 Use `uv sync --locked --python 3.15.2` and verify `.venv/bin/python --version`.
-`make ci` runs the local checks through the locked environment. CI uses the same
-runtime and lock, with pytest coverage, Ruff formatting and ALL lint rules,
-strict basedpyright, Bandit, a wheel build and an installed CLI help check from
-outside the checkout. Profiling exercises synthetic formula tests. Loader tests
-use the pre-existing tracked workbook and require LibreOffice; full workbook
-reconciliation remains a separate local acceptance gate. CI does not
-upload workbooks, generated tables, figures or private run receipts.
+For small PRs, run focused local checks and use the required Actions `build` for
+the full pre-merge run. `make ci` runs the full local suite through the locked
+environment. [Conductor verification workflow](conductor/workflow.md#verification-and-release)
+
+CI uses the same runtime and lock, with pytest coverage, Ruff formatting and ALL
+lint rules, strict basedpyright, Bandit, a wheel build and an installed CLI help
+check outside the checkout. Loader tests use the pre-existing tracked workbook
+and require LibreOffice. Full workbook reconciliation is a separate local
+acceptance gate. CI does not upload workbooks, generated tables, figures or
+private run receipts.
 
 Pipenv and tox-pipenv are retired. Dependency changes belong in `pyproject.toml`
 and `uv.lock`; an old `Pipfile.lock` update does not qualify the active environment.

@@ -26,7 +26,7 @@ data/
 - Type check: `make typecheck` (basedpyright, strict).
 - Security scan: `make security` (bandit).
 - All checks: `make all`.
-- CI suite: `make ci` (locked uv tests, lint, basedpyright and bandit); hosted CI also builds a wheel and profiles synthetic formula tests.
+- Full local CI suite: `make ci` (locked uv tests, lint, basedpyright and Bandit).
 - Docs: `make docs`.
 
 ## Coding Style & Naming Conventions
@@ -39,12 +39,12 @@ data/
 ## Testing Guidelines
 - Framework: pytest; tests live in `tests/` and named `test_*.py` with `test_*` functions.
 - Coverage: CI runs `pytest --cov=microcosting_healthworkforce`; add tests alongside new modules.
-- Run locally: `make test`; target a module with `uv run pytest tests/test_data_loader.py -q`.
+- Target affected tests with `uv run --locked pytest` during edits. For small PRs, use the required Actions `build` for the full suite. [Conductor verification workflow](conductor/workflow.md#verification-and-release)
 
 ## Commit & Pull Request Guidelines
 - Conventional Commits via Commitizen: e.g., `feat: add DSA plot export`, `fix: handle empty sheet`. Scope optional: `feat(loader): ...`.
 - Branching: short, kebab-case, e.g., `feat-dsa-scenarios`.
-- PRs: clear description, link issues, include rationale, test coverage notes, and sample outputs/screenshots for reports (CSV/PNG). Ensure `make all` passes.
+- In PRs, describe the rationale, link issues, record test coverage, and include sample outputs or screenshots for reports. Verify required Actions on the submitted commit.
 
 ## Security & Configuration Tips
 - Do not commit secrets or proprietary data; prefer small reproducible samples under `data/`.
