@@ -192,7 +192,10 @@ class WorkforceRun:
         if not target:
             return
         group = target.split("_")[0]
-        index = next((i + 1 for i, g in enumerate(self.values[0]) if g == group), None)
+        headers = self.values[0]
+        if group == "Leave Loading (%)" and group not in headers:
+            group += "\t\t"  # Literal group label at BK1 in the original workbook.
+        index = next((i + 1 for i, g in enumerate(headers) if g == group), None)
         if index is None:
             logging.getLogger(__name__).warning(
                 "Archived DSA comparison skipped for %s: no exact header for %r",

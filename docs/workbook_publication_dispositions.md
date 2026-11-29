@@ -36,3 +36,30 @@ column BC reproduced the four comparison columns across five
 personnel blocks and six rows per block within an absolute ratio
 difference of 0.000000000001. The original BI and BS display labels
 remain preserved alongside the formula-derived roles.
+
+## Repeat the numeric comparison
+
+Run the installed package with the original workbook and direct the JSON report
+to a private directory.
+
+```sh
+python -m microcosting_healthworkforce.workbook_archive_mapping \
+  "/path/to/Labour Model - v3, 20240328.xlsx" > publication-bound-comparison.json
+```
+
+The report checks the workbook SHA-256 and joins by personnel type, jurisdiction
+and sensitivity label. It records exact numeric equality and all three cell
+addresses for each lower, midpoint and upper value.
+
+| Workbook comparison | Lower | Midpoint | Upper |
+| --- | ---: | ---: | ---: |
+| Matches the corresponding sensitivity archive | 5 | 300 | 5 |
+| Matches the corresponding base case | 155 | 250 | 150 |
+| Differs from both | 140 | 0 | 145 |
+
+In total, 615 of 900 values match at least one comparator. The 285 remaining
+bounds also differ from the corresponding live DSA cells after private
+LibreOffice recalculation. All 900 stored publication figures are numeric
+literals. The original generating calculation or a source artifact containing
+it is needed to qualify the remaining bounds. The exact matches establish
+value correspondence.

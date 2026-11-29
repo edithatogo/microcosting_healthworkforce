@@ -4,6 +4,7 @@
 from datetime import UTC, date, datetime, timedelta, timezone
 from decimal import Decimal, localcontext
 from fractions import Fraction
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -76,6 +77,122 @@ def test_prior_hours_and_threshold_determine_overtime() -> None:
     assert_that(result.overtime_hours == Decimal(1))
     assert_that(result.rows[0].condition_ids == ("salary", "hours"))
     assert_that(result.rows[0].rule_id == "synthetic-overtime")
+
+
+def award_fortnight_example() -> tuple[
+    ConditionRelease,
+    PayPeriod,
+    OvertimeRule,
+    Activity,
+]:
+    """Assemble a hypothetical Level 1 roster using the 2025 award references."""
+    effective = date(2025, 7, 1)
+    case_end = date(2025, 7, 15)
+    classification = "Support Services Level 1"
+    scope = {
+        "effective_from": effective,
+        "effective_to": case_end,
+        "verified_through": case_end,
+        "classifications": (classification,),
+    }
+    wages = source(
+        source_id="ma000027-pr786565",
+        title="Fair Work Commission determination PR786565",
+        uri="https://www.fwc.gov.au/documents/awardsandorders/pdf/pr786565.pdf",
+        edition="PR786565",
+        kind="published_wage_reference",
+        sha256="6fae4947f2711c1035f1a2a700a817b18ace9518f843a83a2144636a0b865a17",
+        retrieved_at=datetime(2026, 11, 29, 9, 7, 1, tzinfo=UTC),
+        **scope,
+    )
+    terms = source(
+        source_id="ma000027-ordinary-and-overtime",
+        title="Health Professionals and Support Services Award 2020",
+        uri="https://awards.fairwork.gov.au/MA000027.html",
+        edition="consolidation accessed 2026-11-29",
+        kind="award",
+        sha256="0c597105268d7f8575a6721d3bcc33b0f701845ed6569e8dd541b855529c90e9",
+        retrieved_at=datetime(2026, 11, 29, 11, 9, 16, tzinfo=UTC),
+        **scope,
+    )
+    conditions = tuple(
+        item.model_copy(
+            update={
+                "effective_from": effective,
+                "effective_to": case_end,
+                "source_id": evidence.source_id,
+                "source_sha256": evidence.sha256,
+                "citation": citation,
+            },
+        )
+        for item, evidence, citation in (
+            (
+                condition("salary", "salary", "50862.24", "AUD/year"),
+                wages,
+                "Part A item 1, clause 16.2, AUD 25.74/hour at 38 hours x 52 weeks",
+            ),
+            (
+                condition("hours", "paid_hours", "1976", "hours/year"),
+                terms,
+                "Clause 13.1(a), annualized on a 52-week basis",
+            ),
+        )
+    )
+    conditions_release = ConditionRelease(
+        release_id="ma000027-fortnight-example",
+        jurisdiction="QLD",
+        employer="Synthetic employer",
+        classification=classification,
+        sources=SourceRegistry(records=(wages, terms)),
+        conditions=conditions,
+    )
+    zone = ZoneInfo("Australia/Brisbane")
+    start = datetime(2025, 7, 11, 14, tzinfo=zone)
+    finish = start + timedelta(minutes=90)
+    pay_period = PayPeriod(
+        starts_at=datetime(2025, 7, 1, tzinfo=zone),
+        ends_at=datetime(2025, 7, 15, tzinfo=zone),
+        prior_hours=Decimal("75.5"),
+        history_through=start,
+        history_complete=True,
+    )
+    overtime_rule = OvertimeRule(
+        rule_id="first-weekday-overtime",
+        threshold_hours=Decimal(76),
+        multiplier=Decimal("1.5"),
+        source_id=terms.source_id,
+        source_sha256=terms.sha256 or "",
+        citation="Clauses 13.1(a), 25.1(a)(i) and 25.2(a)(i)",
+        effective_from=effective,
+        effective_to=case_end,
+        reviewed=True,
+    )
+    activity = Activity(
+        activity_id="last-weekday-activity",
+        resource_id="example-worker",
+        starts_at=start,
+        ends_at=finish,
+        resources=Decimal(1),
+    )
+    return conditions_release, pay_period, overtime_rule, activity
+
+
+def test_fortnight_threshold_matches_published_first_overtime_rate() -> None:
+    """Price 0.5 ordinary hours and one overtime hour using exact component costs."""
+    rates, history, overtime, activity = award_fortnight_example()
+    result = cost_overtime_period(
+        rates,
+        history,
+        overtime,
+        (activity,),
+        "Australia/Brisbane",
+    )
+    assert_that(result.ordinary_hours == Decimal("0.5"))
+    assert_that(result.overtime_hours == Decimal(1))
+    assert_that(result.rows[0].components == {"salary": Decimal("38.61")})
+    assert_that(result.rows[0].overtime_increment == Decimal("12.87"))
+    assert_that(result.rows[0].source_sha256 == rates.sources.records[1].sha256)
+    assert_that(result.total == Decimal("51.48"))
 
 
 def test_pay_period_start_requires_zero_prior_hours() -> None:
