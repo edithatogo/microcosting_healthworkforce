@@ -2,15 +2,19 @@
 """Lossless, read-only workbook intake before any economic interpretation."""
 
 import json
+from contextlib import closing
 from dataclasses import dataclass
 from datetime import date, datetime, time
 from hashlib import sha256
+from io import BytesIO
 from typing import TYPE_CHECKING
 lazy from pathlib import Path
 
 import openpyxl
 import polars as pl
+from openpyxl.reader.excel import SUPPORTED_FORMATS
 from openpyxl.utils import get_column_letter
+from openpyxl.utils.exceptions import InvalidFileException
 from openpyxl.worksheet.formula import ArrayFormula
 
 from microcosting_healthworkforce.workbook_validations import (
@@ -214,13 +218,18 @@ def read_workbook_catalog(
     *,
     sheet_names: tuple[str, ...] | None = None,
 ) -> WorkbookCatalog:
-    """Read all or explicitly selected sheets without modifying the source."""
-    digest = sha256(path.read_bytes()).hexdigest()
-    validations = read_workbook_validations(path)
+    """Read all or selected sheets and metadata from the same captured bytes."""
+    snapshot = path.read_bytes()
+    digest = sha256(snapshot).hexdigest()
+    validations = read_workbook_validations(BytesIO(snapshot))
+    if path.suffix.lower() not in SUPPORTED_FORMATS:
+        msg = f"Unsupported workbook extension: {path.suffix}"
+        raise InvalidFileException(msg)
     # Normal mode gives constant-time cache lookup; read-only indexed lookup rescans.
-    book = openpyxl.load_workbook(path, data_only=False)
-    cached = openpyxl.load_workbook(path, data_only=True)
-    try:
+    with (
+        closing(openpyxl.load_workbook(BytesIO(snapshot), data_only=False)) as book,
+        closing(openpyxl.load_workbook(BytesIO(snapshot), data_only=True)) as cached,
+    ):
         selected = book.worksheets
         if sheet_names is not None:
             requested = set(sheet_names)
@@ -235,9 +244,6 @@ def read_workbook_catalog(
             {key: str(value.attr_text) for key, value in book.defined_names.items()},
             tuple(rule for rule in validations if rule.sheet in selected_names),
         )
-    finally:
-        book.close()
-        cached.close()
     if sha256(path.read_bytes()).hexdigest() != digest:
         message = "Workbook changed during intake"
         raise ValueError(message)

@@ -406,28 +406,30 @@ real-world values and receipts must not enter public source distributions.
 
 ## Phase 1: Lossless workbook/configuration intake
 
-- [ ] Task: Write failing intake and integrity tests first.
-  - [ ] Cover all 20 sheet identities, 94 regions, 27,929 nonempty-cell inventory,
+- [x] Task: Write failing intake and integrity tests first.
+  - [x] Cover all 20 sheet identities, 94 regions, 27,929 nonempty-cell inventory,
     empty/label-only regions, merged headers, formulas, missing caches, hyperlinks
     and the sheet-local IDX name. Treat these as pinned-workbook expectations,
     not universal dimensions for future editions.
-  - [ ] Cover changed-sheet/header/shape rejection or explicit new-edition intake,
+  - [x] Cover changed-sheet/header/shape rejection or explicit new-edition intake,
     source-byte preservation, duplicate cells and exact source-coordinate lineage.
-  - [ ] Use small synthetic fixtures publicly; keep original-workbook assertions
+  - [x] Use small synthetic fixtures publicly; keep original-workbook assertions
     and derived values in the existing private qualification lane.
-- [~] Task: Implement bounded raw intake and manifest export.
+- [x] Task: Implement bounded raw intake and manifest export.
   - [x] Use current openpyxl/Polars contracts; preserve raw literals/formulas and
     cached-value state without saving the original or filling unknowns with zero.
   - [x] Record workbook/configuration/source hashes, headers/names/links and cell
     provenance in portable private artifacts; no parallel generic document system.
-  - [ ] Use the retained copy/recalculation route only if evaluated results are
+  - [x] Use the retained copy/recalculation route only if evaluated results are
     needed, with one native owner and a frozen readback consumed by verifiers.
-- [~] Task: Reconcile every physical region and raw configuration record.
-  - [ ] Map all cells once to source inventory; report uncovered, duplicated or
+- [x] Task: Reconcile every physical region and raw configuration record.
+  - [x] Map all cells once to source inventory; report uncovered, duplicated or
     newly introduced regions as explicit discrepancies.
-- [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
-  - [ ] Review original-byte/hash preservation and selected raw/formula/empty cases;
+- [x] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
+  - [x] Review original-byte/hash preservation and selected raw/formula/empty cases;
     run exact affected tests and full gates at the code milestone.
+
+[Verified intake checkpoint](#raw-workbook-intake-and-supplement-reconciliation--29-november-2026)
 
 ## Phase 2: Semantic tables and complete parameter/assumption extraction
 
@@ -1375,3 +1377,36 @@ added AUD 12.87 and used the full declared half-hour absence balance.
 `make all` passed on Python 3.15.2 with 1,092 tests and two optional native
 skips. A clean wheel install with Dapane 0.1.0 passed all 24 focused tests,
 including the native replay, and reproduced the publication comparison JSON.
+
+## Raw workbook intake and supplement reconciliation — 29 November 2026
+
+The intake regression reproduces an intermediate workbook save using synthetic
+files. Validation rules, formula text and cached values now come from the bytes
+that supply the catalogue hash. A change still present at the final source check
+causes the read to fail.
+
+The pinned workbook matched every registered sheet name, dimension and region.
+All 27,929 populated cells across 20 sheets and 94 physical regions were assigned
+once to 267 candidate sections. Intake retained the empty percentage sheet,
+88 merged ranges, one hyperlink and the sheet-local IDX name. All 9,299 formula
+cells had absent caches in the supplied file. The original bytes passed the
+before-and-after digest check.
+
+The raw JSON inventory holds all 29 records from the three configuration files
+with their original hashes. It covers three formulas, three output definitions,
+20 DSA scenarios with 21 operations and three PSA distributions. The [legacy
+input disposition](#legacy-json-input-disposition) retains their candidate
+uses. Source-backed successor acceptance remains in the later phases.
+
+On Python 3.15.2, `make all` passed with 1,095 tests and four optional
+native-consumer skips. Fourteen focused tests passed outside the checkout
+against a clean wheel install. That install reproduced the 900-cell publication
+comparison JSON byte for byte. An independent decimal parse of the workbook
+XML reproduced every equality flag and confirmed 615 matches.
+
+Table 4 of the September 2024 preprint supplement matched all 330 displayed
+cost triplets after joining by personnel type, sensitivity variable and
+jurisdiction. This includes 30 base-salary triplets. The two available workbook
+editions store the publication figures as literals. The 285 unmatched bounds
+still require the original workbook or code that generated them.
+[Supplement comparison](../../../docs/workbook_publication_dispositions.md#published-supplement-cross-check)

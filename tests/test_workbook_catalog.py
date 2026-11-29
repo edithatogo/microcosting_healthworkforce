@@ -85,6 +85,51 @@ def test_intake_preserves_array_formula_range_and_time(tmp_path: Path) -> None:
     assert_that(ranges.to_list() == ["A1:A2", None])
 
 
+def test_intake_binds_all_reads_to_the_captured_bytes(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """An intermediate save cannot mix observations from different editions."""
+    path = tmp_path / "original.xlsx"
+    revised = tmp_path / "revised.xlsx"
+    book = openpyxl.Workbook()
+    sheet = book.create_sheet("Inputs")
+    original_rate = 10
+    sheet.append([original_rate, "=A1*2"])
+    rule = DataValidation(type="whole", formula1="1", sqref="A1")
+    sheet.add_data_validation(rule)
+    book.save(path)
+    sheet["A1"] = 20
+    sheet["B1"] = "=A1*3"
+    rule.formula1 = "2"
+    book.save(revised)
+    book.close()
+    original = path.read_bytes()
+    replacement = revised.read_bytes()
+    read_bytes = Path.read_bytes
+
+    def read_with_intermediate_save(candidate: Path) -> bytes:
+        current = read_bytes(candidate)
+        if candidate != path:
+            return current
+        if current == original:
+            candidate.write_bytes(replacement)
+            return original
+        candidate.write_bytes(original)
+        return original
+
+    monkeypatch.setattr(Path, "read_bytes", read_with_intermediate_save)
+    catalog = read_workbook_catalog(path, sheet_names=("Inputs",))
+    assert_that(catalog.sha256 == hashlib.sha256(original).hexdigest())
+    (selected,) = catalog.sheets
+    rate, formula = selected.cells
+    assert_that(rate.value == rate.cached == original_rate)
+    assert_that(formula.value == "=A1*2")
+    (validation,) = catalog.validations
+    assert_that(validation.formula1 == "1")
+    assert_that(read_bytes(path) == original)
+
+
 def test_intake_retains_extended_validation(tmp_path: Path) -> None:
     """Read a validation extension that openpyxl omits from its model."""
     original = tmp_path / "original.xlsx"
