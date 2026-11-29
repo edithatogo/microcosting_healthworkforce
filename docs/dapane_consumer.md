@@ -41,6 +41,13 @@ limiting this snapshot to the observation period. This date is not an asserted
 legal expiry. Knowledge begins on 15 November 2026. A later observation requires
 a new release, source identity check and independent artifact pin.
 
+[The HP3 pay point 2 example](../examples/dapane/qld-hp3p2-release.json) adds
+AUD 48.6842 per hour from the same table, observed on 29 November 2026. Its
+source digest identifies a retained extract of the rendered table. Both pay
+points use the existing static quote export and dated activity ledger. The
+[source-coverage checkpoint](../conductor/tracks/workforce-source-coverage_20261106/plan.md#queensland-health-hp3-pay-point-2--29-november-2026)
+records the award clauses, dates and exact replay totals.
+
 ## Export and consumer API
 
 DapaneQuoteBinding connects one admitted UnitQuote to an explicit target.

@@ -1,0 +1,55 @@
+{
+  "release_id": "qld-health-hp3p2-reference-20261129",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-11-29",
+  "jurisdiction": "QLD",
+  "employer": "Queensland Health",
+  "classification": "HP3 pay point 2 (published reference only)",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "qld-health-hp3-wage-table-capture-20261129",
+        "title": "Queensland Health health practitioners published wage reference",
+        "uri": "https://www.health.qld.gov.au/hrpolicies/wage-rates/health-practitioners#table36083",
+        "edition": "2026-10-09-table36083-rendered-extract-20261129",
+        "jurisdiction": "QLD",
+        "kind": "published_wage_reference",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "915f3504b3ddf9b0d25208ef6a7abe301b933f3c091496aaeee05c0bf2c979b9",
+        "retrieved_at": "2026-11-29T11:58:53.551Z",
+        "published_on": "2026-10-09",
+        "effective_from": "2026-09-01",
+        "effective_to": null,
+        "verified_through": "2026-11-30",
+        "nominal_expiry": null,
+        "employers": [
+          "Queensland Health"
+        ],
+        "classifications": [
+          "HP3 pay point 2 (published reference only)"
+        ],
+        "supersedes": [],
+        "reason": "The digest identifies a retained extract of the rendered table. The HP3 pay point 2 hourly cell is verified for a synthetic base-pay reference. The exclusive verification horizon bounds observation of this edition."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "qld-hp3p2-hour-reference-20260901",
+      "component": "base_salary",
+      "unit": "hour",
+      "amount": "48.6842",
+      "starts_on": "2026-09-01",
+      "ends_on": "2026-11-30",
+      "known_from": "2026-11-29",
+      "source_id": "qld-health-hp3-wage-table-capture-20261129",
+      "source_sha256": "915f3504b3ddf9b0d25208ef6a7abe301b933f3c091496aaeee05c0bf2c979b9",
+      "citation": "Table 36083 effective 2026-09-01, HP3 pay point 2, 76-hour fortnight hourly column and note 3.",
+      "status": "accepted"
+    }
+  ]
+}
