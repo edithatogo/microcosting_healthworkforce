@@ -10,6 +10,7 @@ lazy from pathlib import Path
 
 import polars as pl
 import pytest
+from numpy.random import default_rng
 
 from microcosting_healthworkforce.contracts import parameter_mapping
 from microcosting_healthworkforce.formula_engine import apply_formulas
@@ -210,3 +211,44 @@ def test_psa_rejects_a_substituted_workforce_row(
         execute(entrypoint, simulation, tmp_path)
     assert_that(not (tmp_path / "psa_results.csv").exists())
     assert_that(not (tmp_path / "psa_provenance.json").exists())
+
+
+def test_gamma_applies_common_draws_to_api_and_runner(
+    simulation: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """Compare both entry points with the seeded gamma draw and manual cost."""
+    simulation["iterations"] = 3
+    simulation["scenarios"][0]["distribution"] = {
+        "type": "gamma",
+        "shape": 2.5,
+        "scale": 0.1,
+    }
+    api = execute("api", simulation, tmp_path)
+    runner = execute("runner", simulation, tmp_path)
+    draws = default_rng(simulation["seed"]).gamma(2.5, 0.1, 3)
+    expected = [150.0 * (1.0 + float(draw)) for draw in draws]
+    assert_that(api.equals(runner))
+    assert_that(api["mean_cost"].to_list() == pytest.approx(expected))
+
+
+@pytest.mark.parametrize(
+    ("parameter", "value"),
+    [("shape", 0.0), ("scale", float("inf"))],
+)
+def test_gamma_requires_positive_finite_parameters(
+    parameter: str,
+    value: float,
+    simulation: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """Invalid choices fail before drawing or writing a cost result."""
+    simulation["scenarios"][0]["distribution"] = {
+        "type": "gamma",
+        "shape": 2.5,
+        "scale": 0.1,
+    }
+    simulation["scenarios"][0]["distribution"][parameter] = value
+    with pytest.raises(ValueError, match=parameter):
+        execute("runner", simulation, tmp_path)
+    assert_that(not (tmp_path / "psa_results.csv").exists())
