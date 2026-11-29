@@ -8,21 +8,32 @@ encodes an explicit hour-to-minute denominator for the shared Rust evaluator.
 
 import json
 import re
-from datetime import date
+from dataclasses import dataclass
+from datetime import date, timedelta
 from fractions import Fraction
 from hashlib import sha256
 from importlib import import_module
 from typing import Literal, Protocol, Self, cast
+from zoneinfo import ZoneInfo
 lazy from decimal import Decimal
 lazy from typing import NoReturn
 
 from pydantic import Field, TypeAdapter, model_validator
 
+from microcosting_healthworkforce.costing import (
+    CostRelease,
+    DatedCostPreparation,
+    DatedQuantityCost,
+    DatedResourceUse,
+    RatePeriod,
+    prepare_dated_quantities,
+)
 from microcosting_healthworkforce.unit_quotes import (
     QuoteModel,
     QuoteQuantity,
     UnitQuoteRelease,
 )
+lazy from microcosting_healthworkforce.source_registry import SourceRecord
 
 type JsonValue = bool | int | str | list[JsonValue] | dict[str, JsonValue] | None
 type JsonObject = dict[str, JsonValue]
@@ -437,3 +448,175 @@ def evaluate_dapane(
     )
     kernel = cast("_Kernel", import_module("dapane"))
     return kernel.evaluate(request)
+
+
+@dataclass(frozen=True)
+class DapaneDatedPolicy:
+    """The run identity, source knowledge date and price year."""
+
+    run_id: str
+    knowledge_cutoff: date
+    price_year: int
+
+
+def _dated_rate_snapshot(rate: RatePeriod, source: SourceRecord) -> JsonObject:
+    horizon = source.verified_through
+    retrieved = source.retrieved_at
+    if horizon is None or retrieved is None:
+        message = "Dated Dapane costing requires a held, applicable rate source"
+        raise ValueError(message)
+    zone = ZoneInfo(rate.local_timezone)
+    end = min(horizon, source.effective_to or horizon)
+    if rate.ends_at is not None:
+        last = (rate.ends_at - timedelta(microseconds=1)).astimezone(zone).date()
+        if last < end:
+            end = last + timedelta(days=1)
+    return {
+        "kind": "resource_use",
+        "target": rate.resource_id,
+        "unit": "hour",
+        "per_quantity": "1",
+        "basis": "financial_cost",
+        "valid_from": rate.starts_at.astimezone(zone).date().isoformat(),
+        "valid_to": end.isoformat(),
+        "known_from": retrieved.date().isoformat(),
+        "source": {
+            "id": rate.source_id,
+            "version": source.edition,
+            "evidence": "synthetic" if source.kind == "synthetic" else "derived",
+            "access": (
+                "public"
+                if source.kind in {"published_wage_reference", "synthetic"}
+                else "private"
+            ),
+            "validation": "unvalidated",
+            "content_digest": "sha256:" + rate.source_sha256,
+            "locator": source.uri,
+        },
+    }
+
+
+def _dated_request(
+    prepared: DatedCostPreparation,
+    policy: DapaneDatedPolicy,
+) -> tuple[JsonObject, list[dict[str, str]]]:
+    sources = {item.source_id: item for item in prepared.release.sources.records}
+    quantities = {item.quantity_id: item for item in prepared.quantities}
+    rates = {segment.rate.rate_id: segment.rate for segment in prepared.segments}
+    quotes: list[JsonValue] = []
+    by_component: dict[tuple[str, str], str] = {}
+    for rate in rates.values():
+        snapshot = _dated_rate_snapshot(rate, sources[rate.source_id])
+        for component, amount in rate.components.items():
+            quote_id = f"rate-{len(quotes)}"
+            by_component[rate.rate_id, component] = quote_id
+            quotes.append(
+                {
+                    **snapshot,
+                    "id": quote_id,
+                    "amount": _decimal(amount),
+                    "components": [component],
+                    "currency": prepared.release.currency,
+                    "price_year": policy.price_year,
+                },
+            )
+
+    usage: list[JsonValue] = []
+    rows: list[dict[str, str]] = []
+    for i, segment in enumerate(prepared.segments):
+        rate = segment.rate
+        quantity = quantities[segment.activity[0]]
+        date_value = segment.start.astimezone(ZoneInfo(rate.local_timezone)).date()
+        use_id = f"segment-{i}"
+        line_ids: dict[str, str] = {}
+        exposure: JsonObject = {
+            "use_id": use_id,
+            "kind": "resource_use",
+            "target": rate.resource_id,
+            "unit": "hour",
+            "quantity": _exact(segment.hours),
+            "service_date": date_value.isoformat(),
+            "source": {
+                "id": quantity.quantity_id,
+                "version": prepared.release.release_id,
+                "evidence": (
+                    "synthetic"
+                    if quantity.quantity_kind == "analyst_assumption"
+                    else "observed"
+                ),
+                "access": "private",
+                "validation": "unvalidated",
+                "locator": (
+                    f"{segment.start.isoformat()}/{segment.end} "
+                    f"{quantity.quantity_basis}"
+                ),
+            },
+        }
+        for index, component in enumerate(rate.components):
+            line_id = f"{use_id}-{index}"
+            line_ids[component] = line_id
+            usage.append(
+                {
+                    **exposure,
+                    "id": line_id,
+                    "quote_id": by_component[rate.rate_id, component],
+                },
+            )
+        rows.append(line_ids)
+
+    return {
+        "schema_version": "0.1",
+        "run_id": policy.run_id,
+        "knowledge_cutoff": policy.knowledge_cutoff.isoformat(),
+        "policy": {
+            "id": "workforce-dated-quantities",
+            "version": "1",
+            "currency": prepared.release.currency,
+            "price_year": policy.price_year,
+            "perspective": "provider",
+            "basis": "financial_cost",
+            "rounding": {"scale": 2, "mode": "half_even"},
+        },
+        "quotes": quotes,
+        "usage": usage,
+    }, rows
+
+
+def evaluate_dated_dapane(
+    release: CostRelease,
+    quantities: tuple[DatedResourceUse, ...],
+    policy: DapaneDatedPolicy,
+    *,
+    absence_hour_limits: dict[str, Decimal] | None = None,
+) -> tuple[DatedQuantityCost, JsonObject]:
+    """Return the provider ledger and the native report for reviewed hourly rates.
+
+    The provider selects source-qualified timestamp segments and checks absence
+    limits. The installed native evaluator prices each component once. The
+    provider view aggregates exact lines before formatting its Decimal results.
+    """
+    if type(policy.knowledge_cutoff) is not date:
+        message = "Knowledge cutoff must be a date without an implicit time zone"
+        raise TypeError(message)
+    prepared = prepare_dated_quantities(
+        release,
+        quantities,
+        absence_hour_limits=absence_hour_limits,
+    )
+    request, row_ids = _dated_request(prepared, policy)
+    kernel = cast("_Kernel", import_module("dapane"))
+    report = kernel.evaluate(request)
+    line_amounts: dict[str, Fraction] = {}
+    for item in _array(report["lines"]):
+        line = _object(item)
+        amount = _object(line["exact"])
+        line_amounts[_string(line["id"])] = Fraction(
+            int(_string(amount["numerator"])),
+            int(_string(amount["denominator"])),
+        )
+    return prepared.result(
+        [
+            {component: line_amounts[line_id] for component, line_id in row.items()}
+            for row in row_ids
+        ],
+    ), report

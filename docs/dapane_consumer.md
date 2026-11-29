@@ -137,3 +137,19 @@ evidence for the separate Python 3.15.2 and 3.15.1 environments. Its checks comp
 the provider artifact with the independent genomic consumer and native Rust
 valuation. These bounded checks do not complete the broader workforce research
 tracks.
+
+## Dated quantity ledger
+
+`evaluate_dated_dapane(release, quantities, DapaneDatedPolicy(run_id, cutoff, price_year))`
+returns the workforce dated ledger and the native report. It reuses the
+provider's rate and source selection, elapsed-time segmentation and optional
+absence-hour limits. The request carries exact hours and reviewed component
+rates. Native valuation prices each component once per segment, then the
+provider builds its rows and totals from those exact amounts. The native
+report separately shows half-even line rounding.
+
+The existing `cost_dated_quantities` entry point is available for comparison.
+An installed native replay of the synthetic intraday rate change is available
+with `python -m pytest tests/test_dapane_dated.py -q` in the provider's
+qualified environment with Dapane installed. The exact total is `190/3` AUD,
+with native line-rounded total `63.33` AUD.
