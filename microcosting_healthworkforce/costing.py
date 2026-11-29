@@ -5,11 +5,13 @@ This method applies supplied rates; it does not interpret industrial instruments
 Dates and source review assertions are supplied by the release author.
 """
 
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from fractions import Fraction
 from typing import Literal, Self
 from zoneinfo import ZoneInfo
+lazy from collections.abc import Iterable
 
 from pydantic import (
     BaseModel,
@@ -211,55 +213,69 @@ def _rate(release: CostRelease, resource: str, at: datetime) -> RatePeriod:
     raise ValueError(msg)
 
 
-def _row(
-    rate: RatePeriod,
-    activity: tuple[str, str | None],
-    start: datetime,
-    end: datetime | None,
-    hours: Fraction,
-) -> CostRow:
-    return CostRow(
-        activity_id=activity[0],
-        resource_id=rate.resource_id,
-        allocation_id=activity[1],
-        rate_id=rate.rate_id,
-        starts_at=start,
-        ends_at=end,
-        hours=Decimal(hours.numerator) / Decimal(hours.denominator),
-        exact_hours_numerator=hours.numerator,
-        exact_hours_denominator=hours.denominator,
-        components={
-            key: Decimal(amount.numerator) / Decimal(amount.denominator)
-            for key, value in rate.components.items()
-            for amount in (Fraction(value) * hours,)
-        },
-        source_id=rate.source_id,
-        source_sha256=rate.source_sha256,
-        citation=rate.citation,
-    )
+@dataclass(frozen=True)
+class CostSegment:
+    """An exact exposure prepared against one reviewed rate period."""
+
+    rate: RatePeriod
+    activity: tuple[str, str | None]
+    start: datetime
+    end: datetime | None
+    hours: Fraction
+
+    def row(self, amounts: dict[str, Fraction]) -> CostRow:
+        """Build a provider row from already-valued components."""
+        return CostRow(
+            activity_id=self.activity[0],
+            resource_id=self.rate.resource_id,
+            allocation_id=self.activity[1],
+            rate_id=self.rate.rate_id,
+            starts_at=self.start,
+            ends_at=self.end,
+            hours=_decimal_value(self.hours),
+            exact_hours_numerator=self.hours.numerator,
+            exact_hours_denominator=self.hours.denominator,
+            components={key: _decimal_value(value) for key, value in amounts.items()},
+            source_id=self.rate.source_id,
+            source_sha256=self.rate.source_sha256,
+            citation=self.rate.citation,
+        )
 
 
-def _result(release: CostRelease, rows: list[CostRow], exact: Fraction) -> CostResult:
-    rates = {rate.rate_id: rate for rate in release.rates}
+def _decimal_value(amount: Fraction) -> Decimal:
+    return Decimal(amount.numerator) / Decimal(amount.denominator)
+
+
+def _result(
+    release: CostRelease,
+    segments: list[CostSegment],
+    values: Iterable[dict[str, Fraction]] | None = None,
+) -> CostResult:
+    if values is None:
+        values = (
+            {
+                key: Fraction(rate) * segment.hours
+                for key, rate in segment.rate.components.items()
+            }
+            for segment in segments
+        )
+    rows: list[CostRow] = []
     component_totals: dict[str, Fraction] = {}
-    for row in rows:
-        hours = Fraction(row.exact_hours_numerator, row.exact_hours_denominator)
-        for key, rate in rates[row.rate_id].components.items():
-            component_totals[key] = (
-                component_totals.get(key, Fraction(0)) + Fraction(rate) * hours
-            )
-    components = {
-        key: Decimal(amount.numerator) / Decimal(amount.denominator)
-        for key, amount in component_totals.items()
-    }
+    for segment, amounts in zip(segments, values, strict=True):
+        rows.append(segment.row(amounts))
+        for key, amount in amounts.items():
+            component_totals[key] = component_totals.get(key, Fraction(0)) + amount
+    exact = sum(component_totals.values(), Fraction(0))
     return CostResult(
         release_id=release.release_id,
         method_id=release.method_id,
         currency=release.currency,
-        total=Decimal(exact.numerator) / Decimal(exact.denominator),
+        total=_decimal_value(exact),
         exact_total_numerator=exact.numerator,
         exact_total_denominator=exact.denominator,
-        components=components,
+        components={
+            key: _decimal_value(value) for key, value in component_totals.items()
+        },
         rows=tuple(rows),
     )
 
@@ -279,16 +295,17 @@ def cost_static(
     if len({r.resource_id for r in resources}) != len(resources):
         msg = "Duplicate static resource identity"
         raise ValueError(msg)
-    rows: list[CostRow] = []
-    exact = Fraction(0)
-    for resource in resources:
-        rate = _rate(release, resource.resource_id, at)
-        rows.append(_row(rate, ("snapshot", None), at, None, Fraction(resource.hours)))
-        exact += Fraction(resource.hours) * sum(
-            (Fraction(value) for value in rate.components.values()),
-            Fraction(0),
+    segments = [
+        CostSegment(
+            _rate(release, resource.resource_id, at),
+            ("snapshot", None),
+            at,
+            None,
+            Fraction(resource.hours),
         )
-    return _result(release, rows, exact)
+        for resource in resources
+    ]
+    return _result(release, segments)
 
 
 def cost_dynamic(release: CostRelease, activities: tuple[Activity, ...]) -> CostResult:
@@ -315,8 +332,7 @@ def cost_dynamic(release: CostRelease, activities: tuple[Activity, ...]) -> Cost
             msg = "Activities overlap for an explicit allocation identity"
             raise ValueError(msg)
         allocations[activity.allocation_id] = activity.ends_at.astimezone(UTC)
-    rows: list[CostRow] = []
-    exact = Fraction(0)
+    segments: list[CostSegment] = []
     for activity in activities:
         cursor = activity.starts_at.astimezone(UTC)
         end = activity.ends_at.astimezone(UTC)
@@ -324,17 +340,11 @@ def cost_dynamic(release: CostRelease, activities: tuple[Activity, ...]) -> Cost
             rate = _rate(release, activity.resource_id, cursor)
             stop = min(end, rate.ends_at) if rate.ends_at is not None else end
             _rate(release, activity.resource_id, stop - timedelta(microseconds=1))
-            duration = stop - cursor
-            micros = (
-                duration.days * 86400 + duration.seconds
-            ) * 1000000 + duration.microseconds
-            hours = Fraction(micros, 3600000000) * Fraction(activity.resources)
-            exact += hours * sum(
-                (Fraction(value) for value in rate.components.values()),
-                Fraction(0),
+            hours = Fraction(_duration_micros(stop - cursor), 3600000000) * Fraction(
+                activity.resources,
             )
-            rows.append(
-                _row(
+            segments.append(
+                CostSegment(
                     rate,
                     (activity.activity_id, activity.allocation_id),
                     cursor,
@@ -343,7 +353,7 @@ def cost_dynamic(release: CostRelease, activities: tuple[Activity, ...]) -> Cost
                 ),
             )
             cursor = stop
-    return _result(release, rows, exact)
+    return _result(release, segments)
 
 
 class DatedResourceUse(FrozenModel):
@@ -440,6 +450,45 @@ def cost_dated_quantities(
     amounts use exact elapsed fractions at rate boundaries. The caller explicitly
     selects this distribution; no roster, leave use or payroll allocation is inferred.
     """
+    prepared = prepare_dated_quantities(
+        release,
+        quantities,
+        absence_hour_limits=absence_hour_limits,
+    )
+    return prepared.result()
+
+
+@dataclass(frozen=True)
+class DatedCostPreparation:
+    """Validated inputs and timestamp segments for a dated ledger."""
+
+    release: CostRelease
+    quantities: tuple[DatedResourceUse, ...]
+    segments: list[CostSegment]
+    absence_hour_limits: dict[str, Decimal] | None
+    remaining_absence_hours: dict[str, Fraction] | None
+
+    def result(
+        self,
+        values: list[dict[str, Fraction]] | None = None,
+    ) -> DatedQuantityCost:
+        """Assemble the provider ledger from optional pre-valued segments."""
+        return DatedQuantityCost(
+            quantity_method_id="uniform_elapsed_quantity_v1",
+            quantities=self.quantities,
+            ledger=_result(self.release, self.segments, values),
+            absence_hour_limits=self.absence_hour_limits,
+            remaining_absence_hours=self.remaining_absence_hours,
+        )
+
+
+def prepare_dated_quantities(
+    release: CostRelease,
+    quantities: tuple[DatedResourceUse, ...],
+    *,
+    absence_hour_limits: dict[str, Decimal] | None,
+) -> DatedCostPreparation:
+    """Select all dated rate segments without pricing their components."""
     release = _validated(release)
     quantities = _quantity_order(
         tuple(DatedResourceUse.model_validate(q.model_dump()) for q in quantities),
@@ -467,8 +516,7 @@ def cost_dated_quantities(
             if remaining[identity] < 0:
                 msg = "Dated cover exceeds the declared absence hour limit"
                 raise ValueError(msg)
-    rows: list[CostRow] = []
-    exact = Fraction(0)
+    segments: list[CostSegment] = []
     for quantity in quantities:
         cursor = quantity.starts_at.astimezone(UTC)
         end = quantity.ends_at.astimezone(UTC)
@@ -481,12 +529,8 @@ def cost_dated_quantities(
                 _duration_micros(stop - cursor),
                 duration,
             )
-            exact += hours * sum(
-                (Fraction(value) for value in rate.components.values()),
-                Fraction(0),
-            )
-            rows.append(
-                _row(
+            segments.append(
+                CostSegment(
                     rate,
                     (quantity.quantity_id, quantity.allocation_id),
                     cursor,
@@ -495,10 +539,10 @@ def cost_dated_quantities(
                 ),
             )
             cursor = stop
-    return DatedQuantityCost(
-        quantity_method_id="uniform_elapsed_quantity_v1",
-        quantities=quantities,
-        ledger=_result(release, rows, exact),
-        absence_hour_limits=absence_hour_limits,
-        remaining_absence_hours=remaining,
+    return DatedCostPreparation(
+        release,
+        quantities,
+        segments,
+        absence_hour_limits,
+        remaining,
     )
