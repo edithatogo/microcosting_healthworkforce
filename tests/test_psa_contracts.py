@@ -3,6 +3,7 @@
 
 import argparse
 import json
+from hashlib import sha256
 from typing import Any, cast
 from unittest.mock import patch
 lazy from pathlib import Path
@@ -170,3 +171,42 @@ def test_api_and_runner_agree_on_seeded_valid_model(
     api = execute("api", simulation, tmp_path)
     runner = execute("runner", simulation, tmp_path)
     assert_that(api.equals(runner))
+    receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
+    assert_that(receipt["qualification"] == "exploratory")
+    assert_that(receipt["seed"] == simulation["seed"])
+    assert_that(receipt["iterations"] == runner.height)
+    assert_that(receipt["workforce_rows"] == simulation["frame"].height)
+    assert_that(receipt["sha256"]["workbook"] is None)
+    for field, name in (
+        ("results_csv", "psa_results.csv"),
+        ("scenario_file", "scenarios.json"),
+    ):
+        expected_digest = sha256((tmp_path / name).read_bytes()).hexdigest()
+        assert_that(receipt["sha256"][field] == expected_digest)
+
+
+@pytest.mark.parametrize("entrypoint", ["api", "runner"])
+def test_psa_rejects_a_substituted_workforce_row(
+    entrypoint: str,
+    simulation: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """A second copy of a role cannot replace the same number of expected rows."""
+    simulation["frame"] = simulation["frame"].with_columns(
+        pl.Series("Jurisdiction", ["QLD", "QLD"]),
+        pl.Series("Personnel type", ["Role A", "Role B"]),
+    )
+    calculate = apply_formulas
+
+    def substitute(frame: pl.DataFrame, formulas: dict[str, Any]) -> pl.DataFrame:
+        result = calculate(frame, formulas)
+        return pl.concat([result.head(1), result.head(1)])
+
+    with (
+        patch(f"{__name__}.apply_formulas", substitute),
+        patch("microcosting_healthworkforce.workbook_run.apply_formulas", substitute),
+        pytest.raises(ValueError, match="workforce row identities"),
+    ):
+        execute(entrypoint, simulation, tmp_path)
+    assert_that(not (tmp_path / "psa_results.csv").exists())
+    assert_that(not (tmp_path / "psa_provenance.json").exists())

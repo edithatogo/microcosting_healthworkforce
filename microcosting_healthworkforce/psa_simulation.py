@@ -136,12 +136,27 @@ def parameter_draws(
         }
 
 
-def complete_mean_cost(result: pl.DataFrame, expected_rows: int) -> float:
+def complete_mean_cost(
+    result: pl.DataFrame,
+    expected_rows: int,
+    *,
+    expected_identity: pl.DataFrame | None = None,
+) -> float:
     """Reject omitted or nonfinite role costs before taking their unweighted mean."""
     column = "Calculated_Cost_Mid_Y0"
     if expected_rows <= 0 or result.height != expected_rows or column not in result:
         message = "PSA calculation must retain every workforce row and its cost"
         raise ValueError(message)
+    if expected_identity is not None:
+        keys = expected_identity.columns
+        message = "PSA calculation must retain the original workforce row identities"
+        if not set(keys).issubset(result.columns):
+            raise ValueError(message)
+        actual = result.select(keys)
+        if not actual.equals(expected_identity) and not actual.sort(keys).equals(
+            expected_identity.sort(keys),
+        ):
+            raise ValueError(message)
     costs = result[column]
     if (
         not costs.dtype.is_numeric()
