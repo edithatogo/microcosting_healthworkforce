@@ -690,6 +690,17 @@ Schedule, eligibility, ordinary hours, payroll period and other components
 remain explicit inputs for additional cases.
 [Dated costing replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-professional-schedule-7-costing-replay--30-november-2026)
 
+## Tasmanian Schedule 1 scope — 30 November 2026
+
+The 54 reviewed Schedule 5 Table 1 amounts now have ordinary-hours costing
+evidence for declared full-time Department of Health appointments. The
+signed agreement supplies the Schedule 1 scope and its 38-hour week. The
+Commission decision establishes the agreement's operation from 1 July
+2025. The December salary column uses the first full pay-period rule.
+The replay's calendar and 52-week denominator are declared inputs.
+[Commission decision](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855043/2026-TASIC-18-T15332-of-2026-Filing-of-Allied-Health-Professionals-Agreement-2025.pdf)
+· [Costing replay](../workforce-conditions-costing-v2_20261106/plan.md#tasmanian-schedule-1-salary-and-availability-replay--30-november-2026)
+
 ## Victorian workbook wage lineage — 30 November 2026
 
 The study identifies Victorian Clinical Genetics Services (VCGS) as the

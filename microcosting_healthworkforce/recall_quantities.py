@@ -6,6 +6,11 @@ from fractions import Fraction
 from typing import Literal
 lazy from datetime import timedelta
 
+from microcosting_healthworkforce.numeric import (
+    RoundingTies,
+    nearest_nonnegative_units,
+)
+
 
 @dataclass(frozen=True)
 class RecallQuantityPolicy:
@@ -14,7 +19,7 @@ class RecallQuantityPolicy:
     policy_id: str
     travel_cap_each_way: timedelta
     rounding_quantum: timedelta
-    rounding_ties: Literal["half_up", "half_even"]
+    rounding_ties: RoundingTies
     minimum: timedelta
     method: Literal["cap_travel_sum_round_then_minimum_v1"]
 
@@ -93,13 +98,10 @@ def quantify_recall(
         raise ValueError(msg)
     eligible_outbound, eligible_return = min(outbound, cap), min(inbound, cap)
     eligible = work + eligible_outbound + eligible_return
-    whole, remainder = divmod(eligible, quantum)
-    if remainder * 2 > quantum or (
-        remainder * 2 == quantum
-        and (policy.rounding_ties == "half_up" or whole % 2 == 1)
-    ):
-        whole += 1
-    rounded = whole * quantum
+    rounded = (
+        nearest_nonnegative_units(Fraction(eligible, quantum), policy.rounding_ties)
+        * quantum
+    )
     return RecallQuantity(
         event_id,
         policy,

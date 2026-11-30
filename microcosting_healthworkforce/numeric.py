@@ -1,7 +1,18 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""Validate scalars at the Polars-to-numeric boundary."""
+"""Validate scalar inputs and round exact quantities."""
 
-from typing import cast
+from fractions import Fraction
+from math import floor
+from typing import Literal, cast
+
+type RoundingTies = Literal["half_up", "half_even"]
+
+
+def nearest_nonnegative_units(value: Fraction, ties: RoundingTies) -> int:
+    """Round nonnegative exact units with a previously validated tie rule."""
+    if ties == "half_even":
+        return round(value)
+    return floor(value + Fraction(1, 2))
 
 
 def numeric(value: object) -> float:
