@@ -306,3 +306,25 @@ independent calculations using three seeded gamma draws. Zero shape
 and nonfinite scale fail validation. Four focused tests passed on
 CPython 3.15.2. The exploratory configurations shipped in the repository
 retain their existing parameter definitions.
+
+## Final journal PSA comparison — 30 November 2026
+
+The publisher's supplementary Tables S5 and S6 contain the same 180
+displayed means and limits as Tables 5 and 6 of the September 2024
+preprint supplement. The comparison joins the five staffing roles and
+six jurisdiction columns, including ALL. The journal references are on
+PDF pages 14 and 15. [Final journal supplement](https://connectsci.au/ah/article-supplement/233393/pdf/ah24126_ac/)
+
+| Journal table | Exact preprint triplets | Exact reconstructed triplets |
+| --- | ---: | ---: |
+| S5 annual costs | 30 of 30 | 0 of 30 |
+| S6 hourly costs | 30 of 30 | 30 of 30 |
+
+The hourly reconstruction reproduces the journal display using the
+workbook endpoints, a location-zero gamma fit and the reconstructed
+simulation and bootstrap procedure. The original settings remain
+unverified. The largest annual discrepancies at displayed precision
+are AUD 586 for a mean, AUD 528 for a lower bound and AUD 635 for an
+upper bound. Exact annual reproduction remains open pending the
+original script and inputs or the saved fitted parameters and draws
+with the random number generator and bootstrap settings.
