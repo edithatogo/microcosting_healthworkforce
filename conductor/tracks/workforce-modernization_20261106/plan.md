@@ -247,19 +247,19 @@ across the three existing paths and requires no new dependency.
 
 ## Phase 5: Tooling, documentation, packaging and hygiene
 
-- [~] Task: Reconcile receiving-source README/API/CLI/PSA/runtime documentation.
-- [~] Task: Align hooks and Makefile/CI with the qualified locked toolchain.
+- [x] Task: Reconcile receiving-source README/API/CLI/PSA/runtime documentation.
+- [x] Task: Align hooks and Makefile/CI with the qualified locked toolchain.
   - [x] Fix environment-qualified documentation builds and output path instructions.
-- [ ] Task: Review direct dependencies and qualify any removals in isolated builds.
-  - [ ] Check wheel/sdist contents, Apache-2.0 and external-checkout CLI inputs.
-- [ ] Task: Qualify existing mutation tooling on selected calculation code.
-  - [ ] Investigate surviving mutants; record evidence limits and real blockers.
-- [ ] Task: Inventory and untrack approved generated artifacts, preserving copies.
-  - [ ] Move useful parameterised inspection scripts and update references.
-  - [ ] Retain private/reference evidence and ordinary hooks.
-- [ ] Task: Prepare accurate repository metadata and supported badge changes.
-  - [ ] Separate remote application from local draft review and service setup.
-- [ ] Task: Phase verification and checkpoint under canonical workflow.
+- [x] Task: Review direct dependencies and qualify any removals in isolated builds.
+  - [x] Check wheel/sdist contents, Apache-2.0 and external-checkout CLI inputs.
+- [x] Task: Qualify existing mutation tooling on selected calculation code.
+  - [x] Investigate surviving mutants and record evidence limits.
+- [x] Task: Inventory and untrack reviewed generated artifacts, preserving copies.
+  - [x] Move useful parameterised inspection scripts and update references.
+  - [x] Retain private/reference evidence and ordinary hooks.
+- [x] Task: Prepare accurate repository metadata and supported badge changes.
+  - [x] Record the metadata draft and eligible workflow badge route.
+- [x] Task: Phase verification and checkpoint under canonical workflow.
 
 ### Documentation build checkpoint — 30 November 2026
 
@@ -269,6 +269,45 @@ the current package and indexes seven supported costing, workbook and PSA
 entry points. Repository guide links resolve to their maintained pages.
 A fresh build completed without warnings. The generated overview, API page
 and module index passed navigation and local anchor readback.
+
+### Package and tooling checkpoint — 30 November 2026
+
+The wheel and source distribution built with the locked Python 3.15.2
+environment. Both retained the complete Apache-2.0 licence and excluded
+workbook, PDF and Parquet payloads. The installed CLI, run outside the
+checkout, reproduced the documented exact snapshot and dated event totals
+and their request hashes. Pydantic and Pandera serve schema and table
+validation. Polars, NumPy, openpyxl and Matplotlib supply calculation,
+sampling, workbook and plot operations. In a fresh locked runtime with
+PyArrow omitted, the dated event example still matched and Arrow conversion
+failed. The same typed conversion passed with PyArrow 26.0.1. Retain it
+for the supported Arrow interchange route.
+
+The existing rate mutation gate detected 45 of 46 mutations at 97.83%.
+The survivor changes the hours comparison at zero, which the divisor checks
+already reject. The selected formula and projection run detected 84 of
+110 mutations. Two focused regression checks cover exponentiation and zero-year projection.
+Including the existing recurrence property and the new checks detected
+90 of 110 mutations on rerun. Both runs completed without timeouts,
+errors or pardons. Remaining survivors include formula guards and
+projection input boundaries outside these selected cases. The rate gate
+and its existing floor remain the CI requirements.
+
+The 32 generated outputs and OS metadata files were copied byte for byte
+to the private evidence inventory before being untracked. Their original
+Git revision and exact hashes identify each preserved copy. The two later
+PSA CSV files have 1,000 iteration-level means each. The published annual
+reconstruction still needs the original scoped inputs and draws. The
+checkout now has one parameterised inspection command for sheets,
+formulas, typed values and caches. Synthetic checks verified a bounded
+formula, an Excel error and a missing cache at their original addresses.
+
+The proposed GitHub description is “Workbook-derived and source-linked workforce
+microcosting in Python, with static and dated costing and Dapane integration.”
+Suggested topics are `health-economics`, `microcosting` and `python`, alongside
+the existing maintainer tags. The configured CI workflow supplies the status
+badge route if applied. Metadata application is a separate repository task.
+[CI workflow](../../../.github/workflows/ci.yml)
 
 ## Phase 6: Optional evaluations and final disposition
 

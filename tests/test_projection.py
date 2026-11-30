@@ -68,6 +68,14 @@ def test_workbook_projection_uses_simple_indexation_and_fixed_cost() -> None:
         result["Calculated_Cost_UL_Y4"].to_list()
         == pytest.approx([120066, 120000], abs=1e-8, rel=0),
     )
+    assert_that(
+        project_workbook_costs(
+            base,
+            pl.Series([0.015, 0.0]),
+            pl.Series([10000, 10000]),
+            num_years=0,
+        ).equals(base),
+    )
     with pytest.raises(ValueError, match="align"):
         project_workbook_costs(base, pl.Series([0.015]), pl.Series([10000, 10000]))
     with pytest.raises(ValueError, match="finite"):

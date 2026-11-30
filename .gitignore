@@ -36,20 +36,6 @@ build/
 .coverage
 coverage.xml
 
-# Generated analysis artifacts
-outputs/
-dsa_detailed/
-base_case_results.csv
-dsa_summary.csv
-psa_results.csv
-*.png
-
-# Helper script outputs
-sheet_contents.txt
-sheet_formulas.txt
-debug_log.txt
-profile.out
-
 # Private workbook runs, local validation evidence and release scanning output
 .private-runs/
 archived_dsa_comparison.csv
