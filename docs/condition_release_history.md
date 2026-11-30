@@ -18,7 +18,18 @@ previous pin. An unknown or unverified source still cannot be priced through a
 condition release.
 
 When a release has a fixed `as_known_at` date, its edition cannot be declared
-known before that date. Retrospective conditions require reviewed entitlement
+known before that date. A source used by an accepted condition cannot have a
+known publication date after the release's `as_known_at`, its edition's
+`known_from`, or an assignment timeline's `as_known_on` cutoff. The check
+also applies to directly constructed releases and histories, not just the
+candidate builder. Unknown publication dates remain unknown and require their
+own evidence; an unused source does not determine the release cutoff.
+This is a stricter admission check: an older serialized release or history
+with a conflicting known publication date will now be rejected even if its
+content pin is unchanged. Reconcile the source date and cutoff and create a
+new edition without rewriting the retained historical pin. Records without a
+known publication date keep their existing hash and cutoff behavior.
+Retrospective conditions require reviewed entitlement
 intervals, a matching release knowledge date and source scope and hash checks.
 They do not establish legal entitlement or payment timing. A release with neither
 new field retains its original canonical pin hash. Releases using the new

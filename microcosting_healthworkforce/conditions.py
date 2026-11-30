@@ -128,6 +128,7 @@ class ConditionRelease(BaseModel):
                 msg = "Workbook conditions require verified cell applicability"
                 raise ValueError(msg)
             self._validate_source(item)
+        self.require_publications_by(self.as_known_at)
         for index, left in enumerate(self.conditions):
             for right in self.conditions[index + 1 :]:
                 overlap = (
@@ -149,6 +150,20 @@ class ConditionRelease(BaseModel):
                     msg = "Overlapping salaries duplicate an included component"
                     raise ValueError(msg)
         return self
+
+    def require_publications_by(self, knowledge_date: date | None) -> None:
+        """Reject a used source published after an explicit knowledge cutoff."""
+        if knowledge_date is None:
+            return
+        used = {item.source_id for item in self.conditions}
+        if any(
+            source.source_id in used
+            and source.published_on is not None
+            and source.published_on > knowledge_date
+            for source in self.sources.records
+        ):
+            msg = "Source publication postdates the release knowledge date"
+            raise ValueError(msg)
 
     def _validate_source(self, item: Condition) -> None:
         """Check the source at knowledge dates and the entire entitlement interval."""
