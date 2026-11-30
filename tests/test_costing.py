@@ -1,7 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Independent arithmetic and boundary checks for static/dynamic costing."""
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal, localcontext
 from fractions import Fraction
 
@@ -36,6 +36,7 @@ def release() -> CostRelease:
                 classification="Synthetic grade",
                 starts_at=datetime(2026, 1, 1, tzinfo=UTC),
                 ends_at=datetime(2026, 1, 1, 12, tzinfo=UTC),
+                local_timezone="UTC",
                 components={"salary": Decimal(40), "on_cost": Decimal(10)},
                 source_id="synthetic-award-1",
                 source_sha256="a" * 64,
@@ -49,6 +50,7 @@ def release() -> CostRelease:
                 employer="Synthetic employer",
                 classification="Synthetic grade",
                 starts_at=datetime(2026, 1, 1, 12, tzinfo=UTC),
+                local_timezone="UTC",
                 components={"salary": Decimal(60), "on_cost": Decimal(10)},
                 source_id="synthetic-award-1",
                 source_sha256="a" * 64,
@@ -69,6 +71,41 @@ def test_static_components_scale_with_explicit_resource_hours() -> None:
     assert_that(result.total == Decimal(100))
     assert_that(result.components == {"salary": Decimal(80), "on_cost": Decimal(20)})
     assert_that(result.release_id == "synthetic-1")
+
+
+def test_source_timezone_is_required_and_limits_brisbane_local_dates() -> None:
+    """Do not assume UTC for a date-bound source or price beyond its local day."""
+    rate = release().rates[0]
+    without_timezone = rate.model_dump(exclude={"local_timezone"})
+    with pytest.raises(ValueError, match="local_timezone"):
+        RatePeriod.model_validate(without_timezone)
+
+    brisbane = rate.model_copy(
+        update={"local_timezone": "Australia/Brisbane", "ends_at": None},
+    )
+    bounded = release().model_copy(
+        update={
+            "rates": (brisbane,),
+            "sources": SourceRegistry(
+                records=(source(verified_through=date(2026, 1, 2)),),
+            ),
+        },
+    )
+    before = datetime(2026, 1, 1, 13, 59, tzinfo=UTC)
+    boundary = datetime(2026, 1, 1, 14, tzinfo=UTC)
+    resource = (ResourceUse(resource_id="staff", hours=Decimal(1)),)
+    assert_that(cost_static(bounded, before, resource).total == Decimal(50))
+    with pytest.raises(ValueError, match="coverage"):
+        cost_static(bounded, boundary, resource)
+    crossing = Activity(
+        activity_id="crosses-local-midnight",
+        resource_id="staff",
+        starts_at=before,
+        ends_at=boundary + timedelta(minutes=1),
+        resources=Decimal(0),
+    )
+    with pytest.raises(ValueError, match="coverage"):
+        cost_dynamic(bounded, (crossing,))
 
 
 def test_dynamic_splits_at_effective_boundary_and_conserves_hours() -> None:

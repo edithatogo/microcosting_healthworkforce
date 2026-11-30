@@ -677,6 +677,14 @@ requirements. [Hourly availability method](../../../docs/costing_v2_foundation.m
 
 ## Phase 5: Effective-dated activity/roster dynamic costing
 
+The flat-hourly rate contract now requires an explicit IANA source timezone.
+Previously an omitted timezone defaulted to UTC: a synthetic Brisbane source
+could then price work after its local verification horizon. The focused
+regression checks omission, the local-midnight boundary and a zero-quantity
+activity crossing it. Historical inputs remain unchanged; a reviewed successor
+must name the source calendar and use a new release ID. This does not qualify
+individual sources, wider rule composition or the complete dynamic phase.
+
 - [ ] Task: Write failing temporal/rule-state tests before implementation.
   - [ ] Cover wage/condition/classification/FTE transitions, uncovered/overlapping
     dates, pay-period boundaries, overnight shifts, explicit local calendars/timezones
