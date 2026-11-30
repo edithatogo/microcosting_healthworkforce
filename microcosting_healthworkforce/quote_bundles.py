@@ -236,7 +236,7 @@ def _percentage_basis(
             release.jurisdiction,
             release.employer,
             release.classification,
-        )
+        ).require_published_by(release.as_known_on)
         if (
             source.sha256 != percentage.source_sha256
             or source.retrieved_at is None

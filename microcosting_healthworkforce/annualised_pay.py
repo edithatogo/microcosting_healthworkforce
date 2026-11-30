@@ -139,7 +139,7 @@ def _source(rule: AnnualisedPayRule, day: date) -> None:
         rule.jurisdiction,
         rule.employer,
         rule.classification,
-    )
+    ).require_published_by(rule.as_known_on)
     if source.sha256 != rule.source_sha256:
         msg = "Wage comparison source hash mismatch"
         raise ValueError(msg)

@@ -91,7 +91,7 @@ class UnitQuoteRelease(QuoteModel):
                     self.jurisdiction,
                     self.employer,
                     self.classification,
-                )
+                ).require_published_by(self.as_known_on)
                 if source.sha256 != quote.source_sha256:
                     msg = "Quote source hash differs from the held edition"
                     raise ValueError(msg)

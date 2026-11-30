@@ -1617,3 +1617,13 @@ missing column roles. The workbook projection covers Years 0–4, and the defaul
 compatibility projection covers Years 0–5. Each retained its own formula and
 units. Field-level links to successor condition and assumption records remain open.
 [Installed API](../../../docs/workbook_candidate_profile.md)
+
+## Shared source publication cutoff — 30 November 2026
+
+Separately sourced quotations, costing rules and combined availability checks
+now reject a known publication after their explicit knowledge cutoff. Reviewed
+retrospective authorities also check the asserted first-known date. Unknown
+publication dates remain unknown, and the older interface without a knowledge
+cutoff does not infer one from work dates. Seven synthetic regression cases
+cover rejected and accepted dates; the affected 31-file batch passed 454 tests
+on Python 3.15.2. Source applicability and the remaining track phases remain open.

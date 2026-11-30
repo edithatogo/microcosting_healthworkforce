@@ -95,6 +95,17 @@ class SourceRecord(BaseModel):
             raise ValueError(message)
         return self
 
+    def require_published_by(self, knowledge_date: date | None) -> Self:
+        """Reject a known publication after an explicitly supplied cutoff."""
+        if (
+            knowledge_date is not None
+            and self.published_on is not None
+            and self.published_on > knowledge_date
+        ):
+            message = "Source publication postdates the release knowledge date"
+            raise ValueError(message)
+        return self
+
     def verify_bytes(self, path: Path) -> None:
         """Verify an explicitly selected local artifact without changing its status."""
         if (

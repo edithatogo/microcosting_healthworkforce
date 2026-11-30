@@ -187,7 +187,7 @@ def _admit(policy: PaidLeavePolicy, request: PaidLeaveRequest) -> None:
             policy.jurisdiction,
             policy.employer,
             policy.classification,
-        )
+        ).require_published_by(policy.as_known_on)
         if source.sha256 != policy.source_sha256:
             msg = "Paid-leave source hash differs from the held edition"
             raise ValueError(msg)

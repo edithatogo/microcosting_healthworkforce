@@ -153,17 +153,10 @@ class ConditionRelease(BaseModel):
 
     def require_publications_by(self, knowledge_date: date | None) -> None:
         """Reject a used source published after an explicit knowledge cutoff."""
-        if knowledge_date is None:
-            return
         used = {item.source_id for item in self.conditions}
-        if any(
-            source.source_id in used
-            and source.published_on is not None
-            and source.published_on > knowledge_date
-            for source in self.sources.records
-        ):
-            msg = "Source publication postdates the release knowledge date"
-            raise ValueError(msg)
+        for source in self.sources.records:
+            if source.source_id in used:
+                source.require_published_by(knowledge_date)
 
     def _validate_source(self, item: Condition) -> None:
         """Check the source at knowledge dates and the entire entitlement interval."""
@@ -193,6 +186,8 @@ class ConditionRelease(BaseModel):
                 self.jurisdiction,
                 self.employer,
                 self.classification,
+            ).require_published_by(
+                authority.known_from if authority is not None else self.as_known_at,
             )
             if source.sha256 != item.source_sha256:
                 msg = "Condition source hash mismatch"

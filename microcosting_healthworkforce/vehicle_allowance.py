@@ -96,7 +96,7 @@ def price_vehicle_travel(
             release.jurisdiction,
             release.employer,
             release.classification,
-        )
+        ).require_published_by(release.as_known_on)
         if source.sha256 != rule.source_sha256 or travel.unit != "km":
             msg = "Vehicle travel requires a matching source hash and kilometre units"
             raise ValueError(msg)

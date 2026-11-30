@@ -36,6 +36,14 @@ new field retains its original canonical pin hash. Releases using the new
 fields include them in the hash, so changing reviewed knowledge or retrospective
 authority changes the pin.
 
+The same publication check applies to separately sourced rules and quotations
+when their calculation declares a knowledge cutoff. A retrospective authority's
+source must also have been published by its asserted `known_from` date. Combined
+availability costing checks ordinary-rate sources against the quotation's cutoff,
+even if the ordinary release has no cutoff of its own. A work or effective date
+is not treated as a knowledge date. The older `CostRelease` interface has no
+knowledge cutoff, so none is inferred for it.
+
 The history is linear for one scope. Price dated work through the selected
 release and apply separate payroll evidence for legal pay-period and payment
 timing.

@@ -273,7 +273,7 @@ def _admit(
             rule.jurisdiction,
             rule.employer,
             rule.classification,
-        )
+        ).require_published_by(rule.as_known_on)
         if source.sha256 != rule.source_sha256:
             msg = "KIT source hash differs from the held edition"
             raise ValueError(msg)

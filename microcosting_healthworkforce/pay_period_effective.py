@@ -150,7 +150,7 @@ def first_full_period(
                 rule.jurisdiction,
                 rule.employer,
                 rule.classification,
-            )
+            ).require_published_by(evidence.known_from)
             if source.sha256 != rule.source_sha256:
                 msg = "Pay-period rule source hash mismatch"
                 raise ValueError(msg)
@@ -166,6 +166,8 @@ def first_full_period(
                 rule.jurisdiction,
                 rule.employer,
                 rule.classification,
+            ).require_published_by(
+                evidence.known_from if evidence is not None else None,
             )
             if source.sha256 != rule.source_sha256:
                 msg = "Pay-period rule source hash mismatch"

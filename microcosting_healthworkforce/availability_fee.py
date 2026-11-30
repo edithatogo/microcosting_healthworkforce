@@ -132,6 +132,7 @@ def price_hourly_availability(
     ):
         msg = "Ordinary release uses evidence after the allowance knowledge date"
         raise ValueError(msg)
+    ordinary_release.require_publications_by(allowance.as_known_on)
     if sum((Fraction(hours) for hours in work.groups), Fraction(0)) > Fraction(
         event.quantity,
     ):

@@ -151,7 +151,7 @@ def select_normal_hours(
         rule.jurisdiction,
         rule.employer,
         rule.classification,
-    )
+    ).require_published_by(rule.as_known_on)
     if source.sha256 != rule.source_sha256:
         msg = "History rule hash differs from the held source edition"
         raise ValueError(msg)
