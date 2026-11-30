@@ -455,11 +455,10 @@ hours separately. Scientific assumptions remain in the modernization plan.
     MIN/MAX bounds and 95% CI display labels are not new statistical intervals.
   - [x] Preserve original DSA baseline/axes and all 17 false archived diagnostics;
     do not relabel them as passing checks or force both signs onto one midpoint.
-  - [ ] Capture every old JSON parameter/formula/distribution and workbook condition/
-    assumption with a candidate v1-to-successor disposition, not silent defaults.
-    The historical sensitivity input links below cover all configured DSA and
-    PSA operations. Condition and assumption links to an accepted successor
-    release remain open.
+  - [x] Trace the original JSON parameters, formulas and distributions and the
+    workbook conditions and assumptions to candidate successor uses. Keep
+    each retained variant in its original units. Condition and assumption
+    admission to a source-backed release remains in Phase 3.
 - [~] Task: Document and qualify complete semantic incorporation.
   - [x] Reconcile semantic coverage to all 20 sheets/94 regions and record the
     original Year 0–4 versus current default Year 0–5 horizon distinction.
@@ -472,6 +471,22 @@ hours separately. Scientific assumptions remain in the modernization plan.
     audit below establishes workbook calculation units, while source instrument
     bases, historical workbook discrepancies and remaining semantic checks stay
     open.
+
+### Workbook input dispositions
+
+The installed input crosswalk binds the workbook and all three configuration
+files by SHA-256. It links the 21 primary fields across 25 state and profession
+rows, the five assumption rationales, all 29 original configuration records,
+12 model bindings, 21 DSA operations and seven PSA arguments. Source notes,
+archived and weighted inputs, fixed-header units and the two unresolved cells
+remain separately traceable. The receipt identifies the evidence a successor
+review needs for each field and preserves blank cells and absent formula caches.
+The CPython 3.15.2 wheel replay from outside the checkout resolved 69
+configuration pointers and 1,992 variant cell links. It confirmed that primary
+indexation stores 0.015 as a fraction per year and the fixed-header variant
+stores 1.5 as a percentage per year. The regression rejects a changed mapping
+between a parameter and its reviewed source column.
+[Input crosswalk and replay](../../../docs/workbook_candidate_profile.md#trace-the-inputs-into-a-successor-review)
 
 ## Phase 3: Source-backed condition registry and immutable successor bundle
 
@@ -1108,8 +1123,9 @@ following candidate lineage. Array indices are zero-based.
 | `data/dsa_scenarios.json` /0–19 | Retain all 20 configured scenarios and ten distinct parameter names, including joint perturbations. Compare archived outputs against their own baselines. |
 | `data/psa_scenarios.json` /0–2 | Retain the superannuation, productive-time and development-allowance distributions as exploratory assumptions. They require empirical qualification for scientific use. |
 
-These paths classify the legacy records as a group. Field-level successor
-links and verified units for each input remain open.
+The [input crosswalk](#workbook-input-dispositions) supplies the rows, units and
+evidence requirements for individual fields. Source admission remains subject
+to the review of the applicable instrument, scope and period.
 
 The 12 midpoint input keys at `/outputs/1/parameter_mapping` link to
 `Labour - Prices` across the five jurisdiction blocks:
