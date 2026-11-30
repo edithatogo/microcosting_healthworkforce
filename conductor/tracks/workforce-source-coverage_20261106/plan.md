@@ -673,6 +673,23 @@ national schedules. The remaining targets have source routes and identify
 which appointment, employer or contract evidence is required. Effective
 coverage still depends on the exact scope and date of the costing case.
 
+## NT professional pay table — 30 November 2026
+
+The held signed agreement supplies 24 pay points across Professional 1–3
+and Senior Professional 1–2 and five dated columns on PDF page 237. The
+re-extraction retained all 120 printed amounts. Each of the 24 entries in
+the 13 August 2026 column matched the separately retained OCPE table at the
+same pay point. The direct PDF request returned HTTP 403. The replay used
+the exact previously verified copy.
+[Signed schedule](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=237)
+· [Published comparison](https://ocpe.nt.gov.au/employment-terms-and-conditions/rates-of-pay/general-ntps-professional-stream)
+
+The conditions track qualifies ordinary-cost calculations on either side
+of the dated change for a declared Schedule 7 day-worker appointment.
+Schedule, eligibility, ordinary hours, payroll period and other components
+remain explicit inputs for additional cases.
+[Dated costing replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-professional-schedule-7-costing-replay--30-november-2026)
+
 ## Victorian workbook wage lineage — 30 November 2026
 
 The study identifies Victorian Clinical Genetics Services (VCGS) as the
