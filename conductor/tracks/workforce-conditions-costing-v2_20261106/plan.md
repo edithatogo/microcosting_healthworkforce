@@ -577,6 +577,23 @@ irradiation and any separately applicable penalties or allowances.
 [Employer scope](../workforce-source-coverage_20261106/plan.md#nt-health-professional-2-allied-health-scope--30-november-2026)
 · [Schedule 3](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=177)
 
+### Metro South Health registered nurse endpoint replay — 30 November 2026
+
+The installed CPython 3.15.2 package reproduced both endpoints of the
+employer's advertised full-time Nurse Grade 5 salary range. The declared
+scenario prices two ordinary daytime hours on 30 November at each endpoint.
+The certified agreement's clause 19.2 specifies a 38-hour weekly average;
+the scenario uses a 52-week, 26-fortnight budget. Both static and dated
+costs match an independent calculation from the fortnightly rate divided
+by 76 hours: AUD 3,365/38 and 21,581/190, respectively.
+[Agreement clause 19](https://www.qirc.qld.gov.au/sites/default/files/2025-10/2025_cb126.pdf#page=15)
+· [Employer scope and source limits](../workforce-source-coverage_20261106/plan.md#metro-south-health-registered-nurse-scope--30-november-2026)
+
+The result excludes penalties, allowances, leave and on-costs. The budget
+conversion is a calculation assumption, not the employer's annual salary
+figure or a verified payroll calendar. The advert and observed wage table
+do not establish a particular worker's rate or entitlement.
+
 ### Tasmanian Schedule 1 salary and availability replay — 30 November 2026
 
 The installed CPython 3.15.2 replay qualified 54 separate Schedule 1

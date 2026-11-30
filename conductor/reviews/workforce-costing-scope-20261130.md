@@ -10,16 +10,16 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a scoped reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 21 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 22 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 40 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 40 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 0 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 0 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 101 references support specific salary or condition cases. The 80
+The 102 references support specific salary or condition cases. The 80
 private and not-for-profit links reuse five classification groups from the
-same national schedule. The other 475 targets have a source route and
+same national schedule. The other 474 targets have a source route and
 documented appointment evidence requirements. The 1,329 previously replayed quote records remain a
 separate count of source values and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
@@ -30,6 +30,12 @@ Schedule 3 day-shift appointment. Use the applicable pay point, eligibility
 and roster for each appointment.
 [Employer position description](https://jobs.nt.gov.au/Home/DownloadAttachment/901885?rpFile=False)
 · [Exact costing replay](../tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-health-professional-2-day-shift-replay--30-november-2026)
+
+For Queensland public nursing, a Metro South Health registered nurse Grade 5
+advertisement supplies a full-time fortnightly salary range. Its endpoints
+have synthetic ordinary-hours replays. Select the actual appointment, rate,
+roster and other conditions before costing a worker.
+[Role scope and limits](../tracks/workforce-source-coverage_20261106/plan.md#metro-south-health-registered-nurse-scope--30-november-2026)
 
 ## Source routes
 

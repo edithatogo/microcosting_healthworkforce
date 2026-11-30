@@ -242,7 +242,7 @@ RX4–RZ7; author intent, employer and actual applicability remain unresolved.
     restricted, unknown, conflicted and reasoned-not-applicable dispositions.
 - [~] Task: Verify register integrity and gap reports.
   - [x] Match the 576 reviewed decisions to the original screening targets.
-    Preserve all 101 scoped references and require a reason and required
+    Preserve all 102 scoped references and require a reason and required
     evidence for every default-costing exclusion.
   - [x] Account for all 69 historical entries and 25 source-row references.
     Preserve patterns and range endpoints as recorded in the map.
@@ -667,7 +667,7 @@ releases and per-case receipts are retained privately.
 
 The [coverage review](../../reviews/workforce-costing-scope-20261130.md)
 records a source route and default-price exclusion reason for each of the
-576 jurisdiction, profession and sector combinations. One hundred and one targets
+576 jurisdiction, profession and sector combinations. One hundred and two targets
 link to a usable reference for a narrower scope. Those links include shared
 national schedules. The remaining targets have source routes and identify
 which appointment, employer or contract evidence is required. Effective
@@ -701,6 +701,26 @@ employment basis, payroll period and roster remain appointment inputs.
 [Employer position description](https://jobs.nt.gov.au/Home/DownloadAttachment/901885?rpFile=False)
 · [Schedule 11 salary table](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=237)
 · [Costing replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-health-professional-2-day-shift-replay--30-november-2026)
+
+## Metro South Health registered nurse scope — 30 November 2026
+
+The held Metro South Health role description MSTP695804 identifies a
+registered nurse at Nurse Grade 5 and advertises a full-time range of
+AUD 3,365.00–4,316.20 per fortnight. The employer's indexed nursing wage
+table associates these values with Grade 5 pay points 1 and 7, respectively.
+The 2026 award reprint lists lower rounded minimums for those points. The
+role, certified agreement and award PDFs are retained and hashed. Direct
+retrieval of the wage webpage returned HTTP 403, so the indexed table is
+corroboration rather than a held source.
+[Employer role description](https://springboard.health.qld.gov.au/jobtools/b_fileupload.proc_download?in_file_id=44381546&in_hash_key=D232B4B8FEFAD666DB3BB1777020F9CC&in_organid=15149&in_servicecode=CUSTOMSEARCH&in_sessionid=0)
+· [Employer nursing wage table](https://www.health.qld.gov.au/hrpolicies/wage-rates/nursing)
+· [2026 award reprint](https://www.qirc.qld.gov.au/sites/default/files/2026-09/nurses_midwives_010926.pdf#page=20)
+
+This is a source reference for one employer and role, not an appointment or
+an accepted default price. Verify the employee's actual pay point, current
+instrument, effective period, roster, payroll calendar and other entitlements.
+The two endpoint replays are synthetic and cover ordinary hours only.
+[Costing replay](../workforce-conditions-costing-v2_20261106/plan.md#metro-south-health-registered-nurse-endpoint-replay--30-november-2026)
 
 ## Tasmanian Schedule 1 scope — 30 November 2026
 
@@ -748,7 +768,7 @@ The `source_gaps.load_scope_review` API reconciles the original screening
 grid and the reviewed costing register by jurisdiction, profession family
 and sector. It requires one decision for every screened target, with a
 source route, reason and required applicability evidence. The released
-register passes with 576 decisions and 101 narrower references. A
+register passes with 576 decisions and 102 narrower references. A
 reference within a broad cell retains its own employer, classification
 and date requirements. The tests exercise missing or unexpected targets
 and attempts to enable a broad default price.
