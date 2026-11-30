@@ -646,10 +646,36 @@ yielded the same exact total through both costing paths.
 Fifty focused quote and CLI tests passed. The source documents, additional
 releases and per-case receipts are retained privately.
 
-The original Victorian technician appointment and grade still need
-documentary evidence. The MCRI bioinformatics row needs its applicable
-professional and administrative salary schedule and dated classification.
 The broader 576-cell jurisdiction, family and sector screen still needs
 applicability or exclusion decisions. Employer coverage, actual payroll
 periods, source-linked allowances and on-costs remain open where the
 verified salary or hourly table alone cannot establish them.
+
+## Victorian workbook wage lineage — 30 November 2026
+
+The study identifies Victorian Clinical Genetics Services (VCGS) as the
+process-mapping site. The March 2023 costing workbook for that lab uses the
+weekly amounts in `Labour costs` rows 3 and 6 from Schedule 3B, Part 1,
+pp. 247–248 of the
+Victorian public-sector managers and administrative workers agreement.
+The column for the first full pay period on or after 1 July 2022 gives
+$1,785.70 for HS5 (Grade 5 Level 1), $2,257.10 for HS7 (Grade 7) and
+$2,525.90 for HS8 (Grade 8). The technician uses HS5–HS7 and bioinformatics
+uses the HS5 and HS8 amounts, although the latter row's reference text
+also says HS5–HS7. These rates cover the agreement's specified
+managers and administrative classifications.
+[Schedule 3B](https://westernhealth.org.au/sites/default/files/2025-08/Health%20Allied-%20Managers%20and%20Admin%20Enterprise%20Agreement%202021-2025.pdf#page=248)
+
+The July 2023 draft and the March 2024 `Labour - Prices` rows 4 and 7
+retain those weekly references alongside separately entered annual
+bounds. At 52 weeks, the cited weekly amounts give $92,856.40–$117,369.20
+for the technician and $92,856.40–$131,346.80 for bioinformatics. Published
+Table S2 gives $79,624–$110,314 and $79,624–$124,098, respectively.
+[Published Table S2](https://connectsci.au/ah/article-supplement/233393/pdf/ah24126_ac/#page=5)
+
+VCGS is confirmed as the study lab. The technician's actual employing
+entity and classification still need a dated position or payroll-classification
+record tied to the study's wage input. The bioinformatics row records MCRI
+Professional and Administrative Salaries, levels 5–8. It still needs the
+employer's applicable 2022 salary table and evidence of the endpoint steps.
+The published annual bounds remain the historical model inputs.
