@@ -110,6 +110,11 @@ explicit pay period. The caller supplies a reviewed, source-linked threshold and
 salary-only multiplier, the complete eligible activity list, prior eligible hours,
 and a history boundary at the first activity. The method rejects overlapping
 activities, missing history, uncovered rule dates and source-hash mismatches.
+Prior eligible-work hours cannot exceed the actual elapsed time between the
+period start and history boundary; the comparison uses UTC elapsed time across
+daylight-saving transitions. This check cannot establish that the supplied work
+occurred or was eligible. Rules that credit extra or unworked hours require a
+separately qualified method rather than an inferred adjustment here.
 It applies the multiplier increment to salary only; other components are unchanged.
 The salary rate uses the release's declared payroll salary divisor when present,
 as in the ordinary-time ledger. The reviewed overtime rule must substantiate that
@@ -118,6 +123,9 @@ Results use `cumulative_salary_overtime_v2` when the release contains a payroll
 salary divisor. Releases without one retain the existing v1 method and arithmetic.
 The earlier v1 code used paid hours for the premium even when a divisor was
 present; retain its original source revision for historical replay.
+Earlier revisions also allowed prior history exceeding elapsed time. Preserve
+their original inputs and software revision for replay; review the actual
+history and the selected method before creating a successor request.
 Totals retain each segment's conditions, rule ID, citation and source hash.
 
 This is a narrowly defined arithmetic method, not an award interpreter. It does

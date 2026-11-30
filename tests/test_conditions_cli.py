@@ -248,3 +248,20 @@ def test_roster_cli_prices_reviewed_overtime(tmp_path: Path, *, as_array: bool) 
             ],
         )
     assert_that(not rejected_output.exists())
+
+    impossible = roster.period.model_copy(update={"prior_hours": Decimal(60)})
+    roster_path.write_text(
+        roster.model_copy(update={"period": impossible}).model_dump_json(),
+    )
+    with pytest.raises(ValueError, match="history exceeds elapsed"):
+        main(
+            [
+                "--release",
+                str(release_path),
+                "--roster",
+                str(roster_path),
+                "--output",
+                str(rejected_output),
+            ],
+        )
+    assert_that(not rejected_output.exists())

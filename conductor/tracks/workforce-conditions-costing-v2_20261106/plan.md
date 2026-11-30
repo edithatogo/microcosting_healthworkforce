@@ -685,6 +685,14 @@ slightly from an independently projected total under finite precision.
 
 ## Phase 5: Effective-dated activity/roster dynamic costing
 
+The single-worker overtime period rejects prior eligible-work hours greater
+than elapsed time before the supplied history boundary. The exact comparison
+uses UTC elapsed time through daylight-saving changes. This guard also applies
+to tiered and session overtime; it does not verify that work occurred or was
+eligible, or model extra credited or guaranteed hours. Earlier revisions could
+accept impossible histories: retain the original software for historical replay
+and review the history before preparing a successor request.
+
 The flat-hourly rate contract now requires an explicit IANA source timezone.
 Previously an omitted timezone defaulted to UTC: a synthetic Brisbane source
 could then price work after its local verification horizon. The focused

@@ -40,7 +40,7 @@ def release() -> ConditionRelease:
 def period() -> PayPeriod:
     """Return a synthetic period with prior hours."""
     return PayPeriod(
-        starts_at=datetime(2026, 6, 1, tzinfo=UTC),
+        starts_at=datetime(2026, 5, 31, tzinfo=UTC),
         ends_at=datetime(2026, 6, 8, tzinfo=UTC),
         prior_hours=Decimal(39),
         history_through=datetime(2026, 6, 2, 9, tzinfo=UTC),
@@ -203,6 +203,49 @@ def test_pay_period_start_requires_zero_prior_hours() -> None:
     with pytest.raises(ValueError, match="Prior hours must be zero"):
         PayPeriod.model_validate(fields)
     PayPeriod.model_validate(fields | {"prior_hours": Decimal(0)})
+
+
+def test_prior_work_history_cannot_exceed_elapsed_time() -> None:
+    """A single worker cannot accumulate two work hours in one elapsed hour."""
+    start = datetime(2026, 6, 1, tzinfo=UTC)
+    fields = {
+        "starts_at": start,
+        "ends_at": start + timedelta(days=7),
+        "history_through": start + timedelta(hours=1),
+        "history_complete": True,
+    }
+    PayPeriod.model_validate(fields | {"prior_hours": Decimal(1)})
+    with pytest.raises(ValueError, match="history exceeds elapsed"):
+        PayPeriod.model_validate(fields | {"prior_hours": Decimal(2)})
+    with localcontext() as context:
+        context.prec = 2
+        with pytest.raises(ValueError, match="history exceeds elapsed"):
+            PayPeriod.model_validate(fields | {"prior_hours": Decimal("1.0000000001")})
+
+
+def test_prior_work_history_uses_elapsed_time_across_sydney_dst() -> None:
+    """The spring transition contains one actual hour, not two wall hours."""
+    zone = ZoneInfo("Australia/Sydney")
+    start = datetime(2026, 10, 4, 1, 30, tzinfo=zone)
+    history = datetime(2026, 10, 4, 3, 30, tzinfo=zone)
+    fields = {
+        "starts_at": start,
+        "ends_at": datetime(2026, 10, 5, tzinfo=zone),
+        "history_through": history,
+        "history_complete": True,
+    }
+    PayPeriod.model_validate(fields | {"prior_hours": Decimal(1)})
+    with pytest.raises(ValueError, match="history exceeds elapsed"):
+        PayPeriod.model_validate(fields | {"prior_hours": Decimal(2)})
+
+    autumn = fields | {
+        "starts_at": datetime(2026, 4, 5, 1, 30, tzinfo=zone),
+        "history_through": datetime(2026, 4, 5, 3, 30, tzinfo=zone),
+        "ends_at": datetime(2026, 4, 6, tzinfo=zone),
+    }
+    PayPeriod.model_validate(autumn | {"prior_hours": Decimal(3)})
+    with pytest.raises(ValueError, match="history exceeds elapsed"):
+        PayPeriod.model_validate(autumn | {"prior_hours": Decimal("3.1")})
 
 
 def test_incomplete_history_and_overlapping_shifts_are_rejected() -> None:
