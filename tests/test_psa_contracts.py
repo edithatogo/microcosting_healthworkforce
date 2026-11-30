@@ -4,6 +4,7 @@
 import argparse
 import json
 from hashlib import sha256
+from stat import S_IMODE, S_IRUSR, S_IWUSR
 from typing import Any, cast
 from unittest.mock import patch
 lazy from pathlib import Path
@@ -68,6 +69,7 @@ def execute(entrypoint: str, inputs: dict[str, Any], folder: Path) -> pl.DataFra
         output_dir=str(folder),
         psa_iterations=inputs["iterations"],
         seed=inputs["seed"],
+        record_psa_draws=inputs.get("record_psa_draws", False),
     )
     runner = WorkforceRun(args)
     runner.frame = inputs["frame"]
@@ -117,6 +119,13 @@ def test_invalid_scenario_fails_before_output(
     with pytest.raises(ValueError, match=r"unmapped|validation error"):
         execute(entrypoint, simulation, tmp_path)
     assert_that(not (tmp_path / "psa_results.csv").exists())
+    if entrypoint == "runner":
+        failure = json.loads((tmp_path / "psa_failure.json").read_text())
+        assert_that(failure["status"] == "failed")
+        assert_that(
+            failure["sha256"]["scenario_file"]
+            == sha256((tmp_path / "scenarios.json").read_bytes()).hexdigest(),
+        )
 
 
 @pytest.mark.parametrize("entrypoint", ["api", "runner"])
@@ -224,12 +233,34 @@ def test_gamma_applies_common_draws_to_api_and_runner(
         "shape": 2.5,
         "scale": 0.1,
     }
+    simulation["record_psa_draws"] = True
     api = execute("api", simulation, tmp_path)
     runner = execute("runner", simulation, tmp_path)
     draws = default_rng(simulation["seed"]).gamma(2.5, 0.1, 3)
     expected = [150.0 * (1.0 + float(draw)) for draw in draws]
     assert_that(api.equals(runner))
     assert_that(api["mean_cost"].to_list() == pytest.approx(expected))
+    receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
+    archive = tmp_path / receipt["draws_file"]
+    data = archive.read_bytes()
+    assert_that(receipt["sha256"]["draws_jsonl"] == sha256(data).hexdigest())
+    assert_that(S_IMODE(archive.stat().st_mode) == (S_IRUSR | S_IWUSR))
+    records = [json.loads(line) for line in data.splitlines()]
+    assert_that(
+        records
+        == [
+            {"iteration": i, "values_by_column": {"rate": float(draw)}}
+            for i, draw in enumerate(draws, start=1)
+        ],
+    )
+    original_manifest = (tmp_path / "psa_provenance.json").read_bytes()
+    original_costs = (tmp_path / "psa_results.csv").read_bytes()
+    simulation["scenarios"][0]["parameter_to_vary"] = "unmapped"
+    with pytest.raises(ValueError, match="unmapped"):
+        execute("runner", simulation, tmp_path)
+    assert_that((tmp_path / "psa_provenance.json").read_bytes() == original_manifest)
+    assert_that((tmp_path / "psa_results.csv").read_bytes() == original_costs)
+    assert_that(archive.read_bytes() == data)
 
 
 @pytest.mark.parametrize(

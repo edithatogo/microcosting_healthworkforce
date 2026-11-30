@@ -181,6 +181,13 @@ recalculated workbook's source bytes, the prepared table, formula definitions,
 scenario file and results. Keep the provenance file with the corresponding
 private inputs and use the recorded package versions when comparing runs.
 
+Use `--run-psa --record-psa-draws` to save the sampled input values by iteration
+and target column. The local JSONL archive is owner-readable and writable,
+and its filename and SHA-256 are recorded in the successful run's provenance.
+If generation fails, `psa_failure.json` records the error type and available
+input fingerprints. The previous successful results and draw archive remain
+available.
+
 An explicit `gamma` scenario declares positive finite `shape` and `scale` values
 for an absolute parameter draw. The caller supplies the fitted values and their
 provenance. The published workforce analysis describes gamma fitting and

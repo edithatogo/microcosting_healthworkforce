@@ -30,8 +30,8 @@ def test_workforce_runner_reports_exploratory_psa(
     def synthetic_psa(*_args: object, **_kwargs: object) -> pl.DataFrame:
         return pl.DataFrame({"iteration": [1], "mean_cost": [100.0]})
 
-    def skip_plot(*_args: object) -> None:
-        return None
+    def skip_plot(_data: object, dest: Path) -> None:
+        (dest / "psa_histogram.png").touch()
 
     monkeypatch.setattr(
         "microcosting_healthworkforce.workbook_run.run_psa_analysis",
