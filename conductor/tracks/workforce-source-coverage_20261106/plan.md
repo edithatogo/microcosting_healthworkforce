@@ -497,8 +497,8 @@ The recovered 125-page official-download copy and published tables support one
 narrow public-sector reference for AHP2 and AHP3 exemplary-practice annual
 allowances on 13 August 2026. The source copy is hash-pinned and remains private;
 the public review records the source, page locations, scope, and a synthetic
-replay. The [coverage register](../../reviews/workforce-costing-scope-20261130.csv)
-now has 113 narrower references among 576 decisions. Default costing remains
+replay. At this checkpoint, the [coverage register](../../reviews/workforce-costing-scope-20261130.csv)
+had 113 narrower references among 576 decisions. Default costing remains
 excluded. Appointment, entitlement, later variation and payroll conversion
 evidence are still required for a real case.
 
@@ -817,14 +817,29 @@ identified study appointment. The original technician's employer and grade
 remain open, as do the bioinformatics salary table and endpoint steps. The
 captured source bytes and hashes are retained privately.
 
+## Victorian wage cross-check — 1 December 2026
+
+Two 2022 MCRI advertisements for project-officer and finance-analyst roles
+list AUD 79,624 as the lower annual salary, matching the
+published model's lower Victorian technician and bioinformatics bound.
+The [scope review](../../reviews/workforce-costing-scope-20261130.md) records
+their different ranges, source links and limits. Neither identifies the study's
+appointment or classification step. A separate 2021 VCGS bioinformatics
+advertisement and its position description support a Level 8–9 senior-role
+comparator, not the study's 2022 Level 5–8 schedule. Captured public source
+copies and fingerprints remain private. The register now records 114 scoped
+references across 576 decisions, with all broad defaults still excluded.
+The full 2022 schedule, upper endpoint and technician employer/grade remain open.
+
 ## ACT classification candidates — 30 November 2026
 
 The [ACT source review](../../reviews/act-public-sector-source-batch-20261106.md#selected-salary-table-candidates--30-november-2026)
 records eight specific salary-table rows across nursing, medical, dental,
 assistant, operational, administrative, research and ambulance roles. Five
 held editions and the eight rows were checked against their hashes and pages.
-The linked scope register now has 112 narrower references among 576 decisions;
-464 cells retain routes without a scoped reference. Every broad cell remains
+At the 30 November checkpoint, the linked scope register had 112 narrower
+references among 576 decisions; 464 cells retained routes without a scoped
+reference. Every broad cell remains
 excluded from default costing. Review the actual employer and appointment,
 pay period, current instrument chain and conditions before accepting a price.
 The historical Victorian technician and bioinformatics gaps remain unresolved.

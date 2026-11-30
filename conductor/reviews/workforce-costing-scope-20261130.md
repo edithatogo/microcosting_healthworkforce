@@ -10,17 +10,17 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a scoped reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 30 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 31 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 40 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 41 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 1 | Identify the appointing university, hospital or institute and the staff stream. |
+| Research and academic | 96 | 2 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 0 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 112 references support specific salary or condition cases. Eighty private
+The 114 references support specific salary or condition cases. Eighty private
 and not-for-profit links reuse five classification groups from the same national
-schedule. The two Victorian references below are advertised role comparators,
-not accepted employment costs. The other 464 targets have
+schedule. The Victorian advertisements below are role comparators, not accepted
+employment costs. The other 462 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -51,6 +51,24 @@ or the workbook's professional-and-administrative Level 5–8 amounts.
 · [Position description](https://static.ethicaljobs.com.au/media/1655878914_BAKAF_.pdf)
 · [Research-assistant advertisement](https://www.ethicaljobs.com.au/members/mcrijobs/research-assistant-bioinformatics)
 · [Position description](https://static.ethicaljobs.com.au/media/1658296243_owhvZ_.pdf)
+
+Two other MCRI advertisements show the published model's AUD 79,624 lower
+annual amount in 2022: a part-time project officer range of 79,624–86,181
+pro rata and a full-time finance analyst range of 79,624–91,460, both plus
+super. Neither advertisement establishes the study's appointment or the
+applicable classification step. The finance position-description link returned
+404, and the project-officer advertisement does not provide a grade. Matching
+an amount does not prove that either advertisement was the workbook's source.
+[Project officer, 30 September 2022](https://www.ethicaljobs.com.au/members/mcrijobs/project-officer-7)
+· [Finance analyst, 25 August 2022](https://www.ethicaljobs.com.au/members/mcrijobs/finance-analyst)
+
+A separate 23 June 2021 VCGS software engineer or bioinformatician
+advertisement gives AUD 112,982–131,815 per annum plus super; its attached
+position description names Professional and Administrative Levels 8–9.
+This earlier senior-role comparator does not supply the 2022 Level 5–8
+salary schedule or either endpoint step for the study.
+[Advertisement](https://www.ethicaljobs.com.au/members/MurdochVCGS/software-engineer-bioinformatician)
+· [Position description](https://static.ethicaljobs.com.au/media/1624405276_2j6YL_.pdf)
 
 VCGS advertised a full-time laboratory-technician role on 27 June 2022 at
 AUD 61,845–72,921 per year plus super. Its linked position description names
