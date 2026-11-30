@@ -1,6 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Candidate profile covers source cells without admitting conditions."""
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -15,11 +16,24 @@ def test_candidate_profile_reconciles_original_workbook() -> None:
     """Every populated cell is assigned, including unresolved sections."""
     catalog = read_workbook_catalog(Path("data/Labour Model - v3, 20240328.xlsx"))
     profile = load_candidate_profile()
-    extraction = extract_tables(catalog, profile.table_definitions(catalog.sha256))
+    reconciled = profile.reconcile(catalog)
+    extraction = reconciled.extraction
     expected_sections = 267
     expected_cells = 27929
+    expected_regions = 94
     assert_that(len(extraction.tables) == expected_sections)
     assert_that(sum(len(table.cells) for table in extraction.tables) == expected_cells)
+    assert_that(len(reconciled.regions) == expected_regions)
+    assert_that(
+        [(region.sheet, region.area) for region in reconciled.regions]
+        == [(sheet.name, area) for sheet in catalog.sheets for area in sheet.regions],
+    )
+    assert_that(
+        sorted(
+            table_id for region in reconciled.regions for table_id in region.table_ids
+        )
+        == sorted(table.definition.table_id for table in extraction.tables),
+    )
     assert_that(extraction.unassigned == ())
     assert_that(extraction.empty_sheets == ("Labour - BY (%)",))
     assert_that(
@@ -28,12 +42,43 @@ def test_candidate_profile_reconciles_original_workbook() -> None:
             for table in extraction.tables
         ),
     )
+    assert_that(
+        {
+            (table.definition.sheet, cell.coordinate)
+            for table in extraction.tables
+            for cell in table.cells
+            if cell.role == "unresolved_historical_value"
+        }
+        == {("Labour - Prices (DSA)", "AK39"), ("PSA - Validation", "A2")},
+    )
     for table in extraction.tables:
         for cell in table.cells:
             if cell.source.row not in table.definition.header_rows:
                 assert_that(cell.role is not None and cell.column_name is not None)
             if cell.unit and isinstance(cell.source.value, str):
                 assert_that(cell.source.excel_type == "f")
+
+    wrong_empty_sheets = profile.model_copy(update={"empty_sheets": []})
+    with pytest.raises(ValueError, match="cell or empty-sheet dispositions"):
+        wrong_empty_sheets.reconcile(catalog)
+
+    missing_region = replace(catalog.sheets[0], regions=catalog.sheets[0].regions[1:])
+    changed_topology = replace(catalog, sheets=(missing_region, *catalog.sheets[1:]))
+    with pytest.raises(ValueError, match="one physical region"):
+        profile.reconcile(changed_topology)
+
+    original = catalog.sheets[0]
+    extra_region = replace(original, regions=(*original.regions, "A500:A500"))
+    changed_topology = replace(catalog, sheets=(extra_region, *catalog.sheets[1:]))
+    with pytest.raises(ValueError, match="Every physical region"):
+        profile.reconcile(changed_topology)
+
+    unspecified = profile.definitions[0].model_copy(update={"columns": []})
+    changed_profile = profile.model_copy(
+        update={"definitions": [unspecified, *profile.definitions[1:]]},
+    )
+    with pytest.raises(ValueError, match="Missing column disposition"):
+        changed_profile.reconcile(catalog)
 
 
 def test_candidate_profile_does_not_apply_to_other_source() -> None:

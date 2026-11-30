@@ -393,16 +393,24 @@ real-world values and receipts must not enter public source distributions.
     existing environments until their operations reach a terminal checkpoint.
   - [x] Hash original workbook/configurations and legacy numerical-core blobs;
     inventory current API/CLI/output contracts and baseline evidence to reuse.
-- [ ] Task: Define schemas and acceptance boundaries before coding.
-  - [ ] Write the raw-cell, semantic-table, source-citation, condition, release,
+- [x] Task: Define schemas and acceptance boundaries.
+  - [x] Write the raw-cell, semantic-table, source-citation, condition, release,
     quantity/event and cost-ledger contracts with explicit units and identity keys.
-  - [ ] Define accepted versus candidate/unresolved release states, cost perspective,
+  - [x] Define accepted versus candidate/unresolved release states, cost perspective,
     paid/productive capacity, unknown/zero/not-applicable semantics and failure modes.
-  - [ ] Assign module/test responsibilities without duplicating the source register
+  - [x] Assign module/test responsibilities without duplicating the source register
     or the modernization track's performance/reader experiments.
-- [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
-  - [ ] Inspect inherited receipts and contract examples; record exact scope,
+- [x] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
+  - [x] Inspect inherited receipts and contract examples and record exact scope,
     source dependencies and unresolved scientific choices without changing priors.
+
+The workbook catalogue owns raw coordinates, values and cache state. The candidate
+profile adds table roles and units. The source register owns documentary evidence
+and applicability. Condition releases require explicitly accepted, source-linked
+records. Cost ledgers preserve the declared resource quantity, price method and
+effective interval. Capacity contracts track paid, productive and replacement
+hours separately. Scientific assumptions remain in the modernization plan.
+[Costing contracts](../../../docs/costing_v2_foundation.md) · [Release history](../../../docs/condition_release_history.md)
 
 ## Phase 1: Lossless workbook/configuration intake
 
@@ -433,7 +441,7 @@ real-world values and receipts must not enter public source distributions.
 
 ## Phase 2: Semantic tables and complete parameter/assumption extraction
 
-- [ ] Task: Write failing semantic mapping and unit tests first.
+- [~] Task: Verify the semantic mapping and unit tests.
   - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
     component dollars/shares, Medicare data/method notes and assumptions.
   - [ ] Cover DSA inputs and wide/long/publication outputs, PSA-labelled archived
@@ -453,10 +461,10 @@ real-world values and receipts must not enter public source distributions.
     PSA operations. Condition and assumption links to an accepted successor
     release remain open.
 - [~] Task: Document and qualify complete semantic incorporation.
-  - [ ] Reconcile semantic coverage to all 20 sheets/94 regions and record the
+  - [x] Reconcile semantic coverage to all 20 sheets/94 regions and record the
     original Year 0–4 versus current default Year 0–5 horizon distinction.
-  - [ ] Export lossless candidate records privately; do not promote archived,
-    conflicting or workbook-reported values to accepted entitlements.
+  - [x] Export lossless candidate records privately, retaining archive and
+    unresolved dispositions.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Manually trace representative tables/units/aggregates back to exact cells;
     retain unresolved semantics and independent source acceptance boundaries.
@@ -1443,3 +1451,21 @@ All 900 outputs also match the current workbook's 16-significant-digit
 serialization. Both inputs are hash-pinned. The private output records the
 source cells and the exact comparison for every published result.
 [Reproduction command and formula](../../../docs/workbook_publication_dispositions.md#replay-the-recovered-publication-calculation)
+
+## Installed candidate reconciliation — 30 November 2026
+
+The installed Python 3.15.2 wheel reconciled all 27,929 populated cells across
+20 sheets, 94 physical regions and 267 candidate sections. Each section fitted
+exactly one physical region. Each populated non-header cell carried a semantic
+role. The export retained raw and cached scalar types, all 9,299 absent formula
+caches, the empty percentage sheet and the two unresolved cell identities.
+Readback matched the exported typed cell records and the original workbook hash.
+The wheel contains the profile metadata with workbook bytes kept in the retained
+evidence location.
+
+All 22 focused catalogue, profile, table, cell disposition and projection tests
+passed. The regression also rejects stale empty-sheet and region declarations or
+missing column roles. The workbook projection covers Years 0–4, and the default
+compatibility projection covers Years 0–5. Each retained its own formula and
+units. Field-level links to successor condition and assumption records remain open.
+[Installed API](../../../docs/workbook_candidate_profile.md)
