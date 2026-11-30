@@ -1188,7 +1188,9 @@ first-full-pay-period trigger for each 2023–2025 increase. The existing
 payroll calendar. The 2022 date belongs in a separate retrospective salary
 event with entitlement and known-at dates. Keep both separate from the cash
 settlement date. An accepted release still needs Schedule 3 pay-point
-lineage, appointment scope and the payroll calendar. The [held-source batch](../../reviews/nt-tas-held-source-batch-20261107.md)
+lineage, appointment scope and the payroll calendar. The [source review](../workforce-source-coverage_20261106/plan.md#nt-nursing-pay-date-discrepancy)
+records the different dates in the annual table and its broader salary-date
+undertaking; neither is silently selected as the payroll date. The [held-source batch](../../reviews/nt-tas-held-source-batch-20261107.md)
 records custody of the agreement.
 
 The resolved period now exposes the payroll-local effective date for dated
