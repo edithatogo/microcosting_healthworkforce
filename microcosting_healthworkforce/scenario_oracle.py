@@ -9,13 +9,13 @@ import openpyxl
 import polars as pl
 
 from microcosting_healthworkforce import config as workbook_config
+from microcosting_healthworkforce.contracts import DSAScenario, dsa_changes
 from microcosting_healthworkforce.libreoffice import recalculate
-from microcosting_healthworkforce.numeric import row_filter
 
 
 def compare_scenarios(
     source: Path,
-    scenarios: list[tuple[str, pl.DataFrame, dict[str, Any], dict[str, str]]],
+    scenarios: list[tuple[str, pl.DataFrame, DSAScenario, dict[str, str]]],
     baseline: dict[tuple[str, str], dict[str, Any]],
 ) -> pl.DataFrame:
     """Recalculate original workbook copies and compare every state-role cost."""
@@ -29,11 +29,8 @@ def compare_scenarios(
             book = openpyxl.load_workbook(source)
             sheet = book["Labour - Prices"]
             headers = {f"Grade(s)_{sheet.cell(3, c).value}": c for c in range(10, 22)}
-            for param, variation in zip(
-                config.get("parameters_to_vary", [config.get("parameter_to_vary")]),
-                config.get("variations", [config.get("variation")]),
-                strict=True,
-            ):
+            filters = config.get("row_filter") or {}
+            for param, variation in dsa_changes(config):
                 column = headers[mapping[param]]
                 for row in range(4, 33):
                     keys = {
@@ -41,8 +38,7 @@ def compare_scenarios(
                         "Personnel type": sheet.cell(row, 2).value,
                     }
                     if not all(keys.values()) or any(
-                        keys[k] != v
-                        for k, v in row_filter(config.get("row_filter")).items()
+                        keys[k] != v for k, v in filters.items()
                     ):
                         continue
                     cell = sheet.cell(row, column)

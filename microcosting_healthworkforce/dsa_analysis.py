@@ -5,104 +5,99 @@
 import json
 import logging
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 lazy from collections.abc import Callable
 
 import polars as pl
 
-from microcosting_healthworkforce.contracts import parameter_mapping
+from microcosting_healthworkforce.contracts import (
+    DSAScenario,
+    dsa_changes,
+    parameter_mapping,
+    validate_dsa_scenarios,
+)
 from microcosting_healthworkforce.numeric import numeric
-from microcosting_healthworkforce.numeric import row_filter as validate_row_filter
 
 logger = logging.getLogger(__name__)
 
 
-def load_dsa_scenarios(file_path: str) -> list[dict[str, Any]]:
+def load_dsa_scenarios(file_path: str) -> list[DSAScenario]:
     """Load the DSA scenario definitions from a specified JSON file."""
     try:
         with Path(file_path).open() as f:
             scenarios = json.load(f)
-        return cast("list[dict[str, Any]]", scenarios)
     except FileNotFoundError as error:
         message = f"DSA scenarios file not found at: {file_path}"
         raise FileNotFoundError(message) from error
     except json.JSONDecodeError as error:
         message = f"Invalid JSON format in DSA scenarios file: {file_path}"
         raise ValueError(message) from error
+    return validate_dsa_scenarios(scenarios)
+
+
+def apply_dsa_scenario(
+    data: pl.DataFrame,
+    mapping: dict[str, str],
+    scenario: DSAScenario,
+) -> pl.DataFrame:
+    """Apply perturbations to the selected rows of the raw workforce inputs."""
+    name = scenario["name"]
+    filters = scenario.get("row_filter") or {}
+    unknown_filters = sorted(set(filters).difference(data.columns))
+    if unknown_filters:
+        message = f"DSA scenario {name!r} filters unknown columns: {unknown_filters}"
+        raise ValueError(message)
+    mask = pl.lit(value=True)
+    for key, value in filters.items():
+        mask = mask & (pl.col(key) == value)
+    schema = data.schema
+    varied_columns: set[str] = set()
+    for parameter, variation in dsa_changes(scenario):
+        column = mapping.get(parameter)
+        if column is None:
+            message = f"DSA scenario {name!r} has unknown parameter {parameter!r}"
+            raise ValueError(message)
+        if column not in schema or not schema[column].is_numeric():
+            message = f"DSA parameter {parameter!r} requires numeric column {column!r}"
+            raise ValueError(message)
+        if column in varied_columns:
+            message = f"DSA scenario {name!r} varies column {column!r} twice"
+            raise ValueError(message)
+        varied_columns.add(column)
+        old = pl.col(column)
+        value = variation["value"]
+        changed = (
+            old * (1 + value) if variation["type"] == "percentage" else old + value
+        )
+        data = data.with_columns(
+            pl.when(mask).then(changed).otherwise(old).alias(column),
+        )
+    return data
 
 
 def run_dsa_analysis(
     base_case_df: pl.DataFrame,
     formulas_data: dict[str, Any],
     calculation_pipeline: Callable[[pl.DataFrame, dict[str, Any]], pl.DataFrame],
-    scenarios: list[dict[str, Any]],
+    scenarios: object,
 ) -> dict[str, pl.DataFrame]:
     """Run a series of Deterministic Sensitivity Analysis scenarios."""
     dsa_results: dict[str, pl.DataFrame] = {}
 
     param_to_col_map = parameter_mapping(formulas_data)
-
-    for scenario in scenarios:
+    derived = [
+        output["name"] + "_Y0"
+        for output in formulas_data.get("outputs", [])
+        if "name" in output
+    ]
+    for scenario in validate_dsa_scenarios(scenarios):
         scenario_name = scenario["name"]
-        if scenario_name in dsa_results:
-            message = f"Duplicate DSA scenario name: {scenario_name!r}"
-            raise ValueError(message)
-        params_to_vary = scenario.get(
-            "parameters_to_vary",
-            [scenario["parameter_to_vary"]] if "parameter_to_vary" in scenario else [],
-        )
-        variations = scenario.get(
-            "variations",
-            [scenario["variation"]] if "variation" in scenario else [],
-        )
-        if len(params_to_vary) != len(variations):
-            message = f"Scenario {scenario_name!r} needs one variation per parameter"
-            raise ValueError(message)
-        row_filter = validate_row_filter(scenario.get("row_filter"))
         logger.info("Running scenario: %s", scenario_name)
-
-        scenario_df = base_case_df.clone()
-
-        for param_to_vary, variation in zip(params_to_vary, variations, strict=True):
-            if param_to_vary not in param_to_col_map:
-                logger.warning(
-                    "Param '%s' not in formula mapping. Skipping.",
-                    param_to_vary,
-                )
-                continue
-
-            column_to_vary = param_to_col_map[param_to_vary]
-
-            mask = pl.lit(value=True)
-            for key, value in row_filter.items():
-                mask = mask & (pl.col(key) == value)
-            if variation["type"] == "percentage":
-                expr = pl.col(column_to_vary) * (1 + variation["value"])
-            elif variation["type"] == "absolute":
-                expr = pl.col(column_to_vary) + variation["value"]
-            else:
-                logger.warning(
-                    "Unknown variation type %r. Skipping.",
-                    variation["type"],
-                )
-                continue
-            scenario_df = scenario_df.with_columns(
-                pl.when(mask)
-                .then(expr)
-                .otherwise(pl.col(column_to_vary))
-                .alias(column_to_vary),
-            )
-
-        derived = [
-            output["name"] + "_Y0"
-            for output in formulas_data.get("outputs", [])
-            if "name" in output
-        ]
-        scenario_results = calculation_pipeline(
+        scenario_df = apply_dsa_scenario(base_case_df, param_to_col_map, scenario)
+        dsa_results[scenario_name] = calculation_pipeline(
             scenario_df.drop(derived, strict=False),
             formulas_data,
         )
-        dsa_results[scenario_name] = scenario_results
 
     return dsa_results
 

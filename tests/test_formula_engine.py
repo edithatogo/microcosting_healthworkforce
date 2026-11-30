@@ -21,8 +21,17 @@ from tests.checks import assert_that
 def test_load_formulas_success() -> None:
     """Test successful loading of a valid formula file."""
     mock_content = {
-        "formulas": [{"id": "test_formula", "expression": "a + b"}],
-        "outputs": [{"name": "test_output", "calculation_method": "formula"}],
+        "formulas": [
+            {"id": "test_formula", "expression": "a + b", "parameters": ["a", "b"]},
+        ],
+        "outputs": [
+            {
+                "name": "test_output",
+                "calculation_method": "formula",
+                "uses_formula": "test_formula",
+                "parameter_mapping": {"a": "col_a", "b": "col_b"},
+            },
+        ],
     }
     mock_json = json.dumps(mock_content)
     with patch("pathlib.Path.open", mock_open(read_data=mock_json)) as mock_file:
@@ -59,6 +68,40 @@ def test_load_formulas_missing_keys(bad_content: dict[str, Any]) -> None:
     with (
         patch("pathlib.Path.open", mock_open(read_data=mock_json)),
         pytest.raises(ValueError, match="missing required keys"),
+    ):
+        load_formulas("dummy/path.json")
+
+
+@pytest.mark.parametrize(
+    ("definition", "message"),
+    [
+        (
+            {"id": "f", "expression": "abs(a)", "parameters": ["a"]},
+            "Unsupported workforce formula expression",
+        ),
+        (
+            {"id": "f", "expression": "1e400", "parameters": []},
+            "Unsupported workforce formula expression",
+        ),
+        (
+            {"id": "f", "expression": "g", "parameters": ["g"], "dependencies": ["g"]},
+            "unknown dependency",
+        ),
+        (
+            {"id": "f", "expression": "f", "parameters": ["f"], "dependencies": ["f"]},
+            "Cyclic formula dependency",
+        ),
+    ],
+)
+def test_load_formulas_rejects_invalid_definitions(
+    definition: dict[str, object],
+    message: str,
+) -> None:
+    """Check all declared definitions, including ones unused by current outputs."""
+    mock_json = json.dumps({"formulas": [definition], "outputs": []})
+    with (
+        patch("pathlib.Path.open", mock_open(read_data=mock_json)),
+        pytest.raises(ValueError, match=message),
     ):
         load_formulas("dummy/path.json")
 
@@ -134,6 +177,26 @@ def test_apply_formulas_e2e(
         expected_formula_result,
         check_names=False,
     )
+
+
+def test_apply_formulas_rejects_duplicate_definition(
+    sample_data_frame: DataFrame,
+    sample_formulas: dict[str, Any],
+) -> None:
+    """Reject a duplicate ID that would overwrite a distinct calculation."""
+    sample_formulas["formulas"].append(sample_formulas["formulas"][0])
+    with pytest.raises(ValueError, match="Duplicate formula ID"):
+        apply_formulas(sample_data_frame, sample_formulas)
+
+
+def test_apply_formulas_requires_transitive_mapping(
+    sample_data_frame: DataFrame,
+    sample_formulas: dict[str, Any],
+) -> None:
+    """Require an input binding through dependencies at the calculation boundary."""
+    del sample_formulas["outputs"][0]["parameter_mapping"]["col_a"]
+    with pytest.raises(ValueError, match=r"missing parameter mapping.*col_a"):
+        apply_formulas(sample_data_frame, sample_formulas)
 
 
 def test_apply_formulas_productive_time_warning(
