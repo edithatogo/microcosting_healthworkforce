@@ -28,6 +28,11 @@ def _setup_arg_parser() -> argparse.ArgumentParser:
         help="Run the Probabilistic Sensitivity Analysis (PSA).",
     )
     parser.add_argument(
+        "--record-psa-draws",
+        action="store_true",
+        help="With --run-psa, save a private JSONL record of the sampled values.",
+    )
+    parser.add_argument(
         "--psa-iterations",
         type=int,
         default=1000,

@@ -4,7 +4,8 @@
 import json
 import logging
 import tempfile
-from hashlib import sha256
+from contextlib import ExitStack
+from hashlib import file_digest, sha256
 from importlib.metadata import version
 from io import BytesIO
 from pathlib import Path
@@ -18,6 +19,8 @@ import pandera.polars as pa
 import polars as pl
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Mapping
+
     from pandera.api.polars.types import PolarsData
 
     from microcosting_healthworkforce.contracts import DSAScenario, FormulaDocument
@@ -318,31 +321,11 @@ class WorkforceRun:
         plot_dsa(table, self.dest)
 
     def run_psa(self) -> None:
-        """Retain the seeded distributions and positive-iteration contract."""
-        spec = SimulationSpec(iterations=self.args.psa_iterations, seed=self.args.seed)
-        scenario_bytes = Path(config.PSA_SCENARIOS_FILE_PATH).read_bytes()
-        scenarios = json.loads(scenario_bytes)
-        prepared = BytesIO()
-        self.frame.serialize(prepared)
-        formulas = json.dumps(self.formulas, sort_keys=True).encode("utf-8")
-        simulations = run_psa_analysis(
-            self.frame,
-            dict(self.formulas),
-            apply_formulas,
-            scenarios,
-            spec.iterations,
-            seed=spec.seed,
-        )
-        psa = PSA_SCHEMA.validate(simulations)
-        report_psa_results(psa)
-        results = self.dest / "psa_results.csv"
-        psa.write_csv(results)
-        plot_psa(psa, self.dest)
-        receipt = {
+        """Stage successful output and retain diagnostic receipts for failures."""
+        hashes: dict[str, str | None] = {"workbook": self.workbook_sha256}
+        receipt: dict[str, object] = {
             "schema_version": 1,
             "qualification": "exploratory",
-            "iterations": spec.iterations,
-            "seed": spec.seed,
             "workforce_rows": self.frame.height,
             "aggregation": "unweighted_workforce_row_mean",
             "sampler": "numpy.random.default_rng",
@@ -352,18 +335,104 @@ class WorkforceRun:
                 "polars": pl.__version__,
                 "workforce": version("microcosting-healthworkforce"),
             },
-            "sha256": {
-                "workbook": self.workbook_sha256,
-                "prepared_polars_table": sha256(prepared.getbuffer()).hexdigest(),
-                "formula_definitions": sha256(formulas).hexdigest(),
-                "scenario_file": sha256(scenario_bytes).hexdigest(),
-                "results_csv": sha256(results.read_bytes()).hexdigest(),
+            "implementation_sha256": {
+                name: sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+                for name in (
+                    "workbook_run.py",
+                    "formula_engine.py",
+                    "psa_analysis.py",
+                    "psa_simulation.py",
+                )
             },
+            "sha256": hashes,
         }
-        (self.dest / "psa_provenance.json").write_text(
+        with tempfile.TemporaryDirectory(dir=self.dest, prefix=".psa-") as directory:
+            stage = Path(directory)
+            try:
+                self._stage_psa(stage, receipt, hashes)
+            except Exception as error:
+                receipt["status"] = "failed"
+                receipt["error_type"] = type(error).__name__
+                receipt.pop("draws_file", None)
+                for name in ("draws_jsonl", "results_csv", "histogram_png"):
+                    hashes.pop(name, None)
+                failure = stage / "psa_failure.json"
+                try:
+                    failure.write_text(
+                        json.dumps(receipt, indent=2) + "\n",
+                        encoding="utf-8",
+                    )
+                    failure.replace(self.dest / failure.name)
+                except OSError:
+                    logging.getLogger(__name__).exception("Unable to save PSA failure")
+                raise
+
+    def _stage_psa(
+        self,
+        stage: Path,
+        receipt: dict[str, object],
+        hashes: dict[str, str | None],
+    ) -> None:
+        """Generate one complete result before replacing the current outputs."""
+        spec = SimulationSpec(iterations=self.args.psa_iterations, seed=self.args.seed)
+        receipt.update(iterations=spec.iterations, seed=spec.seed)
+        scenario_bytes = Path(config.PSA_SCENARIOS_FILE_PATH).read_bytes()
+        hashes["scenario_file"] = sha256(scenario_bytes).hexdigest()
+        scenarios = json.loads(scenario_bytes)
+        prepared = BytesIO()
+        self.frame.serialize(prepared)
+        formulas = json.dumps(self.formulas, sort_keys=True).encode("utf-8")
+        hashes["prepared_polars_table"] = sha256(prepared.getbuffer()).hexdigest()
+        hashes["formula_definitions"] = sha256(formulas).hexdigest()
+
+        draft = stage / "draws.jsonl"
+        record: Callable[[int, Mapping[str, float]], None] | None = None
+        with ExitStack() as stack:
+            if getattr(self.args, "record_psa_draws", False):
+                stream = stack.enter_context(draft.open("x", encoding="utf-8"))
+
+                def write_draw(iteration: int, values: Mapping[str, float]) -> None:
+                    row = {"iteration": iteration, "values_by_column": dict(values)}
+                    stream.write(json.dumps(row, allow_nan=False) + "\n")
+
+                record = write_draw
+            simulations = run_psa_analysis(
+                self.frame,
+                dict(self.formulas),
+                apply_formulas,
+                scenarios,
+                spec.iterations,
+                record_draw=record,
+                seed=spec.seed,
+            )
+
+        psa = PSA_SCHEMA.validate(simulations)
+        report_psa_results(psa)
+        results = stage / "psa_results.csv"
+        psa.write_csv(results)
+        plot_psa(psa, stage)
+        manifest = stage / "psa_provenance.json"
+        paths = [results, stage / "psa_histogram.png"]
+        if draft.is_file():
+            with draft.open("rb") as draw_bytes:
+                digest = file_digest(draw_bytes, "sha256").hexdigest()
+            archive = draft.rename(stage / f"psa_draws-{digest}.jsonl")
+            archive.chmod(0o600)
+            receipt["draws_file"] = archive.name
+            hashes["draws_jsonl"] = digest
+            paths.append(archive)
+        hashes["results_csv"] = sha256(results.read_bytes()).hexdigest()
+        hashes["histogram_png"] = sha256(paths[1].read_bytes()).hexdigest()
+        manifest.write_text(
             json.dumps(receipt, indent=2) + "\n",
             encoding="utf-8",
         )
+        paths.append(manifest)
+        if any((self.dest / path.name).is_dir() for path in paths):
+            message = "A directory occupies a PSA output path"
+            raise ValueError(message)
+        for path in paths:
+            path.replace(self.dest / path.name)
 
     def verify(self) -> None:
         """Require all independent scenario-oracle comparisons to pass."""

@@ -6,7 +6,7 @@ import json
 import logging
 from pathlib import Path
 from typing import Any, NotRequired, TypedDict, Unpack, cast
-lazy from collections.abc import Callable
+lazy from collections.abc import Callable, Mapping
 
 import polars as pl
 from pydantic import ConfigDict, TypeAdapter, with_config
@@ -37,13 +37,14 @@ def load_psa_scenarios(file_path: str) -> list[dict[str, Any]]:
 
 
 @with_config(ConfigDict(strict=True, extra="forbid"))
-class SeedOptions(TypedDict):
-    """The optional named seed retains the legacy default."""
+class PSAOptions(TypedDict):
+    """The optional seed and draw callback for the shared simulation."""
 
     seed: NotRequired[int]
+    record_draw: NotRequired[Callable[[int, Mapping[str, float]], None] | None]
 
 
-SEED_OPTIONS = TypeAdapter(SeedOptions)
+PSA_OPTIONS = TypeAdapter(PSAOptions)
 
 
 def run_psa_analysis(
@@ -52,12 +53,13 @@ def run_psa_analysis(
     calculation_pipeline: Callable[[pl.DataFrame, dict[str, Any]], pl.DataFrame],
     scenarios: list[dict[str, Any]],
     iterations: int,
-    **options: Unpack[SeedOptions],
+    **options: Unpack[PSAOptions],
 ) -> pl.DataFrame:
-    """Run a Probabilistic Sensitivity Analysis using Monte Carlo simulation."""
+    """Simulate costs and optionally record each successfully costed draw."""
     logger.info("--- Running %s PSA Iterations ---", iterations)
-    settings = SEED_OPTIONS.validate_python(options)
+    settings = PSA_OPTIONS.validate_python(options)
     spec = SimulationSpec(iterations=iterations, seed=settings.get("seed", 20261103))
+    record_draw = settings.get("record_draw")
     all_results: list[dict[str, int | float]] = []
 
     param_to_col_map = parameter_mapping(formulas_data)
@@ -73,9 +75,9 @@ def run_psa_analysis(
     expected_identity = base_inputs.select(keys) if keys else None
 
     draws = parameter_draws(scenarios, param_to_col_map, set(base_inputs.columns), spec)
-    for i, sampled in enumerate(draws):
-        if (i + 1) % 100 == 0:
-            logger.info("Running iteration %s/%s...", i + 1, iterations)
+    for i, sampled in enumerate(draws, start=1):
+        if i % 100 == 0:
+            logger.info("Running iteration %s/%s...", i, iterations)
         iter_df = base_inputs.with_columns(
             pl.lit(value).alias(column) for column, value in sampled.items()
         )
@@ -86,7 +88,9 @@ def run_psa_analysis(
             base_inputs.height,
             expected_identity=expected_identity,
         )
-        all_results.append({"iteration": i + 1, "mean_cost": mean_cost})
+        all_results.append({"iteration": i, "mean_cost": mean_cost})
+        if record_draw is not None:
+            record_draw(i, sampled)
 
     return pl.DataFrame(all_results)
 

@@ -137,8 +137,8 @@ shared records, dependency promotion, private evidence or source integration.
   - [x] Check conditional monotonicity, productivity and salary homogeneity.
   - [x] Check Year-0 indexation invariance, projections, rates and row invariance.
   - [x] Preserve direct LL/UL semantics and floating-point tolerance rationale.
-- [~] Task: Run focused tests then full relevant gates; reuse unchanged oracle evidence.
-- [ ] Task: Phase verification and checkpoint under canonical workflow.
+- [x] Task: Run focused tests then full relevant gates; reuse unchanged oracle evidence.
+- [x] Task: Phase verification and checkpoint under canonical workflow.
 
 ## Phase 2: One PSA core and auditable outputs
 
@@ -160,17 +160,17 @@ parity, the conditional precision diagnostic or the migration closure:
 - [ ] Define and assess a Monte Carlo tail-precision target, and qualify any
   updated model and reference evidence before scientific acceptance.
 
-- [ ] Task: Write regression tests for API/CLI common draws and raw/costed inputs.
-  - [ ] Include unknown parameters/distributions, empty/nonfinite results and
+- [x] Task: Write regression tests for API/CLI common draws and raw/costed inputs.
+  - [x] Include unknown parameters/distributions, empty/nonfinite results and
     reporting percentile interpolation; reuse the owner's completed regressions.
-- [~] Task: Consolidate sampling/calculation paths without changing the estimand.
-  - [ ] Preserve RNG identity, parameter dependence and shared-across-row draws.
+- [x] Task: Consolidate sampling/calculation paths without changing the estimand.
+  - [x] Preserve RNG identity, parameter dependence and shared-across-row draws.
   - [x] Retain iteration and workforce-row identity in the PSA API and workbook command.
-  - [ ] Retain optional private per-parameter draw records.
-- [~] Task: Complete private provenance and reporting semantics.
+  - [x] Retain optional private per-parameter draw records.
+- [x] Task: Complete private provenance and reporting semantics.
   - [x] Record input, configuration, source, runtime and sampler identity for successful workbook runs.
-  - [ ] Record failure receipts.
-  - [ ] Keep scientific reference and prior/dependence approval blockers explicit.
+  - [x] Record failure receipts.
+  - [x] Keep scientific reference and prior/dependence approval blockers explicit.
 - [x] Task: Verify common-draw numerical parity and independent model evidence.
 - [ ] Task: Phase verification and checkpoint under canonical workflow.
 
@@ -371,5 +371,25 @@ The focused follow-up passed 17 tests, including economic properties for
 salary scaling, inverse productivity, annual to hourly conversion, Year 0,
 projected recurrence, unaffected rows and row order. Numeric invariants use
 the existing float comparison tolerance. The independent workbook
-recalculation again matched all 500 comparisons. Hosted and receiving-main
-verification remain the Phase 1 checkpoint gates.
+recalculation again matched all 500 comparisons. Both Phase 1 PR heads
+and their receiving-main commits passed the hosted gates.
+[Formula and DSA checks](https://github.com/edithatogo/microcosting_healthworkforce/pull/323/checks)
+· [Table and property checks](https://github.com/edithatogo/microcosting_healthworkforce/pull/324/checks)
+· [Phase 1 receiving CI](https://github.com/edithatogo/microcosting_healthworkforce/actions/runs/46354722657)
+
+## PSA provenance checkpoint — 30 November 2026
+
+The workbook command records the existing sampler's completed iteration
+inputs when requested. The archive identifies the target columns, carries
+an exact SHA-256 and uses owner-only file permissions. Its receipt binds the
+prepared table, formula definitions, scenario file, outputs, runtime and
+calculation source files. A failed generation records the exception type and
+available input fingerprints in a separate receipt. A retry that fails
+during generation preserves the earlier successful output.
+
+The 48 focused PSA and command tests passed. The default workbook command
+also recorded three requested draws for all 25 workforce rows. The smoke
+check verified the archive and receipt hash using the unchanged DSA parity
+evidence from Phase 1. The PSA remains conditional on the declared inputs.
+The journal's annual table and the scientific assumptions still require
+the documented original run and model-owner evidence.
