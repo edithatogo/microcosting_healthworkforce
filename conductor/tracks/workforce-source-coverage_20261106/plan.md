@@ -242,7 +242,7 @@ RX4–RZ7; author intent, employer and actual applicability remain unresolved.
     restricted, unknown, conflicted and reasoned-not-applicable dispositions.
 - [~] Task: Verify register integrity and gap reports.
   - [x] Match the 576 reviewed decisions to the original screening targets.
-    Preserve all 100 scoped references and require a reason and required
+    Preserve all 101 scoped references and require a reason and required
     evidence for every default-costing exclusion.
   - [x] Account for all 69 historical entries and 25 source-row references.
     Preserve patterns and range endpoints as recorded in the map.
@@ -667,7 +667,7 @@ releases and per-case receipts are retained privately.
 
 The [coverage review](../../reviews/workforce-costing-scope-20261130.md)
 records a source route and default-price exclusion reason for each of the
-576 jurisdiction, profession and sector combinations. One hundred targets
+576 jurisdiction, profession and sector combinations. One hundred and one targets
 link to a usable reference for a narrower scope. Those links include shared
 national schedules. The remaining targets have source routes and identify
 which appointment, employer or contract evidence is required. Effective
@@ -689,6 +689,18 @@ of the dated change for a declared Schedule 7 day-worker appointment.
 Schedule, eligibility, ordinary hours, payroll period and other components
 remain explicit inputs for additional cases.
 [Dated costing replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-professional-schedule-7-costing-replay--30-november-2026)
+
+## NT Health Professional 2 allied-health scope — 30 November 2026
+
+The October 2026 NT Health position description at RTF 360251 names
+diagnostic radiography within Professional 2. Its salary endpoints match
+Schedule 11 Part A's 13 August 2026 column. The position description and
+the held signed agreement supply the occupation, classification and wage
+reference. Pay point, Department of Health and union eligibility,
+employment basis, payroll period and roster remain appointment inputs.
+[Employer position description](https://jobs.nt.gov.au/Home/DownloadAttachment/901885?rpFile=False)
+· [Schedule 11 salary table](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=237)
+· [Costing replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-health-professional-2-day-shift-replay--30-november-2026)
 
 ## Tasmanian Schedule 1 scope — 30 November 2026
 
@@ -736,7 +748,7 @@ The `source_gaps.load_scope_review` API reconciles the original screening
 grid and the reviewed costing register by jurisdiction, profession family
 and sector. It requires one decision for every screened target, with a
 source route, reason and required applicability evidence. The released
-register passes with 576 decisions and 100 narrower references. A
+register passes with 576 decisions and 101 narrower references. A
 reference within a broad cell retains its own employer, classification
 and date requirements. The tests exercise missing or unexpected targets
 and attempts to enable a broad default price.
