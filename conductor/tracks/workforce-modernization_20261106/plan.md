@@ -259,6 +259,20 @@ across the three existing paths and requires no new dependency.
 
 ## Phase 5: Tooling, documentation, packaging and hygiene
 
+### Privacy scanner runtime — 1 December 2026
+
+The shared privacy action is updated to its qualified Python 3.15.2 pin. Its
+Presidio compatibility build preserves the pinned upstream scanner code while
+adjusting package metadata and qualifying its dependency versions; upstream
+Presidio does not itself declare Python 3.15 support. The shared privacy guard,
+privacy scanner and Gitleaks configuration match the previous pin byte for
+byte. The newer secret wrapper also supports a pinned exact-fingerprint review
+registry: none of its ten reviewed commit identities occurs in this repository's
+history at the change baseline. The existing workflow triggers, profile,
+permissions and full-history checkout remain in force; unreviewed findings
+and scanner errors continue to fail the check.
+The updated action requires its own exact-head and receiving-main Actions proof.
+
 - [x] Task: Reconcile receiving-source README/API/CLI/PSA/runtime documentation.
 - [x] Task: Align hooks and Makefile/CI with the qualified locked toolchain.
   - [x] Fix environment-qualified documentation builds and output path instructions.
