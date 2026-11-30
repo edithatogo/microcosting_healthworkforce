@@ -646,10 +646,13 @@ yielded the same exact total through both costing paths.
 Fifty focused quote and CLI tests passed. The source documents, additional
 releases and per-case receipts are retained privately.
 
-The broader 576-cell jurisdiction, family and sector screen still needs
-applicability or exclusion decisions. Employer coverage, actual payroll
-periods, source-linked allowances and on-costs remain open where the
-verified salary or hourly table alone cannot establish them.
+The [coverage review](../../reviews/workforce-costing-scope-20261130.md)
+records a source route and default-price exclusion reason for each of the
+576 jurisdiction, profession and sector combinations. One hundred targets
+link to a usable reference for a narrower scope. Those links include shared
+national schedules. The remaining targets have source routes and identify
+which appointment, employer or contract evidence is required. Effective
+coverage still depends on the exact scope and date of the costing case.
 
 ## Victorian workbook wage lineage — 30 November 2026
 

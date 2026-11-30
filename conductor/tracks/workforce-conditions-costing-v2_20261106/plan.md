@@ -1133,6 +1133,15 @@ evidence. The workbook cache alone cannot verify those outcomes.
 
 ## Tasmanian repeat-recall applicability
 
+The [30 November coverage review](../../reviews/workforce-costing-scope-20261130.md)
+verifies a different Tasmanian call-back rule under S099 cl. 37. The
+synthetic case prices one three-hour minimum and 30 minutes of eligible
+work after the minimum. The same review records exact calculations for
+Queensland Health's published category C allowance example, a Tasmanian
+first-full-pay-period trigger and the 2026–27 Payday Super contribution cap.
+It records the exclusions and evidence required for the remaining employer
+and payroll scopes, including the rural medical repeat-recall rule below.
+
 The [held-source review](../../reviews/nt-tas-held-source-batch-20261107.md)
 confirms a payment exclusion for worked and travelling time inside the
 earlier recall window. The engine can preserve actual time while
