@@ -1695,6 +1695,10 @@ pay-period checks initially passed 45 of 46; the remaining synthetic example
 was corrected to record source retrieval in 2024 before its 2024 review, and
 its failure-only rerun passed. Older serialized releases with later retrievals
 may now be rejected without changing their pin hashes; reconcile their actual
-source evidence and review date instead of rewriting history. A history pin
-does not automatically impose its cutoff on an undated release's separate
-rule; such a calculation needs an explicit release cutoff.
+source evidence and review date instead of rewriting history. A frozen history
+also checks every verified, in-scope source that a separate rule could select.
+Later out-of-scope or unresolved leads remain permitted. The history pin does
+not establish when a separately supplied rule definition was reviewed; retain
+that decision evidence and use an explicit release cutoff for combined
+calculations. Four targeted history cases and the existing history regression
+selection passed.

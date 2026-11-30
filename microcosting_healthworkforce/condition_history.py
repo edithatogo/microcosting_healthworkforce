@@ -29,6 +29,22 @@ class ReleasePin(BaseModel):
     knowledge_date: date
 
 
+def _require_selectable_sources_by(
+    release: ConditionRelease,
+    knowledge_date: date,
+) -> None:
+    """Bound rule sources that could be selected from a frozen release."""
+    for source in release.sources.records:
+        if (
+            source.applicability == "verified"
+            and source.jurisdiction == release.jurisdiction
+            and release.employer in source.employers
+            and release.classification in source.classifications
+        ):
+            source.require_published_by(knowledge_date)
+            source.require_retrieved_by(knowledge_date)
+
+
 def release_sha256(release: ConditionRelease) -> str:
     """Hash complete canonical release content, including condition source scope."""
     release = ConditionRelease.model_validate(release.model_dump())
@@ -87,6 +103,7 @@ class ConditionHistory(BaseModel):
                 raise ValueError(msg)
             release.require_publications_by(item.known_from)
             release.require_retrievals_by(item.known_from)
+            _require_selectable_sources_by(release, item.known_from)
             if release.release_id in identities:
                 msg = "Release identities must be unique"
                 raise ValueError(msg)

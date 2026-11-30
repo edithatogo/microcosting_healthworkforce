@@ -25,7 +25,10 @@ cannot be later than the applicable cutoff. The checks apply to directly
 constructed releases and histories, not just the candidate builder. An unknown
 publication date remains unknown; retrieval is a custody record, not proof of
 when the source was first published or known by someone else. An unused source
-does not determine a condition release's cutoff.
+does not determine a standalone condition release's cutoff. A frozen history
+also checks every verified source matching the release scope, since a separate
+rule could select it later. Out-of-scope and unresolved leads cannot be
+selected as applicable rule sources and do not set the history cutoff.
 
 These are stricter admission checks: an older serialized release or history
 with a later source retrieval or conflicting known publication date will now
@@ -33,9 +36,10 @@ be rejected even if its content pin is unchanged. Reconcile the evidence and
 cutoff and create a new edition without rewriting the retained historical pin.
 Work and entitlement dates can precede the retrieval date when a later review
 and any required retrospective authority permit it. A release without a
-knowledge cutoff remains undated; the work date does not supply one. Separate
-rules used with a history need their own explicit release cutoff: a history pin
-does not implicitly add that cutoff to an undated release.
+knowledge cutoff remains undated; the work date does not supply one. A history
+pin binds the release and its source registry, but does not establish when a
+separately supplied rule definition was reviewed. Retain the rule's own
+decision evidence and use an explicit release cutoff for combined calculations.
 Retrospective conditions require reviewed entitlement
 intervals, a matching release knowledge date and source scope and hash checks.
 They do not establish legal entitlement or payment timing. A release with neither

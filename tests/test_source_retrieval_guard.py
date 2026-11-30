@@ -92,6 +92,56 @@ def test_history_checks_capture_on_the_edition_date_not_the_work_date() -> None:
     assert_that(history.replay(pin).release_id == draft.release_id)
 
 
+@pytest.mark.parametrize("late_kind", ["retrieval", "publication"])
+def test_history_rejects_later_rule_only_sources(late_kind: str) -> None:
+    """A frozen undated release cannot acquire a later rule through its registry."""
+    changes: dict[str, object] = {
+        "source_id": "late-rule",
+        "sha256": "b" * 64,
+    }
+    if late_kind == "retrieval":
+        changes["retrieved_at"] = datetime(2026, 7, 1, tzinfo=UTC)
+    else:
+        changes["published_on"] = date(2026, 7, 1)
+    late = source(**changes)
+    base = release()
+    draft = base.model_copy(
+        update={"sources": SourceRegistry(records=(*base.sources.records, late))},
+    )
+    with pytest.raises(ValueError, match=r"retriev|publication"):
+        ConditionHistory(
+            editions=(ReleaseEdition(release=draft, known_from=date(2026, 2, 1)),),
+        )
+    history = ConditionHistory(
+        editions=(ReleaseEdition(release=draft, known_from=date(2026, 7, 1)),),
+    )
+    selected, _ = history.select(date(2026, 7, 1))
+    assert_that(_rule_result("overtime", selected) is not None)
+
+
+@pytest.mark.parametrize("status", ["different_scope", "unresolved"])
+def test_history_retains_unusable_later_leads(status: str) -> None:
+    """A later lead that cannot be selected for this scope is not an active rule."""
+    changes: dict[str, object] = {
+        "source_id": "unusable-lead",
+        "retrieved_at": datetime(2026, 7, 1, tzinfo=UTC),
+        "published_on": date(2026, 7, 1),
+    }
+    if status == "different_scope":
+        changes["employers"] = ("Another employer",)
+    else:
+        changes["applicability"] = "unresolved"
+    other = source(**changes)
+    base = release()
+    draft = base.model_copy(
+        update={"sources": SourceRegistry(records=(*base.sources.records, other))},
+    )
+    history = ConditionHistory(
+        editions=(ReleaseEdition(release=draft, known_from=date(2026, 2, 1)),),
+    )
+    assert_that(history.select(date(2026, 2, 1))[0].release_id == draft.release_id)
+
+
 def test_unused_late_source_does_not_block_a_condition_release() -> None:
     """A registry can hold future leads without admitting them to a release."""
     late = source(source_id="unrelated", retrieved_at=datetime(2026, 7, 1, tzinfo=UTC))
