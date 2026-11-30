@@ -21,7 +21,7 @@ from tests.test_roster_costing import release
 def test_two_cumulative_tiers_apply_only_incremental_premiums() -> None:
     """Eight $50 hours with tiers after 40 and 42 hours cost $650."""
     period = PayPeriod(
-        starts_at=datetime(2026, 6, 1, tzinfo=UTC),
+        starts_at=datetime(2026, 5, 31, tzinfo=UTC),
         ends_at=datetime(2026, 6, 8, tzinfo=UTC),
         prior_hours=Decimal(38),
         history_through=datetime(2026, 6, 2, 9, tzinfo=UTC),
@@ -91,7 +91,7 @@ def test_duplicate_thresholds_and_unreviewed_rule_are_rejected() -> None:
         TieredOvertimeRule.model_validate({**common, "tiers": same})
     good = TieredOvertimeRule.model_validate({**common, "tiers": (same[0],)})
     period = PayPeriod(
-        starts_at=datetime(2026, 6, 1, tzinfo=UTC),
+        starts_at=datetime(2026, 5, 31, tzinfo=UTC),
         ends_at=datetime(2026, 6, 8, tzinfo=UTC),
         prior_hours=Decimal(40),
         history_through=datetime(2026, 6, 2, 9, tzinfo=UTC),
@@ -117,7 +117,7 @@ def test_duplicate_thresholds_and_unreviewed_rule_are_rejected() -> None:
 def test_tiered_exact_total_retains_fractional_hour_segmentation() -> None:
     """Tiered overtime exact totals do not depend on 20-minute segmentation."""
     period = PayPeriod(
-        starts_at=datetime(2026, 6, 1, tzinfo=UTC),
+        starts_at=datetime(2026, 5, 31, tzinfo=UTC),
         ends_at=datetime(2026, 6, 8, tzinfo=UTC),
         prior_hours=Decimal(39),
         history_through=datetime(2026, 6, 2, 9, tzinfo=UTC),

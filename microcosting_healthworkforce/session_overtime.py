@@ -35,18 +35,12 @@ class WorkSession(PayPeriod):
 
     @model_validator(mode="after")
     def valid_session(self) -> Self:
-        """Reject blank identities and physically impossible individual history."""
+        """Reject blank identities for the single-worker session."""
         if any(
             not value.strip()
             for value in (self.session_id, self.resource_id, self.allocation_id)
         ):
             msg = "Session identities must be nonblank"
-            raise ValueError(msg)
-        available = _hours(
-            self.history_through.astimezone(UTC) - self.starts_at.astimezone(UTC),
-        )
-        if Fraction(self.prior_hours) > available:
-            msg = "Session history exceeds elapsed time before the history boundary"
             raise ValueError(msg)
         return self
 

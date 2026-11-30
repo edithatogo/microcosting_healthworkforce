@@ -21,7 +21,7 @@ lazy from microcosting_healthworkforce.conditions import ConditionCostSegment
 
 
 class PayPeriod(BaseModel):
-    """A supplied period and complete cumulative history to the first activity."""
+    """A supplied period and complete actual-work history to the first activity."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     starts_at: datetime
@@ -53,6 +53,13 @@ class PayPeriod(BaseModel):
             self.history_through.astimezone(UTC) == self.starts_at.astimezone(UTC)
         ):
             msg = "Prior hours must be zero at the start of the pay period"
+            raise ValueError(msg)
+        elapsed = self.history_through.astimezone(UTC) - self.starts_at.astimezone(UTC)
+        if Fraction(self.prior_hours) > Fraction(
+            elapsed // timedelta(microseconds=1),
+            3600000000,
+        ):
+            msg = "Prior work history exceeds elapsed time before the history boundary"
             raise ValueError(msg)
         return self
 
@@ -229,8 +236,9 @@ def cost_overtime_period(
 
     Successive rules use the same cumulative eligible hours within the period.
     Other hourly components remain unchanged. The caller must supply all eligible
-    hours and an applicable reviewed rule; no eligibility, exclusions, rounding,
-    premium stacking or pay-period boundaries are inferred.
+    actual-work hours and an applicable reviewed rule; no eligibility, exclusions,
+    credited or guaranteed hours, rounding, premium stacking or pay-period
+    boundaries are inferred.
     """
     release = ConditionRelease.model_validate(release.model_dump())
     period = PayPeriod.model_validate(period.model_dump())
