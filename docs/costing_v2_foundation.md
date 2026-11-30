@@ -201,6 +201,30 @@ twice; no automatic combination with hourly/fixed-annual ledgers is performed.
 The API does not assert a source-specific payroll rule, a full employment cost,
 or empirical PSA validity. No real source rates or private records are bundled.
 
+### Hourly availability and work from home
+
+`microcosting_healthworkforce.availability_fee.price_hourly_availability`
+joins an accepted hourly allowance quote to an ordinary conditions release
+for the same appointment. Supply the available hours and valuation date in
+`QuoteQuantity`. An `AvailabilityWork` value lists the actual hours for each
+reviewed work group, the ordinary components, the tie rule and the basis
+for those choices. An empty list of groups records an availability period
+with zero work.
+
+The allowance covers the supplied available hours. The method rounds each
+work group to the nearest hour and applies a one-hour minimum to that group.
+The result retains actual hours, payable hours, the two release hashes and
+the exact allowance and ordinary costs. Use the actual work hours for any
+separate worked-time calculation.
+
+For the Tasmanian allied-health clause 16 example, the source supplies the
+rounding quantum and minimum. The allocation into work groups, midpoint
+treatment and any adjustment to the availability rate under clause 17
+require their own reviewed inputs. For an availability period spanning a
+price boundary, allocate the availability quantity and the reviewed work
+payment groups to their verified valuation dates before pricing.
+[Agreement clauses 16–18](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855133/Allied-Health-Professionals-Public-Sector-Union-Wages-Agreement-2025.pdf#page=12)
+
 ## Complete historical-hours comparison
 
 `src.historical_hours.select_normal_hours` supplies the quantity-base step for an

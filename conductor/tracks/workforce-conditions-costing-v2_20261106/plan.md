@@ -559,6 +559,27 @@ source references for their own qualified intervals. Further source batches
 and employment conditions remain in scope for this phase.
 [Acquisition and source comparison](../workforce-source-coverage_20261106/plan.md#nt-professional-pay-table--30-november-2026)
 
+### Tasmanian Schedule 1 salary and availability replay — 30 November 2026
+
+The installed CPython 3.15.2 replay qualified 54 separate Schedule 1
+allied-health pay points for declared full-time Department of Health
+appointments. The supplied calendar selects 4 December 2025 for the
+December salary column. Clause 18.1 and a declared 52-week budget give
+1,976 nominal paid hours. All 54 two-hour static and dated costs on
+1 June 2026 matched independent rational results. The first pay point
+also matched through the installed CLI.
+[Signed agreement and ordinary hours](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855133/Allied-Health-Professionals-Public-Sector-Union-Wages-Agreement-2025.pdf#page=12)
+
+The hourly availability method prices the whole declared period and the
+ordinary payment for each independently reviewed work group. It preserves
+the actual hours separately from the nearest-hour rounding and one-hour
+minimum. In the installed replay, six available hours and work groups of
+15, 75 and 105 minutes yield payable groups of one, one and two hours.
+The exact total is AUD 1,061,006/6,175 using the printed clause 16 fee as a
+declared budget input. The actual date-adjusted fee under clause 17, group selection,
+midpoint convention and other employer conditions retain separate review
+requirements. [Hourly availability method](../../../docs/costing_v2_foundation.md#hourly-availability-and-work-from-home)
+
 ## Phase 4: Static snapshot and quantity-based microcosting
 
 - [ ] Task: Write failing static costing contracts and economic examples first.
