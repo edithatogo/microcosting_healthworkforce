@@ -1,7 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Review held candidate values and unresolved gaps into a pinned release."""
 
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -83,6 +83,22 @@ def review(candidates: ConditionCandidateSet) -> CandidateReview:
             ),
         ),
     )
+
+
+def test_review_cannot_predate_accepted_source_capture(
+    candidates: ConditionCandidateSet,
+) -> None:
+    """A candidate hash does not make later-held evidence available earlier."""
+    later_source = source(retrieved_at=datetime(2026, 6, 2, tzinfo=UTC))
+    draft = candidates.model_copy(
+        update={"sources": SourceRegistry(records=(later_source,))},
+    )
+    reviewed = review(draft)
+    with pytest.raises(ValueError, match="retriev"):
+        build_condition_subset(draft, reviewed)
+    later = reviewed.model_copy(update={"knowledge_date": date(2026, 6, 2)})
+    accepted, _ = build_condition_subset(draft, later)
+    assert_that(accepted.as_known_at == date(2026, 6, 2))
 
 
 def test_condition_review_builds_a_costable_replayable_subset(

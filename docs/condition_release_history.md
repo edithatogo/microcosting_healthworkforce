@@ -18,17 +18,24 @@ previous pin. An unknown or unverified source still cannot be priced through a
 condition release.
 
 When a release has a fixed `as_known_at` date, its edition cannot be declared
-known before that date. A source used by an accepted condition cannot have a
-known publication date after the release's `as_known_at`, its edition's
-`known_from`, or an assignment timeline's `as_known_on` cutoff. The check
-also applies to directly constructed releases and histories, not just the
-candidate builder. Unknown publication dates remain unknown and require their
-own evidence; an unused source does not determine the release cutoff.
-This is a stricter admission check: an older serialized release or history
-with a conflicting known publication date will now be rejected even if its
-content pin is unchanged. Reconcile the source date and cutoff and create a
-new edition without rewriting the retained historical pin. Records without a
-known publication date keep their existing hash and cutoff behavior.
+known before that date. A source used by an accepted condition must have been
+retrieved by the release's `as_known_at`, its edition's `known_from`, or an
+assignment timeline's `as_known_on` cutoff. A recorded publication date also
+cannot be later than the applicable cutoff. The checks apply to directly
+constructed releases and histories, not just the candidate builder. An unknown
+publication date remains unknown; retrieval is a custody record, not proof of
+when the source was first published or known by someone else. An unused source
+does not determine a condition release's cutoff.
+
+These are stricter admission checks: an older serialized release or history
+with a later source retrieval or conflicting known publication date will now
+be rejected even if its content pin is unchanged. Reconcile the evidence and
+cutoff and create a new edition without rewriting the retained historical pin.
+Work and entitlement dates can precede the retrieval date when a later review
+and any required retrospective authority permit it. A release without a
+knowledge cutoff remains undated; the work date does not supply one. Separate
+rules used with a history need their own explicit release cutoff: a history pin
+does not implicitly add that cutoff to an undated release.
 Retrospective conditions require reviewed entitlement
 intervals, a matching release knowledge date and source scope and hash checks.
 They do not establish legal entitlement or payment timing. A release with neither
@@ -36,13 +43,14 @@ new field retains its original canonical pin hash. Releases using the new
 fields include them in the hash, so changing reviewed knowledge or retrospective
 authority changes the pin.
 
-The same publication check applies to separately sourced rules and quotations
-when their calculation declares a knowledge cutoff. A retrospective authority's
-source must also have been published by its asserted `known_from` date. Combined
-availability costing checks ordinary-rate sources against the quotation's cutoff,
-even if the ordinary release has no cutoff of its own. A work or effective date
-is not treated as a knowledge date. The older `CostRelease` interface has no
-knowledge cutoff, so none is inferred for it.
+The same publication and retrieval checks apply to separately sourced rules
+and quotations when their calculation declares a knowledge cutoff. A
+retrospective authority's source must also have been published by its asserted
+`known_from` date, when that publication date is recorded; its held copy must
+have been retrieved by the later review cutoff. Combined availability costing
+checks ordinary-rate sources against the quotation's cutoff, even if the
+ordinary release has no cutoff of its own. The older `CostRelease` interface
+has no knowledge cutoff, so none is inferred for it.
 
 The history is linear for one scope. Price dated work through the selected
 release and apply separate payroll evidence for legal pay-period and payment

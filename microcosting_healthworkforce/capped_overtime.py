@@ -163,6 +163,7 @@ def cost_capped_daily_overtime(
         release.employer,
         release.classification,
     ).require_published_by(release.as_known_at)
+    source.require_retrieved_by(release.as_known_at)
     if source.sha256 != rule.source_sha256:
         msg = "Capped overtime source hash mismatch"
         raise ValueError(msg)

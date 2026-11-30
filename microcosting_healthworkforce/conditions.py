@@ -129,6 +129,7 @@ class ConditionRelease(BaseModel):
                 raise ValueError(msg)
             self._validate_source(item)
         self.require_publications_by(self.as_known_at)
+        self.require_retrievals_by(self.as_known_at)
         for index, left in enumerate(self.conditions):
             for right in self.conditions[index + 1 :]:
                 overlap = (
@@ -157,6 +158,13 @@ class ConditionRelease(BaseModel):
         for source in self.sources.records:
             if source.source_id in used:
                 source.require_published_by(knowledge_date)
+
+    def require_retrievals_by(self, knowledge_date: date | None) -> None:
+        """Reject used source captures after an explicit knowledge cutoff."""
+        used = {item.source_id for item in self.conditions}
+        for source in self.sources.records:
+            if source.source_id in used:
+                source.require_retrieved_by(knowledge_date)
 
     def _validate_source(self, item: Condition) -> None:
         """Check the source at knowledge dates and the entire entitlement interval."""

@@ -144,6 +144,7 @@ def _require_rule_source(
         ).require_published_by(
             authority.known_from if authority is not None else release.as_known_at,
         )
+        source.require_retrieved_by(release.as_known_at)
         if source.sha256 != rule.source_sha256:
             msg = "Derived rule source hash mismatch"
             raise ValueError(msg)

@@ -138,6 +138,7 @@ def test_retrospective_authority_needs_reviewed_interval_and_known_date() -> Non
         update={
             "effective_from": date(2024, 1, 26),
             "verified_through": date(2027, 1, 1),
+            "retrieved_at": datetime(2024, 1, 26, tzinfo=UTC),
         },
     )
     sources = SourceRegistry(records=(later,))
