@@ -1,6 +1,8 @@
 # Microcosting Health Workforce
 
-This project is a Python-based tool to translate a specific Excel cost model into a validated, maintainable, and data-driven Python application.
+Microcosting Health Workforce replays the legacy Excel model and prices explicitly
+scoped static and dated workforce conditions. It provides reproducible inputs and
+exact unit-quote results for Dapane consumers.
 
 ## Overview
 
@@ -112,6 +114,20 @@ Note: Percentage-like inputs must be provided in consistent units (e.g., fractio
     ```
     Open `docs/build/html/index.html`.
 
+### Inspect a workbook
+
+```sh
+uv run --locked --python 3.15.2 python -m scripts.inspect_workbook workbook.xlsx
+uv run --locked --python 3.15.2 python -m scripts.inspect_workbook workbook.xlsx \
+  --sheet "Labour - Prices" --range V4:X8
+```
+
+The first command lists worksheet names. The second reports formula text by
+cell address. Use `--view values` for raw cell values or `--view cached` for
+saved values, with Excel types and missing caches shown explicitly. The catalogue
+reads the source without recalculation. Use
+`microcosting_healthworkforce.data_loader.load_and_clean_data` for the separate
+recalculated workforce-input preview.
 
 ## CI and local verification
 

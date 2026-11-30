@@ -215,6 +215,20 @@ def test_prepared_formulas_reuse_expressions_with_new_values(
         calculate(changed.drop("col_a"))
 
 
+def test_configured_powers_keep_the_declared_unary_sign(
+    sample_data_frame: DataFrame,
+    sample_formulas: dict[str, Any],
+) -> None:
+    """Evaluate the permitted power and unary plus operators through the API."""
+    sample_formulas["formulas"][0]["expression"] = "+(col_a**2) - 0.5"
+    values = apply_formulas(sample_data_frame, sample_formulas)
+    assert_series_equal(
+        values["Calculated_Cost_Y0"],
+        pl.Series([199.0, 1598.0]),
+        check_names=False,
+    )
+
+
 def test_apply_formulas_productive_time_warning(
     sample_data_frame: DataFrame,
     caplog: LogCaptureFixture,
