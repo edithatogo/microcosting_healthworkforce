@@ -1,0 +1,68 @@
+{
+  "release_id": "ma000034-rn1p1-hypothetical-pay-period-20261130",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-01",
+  "jurisdiction": "NSW",
+  "employer": "Hypothetical employer assumed covered by Nurses Award 2020",
+  "classification": "Registered nurse other than aged care, level 1 pay point 1",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "ma000034-consolidation-20260801-captured-20261201",
+        "title": "Nurses Award 2020 consolidated rates",
+        "uri": "https://awards.fairwork.gov.au/MA000034.html",
+        "edition": "Consolidated to 1 August 2026; clause 15.1(c)(i)",
+        "jurisdiction": "NSW",
+        "kind": "published_wage_reference",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "7f8a0c3732106698bdb60d7f0586c71396d135c8ffc90a00c3f487f6100cc18f",
+        "retrieved_at": "2026-12-01T07:01:41+10:00",
+        "published_on": null,
+        "effective_from": "2026-07-01",
+        "effective_to": null,
+        "verified_through": "2026-12-02",
+        "nominal_expiry": null,
+        "employers": [
+          "Hypothetical employer assumed covered by Nurses Award 2020"
+        ],
+        "classifications": [
+          "Registered nurse other than aged care, level 1 pay point 1"
+        ],
+        "supersedes": [],
+        "reason": "Source table and hypothetical reference scope reviewed; employer coverage, individual classification and actual payroll period are assumed, not verified."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "ma000034-rn1p1-week-20261130",
+      "component": "base_salary",
+      "unit": "week",
+      "amount": "1219.50",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "ma000034-consolidation-20260801-captured-20261201",
+      "source_sha256": "7f8a0c3732106698bdb60d7f0586c71396d135c8ffc90a00c3f487f6100cc18f",
+      "citation": "Clause 15.1(c)(i), non-aged-care RN level 1 pay point 1; separately published minimum week column. The synthetic valuation date is the assumed pay-period start.",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "ma000034-rn1p1-hour-20261130",
+      "component": "base_salary",
+      "unit": "hour",
+      "amount": "32.09",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "ma000034-consolidation-20260801-captured-20261201",
+      "source_sha256": "7f8a0c3732106698bdb60d7f0586c71396d135c8ffc90a00c3f487f6100cc18f",
+      "citation": "Clause 15.1(c)(i), non-aged-care RN level 1 pay point 1; separately published minimum hour column. The synthetic valuation date is the assumed pay-period start.",
+      "status": "accepted"
+    }
+  ]
+}

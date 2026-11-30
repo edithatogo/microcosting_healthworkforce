@@ -48,6 +48,24 @@ points use the existing static quote export and dated activity ledger. The
 [source-coverage checkpoint](../conductor/tracks/workforce-source-coverage_20261106/plan.md#queensland-health-hp3-pay-point-2--29-november-2026)
 records the award clauses, dates and exact replay totals.
 
+The [national nursing reference](../examples/dapane/ma000034-rn1p1-reference.json)
+uses the published MA000034 non-aged-care registered nurse Level 1 pay point 1
+minimums: AUD 1,219.50 per week and AUD 32.09 per hour. It assumes an NSW
+employer covered by the award and a pay period beginning on 30 November 2026.
+The single-day quote window selects that assumed period start; it does not
+establish a real employer's calendar, coverage or rate. The independently
+published weekly and hourly columns are retained without conversion: 38 times
+the displayed hourly value is AUD 1,219.42, not the displayed weekly minimum.
+Do not add both prices for the same work. Superannuation, allowances, penalties,
+leave and other costs are outside the example.
+
+The source is the [Nurses Award](https://awards.fairwork.gov.au/MA000034.html),
+consolidated through 1 August 2026 and captured on 1 December. Its retained HTML
+has SHA-256 `7f8a0c3732106698bdb60d7f0586c71396d135c8ffc90a00c3f487f6100cc18f`;
+the HTML is not redistributed. Clause 15.1(c)(i) cites the variation effective
+from the first full pay period on or after 1 July 2026. Coverage, actual
+classification, period and any applicable agreement require separate review.
+
 ## Historical salary references
 
 The installed exporter reads the frozen GHA salary snapshot, checks its
