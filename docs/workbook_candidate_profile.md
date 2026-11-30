@@ -79,7 +79,9 @@ declaration with the input crosswalk:
 
 ```python
 from microcosting_healthworkforce.condition_candidates import ConditionCandidateSet
-from microcosting_healthworkforce.workbook_candidate_lineage import link_candidate_origins
+from microcosting_healthworkforce.workbook_candidate_lineage import (
+    link_candidate_origins,
+)
 
 candidates = ConditionCandidateSet.model_validate_json(
     Path("path/to/candidates.json").read_bytes()
