@@ -31,3 +31,43 @@ its own profile. The profile metadata ships without the workbook.
 The historical worksheet and `project_workbook_costs` cover Year 0 through
 Year 4. The default compatibility runner uses `project_costs` and includes
 Year 5. Each calculation keeps its existing indexation method.
+
+## Trace the inputs into a successor review
+
+Use the same catalogue and the directory containing the three original JSON
+configuration files.
+
+```python
+from dataclasses import asdict
+from pathlib import Path
+
+from microcosting_healthworkforce.workbook_input_lineage import trace_workbook_inputs
+
+lineage = trace_workbook_inputs(catalog, Path("path/to/configuration"))
+receipt = asdict(lineage)
+```
+
+The receipt binds the workbook and each configuration by SHA-256. It records
+the unit, historical role, successor use and evidence requirement for the
+21 primary fields across the 25 state and profession rows. Five fields link
+to the matching label and rationale in the `Assumptions` sheet. Blank source
+cells and absent formula caches keep distinct states.
+
+The `variants` records retain the separately typed sensitivity, weighted,
+fixed-header and source fields. For example, primary indexation remains a
+fraction per year, and the fixed-header entry remains a percentage per year.
+The two unresolved historical cells keep their original coordinates and an
+explicit evidence requirement.
+
+Configuration links identify all 29 original records, the 12 midpoint
+parameter bindings, 21 DSA operations and seven PSA distribution arguments by
+JSON Pointer. An additive change retains the parameter's unit. A relative
+change uses a fraction. PSA inputs retain their exploratory role.
+
+The annual salary midpoint belongs to the historical calculation. A dated
+condition review requires the applicable pay point and its instrument. The
+weekly hours entry also needs the applicable paid period and employment fraction
+before it can support an annual paid-hours condition. Use the
+[condition review API](condition_release_history.md#review-candidate-conditions)
+to record admission using verified sources. Keep the linked source artefacts
+and the receipt in the retained evidence location.
