@@ -536,6 +536,24 @@ static snapshot and dated two-hour activity. Source batch extraction and the
 remaining field-level legacy dispositions continue in this track.
 [Candidate review and replay](../../../docs/condition_release_history.md#review-candidate-conditions)
 
+### Source publication and knowledge cutoffs — 30 November 2026
+
+Known source publication dates now constrain direct condition releases,
+knowledge-dated history editions and assignment timelines as well as the
+candidate-review builder. A source used by an accepted condition cannot be
+published after the relevant explicit knowledge cutoff. Unknown publication
+dates remain unknown, and unused sources do not set that cutoff. A later-known
+source may still describe an earlier effective work date when separately
+qualified; the check does not establish legal retrospectivity.
+
+On CPython 3.15.2, 57 focused source, release, candidate, assignment and
+retrospective tests passed. An installed wheel's CLI rejected a synthetic
+future publication and priced the same release once its cutoff was later,
+using qualified existing dependencies. Pin hashes for valid unchanged
+releases remain unchanged. An old release or history with a known publication
+date after its claimed cutoff now fails admission and requires a reconciled
+successor edition.
+
 ### Cumulative overtime payroll basis — 30 November 2026
 
 The salary-only cumulative overtime premium now uses the same declared salary

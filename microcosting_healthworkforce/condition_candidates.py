@@ -121,15 +121,6 @@ def build_condition_subset(
     if not conditions:
         msg = "A condition release requires at least one accepted record"
         raise ValueError(msg)
-    used_source_ids = {item.source_id for item in conditions}
-    if any(
-        source.source_id in used_source_ids
-        and source.published_on is not None
-        and source.published_on > review.knowledge_date
-        for source in candidates.sources.records
-    ):
-        msg = "Source publication postdates the release knowledge date"
-        raise ValueError(msg)
     release = ConditionRelease(
         release_id=review.release_id,
         method_id=candidates.method_id,

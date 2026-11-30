@@ -214,3 +214,37 @@ def test_draft_requires_unique_pending_items_with_held_bytes(
     ):
         with pytest.raises(ValueError, match=message):
             ConditionCandidateSet.model_validate(candidates.model_dump() | update)
+
+
+def test_rejected_candidate_source_does_not_change_accepted_cutoff(
+    candidates: ConditionCandidateSet,
+) -> None:
+    """A later source can remain in the candidate set without being promoted."""
+    future = source(
+        source_id="later-source",
+        sha256="b" * 64,
+        published_on=date(2026, 7, 1),
+    )
+    pending_later = pending("later", "fixed_annual", "5000", "AUD/year").model_copy(
+        update={"source_id": future.source_id, "source_sha256": future.sha256},
+    )
+    updated = ConditionCandidateSet.model_validate(
+        candidates.model_dump()
+        | {
+            "sources": SourceRegistry(records=(*candidates.sources.records, future)),
+            "conditions": (*candidates.conditions, pending_later),
+        },
+    )
+    decision = CandidateDecision(
+        condition_id="later",
+        accepted=False,
+        evidence="Synthetic source not selected in this edition",
+    )
+    reviewed = review(updated)
+    reviewed = reviewed.model_copy(
+        update={"decisions": (*reviewed.decisions, decision)},
+    )
+    result, _pin = build_condition_subset(updated, reviewed)
+    assert_that(
+        tuple(item.condition_id for item in result.conditions) == ("salary", "hours"),
+    )

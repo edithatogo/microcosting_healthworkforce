@@ -85,6 +85,7 @@ class ConditionHistory(BaseModel):
             ):
                 msg = "Release edition cannot predate its knowledge date"
                 raise ValueError(msg)
+            release.require_publications_by(item.known_from)
             if release.release_id in identities:
                 msg = "Release identities must be unique"
                 raise ValueError(msg)

@@ -117,6 +117,7 @@ class AssignmentTimeline(QuoteModel):
             ):
                 msg = "Assignment or release was not known at the cutoff"
                 raise ValueError(msg)
+            state.release.require_publications_by(self.as_known_on)
             for source in state.release.sources.records:
                 if (
                     source.retrieved_at is not None
