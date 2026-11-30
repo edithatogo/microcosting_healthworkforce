@@ -43,50 +43,130 @@ from microcosting_healthworkforce.rate_converter import convert_annual_cost_to_r
 from microcosting_healthworkforce.scenario_oracle import compare_scenarios
 
 
-def positive_iterations(data: PolarsData) -> pl.LazyFrame:
-    """Require every stored simulation iteration to be positive."""
+def _positive(data: PolarsData) -> pl.LazyFrame:
+    """Check that all values in a column are greater than zero."""
     return data.lazyframe.select(pl.col(data.key) > 0)
 
 
 PSA_SCHEMA = pa.DataFrameSchema(
     {
-        "iteration": pa.Column(int, checks=pa.Check(positive_iterations), unique=True),
+        "iteration": pa.Column(int, checks=pa.Check(_positive), unique=True),
         "mean_cost": pa.Column(float),
     },
     strict=True,
 )
 
 
-def parameters(workbook: openpyxl.Workbook) -> pl.DataFrame:
+def _workforce_mapping(formulas: FormulaDocument) -> dict[str, str]:
+    """Select input bindings from the declared midpoint output."""
+    for output in formulas["outputs"]:
+        if output["name"] == "Calculated_Cost_Mid" and "parameter_mapping" in output:
+            return output["parameter_mapping"]
+    message = "Primary workforce output has no parameter mapping"
+    raise ValueError(message)
+
+
+def _finite_numeric(data: PolarsData) -> pl.LazyFrame:
+    """Require finite values in the admitted numeric inputs."""
+    return data.lazyframe.select(pl.col(data.key).is_finite())
+
+
+def _nonnegative(data: PolarsData) -> pl.LazyFrame:
+    """Check that the stated amount or entitlement is at least zero."""
+    return data.lazyframe.select(pl.col(data.key) >= 0)
+
+
+def _nonblank_identity(data: PolarsData) -> pl.LazyFrame:
+    """Reject blank and whitespace-only workforce keys."""
+    return data.lazyframe.select(pl.col(data.key).str.strip_chars() != "")
+
+
+def _validate_workforce_inputs(
+    frame: pl.DataFrame,
+    mapping: dict[str, str],
+    *,
+    scenario: bool = False,
+) -> pl.DataFrame:
+    """Validate the workbook and its deterministic scenarios without coercion."""
+    identities = ["Jurisdiction", "Personnel type"]
+    hours = "Grade(s)_Hours per week"
+    midpoint_salary = "Base Salary_Mid-point"
+    required = set(mapping.values()) | {
+        hours,
+        midpoint_salary,
+        "Grade(s)_Indexation per annum (%)",
+    }
+    schema = frame.schema
+    invalid = sorted(
+        column
+        for column in required
+        if column not in schema or not schema[column].is_numeric()
+    )
+    if invalid:
+        message = f"Invalid workforce input columns: {invalid}"
+        raise ValueError(message)
+    checks = {column: [pa.Check(_finite_numeric)] for column in sorted(required)}
+    checks[hours].append(pa.Check(_positive))
+    if not scenario:
+        # Legacy absolute DSA adjustments can produce signed scenario values.
+        nonnegative = {
+            mapping[parameter]
+            for parameter in (
+                "base_salary",
+                "professional_development_allowance",
+                "annual_leave_weeks",
+                "productive_time_factor",
+            )
+            if parameter in mapping
+        } | {midpoint_salary}
+        for column in nonnegative:
+            checks[column].append(pa.Check(_nonnegative))
+    contract = pa.DataFrameSchema(
+        {
+            **{
+                column: pa.Column(str, pa.Check(_nonblank_identity))
+                for column in identities
+            },
+            **{column: pa.Column(checks=rules) for column, rules in checks.items()},
+        },
+        unique=identities,
+    )
+    try:
+        return contract.validate(frame)
+    except pa.errors.SchemaError as error:
+        message = f"Invalid workforce input: {error}"
+        raise ValueError(message) from error
+
+
+def parameters(
+    workbook: openpyxl.Workbook,
+    mapping: dict[str, str] | None = None,
+) -> pl.DataFrame:
     """Extract the 25 uniquely keyed workforce rows from the recalculated workbook."""
     rows = list(workbook[config.LABOUR_PRICES_SHEET].values)
-    mapping = json.loads(Path(config.FORMULAS_FILE_PATH).read_text())["outputs"][1][
-        "parameter_mapping"
-    ]
+    if mapping is None:
+        mapping = _workforce_mapping(load_formulas(config.FORMULAS_FILE_PATH))
     records: list[dict[str, object]] = []
     for r in rows[3:32]:
         if not r[0] or not r[1]:
             continue
         record: dict[str, object] = {"Jurisdiction": r[0], "Personnel type": r[1]}
         for i in range(9, 21):
-            record["Grade(s)_" + str(rows[2][i])] = r[i] or 0
+            value = r[i]
+            record["Grade(s)_" + str(rows[2][i])] = 0 if value in (None, "") else value
         for i, tier in enumerate(("LL", "Mid-point", "UL")):
             record["Base Salary_" + tier] = r[21 + i]
             record["Base Salary + Costs_" + tier] = r[24 + i]
             record["Base Salary + Costs (hourly)_" + tier] = r[27 + i]
         records.append(record)
     frame = pl.DataFrame(records)
-    if (
-        frame.height != config.EXPECTED_STATE_ROLE_ROWS
-        or frame.select("Jurisdiction", "Personnel type").is_duplicated().any()
-        or set(mapping.values()) - set(frame.columns)
-    ):
+    if frame.height != config.EXPECTED_STATE_ROLE_ROWS:
         message = "Unsupported workforce input layout"
         raise ValueError(message)
     if frame.select(pl.col("Base Salary_Mid-point").is_null().any()).item():
         message = "Workbook requires recalculation"
         raise ValueError(message)
-    return frame
+    return _validate_workforce_inputs(frame, mapping)
 
 
 class WorkforceRun:
@@ -110,6 +190,8 @@ class WorkforceRun:
 
     def prepare(self) -> None:
         """Recalculate a source copy and retain its delivered validation cells."""
+        self.formulas = load_formulas(config.FORMULAS_FILE_PATH)
+        self.mapping = _workforce_mapping(self.formulas)
         self.dest.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -124,17 +206,11 @@ class WorkforceRun:
                 data_only=True,
             )
             try:
-                self.frame = parameters(book)
+                self.frame = parameters(book, self.mapping)
                 self.values = list(book[config.DSA_VALIDATION_SHEET].values)
             finally:
                 book.close()
             self.workbook_sha256 = sha256(source_bytes).hexdigest()
-        self.formulas = load_formulas(config.FORMULAS_FILE_PATH)
-        primary_output = self.formulas["outputs"][1]
-        if "parameter_mapping" not in primary_output:
-            message = "Primary workforce output has no parameter mapping"
-            raise ValueError(message)
-        self.mapping = primary_output["parameter_mapping"]
 
     def calculate(
         self,
@@ -221,8 +297,9 @@ class WorkforceRun:
         details.mkdir(exist_ok=True)
         for scenario in scenarios:
             name = scenario["name"]
+            data = apply_dsa_scenario(self.frame, self.mapping, scenario)
             changed = self.calculate(
-                apply_dsa_scenario(self.frame, self.mapping, scenario),
+                _validate_workforce_inputs(data, self.mapping, scenario=True),
             )
             changed.write_csv(details / (name + ".csv"))
             avg = mean_cost(changed)
