@@ -10,17 +10,17 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a scoped reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 22 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 30 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 40 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 41 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 1 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 0 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 104 references support specific salary or condition cases. Eighty private
+The 112 references support specific salary or condition cases. Eighty private
 and not-for-profit links reuse five classification groups from the same national
 schedule. The two Victorian references below are advertised role comparators,
-not accepted employment costs. The other 472 targets have
+not accepted employment costs. The other 464 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -60,6 +60,16 @@ identify the employer, classification or pay of the study's technician, whose
 workbook row remains unresolved.
 [Laboratory-technician advertisement](https://www.ethicaljobs.com.au/members/murdochvcgs/laboratory-technician)
 · [Position description](https://static.ethicaljobs.com.au/media/1656291062_kDFQF_.pdf)
+
+## ACT salary-table candidates
+
+Eight ACT public-sector targets now link to specific classification rows in
+five held official editions. The table references are candidates only; they do
+not establish an actual appointment, current instrument, pay point or payroll
+period. A base salary is not a complete employment cost. The ambulance example
+has a further roster restriction. The source review records table values,
+dates, document hashes and qualification limits.
+[ACT candidate table](act-public-sector-source-batch-20261106.md#selected-salary-table-candidates--30-november-2026)
 
 ## Source routes
 

@@ -1652,3 +1652,21 @@ one unlinked loss. Those cells have fraction units; the successor losses use
 hours. The pre-existing crosswalk fingerprint was unchanged. Nineteen focused
 tests passed on Python 3.15.2. Other scenario inputs and source acceptance remain
 open.
+
+## ACT payroll arithmetic and source candidates — 30 November 2026
+
+The [nursing agreement, clause 12.3.1](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0007/2548897/ACTPS-Nursing-and-Midwifery-EA-2023-2026.pdf#page=19)
+sets fortnightly pay as annual salary multiplied by 12 and divided by 313.
+The selected ACT editions for administration, support, medical practitioners
+and ambulance contain the same fortnightly formula. Source qualification and
+selected salary columns are recorded in the [ACT source review](../../reviews/act-public-sector-source-batch-20261106.md#selected-salary-table-candidates--30-november-2026).
+
+As an arithmetic demonstration, a **synthetic** 76-hour fortnight and the
+nursing table's $82,993 annual amount gave an exact snapshot of 995916/313
+AUD; a one-hour dynamic activity gave 248979/5947 AUD. The existing rational
+payroll divisor 5947/3 reproduced both fractions without rounding. The
+employer, date, hours and eligibility in the fixture are synthetic; this is
+not an accepted real-world cost or a verified payroll period. Other ordinary
+hours require the applicable source basis. Before a real release, establish
+appointment, instrument chain, payroll calendar and rounding; preserve any
+separate roster, allowance and retrospective rules.
