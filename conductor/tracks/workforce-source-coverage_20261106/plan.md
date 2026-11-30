@@ -595,3 +595,61 @@ Four replay cases passed from clean Workforce and native Dapane wheel
 installs outside the checkout on Python 3.15.2. The local `make all` gate
 passed with 1,094 tests and four optional native-consumer skips.
 [Reproducible replay](../../../tests/test_qld_hp3_replay.py)
+
+## Source-backed quote coverage — 30 November 2026
+
+- [x] Export all 608 quotes from the frozen GHA five-state salary snapshot
+  through the installed Workforce unit-quote interface.
+- [x] Qualify 721 additional reference quotes from selected official
+  instruments and a separately identified Tasmanian recruitment range.
+- [x] Reproduce exact static pricing for all 1,329 quote records through
+  the installed Workforce and native Dapane wheels. Replay one dated
+  ordinary and overtime split through both costing paths.
+
+The GHA exporter validates the frozen inputs and all 14 used source
+document hashes. It preserves annual and weekly denomination, the
+calendar or pay-period date basis, scope and citation. The price
+comparison identified 189 weekly rates rounded to whole dollars in the
+derived CSV. The exact input values were corroborated on their eight
+cited PDF pages. The GHA workbook crosswalk identifies 22 of the 25
+published role rows as possible matches within this batch.
+[Installed export instructions](../../../docs/dapane_consumer.md#historical-salary-references)
+
+| Source scope | Quote records |
+| --- | ---: |
+| GHA historical schedules for NSW, Queensland, SA, Victoria and WA | 608 |
+| Queensland HP fortnightly award amounts in clause 12.3(a) | 39 |
+| Victorian laboratory technician Grade 1 and 2 agreement amounts in four wage columns | 52 |
+| ACT Health Professional levels 1 and 2 annual amounts | 10 |
+| NT general professional stream annual amounts | 24 |
+| Tasmania Schedule 5 Table 1 annual amounts for 54 pay points, plus two advertised range endpoints | 56 |
+| National MA000027 Schedule C hourly amounts across 12 tables | 540 |
+
+Victorian references retain the printed agreement column and declared
+grade. Tasmanian agreement references use the first full pay period
+commencing on or after 1 December 2025. Tasmania's recruitment amounts
+are identified separately. Each national reference prices the published
+ordinary, penalty or overtime context once. The dental and pathology
+transition schedules carry their stated December 2026 limit.
+[Queensland award](https://www.qirc.qld.gov.au/sites/default/files/2026-09/health_practitioners_010926.pdf)
+· [Victorian agreement](https://westernhealth.org.au/sites/default/files/2025-08/Health%20Professionals%20VPS%20Agreement%202021%20-%202026.pdf)
+· [ACT agreement](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0006/2510448/ACTPS-Health-Professional-Enterprise-Agreement-2023-2026.pdf)
+· [NT rates](https://ocpe.nt.gov.au/employment-terms-and-conditions/rates-of-pay/general-ntps-professional-stream)
+· [Tasmanian agreement](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855133/Allied-Health-Professionals-Public-Sector-Union-Wages-Agreement-2025.pdf)
+· [T15332 decision](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855043/2026-TASIC-18-T15332-of-2026-Filing-of-Allied-Health-Professionals-Agreement-2025.pdf)
+· [Fair Work Schedule C](https://awards.fairwork.gov.au/MA000027.html)
+
+On Python 3.15.2, an explicit three-quarter-unit exposure matched the
+independent rational calculation for every quote. For the dated case,
+30 ordinary minutes and one hour at the first weekday overtime rate
+yielded the same exact total through both costing paths.
+Fifty focused quote and CLI tests passed. The source documents, additional
+releases and per-case receipts are retained privately.
+
+The original Victorian technician appointment and grade still need
+documentary evidence. The MCRI bioinformatics row needs its applicable
+professional and administrative salary schedule and dated classification.
+The broader 576-cell jurisdiction, family and sector screen still needs
+applicability or exclusion decisions. Employer coverage, actual payroll
+periods, source-linked allowances and on-costs remain open where the
+verified salary or hourly table alone cannot establish them.
