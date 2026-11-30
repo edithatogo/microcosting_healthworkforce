@@ -1,9 +1,22 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Keep occupation/sector gap targets separate from source discovery leads."""
 
+import csv
 from dataclasses import dataclass, replace
+from typing import Literal
+lazy from pathlib import Path
 
 lazy from microcosting_healthworkforce.source_registry import SourceRegistry
+
+SCOPE_KEYS = ("jurisdiction", "profession_family", "sector")
+REVIEW_FIELDS = (
+    "system_route",
+    "source_route",
+    "default_costing",
+    "exclusion_reason",
+    "scoped_reference",
+    "required_scope",
+)
 
 
 @dataclass(frozen=True)
@@ -13,6 +26,98 @@ class GapTarget:
     jurisdiction: str
     profession_family: str
     sector: str
+
+
+@dataclass(frozen=True)
+class ScopeDecision:
+    """Retain a reviewed source route and the remaining applicability evidence."""
+
+    system_route: str
+    source_route: str
+    exclusion_reason: str
+    scoped_reference: str | None
+    required_scope: str
+    default_costing: Literal["excluded"] = "excluded"
+
+
+def _scope_rows(path: Path, required: tuple[str, ...]) -> list[dict[str, str]]:
+    """Read the declared CSV fields without allowing ragged or duplicate headers."""
+    with path.open(newline="", encoding="utf-8") as stream:
+        reader = csv.reader(stream)
+        headings = next(reader, None)
+        if (
+            headings is None
+            or len(headings) != len(set(headings))
+            or not set(required).issubset(headings)
+        ):
+            message = f"Invalid coverage register headers in {path.name}"
+            raise ValueError(message)
+        rows: list[dict[str, str]] = []
+        for values in reader:
+            if not values:
+                continue
+            if len(values) != len(headings):
+                message = f"Invalid coverage row in {path.name}:{reader.line_num}"
+                raise ValueError(message)
+            rows.append(dict(zip(headings, values, strict=True)))
+    return rows
+
+
+def _gap_target(row: dict[str, str]) -> GapTarget:
+    """Resolve the same three-part identity in the screening and review files."""
+    if not all(row[key].strip() for key in SCOPE_KEYS):
+        message = "Coverage targets require jurisdiction, profession family and sector"
+        raise ValueError(message)
+    return GapTarget(row["jurisdiction"], row["profession_family"], row["sector"])
+
+
+def load_scope_review(
+    screening_file: Path,
+    review_file: Path,
+) -> dict[GapTarget, ScopeDecision]:
+    """Require one reviewed decision for each target in the screening denominator."""
+    screened = [_gap_target(row) for row in _scope_rows(screening_file, SCOPE_KEYS)]
+    expected = set(screened)
+    if not expected or len(expected) != len(screened):
+        message = "Screening register must contain distinct targets"
+        raise ValueError(message)
+    decisions: dict[GapTarget, ScopeDecision] = {}
+    for row in _scope_rows(review_file, SCOPE_KEYS + REVIEW_FIELDS):
+        target = _gap_target(row)
+        if target not in expected:
+            message = f"Unexpected reviewed target: {target}"
+            raise ValueError(message)
+        if target in decisions:
+            message = f"Duplicate reviewed target: {target}"
+            raise ValueError(message)
+        if row["default_costing"] != "excluded":
+            message = f"Review must explicitly exclude default costing for {target}"
+            raise ValueError(message)
+        if not all(
+            row[field].strip()
+            for field in (
+                "system_route",
+                "source_route",
+                "exclusion_reason",
+                "required_scope",
+            )
+        ):
+            message = (
+                f"Reviewed target is missing route, reason or required scope: {target}"
+            )
+            raise ValueError(message)
+        decisions[target] = ScopeDecision(
+            system_route=row["system_route"],
+            source_route=row["source_route"],
+            exclusion_reason=row["exclusion_reason"],
+            scoped_reference=row["scoped_reference"].strip() or None,
+            required_scope=row["required_scope"],
+        )
+    missing = expected.difference(decisions)
+    if missing:
+        message = f"Missing reviewed targets: {len(missing)} of {len(expected)}"
+        raise ValueError(message)
+    return decisions
 
 
 @dataclass(frozen=True)
