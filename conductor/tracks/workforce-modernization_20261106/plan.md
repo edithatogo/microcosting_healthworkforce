@@ -198,9 +198,9 @@ parity, the conditional precision diagnostic or the migration closure:
 
 ## Phase 5: Tooling, documentation, packaging and hygiene
 
-- [ ] Task: Reconcile receiving-source README/API/CLI/PSA/runtime documentation.
-- [ ] Task: Align hooks and Makefile/CI with the qualified locked toolchain.
-  - [ ] Fix environment-qualified documentation builds and output path instructions.
+- [~] Task: Reconcile receiving-source README/API/CLI/PSA/runtime documentation.
+- [~] Task: Align hooks and Makefile/CI with the qualified locked toolchain.
+  - [x] Fix environment-qualified documentation builds and output path instructions.
 - [ ] Task: Review direct dependencies and qualify any removals in isolated builds.
   - [ ] Check wheel/sdist contents, Apache-2.0 and external-checkout CLI inputs.
 - [ ] Task: Qualify existing mutation tooling on selected calculation code.
@@ -211,6 +211,15 @@ parity, the conditional precision diagnostic or the migration closure:
 - [ ] Task: Prepare accurate repository metadata and supported badge changes.
   - [ ] Separate remote application from local draft review and service setup.
 - [ ] Task: Phase verification and checkpoint under canonical workflow.
+
+### Documentation build checkpoint — 30 November 2026
+
+The locked Python 3.15.2 Sphinx command builds the manual in
+`docs/build/html`. Furo is selected as the HTML theme. The API page imports
+the current package and indexes seven supported costing, workbook and PSA
+entry points. Repository guide links resolve to their maintained pages.
+A fresh build completed without warnings. The generated overview, API page
+and module index passed navigation and local anchor readback.
 
 ## Phase 6: Optional evaluations and final disposition
 

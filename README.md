@@ -110,7 +110,7 @@ Note: Percentage-like inputs must be provided in consistent units (e.g., fractio
     ```bash
     make docs
     ```
-    The output will be in the `docs/_build/html` directory.
+    Open `docs/build/html/index.html`.
 
 
 ## CI and local verification
@@ -118,7 +118,7 @@ Note: Percentage-like inputs must be provided in consistent units (e.g., fractio
 Use `uv sync --locked --python 3.15.2` and verify `.venv/bin/python --version`.
 For small PRs, run focused local checks and use the required Actions `build` for
 the full pre-merge run. `make ci` runs the full local suite through the locked
-environment. [Conductor verification workflow](conductor/workflow.md#verification-and-release)
+environment. [Conductor verification workflow](https://github.com/edithatogo/microcosting_healthworkforce/blob/main/conductor/workflow.md#verification-and-release)
 
 CI uses the same runtime and lock, with pytest coverage, Ruff formatting and ALL
 lint rules, strict basedpyright, Bandit, a wheel build and an installed CLI help
@@ -203,8 +203,8 @@ snapshots or timed activities with effective-dated conditions. The
 quantities as a common-date snapshot or a dated event series using the same
 `price_units` library function.
 
-Start with the [runnable synthetic unit examples and input/output guide](docs/unit_quote_cli.md)
-and the [library capability guide](docs/costing_v2_foundation.md).
+Start with the synthetic unit examples and the library capability guide.
+[Unit examples](https://github.com/edithatogo/microcosting_healthworkforce/blob/main/docs/unit_quote_cli.md) · [Library guide](https://github.com/edithatogo/microcosting_healthworkforce/blob/main/docs/costing_v2_foundation.md)
 The examples provide no real award rates or worker eligibility. Source-backed
 accepted releases, roster history and supported rule interactions remain explicit
 requirements; dynamic costing does not mean PSA, and a cost change does not
@@ -219,7 +219,7 @@ same productive-time basis as the annual cost.
 ## Dapane and canonical Python imports
 
 Use `microcosting_healthworkforce` for new integrations. Existing console names and
-legacy `src` imports retain explicit compatibility. The [Dapane consumer](docs/dapane_consumer.md)
+legacy `src` imports retain explicit compatibility. The [Dapane consumer](https://github.com/edithatogo/microcosting_healthworkforce/blob/main/docs/dapane_consumer.md)
 exports immutable public-source quotation snapshots and keeps all shared valuation
 in the optional native Dapane package. Provider and genomics environments retain
 their own exact Python pins.
