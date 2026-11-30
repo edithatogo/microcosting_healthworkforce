@@ -7,6 +7,7 @@ import polars as pl
 import pytest
 
 from microcosting_healthworkforce.projection import (
+    project_costs,
     project_workbook_costs,
     project_workbook_pda_amount,
     project_workbook_vehicle_amounts,
@@ -27,6 +28,29 @@ def test_workbook_projection_uses_simple_indexation_and_fixed_cost() -> None:
         base,
         pl.Series([0.015, 0.0]),
         pl.Series([10000, 10000]),
+    )
+    tiers = ("LL", "Mid", "UL")
+    workbook_horizon = 5
+    legacy_horizon = 6
+    historical_execution = project_costs(
+        base,
+        pl.DataFrame({"Grade(s)_Indexation per annum (%)": [0.015, 0.0]}),
+    )
+    assert_that(
+        result.columns
+        == [
+            f"Calculated_Cost_{tier}_Y{year}"
+            for year in range(workbook_horizon)
+            for tier in tiers
+        ],
+    )
+    assert_that(
+        historical_execution.columns
+        == [
+            f"Calculated_Cost_{tier}_Y{year}"
+            for year in range(legacy_horizon)
+            for tier in tiers
+        ],
     )
     assert_that(
         result["Calculated_Cost_Mid_Y1"].to_list()
