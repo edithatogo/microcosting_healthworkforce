@@ -46,7 +46,9 @@ from microcosting_healthworkforce.condition_candidates import (
     build_condition_subset,
 )
 
-candidates = ConditionCandidateSet.model_validate_json(Path("candidates.json").read_bytes())
+candidates = ConditionCandidateSet.model_validate_json(
+    Path("candidates.json").read_bytes()
+)
 review = CandidateReview.model_validate_json(Path("review.json").read_bytes())
 release, pin = build_condition_subset(candidates, review)
 ```
