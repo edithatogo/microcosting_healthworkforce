@@ -653,6 +653,14 @@ requirements. [Hourly availability method](../../../docs/costing_v2_foundation.m
 
 ## Phase 4: Static snapshot and quantity-based microcosting
 
+Condition snapshots, dated activities and minimum engagements now project
+Decimal amounts once from exact rational products. Previously, a rounded
+hourly rate could make a three-hour AUD 100/3 calculation display 99.9999
+while its exact total was 100. The change corrects the Decimal projections;
+it does not change the retained exact total, add a monetary rounding rule,
+or establish real-world eligibility. Projected components may still differ
+slightly from an independently projected total under finite precision.
+
 - [ ] Task: Write failing static costing contracts and economic examples first.
   - [ ] Cover explicit accepted release/date/employer/classification selection,
     missing/overlapping coverage, unit mismatches, positive/zero quantities and rounding.

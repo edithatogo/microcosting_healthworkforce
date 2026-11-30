@@ -2,7 +2,7 @@
 """Minimum engagement scenarios require explicit component selection."""
 
 from datetime import UTC, date, datetime
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from fractions import Fraction
 
 import pytest
@@ -128,4 +128,33 @@ def test_minimum_engagement_retains_exact_fractional_worked_hours() -> None:
     assert_that(
         Fraction(result.exact_total_numerator, result.exact_total_denominator)
         == Fraction(151, 3),
+    )
+
+
+def test_minimum_projects_the_exact_top_up_and_total() -> None:
+    """A three-hour minimum at 100/3 per hour costs exactly 100."""
+    release = example_release().model_copy(
+        update={
+            "conditions": (
+                condition("salary", "salary", "100", "AUD/year"),
+                condition("hours", "paid_hours", "3", "hours/year"),
+            ),
+        },
+    )
+    activity = Activity(
+        activity_id="one-hour",
+        resource_id="worker",
+        starts_at=datetime(2026, 6, 2, 9, tzinfo=UTC),
+        ends_at=datetime(2026, 6, 2, 10, tzinfo=UTC),
+        resources=Decimal(1),
+    )
+    with localcontext() as context:
+        context.prec = 6
+        result = cost_minimum_engagement(release, rule(), activity, "UTC")
+    assert_that(result.worked_cost == Decimal("33.3333"))
+    assert_that(result.minimum_increment == Decimal("66.6667"))
+    assert_that(result.total == Decimal(100))
+    assert_that(
+        Fraction(result.exact_total_numerator, result.exact_total_denominator)
+        == Fraction(100),
     )

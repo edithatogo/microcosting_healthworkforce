@@ -13,9 +13,9 @@ from microcosting_healthworkforce.conditions import (
     ConditionRelease,
     cost_condition_activity,
     exact_hourly_components,
-    hourly_components,
 )
 from microcosting_healthworkforce.costing import Activity
+from microcosting_healthworkforce.numeric import fraction_to_decimal
 
 
 class MinimumEngagementRule(BaseModel):
@@ -116,39 +116,37 @@ def cost_minimum_engagement(
     if source.sha256 != rule.source_sha256:
         msg = "Minimum engagement rule source hash mismatch"
         raise ValueError(msg)
-    rates = hourly_components(release, day)
+    rates = exact_hourly_components(release, day)
     if not set(rule.included_components).issubset(rates):
         msg = "Minimum engagement references an unknown component"
         raise ValueError(msg)
     result = cost_condition_activity(release, activity, local_timezone)
-    worked_hours = sum((segment.hours for segment in result.segments), Decimal(0))
-    guaranteed_hours = max(worked_hours, rule.minimum_hours)
-    increment = (guaranteed_hours - worked_hours) * sum(
-        (rates[name] for name in rule.included_components),
-        Decimal(0),
-    )
     elapsed = activity.ends_at.astimezone(UTC) - activity.starts_at.astimezone(UTC)
     micros = (elapsed.days * 86400 + elapsed.seconds) * 1000000 + elapsed.microseconds
     exact_hours = Fraction(micros, 3600000000)
-    extra_hours = max(Fraction(0), Fraction(rule.minimum_hours) - exact_hours)
-    exact_rates = exact_hourly_components(release, day)
-    exact_total = Fraction(
-        result.exact_total_numerator,
-        result.exact_total_denominator,
-    ) + extra_hours * sum(
-        (exact_rates[name] for name in rule.included_components),
+    guaranteed_hours = max(exact_hours, Fraction(rule.minimum_hours))
+    extra_hours = guaranteed_hours - exact_hours
+    increment = extra_hours * sum(
+        (rates[name] for name in rule.included_components),
         Fraction(0),
+    )
+    exact_total = (
+        Fraction(
+            result.exact_total_numerator,
+            result.exact_total_denominator,
+        )
+        + increment
     )
     return MinimumEngagementResult(
         release_id=release.release_id,
         activity_id=activity.activity_id,
         starts_at=activity.starts_at,
         ends_at=activity.ends_at,
-        worked_hours=worked_hours,
-        paid_minimum_hours=guaranteed_hours,
+        worked_hours=fraction_to_decimal(exact_hours),
+        paid_minimum_hours=fraction_to_decimal(guaranteed_hours),
         worked_cost=result.total,
-        minimum_increment=increment,
-        total=result.total + increment,
+        minimum_increment=fraction_to_decimal(increment),
+        total=fraction_to_decimal(exact_total),
         exact_total_numerator=exact_total.numerator,
         exact_total_denominator=exact_total.denominator,
         included_components=rule.included_components,
