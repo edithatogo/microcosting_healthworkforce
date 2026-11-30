@@ -13,15 +13,17 @@ such scopes. Review these scopes individually.
 | Public | 96 | 22 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 40 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 40 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 0 | Identify the appointing university, hospital or institute and the staff stream. |
+| Research and academic | 96 | 1 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 0 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 102 references support specific salary or condition cases. The 80
+The 103 references support specific salary or condition cases. The 80
 private and not-for-profit links reuse five classification groups from the
-same national schedule. The other 474 targets have a source route and
-documented appointment evidence requirements. The 1,329 previously replayed quote records remain a
-separate count of source values and cases, including the NT general
+same national schedule. The Victorian research reference below is an advertised
+role comparator, not an accepted employment cost. The other 473 targets have
+a source route and documented appointment evidence requirements. The 1,329
+previously replayed quote records remain a separate count of source values
+and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
 
 The reviewed NT Health P2 diagnostic radiographer example uses the
@@ -36,6 +38,19 @@ advertisement supplies a full-time fortnightly salary range. Its endpoints
 have synthetic ordinary-hours replays. Select the actual appointment, rate,
 roster and other conditions before costing a worker.
 [Role scope and limits](../tracks/workforce-source-coverage_20261106/plan.md#metro-south-health-registered-nurse-scope--30-november-2026)
+
+For Victorian research roles, MCRI advertised a full-time bioinformatician
+on 22 June 2022 at AUD 98,092–114,992 per year plus super. The associated
+position description names Research Salaries Level A Step 6 to Level B Step 2.
+A separate 20 July 2022 research-assistant advertisement gives AUD
+79,920–97,330 plus super and its position description names Research Salaries
+Level A Steps 1–5. These are two advertised roles on their respective dates;
+they do not establish an actual appointment, an instrument's full salary table,
+or the workbook's professional-and-administrative Level 5–8 amounts.
+[Bioinformatician advertisement](https://www.ethicaljobs.com.au/members/mcrijobs/bioinformatician)
+· [Position description](https://static.ethicaljobs.com.au/media/1655878914_BAKAF_.pdf)
+· [Research-assistant advertisement](https://www.ethicaljobs.com.au/members/mcrijobs/research-assistant-bioinformatics)
+· [Position description](https://static.ethicaljobs.com.au/media/1658296243_owhvZ_.pdf)
 
 ## Source routes
 

@@ -18,7 +18,7 @@ from tests.checks import assert_that
 from tests.test_source_registry import source
 
 SCREENED_TARGETS = 576
-SCOPED_REFERENCES = 102
+SCOPED_REFERENCES = 103
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:
@@ -125,6 +125,9 @@ def test_costing_scope_matches_every_published_screening_target() -> None:
         == SCOPED_REFERENCES,
     )
     assert_that(all(item.default_costing == "excluded" for item in decisions.values()))
+    research = decisions[GapTarget("VIC", "research_academic", "research_academic")]
+    assert_that(research.scoped_reference == "MCRI 2022 research-role advertisements")
+    assert_that(research.exclusion_reason == "research_appointment")
     legacy_rows = {
         f"Labour - Prices!D{row}"
         for start in (4, 10, 16, 22, 28)
