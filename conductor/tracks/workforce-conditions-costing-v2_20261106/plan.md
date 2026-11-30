@@ -1670,3 +1670,35 @@ not an accepted real-world cost or a verified payroll period. Other ordinary
 hours require the applicable source basis. Before a real release, establish
 appointment, instrument chain, payroll calendar and rounding; preserve any
 separate roster, allowance and retrospective rules.
+
+## Source retrieval and frozen knowledge — 30 November 2026
+
+An accepted condition release could previously declare a knowledge cutoff
+before its held source was retrieved. An undated release could also be placed
+in a history edition before the source capture, and separately sourced overtime,
+minimum-engagement, capped-overtime, derived and interaction rules could use a
+later capture. The same gap affected ordinary rates combined with a separately
+dated availability quote and a retrospective pay-period authority.
+
+The shared source guard now checks retrieval against each explicit release,
+history-edition or applicable rule review cutoff. It checks only sources used
+by core conditions at the release boundary; rule-only sources are checked when
+the rule is used. Retrospective work can still precede source retrieval when
+reviewed authority allows it. A retrospective authority's first-known date and
+later review cutoff remain distinct. A missing publication date does not become
+a guessed date, and an undated legacy release still has no inferred cutoff.
+The original publication-date and source-scope checks remain in force.
+
+The focused retrieval, publication, history, retrospective and candidate
+selection passed 34 tests. The adjacent assignment, derived-component and
+pay-period checks initially passed 45 of 46; the remaining synthetic example
+was corrected to record source retrieval in 2024 before its 2024 review, and
+its failure-only rerun passed. Older serialized releases with later retrievals
+may now be rejected without changing their pin hashes; reconcile their actual
+source evidence and review date instead of rewriting history. A frozen history
+also checks every verified, in-scope source that a separate rule could select.
+Later out-of-scope or unresolved leads remain permitted. The history pin does
+not establish when a separately supplied rule definition was reviewed; retain
+that decision evidence and use an explicit release cutoff for combined
+calculations. Four targeted history cases and the existing history regression
+selection passed.

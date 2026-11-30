@@ -112,6 +112,7 @@ def cost_minimum_engagement(
         release.employer,
         release.classification,
     ).require_published_by(release.as_known_at)
+    source.require_retrieved_by(release.as_known_at)
     if source.sha256 != rule.source_sha256:
         msg = "Minimum engagement rule source hash mismatch"
         raise ValueError(msg)

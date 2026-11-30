@@ -142,6 +142,7 @@ def first_full_period(
     start, end = calendar.boundaries[candidate : candidate + 2]
     zone = ZoneInfo(rule.timezone)
     evidence = rule.retrospective
+    knowledge_cutoff = evidence.as_known_at if evidence is not None else None
     if evidence is not None:
         for known_date in (evidence.known_from, evidence.as_known_at):
             source = sources.require_applicable(
@@ -151,6 +152,7 @@ def first_full_period(
                 rule.employer,
                 rule.classification,
             ).require_published_by(evidence.known_from)
+            source.require_retrieved_by(evidence.as_known_at)
             if source.sha256 != rule.source_sha256:
                 msg = "Pay-period rule source hash mismatch"
                 raise ValueError(msg)
@@ -169,6 +171,7 @@ def first_full_period(
             ).require_published_by(
                 evidence.known_from if evidence is not None else None,
             )
+            source.require_retrieved_by(knowledge_cutoff)
             if source.sha256 != rule.source_sha256:
                 msg = "Pay-period rule source hash mismatch"
                 raise ValueError(msg)

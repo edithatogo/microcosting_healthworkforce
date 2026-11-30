@@ -140,6 +140,7 @@ def _require_rule_source(
             release.employer,
             release.classification,
         ).require_published_by(release.as_known_at)
+        source.require_retrieved_by(release.as_known_at)
         if source.sha256 != rule.source_sha256:
             msg = "Overtime rule source hash mismatch"
             raise ValueError(msg)

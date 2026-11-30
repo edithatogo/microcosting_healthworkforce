@@ -106,6 +106,15 @@ class SourceRecord(BaseModel):
             raise ValueError(message)
         return self
 
+    def require_retrieved_by(self, knowledge_date: date | None) -> Self:
+        """Reject source captures later than an explicitly supplied cutoff."""
+        if knowledge_date is not None and (
+            self.retrieved_at is None or self.retrieved_at.date() > knowledge_date
+        ):
+            message = "Source retrieval is after the declared knowledge cutoff"
+            raise ValueError(message)
+        return self
+
     def verify_bytes(self, path: Path) -> None:
         """Verify an explicitly selected local artifact without changing its status."""
         if (
