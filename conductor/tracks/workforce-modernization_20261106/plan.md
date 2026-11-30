@@ -311,12 +311,8 @@ badge route if applied. Metadata application is a separate repository task.
 
 ## Phase 6: Optional evaluations and final disposition
 
-- [ ] Task: Record adopt/defer decisions for QMC, marimo, ty and documentation UI.
-  - [ ] For QMC, demonstrate sampler/dependence/convergence and Sobol balance.
-  - [ ] For marimo, demonstrate shared-engine execution and synthetic examples.
-  - [ ] For ty, verify 3.15 compatibility without replacing basedpyright prematurely.
-  - [ ] Retain Sphinx unless an unmet requirement justifies migration.
-- [ ] Task: Record JAX/NumPyro and NMB/VOI prerequisites as deferred scope.
+- [x] Task: Record adopt/defer decisions for QMC, marimo, ty and documentation UI.
+- [x] Task: Record JAX/NumPyro and NMB/VOI prerequisites as deferred scope.
 - [ ] Task: Run coherent final full gates and clean installed-package checks.
   - [ ] Reuse exact unchanged evidence and obtain designated-owner oracle readback.
   - [ ] Separate implementation completion from unresolved scientific acceptance.
@@ -324,6 +320,20 @@ badge route if applied. Metadata application is a separate repository task.
   - [ ] Screen complete outgoing history; exclude data and private artifacts.
   - [ ] Require exact-head hosted checks and receiving-main readback if later authorized.
 - [ ] Task: Phase verification and final track disposition under canonical workflow.
+
+### Optional tooling decisions — 30 November 2026
+
+| Option | Decision | Basis and trigger for reconsideration |
+| --- | --- | --- |
+| Sobol or Halton QMC | Defer | Retain the seeded NumPy replay while the annual reference and scientific uncertainty model remain open. An evaluation needs distribution transforms, supported dependence, reproducibility and convergence against the qualified Monte Carlo reference. Record scrambling and use power-of-two counts for the Sobol balance check. |
+| marimo | Defer | The installed CLI and library cover the current replay. An interactive use case would need shared-engine execution, synthetic shareable inputs and a reproducible noninteractive run. |
+| ty | Defer | Keep strict basedpyright on the qualified Python 3.15.2 toolchain. An advisory trial needs Python 3.15 syntax and stub compatibility and a measured benefit on this package. |
+| Documentation UI | Retain Sphinx, Furo and MyST | The qualified build indexes the supported API and passes navigation readback. Evaluate MkDocs or Quarto for an unmet documentation requirement, with equation and API link parity. |
+| JAX or NumPyro | Defer | Establish a measured numerical or inference requirement beyond the current NumPy and Polars implementation and retain an independent comparison. |
+| NMB or VOI | Defer | Specify the decision alternatives, effectiveness outcomes, willingness-to-pay and agreed estimand. |
+
+Final package qualification, integration and scientific acceptance remain
+open. [Documentation and package evidence](#documentation-build-checkpoint--30-november-2026)
 
 ## Integration checkpoint — 6 November 2026
 
@@ -428,6 +438,21 @@ are AUD 586 for a mean, AUD 528 for a lower bound and AUD 635 for an
 upper bound. Exact annual reproduction remains open pending the
 original script and inputs or the saved fitted parameters and draws
 with the random number generator and bootstrap settings.
+
+### Published annual and hourly unit comparison
+
+An exact interval check compared the S5 and S6 mean and two bounds for
+each of the 25 state and role rows. It allowed half a dollar either side
+of each displayed number and tested whether the scaled hourly interval
+overlapped the annual interval. The workbook's row-specific weekly hours
+times 52 fit 34 of 75 statistic pairs. A common 38-hour week fits 70
+pairs. The Queensland pathologist mean and bounds admit disjoint
+denominator ranges, so the three statistics cannot all follow one fixed
+conversion for that row. [Final journal supplement](https://connectsci.au/ah/article-supplement/233393/pdf/ah24126_ac/)
+
+The original annual replay still needs its actual hours basis and any
+separate simulation and resampling settings. The retained comparison is
+bound to the journal transcription and original workbook hashes.
 
 ## Configuration contract checkpoint — 30 November 2026
 
