@@ -18,6 +18,7 @@ from microcosting_healthworkforce.psa_simulation import (
     SimulationSpec,
     complete_mean_cost,
     parameter_draws,
+    prepare_row_weights,
 )
 
 logger = logging.getLogger(__name__)
@@ -37,12 +38,14 @@ def load_psa_scenarios(file_path: str) -> list[dict[str, Any]]:
         raise ValueError(message) from error
 
 
-@with_config(ConfigDict(strict=True, extra="forbid"))
+@with_config(ConfigDict(strict=True, extra="forbid", arbitrary_types_allowed=True))
 class PSAOptions(TypedDict):
-    """The optional seed and draw callback for the shared simulation."""
+    """The optional seed, draw callback and explicit aggregation weights."""
 
     seed: NotRequired[int]
     record_draw: NotRequired[Callable[[int, Mapping[str, float]], None] | None]
+    row_weights: NotRequired[pl.DataFrame | None]
+    weight_basis: NotRequired[str | None]
 
 
 PSA_OPTIONS = TypeAdapter(PSAOptions)
@@ -74,6 +77,18 @@ def run_psa_analysis(
     base_inputs = base_case_df.drop(derived, strict=False)
     keys = [key for key in ("Jurisdiction", "Personnel type") if key in base_inputs]
     expected_identity = base_inputs.select(keys) if keys else None
+    row_weights = settings.get("row_weights")
+    basis = settings.get("weight_basis")
+    if row_weights is None:
+        if basis is not None:
+            message = "PSA weight basis requires row weights"
+            raise ValueError(message)
+        normalized_weights = None
+    else:
+        if basis is None or not basis.strip():
+            message = "PSA row weights require an explicit basis"
+            raise ValueError(message)
+        normalized_weights = prepare_row_weights(expected_identity, row_weights)
 
     draws = parameter_draws(scenarios, param_to_col_map, set(base_inputs.columns), spec)
     prepared: Callable[[pl.DataFrame], pl.DataFrame] | None = None
@@ -94,6 +109,7 @@ def run_psa_analysis(
             result_df,
             base_inputs.height,
             expected_identity=expected_identity,
+            row_weights=normalized_weights,
         )
         all_results.append({"iteration": i, "mean_cost": mean_cost})
         if record_draw is not None:

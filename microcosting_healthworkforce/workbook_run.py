@@ -367,6 +367,26 @@ class WorkforceRun:
                     logging.getLogger(__name__).exception("Unable to save PSA failure")
                 raise
 
+    def _psa_weights(
+        self,
+        receipt: dict[str, object],
+        hashes: dict[str, str | None],
+    ) -> tuple[pl.DataFrame | None, str | None]:
+        """Read one optional weight input and record its identity."""
+        weights_path = getattr(self.args, "psa_weights", None)
+        weight_basis: str | None = getattr(self.args, "psa_weight_basis", None)
+        if (weights_path is None) != (weight_basis is None):
+            message = "PSA row weights and their basis must be supplied together"
+            raise ValueError(message)
+        row_weights = None
+        if weights_path is not None:
+            weight_bytes = Path(weights_path).read_bytes()
+            hashes["weights_file"] = sha256(weight_bytes).hexdigest()
+            row_weights = pl.read_csv(BytesIO(weight_bytes))
+            receipt["aggregation"] = "caller_weighted_workforce_row_mean"
+            receipt["weight_basis"] = weight_basis
+        return row_weights, weight_basis
+
     def _stage_psa(
         self,
         stage: Path,
@@ -384,6 +404,7 @@ class WorkforceRun:
         formulas = json.dumps(self.formulas, sort_keys=True).encode("utf-8")
         hashes["prepared_polars_table"] = sha256(prepared.getbuffer()).hexdigest()
         hashes["formula_definitions"] = sha256(formulas).hexdigest()
+        row_weights, weight_basis = self._psa_weights(receipt, hashes)
 
         draft = stage / "draws.jsonl"
         record: Callable[[int, Mapping[str, float]], None] | None = None
@@ -404,6 +425,8 @@ class WorkforceRun:
                 spec.iterations,
                 record_draw=record,
                 seed=spec.seed,
+                row_weights=row_weights,
+                weight_basis=weight_basis,
             )
 
         psa = PSA_SCHEMA.validate(simulations)

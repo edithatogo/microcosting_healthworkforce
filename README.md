@@ -153,8 +153,8 @@ hooks stay enabled; setup does not install hooks into another owner's checkout.
 
 PSA applies one absolute draw per declared parameter to every workforce row in an
 iteration. Parameters are sampled separately using NumPy's seeded Generator;
-this does not declare an empirically supported correlation model. The result is
-an unweighted mean across the workforce rows. Equal seeds across legacy NumPy
+this does not declare an empirically supported correlation model. By default the
+result is an unweighted mean across the workforce rows. Equal seeds across legacy NumPy
 RandomState and Generator implementations do not establish draw-level parity.
 
 The PSA API recalculates derived base costs after sampling, including when a
@@ -209,6 +209,25 @@ and its filename and SHA-256 are recorded in the successful run's provenance.
 If generation fails, `psa_failure.json` records the error type and available
 input fingerprints. The previous successful results and draw archive remain
 available.
+
+An analyst may instead supply explicit row weights and a description of their
+basis. A weights CSV has exactly the columns `Jurisdiction`, `Personnel type`
+and `weight`, with one row for each unique workforce identity. For illustration:
+
+```csv
+Jurisdiction,Personnel type,weight
+A,one,1
+B,two,3
+```
+
+Use `--run-psa --psa-weights weights.csv --psa-weight-basis "declared target and source"`
+with a file matching the actual input identities. The API accepts the same
+columns as a Polars DataFrame through `row_weights`, together with `weight_basis`.
+Weights must be finite and nonnegative, with at least one positive value; they
+are normalized and joined by identity, not by row order. The provenance records
+the supplied basis and the weight-file SHA-256. The caller must justify the
+target population and weight source. This opt-in calculation neither recovers
+the original annual PSA nor validates the distributions or dependence model.
 
 An explicit `gamma` scenario declares positive finite `shape` and `scale` values
 for an absolute parameter draw. The caller supplies the fitted values and their

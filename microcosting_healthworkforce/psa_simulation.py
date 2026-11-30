@@ -149,13 +149,73 @@ def parameter_draws(
         }
 
 
+_WEIGHT_KEYS = ("Jurisdiction", "Personnel type")
+
+
+def _weight_identities(frame: pl.DataFrame) -> list[tuple[str, str]]:
+    """Require unique, nonblank identities in either input table."""
+    message = "PSA row weights require unique, complete workforce identities"
+    result: list[tuple[str, str]] = []
+    for jurisdiction, role in frame.select(_WEIGHT_KEYS).iter_rows():
+        if not (
+            isinstance(jurisdiction, str)
+            and jurisdiction.strip()
+            and isinstance(role, str)
+            and role.strip()
+        ):
+            raise ValueError(message)
+        result.append((jurisdiction, role))
+    if len(result) != len(set(result)):
+        raise ValueError(message)
+    return result
+
+
+def prepare_row_weights(
+    identity: pl.DataFrame | None,
+    weights: pl.DataFrame,
+) -> dict[tuple[str, str], float]:
+    """Validate and normalize caller weights against unique workforce identities."""
+    if (
+        identity is None
+        or identity.columns != list(_WEIGHT_KEYS)
+        or identity.is_empty()
+    ):
+        message = "PSA row weights require unique, complete workforce identities"
+        raise ValueError(message)
+    if set(weights.columns) != {*_WEIGHT_KEYS, "weight"}:
+        message = "PSA row weights require both identity columns and weight"
+        raise ValueError(message)
+
+    expected = _weight_identities(identity)
+    actual = _weight_identities(weights)
+    if set(actual) != set(expected):
+        message = "PSA row weights must cover exactly the workforce identities"
+        raise ValueError(message)
+    column = weights["weight"]
+    if not column.dtype.is_numeric() or column.null_count():
+        message = "PSA row weights must be finite nonnegative numbers"
+        raise ValueError(message)
+    values = [float(value) for value in column]
+    if not all(math.isfinite(value) and value >= 0 for value in values):
+        message = "PSA row weights must be finite nonnegative numbers"
+        raise ValueError(message)
+    largest = max(values, default=0.0)
+    if largest <= 0:
+        message = "PSA row weights must include a positive weight"
+        raise ValueError(message)
+    scaled = [value / largest for value in values]
+    total = math.fsum(scaled)
+    return {key: value / total for key, value in zip(actual, scaled, strict=True)}
+
+
 def complete_mean_cost(
     result: pl.DataFrame,
     expected_rows: int,
     *,
     expected_identity: pl.DataFrame | None = None,
+    row_weights: dict[tuple[str, str], float] | None = None,
 ) -> float:
-    """Reject omitted or nonfinite role costs before taking their unweighted mean."""
+    """Reject incomplete costs before applying the selected aggregation."""
     column = "Calculated_Cost_Mid_Y0"
     if expected_rows <= 0 or result.height != expected_rows or column not in result:
         message = "PSA calculation must retain every workforce row and its cost"
@@ -178,7 +238,25 @@ def complete_mean_cost(
     ):
         message = "PSA requires a complete finite numeric cost for every row"
         raise ValueError(message)
-    mean = numeric(costs.mean())
+    if row_weights is None:
+        mean = numeric(costs.mean())
+    else:
+        if expected_identity is None or expected_identity.columns != list(_WEIGHT_KEYS):
+            message = "PSA row weights require the original workforce identities"
+            raise ValueError(message)
+        identities = _weight_identities(result)
+        values = list(row_weights.values())
+        if (
+            set(identities) != set(row_weights)
+            or not all(math.isfinite(value) and 0 <= value <= 1 for value in values)
+            or not math.isclose(math.fsum(values), 1.0, rel_tol=1e-12, abs_tol=1e-12)
+        ):
+            message = "PSA normalized row weights must match the workforce identities"
+            raise ValueError(message)
+        mean = math.fsum(
+            float(cost) * row_weights[identity]
+            for identity, cost in zip(identities, costs, strict=True)
+        )
     if not math.isfinite(mean):
         message = "PSA mean cost is nonfinite"
         raise ValueError(message)

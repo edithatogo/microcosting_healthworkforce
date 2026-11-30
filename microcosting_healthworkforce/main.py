@@ -39,6 +39,14 @@ def _setup_arg_parser() -> argparse.ArgumentParser:
         help="Number of iterations for the PSA.",
     )
     parser.add_argument(
+        "--psa-weights",
+        help="CSV of explicit jurisdiction, personnel-type and weight values.",
+    )
+    parser.add_argument(
+        "--psa-weight-basis",
+        help="Describe the estimand and basis of the supplied PSA weights.",
+    )
+    parser.add_argument(
         "--profile",
         action="store_true",
         help="Enable profiling.",
@@ -65,7 +73,14 @@ def _setup_arg_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     """Run the selected workload, optionally recording a CPU profile."""
-    args = _setup_arg_parser().parse_args()
+    parser = _setup_arg_parser()
+    args = parser.parse_args()
+    if (args.psa_weights is None) != (args.psa_weight_basis is None):
+        parser.error("--psa-weights and --psa-weight-basis must be supplied together")
+    if args.psa_weights is not None and not args.run_psa:
+        parser.error("--psa-weights requires --run-psa")
+    if args.psa_weight_basis is not None and not args.psa_weight_basis.strip():
+        parser.error("--psa-weight-basis must not be blank")
     if args.profile:
         cProfile.runctx("run(args)", globals(), locals(), sort="cumulative")
     else:
