@@ -25,6 +25,14 @@ terminate operation. `verify_bytes` checks a selected file against its hash; the
 model does not independently verify that a document is authoritative or applicable.
 Reviewers must establish those claims and retain evidence separately.
 
+`microcosting_healthworkforce.source_gaps` requires nonblank, trimmed target
+identities and complete discovery-lead scope. Screening and review loading
+reject case-only duplicate targets; lead IDs and profession-family entries
+also cannot differ only by case within one collection. The original spelling is
+retained and matching remains exact: the library does not infer an employer,
+normalize an unknown label or turn a source lead into coverage. Existing padded
+or duplicate inputs must be reconciled explicitly before reuse.
+
 ## Static and dynamic calculations
 
 `src.costing` provides `cost_static` for explicit resource-hours at an instant
