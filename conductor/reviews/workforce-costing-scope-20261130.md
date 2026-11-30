@@ -10,17 +10,17 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a scoped reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 31 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 32 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 40 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 41 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 2 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 0 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 114 references support specific salary or condition cases. Eighty private
+The 115 references support specific salary or condition cases. Eighty private
 and not-for-profit links reuse five classification groups from the same national
 schedule. The Victorian advertisements below are role comparators, not accepted
-employment costs. The other 462 targets have
+employment costs. The other 461 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -38,6 +38,19 @@ advertisement supplies a full-time fortnightly salary range. Its endpoints
 have synthetic ordinary-hours replays. Select the actual appointment, rate,
 roster and other conditions before costing a worker.
 [Role scope and limits](../tracks/workforce-source-coverage_20261106/plan.md#metro-south-health-registered-nurse-scope--30-november-2026)
+
+For NSW public nursing, the 2025 Public Health System Nurses' and Midwives'
+State Award lists weekly salaries of AUD 1,566.70 for a first-year registered
+nurse or midwife and AUD 2,199.60 for year eight and thereafter in its
+1 July 2026 column. NSW Health's May 2026 information bulletin repeats those
+amounts. Award clause 59 describes its nursing and midwifery scope and states
+the general commencement and duration; the next displayed rate column begins
+1 July 2027. A synthetic three-quarter-week exposure was checked against each
+selected rate. Review the actual employer, appointment, year, instrument
+variations and roster before using either price; the example does not establish
+an employee's pay or calculate allowances.
+[Award, Table 1](https://www.health.nsw.gov.au/careers/conditions/Awards/nurses.PDF#page=95)
+· [NSW Health bulletin](https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/IB2026_018.pdf#page=6)
 
 For Victorian research roles, MCRI advertised a full-time bioinformatician
 on 22 June 2022 at AUD 98,092–114,992 per year plus super. The associated
