@@ -38,6 +38,7 @@ class ScopeDecision:
     scoped_reference: str | None
     required_scope: str
     default_costing: Literal["excluded"] = "excluded"
+    legacy_reference_cells: tuple[str, ...] = ()
 
 
 def _scope_rows(path: Path, required: tuple[str, ...]) -> list[dict[str, str]]:
@@ -76,8 +77,13 @@ def load_scope_review(
     review_file: Path,
 ) -> dict[GapTarget, ScopeDecision]:
     """Require one reviewed decision for each target in the screening denominator."""
-    screened = [_gap_target(row) for row in _scope_rows(screening_file, SCOPE_KEYS)]
-    expected = set(screened)
+    screened = _scope_rows(screening_file, SCOPE_KEYS)
+    expected = {
+        _gap_target(row): tuple(
+            ref for ref in row.get("legacy_reference_cells", "").split(";") if ref
+        )
+        for row in screened
+    }
     if not expected or len(expected) != len(screened):
         message = "Screening register must contain distinct targets"
         raise ValueError(message)
@@ -112,8 +118,9 @@ def load_scope_review(
             exclusion_reason=row["exclusion_reason"],
             scoped_reference=row["scoped_reference"].strip() or None,
             required_scope=row["required_scope"],
+            legacy_reference_cells=expected[target],
         )
-    missing = expected.difference(decisions)
+    missing = expected.keys() - decisions.keys()
     if missing:
         message = f"Missing reviewed targets: {len(missing)} of {len(expected)}"
         raise ValueError(message)
