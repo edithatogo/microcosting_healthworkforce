@@ -9,6 +9,7 @@ lazy from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from microcosting_healthworkforce.numeric import fraction_to_decimal
 lazy from microcosting_healthworkforce.costing import Activity
 lazy from microcosting_healthworkforce.pay_period_effective import (
     RetrospectiveAuthority,
@@ -208,26 +209,10 @@ def hourly_components(release: ConditionRelease, when: date) -> dict[str, Decima
     No other component is included in the fraction base, and this rule does not
     determine whether a condition applies to a particular worker or shift.
     """
-    release = ConditionRelease.model_validate(release.model_dump())
-    current = [
-        c for c in release.conditions if c.effective_from <= when < c.effective_to
-    ]
-    salaries = [c for c in current if c.kind == "salary"]
-    hours = [c for c in current if c.kind == "paid_hours"]
-    if len(salaries) != 1 or len(hours) != 1:
-        msg = "Exactly one salary and paid-hours condition must cover the date"
-        raise ValueError(msg)
-    salary, paid_hours = salaries[0], hours[0]
-    divisor = salary.payroll_salary_divisor
-    numerator = paid_hours.value if divisor is None else Decimal(divisor.numerator)
-    denominator = 1 if divisor is None else divisor.denominator
-    result = {salary.component: salary.value * denominator / numerator}
-    for item in current:
-        if item.kind == "fixed_annual":
-            result[item.component] = item.value / paid_hours.value
-        elif item.kind == "salary_fraction":
-            result[item.component] = salary.value * item.value * denominator / numerator
-    return result
+    return {
+        name: fraction_to_decimal(value)
+        for name, value in exact_hourly_components(release, when).items()
+    }
 
 
 class ConditionCostSegment(BaseModel):
@@ -327,12 +312,14 @@ def cost_condition_snapshot(
     """
     release = ConditionRelease.model_validate(release.model_dump())
     quantity = SnapshotQuantity(hours=hours)
-    rates = hourly_components(release, when)
-    components = {name: rate * quantity.hours for name, rate in rates.items()}
-    exact = sum(
-        exact_hourly_components(release, when).values(),
-        Fraction(0),
-    ) * Fraction(quantity.hours)
+    exact_components = {
+        name: rate * Fraction(quantity.hours)
+        for name, rate in exact_hourly_components(release, when).items()
+    }
+    components = {
+        name: fraction_to_decimal(amount) for name, amount in exact_components.items()
+    }
+    exact = sum(exact_components.values(), Fraction(0))
     return ConditionSnapshotResult(
         release_id=release.release_id,
         method_id=release.method_id,
@@ -342,7 +329,7 @@ def cost_condition_snapshot(
         as_of=when,
         hours=quantity.hours,
         components=components,
-        total=sum(components.values(), Decimal(0)),
+        total=fraction_to_decimal(exact),
         exact_total_numerator=exact.numerator,
         exact_total_denominator=exact.denominator,
         conditions=tuple(
@@ -378,19 +365,15 @@ def cost_condition_activity(
             raise ValueError(msg)
         stop = min(end, next_day)
         duration = stop - cursor
-        seconds = Decimal(duration.days * 86400 + duration.seconds) + Decimal(
-            duration.microseconds,
-        ) / Decimal(1000000)
-        hours = seconds / Decimal(3600) * activity.resources
         microseconds = (
             duration.days * 86400 + duration.seconds
         ) * 1000000 + duration.microseconds
         exact_hours = Fraction(microseconds, 3600000000) * Fraction(activity.resources)
-        exact_total += (
-            sum(exact_hourly_components(release, day).values(), Fraction(0))
-            * exact_hours
-        )
-        rates = hourly_components(release, day)
+        exact_components = {
+            name: rate * exact_hours
+            for name, rate in exact_hourly_components(release, day).items()
+        }
+        exact_total += sum(exact_components.values(), Fraction(0))
         active = tuple(
             c.condition_id
             for c in release.conditions
@@ -400,20 +383,22 @@ def cost_condition_activity(
             ConditionCostSegment(
                 starts_at=cursor,
                 ends_at=stop,
-                hours=hours,
+                hours=fraction_to_decimal(exact_hours),
                 condition_ids=active,
-                components={name: value * hours for name, value in rates.items()},
+                components={
+                    name: fraction_to_decimal(value)
+                    for name, value in exact_components.items()
+                },
             ),
         )
         cursor = stop
-    total = sum((sum(s.components.values(), Decimal(0)) for s in segments), Decimal(0))
     return ConditionCostResult(
         release_id=release.release_id,
         method_id=release.method_id,
         activity_id=activity.activity_id,
         resource_id=activity.resource_id,
         timezone=local_timezone,
-        total=total,
+        total=fraction_to_decimal(exact_total),
         exact_total_numerator=exact_total.numerator,
         exact_total_denominator=exact_total.denominator,
         segments=tuple(segments),

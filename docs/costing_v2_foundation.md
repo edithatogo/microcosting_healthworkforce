@@ -161,16 +161,16 @@ rate as a declared allocation method; their actual timing is not inferred. This
 method does not combine the minimum with overtime, shift penalties, multiple
 engagements or changes across local dates.
 
-Flat-rate and condition-activity results also expose `exact_total_numerator` and
-`exact_total_denominator`: an unrounded rational total calculated directly from
-the supplied decimal conditions and elapsed microseconds. The existing Decimal
-`total` and component segments remain for compatibility and can differ by small
-context-precision amounts when hours or annual rates do not terminate in base ten.
-Callers should combine the rational totals before applying a declared rounding
-policy when exact aggregation is required. The cumulative overtime and tiered overtime results also provide exact rational
-totals; their existing Decimal fields retain context-precision behaviour. The
-minimum-engagement and capacity scenario methods also expose exact rational
-totals; the capacity scenario additionally exposes its exact productive-hour rate.
+Flat-rate, condition snapshot and condition-activity results expose
+`exact_total_numerator` and `exact_total_denominator`: an unrounded rational
+total calculated from the supplied conditions and quantities. Condition and
+minimum-engagement Decimal amounts are each projected once from their exact
+fractions using the active Decimal context. Projected components can still sum
+to a slightly different Decimal than the independently projected total.
+Combine the rational totals before applying a declared monetary rounding policy
+when exact aggregation is required. Cumulative overtime, tiered overtime,
+minimum engagement and capacity scenarios also expose exact rational totals;
+the capacity scenario additionally exposes its exact productive-hour rate.
 
 ## Exact aggregate presentation
 

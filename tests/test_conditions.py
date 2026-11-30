@@ -2,7 +2,7 @@
 """Synthetic versioned condition and explicit salary-loading rule contracts."""
 
 from datetime import UTC, date, datetime, timedelta
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from fractions import Fraction
 
 import pytest
@@ -238,6 +238,40 @@ def test_exact_total_preserves_nonterminating_annual_rate() -> None:
     assert_that(
         Fraction(result.exact_total_numerator, result.exact_total_denominator)
         == Fraction(100, 3),
+    )
+
+
+def test_condition_amounts_project_exact_product_only_once() -> None:
+    """Three hours at 100/3 cost 100 rather than 99.9999 at precision six."""
+    release = ConditionRelease(
+        release_id="exact-projection",
+        jurisdiction="QLD",
+        employer="Synthetic employer",
+        classification="Synthetic grade",
+        sources=SourceRegistry(records=(source(),)),
+        conditions=(
+            condition("salary", "salary", "100", "AUD/year"),
+            condition("hours", "paid_hours", "3", "hours/year"),
+        ),
+    )
+    start = datetime(2026, 6, 2, 9, tzinfo=UTC)
+    activity = Activity(
+        activity_id="three-hours",
+        resource_id="worker",
+        starts_at=start,
+        ends_at=start + timedelta(hours=3),
+        resources=Decimal(1),
+    )
+    with localcontext() as context:
+        context.prec = 6
+        snapshot = cost_condition_snapshot(release, start.date(), Decimal(3))
+        dynamic = cost_condition_activity(release, activity, "UTC")
+    assert_that(snapshot.total == dynamic.total == Decimal(100))
+    assert_that(snapshot.components["salary"] == Decimal(100))
+    assert_that(dynamic.segments[0].components["salary"] == Decimal(100))
+    assert_that(
+        Fraction(dynamic.exact_total_numerator, dynamic.exact_total_denominator)
+        == Fraction(100),
     )
 
 

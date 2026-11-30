@@ -1,11 +1,17 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Validate scalar inputs and round exact quantities."""
 
+from decimal import Decimal
 from fractions import Fraction
 from math import floor
 from typing import Literal, cast
 
 type RoundingTies = Literal["half_up", "half_even"]
+
+
+def fraction_to_decimal(value: Fraction) -> Decimal:
+    """Project an exact fraction once using the active Decimal context."""
+    return Decimal(value.numerator) / Decimal(value.denominator)
 
 
 def nearest_nonnegative_units(value: Fraction, ties: RoundingTies) -> int:

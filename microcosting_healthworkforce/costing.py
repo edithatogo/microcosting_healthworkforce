@@ -22,6 +22,7 @@ from pydantic import (
     model_validator,
 )
 
+from microcosting_healthworkforce.numeric import fraction_to_decimal
 lazy from microcosting_healthworkforce.source_registry import SourceRegistry
 
 
@@ -232,18 +233,16 @@ class CostSegment:
             rate_id=self.rate.rate_id,
             starts_at=self.start,
             ends_at=self.end,
-            hours=_decimal_value(self.hours),
+            hours=fraction_to_decimal(self.hours),
             exact_hours_numerator=self.hours.numerator,
             exact_hours_denominator=self.hours.denominator,
-            components={key: _decimal_value(value) for key, value in amounts.items()},
+            components={
+                key: fraction_to_decimal(value) for key, value in amounts.items()
+            },
             source_id=self.rate.source_id,
             source_sha256=self.rate.source_sha256,
             citation=self.rate.citation,
         )
-
-
-def _decimal_value(amount: Fraction) -> Decimal:
-    return Decimal(amount.numerator) / Decimal(amount.denominator)
 
 
 def _result(
@@ -270,11 +269,11 @@ def _result(
         release_id=release.release_id,
         method_id=release.method_id,
         currency=release.currency,
-        total=_decimal_value(exact),
+        total=fraction_to_decimal(exact),
         exact_total_numerator=exact.numerator,
         exact_total_denominator=exact.denominator,
         components={
-            key: _decimal_value(value) for key, value in component_totals.items()
+            key: fraction_to_decimal(value) for key, value in component_totals.items()
         },
         rows=tuple(rows),
     )
