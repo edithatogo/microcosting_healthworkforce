@@ -186,6 +186,23 @@ parity, the conditional precision diagnostic or the migration closure:
 - [x] Task: Verify common-draw numerical parity and independent model evidence.
 - [ ] Task: Phase verification and checkpoint under canonical workflow.
 
+### Optional caller-weighted aggregation — 1 December 2026
+
+The PSA API and workbook command can accept explicit weights for unique
+jurisdiction and personnel identities, together with the caller's stated basis.
+They reject missing, duplicate, negative, nonfinite and all-zero weights.
+The workbook provenance records the basis and weight-file fingerprint. The
+existing equal-row default and draw sequence are unchanged. In an independent
+synthetic example, costs of 100 and 400 with weights 1:3 give 325; the
+unweighted mean remains 250, even when the result rows are reordered.
+
+Sixty-two focused PSA, contract and command tests passed on Python 3.15.2.
+A clean installed wheel exercised both aggregations and the weighted runner
+outside the checkout. These are computational checks, not evidence for a
+particular population or a recovered original analysis. The target estimand,
+source and appropriateness of any real weights, original annual run,
+distributions and dependence remain open.
+
 ## Phase 3: Measured computational improvements
 
 - [x] Task: Establish representative eager execution time/memory baselines.
