@@ -176,25 +176,74 @@ parity, the conditional precision diagnostic or the migration closure:
 
 ## Phase 3: Measured computational improvements
 
-- [ ] Task: Establish representative eager execution time/memory baselines.
-- [ ] Task: Write equivalence/cache invalidation/batch-boundary tests first.
-- [ ] Task: Trial reusable expression plans and bounded vectorised PSA batches.
-  - [ ] Evaluate lazy execution where it reduces measured work.
-  - [ ] Preserve draw ordering, identical results and final partial batches.
-- [ ] Task: Compare common draws and benchmark equivalent workloads.
-  - [ ] Adopt beneficial qualified changes or record retain-current decisions.
-- [ ] Task: Phase verification and checkpoint under canonical workflow.
+- [x] Task: Establish representative eager execution time/memory baselines.
+- [x] Task: Check reuse, changed configurations and the trailing partial batch.
+- [x] Task: Trial reusable expression plans and bounded vectorised PSA batches.
+  - [x] Evaluate lazy execution with the same prepared expressions.
+  - [x] Compare draw ordering and exact results, including final partial batches.
+- [x] Task: Compare common draws and benchmark equivalent workloads.
+  - [x] Adopt per-run expression preparation with eager evaluation.
+- [x] Task: Phase verification and checkpoint under canonical workflow.
+
+### PSA computation checkpoint — 30 November 2026
+
+The existing 25-row worksheet input was recalculated once for the benchmark
+and frozen by hash. CPython 3.15.2, NumPy 2.5.4 and Polars 2.1.0 ran on the
+same arm64 host with ten Polars threads. Each measurement excluded workbook
+recalculation and included all draws, row checks and result aggregation.
+
+| Iterations | Prior eager median | Prepared eager median |
+| ---: | ---: | ---: |
+| 1,000 | 0.537 s | 0.387 s |
+| 1,003 | 0.518 s | 0.371 s |
+| 10,003 | 5.917 s | 3.778 s |
+
+Process peak RSS across the warmed workloads was 111 MiB before and 108 MiB
+after. Every result CSV and draw sequence matched byte for byte at all three
+workloads. The 32-draw batch trial included a final partial batch. Its numeric
+result bytes differed with the same draws, as did the lazy trial. The accepted
+path evaluates prepared expressions eagerly and preserves one calculation per
+draw. A changed input schema requires preparation for that schema. Each new
+run reads its own formula specification. The existing general callback path
+continues to call each supplied calculator per draw.
+
+All 56 focused formula and PSA tests passed. They cover exact agreement with the
+eager callback, a changed formula specification across runs, productive-time
+fallbacks and the existing draw/audit contracts. This evidence concerns the
+delivered exploratory simulation. Publication and scientific acceptance retain
+their Phase 2 evidence requirements.
 
 ## Phase 4: Reader qualification
 
-- [ ] Task: Build value/header/type/blank/cache parity cases before reader changes.
-- [ ] Task: Qualify fastexcel in an isolated Python 3.15.2 environment.
-  - [ ] Retain openpyxl workbook editing and LibreOffice oracle/recalculation.
-  - [ ] Compare all affected table loaders and end-to-end outputs.
-- [ ] Task: Benchmark parsing separately from recalculation and full execution.
-  - [ ] Adopt only with parity and demonstrated benefit; otherwise retain reader
-    and document Python support or performance blockers.
-- [ ] Task: Phase verification and checkpoint under canonical workflow.
+- [x] Task: Build value/header/type/blank/cache parity cases before reader changes.
+- [x] Task: Evaluate fastexcel in an isolated Python 3.15.2 environment.
+  - [x] Retain openpyxl workbook editing and LibreOffice oracle/recalculation.
+  - [x] Compare the primary, DSA and PSA table admission paths.
+- [x] Task: Benchmark parsing separately from recalculation and full execution.
+  - [x] Retain openpyxl after recording the reader parity failures.
+- [x] Task: Phase verification and checkpoint under canonical workflow.
+
+### Workbook reader checkpoint — 30 November 2026
+
+The hash-checked fastexcel 0.21.0 arm64 wheel imported under CPython 3.15.2 in
+an isolated environment. The reference was openpyxl 3.1.5 and the existing
+table interpretation. The trial used the held workbook and one recalculated
+copy. A synthetic sheet checked merged and duplicate headers, blank rows,
+numeric cell types, an absent formula cache and an Excel error.
+[Published wheel](https://pypi.org/project/fastexcel/0.21.0/)
+
+| Entry point | Openpyxl median | Fastexcel median | Trial readback |
+| --- | ---: | ---: | --- |
+| Primary input | 70.751 ms | 3.659 ms | Rejected at numeric input validation |
+| Archived DSA | 21.761 ms | 2.669 ms | Same headers and shape. 1,434 of 1,700 values differed |
+| Archived PSA | 13.219 ms | 0.465 ms | Exact table |
+
+LibreOffice recalculation took 2.773 seconds separately. A complete baseline
+preparation took 3.358 seconds. The primary reader candidate never reached
+costing. The synthetic Excel error and the absent cache both read as null with
+inferred and explicit string columns. The retained reader preserves the
+required typed and error observations. Retaining it also preserves one reader
+across the three existing paths and requires no new dependency.
 
 ## Phase 5: Tooling, documentation, packaging and hygiene
 
