@@ -125,6 +125,19 @@ def test_costing_scope_matches_every_published_screening_target() -> None:
         == SCOPED_REFERENCES,
     )
     assert_that(all(item.default_costing == "excluded" for item in decisions.values()))
+    legacy_rows = {
+        f"Labour - Prices!D{row}"
+        for start in (4, 10, 16, 22, 28)
+        for row in range(start, start + 5)
+    }
+    assert_that(
+        {
+            address
+            for item in decisions.values()
+            for address in item.legacy_reference_cells
+        }
+        == legacy_rows,
+    )
 
 
 @pytest.mark.parametrize(

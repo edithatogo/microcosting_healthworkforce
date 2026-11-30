@@ -244,13 +244,29 @@ RX4–RZ7; author intent, employer and actual applicability remain unresolved.
   - [x] Match the 576 reviewed decisions to the original screening targets.
     Preserve all 100 scoped references and require a reason and required
     evidence for every default-costing exclusion.
-  - [ ] Account for all 69 historical entries and 25 source-row references;
-    patterns/ranges remain patterns until actual files are enumerated.
+  - [x] Account for all 69 historical entries and 25 source-row references.
+    Preserve patterns and range endpoints as recorded in the map.
   - [ ] Verify jurisdiction/profession/sector totals and drill-down to instrument
     chains without counting the same instrument repeatedly as new acquisition.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Review exact affected tests and inspect sample accepted/rejected records;
     record full-gate evidence at the coherent source-code milestone.
+
+### Historical reference reconciliation — 30 November 2026
+
+The frozen inventory reproduced all 69 document tokens and their 57 exact
+source-map lines from `b486e6d`. Three pattern or range records retained
+their original tokens. All 69 retained their original referenced-only
+and unresolved dispositions, including the five entries with an earlier
+official identifier check.
+[Historical candidate inventory](../../reviews/source-candidate-register-20261106.json)
+
+The scope loader now retains the historical workbook addresses alongside
+each reviewed decision. Deduplicating the addresses yields all 25
+workforce rows in the installed reconciliation of the original workbook.
+The NSW administration row retains its address at `Labour - Prices!D18`
+with a blank source label. Each employer, grade and date still requires
+its own evidence before admission into an accepted costing release.
 
 ## Phase 2: Historical source recovery and five-state public baseline
 
