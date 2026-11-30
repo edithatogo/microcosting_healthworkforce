@@ -2,7 +2,7 @@
 """Trace historical costing inputs to successor fields and evidence gaps."""
 
 import json
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from hashlib import sha256
 from typing import TYPE_CHECKING, Literal
 
@@ -254,6 +254,28 @@ class WorkbookInputLineage:
     variants: tuple[WorkbookField, ...]
     configurations: tuple[ConfigurationLineage, ...]
     schema_version: Literal[1] = 1
+
+    def cells_by_address(self) -> dict[tuple[str, str], tuple[WorkbookField, CellLink]]:
+        """Index each reviewed field cell, rejecting ambiguous interpretations."""
+        cells: dict[tuple[str, str], tuple[WorkbookField, CellLink]] = {}
+        for field in (*self.fields, *self.variants):
+            for cell in field.cells:
+                key = (cell.sheet, cell.coordinate)
+                if key in cells:
+                    msg = "Duplicate cell in workbook input crosswalk"
+                    raise ValueError(msg)
+                cells[key] = (field, cell)
+        return cells
+
+    def sha256(self) -> str:
+        """Fingerprint the complete reviewed crosswalk and configuration links."""
+        encoded = json.dumps(
+            asdict(self),
+            sort_keys=True,
+            ensure_ascii=False,
+            separators=(",", ":"),
+        ).encode("utf-8")
+        return sha256(encoded).hexdigest()
 
 
 def _cell_state(cell: CellRecord | None) -> CellState:
