@@ -831,6 +831,19 @@ copies and fingerprints remain private. The register now records 114 scoped
 references across 576 decisions, with all broad defaults still excluded.
 The full 2022 schedule, upper endpoint and technician employer/grade remain open.
 
+### Further VCGS role references — 1 December 2026
+
+Two employer advertisements and their linked position descriptions provide
+additional dated role references: a January 2022 Grade 4 medical-scientist
+genomics specialist and a March 2022 Level 5–6 Professional and Administrative
+communications coordinator. The [scope review](../../reviews/workforce-costing-scope-20261130.md)
+records their stated ranges, classifications, dates and limits. Four separate
+three-quarter annual-unit scenarios reproduced exact arithmetic through the
+installed Workforce wheel; they are illustrative price exposures, not actual
+payroll or proof of an appointment. The two affected broad cells already had
+other scoped references, so the register remains at 114 of 576 and all default
+prices remain excluded. The study-specific wage gaps remain open.
+
 ## ACT classification candidates — 30 November 2026
 
 The [ACT source review](../../reviews/act-public-sector-source-batch-20261106.md#selected-salary-table-candidates--30-november-2026)

@@ -79,6 +79,26 @@ workbook row remains unresolved.
 [Laboratory-technician advertisement](https://www.ethicaljobs.com.au/members/murdochvcgs/laboratory-technician)
 · [Position description](https://static.ethicaljobs.com.au/media/1656291062_kDFQF_.pdf)
 
+Two further VCGS advertisements link salary ranges to their own position
+descriptions. A 24 January 2022 Clinical Genomics Specialist (Scientist)
+role advertised AUD 117,826.80–136,344.00 per year plus super. Its position
+description names Medical Scientist Grade 4 Years 1 and 2 at the lower amount
+and Grade 4 Year 5 at the upper amount. An 11 March 2022 Communications
+Coordinator role advertised AUD 82,030–97,063 per year plus super; its
+position description names Professional and Administrative Levels 5–6, but
+does not identify endpoint steps. Both roles were advertised full time.
+[Scientist advertisement](https://www.ethicaljobs.com.au/members/MurdochVCGS/scientist-clinical-genomics-service-specialist)
+· [Scientist position description](https://static.ethicaljobs.com.au/media/1642997107_FKoGw_.pdf)
+· [Communications advertisement](https://www.ethicaljobs.com.au/members/MurdochVCGS/communications-coordinator)
+· [Communications position description](https://static.ethicaljobs.com.au/media/1646961020_gpqjv_.pdf)
+
+These are dated references for the advertised roles, not complete salary
+schedules or evidence of an actual appointment. The medical-scientist scale is
+distinct from the Professional and Administrative scale. Neither reference
+resolves the study's technician employer or bioinformatics endpoint steps.
+The captured source bytes and four exact price replays using synthetic
+quantities remain in private evidence. Existing broad-cell defaults remain excluded.
+
 ## ACT salary-table candidates
 
 Eight ACT public-sector targets now link to specific classification rows in
