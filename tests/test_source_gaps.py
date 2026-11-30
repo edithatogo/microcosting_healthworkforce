@@ -1,8 +1,11 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Screening records must not treat keyword leads as applicable coverage."""
 
+from pathlib import Path
+
 import pytest
 
+from microcosting_healthworkforce import source_gaps
 from microcosting_healthworkforce.source_gaps import (
     CandidateSourceLink,
     DiscoveryLead,
@@ -13,6 +16,9 @@ from microcosting_healthworkforce.source_gaps import (
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from tests.checks import assert_that
 from tests.test_source_registry import source
+
+SCREENED_TARGETS = 576
+SCOPED_REFERENCES = 100
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:
@@ -104,3 +110,50 @@ def test_whitespace_discovery_uri_is_rejected() -> None:
     lead = DiscoveryLead("award", "NSW", ("nursing",), "public", "Award", " ")
     with pytest.raises(ValueError, match="identity, title and URI"):
         screen_gaps((target,), (lead,))
+
+
+def test_costing_scope_matches_every_published_screening_target() -> None:
+    """Every screened cell has a reviewed decision and explicit default treatment."""
+    reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
+    decisions = source_gaps.load_scope_review(
+        reviews / "workforce-source-gap-screening-20261106.csv",
+        reviews / "workforce-costing-scope-20261130.csv",
+    )
+    assert_that(len(decisions) == SCREENED_TARGETS)
+    assert_that(
+        sum(item.scoped_reference is not None for item in decisions.values())
+        == SCOPED_REFERENCES,
+    )
+    assert_that(all(item.default_costing == "excluded" for item in decisions.values()))
+
+
+@pytest.mark.parametrize(
+    ("decision_rows", "problem"),
+    [
+        ("", "Missing reviewed targets"),
+        (
+            "QLD,medical,public,state,register,excluded,appointment,,named employer\n",
+            "Unexpected reviewed target",
+        ),
+        (
+            "NSW,medical,public,state,register,approved,appointment,,named employer\n",
+            "must explicitly exclude default costing",
+        ),
+    ],
+)
+def test_scope_review_rejects_broken_identity_or_authority(
+    tmp_path: Path,
+    decision_rows: str,
+    problem: str,
+) -> None:
+    """Missing scope, invented targets and unqualified default prices fail."""
+    screening = tmp_path / "screening.csv"
+    screening.write_text("jurisdiction,profession_family,sector\nNSW,medical,public\n")
+    review = tmp_path / "review.csv"
+    review.write_text(
+        "jurisdiction,profession_family,sector,system_route,source_route,"
+        "default_costing,exclusion_reason,scoped_reference,required_scope\n"
+        + decision_rows,
+    )
+    with pytest.raises(ValueError, match=problem):
+        source_gaps.load_scope_review(screening, review)
