@@ -163,6 +163,9 @@ result can be written. This intentionally replaces the legacy API's warning-and-
 skip behavior. Every calculated row must have a finite cost before aggregation.
 When the input supplies jurisdiction or personnel type, every iteration must
 also retain those labels and their original multiplicities.
+The built-in calculator prepares its configured Polars expressions once per
+simulation and evaluates them on each draw's values. Each new simulation
+prepares its own expressions. Custom calculators are called once per draw.
 Relative and absolute reference tolerances are explicit (defaults 1e-3 and 1e-8);
 set both to zero for exact equality. A single draw is valid for execution checks,
 but its report does not claim an estimable sample deviation or percentile interval.

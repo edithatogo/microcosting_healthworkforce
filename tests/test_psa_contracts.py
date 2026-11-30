@@ -14,7 +14,7 @@ import pytest
 from numpy.random import default_rng
 
 from microcosting_healthworkforce.contracts import parameter_mapping
-from microcosting_healthworkforce.formula_engine import apply_formulas
+from microcosting_healthworkforce.formula_engine import apply_formulas, prepare_formulas
 from microcosting_healthworkforce.psa_analysis import run_psa_analysis
 from microcosting_healthworkforce.workbook_run import WorkforceRun
 from tests.checks import assert_that
@@ -193,6 +193,35 @@ def test_api_and_runner_agree_on_seeded_valid_model(
     ):
         expected_digest = sha256((tmp_path / name).read_bytes()).hexdigest()
         assert_that(receipt["sha256"][field] == expected_digest)
+
+
+def test_builtin_psa_reuses_a_plan_per_declared_model(
+    simulation: dict[str, Any],
+) -> None:
+    """The optimized path matches an eager caller and rereads changed formulas."""
+    frame = simulation["frame"]
+    formulas = simulation["formulas"]
+    scenarios = simulation["scenarios"]
+    scenarios[0]["distribution"]["std_dev"] = 0.1
+    expected_preparations = 2
+
+    def eager(data: pl.DataFrame, spec: dict[str, Any]) -> pl.DataFrame:
+        return apply_formulas(data, spec)
+
+    with patch(
+        "microcosting_healthworkforce.psa_analysis.prepare_formulas",
+        wraps=prepare_formulas,
+    ) as prepare:
+        before = run_psa_analysis(frame, formulas, apply_formulas, scenarios, 3)
+        eager_before = run_psa_analysis(frame, formulas, eager, scenarios, 3)
+        assert_that(before.equals(eager_before))
+        assert_that(prepare.call_count == 1)
+        formulas["formulas"][0]["expression"] = "salary * (1 + rate) * 2"
+        after = run_psa_analysis(frame, formulas, apply_formulas, scenarios, 3)
+        eager_after = run_psa_analysis(frame, formulas, eager, scenarios, 3)
+        assert_that(after.equals(eager_after))
+        assert_that(not before.equals(after))
+        assert_that(prepare.call_count == expected_preparations)
 
 
 @pytest.mark.parametrize("entrypoint", ["api", "runner"])
