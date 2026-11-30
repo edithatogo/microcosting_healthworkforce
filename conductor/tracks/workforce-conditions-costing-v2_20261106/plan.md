@@ -685,6 +685,13 @@ slightly from an independently projected total under finite precision.
 
 ## Phase 5: Effective-dated activity/roster dynamic costing
 
+Tiered overtime now forms incremental multipliers exactly from the supplied
+Decimal inputs and projects the base, each premium and total from rational
+amounts. At Decimal precision two, the earlier calculation turned a 1.55
+multiplier into 1.6 and could change even the reported exact total. Separate
+row projections may still sum differently at finite precision. Retain the
+original software for historical replay and review affected prior results.
+
 The single-worker overtime period rejects prior eligible-work hours greater
 than elapsed time before the supplied history boundary. The exact comparison
 uses UTC elapsed time through daylight-saving changes. This guard also applies

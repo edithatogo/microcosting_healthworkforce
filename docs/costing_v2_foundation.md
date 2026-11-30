@@ -153,6 +153,12 @@ premium. Hours above a later threshold also appear in earlier threshold totals;
 these are cumulative, not mutually exclusive bands. Decreasing multipliers,
 shift-specific thresholds, premium stacking and minimum engagements are not
 supported by this method.
+Incremental tier multipliers are formed without rounding the supplied Decimal
+values. Tier premiums, base cost and total are each projected once from exact
+fractions using the active Decimal context; independently projected row amounts
+may sum differently. Earlier revisions could round multiplier differences before
+calculating even the reported exact total, so retain the original revision for
+historical replay and review any affected results.
 The corresponding tiered result uses `cumulative_salary_overtime_tiers_v2`
 when its release contains a payroll divisor, and retains v1 otherwise.
 The minimum-engagement composition retains its interaction method ID and

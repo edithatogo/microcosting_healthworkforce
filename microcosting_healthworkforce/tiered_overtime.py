@@ -1,13 +1,14 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Explicit nondecreasing cumulative overtime tiers for one supplied pay period."""
 
-from decimal import Decimal
+from decimal import MAX_EMAX, MIN_EMIN, Decimal, localcontext
 from fractions import Fraction
 from typing import Self
 lazy from datetime import date
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from microcosting_healthworkforce.numeric import fraction_to_decimal
 from microcosting_healthworkforce.roster_costing import (
     OvertimeRule,
     PayPeriod,
@@ -78,6 +79,22 @@ class TieredOvertimeResult(BaseModel):
     tiers: tuple[TierPremium, ...]
 
 
+def _exact_increment(current: Decimal, previous: Decimal) -> tuple[Decimal, Decimal]:
+    """Retain exact finite input digits when forming a synthetic tier multiplier."""
+    values = (current, previous)
+    minimum_exponent = min(
+        *(value.adjusted() - len(value.as_tuple().digits) + 1 for value in values),
+        0,
+    )
+    precision = max(*(value.adjusted() for value in values), 0) - minimum_exponent + 2
+    with localcontext() as context:
+        context.prec = max(context.prec, precision)
+        context.Emax = MAX_EMAX
+        context.Emin = MIN_EMIN
+        increment = current - previous
+        return increment, Decimal(1) + increment
+
+
 def cost_tiered_overtime(
     release: ConditionRelease,
     period: PayPeriod,
@@ -94,17 +111,16 @@ def cost_tiered_overtime(
     """
     rule = TieredOvertimeRule.model_validate(rule.model_dump())
     tiers: list[TierPremium] = []
-    base: Decimal | None = None
     exact_base: Fraction | None = None
     exact_premiums = Fraction(0)
     method_id = "cumulative_salary_overtime_tiers_v1"
     previous = Decimal(1)
     for tier in rule.tiers:
-        incremental = tier.multiplier - previous
+        incremental, applied_multiplier = _exact_increment(tier.multiplier, previous)
         single = OvertimeRule(
             rule_id=rule.rule_id,
             threshold_hours=tier.threshold_hours,
-            multiplier=Decimal(1) + incremental,
+            multiplier=applied_multiplier,
             source_id=rule.source_id,
             source_sha256=rule.source_sha256,
             citation=rule.citation,
@@ -121,14 +137,12 @@ def cost_tiered_overtime(
         )
         if result.method_id == "cumulative_salary_overtime_v2":
             method_id = "cumulative_salary_overtime_tiers_v2"
-        premium = sum((row.overtime_increment for row in result.rows), Decimal(0))
         exact_premium = Fraction(
             result.exact_premium_numerator,
             result.exact_premium_denominator,
         )
         exact_premiums += exact_premium
-        if base is None:
-            base = result.total - premium
+        if exact_base is None:
             exact_base = (
                 Fraction(result.exact_total_numerator, result.exact_total_denominator)
                 - exact_premium
@@ -139,20 +153,20 @@ def cost_tiered_overtime(
                 total_multiplier=tier.multiplier,
                 incremental_multiplier=incremental,
                 hours_at_or_above=result.overtime_hours,
-                premium=premium,
+                premium=fraction_to_decimal(exact_premium),
                 rows=result.rows,
             ),
         )
         previous = tier.multiplier
-    if base is None or exact_base is None:
+    if exact_base is None:
         msg = "At least one overtime tier is required"
         raise ValueError(msg)
     return TieredOvertimeResult(
         release_id=release.release_id,
         rule_id=rule.rule_id,
         method_id=method_id,
-        base_cost=base,
-        total=base + sum((tier.premium for tier in tiers), Decimal(0)),
+        base_cost=fraction_to_decimal(exact_base),
+        total=fraction_to_decimal(exact_base + exact_premiums),
         exact_total_numerator=(exact_base + exact_premiums).numerator,
         exact_total_denominator=(exact_base + exact_premiums).denominator,
         tiers=tuple(tiers),
