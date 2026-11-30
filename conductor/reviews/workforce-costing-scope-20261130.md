@@ -1,0 +1,114 @@
+# Workforce costing coverage — 30 November 2026
+
+The [decision register](workforce-costing-scope-20261130.csv) covers the
+same 576 unique targets as the [original screen](workforce-source-gap-screening-20261106.csv).
+It records the industrial-system route, evidence for a specific scope where
+available, and the reason to exclude a default price for each target. A cost
+release needs the employer, occupation and classification, basis of employment,
+operative instrument and valuation date. A broad target can contain several
+such scopes. Review these scopes individually.
+
+| Sector | Targets | Targets with a scoped reference | Required decision |
+| --- | ---: | ---: | --- |
+| Public | 96 | 20 | Select the public employer, appointment and dated instrument chain. |
+| Private | 96 | 40 | Match the employer and classified duties to the applicable agreement or award. |
+| Not-for-profit | 96 | 40 | Identify the employing entity and service. Check any tax exemption for its own scope. |
+| Research and academic | 96 | 0 | Identify the appointing university, hospital or institute and the staff stream. |
+| Agency and on-hire | 96 | 0 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
+| Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
+
+The 100 references support specific salary or condition cases. The 80
+private and not-for-profit links reuse five classification groups from the
+same national schedule. In the other 476 targets, no scoped reference was
+linked in this review. The 1,329 previously replayed quote records remain a
+separate count of source values and cases, including the NT general
+professional stream, whose exact occupational subtype must be supplied.
+
+## Source routes
+
+The public routes below start from the named health employer or industrial
+register. NSW, QLD, SA, TAS and WA state public employers use their state
+system. ACT and NT public employers generally use the national system,
+as do most Victorian public employers, subject to the stated exceptions.
+For WA's other sectors, check the employer's legal structure and activities
+before selecting a system. [Fair Work system coverage](https://www.fairwork.gov.au/about-us/legislation/the-fair-work-system/default)
+
+| Jurisdiction | Public source route |
+| --- | --- |
+| NSW | [NSW Health awards and determinations](https://www.health.nsw.gov.au/careers/conditions/Pages/awards.aspx) |
+| VIC | [Victorian public health enterprise agreements](https://www.health.vic.gov.au/health-workforce/enterprise-agreements) |
+| QLD | [Queensland Health awards and agreements](https://www.careers.health.qld.gov.au/working-for-us/awards-agreements-and-orders) and [wage streams](https://www.health.qld.gov.au/hrpolicies/salary) |
+| SA | [SA Employment Tribunal register](https://www.saet.sa.gov.au/awards-agreements-and-registers/enterprise-agreements/) |
+| WA | [WA Health awards and agreements](https://www.healthywa.health.wa.gov.au/sitecore/content/Corporate/Articles/A_E/Awards-and-Agreements) |
+| TAS | [Tasmanian Industrial Commission public sector agreements](https://www.tic.tas.gov.au/public_sector_agreements) |
+| ACT | [ACTPS enterprise agreements](https://www.cmtedd.act.gov.au/employment-framework/for-employees/agreements) |
+| NT | [NTPS current enterprise agreements](https://ocpe.nt.gov.au/employment-terms-and-conditions/current-enterprise-agreements/enterprise-agreements-current) |
+
+The national award IDs are routes to particular coverage clauses.
+For example, MA000027 dental assistant rates do not determine a dentist's
+entitlement. The award's dental assistant and pathology collector
+transition references retain their December 2026 source boundary.
+Check employer agreements and appointment scope before selecting a price.
+[Award coverage](https://www.fairwork.gov.au/employment-conditions/awards/about-awards)
+· [MA000027](https://awards.fairwork.gov.au/MA000027.html)
+· [National award list](https://www.fairwork.gov.au/employment-conditions/awards/list-of-awards)
+
+An eligible labour-hire worker can have a protected rate by order. The
+agency's own terms and the order matter even when the host's conditions
+supply a comparator. Contracted-service rows require the applicable
+employment-status test before excluding employee entitlements.
+[Labour-hire protected pay](https://www.fairwork.gov.au/find-help-for/labour-hire-and-supply-chains/protected-pay-rates-for-labour-hire-employees)
+· [Independent contractors](https://www.fairwork.gov.au/find-help-for/independent-contractors)
+
+## Costing rule checks
+
+The installed Python 3.15.2 provider reproduced the following exact results.
+The published Queensland allowance example and Tasmania pay-date clause
+were checked against the held instruments. The pay calendars, recall
+events, hourly rate and contribution postings are illustrative.
+
+| Rule | Reproduced result | Scope for use |
+| --- | --- | --- |
+| Queensland Health C42 professional development allowance | 30.4 of 76 ordinary hours against the 2023 category C annual amount gives AUD 790 per year and exactly AUD 395/13 per fortnight, displayed as AUD 30.38. Half-pay leave gives AUD 395/26 and unpaid leave gives zero payable. | HPDO4 cl. 6.2 and C42 §§1.1, 1.4. Check the HP or dental stream, facility, hours and service. Exclude the allowance from the agreement's leave-loading, overtime, penalty and super calculations for this case. [HPDO4](https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb43.pdf) · [C42](https://www.health.qld.gov.au/__data/assets/pdf_file/0037/395893/qh-pol-146.pdf) |
+| Tasmanian allied health first full pay period | The 1 December 2026 trigger resolves to 14 December for a fortnight starting 30 November and 8 December for one starting 24 November. | Both calendars are illustrative. Use actual payroll boundaries for the appointment. Agreement operation, pay-effective periods and dates of cash payment remain separate. [T15332 decision](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855043/2026-TASIC-18-T15332-of-2026-Filing-of-Allied-Health-Professionals-Agreement-2025.pdf) |
+| Tasmanian S099 cl. 37 call-back | The three calls work 75 minutes in total. The case pays one three-hour minimum plus 30 minutes beyond it, exactly AUD 560 at an illustrative AUD 80 ordinary hourly rate and double time. | Use where this clause governs and the calls are outside rostered hours. The example uses continuous work within each call and zero travel. Separately check each journey's cap and the rounding rule when applicable. [S099 cl. 37](https://www.tic.tas.gov.au/__data/assets/pdf_file/0019/904402/T15353-No-2-of-2026-Consolidated-Medical-Practitioners-Public-Sector-S099.pdf#page=44) |
+| Statutory Payday Super, 2026–27 | A covered employer with AUD 268,000 already paid in qualifying earnings and a new AUD 3,000 qualifying payment contributes 12% of the remaining AUD 2,830, exactly AUD 339.60. In the example an expense reimbursement is outside the base. | Use qualifying earnings by payment date and the AUD 270,830 financial-year base cap. Verify complete prior paid earnings and any separate employer obligation. [Payday Super](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/about-payday-super) · [2026–27 base cap](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/what-payments-are-qualifying-earnings/maximum-contributions-base) |
+
+Queensland Health publishes a 14-day Monday-to-Sunday payroll period and
+payment in arrears within ten calendar days of period end for employees on
+its payroll. These rules qualify the period length and payment deadline.
+Use an actual period anchor to apply the cycle and a posting record to
+establish the payday. [Payment of salaries and wages](https://www.health.qld.gov.au/__data/assets/pdf_file/0040/395689/qh-pol-188.pdf)
+
+For Queensland payroll tax, qualifying wages paid by a public hospital or
+Queensland hospital and health service have a statutory exemption. Apply
+the exemption to the covered wages of the identified entity. Agency-supplied
+staff require the agency rules. Employer-specific WorkCover pricing needs
+the premium or service-charge schedule and the applicable wage definition.
+[QRO exempt wages](https://qro.qld.gov.au/payroll-tax/exemptions/wages/)
+· [Government clients of employment agents](https://qro.qld.gov.au/payroll-tax/liability/employment-agents/government-clients/)
+· [WorkCover wages definition](https://www.worksafe.qld.gov.au/__data/assets/pdf_file/0014/17240/wages-definition-manual.pdf)
+
+## Remaining exclusions from automatic costing
+
+- **Tasmanian rural medical repeat recalls.** Keep the one-hour exclusion
+  distinct from the two-hour guarantee. Leave the combined rule excluded
+  until a dated authority or worked payroll example resolves the anchor in
+  a three-call chain, the day or night boundary, and the order of travel caps,
+  exclusion, rounding and minimums. The S099 example is a separate clause.
+  [Rural medical source review](nt-tas-held-source-batch-20261107.md#repeat-recall-clause-and-further-conditions--7-november-2026)
+- **Employer-specific allowances and on-costs.** Require the appointment
+  and dated eligibility or approval, the location or scheme, pay codes,
+  the applicable earnings base, caps and actual paid or earned quantity
+  as specified by the rule. A service recharge, premium, exemption or
+  greater-of contribution needs its own evidence.
+- **Actual payroll periods and retrospective adjustments.** Require a dated
+  employer calendar, the governing commencement or backdating authority, and
+  earning and posting records before pricing affected worker payments.
+
+The retained source hashes, exact calculations and decision-register
+cross-check are available in the private evidence for this review.
+Direct download of the S099 and rural medical PDFs returned HTTP 403.
+The S099 example uses the Commission's indexed clause text. The rural
+review uses the earlier retained page verification and leaves its
+unresolved rule composition excluded.
