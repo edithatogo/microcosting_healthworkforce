@@ -577,9 +577,9 @@ actual payroll date for a particular appointment.
 Both annual tables list Nurse 2 points 2.2 and 2.7 at AUD 85,008 and
 106,722 in their respective 2025 columns, as does the OCPE rate page. The
 [scope register](../../reviews/workforce-costing-scope-20261130.md) records
-these as an unresolved-date source reference, not an accepted cost. It now
-has 118 scoped references across 576 broad decisions; 458 have no scoped
-reference and every broad default remains excluded. The earlier 117/459
+these as an unresolved-date source reference, not an accepted cost. At that
+checkpoint it had 118 scoped references across 576 broad decisions; 458 had no
+scoped reference and every broad default remained excluded. The earlier 117/459
 checkpoint below records the previous state.
 
 The [26 November 2026 bargaining bulletin](https://ocpe.nt.gov.au/employment-terms-and-conditions/current-enterprise-agreements/enterprise-agreement-negotiations/ntps-nurses-and-midwives-enterprise-agreement/bulletin-7)
@@ -606,6 +606,33 @@ examples to compare calculation categories and seek template-owner confirmation
 of edition, scope and reuse rights. Keep the 2018 workbook as historical
 context. Verify employer, classification and effective dates against the
 governing instrument before applying any condition.
+
+## Tasmanian public nursing salary references — 1 December 2026
+
+The held [2023 agreement](https://www.tic.tas.gov.au/__data/assets/pdf_file/0011/738866/Nurses-and-Midwives-Tasmanian-State-Service-Agreement-2023.pdf#page=22)
+lists Grade 3 Year 1 at AUD 80,524 and Year 9 at AUD 102,295 in Schedule 1's
+base salary column for the first full pay period commencing on or after
+1 December 2025. The separate one-off low-income payments must not be added
+to that column as base salary. The [filing decision](https://www.tic.tas.gov.au/__data/assets/pdf_file/0012/738867/2023-TASIC-66-T15086-of-2023-Filing-of-the-Nurses-and-Midwives-Tasmanian-State-Service-Agreement-2023.pdf)
+confirms the trigger and the agreement's 1 July 2023 commencement and
+30 June 2026 nominal expiry. A [Department of Health register](https://careers.jobs.tas.gov.au/jobs/acute-sub-acute-registered-nurse-registered-midwife-employment-register-statewide-tas-australia)
+describes its Grade 3–4 advertised range as annual and pro rata.
+
+The held agreement has SHA-256
+`8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363`;
+the relevant scanned table is on PDF pages 22–23. The
+[current negotiations page](https://www.tas.gov.au/tss-negotiations) lists
+the 2026 nursing proposal as an offer and labels its salary table indicative.
+Its later columns are not qualified as operative rates. The trigger alone does
+not identify a payroll commencement date; nominal expiry does not establish
+termination or a replacement. Verify the actual employer, appointment,
+classification, instrument chain, pay calendar and relevant conditions
+before accepting a price. This is a source reference, not an individual
+entitlement or a complete employment cost.
+
+The [scope register](../../reviews/workforce-costing-scope-20261130.md) now
+records 119 scoped references across 576 broad decisions; 457 have no scoped
+reference, and all broad defaults remain excluded.
 
 ## Queensland Health HP3 pay point 2 — 29 November 2026
 
