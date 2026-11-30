@@ -768,8 +768,8 @@ The published annual bounds remain the historical model inputs.
 The `source_gaps.load_scope_review` API reconciles the original screening
 grid and the reviewed costing register by jurisdiction, profession family
 and sector. It requires one decision for every screened target, with a
-source route, reason and required applicability evidence. The released
-register passes with 576 decisions and 104 narrower references. A
+source route, reason and required applicability evidence. At that checkpoint, the released
+register passed with 576 decisions and 104 narrower references. A
 reference within a broad cell retains its own employer, classification
 and date requirements. The tests exercise missing or unexpected targets
 and attempts to enable a broad default price.
@@ -805,3 +805,15 @@ range and source links. This is a narrow not-for-profit comparator, not an
 identified study appointment. The original technician's employer and grade
 remain open, as do the bioinformatics salary table and endpoint steps. The
 captured source bytes and hashes are retained privately.
+
+## ACT classification candidates — 30 November 2026
+
+The [ACT source review](../../reviews/act-public-sector-source-batch-20261106.md#selected-salary-table-candidates--30-november-2026)
+records eight specific salary-table rows across nursing, medical, dental,
+assistant, operational, administrative, research and ambulance roles. Five
+held editions and the eight rows were checked against their hashes and pages.
+The linked scope register now has 112 narrower references among 576 decisions;
+464 cells retain routes without a scoped reference. Every broad cell remains
+excluded from default costing. Review the actual employer and appointment,
+pay period, current instrument chain and conditions before accepting a price.
+The historical Victorian technician and bioinformatics gaps remain unresolved.

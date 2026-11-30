@@ -18,7 +18,7 @@ from tests.checks import assert_that
 from tests.test_source_registry import source
 
 SCREENED_TARGETS = 576
-SCOPED_REFERENCES = 104
+SCOPED_REFERENCES = 112
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:
@@ -133,6 +133,22 @@ def test_costing_scope_matches_every_published_screening_target() -> None:
         technician.scoped_reference == "VCGS 2022 laboratory-technician advertisement",
     )
     assert_that(technician.exclusion_reason == "nonprofit_instrument")
+    act_references = {
+        "medical": "ACTPS Registrar 1 2025 table",
+        "nursing_midwifery": "ACTPS Registered Nurse Level 1 2025 table",
+        "dental": "ACTPS Dental Assistant Level 1 2025 table",
+        "ambulance_paramedic": "ACTPS Paramedic 1 44-hour roster table",
+        "technical_assistant": "ACTPS Allied Health Assistant Level 1 2025 table",
+        "administrative_managerial": (
+            "ACTPS Administrative Services Officer Class 3 2025 table"
+        ),
+        "operational_support": "ACTPS Health Service Officer Level 2 2025 table",
+        "research_academic": "ACTPS Research Officer Grade 1 2025 table",
+    }
+    for family, reference in act_references.items():
+        item = decisions[GapTarget("ACT", family, "public")]
+        assert_that(item.scoped_reference == reference)
+        assert_that(item.default_costing == "excluded")
     legacy_rows = {
         f"Labour - Prices!D{row}"
         for start in (4, 10, 16, 22, 28)
