@@ -71,3 +71,31 @@ before it can support an annual paid-hours condition. Use the
 [condition review API](condition_release_history.md#review-candidate-conditions)
 to record admission using verified sources. Keep the linked source artefacts
 and the receipt in the retained evidence location.
+
+## Reconcile candidate cell origins
+
+When a condition candidate or gap declares a workbook origin, reconcile that
+declaration with the input crosswalk:
+
+```python
+from microcosting_healthworkforce.condition_candidates import ConditionCandidateSet
+from microcosting_healthworkforce.workbook_candidate_lineage import (
+    link_candidate_origins,
+)
+
+candidates = ConditionCandidateSet.model_validate_json(
+    Path("path/to/candidates.json").read_bytes()
+)
+report = link_candidate_origins(lineage, candidates)
+```
+
+The report binds the workbook, crosswalk and candidate fingerprints and lists
+each linked cell's state, field role, unit, historical disposition and required evidence.
+It retains source identity for candidate conditions and lists records without
+an origin separately. A different workbook hash, a cell outside the crosswalk
+or an ambiguous crosswalk is rejected.
+
+The origin is still a caller assertion. Address reconciliation does not compare
+values, convert units, establish appointment applicability or accept a condition.
+Blank cells and formulas without cached values retain their states. Assumption
+records and source-backed admission require their own review.

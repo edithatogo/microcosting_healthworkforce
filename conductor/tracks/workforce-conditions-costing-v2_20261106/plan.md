@@ -1615,7 +1615,8 @@ All 22 focused catalogue, profile, table, cell disposition and projection tests
 passed. The regression also rejects stale empty-sheet and region declarations or
 missing column roles. The workbook projection covers Years 0–4, and the default
 compatibility projection covers Years 0–5. Each retained its own formula and
-units. Field-level links to successor condition and assumption records remain open.
+units. A later checkpoint adds links for declared condition and gap origins;
+assumption-record links and source-backed acceptance remain open.
 [Installed API](../../../docs/workbook_candidate_profile.md)
 
 ## Shared source publication cutoff — 30 November 2026
@@ -1627,3 +1628,15 @@ publication dates remain unknown, and the older interface without a knowledge
 cutoff does not infer one from work dates. Seven synthetic regression cases
 cover rejected and accepted dates; the affected 31-file batch passed 454 tests
 on Python 3.15.2. Source applicability and the remaining track phases remain open.
+
+## Candidate-to-workbook lineage — 30 November 2026
+
+The candidate lineage API reconciles declared condition and gap origins against
+the workbook input crosswalk, preserving cell state, field role, unit, review
+disposition, source identity and workbook, crosswalk and candidate fingerprints.
+It reports missing origins and rejects stale or ambiguous links. Eleven focused
+tests passed on Python 3.15.2.
+An installed wheel linked 50 synthetic candidate and gap records to the 25
+lower-salary and 25 midpoint addresses in the retained workbook, including
+30 uncached formulas. These links do not establish values or eligibility;
+assumption-record links and source-backed acceptance remain open.
