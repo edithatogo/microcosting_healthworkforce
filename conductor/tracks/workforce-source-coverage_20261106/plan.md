@@ -844,6 +844,17 @@ payroll or proof of an appointment. The two affected broad cells already had
 other scoped references, so the register remains at 114 of 576 and all default
 prices remain excluded. The study-specific wage gaps remain open.
 
+### NSW public nursing reference — 1 December 2026
+
+The [scope review](../../reviews/workforce-costing-scope-20261130.md) now
+links the NSW public nursing cell to two registered nurse/midwife weekly
+amounts from the 2025 State Award's 1 July 2026 column, cross-checked against
+NSW Health's information bulletin. The retained award and bulletin bytes,
+page renders and exact synthetic three-quarter-week replays are private.
+This adds one scoped reference: 115 of 576 broad decisions now have a reference;
+all broad defaults remain excluded. Employer, actual classification, roster,
+subsequent variations and entitlement remain case-specific.
+
 ## ACT classification candidates — 30 November 2026
 
 The [ACT source review](../../reviews/act-public-sector-source-batch-20261106.md#selected-salary-table-candidates--30-november-2026)
