@@ -41,7 +41,7 @@ class RatePeriod(FrozenModel):
     classification: str = Field(min_length=1)
     starts_at: datetime
     ends_at: datetime | None = None
-    local_timezone: str = "UTC"
+    local_timezone: str
     components: dict[str, Decimal]
     source_id: str = Field(min_length=1)
     source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")

@@ -33,8 +33,17 @@ and `cost_dynamic` for elapsed activities with an explicit resource quantity.
 split at effective rate boundaries and use elapsed UTC time; costing fails when
 rate or source coverage is absent. A rate is tied to one resource scope, source
 hash, citation and declared review. Source dates are interpreted in the rate's
-explicit local timezone. Output includes the release, method and component/source
-lineage. Decimal amounts are not rounded by the engine.
+explicit local timezone. Each rate must supply an IANA `local_timezone`;
+neither UTC nor a timezone inferred from a timestamp is assumed. Output includes
+the release, method and component/source lineage. No monetary rounding policy is
+applied. Decimal projections use the active Decimal context; the exact total
+and row hours are retained as rational numerators and denominators.
+
+Earlier flat-hourly inputs could omit `local_timezone` and implicitly use UTC.
+Keep those original inputs and the exact software revision that interpreted
+them for historical replay. For a successor release, review the source's actual
+local calendar, supply its IANA timezone on every rate and assign a new release ID.
+Do not assume that an old implicit UTC value was correct for an Australian source.
 
 This method does not interpret awards, infer paid or productive hours, calculate
 shift penalties, overtime, leave, escalation or uncertain parameters. Unsupported
