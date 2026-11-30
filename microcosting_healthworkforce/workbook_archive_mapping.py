@@ -22,13 +22,38 @@ if TYPE_CHECKING:
     from microcosting_healthworkforce.workbook_tables import ExtractedTable
 
 WORKBOOK_SHA256 = "c72a5f9d8a232ee559516978537a7efdd1aea6df55738e9d851840fff837ddca"
+HISTORICAL_WORKBOOK_SHA256 = (
+    "4f72fa10fdee05c166994e8dcfa7644c6b15e3d6ccb616ba91244d55876a1e4e"
+)
 _PUBLICATION = "Labour - Prices (DSA, Pub)"
+_DSA = "Labour - Prices (DSA)"
 _HOURLY_ARCHIVE = "Labour - Prices (DSA,Val,Lo (2)"
 _BASELINE = "Labour - Pr (PSA,Val,Hr)"
 _BOUND_ROW_COLUMNS = 6
+_BOUNDS = ("lower", "midpoint", "upper")
+_DSA_INPUT_ROWS = range(4, 39)
 _SCENARIO_LABELS = {
     "hours worked": "hours worked per week",
     "superannuation": "superannuation rate",
+}
+_BASE_COLUMNS = {
+    "superannuation": "K",
+    "average_penalties": "T",
+    "public_holiday_penalty": "W",
+    "private_practice_loading": "Z",
+    "attraction_and_retention": "AC",
+    "sick_leave": "AF",
+    "professional_development": "AI",
+    "annual_leave_weeks": "AL",
+    "annual_leave_loading": "AO",
+    "productive_fraction": "Q",
+    "weekly_hours": "N",
+}
+_PUBLICATION_VARIATIONS = {
+    "superannuation rate": ("superannuation", ("J", "K", "L")),
+    "average penalties": ("average_penalties", ("S", "T", "U")),
+    "public holiday penalty": ("public_holiday_penalty", ("V", "W", "X")),
+    "hours worked per week": ("weekly_hours", ("O", "N", "M")),
 }
 
 
@@ -203,7 +228,7 @@ def compare_publication_bounds(path: Path) -> tuple[PublicationComparison, ...]:
     for key, cells in published.items():
         role, jurisdiction, scenario = key
         for bound, pub, arc, base in zip(
-            ("lower", "midpoint", "upper"),
+            _BOUNDS,
             cells,
             archived[key],
             baseline[role, jurisdiction, "base case"],
@@ -229,11 +254,146 @@ def compare_publication_bounds(path: Path) -> tuple[PublicationComparison, ...]:
     return tuple(comparisons)
 
 
+def _publication_columns(scenario: str, bound: str) -> dict[str, str]:
+    index = _BOUNDS.index(bound)
+    columns = {"salary": ("AR", "AS", "AT")[index], **_BASE_COLUMNS}
+    variation = _PUBLICATION_VARIATIONS.get(scenario)
+    if variation is not None:
+        field, endpoints = variation
+        columns[field] = endpoints[index]
+    return columns
+
+
+def _publication_hourly_cost(values: dict[str, float]) -> float:
+    # Preserve the archived Excel expression's evaluation order.
+    salary = values["salary"]
+    annual_leave = (
+        salary
+        * ((52 + values["annual_leave_weeks"]) / 52)
+        * (1 + values["annual_leave_loading"])
+    )
+    annual = (
+        salary
+        + salary * values["superannuation"]
+        + salary * values["average_penalties"]
+        + salary * values["public_holiday_penalty"]
+        + salary * values["private_practice_loading"]
+        + salary * values["attraction_and_retention"]
+        + salary * values["sick_leave"]
+        + values["professional_development"]
+        + annual_leave
+    )
+    return annual / values["productive_fraction"] / 52 / values["weekly_hours"]
+
+
+def _historical_number(cell: CellRecord) -> float:
+    if cell.excel_type != "f":
+        return float(_number(cell))
+    value = cell.cached
+    if (
+        cell.cached_type != "n"
+        or not isinstance(value, (float, int))
+        or not isfinite(value)
+    ):
+        msg = f"Missing numeric formula cache at {_DSA}!{cell.coordinate}"
+        raise ValueError(msg)
+    return float(value)
+
+
+def replay_publication_bounds(
+    workbook: Path,
+    historical_workbook: Path,
+) -> dict[str, object]:
+    """Recalculate the published bounds from the hash-pinned historical DSA inputs."""
+    targets = compare_publication_bounds(workbook)
+    historical = read_workbook_catalog(
+        historical_workbook,
+        sheet_names=(_DSA, _PUBLICATION),
+    )
+    if historical.sha256 != HISTORICAL_WORKBOOK_SHA256:
+        msg = "Publication replay requires the historical cached workbook SHA-256"
+        raise ValueError(msg)
+
+    sheets = {
+        sheet.name: {cell.coordinate: cell for cell in sheet.cells}
+        for sheet in historical.sheets
+    }
+    dsa = sheets[_DSA]
+    source_rows = {
+        (_label(dsa[f"B{cell.row}"]), _label(cell)): cell.row
+        for cell in dsa.values()
+        if cell.column == 1 and cell.row in _DSA_INPUT_ROWS
+    }
+    comparisons: list[dict[str, object]] = []
+    historical_matches = current_matches = previously_unmatched = recovered = 0
+    for target in targets:
+        row = source_rows[target.personnel_type, target.jurisdiction]
+        columns = _publication_columns(target.scenario, target.bound)
+        addresses = {field: f"{column}{row}" for field, column in columns.items()}
+        values = {
+            field: _historical_number(dsa[address])
+            for field, address in addresses.items()
+        }
+        calculated = _publication_hourly_cost(values)
+        target_address = target.publication_cell.removeprefix(f"{_PUBLICATION}!")
+        stored = _number(sheets[_PUBLICATION][target_address])
+        # The later workbook save serialised the literal with 16 significant digits.
+        serialised = format(calculated, ".16g")
+        historical_match = calculated == stored
+        current_match = float(serialised) == float(target.published)
+        unmatched = not (target.matches_archive or target.matches_baseline)
+        historical_matches += historical_match
+        current_matches += current_match
+        previously_unmatched += unmatched
+        recovered += unmatched and historical_match and current_match
+        comparisons.append(
+            {
+                "publication_cell": target.publication_cell,
+                "personnel_type": target.personnel_type,
+                "jurisdiction": target.jurisdiction,
+                "scenario": target.scenario,
+                "bound": target.bound,
+                "inputs": {
+                    field: f"{_DSA}!{cell}" for field, cell in addresses.items()
+                },
+                "calculated": str(calculated),
+                "historical_literal": str(stored),
+                "serialised": serialised,
+                "current_literal": target.published,
+                "matches_historical": historical_match,
+                "matches_current": current_match,
+                "previously_unmatched": unmatched,
+            },
+        )
+    return {
+        "workbook_sha256": WORKBOOK_SHA256,
+        "historical_workbook_sha256": historical.sha256,
+        "historical_matches": historical_matches,
+        "current_matches": current_matches,
+        "previously_unmatched": previously_unmatched,
+        "recovered": recovered,
+        "passed": historical_matches == current_matches == len(targets),
+        "comparisons": comparisons,
+    }
+
+
 def main() -> None:
     """Write the exact comparisons as JSON for a private replay."""
     parser = ArgumentParser(description="Compare pinned workbook publication bounds.")
     parser.add_argument("workbook", type=Path)
+    parser.add_argument(
+        "--historical-workbook",
+        type=Path,
+        help="Replay the calculation using the original Excel workbook with caches.",
+    )
     args = parser.parse_args()
+    if args.historical_workbook is not None:
+        result = replay_publication_bounds(args.workbook, args.historical_workbook)
+        sys.stdout.write(json.dumps(result, indent=2) + "\n")
+        if not result["passed"]:
+            raise SystemExit(1)
+        return
+
     comparisons = compare_publication_bounds(args.workbook)
     payload = {
         "workbook_sha256": WORKBOOK_SHA256,
