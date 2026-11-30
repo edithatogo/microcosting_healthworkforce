@@ -3,8 +3,8 @@
 Specification and implementation plan approved on 6 November 2026.
 Canonical registration and source reconciliation completed on 6 November 2026. The PSA owner
 retains its scope; its terminal handoff through 79c3354 is now available.
-Broader modernization implementation remains unstarted; inherited PSA contracts and
-current quality gates are recorded in the integration checkpoint.
+Implementation resumed on 30 November 2026. The plan records the delivered
+workbook replay, the annual PSA evidence gap and the configuration contract work.
 
 - [Specification](./spec.md)
 - [Implementation plan](./plan.md)

@@ -9,7 +9,7 @@ from importlib.metadata import version
 from io import BytesIO
 from pathlib import Path
 from platform import python_version
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 lazy import argparse
 
 import matplotlib.pyplot as plt
@@ -20,12 +20,16 @@ import polars as pl
 if TYPE_CHECKING:
     from pandera.api.polars.types import PolarsData
 
-    from microcosting_healthworkforce.contracts import FormulaDocument
+    from microcosting_healthworkforce.contracts import DSAScenario, FormulaDocument
 
 from microcosting_healthworkforce import config
+from microcosting_healthworkforce.dsa_analysis import (
+    apply_dsa_scenario,
+    load_dsa_scenarios,
+)
 from microcosting_healthworkforce.formula_engine import apply_formulas, load_formulas
 from microcosting_healthworkforce.libreoffice import recalculate
-from microcosting_healthworkforce.numeric import numeric, row_filter
+from microcosting_healthworkforce.numeric import numeric
 from microcosting_healthworkforce.projection import (
     project_costs,
     project_workbook_costs,
@@ -93,7 +97,7 @@ class WorkforceRun:
     mapping: dict[str, str]
     values: list[tuple[object, ...]]
     validations: list[dict[str, str | float | bool]]
-    oracle_inputs: list[tuple[str, pl.DataFrame, dict[str, Any], dict[str, str]]]
+    oracle_inputs: list[tuple[str, pl.DataFrame, DSAScenario, dict[str, str]]]
 
     def __init__(self, args: argparse.Namespace) -> None:
         """Retain the command specification and initial empty validation lists."""
@@ -168,34 +172,6 @@ class WorkforceRun:
             message = "Workforce workbook base case disagrees"
             raise ValueError(message)
 
-    def scenario_data(self, scenario: dict[str, Any]) -> pl.DataFrame:
-        """Apply declared row masks and perturbations without changing the base."""
-        name = scenario["name"]
-        if Path(name).name != name:
-            message = "Unsafe scenario filename"
-            raise ValueError(message)
-        data = self.frame
-        mask = pl.lit(value=True)
-        for col, value in row_filter(scenario.get("row_filter")).items():
-            mask = mask & (pl.col(col) == value)
-        for param, variation in zip(
-            scenario.get("parameters_to_vary", [scenario.get("parameter_to_vary")]),
-            scenario.get("variations", [scenario.get("variation")]),
-            strict=True,
-        ):
-            col = self.mapping[param]
-            if variation["type"] == "percentage":
-                expr = pl.col(col) * (1 + variation["value"])
-            elif variation["type"] == "absolute":
-                expr = pl.col(col) + variation["value"]
-            else:
-                message = "Unknown scenario type"
-                raise ValueError(message)
-            data = data.with_columns(
-                pl.when(mask).then(expr).otherwise(pl.col(col)).alias(col),
-            )
-        return data
-
     def validate_delivered_scenario(self, name: str, changed: pl.DataFrame) -> None:
         """Compare the same delivered workbook cells for mapped scenarios."""
         target = config.DSA_SCENARIO_VALIDATION_MAPPING.get(name)
@@ -231,15 +207,23 @@ class WorkforceRun:
 
     def run_dsa(self, result: pl.DataFrame) -> None:
         """Save declared sensitivities, retaining all validation comparisons."""
+        scenarios = load_dsa_scenarios(
+            self.args.dsa_scenarios or config.DSA_SCENARIOS_FILE_PATH,
+        )
+        if any(
+            Path(scenario["name"]).name != scenario["name"] for scenario in scenarios
+        ):
+            message = "Unsafe scenario filename"
+            raise ValueError(message)
         reference = mean_cost(result)
         summary: list[dict[str, str | float]] = []
         details = self.dest / "dsa_detailed"
         details.mkdir(exist_ok=True)
-        for scenario in json.loads(
-            Path(self.args.dsa_scenarios or config.DSA_SCENARIOS_FILE_PATH).read_text(),
-        ):
+        for scenario in scenarios:
             name = scenario["name"]
-            changed = self.calculate(self.scenario_data(scenario))
+            changed = self.calculate(
+                apply_dsa_scenario(self.frame, self.mapping, scenario),
+            )
             changed.write_csv(details / (name + ".csv"))
             avg = mean_cost(changed)
             summary.append(

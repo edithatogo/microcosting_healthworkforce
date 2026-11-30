@@ -118,17 +118,17 @@ shared records, dependency promotion, private evidence or source integration.
   - [x] Resolve scoped path ownership; integrator registers the approved track
     and canonical context links without changing previous history.
   - [x] Run integration preflight at the integration decision point.
-- [ ] Task: Record model-owner decisions or blockers for productivity units,
+- [x] Task: Record model-owner decisions or blockers for productivity units,
   dependence, aggregation/weighting and reference provenance.
   - [x] Distinguish compatibility reproduction from accepted scientific modelling.
   - [x] Record zero/missing productivity and absent-column compatibility choices.
-- [ ] Task: Phase verification and checkpoint under canonical workflow.
+- [x] Task: Phase verification and checkpoint under canonical workflow.
 
 ## Phase 1: Contracts and mathematical properties
 
-- [ ] Task: Characterise accepted/error boundaries with focused failing tests.
-  - [ ] Cover formula IDs/references/cycles/operators and output mappings.
-  - [ ] Cover DSA filters/variations and PSA finite distribution/seed/run contracts.
+- [~] Task: Characterise accepted/error boundaries with focused failing tests.
+  - [x] Cover formula IDs/references/cycles/operators and output mappings.
+  - [x] Cover DSA filters/variations and PSA finite distribution/seed/run contracts.
   - [ ] Cover table identities, missing/nonfinite inputs and agreed domain bounds.
 - [ ] Task: Complete Pydantic/Pandera contracts using existing shared components.
   - [ ] Execute value checks at actual input/scenario boundaries.
@@ -331,3 +331,31 @@ are AUD 586 for a mean, AUD 528 for a lower bound and AUD 635 for an
 upper bound. Exact annual reproduction remains open pending the
 original script and inputs or the saved fitted parameters and draws
 with the random number generator and bootstrap settings.
+
+## Configuration contract checkpoint — 30 November 2026
+
+Implementation resumed from the merged baseline `31e79a3` on CPython 3.15.2.
+The published-model productivity input is a fraction with a baseline of one.
+Legacy calculations retain their zero and missing-input behavior. Scientific
+approval still needs evidence for support above one, the fitted priors,
+dependence, target weights and Monte Carlo tail precision. The annual run or
+its fitted inputs, draws and bootstrap settings remain the publication
+reproduction dependency.
+
+The formula loader and application validate the same declared dependency
+graph and restricted arithmetic. Formula outputs require bindings for their
+transitive inputs. A declared binding to an absent data column retains the
+compatibility behavior. The library and workbook command share deterministic
+scenario validation and perturbation. Unknown parameters, unsupported
+variations, nonfinite values, duplicate names and ambiguous assignments fail
+before those records count as valid scenarios. Existing singular and plural
+scenario formats remain supported. The independent workbook comparison uses
+the same validated declarations with its own recalculation.
+
+The focused formula, DSA, calculation, compatibility, PSA and workbook
+entry-point selection passed 79 tests. Ruff, strict typing and Bandit passed
+for the affected paths. A 25-row comparison produced identical formula
+outputs on the baseline and candidate. The workbook command recalculated
+20 DSA scenarios and matched all 500 state-role comparisons within the
+existing cent tolerance. Complete table-domain contracts and the broader
+economic property suite remain in Phase 1.

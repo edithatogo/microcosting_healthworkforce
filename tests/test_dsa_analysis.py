@@ -5,9 +5,11 @@
 import logging
 from typing import Any
 from unittest.mock import mock_open, patch
+lazy from pathlib import Path
 
 import polars as pl
 import pytest
+from pydantic import ValidationError
 lazy from _pytest.logging import LogCaptureFixture
 
 from microcosting_healthworkforce.dsa_analysis import (
@@ -168,11 +170,10 @@ def test_run_dsa_analysis_int_to_float_conversion(
     assert_that(result_df["param1"][0] == pytest.approx(115.0))
 
 
-def test_run_dsa_analysis_unknown_param_warning(
+def test_run_dsa_analysis_rejects_unknown_parameter(
     base_dsa_data: dict[str, Any],
-    caplog: LogCaptureFixture,
 ) -> None:
-    """Test that a warning is logged for a parameter not in the mapping."""
+    """An unknown parameter cannot count as a valid sensitivity run."""
     scenarios = [
         {
             "name": "Unknown Param",
@@ -180,26 +181,45 @@ def test_run_dsa_analysis_unknown_param_warning(
             "variations": [{"type": "absolute", "value": 1}],
         },
     ]
-    with caplog.at_level(logging.WARNING):
+    with pytest.raises(ValueError, match="unknown_param"):
         run_dsa_analysis(**base_dsa_data, scenarios=scenarios)
-    assert_that("Param 'unknown_param' not in formula mapping" in caplog.text)
 
 
-def test_run_dsa_analysis_unknown_variation_warning(
+@pytest.mark.parametrize(
+    "variation",
+    [
+        {"type": "exponential", "value": 2},
+        {"type": "absolute", "value": True},
+        {"type": "absolute", "value": "2"},
+        {"type": "percentage", "value": float("inf")},
+    ],
+)
+def test_run_dsa_analysis_rejects_invalid_variation(
     base_dsa_data: dict[str, Any],
-    caplog: LogCaptureFixture,
+    variation: dict[str, object],
 ) -> None:
-    """Test that a warning is logged for an unknown variation type."""
+    """Reject unsupported operations, coerced values and nonfinite inputs."""
     scenarios = [
         {
-            "name": "Unknown Variation",
+            "name": "Invalid Variation",
             "parameters_to_vary": ["param1"],
-            "variations": [{"type": "exponential", "value": 2}],
+            "variations": [variation],
         },
     ]
-    with caplog.at_level(logging.WARNING):
+    with pytest.raises(ValidationError):
         run_dsa_analysis(**base_dsa_data, scenarios=scenarios)
-    assert_that("Unknown variation type 'exponential'" in caplog.text)
+
+
+def test_dsa_loader_rejects_conflicting_parameter_fields(tmp_path: Path) -> None:
+    """Reject a file that declares both the singular and plural forms."""
+    path = tmp_path / "scenarios.json"
+    path.write_text(
+        '[{"name": "case", "parameter_to_vary": "a", "parameters_to_vary": ["b"], '
+        '"variation": {"type": "absolute", "value": 1}}]',
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="singular and plural"):
+        load_dsa_scenarios(str(path))
 
 
 def test_report_dsa_results(caplog: LogCaptureFixture) -> None:

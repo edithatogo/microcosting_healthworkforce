@@ -5,8 +5,8 @@
 Specification approved by the user on 6 November 2026. Type: refactor and assurance, with optional
 feature evaluations. Translate the assessed architecture roadmap into staged,
 measurable improvements without changing economic assumptions implicitly.
-Planning only; implementation, remote publication and shared registry edits are
-not authorized by this draft. All acceptance criteria below are pending.
+The user authorized implementation on 30 November 2026. The implementation plan
+records the current acceptance evidence and outstanding scientific decisions.
 
 ## Baseline and ownership
 
