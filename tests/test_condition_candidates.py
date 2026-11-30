@@ -1,0 +1,216 @@
+# Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
+"""Review held candidate values and unresolved gaps into a pinned release."""
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from microcosting_healthworkforce.condition_candidates import (
+    CandidateDecision,
+    CandidateGap,
+    CandidateReview,
+    ConditionCandidateSet,
+    build_condition_subset,
+)
+from microcosting_healthworkforce.condition_history import (
+    ConditionHistory,
+    ReleaseEdition,
+)
+from microcosting_healthworkforce.conditions import cost_condition_snapshot
+from microcosting_healthworkforce.source_registry import SourceRegistry
+from tests.checks import assert_that
+from tests.test_conditions import condition
+from tests.test_source_registry import source
+
+if TYPE_CHECKING:
+    from microcosting_healthworkforce.conditions import Condition
+
+
+def pending(identity: str, kind: str, value: str, unit: str) -> Condition:
+    """Reuse the supported condition record with an explicit candidate status."""
+    return condition(identity, kind, value, unit).model_copy(
+        update={"status": "candidate"},
+    )
+
+
+@pytest.fixture
+def candidates() -> ConditionCandidateSet:
+    """Supply a scoped draft with salary, paid hours and a missing allowance."""
+    return ConditionCandidateSet(
+        candidate_id="synthetic-intake",
+        jurisdiction="QLD",
+        employer="Synthetic employer",
+        classification="Synthetic grade",
+        sources=SourceRegistry(records=(source(),)),
+        conditions=(
+            pending("salary", "salary", "100000", "AUD/year"),
+            pending("hours", "paid_hours", "2000", "hours/year"),
+        ),
+        gaps=(
+            CandidateGap(
+                condition_id="allowance",
+                component="allowance",
+                evidence="Synthetic missing appointment record",
+                reason="Eligibility and amount unresolved",
+            ),
+        ),
+    )
+
+
+def review(candidates: ConditionCandidateSet) -> CandidateReview:
+    """Account for every candidate and gap against one exact draft."""
+    return CandidateReview(
+        candidate_sha256=candidates.sha256(),
+        release_id="synthetic-accepted",
+        knowledge_date=date(2026, 6, 1),
+        decisions=(
+            CandidateDecision(
+                condition_id="salary",
+                accepted=True,
+                evidence="Synthetic salary review",
+            ),
+            CandidateDecision(
+                condition_id="hours",
+                accepted=True,
+                evidence="Synthetic hours review",
+            ),
+            CandidateDecision(
+                condition_id="allowance",
+                accepted=False,
+                evidence="Synthetic eligibility gap retained",
+            ),
+        ),
+    )
+
+
+def test_condition_review_builds_a_costable_replayable_subset(
+    candidates: ConditionCandidateSet,
+) -> None:
+    """Use the existing costing and replay APIs on the approved exact subset."""
+    reviewed = review(candidates)
+    restored = ConditionCandidateSet.model_validate_json(candidates.model_dump_json())
+    restored_review = CandidateReview.model_validate_json(reviewed.model_dump_json())
+    result, pin = build_condition_subset(restored, restored_review)
+    accepted = tuple(item.condition_id for item in result.conditions)
+    assert_that(accepted == ("salary", "hours"))
+    assert_that(candidates.gaps[0].condition_id == "allowance")
+    assert_that(all(item.status == "candidate" for item in candidates.conditions))
+    newer_salary = candidates.conditions[0].model_copy(
+        update={"value": Decimal(110000)},
+    )
+    newer = candidates.model_copy(
+        update={
+            "candidate_id": "synthetic-correction",
+            "conditions": (newer_salary, candidates.conditions[1]),
+        },
+    )
+    later = review(newer).model_copy(
+        update={
+            "release_id": "synthetic-corrected",
+            "knowledge_date": date(2026, 7, 1),
+        },
+    )
+    corrected, latest_pin = build_condition_subset(newer, later)
+    history = ConditionHistory(
+        editions=(
+            ReleaseEdition(release=result, known_from=reviewed.knowledge_date),
+            ReleaseEdition(
+                release=corrected,
+                known_from=later.knowledge_date,
+                supersedes=result.release_id,
+            ),
+        ),
+    )
+    worked = date(2026, 6, 1)
+    snapshot = cost_condition_snapshot(history.replay(pin), worked, Decimal(2))
+    assert_that(snapshot.total == Decimal(100))
+    latest = cost_condition_snapshot(history.replay(latest_pin), worked, Decimal(2))
+    assert_that(latest.total == Decimal(110))
+    assert_that(history.select(reviewed.knowledge_date)[1] == pin)
+
+
+def test_review_rejects_missing_or_stale_dispositions(
+    candidates: ConditionCandidateSet,
+) -> None:
+    """A changed draft or an incomplete review requires a new explicit decision."""
+    reviewed = review(candidates)
+    changed = candidates.model_copy(update={"candidate_id": "later-intake"})
+    with pytest.raises(ValueError, match="candidate hash"):
+        build_condition_subset(changed, reviewed)
+    short = reviewed.model_copy(update={"decisions": reviewed.decisions[:-1]})
+    with pytest.raises(ValueError, match="exactly one review decision"):
+        build_condition_subset(candidates, short)
+    repeated = reviewed.model_copy(
+        update={"decisions": (reviewed.decisions[0], *reviewed.decisions)},
+    )
+    with pytest.raises(ValueError, match="exactly one review decision"):
+        build_condition_subset(candidates, repeated)
+
+
+def test_review_cannot_promote_missing_or_unverified_evidence(
+    candidates: ConditionCandidateSet,
+) -> None:
+    """Source and scope admission still belongs to the existing release schema."""
+    reviewed = review(candidates)
+    accepted_gap = reviewed.decisions[-1].model_copy(update={"accepted": True})
+    invalid = reviewed.model_copy(
+        update={"decisions": (*reviewed.decisions[:-1], accepted_gap)},
+    )
+    with pytest.raises(ValueError, match="unresolved condition gap"):
+        build_condition_subset(candidates, invalid)
+
+    unresolved = source().model_copy(update={"applicability": "unresolved"})
+    without_source = candidates.model_copy(
+        update={"sources": SourceRegistry(records=(unresolved,))},
+    )
+    with pytest.raises(ValueError, match="No verified source coverage"):
+        build_condition_subset(without_source, review(without_source))
+
+    future = source().model_copy(update={"published_on": date(2026, 7, 1)})
+    with_future_source = candidates.model_copy(
+        update={"sources": SourceRegistry(records=(future,))},
+    )
+    with pytest.raises(ValueError, match="publication postdates"):
+        build_condition_subset(with_future_source, review(with_future_source))
+
+    without_employer = candidates.model_copy(update={"employer": None})
+    with pytest.raises(ValueError, match="employer and classification"):
+        build_condition_subset(without_employer, review(without_employer))
+
+    nothing_selected = reviewed.model_copy(
+        update={
+            "decisions": tuple(
+                item.model_copy(update={"accepted": False})
+                for item in reviewed.decisions
+            ),
+        },
+    )
+    with pytest.raises(ValueError, match="at least one accepted record"):
+        build_condition_subset(candidates, nothing_selected)
+
+
+def test_draft_requires_unique_pending_items_with_held_bytes(
+    candidates: ConditionCandidateSet,
+) -> None:
+    """Reject inconsistent source hashes, reused IDs and accepted inputs."""
+    first, second = candidates.conditions
+    for update, message in (
+        ({"conditions": (first, first)}, "identities must be unique"),
+        (
+            {"conditions": (first.model_copy(update={"status": "accepted"}), second)},
+            "requires candidate status",
+        ),
+        (
+            {
+                "conditions": (
+                    first.model_copy(update={"source_sha256": "b" * 64}),
+                    second,
+                ),
+            },
+            "declared held source hash",
+        ),
+    ):
+        with pytest.raises(ValueError, match=message):
+            ConditionCandidateSet.model_validate(candidates.model_dump() | update)

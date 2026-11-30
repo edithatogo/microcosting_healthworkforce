@@ -493,16 +493,33 @@ hours separately. Scientific assumptions remain in the modernization plan.
     eligibility. No empirical prior/dependence calibration is inferred.
   - [ ] Keep entitlements, observed utilisation, analyst assumptions, statistical
     weights and uncertainty distributions as different typed record classes.
-- [ ] Task: Build the versioned successor candidate and accepted-subset machinery.
-  - [ ] Freeze schema/data/method versions, manifests, lineage and complete v1-to-v2
+- [~] Task: Build the versioned successor candidate and accepted-subset machinery.
+  - [~] Freeze schema/data/method versions, manifests, lineage and complete v1-to-v2
     changes; never overwrite earlier inputs/releases or silently revise a published ID.
-  - [ ] Admit only verified applicable records to an accepted costing subset;
-    retain unknown/unverified/unsupported conditions in candidate/gap outputs.
-  - [ ] Define correction, supersession and reproducible rollback/re-selection
+  - [x] Admit only verified applicable records to an accepted costing subset.
+    Retain unknown or unresolved records in the candidate and review.
+  - [x] Define correction, supersession and reproducible rollback/re-selection
     without implying nationwide source completion or accepting unresolved assumptions.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Independently inspect sampled and material numeric/rule citations and full
     release diffs; report source verification separately from model-method acceptance.
+
+### Candidate and review checkpoint — 30 November 2026
+
+A frozen candidate set binds each proposed condition to held source hashes and
+retains unresolved gaps with their evidence and reasons. The review binds one
+evidenced disposition per item to the exact candidate SHA-256. Accepted subsets
+use the existing release checks for verified employer, class, dates, authority
+and overlapping components. A source with a known publication date after the
+review's knowledge date fails admission. A changed candidate requires its own
+review.
+
+Thirty focused tests passed on CPython 3.15.2. The fixture selected and replayed
+both an original edition and a later correction. In a separately installed
+wheel, the reviewed synthetic release produced the same exact AUD 100 for the
+static snapshot and dated two-hour activity. Source batch extraction and the
+remaining field-level legacy dispositions continue in this track.
+[Candidate review and replay](../../../docs/condition_release_history.md#review-candidate-conditions)
 
 ## Phase 4: Static snapshot and quantity-based microcosting
 

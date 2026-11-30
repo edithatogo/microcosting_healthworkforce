@@ -25,9 +25,41 @@ new field retains its original canonical pin hash. Releases using the new
 fields include them in the hash, so changing reviewed knowledge or retrospective
 authority changes the pin.
 
-This initial contract supports a linear history for one scope. It does not
-model parallel interpretations, automatic source acquisition, legal pay-period
-application, backpay or cash timing, or a complete source acceptance process.
+The history is linear for one scope. Price dated work through the selected
+release and apply separate payroll evidence for legal pay-period and payment
+timing.
+
+## Review candidate conditions
+
+A `ConditionCandidateSet` retains proposed typed values, their held source
+hashes and unresolved gaps. A gap records the affected component, reason
+and evidence, with a workbook origin when available. A `CandidateReview`
+specifies the candidate SHA-256, release identity, knowledge date and one
+evidenced disposition for each item.
+
+```python
+from pathlib import Path
+
+from microcosting_healthworkforce.condition_candidates import (
+    CandidateReview,
+    ConditionCandidateSet,
+    build_condition_subset,
+)
+
+candidates = ConditionCandidateSet.model_validate_json(
+    Path("candidates.json").read_bytes()
+)
+review = CandidateReview.model_validate_json(Path("review.json").read_bytes())
+release, pin = build_condition_subset(candidates, review)
+```
+
+The builder creates an ordinary `ConditionRelease` and `ReleasePin`. The
+existing release rules check source identity, verified applicability, date
+coverage and overlapping components. An explicit source publication date
+must fall on or before the review's knowledge date. Keep the candidate
+and review files with the pin so the admitted values and exclusions can
+be reconstructed. For a correction, review a fresh candidate fingerprint
+and add a new `ReleaseEdition` with its own identity and knowledge date.
 
 For explicitly declared changes between classifications, use the separate
 [assignment timeline costing API](assignment_costing.md). It composes independently
