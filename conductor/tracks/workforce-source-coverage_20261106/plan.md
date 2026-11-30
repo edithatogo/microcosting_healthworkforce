@@ -667,11 +667,12 @@ releases and per-case receipts are retained privately.
 
 The [coverage review](../../reviews/workforce-costing-scope-20261130.md)
 records a source route and default-price exclusion reason for each of the
-576 jurisdiction, profession and sector combinations. One hundred and two targets
-link to a usable reference for a narrower scope. Those links include shared
-national schedules. The remaining targets have source routes and identify
-which appointment, employer or contract evidence is required. Effective
-coverage still depends on the exact scope and date of the costing case.
+576 jurisdiction, profession and sector combinations. One hundred and three targets
+link to a reference for a narrower scope. Those links include shared national
+schedules and the dated research-role advertisements below. The remaining
+targets have source routes and identify which appointment, employer or contract
+evidence is required. Effective coverage still depends on the exact scope and
+date of the costing case.
 
 ## NT professional pay table — 30 November 2026
 
@@ -768,7 +769,7 @@ The `source_gaps.load_scope_review` API reconciles the original screening
 grid and the reviewed costing register by jurisdiction, profession family
 and sector. It requires one decision for every screened target, with a
 source route, reason and required applicability evidence. The released
-register passes with 576 decisions and 102 narrower references. A
+register passes with 576 decisions and 103 narrower references. A
 reference within a broad cell retains its own employer, classification
 and date requirements. The tests exercise missing or unexpected targets
 and attempts to enable a broad default price.
@@ -781,3 +782,15 @@ is recorded as a lead. The study still needs the original dated employer
 and classification. The applicable 2022 MCRI salary schedule and endpoint
 steps remain open.
 [VCGS position description](https://www.mcri.edu.au/images/documents/careers/2024/PD418772024-Medical-Laboratory-Technician.pdf)
+
+## MCRI research-role comparators — 30 November 2026
+
+Two MCRI advertisements from June and July 2022 provide advertised annual
+salary ranges for specified bioinformatics research roles. Their linked
+position descriptions identify Research Salaries Level A Step 6 to Level B
+Step 2, and Level A Steps 1–5, respectively. The [scope review](../../reviews/workforce-costing-scope-20261130.md)
+records the ranges, dates and source links. The captured documents are retained
+privately with their hashes. They support one narrow Victorian research-sector
+reference while default costing remains excluded. They do not identify an
+actual appointment, establish the complete salary table or resolve the study's
+professional-and-administrative wage endpoints.
