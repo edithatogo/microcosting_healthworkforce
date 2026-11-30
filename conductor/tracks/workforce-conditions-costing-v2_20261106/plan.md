@@ -497,7 +497,7 @@ between a parameter and its reviewed source column.
     pay-period qualifications, retrospective changes and nominal expiry handling.
   - [ ] Cover declarative rule interactions, caps, exclusions and unsupported rules;
     no arbitrary code/eval from documents or uploaded configuration.
-- [ ] Task: Re-extract relevant verified source batches from the acquisition track.
+- [~] Task: Re-extract relevant verified source batches from the acquisition track.
   - [ ] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -535,6 +535,29 @@ wheel, the reviewed synthetic release produced the same exact AUD 100 for the
 static snapshot and dated two-hour activity. Source batch extraction and the
 remaining field-level legacy dispositions continue in this track.
 [Candidate review and replay](../../../docs/condition_release_history.md#review-candidate-conditions)
+
+### NT Professional Schedule 7 costing replay — 30 November 2026
+
+The installed CPython 3.15.2 package constructed and replayed 24 separately
+pinned releases for Schedule 11 Professional 1–3 and Senior Professional 1–2.
+Each release selects the signed annual salary columns dated 17 November 2025
+and 13 August 2026 at the same pay point. Clause 35.3(b) and the supplied
+Darwin calendar resolve the change to 13 August. [Signed salary table](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=237)
+
+The case declares an eligible full-time Schedule 7 day worker and uses the
+36.75-hour week in clause 2.1. A declared 52-week budget gives 1,911 nominal
+paid hours annually. Pricing two ordinary hours on 12 and 13 August produced
+48 exact static and dated cost pairs that match independent rational
+calculations. The installed CLI replay also matched both dates for the
+first Professional 1 point. The 38-hour determination in clause 2.2 and
+other employer or payroll conditions require separate evidence.
+[Ordinary-hours clause](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=201)
+
+The private receipt retains the source hashes, candidate decisions, release
+pins, calendar and exact results. The other three signed columns remain
+source references for their own qualified intervals. Further source batches
+and employment conditions remain in scope for this phase.
+[Acquisition and source comparison](../workforce-source-coverage_20261106/plan.md#nt-professional-pay-table--30-november-2026)
 
 ## Phase 4: Static snapshot and quantity-based microcosting
 
