@@ -653,7 +653,8 @@ employers. All broad defaults remain excluded. Confirm the employer's industrial
 system, applicable instrument, classification, work and pay period first;
 WA requires a system determination. Aged-care employees have separate rates and
 transition rules, and some settings and nursing-assistant work are excluded.
-The register now has 135 targets with scoped references and 441 without one.
+At that checkpoint the register had 135 targets with scoped references and
+441 without one.
 
 The [Dapane example](../../../docs/dapane_consumer.md#bounded-source-release)
 is limited to an assumed NSW employer and a hypothetical 30 November pay-period
@@ -664,6 +665,33 @@ native Dapane wheel. For a synthetic 45-minute activity, the Workforce static
 and dated paths and Dapane agree on the exact AUD 9627/400, rounded to 24.07.
 This validates the bounded arithmetic and source transport, not applicability
 or a fully loaded employment cost.
+
+## Three national award references — 1 December 2026
+
+The [scope review](../../reviews/workforce-costing-scope-20261130.md) now links
+three published adult ordinary-rate references to 48 private and not-for-profit
+targets: a community pharmacist in MA000012, an Ambulance Officer Year 1 in
+MA000098, and a Generalist Health Worker Grade 3 Level 1 in MA000115. These are
+three source acquisitions reused across targets, not findings that any particular
+employer or worker is covered. The register has 183 targets with scoped
+references and 393 without one; every broad default remains excluded.
+
+The held 1 December HTML captures have these SHA-256 values:
+
+| Award | Capture SHA-256 |
+| --- | --- |
+| [MA000012](https://awards.fairwork.gov.au/MA000012.html) | `9a5583e5ca26dd82d84f755c876b28e990e8e89185bc4811d48f4dd043cd0656` |
+| [MA000098](https://awards.fairwork.gov.au/MA000098.html) | `735977f04fca8f627b06af6ca67e346647a7534c32a7ee4b95f2848497d28269` |
+| [MA000115](https://awards.fairwork.gov.au/MA000115.html) | `981cb77551533a465a1c26bee2f160f1ba57a9081f5f309ec5056ba8a164c3f0` |
+
+The selected tables were independently parsed from those bytes. Using an
+assumed covered NSW employer and a hypothetical pay-period start on
+30 November, a 45-minute ordinary activity gave exact costs of AUD 6261/200,
+5169/200 and 2457/100 respectively. Workforce's unit-quote path and the
+installed Dapane evaluator agreed for each case. This demonstrates source
+transport and arithmetic, not individual entitlement, payroll or a fully
+loaded labour cost. Employer system, instrument precedence, classification,
+pay period and additional conditions still require review.
 
 ## Queensland Health HP3 pay point 2 — 29 November 2026
 

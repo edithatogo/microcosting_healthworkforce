@@ -11,18 +11,19 @@ such scopes. Review these scopes individually.
 | Sector | Targets | Targets with a scoped reference | Required decision |
 | --- | ---: | ---: | --- |
 | Public | 96 | 36 | Select the public employer, appointment and dated instrument chain. |
-| Private | 96 | 48 | Match the employer and classified duties to the applicable agreement or award. |
-| Not-for-profit | 96 | 49 | Identify the employing entity and service. Check any tax exemption for its own scope. |
+| Private | 96 | 72 | Match the employer and classified duties to the applicable agreement or award. |
+| Not-for-profit | 96 | 73 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 2 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 0 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 135 references describe specific salary or condition cases. Eighty private
+The 183 references describe specific salary or condition cases. Eighty private
 and not-for-profit links reuse five classification groups from the national
-MA000027 schedule; sixteen more reuse one MA000034 nursing reference. The
+MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
+three other national award references. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 441 targets have
+not an accepted price. The other 393 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -84,6 +85,25 @@ independently published values and must not be treated as exact conversions.
 [Nurses Award, clauses 4 and 15](https://awards.fairwork.gov.au/MA000034.html)
 · [2026 wage review](https://www.fairwork.gov.au/about-us/workplace-laws/annual-wage-review/annual-wage-review-2026)
 · [Aged-care changes](https://www.fairwork.gov.au/about-us/workplace-laws/award-changes/major-award-changes/changes-to-minimum-pay-rates-in-the-nurses-award)
+
+Three further national references are linked conditionally to private and
+not-for-profit targets across the eight jurisdictions. Their selected adult,
+ordinary minimums are shown below; weekly and hourly columns are independent
+published amounts. The relevant 2026 variations use the first full pay period
+starting on or after 1 July. These references do not establish an employer's
+system, worker classification, applicable agreement, allowances or on-costs.
+
+| Award and narrow classification | Weekly | Hourly | Scope limitation |
+| --- | ---: | ---: | --- |
+| [MA000012](https://awards.fairwork.gov.au/MA000012.html), community pharmacist | AUD 1,586.30 | AUD 41.74 | The award defines community pharmacy and excludes a business owned by a hospital or public institution or operated by government. The 1 December 2026 junior-rate change concerns pharmacy assistants. |
+| [MA000098](https://awards.fairwork.gov.au/MA000098.html), Ambulance Officer Year 1 | AUD 1,309.50 | AUD 34.46 | The award covers its defined ambulance and patient-transport industry and classifications; it does not establish a public or contracted-service appointment. |
+| [MA000115](https://awards.fairwork.gov.au/MA000115.html), Generalist Health Worker Grade 3 Level 1 | AUD 1,244.80 | AUD 32.76 | Coverage depends on the defined occupation or community-controlled health service, applicable exclusions and the actual classification. |
+
+The three sources are reused across 48 broad targets, not 48 separate
+acquisitions or verified employer decisions. WA requires its industrial-system
+determination. Select the employer, instrument, work, classification, payroll
+period and any other conditions before costing; all broad defaults remain
+excluded.
 
 For NSW public nursing, the 2025 Public Health System Nurses' and Midwives'
 State Award lists weekly salaries of AUD 1,566.70 for a first-year registered
