@@ -1,5 +1,5 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""Compare five-state weighted base costs with the reviewed original workbook."""
+"""Compare weighted midpoints and historical bounds with the original workbook."""
 
 import argparse
 import csv
@@ -21,6 +21,12 @@ PRICE_COLUMNS = (
     ("Calculated_Cost_Mid_Y0", "AUD_per_year", "Z"),
     ("Calculated_Hourly_Mid_Y0", "AUD_per_hour", "AC"),
 )
+BOUND_COLUMNS = (
+    ("Calculated_Cost_LL_Y0", "AUD_per_year", "Y", "minimum"),
+    ("Calculated_Cost_UL_Y0", "AUD_per_year", "AA", "maximum"),
+    ("Calculated_Hourly_LL_Y0", "AUD_per_hour", "AB", "minimum"),
+    ("Calculated_Hourly_UL_Y0", "AUD_per_hour", "AD", "maximum"),
+)
 WEIGHTED_ROWS = range(46, 51)
 TOLERANCE = Fraction("0.00000001")
 
@@ -38,8 +44,31 @@ def _base_cases(payload: bytes) -> dict[tuple[str, str], dict[str, str]]:
     return result
 
 
+def _comparison(
+    role: str,
+    unit: str,
+    address: str,
+    amount: Fraction,
+    expected: object,
+) -> dict[str, str | bool]:
+    """Record one exact result against its recalculated workbook cell."""
+    if type(expected) not in (int, float):
+        message = f"Recalculated workbook is missing a cost at {address}"
+        raise TypeError(message)
+    difference = abs(amount - Fraction(str(expected)))
+    return {
+        "personnel_type": role,
+        "unit": unit,
+        "cell": f"Labour - Prices (WM)!{address}",
+        "calculated": str(amount),
+        "workbook": str(expected),
+        "absolute_difference": str(difference),
+        "within_tolerance": difference <= TOLERANCE,
+    }
+
+
 def compare_weighted_costs(workbook: Path, base_cases_csv: Path) -> dict[str, object]:
-    """Use column G counts and verify the ten midpoint results in the WM sheet."""
+    """Verify weighted midpoints and separately selected state extrema."""
     data = workbook.read_bytes()
     digest = sha256(data).hexdigest()
     if digest != WORKBOOK_SHA256:
@@ -79,7 +108,10 @@ def compare_weighted_costs(workbook: Path, base_cases_csv: Path) -> dict[str, ob
             references = {
                 f"{column}{row}": prices[f"{column}{row}"].value
                 for row in WEIGHTED_ROWS
-                for _, _, column in PRICE_COLUMNS
+                for column in (
+                    *(item[2] for item in PRICE_COLUMNS),
+                    *(item[2] for item in BOUND_COLUMNS),
+                )
             }
         finally:
             report.close()
@@ -90,41 +122,50 @@ def compare_weighted_costs(workbook: Path, base_cases_csv: Path) -> dict[str, ob
         raise ValueError(message)
     denominator = sum(weights.values())
     comparisons: list[dict[str, str | bool]] = []
+    bounds_comparisons: list[dict[str, str | bool]] = []
     for row, role in zip(WEIGHTED_ROWS, roles, strict=True):
         for field, unit, column in PRICE_COLUMNS:
             address = f"{column}{row}"
-            expected = references[address]
-            if not isinstance(expected, (int, float)):
-                message = (
-                    f"Recalculated workbook is missing a weighted cost at {address}"
-                )
-                raise TypeError(message)
             amount = (
                 sum(
-                    weight * Fraction(base[state, str(role)][field])
-                    for state, weight in weights.items()
+                    (
+                        weight * Fraction(base[state, str(role)][field])
+                        for state, weight in weights.items()
+                    ),
+                    Fraction(0),
                 )
                 / denominator
             )
-            difference = abs(amount - Fraction(str(expected)))
             comparisons.append(
-                {
-                    "personnel_type": str(role),
-                    "unit": unit,
-                    "cell": f"Labour - Prices (WM)!{address}",
-                    "calculated": str(amount),
-                    "workbook": str(expected),
-                    "absolute_difference": str(difference),
-                    "within_tolerance": difference <= TOLERANCE,
-                },
+                _comparison(str(role), unit, address, amount, references[address]),
             )
+        for field, unit, column, aggregation in BOUND_COLUMNS:
+            address = f"{column}{row}"
+            state_values = (
+                Fraction(base[state, str(role)][field]) for state in weights
+            )
+            amount = (
+                min(state_values) if aggregation == "minimum" else max(state_values)
+            )
+            comparison = _comparison(
+                str(role),
+                unit,
+                address,
+                amount,
+                references[address],
+            )
+            comparison["aggregation"] = aggregation
+            bounds_comparisons.append(comparison)
     return {
         "workbook_sha256": digest,
         "base_case_sha256": sha256(base_bytes).hexdigest(),
         "enrolments": weights,
         "tolerance": str(TOLERANCE),
         "comparisons": comparisons,
-        "passed": all(row["within_tolerance"] for row in comparisons),
+        "bounds_comparisons": bounds_comparisons,
+        "passed": all(
+            row["within_tolerance"] for row in comparisons + bounds_comparisons
+        ),
     }
 
 

@@ -53,7 +53,15 @@ python -m microcosting_healthworkforce.workbook_weighted_replay \
 The command reads the five state enrolment counts in `Weightings!F2:G6` and
 weights each set of five Year-0 midpoint costs. It compares the annual and
 hourly totals for all five personnel types with the recalculated WM sheet.
+It also compares the twenty lower and upper cells with the minimum and maximum
+of the corresponding five state bounds. The workbook's bound formulas refer
+through the unweighted ALL extrema and, in places, formatted or blank cells.
+Those bounds are not weighted averages, quantiles or confidence intervals.
 The report records the original workbook and input CSV hashes, counts, cell
-addresses and exact rational results. A discrepancy above AUD 0.00000001
-exits nonzero. The workbook uses a deterministic population weighting. The
-published PSA requires its own fit, aggregation and resampling evidence.
+addresses and exact rational results. The existing `comparisons` array retains
+the ten midpoint checks; the new `bounds_comparisons` array records the twenty
+extrema and their aggregation method. The overall `passed` result now requires
+all thirty checks to pass, so a previously passing report can fail when a
+bound differs. A discrepancy above AUD 0.00000001 exits nonzero. The workbook
+uses a deterministic population weighting only for the midpoints. The published
+PSA requires its own fit, aggregation and resampling evidence.

@@ -1623,6 +1623,13 @@ cell addresses, using the documented AUD 0.00000001 comparison tolerance
 for the recalculated workbook values.
 [Installed weighted replay](../../../docs/workbook_medicare_method_change.md#replay-the-weighted-annual-and-hourly-costs)
 
+The replay also checks the twenty lower and upper cells in the same five
+personnel rows. These reproduce the minimum or maximum of five state bounds;
+they are not enrolment-weighted estimates or statistical intervals. The ten
+midpoint comparisons retain their existing output array, while a separate
+bound array records cell addresses and aggregation methods. Overall acceptance
+now requires all thirty values to pass the existing comparison tolerance.
+
 ## Publication calculation recovered — 30 November 2026
 
 The replay from the original cached DSA inputs reproduces 900 of 900 cells at
