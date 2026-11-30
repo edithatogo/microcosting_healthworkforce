@@ -653,6 +653,12 @@ requirements. [Hourly availability method](../../../docs/costing_v2_foundation.m
 
 ## Phase 4: Static snapshot and quantity-based microcosting
 
+Flat-hourly snapshots now require a real timezone-aware valuation instant even
+when the resource list is empty. Previously a missing or naive instant could
+produce an empty zero-cost result without validation. Valid empty snapshots
+remain available; retain the prior revision and original inputs for historical
+replay rather than inferring an instant.
+
 Condition snapshots, dated activities and minimum engagements now project
 Decimal amounts once from exact rational products. Previously, a rounded
 hourly rate could make a three-hour AUD 100/3 calculation display 99.9999
