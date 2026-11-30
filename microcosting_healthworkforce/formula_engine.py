@@ -194,32 +194,33 @@ def _validate_document(
     return document, formulas, expressions
 
 
-def _productive_factor(
-    data: pl.DataFrame,
-    column: str | None,
-    value: pl.Expr,
-) -> pl.Expr:
-    """Retain the legacy missing/zero-factor warning and neutral multiplier."""
-    if column is None or column not in data.columns or (data[column] == 0).any():
-        logger.warning("Productive time factor is 0 or missing; using 1.0")
-    return pl.when(value == 0).then(1.0).otherwise(value)
-
-
-def _direct_column(data: pl.DataFrame, name: str) -> pl.Expr:
-    """Preserve the source dtype for direct outputs and zero for missing columns."""
-    return pl.col(name) if name in data.columns else pl.lit(0.0)
+def _warn_default_productivity(data: pl.DataFrame, names: list[str | None]) -> None:
+    """Report compatibility fallbacks using the actual values in this evaluation."""
+    for name in names:
+        if name is None or name not in data or (data[name] == 0).any():
+            logger.warning("Productive time factor is 0 or missing; using 1.0")
 
 
 def apply_formulas(
     data_df: pl.DataFrame,
     formulas_data: object,
 ) -> pl.DataFrame:
-    """Resolve each output's own mappings before compiling its expression tree."""
+    """Compile and evaluate the declared formulas for these inputs."""
+    return prepare_formulas(data_df, formulas_data)(data_df)
+
+
+def prepare_formulas(
+    data_df: pl.DataFrame,
+    formulas_data: object,
+) -> Callable[[pl.DataFrame], pl.DataFrame]:
+    """Compile the declared outputs for repeated evaluation on the same columns."""
     document, formulas, expressions = _validate_document(formulas_data)
+    columns = set(data_df.columns)
     outputs: list[pl.Expr] = []
+    productive_columns: list[str | None] = []
 
     def column(name: str) -> pl.Expr:
-        if name in data_df.columns:
+        if name in columns:
             return pl.col(name).cast(pl.Float64)
         return pl.lit(0.0)
 
@@ -231,31 +232,39 @@ def apply_formulas(
             for p in definition.get("parameters", [])
         }
         if "productive_time_factor" in args:
-            args["productive_time_factor"] = _productive_factor(
-                data_df,
-                mapping.get("productive_time_factor"),
-                args["productive_time_factor"],
+            productive_columns.append(mapping.get("productive_time_factor"))
+            value = args["productive_time_factor"]
+            args["productive_time_factor"] = (
+                pl.when(value == 0).then(1.0).otherwise(value)
             )
         return compile_expression(expressions[key], args)
 
     for output in document["outputs"]:
         name = str(output["name"]) + "_Y0"
-        if name in data_df.columns:
+        if name in columns:
             continue
-        expr = _output_expression(data_df, output, resolve)
+        expr = _output_expression(columns, output, resolve)
         outputs.append(expr.alias(name))
-    return data_df.with_columns(outputs)
+
+    def calculate(data: pl.DataFrame) -> pl.DataFrame:
+        if set(data.columns) != columns:
+            message = "Prepared formulas require the same input columns"
+            raise ValueError(message)
+        _warn_default_productivity(data, productive_columns)
+        return data.with_columns(outputs)
+
+    return calculate
 
 
 def _output_expression(
-    data: pl.DataFrame,
+    columns: set[str],
     output: OutputDefinition,
     resolve: Callable[[str, dict[str, str]], pl.Expr],
 ) -> pl.Expr:
     """Select the declared output method without altering formula resolution."""
     if output["calculation_method"] == "direct" and "source_column" in output:
         source = output["source_column"]
-        return _direct_column(data, source)
+        return pl.col(source) if source in columns else pl.lit(0.0)
     if (
         output["calculation_method"] == "formula"
         and "uses_formula" in output

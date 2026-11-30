@@ -12,6 +12,7 @@ import polars as pl
 from pydantic import ConfigDict, TypeAdapter, with_config
 
 from microcosting_healthworkforce.contracts import parameter_mapping
+from microcosting_healthworkforce.formula_engine import apply_formulas, prepare_formulas
 from microcosting_healthworkforce.numeric import numeric
 from microcosting_healthworkforce.psa_simulation import (
     SimulationSpec,
@@ -75,6 +76,7 @@ def run_psa_analysis(
     expected_identity = base_inputs.select(keys) if keys else None
 
     draws = parameter_draws(scenarios, param_to_col_map, set(base_inputs.columns), spec)
+    prepared: Callable[[pl.DataFrame], pl.DataFrame] | None = None
     for i, sampled in enumerate(draws, start=1):
         if i % 100 == 0:
             logger.info("Running iteration %s/%s...", i, iterations)
@@ -82,7 +84,12 @@ def run_psa_analysis(
             pl.lit(value).alias(column) for column, value in sampled.items()
         )
 
-        result_df = calculation_pipeline(iter_df, formulas_data)
+        if calculation_pipeline is apply_formulas:
+            if prepared is None:
+                prepared = prepare_formulas(iter_df, formulas_data)
+            result_df = prepared(iter_df)
+        else:
+            result_df = calculation_pipeline(iter_df, formulas_data)
         mean_cost = complete_mean_cost(
             result_df,
             base_inputs.height,

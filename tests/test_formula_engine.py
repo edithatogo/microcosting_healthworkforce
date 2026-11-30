@@ -12,7 +12,11 @@ from polars import DataFrame
 from polars.testing import assert_series_equal
 lazy from _pytest.logging import LogCaptureFixture
 
-from microcosting_healthworkforce.formula_engine import apply_formulas, load_formulas
+from microcosting_healthworkforce.formula_engine import (
+    apply_formulas,
+    load_formulas,
+    prepare_formulas,
+)
 from tests.checks import assert_that
 
 # --- Tests for load_formulas ---
@@ -199,6 +203,18 @@ def test_apply_formulas_requires_transitive_mapping(
         apply_formulas(sample_data_frame, sample_formulas)
 
 
+def test_prepared_formulas_reuse_expressions_with_new_values(
+    sample_data_frame: DataFrame,
+    sample_formulas: dict[str, Any],
+) -> None:
+    """Reuse columns across samples and reject a changed set of inputs."""
+    calculate = prepare_formulas(sample_data_frame, sample_formulas)
+    changed = sample_data_frame.with_columns((pl.col("col_a") * 2).alias("col_a"))
+    assert_that(calculate(changed).equals(apply_formulas(changed, sample_formulas)))
+    with pytest.raises(ValueError, match="same input columns"):
+        calculate(changed.drop("col_a"))
+
+
 def test_apply_formulas_productive_time_warning(
     sample_data_frame: DataFrame,
     caplog: LogCaptureFixture,
@@ -227,3 +243,13 @@ def test_apply_formulas_productive_time_warning(
     }
     apply_formulas(sample_data_frame, formulas)
     assert_that("Productive time factor is 0" in caplog.text)
+
+    caplog.clear()
+    present = sample_data_frame.with_columns(pl.lit(1.5).alias("missing_col"))
+    calculate = prepare_formulas(present, formulas)
+    calculate(present)
+    assert_that("Productive time factor is 0" not in caplog.text)
+    zero = present.with_columns(pl.lit(0.0).alias("missing_col"))
+    result = calculate(zero)
+    assert_that("Productive time factor is 0" in caplog.text)
+    assert_that(result["Test_Y0"].to_list() == [10.0, 20.0])
