@@ -10,17 +10,18 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a scoped reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 34 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 35 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 40 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 41 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 2 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 0 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 117 references support specific salary or condition cases. Eighty private
+The 118 references describe specific salary or condition cases. Eighty private
 and not-for-profit links reuse five classification groups from the same national
 schedule. The Victorian advertisements below are role comparators, not accepted
-employment costs. The other 459 targets have
+employment costs. The NT nursing reference below has unresolved dates and is
+not an accepted price. The other 458 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -38,6 +39,20 @@ advertisement supplies a full-time fortnightly salary range. Its endpoints
 have synthetic ordinary-hours replays. Select the actual appointment, rate,
 roster and other conditions before costing a worker.
 [Role scope and limits](../tracks/workforce-source-coverage_20261106/plan.md#metro-south-health-registered-nurse-scope--30-november-2026)
+
+For NT public nursing, the 2022–2026 agreement's annual Nurse 2 table and
+its salary-date undertaking both list AUD 85,008 for point 2.2 and AUD
+106,722 for point 2.7 in their respective 2025 columns. OCPE's rate page
+repeats these amounts but labels them effective 19 August 2025; the undertaking
+labels its 2025 column 14 August. Clause 19 also uses a first-full-pay-period
+trigger. These are source observations, not an accepted dated cost release.
+Resolve the undertaking, payroll calendar, applicable instrument and actual
+appointment before pricing. The 2026 bargaining bulletin presents its
+replacement agreement as an offer; it also lists a different current point 2.1
+amount from the agreement and OCPE table. That difference remains unresolved.
+[Agreement and undertaking](../tracks/workforce-source-coverage_20261106/plan.md#nt-nursing-pay-date-discrepancy)
+· [OCPE table](https://ocpe.nt.gov.au/employment-terms-and-conditions/rates-of-pay/nurses-and-midwives)
+· [Bargaining bulletin 7](https://ocpe.nt.gov.au/employment-terms-and-conditions/current-enterprise-agreements/enterprise-agreement-negotiations/ntps-nurses-and-midwives-enterprise-agreement/bulletin-7)
 
 For NSW public nursing, the 2025 Public Health System Nurses' and Midwives'
 State Award lists weekly salaries of AUD 1,566.70 for a first-year registered

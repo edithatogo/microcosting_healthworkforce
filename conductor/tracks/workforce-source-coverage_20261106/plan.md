@@ -557,27 +557,45 @@ relationships. The ceiling remains conditional on worker and award scope.
 ## NT nursing pay-date discrepancy
 
 The [OCPE nursing salary table](https://ocpe.nt.gov.au/employment-terms-and-conditions/rates-of-pay/nurses-and-midwives)
-labels its rates effective 19 August 2025. The [approved agreement undertaking](https://ocpe.nt.gov.au/media/documents/nt-public-sector-employment-information-about-ntps-employment/information-about-ntps-employment/ntps-nurses-and-midwives-2022-2026-enterprise-agreement.PDF)
-lists 14 August 2025 for the corrected fixed-period undergraduate nursing
-and midwifery rates. The tables cover different employee scopes. Keep their
-dates separate and verify each against the applicable payroll calendar
-before building a dated pay-point release.
+labels its rates effective 19 August 2025. In the approved agreement,
+[Schedule 3 Table 1](https://ocpe.nt.gov.au/media/documents/nt-public-sector-employment-information-about-ntps-employment/information-about-ntps-employment/ntps-nurses-and-midwives-2022-2026-enterprise-agreement.PDF#page=114)
+labels its annual salary columns 22 August 2023, 20 August 2024 and
+19 August 2025. Its notes derive the ordinary hourly rate from fortnightly
+pay divided by 76. Preserve the annual and hourly bases separately.
 
-Schedule 3 Table 1 confirms the annual salary dates of 22 August 2023,
-20 August 2024 and 19 August 2025. Its notes derive the ordinary hourly
-rate from fortnightly pay divided by 76. Preserve the annual and hourly
-rate bases separately. The undergraduate undertaking supplies distinct
-hourly tables, so its dates cannot be used to fill the annual salary
-calendar. These published dates are reference anchors for the applicable
-payroll calendar, which remains to be acquired.
+The attached [salary-date undertaking](https://ocpe.nt.gov.au/media/documents/nt-public-sector-employment-information-about-ntps-employment/information-about-ntps-employment/ntps-nurses-and-midwives-2022-2026-enterprise-agreement.PDF#page=120)
+instead labels those columns 17 August 2023, 15 August 2024 and 14 August
+2025. It reproduces the wider annual classification table, including Nurse 2;
+it is not limited to undergraduates. A separate undertaking on PDF page 122
+clarifies registered undergraduate nursing and midwifery rates. The approval
+decision states an attached undertaking forms a term of the agreement. Clause
+19 uses a first-full-pay-period trigger. Reconcile the undertaking, rate page,
+any later instrument and the applicable payroll calendar before accepting a
+dated pay-point release; the available sources alone do not identify the
+actual payroll date for a particular appointment.
+
+Both annual tables list Nurse 2 points 2.2 and 2.7 at AUD 85,008 and
+106,722 in their respective 2025 columns, as does the OCPE rate page. The
+[scope register](../../reviews/workforce-costing-scope-20261130.md) records
+these as an unresolved-date source reference, not an accepted cost. It now
+has 118 scoped references across 576 broad decisions; 458 have no scoped
+reference and every broad default remains excluded. The earlier 117/459
+checkpoint below records the previous state.
+
+The [26 November 2026 bargaining bulletin](https://ocpe.nt.gov.au/employment-terms-and-conditions/current-enterprise-agreements/enterprise-agreement-negotiations/ntps-nurses-and-midwives-enterprise-agreement/bulletin-7)
+describes a replacement agreement as an offer. Its current Nurse 2 point 2.1
+amount is AUD 81,479, while the agreement tables and OCPE rate page show
+AUD 80,665. Do not select either as a verified current rate until the
+difference, applicable instrument and appointment have been resolved.
 
 The [26 October 2026 bargaining bulletin](https://ocpe.nt.gov.au/employment-terms-and-conditions/current-enterprise-agreements/enterprise-agreement-negotiations/ntps-nurses-and-midwives-enterprise-agreement/bulletin-5)
 records ongoing negotiations after the August offer lacked endorsement
 from the bargaining representatives. The official search on 8 November
-located no replacement approval. Keep the held 2022–2026 edition as the
-reference and record later operability as unresolved pending a dated
-Commission register check. Nominal expiry alone does not establish
-a replacement or a termination.
+located no replacement approval. The [OCPE current-agreements page](https://ocpe.nt.gov.au/employment-terms-and-conditions/current-enterprise-agreements/enterprise-agreements-current)
+still links the 2022–2026 nursing agreement, as checked on 1 December.
+Keep the held edition as a reference and record later operability as
+unresolved pending a dated Commission register check. Nominal expiry alone
+does not establish a replacement or a termination.
 
 ### Budget template applicability
 
@@ -863,7 +881,7 @@ approved agreement's 30 November 2026 column, and WA RN Level 1 annual amounts
 from the ANF agreement's 12 October 2026 column, with the annual unit checked
 against a public-employer advertisement. The source bytes, page renders and
 four separate exact synthetic three-quarter-unit replays are retained privately.
-The register now has 117 scoped references across 576 broad decisions, with
+At that checkpoint the register had 117 scoped references across 576 decisions, with
 459 decisions lacking a scoped reference and every broad default excluded.
 Employer, eligibility, classification, applicable variations and roster remain
 case-specific; the two units are not automatically converted.
