@@ -14,6 +14,7 @@ from microcosting_healthworkforce.condition_history import release_sha256
 from microcosting_healthworkforce.conditions import (
     ConditionRelease,
     cost_condition_activity,
+    exact_hourly_components,
 )
 from microcosting_healthworkforce.costing import Activity
 lazy from microcosting_healthworkforce.conditions import ConditionCostSegment
@@ -162,14 +163,8 @@ def _exact_segment(
         for c in release.conditions
         if c.kind == "salary" and c.effective_from <= day < c.effective_to
     )
-    paid = next(
-        c
-        for c in release.conditions
-        if c.kind == "paid_hours" and c.effective_from <= day < c.effective_to
-    )
     premium = (
-        Fraction(salary.value)
-        / Fraction(paid.value)
+        exact_hourly_components(release, day)[salary.component]
         * (Fraction(rule.multiplier) - 1)
         * (hours - ordinary)
     )
@@ -321,6 +316,11 @@ def cost_overtime_period(
     exact_total = exact_base + exact_premium
     return RosterCostResult(
         release_id=release.release_id,
+        method_id=(
+            "cumulative_salary_overtime_v2"
+            if any(c.payroll_salary_divisor is not None for c in release.conditions)
+            else "cumulative_salary_overtime_v1"
+        ),
         release_sha256=release_sha256(release),
         resource_id=ordered[0].resource_id,
         allocation_id=ordered[0].allocation_id,

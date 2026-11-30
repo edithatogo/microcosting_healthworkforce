@@ -97,6 +97,7 @@ def cost_tiered_overtime(
     base: Decimal | None = None
     exact_base: Fraction | None = None
     exact_premiums = Fraction(0)
+    method_id = "cumulative_salary_overtime_tiers_v1"
     previous = Decimal(1)
     for tier in rule.tiers:
         incremental = tier.multiplier - previous
@@ -118,6 +119,8 @@ def cost_tiered_overtime(
             activities,
             local_timezone,
         )
+        if result.method_id == "cumulative_salary_overtime_v2":
+            method_id = "cumulative_salary_overtime_tiers_v2"
         premium = sum((row.overtime_increment for row in result.rows), Decimal(0))
         exact_premium = Fraction(
             result.exact_premium_numerator,
@@ -147,6 +150,7 @@ def cost_tiered_overtime(
     return TieredOvertimeResult(
         release_id=release.release_id,
         rule_id=rule.rule_id,
+        method_id=method_id,
         base_cost=base,
         total=base + sum((tier.premium for tier in tiers), Decimal(0)),
         exact_total_numerator=(exact_base + exact_premiums).numerator,
