@@ -126,18 +126,18 @@ shared records, dependency promotion, private evidence or source integration.
 
 ## Phase 1: Contracts and mathematical properties
 
-- [~] Task: Characterise accepted/error boundaries with focused failing tests.
+- [x] Task: Characterise accepted/error boundaries with focused failing tests.
   - [x] Cover formula IDs/references/cycles/operators and output mappings.
   - [x] Cover DSA filters/variations and PSA finite distribution/seed/run contracts.
-  - [ ] Cover table identities, missing/nonfinite inputs and agreed domain bounds.
-- [ ] Task: Complete Pydantic/Pandera contracts using existing shared components.
-  - [ ] Execute value checks at actual input/scenario boundaries.
-  - [ ] Preserve or explicitly migrate approved compatibility behaviour.
-- [ ] Task: Add Hypothesis economic/metamorphic properties.
-  - [ ] Check conditional monotonicity, productivity and salary homogeneity.
-  - [ ] Check Year-0 indexation invariance, projections, rates and row invariance.
-  - [ ] Preserve direct LL/UL semantics and floating-point tolerance rationale.
-- [ ] Task: Run focused tests then full relevant gates; reuse unchanged oracle evidence.
+  - [x] Cover table identities, missing/nonfinite inputs and agreed domain bounds.
+- [x] Task: Complete Pydantic/Pandera contracts using existing shared components.
+  - [x] Execute value checks at actual input/scenario boundaries.
+  - [x] Preserve or explicitly migrate approved compatibility behaviour.
+- [x] Task: Add Hypothesis economic/metamorphic properties.
+  - [x] Check conditional monotonicity, productivity and salary homogeneity.
+  - [x] Check Year-0 indexation invariance, projections, rates and row invariance.
+  - [x] Preserve direct LL/UL semantics and floating-point tolerance rationale.
+- [~] Task: Run focused tests then full relevant gates; reuse unchanged oracle evidence.
 - [ ] Task: Phase verification and checkpoint under canonical workflow.
 
 ## Phase 2: One PSA core and auditable outputs
@@ -357,5 +357,19 @@ entry-point selection passed 79 tests. Ruff, strict typing and Bandit passed
 for the affected paths. A 25-row comparison produced identical formula
 outputs on the baseline and candidate. The workbook command recalculated
 20 DSA scenarios and matched all 500 state-role comparisons within the
-existing cent tolerance. Complete table-domain contracts and the broader
-economic property suite remain in Phase 1.
+existing cent tolerance.
+
+The follow-up uses the named midpoint mapping and validates observed inputs
+and DSA tables at the workbook execution boundary. Workforce rows retain
+unique, nonblank keys and finite numeric inputs. Weekly hours must be positive.
+Observed monetary and leave inputs retain their nonnegative requirements.
+Signed scenario adjustments preserve the delivered workbook comparison.
+Productivity retains its existing neutral treatment at zero. Scientific
+support for values above one remains an owner decision.
+
+The focused follow-up passed 17 tests, including economic properties for
+salary scaling, inverse productivity, annual to hourly conversion, Year 0,
+projected recurrence, unaffected rows and row order. Numeric invariants use
+the existing float comparison tolerance. The independent workbook
+recalculation again matched all 500 comparisons. Hosted and receiving-main
+verification remain the Phase 1 checkpoint gates.
