@@ -4,6 +4,7 @@
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal, localcontext
 from fractions import Fraction
+from typing import cast
 
 import pytest
 
@@ -71,6 +72,32 @@ def test_static_components_scale_with_explicit_resource_hours() -> None:
     assert_that(result.total == Decimal(100))
     assert_that(result.components == {"salary": Decimal(80), "on_cost": Decimal(20)})
     assert_that(result.release_id == "synthetic-1")
+
+
+@pytest.mark.parametrize(
+    "when",
+    [datetime(2026, 1, 1, tzinfo=UTC).replace(tzinfo=None), None],
+    ids=["naive", "missing"],
+)
+@pytest.mark.parametrize("with_resource", [False, True], ids=["empty", "with-resource"])
+def test_static_requires_an_aware_instant_for_any_resource_count(
+    when: datetime | None,
+    *,
+    with_resource: bool,
+) -> None:
+    """An empty snapshot cannot conceal a missing or ambiguous valuation instant."""
+    resources = (
+        (ResourceUse(resource_id="staff", hours=Decimal(1)),) if with_resource else ()
+    )
+    with pytest.raises(ValueError, match="Costing time must be timezone-aware"):
+        cost_static(release(), cast("datetime", when), resources)
+
+
+def test_static_allows_an_empty_snapshot_at_an_aware_instant() -> None:
+    """A valid empty snapshot still has an explicit zero total and no rows."""
+    result = cost_static(release(), datetime(2026, 1, 1, tzinfo=UTC), ())
+    assert_that(result.total == Decimal(0))
+    assert_that(result.rows == ())
 
 
 def test_source_timezone_is_required_and_limits_brisbane_local_dates() -> None:

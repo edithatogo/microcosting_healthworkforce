@@ -39,6 +39,12 @@ the release, method and component/source lineage. No monetary rounding policy is
 applied. Decimal projections use the active Decimal context; the exact total
 and row hours are retained as rational numerators and denominators.
 
+A static snapshot requires a timezone-aware valuation instant even when its
+resource list is empty; a valid empty snapshot has zero cost and no ledger rows.
+Earlier revisions accepted missing or naive instants when the list was empty.
+Retain the original inputs and software revision for historical replay; a new
+request must supply the reviewed valuation instant explicitly.
+
 Earlier flat-hourly inputs could omit `local_timezone` and implicitly use UTC.
 Keep those original inputs and the exact software revision that interpreted
 them for historical replay. For a successor release, review the source's actual

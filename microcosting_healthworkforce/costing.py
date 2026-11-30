@@ -191,11 +191,16 @@ class CostResult(FrozenModel):
     rows: tuple[CostRow, ...]
 
 
-def _rate(release: CostRelease, resource: str, at: datetime) -> RatePeriod:
-    if at.utcoffset() is None:
+def _utc_instant(at: object) -> datetime:
+    """Require a real, timezone-aware instant even when no rate is selected."""
+    if not isinstance(at, datetime) or at.utcoffset() is None:
         msg = "Costing time must be timezone-aware"
         raise ValueError(msg)
-    instant = at.astimezone(UTC)
+    return at.astimezone(UTC)
+
+
+def _rate(release: CostRelease, resource: str, at: datetime) -> RatePeriod:
+    instant = _utc_instant(at)
     for rate in release.rates:
         if (
             rate.resource_id == resource
@@ -290,6 +295,7 @@ def cost_static(
 ) -> CostResult:
     """Cost explicit resource hours at one effective instant."""
     release = _validated(release)
+    _utc_instant(at)
     resources = tuple(ResourceUse.model_validate(r.model_dump()) for r in resources)
     if len({r.resource_id for r in resources}) != len(resources):
         msg = "Duplicate static resource identity"
