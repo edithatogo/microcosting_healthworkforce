@@ -10,17 +10,17 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a scoped reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 32 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 34 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 40 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 41 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 2 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 0 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 115 references support specific salary or condition cases. Eighty private
+The 117 references support specific salary or condition cases. Eighty private
 and not-for-profit links reuse five classification groups from the same national
 schedule. The Victorian advertisements below are role comparators, not accepted
-employment costs. The other 461 targets have
+employment costs. The other 459 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -51,6 +51,32 @@ variations and roster before using either price; the example does not establish
 an employee's pay or calculate allowances.
 [Award, Table 1](https://www.health.nsw.gov.au/careers/conditions/Awards/nurses.PDF#page=95)
 · [NSW Health bulletin](https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/IB2026_018.pdf#page=6)
+
+For Victorian public nursing, Appendix 2 of the approved 2024–2028 agreement
+lists weekly salaries on and from 30 November 2026 of AUD 1,619.00 for RN
+Grade 2 Year 1 (Graduate Year, YP2) and AUD 2,089.40 for RN Grade 2 Year 8
+(YP9). The employer-hosted copy includes the approval; the regulator's PDF
+was unavailable in the earlier source review. The agreement names employers
+and excludes employment solely or predominantly in public mental-health
+services from its RN and EN definitions. Other table columns use a first-full-
+pay-period convention, so their operative dates require separate review.
+[Agreement, Appendix 2](https://westernhealth.org.au/sites/default/files/2025-08/Approved%20Nurses%20and%20Midwives%20Agreement%202024-2028.pdf#page=238)
+· [Source scope and approval](public-nursing-source-chain-20261107.md)
+
+For Western Australian public nursing, the 2024 ANF agreement lists RN/midwife
+Level 1.1 at AUD 85,848 and Level 1.8 at AUD 112,644 on and from 12 October
+2026. A public-employer advertisement identifies the same RN Level 1 range as
+annual, pro rata. The agreement is limited by its named employers, occupations
+and union membership or eligibility, with express exclusions including most
+Director General employees; the Central Referral Service exception is specific.
+[Agreement, clause 17](https://www.breastscreen.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Nurses-Registered-and-Enrolled-Mental-Health/WA-Health-ANF-Agreement-2024.pdf#page=29)
+· [Employer advertisement](https://search.jobs.wa.gov.au/en/jobs/scgophcg-registered-nurse-enrolled-nurse-all-specialties-pool-western-australia-australia)
+
+Separate synthetic three-quarter-unit exposures for each Victorian weekly and
+WA annual reference were checked with exact arithmetic. These are alternative
+illustrations, not a worker's payroll or proof of eligibility. Check the actual
+employer, classification, coverage, any subsequent variations and roster before
+using a price; no conversion between weekly and annual amounts is assumed.
 
 For Victorian research roles, MCRI advertised a full-time bioinformatician
 on 22 June 2022 at AUD 98,092–114,992 per year plus super. The associated

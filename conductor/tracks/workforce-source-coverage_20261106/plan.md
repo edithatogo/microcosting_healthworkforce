@@ -855,6 +855,19 @@ This adds one scoped reference: 115 of 576 broad decisions now have a reference;
 all broad defaults remain excluded. Employer, actual classification, roster,
 subsequent variations and entitlement remain case-specific.
 
+### Victorian and WA public nursing references — 1 December 2026
+
+The [scope review](../../reviews/workforce-costing-scope-20261130.md) adds
+two narrowly scoped references: Victorian RN Grade 2 weekly amounts from the
+approved agreement's 30 November 2026 column, and WA RN Level 1 annual amounts
+from the ANF agreement's 12 October 2026 column, with the annual unit checked
+against a public-employer advertisement. The source bytes, page renders and
+four separate exact synthetic three-quarter-unit replays are retained privately.
+The register now has 117 scoped references across 576 broad decisions, with
+459 decisions lacking a scoped reference and every broad default excluded.
+Employer, eligibility, classification, applicable variations and roster remain
+case-specific; the two units are not automatically converted.
+
 ## ACT classification candidates — 30 November 2026
 
 The [ACT source review](../../reviews/act-public-sector-source-batch-20261106.md#selected-salary-table-candidates--30-november-2026)
