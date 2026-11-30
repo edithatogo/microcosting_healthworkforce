@@ -32,7 +32,7 @@ ci:
 	make all
 
 docs:
-	uv run --locked sphinx-build -M html docs/source docs/build
+	uv run --locked --python 3.15.2 python -m sphinx -M html docs/source docs/build
 
 changelog:
 	uv run --locked cz bump --changelog
