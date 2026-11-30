@@ -157,8 +157,20 @@ parity, the conditional precision diagnostic or the migration closure:
   role-specific uncertainty structure.
 - [ ] Define the target estimand and support any FTE, workload or other weights;
   the legacy result is an equal-weight 25-row basket.
-- [ ] Define and assess a Monte Carlo tail-precision target, and qualify any
+- [~] Define and assess a Monte Carlo tail-precision target, and qualify any
   updated model and reference evidence before scientific acceptance.
+
+  A reusable conditional assessment can report binomial order-statistic
+  bounds for one percentile of existing draws and compare their half-width
+  against a caller-supplied target. The illustrative target is not an approved
+  scientific or decision tolerance. A justified target, original annual PSA
+  and the remaining model assumptions remain open.
+  Eighteen focused synthetic cases passed on Python 3.15.2, including use of
+  an existing PSA output and unbounded small-sample intervals. An independent
+  SciPy 1.18.1 comparison covered 168 combinations of sample size, percentile
+  and confidence; every interval attained at least its nominal coverage. An
+  offline-built wheel was exercised outside the checkout in a separate Python
+  3.15.2 environment. These checks qualify the diagnostic, not the PSA model.
 
 - [x] Task: Write regression tests for API/CLI common draws and raw/costed inputs.
   - [x] Include unknown parameters/distributions, empty/nonfinite results and

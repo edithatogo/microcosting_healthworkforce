@@ -164,6 +164,9 @@ than confidence intervals for an estimated population mean. Reference-mean
 comparison requires complete finite numeric draws and one finite reference;
 an empty simulation is not successful validation. Mean comparison alone does
 not qualify scientific distribution assumptions or joint uncertainty.
+The optional [conditional precision diagnostic](docs/psa_precision.md) assesses
+an individual simulated percentile against a caller-specified tolerance without
+changing the simulation or asserting scientific validation.
 
 The development environment includes pre-commit, pytest-timeout and pytest-socket.
 `make test` and hosted test jobs disable Python network sockets, permit local Unix
