@@ -693,6 +693,23 @@ transport and arithmetic, not individual entitlement, payroll or a fully
 loaded labour cost. Employer system, instrument precedence, classification,
 pay period and additional conditions still require review.
 
+## Source identity validation — 1 December 2026
+
+Screening previously accepted padded or blank target identities and incomplete
+discovery scopes; case-only variants could count as separate targets. Target
+construction now rejects blank or padded identities. Screening, candidate
+linking and review loading reject case-only duplicate targets. Discovery leads
+require a canonical ID, jurisdiction, sector and nonempty, distinct profession
+families. Original spelling and exact matching remain unchanged, and an explicit
+`unknown` category is still permitted. Existing malformed inputs require
+reconciliation; no scope is inferred from a label.
+
+All 12 focused source-gap tests passed on Python 3.15.2, including the existing
+576-target register. An installed wheel outside the checkout loaded the same
+register and rejected malformed identities. This protects the denominator and
+lead linkage; it does not establish source applicability or complete the
+coverage track.
+
 ## Queensland Health HP3 pay point 2 — 29 November 2026
 
 - [x] Qualify one adjacent published hourly reference and replay it against HP3.1.

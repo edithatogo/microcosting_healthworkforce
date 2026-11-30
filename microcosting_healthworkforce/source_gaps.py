@@ -3,7 +3,7 @@
 
 import csv
 from dataclasses import dataclass, replace
-from typing import Literal
+from typing import Literal, cast
 lazy from pathlib import Path
 
 lazy from microcosting_healthworkforce.source_registry import SourceRegistry
@@ -19,6 +19,31 @@ REVIEW_FIELDS = (
 )
 
 
+def _nonblank(value: object) -> bool:
+    """Check user-supplied text without coercing another type to a label."""
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _canonical_identity(value: object) -> bool:
+    """Require an explicit identity without silently changing its spelling."""
+    return isinstance(value, str) and bool(value) and value == value.strip()
+
+
+def _canonical_families(value: object) -> bool:
+    """Require a nonempty tuple of distinct canonical profession families."""
+    if not isinstance(value, tuple) or not value:
+        return False
+    seen: set[str] = set()
+    for item in cast("tuple[object, ...]", value):
+        if not isinstance(item, str) or not _canonical_identity(item):
+            return False
+        key = item.casefold()
+        if key in seen:
+            return False
+        seen.add(key)
+    return True
+
+
 @dataclass(frozen=True)
 class GapTarget:
     """A screening denominator, not a complete employer or occupation census."""
@@ -26,6 +51,24 @@ class GapTarget:
     jurisdiction: str
     profession_family: str
     sector: str
+
+    def __post_init__(self) -> None:
+        """Keep blank or padded scope labels out of a screening denominator."""
+        if not all(
+            _canonical_identity(value)
+            for value in (self.jurisdiction, self.profession_family, self.sector)
+        ):
+            msg = "Gap target identities must be nonblank and canonical"
+            raise ValueError(msg)
+
+
+def _target_key(target: GapTarget) -> tuple[str, str, str]:
+    """Detect case-only duplicate scopes without changing their stored labels."""
+    return (
+        target.jurisdiction.casefold(),
+        target.profession_family.casefold(),
+        target.sector.casefold(),
+    )
 
 
 @dataclass(frozen=True)
@@ -84,7 +127,11 @@ def load_scope_review(
         )
         for row in screened
     }
-    if not expected or len(expected) != len(screened):
+    if (
+        not expected
+        or len(expected) != len(screened)
+        or len({_target_key(target) for target in expected}) != len(expected)
+    ):
         message = "Screening register must contain distinct targets"
         raise ValueError(message)
     decisions: dict[GapTarget, ScopeDecision] = {}
@@ -163,17 +210,27 @@ def screen_gaps(
     leads: tuple[DiscoveryLead, ...],
 ) -> tuple[ScreenedGap, ...]:
     """Associate only explicitly scoped leads without asserting coverage."""
-    if len(set(targets)) != len(targets):
+    if len({_target_key(target) for target in targets}) != len(targets):
         msg = "Duplicate gap target"
         raise ValueError(msg)
-    if len({lead.lead_id for lead in leads}) != len(leads):
-        msg = "Duplicate discovery lead identity"
-        raise ValueError(msg)
     if any(
-        not all(value.strip() for value in (lead.lead_id, lead.title, lead.uri))
+        not all(_nonblank(value) for value in (lead.lead_id, lead.title, lead.uri))
         for lead in leads
     ):
         msg = "Discovery leads require identity, title and URI"
+        raise ValueError(msg)
+    if any(
+        not all(
+            _canonical_identity(value)
+            for value in (lead.lead_id, lead.jurisdiction, lead.sector)
+        )
+        or not _canonical_families(lead.profession_families)
+        for lead in leads
+    ):
+        msg = "Discovery lead identity and scope must be nonblank and canonical"
+        raise ValueError(msg)
+    if len({lead.lead_id.casefold() for lead in leads}) != len(leads):
+        msg = "Duplicate discovery lead identity"
         raise ValueError(msg)
     return tuple(
         ScreenedGap(
@@ -202,7 +259,7 @@ def link_held_candidates(
     """
     sources = SourceRegistry.model_validate(sources.model_dump())
     targets = {item.target for item in screened}
-    if len(targets) != len(screened):
+    if len({_target_key(item.target) for item in screened}) != len(screened):
         msg = "Duplicate screened gap target"
         raise ValueError(msg)
     if any(item.status != "applicability_unassessed" for item in screened):

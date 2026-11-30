@@ -1,6 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Screening records must not treat keyword leads as applicable coverage."""
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -10,6 +11,7 @@ from microcosting_healthworkforce.source_gaps import (
     CandidateSourceLink,
     DiscoveryLead,
     GapTarget,
+    ScreenedGap,
     link_held_candidates,
     screen_gaps,
 )
@@ -110,6 +112,70 @@ def test_whitespace_discovery_uri_is_rejected() -> None:
     lead = DiscoveryLead("award", "NSW", ("nursing",), "public", "Award", " ")
     with pytest.raises(ValueError, match="identity, title and URI"):
         screen_gaps((target,), (lead,))
+
+
+def test_target_scope_requires_nonblank_trimmed_identities() -> None:
+    """Whitespace cannot create a second apparent jurisdiction or profession."""
+    for values in (
+        ("", "nursing", "public"),
+        (" NSW ", "nursing", "public"),
+        ("NSW", "nursing ", "public"),
+        ("NSW", "nursing", " public"),
+    ):
+        with pytest.raises(ValueError, match="canonical"):
+            GapTarget(*values)
+    assert_that(GapTarget("NSW", "unknown", "public").profession_family == "unknown")
+
+
+def test_case_variants_cannot_duplicate_a_target(tmp_path: Path) -> None:
+    """Equivalent scope identities cannot inflate a screening denominator."""
+    target = GapTarget("NSW", "medical", "public")
+    other = GapTarget("nsw", "MEDICAL", "public")
+    with pytest.raises(ValueError, match="Duplicate"):
+        screen_gaps((target, other), ())
+    with pytest.raises(ValueError, match="Duplicate"):
+        link_held_candidates(
+            (ScreenedGap(target, ()), ScreenedGap(other, ())),
+            SourceRegistry(records=()),
+            (),
+        )
+    screening = tmp_path / "screening.csv"
+    screening.write_text(
+        "jurisdiction,profession_family,sector\n"
+        "NSW,medical,public\nnsw,MEDICAL,public\n",
+    )
+    review = tmp_path / "review.csv"
+    review.write_text("jurisdiction,profession_family,sector\n")
+    with pytest.raises(ValueError, match="distinct targets"):
+        source_gaps.load_scope_review(screening, review)
+
+
+def test_discovery_leads_require_complete_unambiguous_scope() -> None:
+    """A lead with a blank or ambiguous scope cannot silently disappear."""
+    target = GapTarget("NSW", "nursing", "public")
+    lead = DiscoveryLead(
+        "lead",
+        "NSW",
+        ("nursing",),
+        "public",
+        "title",
+        "https://example.org",
+    )
+    for invalid in (
+        replace(lead, lead_id=" lead"),
+        replace(lead, jurisdiction=" "),
+        replace(lead, sector="public "),
+        replace(lead, profession_families=()),
+        replace(lead, profession_families=(" nursing",)),
+        replace(lead, profession_families=("nursing", "NURSING")),
+    ):
+        with pytest.raises(ValueError, match="canonical"):
+            screen_gaps((target,), (invalid,))
+    with pytest.raises(ValueError, match="Duplicate"):
+        screen_gaps((target,), (lead, replace(lead, lead_id="LEAD")))
+    unknown = GapTarget("NSW", "unknown", "public")
+    result = screen_gaps((unknown,), (replace(lead, profession_families=("unknown",)),))
+    assert_that(result[0].lead_ids == ("lead",))
 
 
 def test_costing_scope_matches_every_published_screening_target() -> None:
