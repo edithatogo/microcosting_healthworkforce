@@ -4,7 +4,7 @@
 - Source: `microcosting_healthworkforce/` (e.g., `main.py`, `data_loader.py`, `formula_engine.py`, `projection.py`, `rate_converter.py`, `validation.py`, analyses in `dsa_analysis.py`/`psa_analysis.py`).
 - Tests: `tests/` (`test_*.py`).
 - Data: `data/` (inputs like Excel, `formulas.json`, `dsa_scenarios.json`).
-- Docs: `docs/` (Sphinx; output in `docs/_build/html`).
+- Docs: Sphinx sources in `docs/source/` and output in `docs/build/html/`.
 - Outputs & artifacts: `outputs/`, CSV/PNG at repo root for analyses.
 
 Example layout:
