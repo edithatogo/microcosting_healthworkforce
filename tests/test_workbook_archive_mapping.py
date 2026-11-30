@@ -1,13 +1,17 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Qualify units, identity and source lineage for legacy sensitivity archives."""
 
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
+from openpyxl import Workbook
 
 from microcosting_healthworkforce.workbook_archive_mapping import (
+    PublicationComparison,
     archive_table_definitions,
     compare_publication_bounds,
+    replay_publication_bounds,
 )
 from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
 from microcosting_healthworkforce.workbook_tables import extract_tables
@@ -44,7 +48,7 @@ def test_archived_mapping_rejects_another_source_version() -> None:
 
 
 def test_publication_bound_comparison_accounts_for_every_literal() -> None:
-    """Record exact matches and unresolved cells against both workbook archives."""
+    """Record exact matches and differences against both workbook archives."""
     rows = compare_publication_bounds(Path("data/Labour Model - v3, 20240328.xlsx"))
     expected_count = 900
     expected_baseline_matches = 555
@@ -70,3 +74,80 @@ def test_publication_bound_comparison_accounts_for_every_literal() -> None:
     assert_that(not sample.matches_archive and not sample.matches_baseline)
     next_row = next(row for row in rows if row.publication_cell.endswith("!D3"))
     assert_that(next_row.published == next_row.baseline)
+
+
+def test_publication_replay_combines_salary_and_scenario_endpoints(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Vary four inputs, reverse the hours endpoints and keep other inputs fixed."""
+    dsa_row = dict.fromkeys(
+        ("K", "T", "W", "Z", "AC", "AF"),
+        0.0,
+    ) | {
+        "AR": 3328.0,
+        "AS": 4992.0,
+        "AT": 6656.0,
+        "AI": 416.0,
+        "AL": 13.0,
+        "AO": 0.25,
+        "Q": 0.5,
+        "N": 32.0,
+        "O": 64.0,
+        "M": 16.0,
+        "J": 0.5,
+        "S": 0.25,
+        "V": 0.125,
+    }
+    expected = {
+        ("annual leave", "lower"): 10.75,
+        ("annual leave", "midpoint"): 15.875,
+        ("annual leave", "upper"): 21.0,
+        ("hours worked per week", "lower"): 5.375,
+        ("hours worked per week", "upper"): 42.0,
+        ("average penalties", "lower"): 11.75,
+        ("public holiday penalty", "lower"): 11.25,
+        ("superannuation rate", "lower"): 12.75,
+    }
+    book = Workbook()
+    dsa = book.create_sheet("Labour - Prices (DSA)")
+    dsa["A4"], dsa["B4"] = "ALL", "Example"
+    for column, value in dsa_row.items():
+        dsa[f"{column}4"] = value
+    published = book.create_sheet("Labour - Prices (DSA, Pub)")
+    targets: list[PublicationComparison] = []
+    bound_columns = {"lower": "D", "midpoint": "E", "upper": "F"}
+    for row, ((scenario, bound), cost) in enumerate(expected.items(), start=2):
+        address = f"{bound_columns[bound]}{row}"
+        published[address] = cost
+        targets.append(
+            PublicationComparison(
+                personnel_type="example",
+                jurisdiction="all",
+                scenario=scenario,
+                bound=bound,
+                publication_cell=f"{published.title}!{address}",
+                archive_cell="archive",
+                baseline_cell="baseline",
+                published=str(cost),
+                archived="0",
+                baseline="0",
+                matches_archive=False,
+                matches_baseline=False,
+            ),
+        )
+    historical = tmp_path / "cached.xlsx"
+    book.save(historical)
+
+    def example_targets(_path: Path) -> tuple[PublicationComparison, ...]:
+        return tuple(targets)
+
+    module = "microcosting_healthworkforce.workbook_archive_mapping"
+    monkeypatch.setattr(f"{module}.compare_publication_bounds", example_targets)
+    monkeypatch.setattr(
+        f"{module}.HISTORICAL_WORKBOOK_SHA256",
+        sha256(historical.read_bytes()).hexdigest(),
+    )
+    replay = replay_publication_bounds(tmp_path / "current.xlsx", historical)
+    assert_that(replay["passed"] is True)
+    assert_that(replay["recovered"] == len(expected))

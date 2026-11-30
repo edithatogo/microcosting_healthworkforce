@@ -1420,3 +1420,17 @@ workbook by hash. It retains exact rational calculations and the original
 cell addresses, using the documented AUD 0.00000001 comparison tolerance
 for the recalculated workbook values.
 [Installed weighted replay](../../../docs/workbook_medicare_method_change.md#replay-the-weighted-annual-and-hourly-costs)
+
+## Publication calculation recovered — 30 November 2026
+
+The replay from the original cached DSA inputs reproduces 900 of 900 cells at
+`Labour - Prices (DSA, Pub)!D2:F301`, including the 285 bounds that differed
+from both earlier comparators. The publication uses the matching salary
+endpoint throughout. Superannuation, average penalties, public holiday
+penalties and weekly hours also vary their own inputs. The six remaining axes
+use the midpoint non-salary inputs. ALL uses its own DSA input row.
+
+All 900 outputs also match the current workbook's 16-significant-digit
+serialization. Both inputs are hash-pinned. The private output records the
+source cells and the exact comparison for every published result.
+[Reproduction command and formula](../../../docs/workbook_publication_dispositions.md#replay-the-recovered-publication-calculation)
