@@ -559,6 +559,24 @@ source references for their own qualified intervals. Further source batches
 and employment conditions remain in scope for this phase.
 [Acquisition and source comparison](../workforce-source-coverage_20261106/plan.md#nt-professional-pay-table--30-november-2026)
 
+### NT Health Professional 2 day-shift replay — 30 November 2026
+
+The installed CPython 3.15.2 package matched six exact static and dated
+cost pairs against independent rational calculations. The case declares
+a full-time Department of Health Professional 2 diagnostic radiographer
+eligible for Schedule 3 and prices two ordinary hours within a 09:00
+day shift in Darwin on 30 November 2026. It uses the signed salary
+column effective 13 August, a declared 38-hour average roster within
+clause 9.2 and a 52-week budget. The first and last pay points give
+AUD 95,697/988 and 28,526/247.
+
+The frozen release pins and the occupation evidence remain in the private
+receipt. Verify eligibility and the roster for each appointment, including
+the clause 11.2 limit on days wholly spent in work with continuous
+irradiation and any separately applicable penalties or allowances.
+[Employer scope](../workforce-source-coverage_20261106/plan.md#nt-health-professional-2-allied-health-scope--30-november-2026)
+· [Schedule 3](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=177)
+
 ### Tasmanian Schedule 1 salary and availability replay — 30 November 2026
 
 The installed CPython 3.15.2 replay qualified 54 separate Schedule 1
