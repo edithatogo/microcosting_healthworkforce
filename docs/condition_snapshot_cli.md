@@ -65,5 +65,10 @@ fields.
 
 The output records ordinary and overtime hours, the exact cost and
 premium fractions, and the condition and rule lineage for each segment.
+The salary-only overtime premium uses the release's declared payroll salary
+divisor when supplied. Review the overtime basis for the particular worker and
+rule; the calculation does not establish that it applies. Such releases report
+method `cumulative_salary_overtime_v2`; releases without a payroll divisor
+retain the v1 method and arithmetic.
 At AUD 50 per hour, a two-hour shift beginning with 39 eligible hours
 against a 40-hour threshold and a 1.5 multiplier costs AUD 125.

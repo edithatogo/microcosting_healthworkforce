@@ -102,6 +102,13 @@ salary-only multiplier, the complete eligible activity list, prior eligible hour
 and a history boundary at the first activity. The method rejects overlapping
 activities, missing history, uncovered rule dates and source-hash mismatches.
 It applies the multiplier increment to salary only; other components are unchanged.
+The salary rate uses the release's declared payroll salary divisor when present,
+as in the ordinary-time ledger. The reviewed overtime rule must substantiate that
+salary basis for the particular case; the method does not establish eligibility.
+Results use `cumulative_salary_overtime_v2` when the release contains a payroll
+salary divisor. Releases without one retain the existing v1 method and arithmetic.
+The earlier v1 code used paid hours for the premium even when a divisor was
+present; retain its original source revision for historical replay.
 Totals retain each segment's conditions, rule ID, citation and source hash.
 
 This is a narrowly defined arithmetic method, not an award interpreter. It does
@@ -129,6 +136,10 @@ premium. Hours above a later threshold also appear in earlier threshold totals;
 these are cumulative, not mutually exclusive bands. Decreasing multipliers,
 shift-specific thresholds, premium stacking and minimum engagements are not
 supported by this method.
+The corresponding tiered result uses `cumulative_salary_overtime_tiers_v2`
+when its release contains a payroll divisor, and retains v1 otherwise.
+The minimum-engagement composition retains its interaction method ID and
+records the selected cumulative method in its nested overtime result.
 
 ## Explicit minimum engagement
 

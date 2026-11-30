@@ -536,6 +536,24 @@ static snapshot and dated two-hour activity. Source batch extraction and the
 remaining field-level legacy dispositions continue in this track.
 [Candidate review and replay](../../../docs/condition_release_history.md#review-candidate-conditions)
 
+### Cumulative overtime payroll basis — 30 November 2026
+
+The salary-only cumulative overtime premium now uses the same declared salary
+rate as the ordinary ledger, including a separately sourced rational payroll
+divisor. Previously it used annual paid hours for the premium even when the
+ordinary salary used the payroll divisor. The shared correction also affects
+the tiered and minimum-engagement interaction methods. The rule's applicability
+and salary basis still require review; capped overtime retains its separate
+payroll-basis restriction. Results with a payroll divisor carry v2 cumulative
+or tiered method IDs; releases without a divisor retain the v1 IDs and
+arithmetic. Historic v1 results with a divisor require their original code
+revision for replay.
+
+Thirty-two focused overtime, interaction and CLI tests passed on CPython
+3.15.2. A wheel installed outside the checkout reproduced the rational-divisor
+roster example through the v2 CLI, using qualified existing dependencies.
+The example is synthetic and does not qualify a real entitlement or source.
+
 ### NT Professional Schedule 7 costing replay — 30 November 2026
 
 The installed CPython 3.15.2 package constructed and replayed 24 separately
