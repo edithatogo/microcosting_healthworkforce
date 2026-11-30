@@ -18,7 +18,7 @@ from tests.checks import assert_that
 from tests.test_source_registry import source
 
 SCREENED_TARGETS = 576
-SCOPED_REFERENCES = 119
+SCOPED_REFERENCES = 135
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:
@@ -145,6 +145,15 @@ def test_costing_scope_matches_every_published_screening_target() -> None:
         assert_that(item.scoped_reference == reference)
         assert_that(item.default_costing == "excluded")
         assert_that(item.exclusion_reason == "public_appointment")
+    for jurisdiction in ("ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA"):
+        for sector in ("private", "not_for_profit"):
+            item = decisions[GapTarget(jurisdiction, "nursing_midwifery", sector)]
+            assert_that(
+                item.scoped_reference
+                == "MA000034 non-aged-care RN level 1 minimum references",
+            )
+            assert_that(item.default_costing == "excluded")
+            assert_that(item.required_scope.strip() != "")
     research = decisions[GapTarget("VIC", "research_academic", "research_academic")]
     assert_that(research.scoped_reference == "MCRI 2022 research-role advertisements")
     assert_that(research.exclusion_reason == "research_appointment")

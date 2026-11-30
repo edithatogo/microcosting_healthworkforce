@@ -630,9 +630,40 @@ classification, instrument chain, pay calendar and relevant conditions
 before accepting a price. This is a source reference, not an individual
 entitlement or a complete employment cost.
 
-The [scope register](../../reviews/workforce-costing-scope-20261130.md) now
-records 119 scoped references across 576 broad decisions; 457 have no scoped
-reference, and all broad defaults remain excluded.
+At that checkpoint the [scope register](../../reviews/workforce-costing-scope-20261130.md)
+recorded 119 scoped references across 576 broad decisions; 457 had no scoped
+reference, and all broad defaults remained excluded.
+
+## National nursing source references — 1 December 2026
+
+Clause 15.1(c)(i) of the [Nurses Award](https://awards.fairwork.gov.au/MA000034.html)
+lists the non-aged-care registered nurse Level 1 pay point 1 minimum as AUD
+1,219.50 per week and AUD 32.09 per hour; point 8 and thereafter is AUD
+1,465.50 per week and AUD 38.57 per hour. The 2026 variation applies from the
+first full pay period starting on or after 1 July 2026. The retained source HTML
+was captured on 1 December and has SHA-256
+`7f8a0c3732106698bdb60d7f0586c71396d135c8ffc90a00c3f487f6100cc18f`.
+These source amounts are not complete employment costs. Keep the published
+weekly and hourly columns distinct rather than deriving either from the other.
+
+The same narrow source is linked to sixteen private and not-for-profit
+jurisdiction/profession/sector targets. This is one source reused across those
+targets, not sixteen separate acquisitions or evidence of sixteen applicable
+employers. All broad defaults remain excluded. Confirm the employer's industrial
+system, applicable instrument, classification, work and pay period first;
+WA requires a system determination. Aged-care employees have separate rates and
+transition rules, and some settings and nursing-assistant work are excluded.
+The register now has 135 targets with scoped references and 441 without one.
+
+The [Dapane example](../../../docs/dapane_consumer.md#bounded-source-release)
+is limited to an assumed NSW employer and a hypothetical 30 November pay-period
+start. Its source-selected weekly and hourly prices are alternatives, not costs
+to add together. It does not assert actual worker eligibility or payroll.
+Three focused cases passed on Python 3.15.2 using the previously qualified
+native Dapane wheel. For a synthetic 45-minute activity, the Workforce static
+and dated paths and Dapane agree on the exact AUD 9627/400, rounded to 24.07.
+This validates the bounded arithmetic and source transport, not applicability
+or a fully loaded employment cost.
 
 ## Queensland Health HP3 pay point 2 — 29 November 2026
 

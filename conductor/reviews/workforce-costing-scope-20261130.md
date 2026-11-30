@@ -11,17 +11,18 @@ such scopes. Review these scopes individually.
 | Sector | Targets | Targets with a scoped reference | Required decision |
 | --- | ---: | ---: | --- |
 | Public | 96 | 36 | Select the public employer, appointment and dated instrument chain. |
-| Private | 96 | 40 | Match the employer and classified duties to the applicable agreement or award. |
-| Not-for-profit | 96 | 41 | Identify the employing entity and service. Check any tax exemption for its own scope. |
+| Private | 96 | 48 | Match the employer and classified duties to the applicable agreement or award. |
+| Not-for-profit | 96 | 49 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 2 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 0 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 119 references describe specific salary or condition cases. Eighty private
-and not-for-profit links reuse five classification groups from the same national
-schedule. The Victorian advertisements below are role comparators, not accepted
+The 135 references describe specific salary or condition cases. Eighty private
+and not-for-profit links reuse five classification groups from the national
+MA000027 schedule; sixteen more reuse one MA000034 nursing reference. The
+Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 457 targets have
+not an accepted price. The other 441 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -68,6 +69,21 @@ not an approved replacement.
 · [Filing decision](https://www.tic.tas.gov.au/__data/assets/pdf_file/0012/738867/2023-TASIC-66-T15086-of-2023-Filing-of-the-Nurses-and-Midwives-Tasmanian-State-Service-Agreement-2023.pdf)
 · [Department employment register](https://careers.jobs.tas.gov.au/jobs/acute-sub-acute-registered-nurse-registered-midwife-employment-register-statewide-tas-australia)
 · [Government negotiations](https://www.tas.gov.au/tss-negotiations)
+
+For private and not-for-profit nursing, the national Nurses Award's
+non-aged-care registered nurse Level 1 table lists pay point 1 at AUD 1,219.50
+per week and AUD 32.09 per hour, and point 8 and thereafter at AUD 1,465.50
+per week and AUD 38.57 per hour. The relevant variation applies from the first
+full pay period starting on or after 1 July 2026. These are published minimums
+for a particular classification, not accepted prices for the broad cells.
+Determine the employer's industrial system, applicable award or agreement,
+work and classification. WA employers can be in either industrial system.
+The award has separate aged-care rates and transition rules; it also excludes
+some settings and nursing-assistant work. The weekly and hourly columns are
+independently published values and must not be treated as exact conversions.
+[Nurses Award, clauses 4 and 15](https://awards.fairwork.gov.au/MA000034.html)
+· [2026 wage review](https://www.fairwork.gov.au/about-us/workplace-laws/annual-wage-review/annual-wage-review-2026)
+· [Aged-care changes](https://www.fairwork.gov.au/about-us/workplace-laws/award-changes/major-award-changes/changes-to-minimum-pay-rates-in-the-nurses-award)
 
 For NSW public nursing, the 2025 Public Health System Nurses' and Midwives'
 State Award lists weekly salaries of AUD 1,566.70 for a first-year registered
