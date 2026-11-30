@@ -61,8 +61,13 @@ overtime and penalty bases. AHP3 EP1 and EP2 are mutually exclusive.
 Use a reviewed payroll quantity for a dated payment, since Schedule D
 expresses the rate annually. Clause 44.10 separately affects higher-duties
 rate selection when current salary inclusive of the allowance meets or
-exceeds the higher position's minimum. Review Annexure A before accepting
-a release.
+exceeds the higher position's minimum. The recovered Annexure A addresses
+clause 11 workplace-delegate rights; it does not change clauses 46 or 80.19.
+Continue to review the full instrument, any later variations and the
+individual appointment. The
+[source reference review](../conductor/reviews/nt-ahp-reference-20261201.md)
+records the bounded 13 August 2026 annual quotes and a reproducible synthetic
+replay; it does not establish a payroll payment.
 
 For AHP3, apply the [exclusive quote group](exclusive_quotes.md) to EP1
 and EP2 allocations in the same costing request. Use the employee as

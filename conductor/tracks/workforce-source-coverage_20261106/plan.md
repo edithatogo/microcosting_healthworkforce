@@ -480,16 +480,27 @@ clause 46 establish the fixed classification reference and payment
 conditions. PR #225 verifies the generic dated quote arithmetic with
 synthetic amounts. The [published approval decision and agreement](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1604663/northern-territory-public-sector-aboriginal-health-practitioner-2025-2029-enterprise-agreement.PDF)
 identify the undertaking as a term of the agreement and locate it at
-Annexure A on PDF page 3. The searchable text shows only the annexure
-heading, so applicability review still requires a legible page image or
-transcription. Match any replacement copy against FWC agreement AE532390,
-approval [2026] FWCA 749 and matter AG2026/305 before checking whether the
-undertaking modifies clause 46 or clause 80.19. The official download routes
-returned HTTP 403 from the CLI and the local filename search found no copy.
+Annexure A on PDF page 3. At that checkpoint the searchable text showed only
+the annexure heading and the local filename search found no copy. The later
+[source reference review](../../reviews/nt-ahp-reference-20261201.md) verifies
+the recovered page image against agreement AE532390, approval [2026] FWCA 749
+and matter AG2026/305. The undertaking concerns clause 11, not clauses 46 or
+80.19. Direct official download still returned HTTP 403 from the CLI.
 Actual payroll conversion remains a separate evidence gap.
 Clause 80.19(d) governs the extended half-pay period and leave accrual.
 Clause 80.19(h) separately limits counted service to the full-pay equivalent.
 Keep these quantities separate from the monetary allowance calculation.
+
+## NT Aboriginal health practitioner reference — 1 December 2026
+
+The recovered 125-page official-download copy and published tables support one
+narrow public-sector reference for AHP2 and AHP3 exemplary-practice annual
+allowances on 13 August 2026. The source copy is hash-pinned and remains private;
+the public review records the source, page locations, scope, and a synthetic
+replay. The [coverage register](../../reviews/workforce-costing-scope-20261130.csv)
+now has 113 narrower references among 576 decisions. Default costing remains
+excluded. Appointment, entitlement, later variation and payroll conversion
+evidence are still required for a real case.
 
 ## Candidate workforce weighting sources
 
