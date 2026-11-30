@@ -198,7 +198,9 @@ infer it from seven elapsed days, part-time hours or an annual divisor.
 
 The release requires held primary sources with verified employer/classification/
 jurisdiction scope, matching hashes, full effective-interval coverage and a
-knowledge date covering source retrieval and the quote's known-from date.
+knowledge date covering source retrieval, any recorded source publication date
+and the quote's known-from date. A missing publication date remains unknown;
+the work date is not used to infer when a source became known.
 Candidate quotes, overlapping same-component/unit versions, duplicate identities,
 wrong units and dates outside a named quote are rejected, including for zero
 quantities. Explicit quote IDs prevent silent substitution of another version.

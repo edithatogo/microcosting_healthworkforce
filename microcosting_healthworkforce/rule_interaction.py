@@ -101,7 +101,7 @@ def cost_minimum_with_overtime(
         release.jurisdiction,
         release.employer,
         release.classification,
-    )
+    ).require_published_by(release.as_known_at)
     if source.sha256 != rules.source_sha256:
         msg = "Interaction source hash mismatch"
         raise ValueError(msg)

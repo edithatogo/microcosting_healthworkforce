@@ -162,7 +162,7 @@ def validate_quote_exposures(
                 rule.jurisdiction,
                 rule.employer,
                 rule.classification,
-            )
+            ).require_published_by(rule.as_known_on)
             if (
                 source.sha256 != rule.source_sha256
                 or source.retrieved_at is None

@@ -83,7 +83,7 @@ def assess_progression(
         barrier.jurisdiction,
         barrier.employer,
         barrier.classification,
-    )
+    ).require_published_by(barrier.as_known_on)
     if (
         source.sha256 != barrier.source_sha256
         or source.retrieved_at is None
