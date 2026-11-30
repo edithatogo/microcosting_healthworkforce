@@ -1,9 +1,12 @@
 # Workforce modernization plan
 
 Specification and implementation plan approved by the user on 6 November 2026.
-Canonical registration and source handoff reconciliation are complete. Inherited
-PSA contracts and current quality gates are recorded below; broader implementation
-remains unstarted.
+Canonical registration and source handoff reconciliation are complete.
+Workbook replay and the publication-bound recovery are on main. The
+[final journal PSA comparison](#final-journal-psa-comparison--30-november-2026)
+reproduces all 30 hourly triplets at published precision. The annual
+reconstruction remains open pending the original run or its fitted inputs,
+draws and bootstrap settings.
 
 On 6 November, the integrator reconciled the completed compatibility/evidence
 subtasks against the PSA handoff. The separate costing foundation was merged by

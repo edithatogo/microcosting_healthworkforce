@@ -8,7 +8,8 @@ remains open in the workforce modernization track.
 
 - [~] **Track: Workforce modernization**
   [Approved specification and plan](./tracks/workforce-modernization_20261106/index.md)
-  Registered after frozen handoff; broader implementation remains unstarted.
+  Workbook replay and the journal hourly PSA comparison are on main. The
+  annual PSA reconstruction remains open.
 
 ---
 
