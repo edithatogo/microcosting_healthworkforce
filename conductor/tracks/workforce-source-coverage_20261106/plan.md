@@ -241,6 +241,9 @@ RX4–RZ7; author intent, employer and actual applicability remain unresolved.
   - [ ] Add owner/priority/next-action/dependency fields and explicit failed,
     restricted, unknown, conflicted and reasoned-not-applicable dispositions.
 - [~] Task: Verify register integrity and gap reports.
+  - [x] Match the 576 reviewed decisions to the original screening targets.
+    Preserve all 100 scoped references and require a reason and required
+    evidence for every default-costing exclusion.
   - [ ] Account for all 69 historical entries and 25 source-row references;
     patterns/ranges remain patterns until actual files are enumerated.
   - [ ] Verify jurisdiction/profession/sector totals and drill-down to instrument
@@ -682,3 +685,23 @@ record tied to the study's wage input. The bioinformatics row records MCRI
 Professional and Administrative Salaries, levels 5–8. It still needs the
 employer's applicable 2022 salary table and evidence of the endpoint steps.
 The published annual bounds remain the historical model inputs.
+
+## Executable scope review — 30 November 2026
+
+The `source_gaps.load_scope_review` API reconciles the original screening
+grid and the reviewed costing register by jurisdiction, profession family
+and sector. It requires one decision for every screened target, with a
+source route, reason and required applicability evidence. The released
+register passes with 576 decisions and 100 narrower references. A
+reference within a broad cell retains its own employer, classification
+and date requirements. The tests exercise missing or unexpected targets
+and attempts to enable a broad default price.
+
+The issuer's cytogenetics technician position PD418772024 provides a
+later VCGS classification comparator. The indexed description names the
+VCGS Professional and Administrative scale from Level 3 Step 1 to Level 4
+Step 1. Direct PDF retrieval returned HTTP 403, so the indexed position
+is recorded as a lead. The study still needs the original dated employer
+and classification. The applicable 2022 MCRI salary schedule and endpoint
+steps remain open.
+[VCGS position description](https://www.mcri.edu.au/images/documents/careers/2024/PD418772024-Medical-Laboratory-Technician.pdf)
