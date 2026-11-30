@@ -12,15 +12,15 @@ such scopes. Review these scopes individually.
 | --- | ---: | ---: | --- |
 | Public | 96 | 22 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 40 | Match the employer and classified duties to the applicable agreement or award. |
-| Not-for-profit | 96 | 40 | Identify the employing entity and service. Check any tax exemption for its own scope. |
+| Not-for-profit | 96 | 41 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 1 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 0 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 103 references support specific salary or condition cases. The 80
-private and not-for-profit links reuse five classification groups from the
-same national schedule. The Victorian research reference below is an advertised
-role comparator, not an accepted employment cost. The other 473 targets have
+The 104 references support specific salary or condition cases. Eighty private
+and not-for-profit links reuse five classification groups from the same national
+schedule. The two Victorian references below are advertised role comparators,
+not accepted employment costs. The other 472 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -51,6 +51,15 @@ or the workbook's professional-and-administrative Level 5–8 amounts.
 · [Position description](https://static.ethicaljobs.com.au/media/1655878914_BAKAF_.pdf)
 · [Research-assistant advertisement](https://www.ethicaljobs.com.au/members/mcrijobs/research-assistant-bioinformatics)
 · [Position description](https://static.ethicaljobs.com.au/media/1658296243_owhvZ_.pdf)
+
+VCGS advertised a full-time laboratory-technician role on 27 June 2022 at
+AUD 61,845–72,921 per year plus super. Its linked position description names
+Professional and Administrative Salaries Levels 3–4 in the Biochemical
+Genetics Division. This is a comparator for that advertised role; it does not
+identify the employer, classification or pay of the study's technician, whose
+workbook row remains unresolved.
+[Laboratory-technician advertisement](https://www.ethicaljobs.com.au/members/murdochvcgs/laboratory-technician)
+· [Position description](https://static.ethicaljobs.com.au/media/1656291062_kDFQF_.pdf)
 
 ## Source routes
 

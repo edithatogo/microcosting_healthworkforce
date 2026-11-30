@@ -18,7 +18,7 @@ from tests.checks import assert_that
 from tests.test_source_registry import source
 
 SCREENED_TARGETS = 576
-SCOPED_REFERENCES = 103
+SCOPED_REFERENCES = 104
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:
@@ -128,6 +128,11 @@ def test_costing_scope_matches_every_published_screening_target() -> None:
     research = decisions[GapTarget("VIC", "research_academic", "research_academic")]
     assert_that(research.scoped_reference == "MCRI 2022 research-role advertisements")
     assert_that(research.exclusion_reason == "research_appointment")
+    technician = decisions[GapTarget("VIC", "technical_assistant", "not_for_profit")]
+    assert_that(
+        technician.scoped_reference == "VCGS 2022 laboratory-technician advertisement",
+    )
+    assert_that(technician.exclusion_reason == "nonprofit_instrument")
     legacy_rows = {
         f"Labour - Prices!D{row}"
         for start in (4, 10, 16, 22, 28)

@@ -667,9 +667,9 @@ releases and per-case receipts are retained privately.
 
 The [coverage review](../../reviews/workforce-costing-scope-20261130.md)
 records a source route and default-price exclusion reason for each of the
-576 jurisdiction, profession and sector combinations. One hundred and three targets
+576 jurisdiction, profession and sector combinations. One hundred and four targets
 link to a reference for a narrower scope. Those links include shared national
-schedules and the dated research-role advertisements below. The remaining
+schedules and the dated role advertisements below. The remaining
 targets have source routes and identify which appointment, employer or contract
 evidence is required. Effective coverage still depends on the exact scope and
 date of the costing case.
@@ -769,7 +769,7 @@ The `source_gaps.load_scope_review` API reconciles the original screening
 grid and the reviewed costing register by jurisdiction, profession family
 and sector. It requires one decision for every screened target, with a
 source route, reason and required applicability evidence. The released
-register passes with 576 decisions and 103 narrower references. A
+register passes with 576 decisions and 104 narrower references. A
 reference within a broad cell retains its own employer, classification
 and date requirements. The tests exercise missing or unexpected targets
 and attempts to enable a broad default price.
@@ -794,3 +794,14 @@ privately with their hashes. They support one narrow Victorian research-sector
 reference while default costing remains excluded. They do not identify an
 actual appointment, establish the complete salary table or resolve the study's
 professional-and-administrative wage endpoints.
+
+## VCGS laboratory-technician comparator — 30 November 2026
+
+The 27 June 2022 VCGS job advertisement and its linked position description
+provide an advertised salary range and Professional and Administrative Levels
+3–4 for a full-time Biochemical Genetics laboratory-technician role. The
+[scope review](../../reviews/workforce-costing-scope-20261130.md) records the
+range and source links. This is a narrow not-for-profit comparator, not an
+identified study appointment. The original technician's employer and grade
+remain open, as do the bioinformatics salary table and endpoint steps. The
+captured source bytes and hashes are retained privately.
