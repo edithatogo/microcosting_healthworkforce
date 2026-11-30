@@ -48,6 +48,32 @@ points use the existing static quote export and dated activity ledger. The
 [source-coverage checkpoint](../conductor/tracks/workforce-source-coverage_20261106/plan.md#queensland-health-hp3-pay-point-2--29-november-2026)
 records the award clauses, dates and exact replay totals.
 
+## Historical salary references
+
+The installed exporter reads the frozen GHA salary snapshot, checks its
+manifest and source document digests, and emits the existing unit-quote
+release format. Use the reviewed snapshot dated 6 November 2026. Run the
+export with the selected Workforce environment.
+
+```sh
+python -m microcosting_healthworkforce.gha_salary_references \
+  "$GHA_SNAPSHOT" --rate-id VICSCI2021EMPLOYER-RX1-2023-12-01 > "$PRIVATE_RELEASE"
+microcosting-healthworkforce-units \
+  --release "$PRIVATE_RELEASE" --request "$REQUEST" --output "$RESULT"
+```
+
+Omit `--rate-id` to list the 608 releases with their date basis, conditions
+and candidate workbook rows. Quote selection requires the exact instrument,
+classification and unit for the declared case. For a pay-period-based
+quote, supply the applicable pay-period start as the valuation date. Supply
+partial weeks or years explicitly. The archived source documents and the
+original exact decimal inputs remain in the held snapshot.
+
+The exporter uses the exact input amounts. The derived GHA CSV rounded 189
+NSW and Victorian weekly prices to whole dollars. The cited pages of the
+held schedules corroborate the cents retained in the export.
+[Coverage and qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#source-backed-quote-coverage--30-november-2026)
+
 ## Export and consumer API
 
 DapaneQuoteBinding connects one admitted UnitQuote to an explicit target.
