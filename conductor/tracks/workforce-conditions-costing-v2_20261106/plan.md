@@ -1615,8 +1615,8 @@ All 22 focused catalogue, profile, table, cell disposition and projection tests
 passed. The regression also rejects stale empty-sheet and region declarations or
 missing column roles. The workbook projection covers Years 0–4, and the default
 compatibility projection covers Years 0–5. Each retained its own formula and
-units. A later checkpoint adds links for declared condition and gap origins;
-assumption-record links and source-backed acceptance remain open.
+units. Later checkpoints add declared condition, gap and capacity-loss links;
+other assumption-record links and source-backed acceptance remain open.
 [Installed API](../../../docs/workbook_candidate_profile.md)
 
 ## Shared source publication cutoff — 30 November 2026
@@ -1639,4 +1639,16 @@ tests passed on Python 3.15.2.
 An installed wheel linked 50 synthetic candidate and gap records to the 25
 lower-salary and 25 midpoint addresses in the retained workbook, including
 30 uncached formulas. These links do not establish values or eligibility;
-assumption-record links and source-backed acceptance remain open.
+other assumption-record links and source-backed acceptance remain open.
+
+## Workbook capacity-loss lineage — 30 November 2026
+
+An explicit origin record links a capacity loss to one or more reviewed workbook
+input cells and preserves the analyst's stated conversion basis. The receipt
+binds the scenario, crosswalk and workbook fingerprints and lists losses without
+origins. It does not infer or validate conversions or eligibility. The installed
+wheel linked 25 synthetic losses to the 25 primary sick-leave cells and retained
+one unlinked loss. Those cells have fraction units; the successor losses use
+hours. The pre-existing crosswalk fingerprint was unchanged. Nineteen focused
+tests passed on Python 3.15.2. Other scenario inputs and source acceptance remain
+open.

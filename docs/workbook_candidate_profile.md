@@ -99,3 +99,19 @@ The origin is still a caller assertion. Address reconciliation does not compare
 values, convert units, establish appointment applicability or accept a condition.
 Blank cells and formulas without cached values retain their states. Assumption
 records and source-backed admission require their own review.
+
+## Link capacity-loss assumptions
+
+Capacity losses can cite one or more workbook input cells through explicit
+`LossWorkbookOrigin` records. Each record names a loss ID, workbook hash,
+sheet, cell and the analyst's basis for using that input. Reconcile the records
+with `link_capacity_loss_origins(lineage, scenario, origins)` using the
+`WorkbookInputLineage` and `CapacityScenarioInputs` already under review.
+
+The receipt fingerprints the crosswalk and complete scenario, retains the
+historical field unit, state and disposition, and lists losses with no origin.
+It rejects unknown loss IDs, stale workbook hashes, unknown cells and duplicate
+links. Distinct cells may support one loss. The retained workbook's primary
+sick-leave field is a fraction; a capacity loss is expressed in hours. The
+caller must document and review any conversion. This link does not perform or
+validate the conversion, establish disjointness, or accept an entitlement.

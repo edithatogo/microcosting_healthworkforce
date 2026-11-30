@@ -1,9 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Reconcile declared candidate origins with a reviewed workbook crosswalk."""
 
-import json
-from dataclasses import asdict, dataclass
-from hashlib import sha256
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal
 
 from microcosting_healthworkforce.condition_candidates import ConditionCandidateSet
@@ -13,7 +11,6 @@ if TYPE_CHECKING:
     from microcosting_healthworkforce.workbook_input_lineage import (
         CellLink,
         FieldReview,
-        WorkbookField,
         WorkbookInputLineage,
     )
 
@@ -58,14 +55,7 @@ def link_candidate_origins(
     not establish that its value is an entitlement or belongs to an appointment.
     """
     draft = ConditionCandidateSet.model_validate(candidates.model_dump())
-    cells: dict[tuple[str, str], tuple[WorkbookField, CellLink]] = {}
-    for field in (*lineage.fields, *lineage.variants):
-        for cell in field.cells:
-            key = (cell.sheet, cell.coordinate)
-            if key in cells:
-                msg = "Duplicate cell in workbook input crosswalk"
-                raise ValueError(msg)
-            cells[key] = (field, cell)
+    cells = lineage.cells_by_address()
 
     links: list[CandidateOriginLink] = []
     unlinked: list[str] = []
@@ -100,14 +90,7 @@ def link_candidate_origins(
         )
     return CandidateOriginReport(
         lineage.workbook_sha256,
-        sha256(
-            json.dumps(
-                asdict(lineage),
-                sort_keys=True,
-                ensure_ascii=False,
-                separators=(",", ":"),
-            ).encode("utf-8"),
-        ).hexdigest(),
+        lineage.sha256(),
         draft.candidate_id,
         draft.sha256(),
         tuple(links),
