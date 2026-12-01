@@ -173,6 +173,27 @@ fractions using the active Decimal context; independently projected row amounts
 may sum differently. Earlier revisions could round multiplier differences before
 calculating even the reported exact total, so retain the original revision for
 historical replay and review any affected results.
+The v2 roster CLI also accepts one explicit tiered rule in the existing
+`--roster` request. The [synthetic release](../examples/dapane/tiered-roster-synthetic-release.json)
+and [request](../examples/dapane/tiered-roster-synthetic-request.json) use a
+single $50 hourly salary, nine prior hours and two reviewed fictional tiers.
+Run from a checkout with unused output paths:
+
+```sh
+microcosting-healthworkforce-v2 \
+  --release examples/dapane/tiered-roster-synthetic-release.json \
+  --roster examples/dapane/tiered-roster-synthetic-request.json \
+  --output /tmp/tiered-roster.json
+```
+
+The exact result is `615/4` AUD. A tiered request returns a versioned envelope
+with the validated request, exact request-file SHA-256, normalized release
+SHA-256 and the existing tiered result. Its rational total is represented by
+`exact_total_numerator` and `exact_total_denominator`; per-tier Decimal displays
+remain subject to the active Decimal context. Existing one-rule and dated-rule
+roster requests keep their earlier output shape. No real assignment, award
+eligibility, premium stacking or cash timing is inferred.
+
 The corresponding tiered result uses `cumulative_salary_overtime_tiers_v2`
 when its release contains a payroll divisor, and retains v1 otherwise.
 The minimum-engagement composition retains its interaction method ID and

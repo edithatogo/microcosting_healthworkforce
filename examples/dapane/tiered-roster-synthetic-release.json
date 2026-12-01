@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "release_id": "step-one",
+  "method_id": "annual_salary_components_v1",
+  "jurisdiction": "QLD",
+  "employer": "Synthetic employer",
+  "classification": "step-one",
+  "as_known_at": null,
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "synthetic-award-1",
+        "title": "Synthetic test instrument",
+        "uri": "https://example.org/instrument",
+        "edition": "test-1",
+        "jurisdiction": "QLD",
+        "kind": "agreement",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "retrieved_at": "2026-01-01T00:00:00Z",
+        "published_on": null,
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "verified_through": "2027-01-01",
+        "nominal_expiry": null,
+        "employers": [
+          "Synthetic employer"
+        ],
+        "classifications": [
+          "step-one",
+          "step-two"
+        ],
+        "supersedes": [],
+        "reason": ""
+      },
+      {
+        "source_id": "fictional-overtime",
+        "title": "Synthetic test instrument",
+        "uri": "https://example.org/instrument",
+        "edition": "test-1",
+        "jurisdiction": "QLD",
+        "kind": "agreement",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "retrieved_at": "2026-01-01T00:00:00Z",
+        "published_on": null,
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "verified_through": "2027-01-01",
+        "nominal_expiry": null,
+        "employers": [
+          "Synthetic employer"
+        ],
+        "classifications": [
+          "step-one",
+          "step-two"
+        ],
+        "supersedes": [],
+        "reason": ""
+      }
+    ]
+  },
+  "conditions": [
+    {
+      "condition_id": "salary",
+      "kind": "salary",
+      "component": "salary",
+      "value": "100000",
+      "unit": "AUD/year",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01",
+      "source_id": "synthetic-award-1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "citation": "synthetic clause 1",
+      "status": "accepted",
+      "retrospective": null,
+      "included_components": [],
+      "workbook_origin": null,
+      "payroll_salary_divisor": null
+    },
+    {
+      "condition_id": "hours",
+      "kind": "paid_hours",
+      "component": "hours",
+      "value": "2000",
+      "unit": "hours/year",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01",
+      "source_id": "synthetic-award-1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "citation": "synthetic clause 1",
+      "status": "accepted",
+      "retrospective": null,
+      "included_components": [],
+      "workbook_origin": null,
+      "payroll_salary_divisor": null
+    }
+  ]
+}

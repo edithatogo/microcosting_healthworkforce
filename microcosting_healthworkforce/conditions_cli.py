@@ -2,7 +2,10 @@
 """Run explicit single-release or assignment-path costing from JSON."""
 
 import argparse
+from dataclasses import dataclass
+from hashlib import sha256
 from pathlib import Path
+from typing import Literal
 lazy from datetime import date
 
 from pydantic import TypeAdapter
@@ -32,6 +35,7 @@ from microcosting_healthworkforce.capacity_costing import (
     CapacityScenarioInputs,
     capacity_scenario,
 )
+from microcosting_healthworkforce.condition_history import release_sha256
 from microcosting_healthworkforce.conditions import (
     ConditionRelease,
     SnapshotQuantity,
@@ -44,6 +48,11 @@ from microcosting_healthworkforce.roster_costing import (
     OvertimeRule,
     PayPeriod,
     cost_overtime_period,
+)
+from microcosting_healthworkforce.tiered_overtime import (
+    TieredOvertimeResult,
+    TieredOvertimeRule,
+    cost_tiered_overtime,
 )
 from microcosting_healthworkforce.unit_quotes import QuoteModel
 lazy from microcosting_healthworkforce.reimbursement import ReimbursementPeriod
@@ -60,9 +69,20 @@ class RosterRequest(QuoteModel):
     """Explicit roster history and overtime rule for a single worker."""
 
     period: PayPeriod
-    rule: OvertimeRule | tuple[OvertimeRule, ...]
+    rule: OvertimeRule | tuple[OvertimeRule, ...] | TieredOvertimeRule
     activities: tuple[Activity, ...]
     timezone: str
+
+
+@dataclass(frozen=True)
+class TieredRosterRun:
+    """Bind a tiered result to the exact input and reviewed release."""
+
+    schema_version: Literal[1]
+    request_sha256: str
+    release_sha256: str
+    request: RosterRequest
+    result: TieredOvertimeResult
 
 
 class SnapshotRequest(SnapshotQuantity):
@@ -270,14 +290,31 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--timezone applies only to --activity")
     release = _load_release(args.release, args.workbook_origins)
     if args.roster is not None:
-        roster = RosterRequest.model_validate_json(args.roster.read_bytes())
-        encoded = cost_overtime_period(
-            release,
-            roster.period,
-            roster.rule,
-            roster.activities,
-            roster.timezone,
-        ).model_dump_json()
+        roster_bytes = args.roster.read_bytes()
+        roster = RosterRequest.model_validate_json(roster_bytes)
+        if isinstance(roster.rule, TieredOvertimeRule):
+            result = TieredRosterRun(
+                1,
+                sha256(roster_bytes).hexdigest(),
+                release_sha256(release),
+                roster,
+                cost_tiered_overtime(
+                    release,
+                    roster.period,
+                    roster.rule,
+                    roster.activities,
+                    roster.timezone,
+                ),
+            )
+            encoded = TypeAdapter(TieredRosterRun).dump_json(result).decode()
+        else:
+            encoded = cost_overtime_period(
+                release,
+                roster.period,
+                roster.rule,
+                roster.activities,
+                roster.timezone,
+            ).model_dump_json()
     elif args.capacity is not None:
         capacity = CapacityRequest.model_validate_json(args.capacity.read_bytes())
         assumptions = CapacityScenarioInputs.model_validate_json(
