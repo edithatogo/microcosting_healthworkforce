@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "tas-doh-ahp-pharmacist-level1-2",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian state public sector",
+      "employer_class": "Tasmanian Department of Health; individual appointment to be confirmed",
+      "occupation": "Pharmacist",
+      "classification": "Allied Health Professional Level 1-2",
+      "instrument_family": "Allied Health Professionals Public Sector Union Wages Agreement 2025",
+      "source_ids": [
+        "tas-allied-health-agreement-2025",
+        "tas-doh-ahp-recruitment-2026-2028"
+      ]
+    },
+    {
+      "scope_id": "tas-doh-ahp-medical-scientist-level1-2",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian state public sector",
+      "employer_class": "Tasmanian Department of Health; individual appointment to be confirmed",
+      "occupation": "Medical Scientist",
+      "classification": "Allied Health Professional Level 1-2",
+      "instrument_family": "Allied Health Professionals Public Sector Union Wages Agreement 2025",
+      "source_ids": [
+        "tas-allied-health-agreement-2025",
+        "tas-doh-ahp-recruitment-2026-2028"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "tas-doh-ahp-pharmacist-level1-2",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "tas-doh-ahp-medical-scientist-level1-2",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    }
+  ]
+}

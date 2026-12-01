@@ -472,6 +472,31 @@ The 576-cell screen now has 365 conditional references and 211 cells without
 one; all defaults remain excluded. The latter are review routes, not a count of
 applicable pay rates. Other roles within the three linked cells remain open.
 
+### Tasmanian allied-health occupations — 1 December 2026
+
+The Department of Health's [2026–2028 employment register](https://careers.jobs.tas.gov.au/jobs/allied-health-professional-fixed-term-and-casual-employment-register-2026-2028-north-tas-australia-north-west-south-statewide)
+lists pharmacists and medical scientists among its Allied Health Professional
+Level 1–2 professions, across fixed-term and casual options. Its advertised
+AUD 81,614–117,074 pro rata range matches AHP1-3 and AHP2-6 Qual in the
+[agreement's Schedule 5 Table 1](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855133/Allied-Health-Professionals-Public-Sector-Union-Wages-Agreement-2025.pdf#page=100)
+December 2025 column. The upper amount is the separately labelled qualified
+point, not a default for all Level 2 employees.
+
+The same table's December 2026 column lists AUD 84,887 and 121,410 at those
+points. Clause 7.1 makes the increase effective from the first full pay period
+commencing on or after 1 December 2026. The register's displayed range must
+therefore not be assumed to be the current payable rate. Verify the actual
+payroll calendar, appointment, qualification, employment basis, any casual
+loading and later instruments before pricing. The agreement and employer
+register are held by hash; direct agreement retrieval on 1 December returned
+HTTP 403, so the previously held, hash-verified edition was reused.
+
+The [source records](../../reviews/workforce-tas-role-sources.json) and
+[two occupational targets](../../reviews/workforce-tas-role-fine-scopes.json)
+share the same two source identities. The screen now has 367 cells with a
+conditional reference and 209 without one; all 576 remain excluded from
+default costing. These links do not exhaust either broad cell.
+
 ## Victorian scientist reconciliation — 6 November 2026
 
 The [source reconciliation](../../reviews/victorian-scientist-source-reconciliation-20261106.md)
