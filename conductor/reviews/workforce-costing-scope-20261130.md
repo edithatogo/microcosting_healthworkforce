@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 69 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 72 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 25 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 382 targets have at least one specific salary, condition or source-scope
+The 385 targets have at least one specific salary, condition or source-scope
 reference; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,7 +29,7 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 194 targets have
+not an accepted price. The other 191 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -47,6 +47,17 @@ Health Service salary page](https://www.wacountry.health.wa.gov.au/Our-workforce
 lists a distinct allied-health classification stream; its [career page](https://www.wacountry.health.wa.gov.au/Our-workforce/Work-with-us/Allied-health-and-health-science-careers)
 identifies physiotherapy among its roles. These references do not establish an
 individual appointment or a universal rate. [SA agreement and undertaking](https://www.sahealth.sa.gov.au/wps/wcm/connect/7bf26112-eada-4777-a5b1-cdde7a344c41/Allied%2BHealth%2BProfessionals%2C%2BAssistants%2Band%2BPsychologists%2BEnterprise%2BAgreement%2B2025.pdf?MOD=AJPERES)
+
+The [NSW dental-officer award](https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-dental-officers.pdf)
+identifies a narrow public-hospital dental appointment. The [2026 HSU salary
+attachment](https://www.health.nsw.gov.au/careers/conditions/Documents/health-services-union-attachments/hsu-pay-rates-2026.pdf)
+lists dental-officer and hospital-assistant classifications. The [2026 NSW
+Ambulance Paramedics award](https://lpab.nsw.gov.au/content/dam/dcj/ctsd/irc/documents/current-awards/008---nsw-ambulance-paramedics-state-award/20260805-008-AIRC-C10190.pdf)
+identifies registered paramedic work levels and excludes employees located in
+the County of Yancowinna. The salary attachment and paramedic award specify
+first-full-pay-period triggers; the actual payroll calendar, employer,
+appointment, qualification, classification and later variations remain
+case-specific. These are conditional source references, not default prices.
 
 Five Tasmanian Department of Health recruitment pages identify narrow role
 references: an [oral-health therapist](https://careers.jobs.tas.gov.au/jobs/oral-health-therapist-dental-therapist-employment-register-north-tas-australia-north-west-south-statewide),

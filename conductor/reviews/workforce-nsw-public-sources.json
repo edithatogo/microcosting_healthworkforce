@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "nsw-dental-officers-award-2025",
+      "title": "Health Employees' Dental Officers (State) Award 2025",
+      "uri": "https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-dental-officers.pdf",
+      "edition": "2025 award, captured 2 December 2026",
+      "jurisdiction": "NSW",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "f10391b1fb5bfdc658aeaf2a5b6368761dec1a2925554498afd3e6cff1dc6609",
+      "retrieved_at": "2026-12-01T22:03:33Z",
+      "effective_from": "2025-07-01",
+      "reason": "The hospital, registrable qualification, appointment, classification, pay period and later variations must be checked for an individual."
+    },
+    {
+      "source_id": "nsw-hsu-pay-attachment-2026",
+      "title": "NSW Health HSU rates of pay and allowances, 2026 attachment",
+      "uri": "https://www.health.nsw.gov.au/careers/conditions/Documents/health-services-union-attachments/hsu-pay-rates-2026.pdf",
+      "edition": "Attachment 1, first full pay period on or after 1 July 2026, captured 2 December 2026",
+      "jurisdiction": "NSW",
+      "kind": "published salary attachment",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "806f3da854f054aafc1a953dafa0d9ecc4444519351e35e0376fa879d0078999",
+      "retrieved_at": "2026-12-01T22:03:33Z",
+      "reason": "A first-full-pay-period trigger needs the actual payroll calendar; employer, covered classification, appointment and later variations remain unverified."
+    },
+    {
+      "source_id": "nsw-ambulance-paramedics-award-2026",
+      "title": "NSW Ambulance Paramedics (State) Award 2026",
+      "uri": "https://lpab.nsw.gov.au/content/dam/dcj/ctsd/irc/documents/current-awards/008---nsw-ambulance-paramedics-state-award/20260805-008-AIRC-C10190.pdf",
+      "edition": "NSW Industrial Relations Commission serial C10190, 5 August 2026",
+      "jurisdiction": "NSW",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "0ed9ba36cedb9f9d64c901e7eb48711bcb2a818beaa663cf0893a12b1c1a5537",
+      "retrieved_at": "2026-12-01T22:11:33Z",
+      "effective_from": "2026-07-01",
+      "reason": "The award excludes employees located in the County of Yancowinna; registration, appointment, work level, location and actual payroll period require confirmation."
+    }
+  ]
+}
