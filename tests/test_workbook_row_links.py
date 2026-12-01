@@ -176,11 +176,11 @@ def test_original_output_sections_match_their_selected_identity_rows() -> None:
     extraction = crosswalk.extraction
     tables = {table.definition.table_id: table for table in extraction.tables}
     expected_sections, expected_rows = 137, 955
-    expected_indexed, indexed_rows = 128, 2697
+    expected_indexed, indexed_rows = 129, 2702
     assert_that(len(crosswalk.linked) == expected_sections)
     assert_that(len(crosswalk.indexed) == expected_indexed)
     assert_that(sum(len(rows) for rows in crosswalk.indexed.values()) == indexed_rows)
-    remaining_sections = 8
+    remaining_sections = 7
     assert_that(len(crosswalk.other) == remaining_sections)
     assert_that(crosswalk.other["WS06-R06-isolated"] == "unresolved_value")
     assert_that(crosswalk.other["WS20-R01"] == "unresolved_value")

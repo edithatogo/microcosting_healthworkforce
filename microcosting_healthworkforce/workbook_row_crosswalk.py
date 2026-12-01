@@ -35,7 +35,6 @@ _OTHER: Mapping[str, tuple[str, str, OtherSection]] = MappingProxyType(
             "T1:AG3",
             "headers",
         ),
-        "WS19-R01": ("Assumptions", "A1:B6", "context"),
         "WS20-R01": ("PSA - Validation", "A1:A2", "unresolved_value"),
     },
 )

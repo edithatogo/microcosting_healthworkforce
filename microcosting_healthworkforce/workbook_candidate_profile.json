@@ -19065,7 +19065,7 @@
           "column": "A",
           "name": "assumption",
           "unit": null,
-          "role": "label"
+          "role": "identity"
         },
         {
           "column": "B",

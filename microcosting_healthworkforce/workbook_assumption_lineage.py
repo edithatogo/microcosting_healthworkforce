@@ -4,17 +4,106 @@
 import json
 from dataclasses import dataclass
 from hashlib import sha256
+from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from microcosting_healthworkforce.capacity_costing import CapacityScenarioInputs
+from microcosting_healthworkforce.workbook_input_lineage import ASSUMPTION_ROWS
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from microcosting_healthworkforce.workbook_input_lineage import (
         CellLink,
         FieldReview,
+        WorkbookField,
         WorkbookInputLineage,
+    )
+    from microcosting_healthworkforce.workbook_row_crosswalk import WorkbookRowCrosswalk
+    from microcosting_healthworkforce.workbook_tables import IndexedTableRow
+
+
+@dataclass(frozen=True)
+class WorkbookAssumptionLink:
+    """One original assumption row and its independently reviewed input field."""
+
+    row: IndexedTableRow
+    field: WorkbookField
+
+
+@dataclass(frozen=True)
+class WorkbookAssumptionReport:
+    """Bind original note cells and field dispositions to their workbook edition."""
+
+    workbook_sha256: str
+    lineage_sha256: str
+    links: Mapping[str, WorkbookAssumptionLink]
+
+
+def link_workbook_assumptions(
+    crosswalk: WorkbookRowCrosswalk,
+    lineage: WorkbookInputLineage,
+) -> WorkbookAssumptionReport:
+    """Reconcile reviewed input fields with their original assumption rows.
+
+    The method checks the reviewed cell addresses and source text without
+    accepting the assumptions as observed facts or applicable conditions.
+    """
+    if crosswalk.extraction.workbook_sha256 != lineage.workbook_sha256:
+        msg = "Assumption crosswalk and input lineage have different workbooks"
+        raise ValueError(msg)
+    rows = crosswalk.indexed.get("WS19-R01")
+    if rows is None:
+        msg = "The workbook assumption identities are missing"
+        raise ValueError(msg)
+    by_row = {row.row: row for row in rows.values()}
+    if len(by_row) != len(rows) or set(by_row) != set(ASSUMPTION_ROWS.values()):
+        msg = "The workbook assumption rows have changed"
+        raise ValueError(msg)
+    fields = [field for field in lineage.fields if field.rationale]
+    by_column = {field.column: field for field in fields}
+    if len(by_column) != len(fields) or set(by_column) != set(ASSUMPTION_ROWS):
+        msg = "The reviewed assumption fields are incomplete or duplicated"
+        raise ValueError(msg)
+    links: dict[str, WorkbookAssumptionLink] = {}
+    for column, number in ASSUMPTION_ROWS.items():
+        field = by_column[column]
+        expected = (
+            ("Assumptions", f"A{number}", "literal"),
+            ("Assumptions", f"B{number}", "literal"),
+        )
+        if (
+            tuple((cell.sheet, cell.coordinate, cell.state) for cell in field.rationale)
+            != expected
+        ):
+            msg = "The reviewed assumption rationale binding has changed"
+            raise ValueError(msg)
+        row = by_row[number]
+        cells = {cell.coordinate: cell for cell in row.cells}
+        if (
+            len(cells) != len(row.cells)
+            or set(cells) != {f"A{number}", f"B{number}"}
+            or len(row.identity_cells) != 1
+            or row.identity_cells[0] != cells.get(f"A{number}")
+            or any(
+                cell.table_id != "WS19-R01"
+                or cell.source.row != number
+                or cell.source.excel_type != "s"
+                or cell.source.cached_type == "e"
+                or not isinstance(cell.source.value, str)
+                or not cell.source.value.strip()
+                for cell in cells.values()
+            )
+        ):
+            msg = "Assumption labels and rationales must be nonblank source text"
+            raise ValueError(msg)
+        links[column] = WorkbookAssumptionLink(row, field)
+    return WorkbookAssumptionReport(
+        lineage.workbook_sha256,
+        lineage.sha256(),
+        MappingProxyType(links),
     )
 
 
