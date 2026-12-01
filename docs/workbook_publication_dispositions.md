@@ -78,8 +78,8 @@ python -m microcosting_healthworkforce.workbook_archive_mapping \
 Of 300 input pairs, 231 match and 43 differ: superannuation differs in all
 25 rows, weekly hours in 13, and private-practice loading in five. The other
 26 pairs have an absent formula cache in this edition: 25 midpoint salaries
-and one annual-leave input. An Excel error or absent cache has no numeric
-match result. It is not replaced by zero.
+and one annual-leave input. For input comparisons, an Excel error or absent
+cache has no numeric match result. It is not replaced by zero.
 
 The earlier cached workbook has the same raw values and formulas at these
 600 input addresses. Its cached results make all 26 unavailable pairs equal;
@@ -88,8 +88,13 @@ new cache or recalculation of the pinned workbook.
 
 All ten archived scenario midpoint columns equal the archived base midpoint
 for the 25 jurisdiction-role rows: 250 matches. The five `ALL` rows differ
-from their archived base midpoint in each of those ten columns. These are
-separate stored variants; equality does not establish how they were created.
+from their archived base midpoint in each of those ten columns. The audit
+also links each archived value to its corresponding DSA formula. For `ALL`,
+the five base midpoint formulas average the five state costs; the sensitivity
+midpoint formulas calculate from the `ALL` row's inputs. The earlier cached
+edition's 55 corresponding results agree with the pinned archive literals to
+within AUD 0.00000000003. These are separate stored variants; numerical
+agreement does not establish a historical copy operation.
 
 The existing `archived_dsa_comparison.csv` retains its original comparison
 and flags. It compares configured scenario results with stored midpoint values,

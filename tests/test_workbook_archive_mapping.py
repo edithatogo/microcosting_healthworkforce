@@ -59,6 +59,20 @@ def test_sensitivity_baseline_audit_preserves_conflicts_and_missing_caches() -> 
     assert_that(len(archived) == expected_pairs)
     assert_that(sum(row.matches for row in archived) == jurisdiction_matches)
     assert_that(all(row.matches == (row.jurisdiction != "all") for row in archived))
+    aggregate = next(
+        row
+        for row in archived
+        if row.jurisdiction == "all"
+        and row.personnel_type == "lab technician"
+        and row.scenario == "Superannuation Rate"
+    )
+    assert_that(aggregate.baseline_cell.coordinate == "D29")
+    assert_that(aggregate.scenario_cell.coordinate == "J29")
+    assert_that(aggregate.dsa_baseline_formula.coordinate == "AV34")
+    assert_that(aggregate.dsa_scenario_formula.coordinate == "BB34")
+    expected_formula = "=AVERAGE(AV28,AV22,AV16,AV10,AV4)"
+    assert_that(aggregate.dsa_baseline_formula.value == expected_formula)
+    assert_that(aggregate.dsa_scenario_formula.excel_type == "f")
 
 
 def test_sensitivity_baseline_audit_rejects_a_different_workbook(

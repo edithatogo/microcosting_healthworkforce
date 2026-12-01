@@ -1837,7 +1837,12 @@ not supply caches to the pinned edition.
 
 Each of the ten archived sensitivity midpoint columns equals the archived
 base midpoint for all 25 jurisdiction-role rows, but differs for the five
-`ALL` rows. The existing archive diagnostic and flags remain intact. Its
+`ALL` rows. The corresponding DSA `ALL` base formulas average state costs;
+the sensitivity midpoint formulas calculate from the `ALL` row's inputs.
+The earlier cached edition's 55 results agree with the pinned archive literals
+within AUD 0.00000000003. The audit retains both formula addresses and the
+archive cells without claiming a historical copy operation. The existing
+archive diagnostic and flags remain intact. Its
 configured-scenario versus stored-midpoint comparison is distinguished from
 the separate recalculated scenario parity report. The two affected test files
 passed 15 tests on Python 3.15.2, including missing-cache and Excel-error cases.

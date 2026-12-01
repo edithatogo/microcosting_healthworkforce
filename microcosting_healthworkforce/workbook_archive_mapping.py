@@ -51,16 +51,16 @@ _MIDPOINT_INPUTS = (
     ("salary", "W", "AS"),
 )
 _ARCHIVE_MIDPOINTS = (
-    ("Superannuation Rate", "I", "J"),
-    ("Hours worked per week", "O", "P"),
-    ("Average Penalties", "U", "V"),
-    ("Public Holiday Penalty", "AA", "AB"),
-    ("Private Practice Loading", "AG", "AH"),
-    ("Attraction and Retention Allowance", "AM", "AN"),
-    ("Sick Leave", "AS", "AT"),
-    ("Professional Development Allowance", "AY", "AZ"),
-    ("Annual Leave", "BE", "BF"),
-    ("Leave Loading (%)", "BK", "BL"),
+    ("Superannuation Rate", "I", "J", "BB"),
+    ("Hours worked per week", "O", "P", "BH"),
+    ("Average Penalties", "U", "V", "BN"),
+    ("Public Holiday Penalty", "AA", "AB", "BT"),
+    ("Private Practice Loading", "AG", "AH", "BZ"),
+    ("Attraction and Retention Allowance", "AM", "AN", "CF"),
+    ("Sick Leave", "AS", "AT", "CL"),
+    ("Professional Development Allowance", "AY", "AZ", "CR"),
+    ("Annual Leave", "BE", "BF", "CX"),
+    ("Leave Loading (%)", "BK", "BL", "DD"),
 )
 _SCENARIO_LABELS = {
     "hours worked": "hours worked per week",
@@ -191,6 +191,8 @@ class SensitivityArchiveComparison:
     scenario: str
     baseline_cell: CellRecord
     scenario_cell: CellRecord
+    dsa_baseline_formula: CellRecord
+    dsa_scenario_formula: CellRecord
     matches: bool
 
 
@@ -281,6 +283,7 @@ def audit_sensitivity_baselines(path: Path) -> SensitivityBaselineAudit:
         len(primary_rows) != _STATE_ROLE_ROWS
         or len(all_roles) != _PERSONNEL_TYPES
         or set(primary_rows) != states
+        or set(dsa_rows) != states | all_roles
         or set(archive_rows) != states | all_roles
     ):
         msg = "Sensitivity baseline identities disagree"
@@ -316,7 +319,7 @@ def audit_sensitivity_baselines(path: Path) -> SensitivityBaselineAudit:
     if _label(archive["C1"]) != "base case" or _label(archive["D3"]) != "mp":
         msg = "Archived base midpoint header disagrees"
         raise ValueError(msg)
-    for scenario, heading_column, value_column in _ARCHIVE_MIDPOINTS:
+    for scenario, heading_column, value_column, dsa_column in _ARCHIVE_MIDPOINTS:
         if (
             _label(archive[f"{heading_column}1"]) != scenario.casefold()
             or _label(archive[f"{value_column}3"]) != "mp"
@@ -326,6 +329,7 @@ def audit_sensitivity_baselines(path: Path) -> SensitivityBaselineAudit:
         for (jurisdiction, personnel), row in archive_rows.items():
             baseline = archive[f"D{row}"]
             value = archive[f"{value_column}{row}"]
+            dsa_row = dsa_rows[jurisdiction, personnel]
             archived.append(
                 SensitivityArchiveComparison(
                     jurisdiction,
@@ -333,6 +337,8 @@ def audit_sensitivity_baselines(path: Path) -> SensitivityBaselineAudit:
                     scenario,
                     baseline,
                     value,
+                    dsa[f"AV{dsa_row}"],
+                    dsa[f"{dsa_column}{dsa_row}"],
                     _number(baseline) == _number(value),
                 ),
             )
