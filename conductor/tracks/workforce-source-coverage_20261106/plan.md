@@ -364,13 +364,48 @@ direct retrieval of the HWF page returned HTTP 403. The
 record these limits and retain unknown employer, employment type and work
 pattern. Neither target establishes an individual entitlement, accepted
 quote or complete cost. Two broad cells gained conditional references, for
-360 of 576 with a reference and 216 without; all defaults remain excluded.
+360 of 576 with a reference and 216 without at that checkpoint; all defaults
+remain excluded.
 
 Twenty-seven focused source-gap and new scope tests passed on Python 3.15.2.
 The unchanged installed wheel verified all three held hashes and loaded the
 two finer targets against the 576 decisions; its 92 installed Python modules
 matched the current source bytes. Both targets retain unknown employer,
 employment type and work pattern, and the review does not choose a price.
+
+### South Australian ancillary schedules — 1 December 2026
+
+The [approved Weekly Paid 2025 agreement and order](https://www.saet.sa.gov.au/app/uploads/2025/12/ET-25-04997-EA-Order.pdf)
+commenced on 9 December 2025 and has a nominal expiry of 30 June 2028.
+Schedule 2.8 lists health ancillary Level 2 increment 2 at AUD 1,268.82 per
+week in its 2026 column. Schedule 2.12 lists AUD 1,269.53 for the same level
+and increment in its regional/direct-care 2026 column. Clause 12 makes the
+date a first-full-pay-period trigger, not a universal 1 July start. Clause
+12.7 requires comparison with the 3.5% increase on existing wages, Schedule
+2.8 and applicable SCHADS or Aged Care Award minimums; the greater amount
+applies to a covered regional/direct-care case. A table cell alone therefore
+does not establish the final rate for such a case. Clause 12.9 separates the
+other employee wage schedules; clause 12.10 preserves existing wages.
+
+The captured source has SHA-256
+`cfe55207c54d21650b631825facf0205eb300a8aaba0bffff28682a98a637d92`.
+The [source record](../../reviews/workforce-sa-ancillary-source.json) and
+[two review targets](../../reviews/workforce-sa-ancillary-fine-scopes.json)
+retain unknown employer, employment basis and actual pay-period start. The
+two targets link to one broad cell; they are not two independent acquisitions.
+The [non-regional hypothetical](../../../examples/dapane/sa-ancillary-nonregional-reference.json)
+assumes an appointment outside the regional and direct-care schedules and a
+30 November 2026 pay-period start. It prices an assumed three-quarter weekly
+unit at exactly AUD 190323/200. That exposure is not payroll proration or an
+actual worker entitlement. The regional comparison remains unresolved and no
+regional quote is accepted. The register now has 361 of 576 broad cells with a
+conditional reference and 215 without; all broad defaults remain excluded.
+
+Twenty-nine focused source-gap and SA-reference tests passed on Python 3.15.2.
+The unchanged installed Workforce wheel matched the current 92 Python modules,
+verified the source hash and reviewed both targets. Installed Workforce and
+Dapane reproduced the same exact synthetic amount, with the export labelled
+synthetic and unvalidated. No regional higher-of comparison was inferred.
 
 ## Victorian scientist reconciliation — 6 November 2026
 

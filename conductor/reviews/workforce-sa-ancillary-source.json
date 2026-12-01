@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "sa-weekly-paid-2025",
+      "title": "South Australian Public Sector Wages Parity Enterprise Agreement: Weekly Paid 2025",
+      "uri": "https://www.saet.sa.gov.au/app/uploads/2025/12/ET-25-04997-EA-Order.pdf",
+      "edition": "ET-25-04997 approved 9 December 2025, schedules 2.8 and 2.12",
+      "jurisdiction": "SA",
+      "kind": "approved agreement and order",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "cfe55207c54d21650b631825facf0205eb300a8aaba0bffff28682a98a637d92",
+      "retrieved_at": "2026-12-01T10:52:09Z",
+      "effective_from": "2025-12-09",
+      "nominal_expiry": "2028-06-30",
+      "reason": "Regional and non-regional schedules, actual employer, classification, employment type and pay-period start require individual review; regional higher-of award comparisons remain open."
+    }
+  ]
+}

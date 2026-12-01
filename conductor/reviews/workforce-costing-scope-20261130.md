@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 48 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 49 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 24 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 360 targets have at least one specific salary, condition or source-scope
+The 361 targets have at least one specific salary, condition or source-scope
 reference; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,11 +29,21 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 216 targets have
+not an accepted price. The other 215 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
+
+For South Australian public health ancillary employees, the approved Weekly
+Paid 2025 agreement lists Level 2 increment 2 at AUD 1,268.82 per week in
+Schedule 2.8 and AUD 1,269.53 in the regional/direct-care Schedule 2.12 for
+the first full pay period commencing on or after 1 July 2026. Clause 12.7
+requires a greater-of comparison for regional/direct-care staff, including
+applicable SCHADS and Aged Care Award rates and the Schedule 2.8 amount.
+Confirm actual agency, duties, regional and direct-care status, classification,
+pay period, relevant award minimums and existing wage before pricing.
+[Approved agreement, clauses 12.7–12.9 and Schedules 2.8 and 2.12](https://www.saet.sa.gov.au/app/uploads/2025/12/ET-25-04997-EA-Order.pdf)
 
 For Queensland public Aboriginal and Torres Strait Islander health work,
 the HWF EB3 agreement identifies eligible roles and requires employees aged

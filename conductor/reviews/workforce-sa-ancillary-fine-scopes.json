@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "sa-ancillary-nonregional-l2i2",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian state industrial system",
+      "employer_class": "Covered SA public health employer outside regional and direct care schedules",
+      "occupation": "Health ancillary employee in client, theatre or allied care",
+      "classification": "Health ancillary level 2",
+      "pay_point": "Increment 2",
+      "instrument_family": "Weekly Paid 2025 schedule 2.8 and ancillary award",
+      "source_ids": ["sa-weekly-paid-2025"]
+    },
+    {
+      "scope_id": "sa-ancillary-regional-l2i2",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian state industrial system",
+      "employer_class": "Covered SA regional local health network",
+      "occupation": "Health ancillary employee in client, theatre or allied care",
+      "classification": "Regional health ancillary level 2",
+      "pay_point": "Increment 2",
+      "instrument_family": "Weekly Paid 2025 schedule 2.12 and applicable awards",
+      "source_ids": ["sa-weekly-paid-2025"]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "sa-ancillary-nonregional-l2i2",
+      "broad": {"jurisdiction": "SA", "profession_family": "operational_support", "sector": "public"}
+    },
+    {
+      "scope_id": "sa-ancillary-regional-l2i2",
+      "broad": {"jurisdiction": "SA", "profession_family": "operational_support", "sector": "public"}
+    }
+  ]
+}
