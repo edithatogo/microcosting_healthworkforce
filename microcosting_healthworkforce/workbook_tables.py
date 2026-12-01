@@ -174,8 +174,15 @@ def _identity_source(
         and isinstance(origin.value, str)
         and source_cells is not None
     ):
-        reference = re.fullmatch(r"=\$?([A-Z]{1,3})\$?([1-9][0-9]*)", origin.value)
-        target = source_cells.get("".join(reference.groups())) if reference else None
+        reference = re.fullmatch(
+            r"=\$?([A-Za-z]{1,3})\$?([1-9][0-9]*)",
+            origin.value,
+        )
+        target = (
+            source_cells.get(f"{reference.group(1).upper()}{reference.group(2)}")
+            if reference
+            else None
+        )
         if (
             target is None
             or origin.cached_type == "e"

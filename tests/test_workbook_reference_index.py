@@ -70,7 +70,7 @@ def test_direct_reference_index_preserves_formula_and_literal_source(
     assert_that(row.identity_sources[0].value == "VIC")
     assert_that(row.cells[-1].source.value == "=1/0")
     assert_that(row.cells[-1].source.cached is None)
-    absolute_catalog, absolute_extraction = _catalogue(tmp_path, formula="=$A$2")
+    absolute_catalog, absolute_extraction = _catalogue(tmp_path, formula="=$a$2")
     absolute_rows = index_direct_reference_rows(
         absolute_extraction,
         absolute_catalog,
