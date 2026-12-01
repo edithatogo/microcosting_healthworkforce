@@ -990,12 +990,46 @@ for the technician and $92,856.40–$131,346.80 for bioinformatics. Published
 Table S2 gives $79,624–$110,314 and $79,624–$124,098, respectively.
 [Published Table S2](https://connectsci.au/ah/article-supplement/233393/pdf/ah24126_ac/#page=5)
 
-VCGS is confirmed as the study lab. The technician's actual employing
-entity and classification still need a dated position or payroll-classification
-record tied to the study's wage input. The bioinformatics row records MCRI
-Professional and Administrative Salaries, levels 5–8. It still needs the
-employer's applicable 2022 salary table and evidence of the endpoint steps.
-The published annual bounds remain the historical model inputs.
+VCGS is confirmed as the study lab. The [published methods](https://doi.org/10.1071/AH24126)
+say the Victorian labour types were classified using position descriptions;
+advertisements then supported identification of equivalent roles elsewhere.
+Reproducing the historical model needs the position description or descriptions
+and salary evidence actually used for each input. An identified individual's
+payroll or appointment is a separate requirement when costing that actual
+person; it is not a prerequisite for reproducing the model's input choices.
+The bioinformatics row records MCRI Professional and Administrative Salaries,
+levels 5–8; the applicable 2022 salary table and endpoint steps remain open.
+The technician's source description and classification also remain open. The
+published annual bounds remain historical model inputs, not accepted pay rates.
+
+The [finer scope inventory](../../reviews/workforce-victorian-fine-scopes.json)
+records both labour categories with unknown employment and date dimensions.
+Its links to broad screening cells are candidate review routes, not findings
+about the original employing entity or an exhaustive expansion. The associated
+[source records](../../reviews/workforce-victorian-scope-sources.json) identify
+the published table, two related advertisements' position descriptions and an
+employer report.
+Neither comparator is shown to be the study source. The register retains
+unresolved applicability, and no broad default price is enabled.
+
+MCRI's [October 2023 report, page 110](https://sciencegenderequity.org.au/wp-content/uploads/2024/03/Murdoch-Childrens-Research-Institute-Athena-Swan-Bronze-Award-Application.pdf#page=110)
+describes professional classification levels 1–10 with individual pay steps and
+discusses 2018–2022 step progression. The report's separate 2022 pay-equity
+figures are group averages, not salary-table endpoints or evidence of the
+study's chosen steps. Its [scope statement, page 16](https://sciencegenderequity.org.au/wp-content/uploads/2024/03/Murdoch-Childrens-Research-Institute-Athena-Swan-Bronze-Award-Application.pdf#page=16),
+explicitly excludes VCGS from its 2018–2022 staff data. The report does not
+establish the study lab's employment arrangements. A local capture on
+1 December 2026 has SHA-256
+`1994915bce7a447c031f07b0c3bb798d74e9ccbacfea59fecca23e2c95b37b61`.
+The public manifest references the document without redistributing its bytes.
+
+On Python 3.15.2, 35 focused source-register, gap and finer-scope tests passed.
+An offline-built wheel was installed outside the checkout and checked against
+the 576 reviewed cells and the two Victorian labour categories: four candidate
+review links, 572 broad cells without a link and all source applicability
+unresolved. A linked broad cell may still contain other unenumerated scopes;
+these figures are not completed-coverage totals. The original study sources and
+the wider occupational and employer expansion remain open.
 
 ## Executable scope review — 30 November 2026
 

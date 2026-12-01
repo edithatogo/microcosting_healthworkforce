@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "victorian-workforce-study-table-s2",
+      "title": "Published workforce costing study supplementary Table S2",
+      "uri": "https://connectsci.au/ah/article-supplement/233393/pdf/ah24126_ac/",
+      "edition": "published supplement",
+      "jurisdiction": "VIC",
+      "kind": "study supplement",
+      "holding": "referenced_only",
+      "reason": "Published model bounds; not the underlying position descriptions or salary schedule."
+    },
+    {
+      "source_id": "vcgs-2022-technician-comparator",
+      "title": "VCGS Biochemical Genetics laboratory technician position description",
+      "uri": "https://static.ethicaljobs.com.au/media/1656291062_kDFQF_.pdf",
+      "edition": "2022 advertised role",
+      "jurisdiction": "VIC",
+      "kind": "position description",
+      "holding": "referenced_only",
+      "reason": "Related advertised position; its use in the study is not established."
+    },
+    {
+      "source_id": "vcgs-2021-bioinformatics-comparator",
+      "title": "VCGS software engineer or bioinformatician position description",
+      "uri": "https://static.ethicaljobs.com.au/media/1624405276_2j6YL_.pdf",
+      "edition": "2021 advertised role",
+      "jurisdiction": "VIC",
+      "kind": "position description",
+      "holding": "referenced_only",
+      "reason": "Related earlier senior position; its use in the study is not established."
+    },
+    {
+      "source_id": "mcri-athena-swan-2023",
+      "title": "MCRI Athena SWAN Bronze Award application",
+      "uri": "https://sciencegenderequity.org.au/wp-content/uploads/2024/03/Murdoch-Childrens-Research-Institute-Athena-Swan-Bronze-Award-Application.pdf",
+      "edition": "October 2023",
+      "jurisdiction": "VIC",
+      "kind": "employer classification context",
+      "holding": "referenced_only",
+      "reason": "Describes MCRI professional levels and steps; the report's 2018–2022 staff data excludes VCGS. Aggregate figures are not the 2022 salary schedule or study inputs."
+    }
+  ]
+}
