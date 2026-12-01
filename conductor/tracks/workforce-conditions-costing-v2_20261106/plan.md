@@ -1824,3 +1824,23 @@ not establish when a separately supplied rule definition was reviewed; retain
 that decision evidence and use an explicit release cutoff for combined
 calculations. Four targeted history cases and the existing history regression
 selection passed.
+
+## Sensitivity baseline reconciliation — 1 December 2026
+
+The [address-level audit](../../../docs/workbook_publication_dispositions.md#compare-the-sensitivity-baselines)
+compares the 25 primary and DSA midpoint input rows without filling missing
+formula caches. Of 300 pairs, 231 match, 43 differ and 26 are unavailable in
+the pinned edition. The differences cover 25 superannuation, 13 weekly-hours
+and five private-practice inputs. The earlier cached edition preserves the
+same 600 raw input addresses and makes the 26 unavailable pairs equal; it does
+not supply caches to the pinned edition.
+
+Each of the ten archived sensitivity midpoint columns equals the archived
+base midpoint for all 25 jurisdiction-role rows, but differs for the five
+`ALL` rows. The existing archive diagnostic and flags remain intact. Its
+configured-scenario versus stored-midpoint comparison is distinguished from
+the separate recalculated scenario parity report. The two affected test files
+passed 15 tests on Python 3.15.2, including missing-cache and Excel-error cases.
+An installed wheel reproduced the address-level audit outside the checkout.
+This does not establish historical copy operations, source applicability or
+scientific acceptance.

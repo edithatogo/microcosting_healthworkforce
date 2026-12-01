@@ -467,6 +467,11 @@ class WorkforceRun:
         archive_path = self.dest / "archived_dsa_comparison.csv"
         pl.DataFrame(self.validations).write_csv(archive_path)
         verified.write_csv(self.dest / "dsa_validation.csv")
+        if self.validations:
+            logging.getLogger(__name__).warning(
+                "Archived DSA comparisons use stored midpoints, not scenario "
+                "parity. See dsa_validation.csv for the recalculated comparison.",
+            )
         if (
             verified.height != len(self.oracle_inputs)
             or not verified["within_cent"].all()

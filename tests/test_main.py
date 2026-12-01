@@ -99,3 +99,33 @@ def test_archive_compares_the_literal_leave_loading_header(
         runner.validations
         == [{"scenario": scenario, "maximum_difference": 1, "within_cent": False}],
     )
+
+
+def test_archive_diagnostic_is_distinguished_from_scenario_parity(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: LogCaptureFixture,
+) -> None:
+    """Keep the historical result and identify the independent parity output."""
+    runner = WorkforceRun(argparse.Namespace(output_dir=str(tmp_path)))
+    runner.frame = pl.DataFrame({"Jurisdiction": ["VIC"], "Personnel type": ["Role"]})
+    runner.oracle_inputs = [("Example", runner.frame, {"name": "Example"}, {})]
+    runner.validations = [
+        {"scenario": "Example", "maximum_difference": 1, "within_cent": False},
+    ]
+
+    def scenario_check(*_args: object, **_kwargs: object) -> pl.DataFrame:
+        return pl.DataFrame({"scenario": ["Example"], "within_cent": [True]})
+
+    monkeypatch.setattr(
+        "microcosting_healthworkforce.workbook_run.compare_scenarios",
+        scenario_check,
+    )
+    with caplog.at_level(logging.WARNING):
+        runner.verify()
+    assert_that("Archived DSA comparisons use stored midpoints" in caplog.text)
+    assert_that("dsa_validation.csv" in caplog.text)
+    archived = pl.read_csv(tmp_path / "archived_dsa_comparison.csv")
+    recalculated = pl.read_csv(tmp_path / "dsa_validation.csv")
+    assert_that(archived["within_cent"].to_list() == [False])
+    assert_that(recalculated["within_cent"].to_list() == [True])
