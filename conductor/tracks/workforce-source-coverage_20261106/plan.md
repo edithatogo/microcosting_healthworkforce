@@ -693,6 +693,18 @@ transport and arithmetic, not individual entitlement, payroll or a fully
 loaded labour cost. Employer system, instrument precedence, classification,
 pay period and additional conditions still require review.
 
+### Portable award examples — 1 December 2026
+
+The three previously checked source rows are available as separate
+[hypothetical releases](../../../docs/dapane_consumer.md#bounded-source-release).
+Each carries its source fingerprint, clause and an assumed NSW employer and
+30 November pay-period start. Weekly and hourly amounts remain separate
+alternatives, bounded to that example date. Six focused cases passed on Python
+3.15.2: three checked both published units and the date boundary, and three
+replayed a 45-minute hourly quantity through the installed Dapane consumer.
+These examples do not establish real appointments, eligibility or fully
+loaded employment costs; all broad default exclusions remain unchanged.
+
 ## Source identity validation — 1 December 2026
 
 Screening previously accepted padded or blank target identities and incomplete
