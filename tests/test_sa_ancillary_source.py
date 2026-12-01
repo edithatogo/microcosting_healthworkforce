@@ -5,9 +5,14 @@ from datetime import date
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
+from typing import cast
 
 import pytest
 
+from microcosting_healthworkforce.dapane_adapter import (
+    DapaneQuoteBinding,
+    export_dapane_quotes,
+)
 from microcosting_healthworkforce.source_fine_scopes import (
     FineScopeInventory,
     review_fine_scopes,
@@ -20,6 +25,7 @@ from microcosting_healthworkforce.unit_quotes import (
     price_units,
 )
 from tests.checks import assert_that
+lazy from microcosting_healthworkforce.dapane_adapter import JsonObject
 
 _ROOT = Path(__file__).resolve().parents[1]
 
@@ -75,6 +81,25 @@ def test_sa_nonregional_hypothetical_uses_exact_weekly_units() -> None:
     assert_that(release.sources.records[0].kind == "synthetic")
     assert_that(quote.amount == Decimal("1268.82"))
     assert_that(price_units(release, (quantity,)).total == Fraction(190323, 200))
+    with pytest.raises(ValueError, match="No verified source coverage"):
+        UnitQuoteRelease.model_validate(
+            release.model_dump() | {"employer": "SA Health"},
+        )
+    binding = DapaneQuoteBinding(
+        provider_quote_id=quote.quote_id,
+        quote_id=quote.quote_id,
+        target="hypothetical-sa-worker",
+        unit="week",
+        per_quantity="1",
+        components=("base_salary",),
+        component_basis="Published weekly reference only",
+        price_year=2026,
+    )
+    artifact = export_dapane_quotes(release, (binding,))
+    exported = cast("list[JsonObject]", artifact["quotes"])
+    source = cast("JsonObject", exported[0]["source"])
+    assert_that(source["evidence"] == "synthetic")
+    assert_that(source["validation"] == "unvalidated")
     with pytest.raises(ValueError, match="outside"):
         price_units(
             release,
