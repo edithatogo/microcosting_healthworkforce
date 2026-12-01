@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "release_id": "nsw-dental-officer-synthetic-20261201",
+  "method_id": "annual_salary_components_v1",
+  "jurisdiction": "NSW",
+  "employer": "Hypothetical NSW public hospital",
+  "classification": "Dental Officer Level 1 Year 1",
+  "as_known_at": "2026-12-02",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "nsw-dental-salary-2025",
+        "title": "Health Professional Salaries (State) Award 2025",
+        "uri": "https://www.health.nsw.gov.au/careers/conditions/Awards/health-professionals-salaries.pdf",
+        "edition": "Table 1, page 8, 2026 salary",
+        "jurisdiction": "NSW",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "b1350302627b11d98b38ff71c640fc0cb10201546dbc03f016df07e85306fb0b",
+        "retrieved_at": "2026-12-01T17:16:08+10:00",
+        "published_on": null,
+        "effective_from": "2025-07-01",
+        "effective_to": null,
+        "verified_through": "2026-12-03",
+        "nominal_expiry": null,
+        "employers": [
+          "Hypothetical NSW public hospital"
+        ],
+        "classifications": [
+          "Dental Officer Level 1 Year 1"
+        ],
+        "supersedes": [],
+        "reason": "Fictional qualifying appointment and applicable pay period are explicitly assumed. The 52-week annual capacity is a scenario convention; this does not establish actual entitlement or service."
+      },
+      {
+        "source_id": "nsw-dental-divisor-2025",
+        "title": "Health Employees' Dental Officers (State) Award 2025",
+        "uri": "https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-dental-officers.pdf",
+        "edition": "Clauses 1 to 4, page 2",
+        "jurisdiction": "NSW",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "f10391b1fb5bfdc658aeaf2a5b6368761dec1a2925554498afd3e6cff1dc6609",
+        "retrieved_at": "2026-12-01T22:03:33Z",
+        "published_on": null,
+        "effective_from": "2025-07-01",
+        "effective_to": null,
+        "verified_through": "2026-12-03",
+        "nominal_expiry": null,
+        "employers": [
+          "Hypothetical NSW public hospital"
+        ],
+        "classifications": [
+          "Dental Officer Level 1 Year 1"
+        ],
+        "supersedes": [],
+        "reason": "Fictional qualifying appointment and applicable pay period are explicitly assumed. The 52-week annual capacity is a scenario convention; this does not establish actual entitlement or service."
+      },
+      {
+        "source_id": "nsw-dental-hours-2025",
+        "title": "Public Hospitals (Professional and Associated Staff) Conditions of Employment (State) Award 2025",
+        "uri": "https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-ph-prof-associated-staff.pdf",
+        "edition": "Clause 2 and clause 5, Part 1(ii)",
+        "jurisdiction": "NSW",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "876e0c3cb043f6e89bc3ed292fbd31fb6240e2f8a2138bac843c50993195f646",
+        "retrieved_at": "2026-12-01T23:02:09Z",
+        "published_on": null,
+        "effective_from": "2025-07-01",
+        "effective_to": null,
+        "verified_through": "2026-12-03",
+        "nominal_expiry": null,
+        "employers": [
+          "Hypothetical NSW public hospital"
+        ],
+        "classifications": [
+          "Dental Officer Level 1 Year 1"
+        ],
+        "supersedes": [],
+        "reason": "Fictional qualifying appointment and applicable pay period are explicitly assumed. The 52-week annual capacity is a scenario convention; this does not establish actual entitlement or service."
+      }
+    ]
+  },
+  "conditions": [
+    {
+      "condition_id": "dental-year1-salary",
+      "kind": "salary",
+      "component": "salary",
+      "value": "111459",
+      "unit": "AUD/year",
+      "effective_from": "2026-12-01",
+      "effective_to": "2026-12-02",
+      "source_id": "nsw-dental-salary-2025",
+      "source_sha256": "b1350302627b11d98b38ff71c640fc0cb10201546dbc03f016df07e85306fb0b",
+      "citation": "Table 1, page 8, Dental Officer Level 1 Year 1, 2026 column; pay-period commencement assumed.",
+      "status": "accepted",
+      "retrospective": null,
+      "included_components": [],
+      "workbook_origin": null,
+      "payroll_salary_divisor": {
+        "numerator": 99139283,
+        "denominator": 50000,
+        "sources": [
+          {
+            "source_id": "nsw-dental-divisor-2025",
+            "source_sha256": "f10391b1fb5bfdc658aeaf2a5b6368761dec1a2925554498afd3e6cff1dc6609",
+            "citation": "Dental award definition of weekly rates, page 2: annual salary divided by 52.17857 gives a weekly rate."
+          },
+          {
+            "source_id": "nsw-dental-hours-2025",
+            "source_sha256": "876e0c3cb043f6e89bc3ed292fbd31fb6240e2f8a2138bac843c50993195f646",
+            "citation": "Professional conditions clause 5, Part 1(ii), page 9: permanent part-time hourly rate is one thirty-eighth of the relevant rate; a three-hour minimum applies to each start."
+          }
+        ]
+      }
+    },
+    {
+      "condition_id": "dental-paid-capacity",
+      "kind": "paid_hours",
+      "component": "paid_hours",
+      "value": "1976",
+      "unit": "hours/year",
+      "effective_from": "2026-12-01",
+      "effective_to": "2026-12-02",
+      "source_id": "nsw-dental-hours-2025",
+      "source_sha256": "876e0c3cb043f6e89bc3ed292fbd31fb6240e2f8a2138bac843c50993195f646",
+      "citation": "Clause 2: 152 ordinary hours per 28 days for full-time capacity. 52 weeks per year is a fictional full-time-equivalent capacity convention.",
+      "status": "accepted",
+      "retrospective": null,
+      "included_components": [],
+      "workbook_origin": null,
+      "payroll_salary_divisor": null
+    }
+  ]
+}

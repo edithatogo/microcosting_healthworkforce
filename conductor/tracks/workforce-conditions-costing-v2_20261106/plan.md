@@ -2238,3 +2238,22 @@ used Python 3.15.2. The wheel SHA-256 was
 the source archive SHA-256 was
 `85a07eb5df3ac4559f27f1fec6abedf8b018792814291da0c4af2cf440bfa94d`.
 These checks do not qualify the full workbook or whole workforce track.
+
+### Independently sourced payroll divisor — 2 December 2026
+
+The salary condition can retain separate reviewed citations for each source
+used to establish an exact payroll divisor. Each source is checked for its
+own scope, hash and knowledge dates, with separately supplied retrospective
+authority if applicable. The existing source-less divisor representation and
+release fingerprint remain unchanged. Validation checks the supplied
+provenance; it does not interpret an award or derive an employee's eligibility.
+
+The synthetic NSW dental release links the published salary, dental weekly-rate
+definition and professional conditions as separate sources. It represents
+`52.17857 * 38` exactly as `99139283/50000`. The permanent part-time hourly
+clause also specifies a three-hour minimum for each start; the activity method
+prices supplied task time and does not apply that rule. The fixture's full-time
+equivalent capacity, appointment and pay-period commencement are assumptions.
+Forty-six focused condition, history, overtime, capacity and example tests
+passed on Python 3.15.2. This is one bounded source-backed example, not
+completion of phases 2–7 or a real employee's entitlement.
