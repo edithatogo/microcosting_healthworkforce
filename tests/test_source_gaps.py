@@ -20,7 +20,7 @@ from tests.checks import assert_that
 from tests.test_source_registry import source
 
 SCREENED_TARGETS = 576
-SCOPED_REFERENCES = 357
+SCOPED_REFERENCES = 358
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:
@@ -204,6 +204,22 @@ def test_qld_practitioner_links_remain_conditional() -> None:
         assert_that(item.scoped_reference == reference)
         assert_that(item.default_costing == "excluded")
         assert_that(item.required_scope.strip() != "")
+
+
+def test_qld_ambulance_source_is_a_conditional_reference() -> None:
+    """A QAS classification reference does not admit a broad default rate."""
+    reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
+    decisions = source_gaps.load_scope_review(
+        reviews / "workforce-source-gap-screening-20261106.csv",
+        reviews / "workforce-costing-scope-20261130.csv",
+    )
+    item = decisions[GapTarget("QLD", "ambulance_paramedic", "public")]
+    assert_that(
+        item.scoped_reference
+        == "QLD QAS 2025 agreement ACP Level 2 Band 2 Increment 1 2026 reference",
+    )
+    assert_that(item.default_costing == "excluded")
+    assert_that(item.required_scope.strip() != "")
 
 
 def test_costing_scope_matches_every_published_screening_target() -> None:

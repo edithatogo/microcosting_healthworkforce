@@ -242,8 +242,8 @@ are available only if the actual appointment and pay point are established.
 These links do not classify every technician, researcher or worker in a broad
 family; clinical assistants have a separate award and transition chain.
 Employer, duties, classification, period and instrument precedence remain
-open, and all four defaults remain excluded. The register now has 357 broad
-targets with a conditional reference and 219 without one; those are not
+open, and all four defaults remain excluded. At that checkpoint the register
+had 357 broad targets with a conditional reference and 219 without one; those are not
 counts of accepted prices, workers or source acquisitions.
 
 ### Queensland practitioner finer scopes — 1 December 2026
@@ -276,6 +276,54 @@ also reviewed the 12 targets and 16 links against all 576 screening decisions,
 with employer and employment type still missing on every target and every
 broad default excluded. These are conditional review identities, not accepted
 employment coverage.
+
+### Queensland ambulance source reference — 1 December 2026
+
+The [QAS 2025 certified agreement](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb140.pdf)
+was certified and commenced on 27 November 2025, with nominal expiry on
+31 August 2028. It covers specified QAS employees and must be read with the
+[2016 ambulance award, September 2026 reprint](https://www.qirc.qld.gov.au/sites/default/files/2026-09/ambulance_service_010926.pdf).
+Schedule 3 describes qualified Advanced Care Paramedics in Level 2 Band 2 and
+their progression conditions. The employer's
+[CPI-updated Schedule 1](https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0034/484918/Schedule-1-Updated-Wage-rates-2026.pdf)
+lists AUD 3,582 per fortnight and an annual reference of AUD 93,452 from
+1 September 2026. The original agreement table lists AUD 3,565 per fortnight
+for that date; its unadjusted amount must not replace the updated table. The
+annual and fortnightly columns are separately published rounded references,
+not amounts to add or proof of an actual worker's payroll.
+
+The September 2026 award lists qualified ACP pay points 1–3 at AUD 3,352,
+3,431 and 3,510 per fortnight. The agreement's clause 5.3 preserves the
+applicable award floor. Its separate Level 2 Band 1 Increment 1 internship
+reference is AUD 3,330 per fortnight in the CPI-updated table, below the
+award's qualified ACP rates; the corresponding award classification for that
+internship has not been established. Do not use the internship figure as an
+accepted worker rate. The Band 2 reference selected here exceeds the three
+listed qualified ACP rates, but the precise agreement-to-award pay-point
+mapping and actual appointment remain to be verified.
+[Award, clause 12.2](https://www.qirc.qld.gov.au/sites/default/files/2026-09/ambulance_service_010926.pdf#page=17)
+
+The [source records](../../reviews/workforce-qas-instruments.json),
+[conditional target](../../reviews/workforce-qas-acp-qualified-fine-scope.json)
+and [synthetic quote release](../../../examples/dapane/qas-acp-qualified-release.json)
+link the evidence without admitting a broad default. Captured bytes on
+1 December 2026 have SHA-256 values: agreement
+`67506d2418caca2315b63cd9d0f1b535fe30d03667213208f1578a994808e21a`,
+award reprint `976b7f2dbfc295c5bcd1eccc84fd1016743db91b9d7c1c558a7b80836bce44b1`,
+and updated wage schedule
+`ac20c39fbb9e8a9ee4316b18e1da940e6cdcc2362c457b0056257c587fe47395`.
+The release's exclusive 2 December evidence horizon is not a legal expiry.
+Confirm the individual appointment, employment basis, pay calendar, roster,
+allowances and subsequent variations before using a worker cost. The screening
+register now has 358 cells with a conditional reference and 218 without; all
+576 defaults remain excluded.
+
+On Python 3.15.2, 25 focused source-gap and QAS-reference tests passed. The
+previously qualified installed wheel verified all three captured hashes and
+replayed separate synthetic three-quarter-fortnight and quarter-year exposures
+as exact AUD 5373/2 and 23363 respectively. These are alternative assumed
+quantities against separate published columns, not a payroll reconstruction or
+an estimate of an actual worker's entitlement.
 
 ## Victorian scientist reconciliation — 6 November 2026
 

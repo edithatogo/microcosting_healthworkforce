@@ -1,0 +1,60 @@
+{
+  "release_id": "qas-acp-qualified-reference-20261201",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-01",
+  "jurisdiction": "QLD",
+  "employer": "Queensland Ambulance Service",
+  "classification": "ACP Level 2 Band 2 Increment 1 (published reference only)",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "qas-2026-cpi-updated-wage-schedule",
+        "title": "QASCA 2025 Schedule 1 updated wage rates",
+        "uri": "https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0034/484918/Schedule-1-Updated-Wage-rates-2026.pdf",
+        "edition": "2026 CPI-updated schedule, captured 2026-12-01",
+        "jurisdiction": "QLD",
+        "kind": "published_wage_reference",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "ac20c39fbb9e8a9ee4316b18e1da940e6cdcc2362c457b0056257c587fe47395",
+        "retrieved_at": "2026-12-01T10:14:43.654517Z",
+        "effective_from": "2026-09-01",
+        "verified_through": "2026-12-02",
+        "employers": ["Queensland Ambulance Service"],
+        "classifications": ["ACP Level 2 Band 2 Increment 1 (published reference only)"],
+        "reason": "Two published table cells are verified for a synthetic reference. The exclusive horizon bounds observation, not the legal end of the wage rate; actual worker coverage is not established."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "qas-acp-qualified-fortnight-20260901",
+      "component": "base_salary",
+      "unit": "fortnight",
+      "amount": "3582",
+      "starts_on": "2026-09-01",
+      "ends_on": "2026-12-02",
+      "known_from": "2026-12-01",
+      "source_id": "qas-2026-cpi-updated-wage-schedule",
+      "source_sha256": "ac20c39fbb9e8a9ee4316b18e1da940e6cdcc2362c457b0056257c587fe47395",
+      "citation": "QAS updated Schedule 1, page 1, Level 2 Band 2 Increment 1, 1 September 2026 fortnightly column.",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "qas-acp-qualified-annual-20260901",
+      "component": "base_salary",
+      "unit": "year",
+      "amount": "93452",
+      "starts_on": "2026-09-01",
+      "ends_on": "2026-12-02",
+      "known_from": "2026-12-01",
+      "source_id": "qas-2026-cpi-updated-wage-schedule",
+      "source_sha256": "ac20c39fbb9e8a9ee4316b18e1da940e6cdcc2362c457b0056257c587fe47395",
+      "citation": "QAS updated Schedule 1, page 1, Level 2 Band 2 Increment 1, 1 September 2026 annual reference column and note 2.",
+      "status": "accepted"
+    }
+  ]
+}
