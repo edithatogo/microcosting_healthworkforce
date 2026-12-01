@@ -1,0 +1,10 @@
+# Project-authored source-review metadata and examples; raw sources stay out.
+recursive-include tests *.py
+recursive-include examples/dapane *.json *.sha256
+include conductor/reviews/workforce-*-fine-scope*.json
+include conductor/reviews/workforce-*-source*.json
+include conductor/reviews/workforce-qas-instruments.json
+include conductor/reviews/workforce-costing-scope-20261130.csv
+include conductor/reviews/workforce-source-gap-screening-20261106.csv
+# The original workbook is required separately and is not a package asset.
+global-exclude *.xls *.xlsx *.xlsm *.xlsb *.XLS *.XLSX *.XLSM *.XLSB

@@ -70,6 +70,57 @@ jobs:
           name = "workbook_candidate_profile.json"
           assert files("src").joinpath(name).read_bytes() == files("microcosting_healthworkforce").joinpath(name).read_bytes()
           PY
+          for mode in request events; do
+            "$RUNNER_TEMP/workforce-wheel/bin/microcosting-healthworkforce-units" \
+              --release "$GITHUB_WORKSPACE/examples/dapane/anu-psychology-synthetic-reference.json" \
+              --request "$GITHUB_WORKSPACE/examples/dapane/anu-psychology-synthetic-$mode.json" \
+              --output "$RUNNER_TEMP/workforce-$mode.json"
+          done
+          "$RUNNER_TEMP/workforce-wheel/bin/python" -I - <<'PY'
+          import json
+          import os
+          from fractions import Fraction
+          from pathlib import Path
+
+          for name, mode in (("request", "snapshot"), ("events", "events")):
+              result = json.loads((Path(os.environ["RUNNER_TEMP"]) / f"workforce-{name}.json").read_text())
+              assert result["mode"] == mode
+              assert Fraction(result["result"]["total"]) == Fraction(124392, 5)
+          PY
+      - name: Qualify source archive without workbook
+        shell: bash
+        run: |
+          uv build --sdist --out-dir "$RUNNER_TEMP/workforce-sdist"
+          "$GITHUB_WORKSPACE/.venv/bin/python" -I - <<'PY'
+          import os
+          import tarfile
+          from pathlib import Path
+
+          temporary = Path(os.environ["RUNNER_TEMP"])
+          (archive,) = (temporary / "workforce-sdist").glob("*.tar.gz")
+          with tarfile.open(archive, "r:gz") as source:
+              names = source.getnames()
+              (root,) = {name.split("/")[0] for name in names}
+              required = (
+                  "LICENSE", "tests/__init__.py", "tests/checks.py",
+                  "tests/test_anu_psychology_source.py", "tests/test_source_portfolio.py",
+                  "examples/dapane/anu-psychology-synthetic-reference.json",
+                  "examples/dapane/anu-psychology-synthetic-request.json",
+                  "examples/dapane/anu-psychology-synthetic-events.json",
+                  "conductor/reviews/workforce-anu-psychology-fine-scopes.json",
+                  "conductor/reviews/workforce-anu-psychology-sources.json",
+                  "conductor/reviews/workforce-costing-scope-20261130.csv",
+                  "conductor/reviews/workforce-source-gap-screening-20261106.csv",
+              )
+              assert all(f"{root}/{name}" in names for name in required)
+              assert not any(name.lower().endswith((".xls", ".xlsx", ".xlsm", ".xlsb", ".pdf", ".docx")) for name in names)
+              assert source.extractfile(f"{root}/LICENSE").read() == (Path(os.environ["GITHUB_WORKSPACE"]) / "LICENSE").read_bytes()
+              source.extractall(path=temporary / "workforce-extracted", filter="data")
+          PY
+          cd "$RUNNER_TEMP/workforce-extracted"/*/
+          "$GITHUB_WORKSPACE/.venv/bin/python" -c 'from pathlib import Path; import microcosting_healthworkforce as m; assert Path(m.__file__).resolve().is_relative_to(Path.cwd())'
+          "$GITHUB_WORKSPACE/.venv/bin/python" -m pytest --disable-socket --allow-unix-socket --timeout=120 \
+            tests/test_anu_psychology_source.py tests/test_source_portfolio.py -q
       - name: Upload coverage using GitHub OIDC
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:
