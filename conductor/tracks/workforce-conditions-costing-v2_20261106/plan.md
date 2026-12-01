@@ -486,6 +486,21 @@ and 2,567 rows are indexable; eight identity-bearing sections remain open and
 Python 3.15.2, including both complete original sections and the existing
 literal and component contracts.
 
+### Separated workbook layouts — 1 December 2026
+
+The candidate profile separates the five reordered Medicare enrolment rows
+from their fraction-sum formula, and separates flattened base-salary display
+rows from the adjacent wide display. The wide view retains its original
+headers and five jurisdiction display columns plus ALL. All 30 flat and wide
+display strings match by personnel, jurisdiction or ALL, and sensitivity
+label; the weight cells match the existing targeted mapping. The revised
+profile still assigns all 27,929 populated cells exactly once across 268
+sections and 94 physical regions. The literal and direct-reference indexes now
+cover 115 sections and 2,607 rows; six identity-bearing sections remain
+unresolved. The historical displays are not accepted prices or statistical
+intervals. Fourteen affected tests passed on Python 3.15.2, and an installed
+wheel reproduced the inventory and the 30 display comparisons.
+
 - [~] Task: Verify the semantic mapping and unit tests.
   - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
     component dollars/shares, Medicare data/method notes and assumptions.
@@ -1301,10 +1316,10 @@ exclude undergraduate roles and resolve individual eligibility.
 
 ## Workbook profile reconciliation
 
-The current profile assigns all 27,929 populated cells to 267 sections.
-There are 67 workbook candidate sections, 199 archive candidate sections
+At that checkpoint the profile assigned all 27,929 populated cells to 267 sections.
+There were 67 workbook candidate sections, 199 archive candidate sections
 and one unresolved physical section, the isolated DSA zero at AK39. The
-PSA reference scalar remains unresolved within an archive candidate section.
+PSA reference scalar remained unresolved within an archive candidate section.
 The empty percentage sheet is retained separately. All 34 workbook tests
 passed on the receiving source revision. Candidate section status describes
 extraction and classification. Historical provenance and unresolved bounds

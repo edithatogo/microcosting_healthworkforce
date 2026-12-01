@@ -9458,7 +9458,7 @@
     {
       "table_id": "WS04-R01-reordered",
       "sheet": "Weightings",
-      "area": "F1:H10",
+      "area": "F1:H6",
       "status": "archived_candidate",
       "purpose": "Medicare enrolment weighting; not workforce or activity allocation",
       "columns": [
@@ -9484,6 +9484,22 @@
       "header_rows": [
         1
       ]
+    },
+    {
+      "table_id": "WS04-R01-fraction-sum",
+      "sheet": "Weightings",
+      "area": "H7:H7",
+      "status": "archived_candidate",
+      "purpose": "Check the sum of the reordered five-state Medicare enrolment fractions",
+      "columns": [
+        {
+          "column": "H",
+          "name": "fraction_sum",
+          "unit": "fraction",
+          "role": "formula"
+        }
+      ],
+      "header_rows": []
     },
     {
       "table_id": "WS06-R01-inputs",
@@ -16767,9 +16783,9 @@
     {
       "table_id": "WS10-R01-display_other_below",
       "sheet": "Labour - Prices (DSA, Pub)",
-      "area": "AH33:AN301",
+      "area": "AH33:AL301",
       "status": "archived_candidate",
-      "purpose": "Archived display strings, companion identity labels and an unpopulated column; numeric bounds remain separate",
+      "purpose": "Flattened archived base-salary display strings; numeric bounds remain separate",
       "columns": [
         {
           "column": "AH",
@@ -16800,23 +16816,9 @@
           "name": "unpopulated_layout_column",
           "unit": null,
           "role": "unpopulated_layout"
-        },
-        {
-          "column": "AM",
-          "name": "wide_display_personnel_type",
-          "unit": null,
-          "role": "identity"
-        },
-        {
-          "column": "AN",
-          "name": "wide_display_sensitivity_variable",
-          "unit": null,
-          "role": "identity"
         }
       ],
-      "header_rows": [
-        1
-      ]
+      "header_rows": []
     },
     {
       "table_id": "WS10-R01-display_formula",
@@ -16857,49 +16859,62 @@
     {
       "table_id": "WS10-R01-display_other_below_2",
       "sheet": "Labour - Prices (DSA, Pub)",
-      "area": "AO33:AZ301",
+      "area": "AM33:AZ301",
       "status": "archived_candidate",
-      "purpose": "Numeric and formatted publication sensitivity blocks, ALL and jurisdiction rows",
+      "purpose": "Wide archived base-salary display strings by personnel and jurisdiction",
       "columns": [
         {
-          "column": "AO",
-          "name": "archived_layout_ao",
+          "column": "AM",
+          "name": "wide_display_personnel_type",
           "unit": null,
-          "role": "context"
+          "role": "identity"
+        },
+        {
+          "column": "AN",
+          "name": "wide_display_sensitivity_variable",
+          "unit": null,
+          "role": "identity"
+        },
+        {
+          "column": "AO",
+          "name": "nsw_archived_display",
+          "unit": null,
+          "role": "presentation"
         },
         {
           "column": "AP",
-          "name": "archived_layout_ap",
+          "name": "qld_archived_display",
           "unit": null,
-          "role": "context"
+          "role": "presentation"
         },
         {
           "column": "AQ",
-          "name": "archived_layout_aq",
+          "name": "sa_archived_display",
           "unit": null,
-          "role": "context"
+          "role": "presentation"
         },
         {
           "column": "AR",
-          "name": "archived_layout_ar",
+          "name": "vic_archived_display",
           "unit": null,
-          "role": "context"
+          "role": "presentation"
         },
         {
           "column": "AS",
-          "name": "archived_layout_as",
+          "name": "wa_archived_display",
           "unit": null,
-          "role": "context"
+          "role": "presentation"
         },
         {
           "column": "AT",
-          "name": "archived_layout_at",
+          "name": "all_archived_display",
           "unit": null,
-          "role": "context"
+          "role": "presentation"
         }
       ],
       "header_rows": [
-        1
+        35,
+        36
       ]
     },
     {
