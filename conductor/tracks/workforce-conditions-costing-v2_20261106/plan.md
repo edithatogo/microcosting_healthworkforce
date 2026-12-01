@@ -914,6 +914,20 @@ The wheel SHA-256 is
 source archive SHA-256 is
 `91bc372513ab2db4100859d1e86c1d4ef7e19f52286eda244c4f2b47c4e68ca5`.
 
+The existing single-release tiered overtime method is also available through
+`--release ... --roster ...` when the reviewed rule contains `tiers`. Its
+versioned output retains the validated request, original request-byte hash,
+normalized release hash and the existing exact total. A fictional one-release
+example costs `615/4` AUD; existing single and dated-rule roster outputs keep
+their prior shapes. This route does not infer source applicability or combine
+additional premiums. Fourteen focused tier, CLI and existing-roster cases passed
+on Python 3.15.2. Twenty-three source-review and synthetic tests passed from the
+extracted source archive without the workbook; the installed wheel reproduced
+the tiered roster outside the checkout. Wheel SHA-256
+`b2643cafeaed67dad319a4f369ce9e4589ccffe2a8844b857a28c1e208550e9d`;
+source archive SHA-256
+`59261d68818e9a496e860b494ffc6e2804b954eb169ad79db0a8cfb57ce3da3d`.
+
 Tiered overtime now forms incremental multipliers exactly from the supplied
 Decimal inputs and projects the base, each premium and total from rational
 amounts. At Decimal precision two, the earlier calculation turned a 1.55

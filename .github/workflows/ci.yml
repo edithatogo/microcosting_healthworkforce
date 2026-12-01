@@ -84,6 +84,10 @@ jobs:
             --timeline "$GITHUB_WORKSPACE/examples/dapane/assignment-tiered-synthetic-timeline.json" \
             --assignment-tiered-overtime "$GITHUB_WORKSPACE/examples/dapane/assignment-tiered-synthetic-request.json" \
             --output "$RUNNER_TEMP/workforce-tiered.json"
+          "$RUNNER_TEMP/workforce-wheel/bin/microcosting-healthworkforce-v2" \
+            --release "$GITHUB_WORKSPACE/examples/dapane/tiered-roster-synthetic-release.json" \
+            --roster "$GITHUB_WORKSPACE/examples/dapane/tiered-roster-synthetic-request.json" \
+            --output "$RUNNER_TEMP/workforce-tiered-roster.json"
           "$RUNNER_TEMP/workforce-wheel/bin/python" -I - <<'PY'
           import json
           import os
@@ -101,6 +105,9 @@ jobs:
           tiered = json.loads((Path(os.environ["RUNNER_TEMP"]) / "workforce-tiered.json").read_text())
           assert Fraction(tiered["total"]) == Fraction(687, 4)
           assert [Fraction(tier["premium"]) for tier in tiered["tiers"]] == [Fraction(187, 4), Fraction(15)]
+          roster = json.loads((Path(os.environ["RUNNER_TEMP"]) / "workforce-tiered-roster.json").read_text())
+          assert roster["schema_version"] == 1
+          assert Fraction(roster["result"]["exact_total_numerator"], roster["result"]["exact_total_denominator"]) == Fraction(615, 4)
           PY
       - name: Qualify source archive without workbook
         shell: bash
@@ -121,6 +128,9 @@ jobs:
                   "tests/test_anu_psychology_source.py", "tests/test_source_portfolio.py",
                   "tests/test_sa_aha_floor.py", "tests/test_workbook_all_projection.py",
                   "tests/test_assignment_tiered_overtime.py",
+                  "tests/test_tiered_roster_cli.py",
+                  "examples/dapane/tiered-roster-synthetic-release.json",
+                  "examples/dapane/tiered-roster-synthetic-request.json",
                   "examples/dapane/assignment-tiered-synthetic-timeline.json",
                   "examples/dapane/assignment-tiered-synthetic-request.json",
                   "examples/dapane/sa-aha-floor-synthetic-reference.json",
@@ -145,7 +155,7 @@ jobs:
           "$GITHUB_WORKSPACE/.venv/bin/python" -m pytest --disable-socket --allow-unix-socket --timeout=120 \
             tests/test_anu_psychology_source.py tests/test_source_portfolio.py \
             tests/test_sa_aha_floor.py tests/test_workbook_all_projection.py \
-            tests/test_assignment_tiered_overtime.py -q
+            tests/test_assignment_tiered_overtime.py tests/test_tiered_roster_cli.py -q
       - name: Upload coverage using GitHub OIDC
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:
