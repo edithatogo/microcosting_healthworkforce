@@ -1532,7 +1532,22 @@ Dapane consumer; the consumer does not itself enforce this exclusivity rule.
 The roster, appointment, eligibility, complete history and absence of other
 payments are synthetic assumptions. The example does not establish an
 individual entitlement or a complete payroll cost. Further recall guarantees,
-travel, cross-call duplicate detection and boundary interactions remain open.
+travel, cross-ledger reconciliation and boundary interactions remain open.
+
+### Retained exclusive-quote history — 1 December 2026
+
+An explicit [history extension](../../../docs/exclusive_quotes.md#extend-a-retained-allocation-history)
+revalidates a previous result against the same policy and release, then prices
+the complete prior and new allocations through the existing exclusive-quote
+path. It rejects overlapping resource windows and reused allocation identities
+across supplied batches, including overlaps with an earlier batch rather than
+only the most recent one. Its total is cumulative. A forged prior ledger or
+changed release is rejected.
+
+The caller must supply the complete prior result and coordinate concurrent
+writers; the function does not discover omitted histories, lock a shared ledger
+or reconcile other payment streams. Source-specific eligibility, rolling caps,
+travel and interactions with other conditions require separate evidence.
 
 ### WA workplace repeat-recall example — 1 December 2026
 
