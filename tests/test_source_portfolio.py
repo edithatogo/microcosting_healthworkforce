@@ -84,7 +84,9 @@ def test_conflicting_cross_batch_identities_are_rejected() -> None:
         targets=(target.model_copy(update={"occupation": "nurse"}),),
         links=(link,),
     )
-    different_source = SourceRegistry(records=(source(title="Different source"),))
+    different_source = SourceRegistry(
+        records=(source(source_id=record.source_id, title="Different source"),),
+    )
     for other in ((different_target, registry), (inventory, different_source)):
         with pytest.raises(ValueError, match="Conflicting"):
             review_fine_scope_batches(
@@ -95,6 +97,16 @@ def test_conflicting_cross_batch_identities_are_rejected() -> None:
         review_fine_scope_batches(
             {broad: decision},
             {"one": (inventory, registry), "One": (inventory, registry)},
+        )
+    missing_ancestor = registry.model_copy(
+        update={
+            "records": (record.model_copy(update={"supersedes": ("missing",)}),),
+        },
+    )
+    with pytest.raises(ValueError, match="unknown source supersession"):
+        review_fine_scope_batches(
+            {broad: decision},
+            {"one": (inventory, missing_ancestor)},
         )
 
 
