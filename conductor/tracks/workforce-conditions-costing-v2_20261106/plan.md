@@ -543,6 +543,31 @@ formula input. This is a comparison with an earlier saved edition, not a
 recalculation of the delivered workbook, an ALL or weighted-row check, or
 acceptance of source applicability and scientific assumptions.
 
+### Five-year ALL projection crosswalk — 2 December 2026
+
+The installed projection audit now has a separate `--all` mode for the
+unweighted ALL rows on `Labour - Prices (WM)`. It verifies the two workbook
+fingerprints and all 3,129 source cells/names in that worksheet, checks each
+original state identity and `MIN`, `AVERAGE` or `MAX` formula, and retains the
+150 aggregate addresses and 750 state-source addresses. The delivered edition
+has no caches for the selected 150 formulas. Against the earlier saved edition,
+72 aggregate results match exactly and 78 within relative and absolute `1e-9`;
+the 750 source comparisons have 307 exact and 443 within-tolerance matches.
+Excel errors, missing caches and differences remain distinct failure statuses.
+An independent private LibreOffice recalculation also matched the same 150
+aggregates within that tolerance. This is historical numerical evidence, not
+acceptance of the workbook's scientific assumptions or real-world salaries;
+the ALL means are distinct from the Medicare-weighted Year 0 rows.
+
+Eight focused projection tests passed on Python 3.15.2. The final installed
+wheel reproduced the complete ALL receipt byte for byte outside the checkout;
+the receipt records Python 3.15.2, Polars 2.1.0 and both model fingerprints.
+Seventeen source-review and synthetic comparison tests also passed from the
+extracted source archive without the workbook. The qualified wheel SHA-256 is
+`1ff60f3d216a03c59592d5815356583cffd918934abcba27cdb6ef6429069ffb` and the
+source archive SHA-256 is
+`e7d55882b2e86ce7d3cfd604623d4d880292f8e3cf15287fee951bb37338f54f`.
+
 ### Historical Medicare weighting literals — 1 December 2026
 
 The [workbook comparison](../../../docs/workbook_candidate_profile.md#compare-historical-enrolment-literals)

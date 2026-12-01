@@ -147,6 +147,36 @@ the literal index above, 129 sections and 2,702 rows can be indexed. This covers
 the currently declared identity-bearing sections, not every workbook semantic
 or source-backed costing requirement.
 
+## Compare five-year ALL aggregates
+
+The existing projection audit can also check the original unweighted `ALL`
+rows for annual and hourly costs, years 0–4, and lower, midpoint and upper
+values. Use the two separately held workbook editions and the selected formulas:
+
+```sh
+python -m microcosting_healthworkforce.workbook_projection_audit \
+  --workbook '/private/path/Labour Model - v3, 20240328.xlsx' \
+  --historical /private/path/earlier-cached-workbook.xlsx \
+  --formulas data/formulas.json --all --output /private/path/all-comparison.json
+```
+
+The audit verifies the hashes and all 3,129 original worksheet cells and names
+against the earlier edition, checks each original `MIN`, `AVERAGE` or `MAX`
+formula and state identity, and reports 150 output addresses with their 750
+state-source addresses, the model/formula fingerprints and Python and Polars
+versions. It retains missing caches, Excel errors and numeric mismatches as distinct
+statuses; the command exits nonzero when any selected
+comparison is unqualified. The current workbook has no saved cache for those
+150 formulas. In the retained historical edition, 72 results match exactly and
+78 match within the projection audit's relative and absolute `1e-9` tolerance.
+The 750 historical state sources show 307 exact matches and 443 within that
+tolerance. Means are unweighted; minimum and maximum are state extrema, not
+confidence intervals. The separate weighted Year 0 rows use Medicare counts.
+
+The exact fractions in the receipt aggregate the decimal representations of
+previously computed model floats. They do not make Excel floating arithmetic
+exact or establish historical applicability, duration or scientific validity.
+
 ## Link a selected output section to row identities
 
 Some output sections have no identity columns because their labels are in an
