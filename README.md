@@ -245,7 +245,9 @@ The original command preserves the legacy workbook model. The separate
 snapshots or timed activities with effective-dated conditions. The
 `microcosting-healthworkforce-units` command prices explicitly selected unit
 quantities as a common-date snapshot or a dated event series using the same
-`price_units` library function.
+`price_units` library function. Its `highest` mode also compares explicitly
+qualified same-unit alternatives using `price_highest_quotes`; it does not infer
+eligibility.
 
 Start with the synthetic unit examples and the library capability guide.
 [Unit examples](https://github.com/edithatogo/microcosting_healthworkforce/blob/main/docs/unit_quote_cli.md) · [Library guide](https://github.com/edithatogo/microcosting_healthworkforce/blob/main/docs/costing_v2_foundation.md)

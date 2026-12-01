@@ -1,7 +1,8 @@
-# Static snapshots and dated unit-quote events
+# Unit-quote snapshots, events and highest comparisons
 
 `microcosting-healthworkforce-units` exposes the existing
-`src.unit_quotes.price_units` calculator using JSON files. It requires an explicit
+`microcosting_healthworkforce.unit_quotes.price_units` and
+`highest_quotes.price_highest_quotes` calculators using JSON files. It requires an explicit
 accepted `UnitQuoteRelease`, a request with an explicit mode and a new output path.
 It does not select a source, infer eligibility, convert pay units or calculate
 wages from a roster. The default workforce command and the condition-based v2
@@ -34,8 +35,8 @@ at 110.01: exact total `10501/50` (210.02 AUD). These are supplied quantities
 at valuation dates, not a declaration that either date is a payroll boundary.
 
 `python -m src.unit_quotes_cli` accepts the same flags when the installed entry
-point is unavailable during development. The Python API remains `price_units`;
-the CLI calls that same function and adds request/mode provenance.
+point is unavailable during development. The snapshot and event CLI modes call `price_units`; highest mode calls
+`price_highest_quotes`. Each adds request and mode provenance.
 
 ## Request and release dictionaries
 
@@ -58,14 +59,36 @@ and evidence knowledge date. Source, status, units, date bounds and duplicate
 quantity/quote checks are the library's existing checks. A schema-valid accepted
 label cannot establish real-world source authority or individual applicability.
 
+A highest request has `mode: "highest"`, a reviewed `rule` and nonempty
+`cases`, with one explicit eligibility fact for every declared alternative.
+Unknown or omitted eligibility, unreviewed comparability and mismatched source
+scope fail before a result is written. The calculation selects one maximum
+same-unit quote per independently supplied exposure window. It preserves ties
+and eligible losing quotes; it does not determine whether a worker qualifies.
+
+For the fictional South Australian salary-floor example run:
+
+```sh
+microcosting-healthworkforce-units \
+  --release examples/dapane/sa-aha-floor-synthetic-reference.json \
+  --request examples/dapane/sa-aha-floor-synthetic-request.json \
+  --output /tmp/sa-aha-highest.json
+```
+
+The supplied 0.2 annual-equivalent quantity values the selected floor once at
+`67979/5` AUD. Eligibility and equivalent classification are assumptions,
+and the brief exposure window does not determine the annual quantity.
+
 ## Output and exact arithmetic
 
 The output envelope carries `schema_version: 1`, explicit `mode`, snapshot
-`as_of` (null for events), `request_sha256` of the exact request-file bytes and
-`result`. The shared result retains the release identity and normalized release
+`as_of` (null for events and highest comparisons), `request_sha256` of the exact
+request-file bytes and `result`. The pricing ledger retains the release identity and normalized release
 hash, method, currency, knowledge date, each original quantity and selected quote,
 source hashes/citations, exact row costs and total. Fractions are JSON strings;
-use `Fraction(value)` when consuming a rational total. Do not parse them as floats
+use `Fraction(value)` when consuming a rational total. For highest mode, the
+pricing ledger is nested under `result.prices`; selections and the scenario
+flag are retained alongside it. Do not parse them as floats
 or infer a currency-rounding or cents-allocation policy.
 
 The request-byte hash changes with file formatting; the release hash represents

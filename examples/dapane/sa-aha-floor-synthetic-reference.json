@@ -1,0 +1,65 @@
+{
+  "release_id": "sa-aha-floor-hypothetical-20261202",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-02",
+  "jurisdiction": "SA",
+  "employer": "Hypothetical SA public allied health assistant",
+  "classification": "Hypothetical AHA1.1, assumed equivalent to OS1",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "sa-aha-floor-synthetic",
+        "title": "Allied Health Professionals, Assistants and Psychologists Enterprise Agreement 2025",
+        "uri": "https://www.sahealth.sa.gov.au/wps/wcm/connect/7bf26112-eada-4777-a5b1-cdde7a344c41/Allied%2BHealth%2BProfessionals%2C%2BAssistants%2Band%2BPsychologists%2BEnterprise%2BAgreement%2B2025.pdf?MOD=AJPERES",
+        "edition": "SAET approval undertaking and Schedule 2.2, 1 May 2026 column",
+        "jurisdiction": "SA",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "e1111d66d58950d07b2dd85c2622d905b7a442c1533a29af4020e320f872e4de",
+        "retrieved_at": "2026-12-01T14:53:08Z",
+        "effective_from": "2026-12-01",
+        "verified_through": "2026-12-03",
+        "nominal_expiry": "2029-08-11",
+        "employers": [
+          "Hypothetical SA public allied health assistant"
+        ],
+        "classifications": [
+          "Hypothetical AHA1.1, assumed equivalent to OS1"
+        ],
+        "reason": "A fictional appointment, award OS1 equivalence, applicable agreement, first-full-pay-period start and two-day review horizon are explicitly assumed; this does not determine an actual employee's classification or entitlement."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "aha1-1-schedule",
+      "component": "schedule_annual",
+      "unit": "annum",
+      "amount": "52382",
+      "starts_on": "2026-12-01",
+      "ends_on": "2026-12-03",
+      "known_from": "2026-12-01",
+      "source_id": "sa-aha-floor-synthetic",
+      "source_sha256": "e1111d66d58950d07b2dd85c2622d905b7a442c1533a29af4020e320f872e4de",
+      "citation": "Schedule 2.2, AHA1 increment 1, first full pay period on or after 1 May 2026",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "aha2-3-undertaking-floor",
+      "component": "floor_annual",
+      "unit": "annum",
+      "amount": "67979",
+      "starts_on": "2026-12-01",
+      "ends_on": "2026-12-03",
+      "known_from": "2026-12-01",
+      "source_id": "sa-aha-floor-synthetic",
+      "source_sha256": "e1111d66d58950d07b2dd85c2622d905b7a442c1533a29af4020e320f872e4de",
+      "citation": "SAET approval undertaking 2 and Schedule 2.2, AHA2 increment 3, 1 May 2026 column",
+      "status": "accepted"
+    }
+  ]
+}

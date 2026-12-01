@@ -543,6 +543,31 @@ formula input. This is a comparison with an earlier saved edition, not a
 recalculation of the delivered workbook, an ALL or weighted-row check, or
 acceptance of source applicability and scientific assumptions.
 
+### Five-year ALL projection crosswalk — 2 December 2026
+
+The installed projection audit now has a separate `--all` mode for the
+unweighted ALL rows on `Labour - Prices (WM)`. It verifies the two workbook
+fingerprints and all 3,129 source cells/names in that worksheet, checks each
+original state identity and `MIN`, `AVERAGE` or `MAX` formula, and retains the
+150 aggregate addresses and 750 state-source addresses. The delivered edition
+has no caches for the selected 150 formulas. Against the earlier saved edition,
+72 aggregate results match exactly and 78 within relative and absolute `1e-9`;
+the 750 source comparisons have 307 exact and 443 within-tolerance matches.
+Excel errors, missing caches and differences remain distinct failure statuses.
+An independent private LibreOffice recalculation also matched the same 150
+aggregates within that tolerance. This is historical numerical evidence, not
+acceptance of the workbook's scientific assumptions or real-world salaries;
+the ALL means are distinct from the Medicare-weighted Year 0 rows.
+
+Eight focused projection tests passed on Python 3.15.2. The final installed
+wheel reproduced the complete ALL receipt byte for byte outside the checkout;
+the receipt records Python 3.15.2, Polars 2.1.0 and both model fingerprints.
+Seventeen source-review and synthetic comparison tests also passed from the
+extracted source archive without the workbook. The qualified wheel SHA-256 is
+`1ff60f3d216a03c59592d5815356583cffd918934abcba27cdb6ef6429069ffb` and the
+source archive SHA-256 is
+`e7d55882b2e86ce7d3cfd604623d4d880292f8e3cf15287fee951bb37338f54f`.
+
 ### Historical Medicare weighting literals — 1 December 2026
 
 The [workbook comparison](../../../docs/workbook_candidate_profile.md#compare-historical-enrolment-literals)
@@ -2072,3 +2097,28 @@ verified to come from that extracted tree. The CI workflow now repeats this
 bounded archive check and runs the two synthetic requests with an installed
 wheel. The full workbook suite still requires the original workbook and its
 existing qualification; the source-review subset does not close Phase 7.
+
+
+### Source-linked assistant floor scenario — 2 December 2026
+
+The South Australian agreement's approval undertaking identifies an AHA2.3
+salary floor for a subset of allied-health assistants. The new highest-quote
+CLI mode delegates to the existing same-unit comparison and requires explicit
+eligibility, a reviewed comparison and a scoped release. The accompanying
+synthetic release assumes an eligible AHA1.1 assignment and compares the
+1 May 2026 schedule amounts of AUD 52,382 and 67,979; 0.2 annual-equivalent
+units select the latter once for the exact result `67979/5` AUD. The fixture
+horizon, employment, equivalence and quantity are assumptions. In particular,
+the exposure window does not derive annual duration. This is not an accepted
+worker rate, comprehensive award implementation or completion of phases 2–7.
+
+The focused interface, comparison, source and portfolio checks passed after
+correcting the overlapping-scope count. Fourteen source and example checks then
+passed from an extracted source archive, with the import verified in that tree.
+The installed wheel ran the snapshot, event and highest CLI examples outside the
+checkout; the latter preserved the exact selected fraction. Both artifact steps
+used Python 3.15.2. The wheel SHA-256 was
+`dd0cda76dac303fa2db3450181a46802dabdba72a6e88a308b08e81a02dad074`;
+the source archive SHA-256 was
+`85a07eb5df3ac4559f27f1fec6abedf8b018792814291da0c4af2cf440bfa94d`.
+These checks do not qualify the full workbook or whole workforce track.

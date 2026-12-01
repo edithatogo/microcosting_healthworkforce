@@ -1,0 +1,69 @@
+{
+  "mode": "highest",
+  "rule": {
+    "selection": {
+      "rule_id": "sa-aha-floor-hypothetical",
+      "components": [
+        "schedule_annual",
+        "floor_annual"
+      ],
+      "unit": "annum",
+      "local_timezone": "Australia/Adelaide",
+      "source_id": "sa-aha-floor-synthetic",
+      "source_sha256": "e1111d66d58950d07b2dd85c2622d905b7a442c1533a29af4020e320f872e4de",
+      "citation": "SAET approval undertaking 2 and Schedule 2.2",
+      "reviewed": true,
+      "interpretation_kind": "analyst_assumption",
+      "interpretation_basis": "Assume the fictional AHA1.1 assignment is within the undertaking because its award classification is OS1, and compare same-unit annual amounts.",
+      "effective_from": "2026-12-01",
+      "effective_to": "2026-12-03",
+      "as_known_on": "2026-12-02",
+      "jurisdiction": "SA",
+      "employer": "Hypothetical SA public allied health assistant",
+      "classification": "Hypothetical AHA1.1, assumed equivalent to OS1"
+    },
+    "comparability_reviewed": true,
+    "comparability_basis": "Fictional same-employer annual base-salary alternatives; no on-cost or cash timing is inferred."
+  },
+  "cases": [
+    {
+      "exposure": {
+        "allocation_id": "fictional-annual-fraction",
+        "resource_id": "fictional-aha",
+        "starts_at": "2026-12-02T09:00:00+10:30",
+        "ends_at": "2026-12-02T10:00:00+10:30",
+        "valued_on": "2026-12-02",
+        "quantity": "0.2",
+        "eligibility_verified": true,
+        "history_complete": true,
+        "selection_basis": "Fictional AHA1.1 assignment and 0.2 annual-equivalent exposure; no real employment duration is inferred.",
+        "input_kind": "analyst_assumption",
+        "evidence_id": "fictional-exposure-basis",
+        "evidence_sha256": "9c8525678e68f8f4afa53f42af1fe7a452cd90fabe3d8c35d3c0de8429572b05",
+        "known_on": "2026-12-02"
+      },
+      "alternatives": [
+        {
+          "component": "schedule_annual",
+          "eligible": true,
+          "quote_id": "aha1-1-schedule",
+          "basis": "Fictional assignment selects AHA1 increment 1.",
+          "input_kind": "analyst_assumption",
+          "known_on": "2026-12-02",
+          "evidence_id": "fictional-schedule_annual",
+          "evidence_sha256": "d96e5c67d8254daad6d71ff8f02cd997d9337a6274d7cc3d0821f3b6aaa2dc7b"
+        },
+        {
+          "component": "floor_annual",
+          "eligible": true,
+          "quote_id": "aha2-3-undertaking-floor",
+          "basis": "Fictional award-equivalence assumption selects the undertaking floor.",
+          "input_kind": "analyst_assumption",
+          "known_on": "2026-12-02",
+          "evidence_id": "fictional-floor_annual",
+          "evidence_sha256": "3f73cc084471199edcf125c50db9cfb6d8e5fabfef2b9d010c28a3b3c3a8c4fd"
+        }
+      ]
+    }
+  ]
+}

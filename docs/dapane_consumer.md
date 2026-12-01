@@ -339,3 +339,23 @@ produces AUD 24,878.40 of base salary. The dated request allocates that quantity
 across two dates; neither command derives a roster, employment duration, actual
 pay, superannuation or savings. Confirm the employer, classification, pay point,
 operative instrument and pay-period boundary before valuing a real appointment.
+
+
+## SA salary-floor example
+
+The [fictional assistant release](../examples/dapane/sa-aha-floor-synthetic-reference.json)
+and [request](../examples/dapane/sa-aha-floor-synthetic-request.json) use the
+published AHA1.1 and AHA2.3 annual salary amounts and an explicit assumed
+award-equivalent classification. From a checkout, run:
+
+```sh
+microcosting-healthworkforce-units \
+  --release examples/dapane/sa-aha-floor-synthetic-reference.json \
+  --request examples/dapane/sa-aha-floor-synthetic-request.json \
+  --output sa-aha-highest.json
+```
+
+The `highest` result selects the floor once and values an assumed 0.2 annual
+unit at AUD 13,595.80. The dates limit the example fixture, not the agreement's
+legal duration. No actual appointment, entitlement, pay period or on-cost is
+established; the supplied annual quantity is not derived from the exposure window.

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "sa-ahp-aha-2025-agreement",
+      "title": "Allied Health Professionals, Assistants and Psychologists Enterprise Agreement 2025",
+      "uri": "https://www.sahealth.sa.gov.au/wps/wcm/connect/7bf26112-eada-4777-a5b1-cdde7a344c41/Allied%2BHealth%2BProfessionals%2C%2BAssistants%2Band%2BPsychologists%2BEnterprise%2BAgreement%2B2025.pdf?MOD=AJPERES",
+      "edition": "SAET ET-25-02906 approved copy with undertaking",
+      "jurisdiction": "SA",
+      "kind": "approved agreement and undertaking",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "e1111d66d58950d07b2dd85c2622d905b7a442c1533a29af4020e320f872e4de",
+      "retrieved_at": "2026-12-01T14:53:08Z",
+      "effective_from": "2025-08-11",
+      "nominal_expiry": "2029-08-11",
+      "reason": "The covered agency, classification, operational-services equivalence, actual pay period and any later variation require confirmation."
+    },
+    {
+      "source_id": "wa-country-allied-salary-2026",
+      "title": "WA Country Health Service allied health salary and benefits",
+      "uri": "https://www.wacountry.health.wa.gov.au/Our-workforce/Work-with-us/Allied-health-and-health-science-careers/Salaries-and-benefits---Allied-Health-Professionals",
+      "edition": "Employer page updated 14 August 2026, captured 2 December 2026 AEST",
+      "jurisdiction": "WA",
+      "kind": "employer salary page",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "1d03bc00b4f427e4e59a3a35928970dfed50c6b0d8057df07483a615a5e7785e",
+      "retrieved_at": "2026-12-01T14:53:08Z",
+      "reason": "The WACHS page is a narrow reference; the appointment, qualifications, governing agreement, current point and later changes require confirmation."
+    },
+    {
+      "source_id": "wa-country-allied-roles-2026",
+      "title": "WA Country Health Service allied health and health science careers",
+      "uri": "https://www.wacountry.health.wa.gov.au/Our-workforce/Work-with-us/Allied-health-and-health-science-careers",
+      "edition": "Employer page captured 2 December 2026 AEST",
+      "jurisdiction": "WA",
+      "kind": "employer career page",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "c5276a76696ef39e50acb8322255140e17528fcdc351261263de48b21544b3ca",
+      "retrieved_at": "2026-12-01T14:53:08Z",
+      "reason": "The listed disciplines and recruitment pools do not establish individual classification, appointment or salary."
+    }
+  ]
+}
