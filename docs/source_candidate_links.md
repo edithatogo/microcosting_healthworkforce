@@ -56,14 +56,24 @@ descriptions as leads without asserting that the study used either comparator.
 
 ```python
 from pathlib import Path
-from microcosting_healthworkforce.source_fine_scopes import FineScopeInventory, review_fine_scopes
+from microcosting_healthworkforce.source_fine_scopes import (
+    FineScopeInventory,
+    review_fine_scopes,
+)
 from microcosting_healthworkforce.source_gaps import load_scope_review
 from microcosting_healthworkforce.source_registry import SourceRegistry
 
 reviews = Path("conductor/reviews")
-inventory = FineScopeInventory.model_validate_json((reviews / "workforce-victorian-fine-scopes.json").read_text())
-sources = SourceRegistry.model_validate_json((reviews / "workforce-victorian-scope-sources.json").read_text())
-decisions = load_scope_review(reviews / "workforce-source-gap-screening-20261106.csv", reviews / "workforce-costing-scope-20261130.csv")
+inventory = FineScopeInventory.model_validate_json(
+    (reviews / "workforce-victorian-fine-scopes.json").read_text()
+)
+sources = SourceRegistry.model_validate_json(
+    (reviews / "workforce-victorian-scope-sources.json").read_text()
+)
+decisions = load_scope_review(
+    reviews / "workforce-source-gap-screening-20261106.csv",
+    reviews / "workforce-costing-scope-20261130.csv",
+)
 result = review_fine_scopes(decisions, inventory, sources)
 ```
 
