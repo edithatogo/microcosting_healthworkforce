@@ -1,0 +1,61 @@
+{
+  "period": {
+    "starts_at": "2026-06-01T00:00:00Z",
+    "ends_at": "2026-06-02T00:00:00Z",
+    "prior_hours": "9",
+    "history_through": "2026-06-01T11:00:00Z",
+    "history_complete": true
+  },
+  "rules": {
+    "method": "worked_tiered_overtime_ordinary_minimum_v1",
+    "minimum": {
+      "source_id": "synthetic-award-1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01",
+      "reviewed": true,
+      "rule_id": "fictional-minimum",
+      "minimum_hours": "3",
+      "included_components": [
+        "salary"
+      ],
+      "citation": "Fictional minimum and eligibility",
+      "eligibility_confirmed": true
+    },
+    "overtime": {
+      "rule_id": "fictional-tiered-overtime",
+      "tiers": [
+        {
+          "threshold_hours": "9.5",
+          "multiplier": "1.55"
+        },
+        {
+          "threshold_hours": "10.5",
+          "multiplier": "2.05"
+        }
+      ],
+      "source_id": "fictional-overtime",
+      "source_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "citation": "Fictional cumulative tier interpretation",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01",
+      "reviewed": true
+    },
+    "source_id": "synthetic-award-1",
+    "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "reviewed": true,
+    "rule_id": "fictional-interaction",
+    "citation": "Fictional interaction of minimum and overtime"
+  },
+  "activity": {
+    "activity_id": "shift",
+    "resource_id": "opaque-worker",
+    "starts_at": "2026-06-01T11:00:00Z",
+    "ends_at": "2026-06-01T13:00:00Z",
+    "resources": "1",
+    "allocation_id": null
+  },
+  "timezone": "UTC"
+}

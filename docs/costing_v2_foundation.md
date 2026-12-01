@@ -210,6 +210,35 @@ rate as a declared allocation method; their actual timing is not inferred. This
 method does not combine the minimum with overtime, shift penalties, multiple
 engagements or changes across local dates.
 
+## Selected minimum and tiered overtime interaction
+
+`src.rule_interaction.cost_minimum_with_tiered_overtime` composes the existing
+minimum and cumulative overtime methods for one local-day activity, one
+release and a complete supplied pay-period history. The caller explicitly
+provides reviewed, dated authority for the minimum, the tiers and their
+interaction. Only actual worked time enters the overtime tiers; unworked
+minimum top-up is paid at the selected ordinary components and is not added to
+the tier history. The minimum is included once in the rational total. Each
+nested tier result contains that same minimum for audit and must not be summed
+as an independent bill.
+
+The fictional example uses a $50 hourly salary, a three-hour minimum, two hours
+of work and two cumulative tiers. The exact result is `815/4` AUD. Run it with
+an unused output path:
+
+```sh
+microcosting-healthworkforce-v2 \
+  --release examples/dapane/tiered-roster-synthetic-release.json \
+  --minimum-tiered examples/dapane/minimum-tiered-synthetic-request.json \
+  --output /tmp/minimum-tiered.json
+```
+
+The versioned output retains the validated request, exact request-file hash,
+normalized release hash, complete per-tier evidence and exact numerator and
+denominator. This selected method does not infer eligibility, an actual award
+interpretation, multiple engagements, assignment changes, recall, premium
+stacking or a rounding policy.
+
 Flat-rate, condition snapshot and condition-activity results expose
 `exact_total_numerator` and `exact_total_denominator`: an unrounded rational
 total calculated from the supplied conditions and quantities. Condition and

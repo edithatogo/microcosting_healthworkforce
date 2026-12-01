@@ -14,11 +14,16 @@ from microcosting_healthworkforce.minimum_engagement import (
     MinimumEngagementRule,
     cost_minimum_engagement,
 )
+from microcosting_healthworkforce.numeric import fraction_to_decimal
 from microcosting_healthworkforce.roster_costing import (
     OvertimeRule,
     PayPeriod,
     RosterCostResult,
     cost_overtime_period,
+)
+from microcosting_healthworkforce.tiered_overtime import (
+    TieredOvertimeRule,
+    incremental_tier_rules,
 )
 lazy from microcosting_healthworkforce.conditions import ConditionRelease
 lazy from microcosting_healthworkforce.costing import Activity
@@ -50,6 +55,19 @@ class InteractionResult(BaseModel):
     overtime_citation: str
 
 
+def _validate_interaction_authority(
+    *,
+    reviewed: bool,
+    citation: str,
+    effective_from: date,
+    effective_to: date,
+) -> None:
+    """Require independently reviewed, bounded interaction authority."""
+    if not reviewed or not citation.strip() or effective_to <= effective_from:
+        msg = "Interaction requires review, citation and effective dates"
+        raise ValueError(msg)
+
+
 class InteractionRules(BaseModel):
     """Require the caller to select a supported, reviewed interaction."""
 
@@ -68,14 +86,62 @@ class InteractionRules(BaseModel):
     @model_validator(mode="after")
     def validate_interaction(self) -> Self:
         """Require an independently reviewed, bounded interaction assertion."""
-        if (
-            not self.reviewed
-            or not self.citation.strip()
-            or self.effective_to <= self.effective_from
-        ):
-            msg = "Interaction requires review, citation and effective dates"
-            raise ValueError(msg)
+        _validate_interaction_authority(
+            reviewed=self.reviewed,
+            citation=self.citation,
+            effective_from=self.effective_from,
+            effective_to=self.effective_to,
+        )
         return self
+
+
+class TieredInteractionRules(BaseModel):
+    """Explicitly select worked-time tier premiums and an ordinary minimum."""
+
+    model_config = ConfigDict(strict=True, extra="forbid", frozen=True)
+    method: Literal["worked_tiered_overtime_ordinary_minimum_v1"]
+    minimum: MinimumEngagementRule
+    overtime: TieredOvertimeRule
+    rule_id: str = Field(min_length=1)
+    source_id: str = Field(min_length=1)
+    source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    citation: str = Field(min_length=1)
+    effective_from: date
+    effective_to: date
+    reviewed: bool
+
+    @model_validator(mode="after")
+    def validate_interaction(self) -> Self:
+        """Apply the same authority checks as the original interaction."""
+        _validate_interaction_authority(
+            reviewed=self.reviewed,
+            citation=self.citation,
+            effective_from=self.effective_from,
+            effective_to=self.effective_to,
+        )
+        return self
+
+
+class TieredInteractionTier(BaseModel):
+    """One additive tier and its complete independently checked result."""
+
+    model_config = ConfigDict(strict=True, extra="forbid", frozen=True)
+    threshold_hours: Decimal
+    total_multiplier: Decimal
+    incremental_multiplier: Decimal
+    result: InteractionResult
+
+
+class TieredInteractionResult(BaseModel):
+    """Retain each tier's evidence and count the minimum only once."""
+
+    model_config = ConfigDict(strict=True, extra="forbid", frozen=True)
+    method: Literal["worked_tiered_overtime_ordinary_minimum_v1"]
+    minimum_result: MinimumEngagementResult
+    tiers: tuple[TieredInteractionTier, ...]
+    total: Decimal
+    exact_total_numerator: int
+    exact_total_denominator: int = Field(gt=0)
 
 
 def cost_minimum_with_overtime(
@@ -143,4 +209,65 @@ def cost_minimum_with_overtime(
         overtime_source_id=overtime.source_id,
         overtime_source_sha256=overtime.source_sha256,
         overtime_citation=overtime.citation,
+    )
+
+
+def cost_minimum_with_tiered_overtime(
+    release: ConditionRelease,
+    period: PayPeriod,
+    rules: TieredInteractionRules,
+    activity: Activity,
+    local_timezone: str,
+) -> TieredInteractionResult:
+    """Apply reviewed tier premiums to worked time, counting the minimum once.
+
+    The caller must substantiate this interaction, the eligible worked history
+    and the selected minimum. Guaranteed unworked hours do not enter the tier
+    history or earn overtime. No other interaction or rounding is inferred.
+    """
+    rules = TieredInteractionRules.model_validate(rules.model_dump())
+    tiers: list[TieredInteractionTier] = []
+    minimum: MinimumEngagementResult | None = None
+    premiums = Fraction(0)
+    for tier, incremental, overtime in incremental_tier_rules(rules.overtime):
+        single = InteractionRules.model_validate(
+            {
+                **rules.model_dump(exclude={"method", "overtime"}),
+                "method": "worked_overtime_ordinary_minimum_v1",
+                "overtime": overtime,
+            },
+        )
+        result = cost_minimum_with_overtime(
+            release,
+            period,
+            single,
+            activity,
+            local_timezone,
+        )
+        if minimum is None:
+            minimum = result.minimum_result
+        premiums += Fraction(
+            result.overtime_result.exact_premium_numerator,
+            result.overtime_result.exact_premium_denominator,
+        )
+        tiers.append(
+            TieredInteractionTier(
+                threshold_hours=tier.threshold_hours,
+                total_multiplier=tier.multiplier,
+                incremental_multiplier=incremental,
+                result=result,
+            ),
+        )
+    if minimum is None:
+        msg = "At least one overtime tier is required"
+        raise ValueError(msg)
+    exact = Fraction(minimum.exact_total_numerator, minimum.exact_total_denominator)
+    exact += premiums
+    return TieredInteractionResult(
+        method=rules.method,
+        minimum_result=minimum,
+        tiers=tuple(tiers),
+        total=fraction_to_decimal(exact),
+        exact_total_numerator=exact.numerator,
+        exact_total_denominator=exact.denominator,
     )
