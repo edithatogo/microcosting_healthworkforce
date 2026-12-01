@@ -96,15 +96,17 @@ def test_standalone_unit_heading_is_not_a_jurisdiction(tmp_path: Path) -> None:
 
 
 def test_medicare_measure_labels_have_no_quantity_unit(tmp_path: Path) -> None:
-    """Preserve a measure label separately from the adjacent count."""
-    cells = miniature(
-        tmp_path,
-        "WS03-R02-total_cards",
-        {"A18": "Synthetic measure", "B18": 3},
-    )
-    assert_that(cells["A18"].role == "label")
-    assert_that(cells["A18"].unit is None)
-    assert_that(cells["B18"].unit is not None)
+    """Index measure identities separately from their adjacent quantities."""
+    for table, row, unit in (
+        ("WS03-R02-total_cards", 18, "card_count"),
+        ("WS03-R02-persons", 19, "person_count"),
+        ("WS03-R02-persons_per_card", 22, "persons/card"),
+    ):
+        label, value = f"A{row}", f"B{row}"
+        cells = miniature(tmp_path, table, {label: "Synthetic measure", value: 3})
+        assert_that(cells[label].role == "identity")
+        assert_that(cells[label].unit is None)
+        assert_that(cells[value].unit == unit)
 
 
 def test_dsa_reported_year_remains_a_historical_label(tmp_path: Path) -> None:

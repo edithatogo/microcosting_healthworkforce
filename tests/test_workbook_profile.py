@@ -223,7 +223,7 @@ def test_candidate_identity_index_keeps_unresolved_sections_explicit() -> None:
                 key = ("Lab technician", "VIC", "Leave Loading (%)\t\t")
                 assert_that(key in rows)
                 assert_that(rows[key].identity_cells[-1].source.value == key[-1])
-    expected_sections, expected_rows, expected_no_identity = 123, 2362, 148
+    expected_sections, expected_rows, expected_no_identity = 126, 2367, 145
     assert_that(indexed_sections == expected_sections)
     assert_that(indexed_rows == expected_rows)
     assert_that(no_identity == expected_no_identity)
