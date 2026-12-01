@@ -529,6 +529,20 @@ without declared identity columns are outside the selected set. The caller
 must review each relationship and its meaning; structural alignment is not
 source-backed pricing or scientific acceptance.
 
+### Historical Year 0–4 projection comparison — 1 December 2026
+
+The [address-level projection audit](../../../docs/workbook_candidate_profile.md#compare-the-historical-projection-cache)
+binds the delivered workbook and the first retained cached edition. All 3,029
+raw cells and selected-sheet defined names match; the delivered edition has
+no caches for the 750 selected output formulas. Reusing the declared midpoint
+formula with the lower and upper salary inputs and the existing projection,
+307 outputs equal the older cached values exactly and 443 agree within
+relative and absolute tolerance `1e-9`. The largest absolute difference is
+approximately `2.33e-10`. The historical salary midpoint remains a cached
+formula input. This is a comparison with an earlier saved edition, not a
+recalculation of the delivered workbook, an ALL or weighted-row check, or
+acceptance of source applicability and scientific assumptions.
+
 - [~] Task: Verify the semantic mapping and unit tests.
   - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
     component dollars/shares, Medicare data/method notes and assumptions.
