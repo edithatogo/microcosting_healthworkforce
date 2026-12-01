@@ -477,6 +477,23 @@ RX4–RZ7; author intent, employer and actual applicability remain unresolved.
   - [ ] Review exact affected tests and inspect sample accepted/rejected records;
     record full-gate evidence at the coherent source-code milestone.
 
+### Cross-batch source reconciliation — 1 December 2026
+
+The six explicitly selected fine-scope batches contain 21 declared targets and
+27 links to 13 broad screening cells. Their combined registries retain 19 source
+IDs, including 12 distinct held-byte fingerprints and seven referenced-only
+records. Every declared target still has at least one unknown dimension; the
+linked broad cells remain excluded from default costing. These counts are not a
+census, acquisition count, accepted eligibility or evidence that the 13 cells
+are fully expanded. The two historical Victorian source inputs remain unresolved.
+
+`review_fine_scope_batches` reconciles shared identities and links, records batch
+provenance, rejects conflicting records and exposes source supersession chains.
+Held records with identical hashes remain distinct scoped source IDs. The focused
+portfolio tests exercise the six recorded batches and synthetic shared, conflicting
+and superseding sources. The complete instrument-chain review across all 576
+screening cells and final phase gate remain open.
+
 ### Historical reference reconciliation — 30 November 2026
 
 The frozen inventory reproduced all 69 document tokens and their 57 exact

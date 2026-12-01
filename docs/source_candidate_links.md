@@ -110,6 +110,42 @@ qld_inventory = FineScopeInventory.model_validate_json(
 qld_result = review_fine_scopes(decisions, qld_inventory, qld_sources)
 ```
 
+### Reconcile selected review batches
+
+`review_fine_scope_batches` combines explicitly supplied inventories and source
+registries. It validates each batch, counts an identical target or source ID
+once, retains the batches where it appeared, and rejects conflicting or
+case-ambiguous identities. It preserves different source IDs even when their
+held bytes have the same SHA-256. A fingerprint group identifies identical
+bytes; it is not a count of acquisitions, instruments or applicable workers.
+
+Using the inventories and registries from the examples above:
+
+```python
+from microcosting_healthworkforce.source_fine_scopes import review_fine_scope_batches
+from microcosting_healthworkforce.source_gaps import GapTarget
+
+portfolio = review_fine_scope_batches(
+    decisions,
+    {
+        "victorian-study": (inventory, sources),
+        "qld-hpdo": (qld_inventory, qld_sources),
+    },
+)
+targets = portfolio.targets_for(GapTarget("QLD", "pharmacy", "public"))
+related_ids = portfolio.related_source_chain(targets[0].scope_id)
+source_batches = portfolio.source_batches
+held_fingerprints = portfolio.held_fingerprints
+```
+
+The source chain includes directly related records and their recorded
+supersession ancestors. Inspect `portfolio.sources` for individual records and
+edges. A related source, even one verified for a different scope, does not
+establish the target's eligibility. A known broad cell may have no declared
+finer targets; a linked cell may still contain unexamined roles. The complete
+six-batch input used for the present reconciliation is exercised in
+`tests/test_source_portfolio.py`.
+
 ## Queensland nursing vehicle costs
 
 For excess private-vehicle travel, use EB12 clause 22 to establish the
