@@ -15,7 +15,7 @@
         "uri": "https://awards.fairwork.gov.au/MA000007.html",
         "edition": "Captured 1 December 2026; clause 17.1, HEW 5.1 other staff",
         "jurisdiction": "NSW",
-        "kind": "published_wage_reference",
+        "kind": "synthetic",
         "holding": "held",
         "authority": "primary",
         "applicability": "verified",
@@ -33,7 +33,7 @@
           "HEW 5.1 other staff"
         ],
         "supersedes": [],
-        "reason": "Published table verified for this fictional scenario; actual employer coverage, staff category, classification and pay period are assumed, not established."
+        "reason": "Synthetic scenario uses the cited published table; employer coverage, staff category, classification and actual pay period are assumed, not verified."
       }
     ]
   },

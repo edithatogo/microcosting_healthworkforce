@@ -60,6 +60,7 @@ def _quantity(quote_id: str, unit: str, amount: str) -> QuoteQuantity:
 def test_nursing_reference_keeps_weekly_and_hourly_prices_separate() -> None:
     """Published columns are separate amounts and the example has a bounded date."""
     release = _reference()
+    assert_that(release.sources.records[0].kind == "synthetic")
     weekly, hourly = release.quotes
     assert_that((weekly.unit, str(weekly.amount)) == ("week", "1219.50"))
     assert_that((hourly.unit, str(hourly.amount)) == ("hour", "32.09"))
@@ -96,6 +97,10 @@ def test_nursing_reference_replays_through_installed_dapane() -> None:
         price_year=2026,
     )
     artifact = export_dapane_quotes(release, (binding,))
+    exported = cast("list[JsonObject]", artifact["quotes"])
+    source = cast("JsonObject", exported[0]["source"])
+    assert_that(source["evidence"] == "synthetic")
+    assert_that(source["validation"] == "unvalidated")
     static = evaluate_dapane(
         json.dumps(artifact, allow_nan=False),
         (quantity,),

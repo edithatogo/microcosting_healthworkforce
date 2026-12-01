@@ -90,6 +90,14 @@ other employment costs. Their `verified` and `accepted` fields apply only to
 the fictional scope. Actual employer coverage, classification, pay period and
 any overriding instrument require separate review.
 
+The hypothetical award releases retain the actual published source URLs and
+fingerprints, but mark the selected scenario as `synthetic`. Dapane exports
+therefore report synthetic evidence and unvalidated status for the scenario.
+The quote model's required `verified` field applies only to that constructed
+scope; it does not verify a real appointment. This change alters release and
+artifact hashes. Preserve earlier outputs for historical replay and re-export
+with a new pin when using the revised examples.
+
 Two additional hypothetical NSW releases use the same assumed 30 November
 pay-period start and 1 December knowledge date:
 

@@ -753,8 +753,17 @@ gain their first reference. The register now has 284 of 576 targets with a
 narrow reference and 292 without one. No broad default price is accepted.
 Two hypothetical releases keep the hourly categories separate. For a
 45-minute ordinary activity, Workforce and Dapane agree on exact totals of
-AUD 5253/200 and AUD 10161/400. Fifteen focused cases passed on Python 3.15.2.
+AUD 5253/200 and AUD 10161/400. Eighteen focused cases passed on Python 3.15.2.
 The examples do not establish an actual appointment or fully loaded cost.
+
+Review identified that earlier hypothetical national-award examples exported
+the real published source as source-verified even though the employer and pay
+period were assumed. All eight hypothetical examples now mark the selected
+scenario synthetic, so Dapane exports it as synthetic and unvalidated while
+retaining the actual award URL and source fingerprint. The quote model's
+required verified applicability applies only to the constructed scenario.
+Earlier artifacts retain their original hashes; revised examples require
+re-export and a new pin.
 
 ## Source identity validation — 1 December 2026
 
