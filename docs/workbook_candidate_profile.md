@@ -114,6 +114,40 @@ the literal index above, 125 sections and 2,692 rows can be indexed. This covers
 the currently declared identity-bearing sections, not every workbook semantic
 or source-backed costing requirement.
 
+## Link a selected output section to row identities
+
+Some output sections have no identity columns because their labels are in an
+adjacent section on the same worksheet. After reviewing the relationship,
+select both sections explicitly:
+
+```python
+from microcosting_healthworkforce.workbook_tables import link_table_rows
+
+linked = link_table_rows(
+    review.extraction,
+    catalog,
+    "WS01-R01-inputs",
+    "WS01-R01-year0",
+)
+row = linked[("VIC", "Lab technician", "LT")]
+```
+
+`row.identity` retains the indexed identity cells and their sources;
+`row.value_cells` retains the separate output section's original cells, units,
+formulas, errors and cache state. An identity row with no populated output cells
+has an empty tuple, not an invented zero. The returned mapping is read-only.
+The function checks the workbook fingerprint, selected section cells, matching
+worksheet, disjoint columns, row ranges and header rows. It rejects an output
+row without a matching identity and supports direct-reference identity labels.
+
+For the pinned workbook, 137 explicitly selected Year 0–4, DSA and archived
+output sections link to 955 identity rows and retain 6,555 populated output
+cells, including 4,425 formulas with absent caches. Eleven other sections
+without declared identity columns are outside that selected set. A shared row
+number does not itself prove that two sections have the same meaning: the caller
+must review the pairing. These links do not calculate formulas, resolve missing
+caches or establish accepted prices or scientific validity.
+
 ## Read component records
 
 The mapped `Components $ and %` worksheet can also be read by its original
