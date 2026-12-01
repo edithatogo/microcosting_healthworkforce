@@ -32,6 +32,34 @@ The historical worksheet and `project_workbook_costs` cover Year 0 through
 Year 4. The default compatibility runner uses `project_costs` and includes
 Year 5. Each calculation keeps its existing indexation method.
 
+## Index a candidate section by its declared identities
+
+For a section with explicit literal identity columns, use the shared row index:
+
+```python
+from microcosting_healthworkforce.workbook_tables import index_table_rows
+
+section = next(
+    table for table in review.extraction.tables
+    if table.definition.table_id == "WS01-R01-inputs"
+)
+rows = index_table_rows(section)
+row = rows[("VIC", "Lab technician", "LT")]
+```
+
+Key order follows the section's declared identity columns. Each read-only row
+retains its source row number, identity cells and all populated cells, including
+formula text, missing formula caches and Excel errors in non-identity fields.
+A blank cell is absent from the populated-cell tuple; it is not converted to
+zero. Keep the section definition and `review.extraction.workbook_sha256`
+alongside the index for its sheet and workbook identity.
+
+The index rejects missing, padded, duplicate or non-literal identity labels;
+it does not evaluate formulas to make keys. For this pinned workbook, 105
+candidate sections (647 rows) meet that rule. Fifteen identity-bearing sections
+need separate review, and 147 sections declare no identity columns. These
+counts do not establish complete semantic or source-backed acceptance.
+
 ## Read component records
 
 The mapped `Components $ and %` worksheet can also be read by its original

@@ -3,11 +3,14 @@
 
 from dataclasses import dataclass
 from decimal import Decimal
+from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 from openpyxl.utils.cell import column_index_from_string, range_boundaries
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from microcosting_healthworkforce.workbook_catalog import (
         CellRecord,
         WorkbookCatalog,
@@ -58,6 +61,15 @@ class ExtractedTable:
     """An identified table retaining every assigned original cell."""
 
     definition: TableDefinition
+    cells: tuple[TableCell, ...]
+
+
+@dataclass(frozen=True)
+class IndexedTableRow:
+    """A source row with its identity cells and all populated cells intact."""
+
+    row: int
+    identity_cells: tuple[TableCell, ...]
     cells: tuple[TableCell, ...]
 
 
@@ -145,6 +157,61 @@ def extract_tables(
         unassigned,
         tuple(sheet.name for sheet in catalog.sheets if not sheet.cells),
     )
+
+
+def _literal_identity(cell: TableCell | None, table_id: str, row: int) -> str:
+    if cell is not None and cell.source.excel_type == "s":
+        value = cell.source.value
+        if isinstance(value, str) and value and value == value.strip():
+            return value
+    msg = f"Invalid table row identity: {table_id} row {row}"
+    raise ValueError(msg)
+
+
+def index_table_rows(
+    table: ExtractedTable,
+) -> Mapping[tuple[str, ...], IndexedTableRow]:
+    """Index explicit literal identity labels while preserving original cells."""
+    identity_columns = tuple(
+        column_index_from_string(column.column)
+        for column in table.definition.columns
+        if column.role == "identity"
+    )
+    if not identity_columns or len(set(identity_columns)) != len(identity_columns):
+        msg = f"Table requires distinct identity columns: {table.definition.table_id}"
+        raise ValueError(msg)
+    rows: dict[int, dict[int, TableCell]] = {}
+    for cell in table.cells:
+        if cell.table_id != table.definition.table_id:
+            msg = f"Table cell provenance does not match: {cell.coordinate}"
+            raise ValueError(msg)
+        if cell.source.row in table.definition.header_rows:
+            continue
+        row = rows.setdefault(cell.source.row, {})
+        if cell.source.column in row:
+            msg = f"Duplicate table cell: {table.definition.table_id} {cell.coordinate}"
+            raise ValueError(msg)
+        row[cell.source.column] = cell
+    result: dict[tuple[str, ...], IndexedTableRow] = {}
+    seen: set[tuple[str, ...]] = set()
+    for row_number, cells in rows.items():
+        identity = tuple(
+            _literal_identity(cells.get(column), table.definition.table_id, row_number)
+            for column in identity_columns
+        )
+        folded = tuple(value.casefold() for value in identity)
+        if folded in seen:
+            msg = (
+                f"Duplicate table row identity: {table.definition.table_id} {identity}"
+            )
+            raise ValueError(msg)
+        seen.add(folded)
+        result[identity] = IndexedTableRow(
+            row_number,
+            tuple(cells[column] for column in identity_columns),
+            tuple(cells.values()),
+        )
+    return MappingProxyType(result)
 
 
 def extract_vehicle_opening_amounts(
