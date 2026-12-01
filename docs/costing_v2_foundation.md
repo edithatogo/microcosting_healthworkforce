@@ -160,6 +160,24 @@ the original worker only; any productive output from replacement cover is not
 included. It does not infer leave uptake, cash savings, overlap between absences,
 or the cost or productivity of cover.
 
+The conditions CLI also accepts `--capacity-receipt` with the same request
+file used by `--capacity`. Its versioned JSON receipt retains the calculated
+result, parsed scenario, resolved condition release, the SHA-256 of the exact
+request bytes and the canonical release fingerprint. Any accepted workbook
+origins are included in the resolved release before fingerprinting. The
+original `--capacity` output remains available unchanged. The receipt contains
+the supplied release and assumptions, so keep it with the inputs under their
+existing privacy rules. A fingerprint identifies content; it does not prove
+the source is authentic, the assumptions are appropriate or the result is an
+accepted payroll entitlement.
+
+```sh
+python -m microcosting_healthworkforce.conditions_cli \
+  --release /private/path/release.json \
+  --capacity-receipt /private/path/capacity.json \
+  --output /private/path/capacity-receipt.json
+```
+
 `src.tiered_overtime.cost_tiered_overtime` extends the same explicit-period
 method to strictly increasing cumulative thresholds with nondecreasing total
 salary multipliers. It counts base cost once and reports each incremental
