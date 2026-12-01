@@ -898,6 +898,15 @@ requirements. [Hourly availability method](../../../docs/costing_v2_foundation.m
 
 ## Phase 4: Static snapshot and quantity-based microcosting
 
+Opt-in snapshot and activity receipts bind the existing results to the exact
+request bytes and canonical resolved-release fingerprint. The complete resolved
+release, including separately supplied workbook origins, is retained along with
+the parsed request. An activity receipt also records the supplied timezone;
+that timezone is separate from the request-file hash. The original output modes
+remain byte-identical for the verified synthetic examples. Thirteen focused
+receipt, existing CLI and capacity cases passed on Python 3.15.2. These receipts
+do not establish source authenticity, applicability or a worker's entitlement.
+
 The optional capacity receipt binds the existing calculation to the exact
 request bytes and the canonical resolved condition-release fingerprint. It
 includes the parsed scenario, complete resolved release and unchanged result,

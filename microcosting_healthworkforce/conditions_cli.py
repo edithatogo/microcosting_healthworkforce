@@ -38,7 +38,9 @@ from microcosting_healthworkforce.capacity_costing import (
 )
 from microcosting_healthworkforce.condition_history import release_sha256
 from microcosting_healthworkforce.conditions import (
+    ConditionCostResult,
     ConditionRelease,
+    ConditionSnapshotResult,
     SnapshotQuantity,
     WorkbookConditionOrigin,
     cost_condition_activity,
@@ -115,6 +117,33 @@ class SnapshotRequest(SnapshotQuantity):
     """Explicit nominal paid hours and valuation date for a snapshot."""
 
     as_of: date
+
+
+@dataclass(frozen=True)
+class _SingleReleaseReceipt:
+    """Bind a calculation to the submitted bytes and the resolved release."""
+
+    schema_version: Literal[1]
+    request_sha256: str
+    release_sha256: str
+    release: ConditionRelease
+
+
+@dataclass(frozen=True)
+class SnapshotReceipt(_SingleReleaseReceipt):
+    """Retain the inputs and result of an existing static snapshot."""
+
+    request: SnapshotRequest
+    result: ConditionSnapshotResult
+
+
+@dataclass(frozen=True)
+class ActivityReceipt(_SingleReleaseReceipt):
+    """Retain the inputs, timezone and result of an existing dated activity."""
+
+    request: Activity
+    timezone: str
+    result: ConditionCostResult
 
 
 class CapacityRequest(CapacityScenarioInputs):
@@ -252,9 +281,11 @@ def _parser() -> argparse.ArgumentParser:
     sources.add_argument("--timeline", type=Path)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--activity", type=Path)
+    inputs.add_argument("--activity-receipt", type=Path)
     inputs.add_argument("--roster", type=Path)
     inputs.add_argument("--minimum-tiered", type=Path)
     inputs.add_argument("--snapshot", type=Path)
+    inputs.add_argument("--snapshot-receipt", type=Path)
     inputs.add_argument("--capacity", type=Path)
     inputs.add_argument("--capacity-receipt", type=Path)
     inputs.add_argument("--assignment-request", type=Path)
@@ -319,10 +350,54 @@ def _validate_single_release_options(
         or args.assignment_tiered_overtime is not None
     ):
         parser.error("Assignment requests require --timeline")
-    if args.activity is not None and args.timezone is None:
-        parser.error("--activity requires --timezone")
-    if args.activity is None and args.timezone is not None:
-        parser.error("--timezone applies only to --activity")
+    activity_selected = args.activity is not None or args.activity_receipt is not None
+    if activity_selected and args.timezone is None:
+        parser.error("Activity input requires --timezone")
+    if not activity_selected and args.timezone is not None:
+        parser.error("--timezone applies only to activity input")
+
+
+def _snapshot_output(release: ConditionRelease, path: Path, *, receipt: bool) -> str:
+    """Serialize the existing snapshot, optionally with its resolved inputs."""
+    request_bytes = path.read_bytes()
+    request = SnapshotRequest.model_validate_json(request_bytes)
+    result = cost_condition_snapshot(release, request.as_of, request.hours)
+    if not receipt:
+        return result.model_dump_json()
+    recorded = SnapshotReceipt(
+        1,
+        sha256(request_bytes).hexdigest(),
+        release_sha256(release),
+        release,
+        request,
+        result,
+    )
+    return TypeAdapter(SnapshotReceipt).dump_json(recorded).decode()
+
+
+def _activity_output(
+    release: ConditionRelease,
+    path: Path,
+    timezone: str,
+    *,
+    receipt: bool,
+) -> str:
+    """Serialize the existing activity, optionally with its resolved inputs."""
+    request_bytes = path.read_bytes()
+    request = Activity.model_validate_json(request_bytes)
+    result = cost_condition_activity(release, request, timezone)
+    if not receipt:
+        return result.model_dump_json()
+    recorded = ActivityReceipt(
+        1,
+        sha256(request_bytes).hexdigest(),
+        release_sha256(release),
+        release,
+        request,
+        timezone,
+        result,
+    )
+    return TypeAdapter(ActivityReceipt).dump_json(recorded).decode()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -404,20 +479,23 @@ def main(argv: list[str] | None = None) -> int:
             encoded = TypeAdapter(CapacityReceipt).dump_json(receipt).decode()
         else:
             encoded = result.model_dump_json()
-    elif args.snapshot is not None:
-        request = SnapshotRequest.model_validate_json(args.snapshot.read_bytes())
-        encoded = cost_condition_snapshot(
+    elif args.snapshot is not None or args.snapshot_receipt is not None:
+        path = args.snapshot if args.snapshot is not None else args.snapshot_receipt
+        encoded = _snapshot_output(
             release,
-            request.as_of,
-            request.hours,
-        ).model_dump_json()
-    elif args.activity is not None and args.timezone is not None:
-        activity = Activity.model_validate_json(args.activity.read_bytes())
-        encoded = cost_condition_activity(
+            path,
+            receipt=args.snapshot_receipt is not None,
+        )
+    elif (args.activity is not None or args.activity_receipt is not None) and (
+        args.timezone is not None
+    ):
+        path = args.activity if args.activity is not None else args.activity_receipt
+        encoded = _activity_output(
             release,
-            activity,
+            path,
             args.timezone,
-        ).model_dump_json()
+            receipt=args.activity_receipt is not None,
+        )
     else:
         parser.error(
             "An activity and timezone, a snapshot or a capacity request is required",
