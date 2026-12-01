@@ -108,6 +108,16 @@ proof of coverage throughout a real employment period. Employer, award,
 classification, pay period, agency order and additional costs remain
 case-specific.
 
+Two more hypothetical releases use the [Higher Education General Staff
+Award](https://awards.fairwork.gov.au/MA000007.html) HEW 5.1 annual minimum of
+AUD 66,928.49, with the published hourly price selected by staff category:
+[PACCT staff](../examples/dapane/ma000007-pacct-reference.json) use AUD 35.02
+and [other staff](../examples/dapane/ma000007-other-reference.json) use
+AUD 33.87. The award's hourly columns use 36.75 and 38 weekly hours
+respectively. These are alternatives for a reviewed classification, not
+amounts to combine. The employer is hypothetical, and the same date, source,
+eligibility and additional-cost limitations apply.
+
 ## Historical salary references
 
 The installed exporter reads the frozen GHA salary snapshot, checks its

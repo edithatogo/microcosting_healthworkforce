@@ -20,7 +20,7 @@ from tests.checks import assert_that
 from tests.test_source_registry import source
 
 SCREENED_TARGETS = 576
-SCOPED_REFERENCES = 238
+SCOPED_REFERENCES = 284
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:
@@ -245,18 +245,36 @@ def test_costing_scope_matches_every_published_screening_target() -> None:
                 in academic.scoped_reference,
             )
             assert_that(academic.default_costing == "excluded")
+            for family in (
+                "research_academic",
+                "technical_assistant",
+                "administrative_managerial",
+            ):
+                staff = decisions[GapTarget(jurisdiction, family, sector)]
+                assert_that("MA000007" in staff.source_route)
+                assert_that(
+                    staff.scoped_reference is not None
+                    and "MA000007 HEW 5.1 general-staff minimum references"
+                    in staff.scoped_reference,
+                )
+                assert_that(staff.default_costing == "excluded")
     research = decisions[GapTarget("VIC", "research_academic", "research_academic")]
     assert_that(
         research.scoped_reference
         == (
             "MCRI 2022 research-role advertisements; "
-            "MA000006 Level A step 6 academic minimum references"
+            "MA000006 Level A step 6 academic minimum references; "
+            "MA000007 HEW 5.1 general-staff minimum references"
         ),
     )
     assert_that(research.exclusion_reason == "research_appointment")
     technician = decisions[GapTarget("VIC", "technical_assistant", "not_for_profit")]
     assert_that(
-        technician.scoped_reference == "VCGS 2022 laboratory-technician advertisement",
+        technician.scoped_reference
+        == (
+            "VCGS 2022 laboratory-technician advertisement; "
+            "MA000007 HEW 5.1 general-staff minimum references"
+        ),
     )
     assert_that(technician.exclusion_reason == "nonprofit_instrument")
     act_references = {

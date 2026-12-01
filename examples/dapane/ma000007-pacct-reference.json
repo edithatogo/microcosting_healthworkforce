@@ -1,0 +1,68 @@
+{
+  "release_id": "ma000007-pacct-hypothetical-pay-period-20261130",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-01",
+  "jurisdiction": "NSW",
+  "employer": "Hypothetical higher-education employer assumed covered by MA000007",
+  "classification": "HEW 5.1 pacct staff",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "ma000007-captured-20261201",
+        "title": "Higher Education Industry—General Staff—Award 2020",
+        "uri": "https://awards.fairwork.gov.au/MA000007.html",
+        "edition": "Captured 1 December 2026; clause 17.1, HEW 5.1 pacct staff",
+        "jurisdiction": "NSW",
+        "kind": "published_wage_reference",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "84060de9f839df44e470bd08db81c3c539389aa836b8c3a379ab210b5ff17d86",
+        "retrieved_at": "2026-12-01T13:31:13+10:00",
+        "published_on": null,
+        "effective_from": "2026-07-01",
+        "effective_to": null,
+        "verified_through": "2026-12-02",
+        "nominal_expiry": null,
+        "employers": [
+          "Hypothetical higher-education employer assumed covered by MA000007"
+        ],
+        "classifications": [
+          "HEW 5.1 pacct staff"
+        ],
+        "supersedes": [],
+        "reason": "Published table verified for this fictional scenario; actual employer coverage, staff category, classification and pay period are assumed, not established."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "ma000007-pacct-year-20261130",
+      "component": "base_salary",
+      "unit": "year",
+      "amount": "66928.49",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "ma000007-captured-20261201",
+      "source_sha256": "84060de9f839df44e470bd08db81c3c539389aa836b8c3a379ab210b5ff17d86",
+      "citation": "Clause 17.1, HEW 5.1 pacct staff; separately published minimum year column. The synthetic valuation date is the assumed pay-period start.",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "ma000007-pacct-hour-20261130",
+      "component": "base_salary",
+      "unit": "hour",
+      "amount": "35.02",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "ma000007-captured-20261201",
+      "source_sha256": "84060de9f839df44e470bd08db81c3c539389aa836b8c3a379ab210b5ff17d86",
+      "citation": "Clause 17.1, HEW 5.1 pacct staff; separately published minimum hour column. The synthetic valuation date is the assumed pay-period start.",
+      "status": "accepted"
+    }
+  ]
+}

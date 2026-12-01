@@ -723,8 +723,8 @@ SHA-256 `b7ee62dba68cd5a8d0715dc6f83373cf92c78eadfee20c9a09670e44d2a5a5fd`
 for MA000031 and `d123e035d1bbbdbc4b50cde489b8703c802341faa3d3a56801df78b8233a9aca`
 for MA000006. Fifty-six conditional register links reuse those two references;
 55 targets gain their first scoped reference, while the prior Victorian MCRI
-reference is preserved. The register now has 238 of 576 targets with a
-scoped reference and 338 without one. Actual employer, instrument,
+reference is preserved. At that checkpoint the register had 238 of 576 targets
+with a scoped reference and 338 without one. Actual employer, instrument,
 classification, pay period and on-hire order remain unverified, and every
 broad default remains excluded.
 
@@ -735,6 +735,26 @@ The academic annual price remains a separate valuation unit; a fractional
 annual quantity does not establish a real employment interval. Eleven focused
 register and example cases passed on Python 3.15.2. These examples assume
 coverage and do not establish an individual entitlement or fully loaded cost.
+
+### Higher-education general-staff reference — 1 December 2026
+
+The [Higher Education General Staff Award](https://awards.fairwork.gov.au/MA000007.html)
+clause 17.1 lists HEW 5.1 at AUD 66,928.49 per year, AUD 35.02 per hour for
+PACCT staff and AUD 33.87 per hour for other staff. Its hourly columns use
+36.75 and 38 weekly hours respectively. The selected variation applies from
+the first full pay period starting on or after 1 July 2026. Clauses 4.1–4.5
+and Schedule A limit coverage and require classification and staff-category
+review.
+
+The complete official HTML capture retained privately has SHA-256
+`84060de9f839df44e470bd08db81c3c539389aa836b8c3a379ab210b5ff17d86`.
+Ninety-six conditional register links reuse this one reference; 46 targets
+gain their first reference. The register now has 284 of 576 targets with a
+narrow reference and 292 without one. No broad default price is accepted.
+Two hypothetical releases keep the hourly categories separate. For a
+45-minute ordinary activity, Workforce and Dapane agree on exact totals of
+AUD 5253/200 and AUD 10161/400. Fifteen focused cases passed on Python 3.15.2.
+The examples do not establish an actual appointment or fully loaded cost.
 
 ## Source identity validation — 1 December 2026
 

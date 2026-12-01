@@ -62,6 +62,20 @@ _CASES = (
         Fraction(61074),
         Fraction(3081, 100),
     ),
+    (
+        "ma000007-pacct-reference.json",
+        ("year", "66928.49"),
+        "35.02",
+        Fraction(20078547, 400),
+        Fraction(5253, 200),
+    ),
+    (
+        "ma000007-other-reference.json",
+        ("year", "66928.49"),
+        "33.87",
+        Fraction(20078547, 400),
+        Fraction(10161, 400),
+    ),
 )
 _DAPANE_CASES = tuple((case[0], case[4]) for case in _CASES)
 
