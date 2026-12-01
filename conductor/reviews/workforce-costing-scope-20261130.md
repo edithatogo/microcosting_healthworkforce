@@ -14,10 +14,10 @@ such scopes. Review these scopes individually.
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 24 | Identify the appointing university, hospital or institute and the staff stream. |
-| Agency and on-hire | 96 | 32 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
+| Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 287 targets have at least one reference to a specific salary or condition
+The 351 targets have at least one reference to a specific salary or condition
 case; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -25,10 +25,11 @@ three other national award references. Fifty-six medical-practitioner and
 higher-education academic links reuse two further conditional award references;
 55 of those targets had no prior reference. Ninety-six links reuse a separate
 higher-education general-staff reference; 46 of those targets had no prior
-reference. The
+reference. Sixty-four on-hire links reuse existing national award references,
+subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 289 targets have
+not an accepted price. The other 225 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -148,6 +149,25 @@ acquisitions or verified employer decisions. WA requires its industrial-system
 determination. Select the employer, instrument, work, classification, payroll
 period and any other conditions before costing; all broad defaults remain
 excluded.
+
+The same references are also linked to 64 on-hire screening targets across
+eight jurisdictions. They are conditional leads to the following particular
+classifications, not a determination for each agency or placement:
+
+| Award | On-hire clause and selected reference boundary |
+| --- | --- |
+| [MA000027](https://awards.fairwork.gov.au/MA000027.html) | Clauses 4.3–4.4 address covered health-industry and health-professional on-hire work, subject to exclusions and, for clause 4.4, any more appropriate modern award. The existing Schedule C health-professional, support, dental-assistant and pathology-collector references retain their original dates and transition boundaries; they do not price every profession in those broad families. |
+| [MA000034](https://awards.fairwork.gov.au/MA000034.html) | Clause 4.5 addresses on-hire classifications where no more appropriate modern award covers the employer. The reference is the non-aged-care RN Level 1 minimum, not a general midwifery or aged-care price. |
+| [MA000012](https://awards.fairwork.gov.au/MA000012.html) | Clause 4.3(a) addresses covered on-hire work in the defined community pharmacy industry. The reference is an adult community pharmacist minimum; the definition excludes a business owned by a hospital or other public institution or operated by government. |
+| [MA000098](https://awards.fairwork.gov.au/MA000098.html) | Clause 4.4 addresses covered on-hire work in the ambulance and patient-transport industry. Clause 4.3 excludes employers bound by specified other awards. The reference is Ambulance Officer Year 1. |
+| [MA000115](https://awards.fairwork.gov.au/MA000115.html) | Clause 4.3 addresses specified on-hire work in the Aboriginal community controlled health services industry or specified health-worker and practitioner work for a public or private medical practice. The reference is Generalist Health Worker Grade 3 Level 1. |
+
+Each clause operates with its award's exclusions. Check the legal employer's
+industrial system, actual duties and classification, host and placement dates,
+agreement or applicable award, relevant protected-pay order and pay period.
+WA can involve either industrial system. These employee references are not an
+agency's complete charge: its fee and other terms require the contract. All
+broad defaults remain excluded.
 
 Two further national references apply only where their specific coverage and
 classification requirements are met. The [Medical Practitioners Award](https://awards.fairwork.gov.au/MA000031.html)

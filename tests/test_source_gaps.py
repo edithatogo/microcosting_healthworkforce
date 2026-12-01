@@ -20,7 +20,7 @@ from tests.checks import assert_that
 from tests.test_source_registry import source
 
 SCREENED_TARGETS = 576
-SCOPED_REFERENCES = 287
+SCOPED_REFERENCES = 351
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:
@@ -320,6 +320,51 @@ def test_costing_scope_matches_every_published_screening_target() -> None:
         }
         == legacy_rows,
     )
+
+
+@pytest.mark.parametrize(
+    ("family", "reference"),
+    [
+        ("allied_health", "MA000027 Schedule C for its covered health professionals"),
+        ("dental", "MA000027 Schedule C transitional dental assistant quotes"),
+        (
+            "health_science_pathology",
+            "MA000027 Schedule C transitional pathology collector quotes",
+        ),
+        (
+            "operational_support",
+            "MA000027 Schedule C for covered support services classifications",
+        ),
+        ("nursing_midwifery", "MA000034 non-aged-care RN level 1 minimum references"),
+        ("pharmacy", "MA000012 community pharmacist adult minimum references"),
+        ("ambulance_paramedic", "MA000098 Ambulance Officer Year 1 minimum references"),
+        (
+            "aboriginal_torres_strait_islander_health",
+            "MA000115 generalist health worker Grade 3 Level 1 minimum references",
+        ),
+    ],
+)
+def test_on_hire_reuses_only_the_narrow_reference(family: str, reference: str) -> None:
+    """On-hire links retain their scope and exclude an unqualified default price."""
+    reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
+    decisions = source_gaps.load_scope_review(
+        reviews / "workforce-source-gap-screening-20261106.csv",
+        reviews / "workforce-costing-scope-20261130.csv",
+    )
+    for jurisdiction in ("ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA"):
+        item = decisions[GapTarget(jurisdiction, family, "agency_on_hire")]
+        assert_that(item.scoped_reference == reference)
+        assert_that(item.default_costing == "excluded")
+        assert_that(item.exclusion_reason == "agency_and_order")
+        assert_that("Agency and host" in item.required_scope)
+        assert_that("protected-pay order" in item.required_scope)
+        assert_that("charge schedule" in item.required_scope)
+        for sector in ("private", "not_for_profit"):
+            prior = decisions[GapTarget(jurisdiction, family, sector)]
+            assert_that(
+                prior.scoped_reference is not None
+                and reference in prior.scoped_reference.split("; "),
+            )
 
 
 @pytest.mark.parametrize(

@@ -1135,3 +1135,42 @@ is exactly AUD 100137/80 in Workforce and Dapane. It is not evidence of an
 actual appointment, payroll proration or complete labour cost. The broad
 target remains excluded from default costing. The register has 287 of 576
 targets with a conditional reference and 289 without one.
+
+## Conditional national on-hire references — 1 December 2026
+
+The existing national award references now also link to 64 agency/on-hire
+screening targets in the [scope register](../../reviews/workforce-costing-scope-20261130.md).
+These reuse five sources and their previously selected classifications; they
+are not 64 new acquisitions or established employer decisions. All 96 broad
+on-hire targets now have at least one narrow conditional reference. Across all
+sectors 351 of 576 have one and 225 do not; every broad default remains
+excluded.
+
+The retained official copies were checked for the relevant coverage clauses:
+[MA000027](https://awards.fairwork.gov.au/MA000027.html) clauses 4.3–4.4,
+[MA000034](https://awards.fairwork.gov.au/MA000034.html) clause 4.5,
+[MA000012](https://awards.fairwork.gov.au/MA000012.html) clause 4.3(a),
+[MA000098](https://awards.fairwork.gov.au/MA000098.html) clause 4.4, and
+[MA000115](https://awards.fairwork.gov.au/MA000115.html) clause 4.3. Their
+respective retained SHA-256 fingerprints are
+`0a35755a0bd01020ff71218b29a7c10e6240a4b4cccfd53d0ae3c6967b5dff74`,
+`7f8a0c3732106698bdb60d7f0586c71396d135c8ffc90a00c3f487f6100cc18f`,
+`9a5583e5ca26dd82d84f755c876b28e990e8e89185bc4811d48f4dd043cd0656`,
+`735977f04fca8f627b06af6ca67e346647a7534c32a7ee4b95f2848497d28269`, and
+`981cb77551533a465a1c26bee2f160f1ba57a9081f5f309ec5056ba8a164c3f0`.
+The MA000027 Schedule C references retain their historical dates and
+transition boundaries. The other references retain their selected 2026 pay
+period and classification limitations. Current official coverage wording was
+also checked on 1 December 2026.
+
+Each on-hire clause is subject to its exclusions. Actual employer, industrial
+system, placement, duties, classification, agreement, protected-pay order,
+pay period and separate agency charge still require case-specific evidence.
+This checkpoint does not establish a real employee's entitlement or a fully
+loaded price.
+
+Twenty focused source-gap tests passed on Python 3.15.2, including the 64
+new links, prior references and default exclusions. A separate row comparison
+confirmed that only the 64 previously blank reference fields changed. The
+previously qualified installed wheel loaded the revised register outside the
+checkout; all 90 installed Python modules matched the current source bytes.
