@@ -56,6 +56,39 @@
         "wa-country-allied-salary-2026",
         "wa-country-allied-roles-2026"
       ]
+    },
+    {
+      "scope_id": "wa-pacts-dentist",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian state public sector",
+      "employer_class": "Covered WA Health Service Provider; individual appointment unconfirmed",
+      "occupation": "Dentist",
+      "instrument_family": "WA Health System - HSUWA - PACTS Industrial Agreement 2024",
+      "source_ids": [
+        "wa-pacts-2024-agreement"
+      ]
+    },
+    {
+      "scope_id": "wa-pacts-pharmacist",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian state public sector",
+      "employer_class": "Covered WA Health Service Provider; individual appointment unconfirmed",
+      "occupation": "Pharmacist",
+      "instrument_family": "WA Health System - HSUWA - PACTS Industrial Agreement 2024",
+      "source_ids": [
+        "wa-pacts-2024-agreement"
+      ]
+    },
+    {
+      "scope_id": "wa-pacts-medical-scientist",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian state public sector",
+      "employer_class": "Covered WA Health Service Provider; individual appointment unconfirmed",
+      "occupation": "Medical Scientist",
+      "instrument_family": "WA Health System - HSUWA - PACTS Industrial Agreement 2024",
+      "source_ids": [
+        "wa-pacts-2024-agreement"
+      ]
     }
   ],
   "links": [
@@ -96,6 +129,30 @@
       "broad": {
         "jurisdiction": "WA",
         "profession_family": "allied_health",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-pacts-dentist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "dental",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-pacts-pharmacist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-pacts-medical-scientist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "health_science_pathology",
         "sector": "public"
       }
     }

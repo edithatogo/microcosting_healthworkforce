@@ -538,6 +538,21 @@ have only a route or exclusion; every broad default remains excluded. Ten review
 batches contain 32 scopes, 38 links to 24 broad cells, 33 source IDs and 26 held
 fingerprints. Those counts do not establish applicable real-world rates.
 
+### WA PACTS specified-callings source — 2 December 2026
+
+The [registered 2024 PACTS agreement](https://fsfhg.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Salaried-officers/WA-HEALTH-SYSTEM---HSUWA---PACTS-INDUSTRIAL-AGREEMENT-2024.pdf)
+replaced its 2022 predecessor and commenced on registration, 19 March 2025.
+Clause 21.5(a) names dentists, pharmacists and medical scientists who meet
+its qualification and covered-employment conditions. Clause 21.5(b) and
+Schedule 2 distinguish increment and salary references; clause 21.2 qualifies
+retrospective entitlement. Other dental agreements can apply. The held source
+record and three [fine scopes](../../reviews/workforce-sa-wa-allied-fine-scopes.json)
+add conditional references for WA public dental, pharmacy and health science;
+actual appointment and pay point remain unknown. The screen now has 375 of 576
+broad cells with a conditional reference and 201 with a route or exclusion;
+all broad default costing remains excluded. Ten reviewed batches contain 35
+scopes, 41 links to 27 broad cells, 34 source IDs and 27 held fingerprints.
+
 ## Victorian scientist reconciliation — 6 November 2026
 
 The [source reconciliation](../../reviews/victorian-scientist-source-reconciliation-20261106.md)
