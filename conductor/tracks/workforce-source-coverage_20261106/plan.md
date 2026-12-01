@@ -315,8 +315,8 @@ and updated wage schedule
 The release's exclusive 2 December evidence horizon is not a legal expiry.
 Confirm the individual appointment, employment basis, pay calendar, roster,
 allowances and subsequent variations before using a worker cost. The screening
-register now has 358 cells with a conditional reference and 218 without; all
-576 defaults remain excluded.
+register had 358 cells with a conditional reference and 218 without at that
+checkpoint; all 576 defaults remain excluded.
 
 On Python 3.15.2, 25 focused source-gap and QAS-reference tests passed. The
 previously qualified installed wheel verified all three captured hashes and
@@ -324,6 +324,53 @@ replayed separate synthetic three-quarter-fortnight and quarter-year exposures
 as exact AUD 5373/2 and 23363 respectively. These are alternative assumed
 quantities against separate published columns, not a payroll reconstruction or
 an estimate of an actual worker's entitlement.
+
+### Queensland public health workforce and operational sources — 1 December 2026
+
+The [HWF EB3 agreement](https://www.qirc.qld.gov.au/sites/default/files/2026-01/2026_cb159.pdf)
+identifies eligible roles in clause 4.2, excludes unlisted identified roles in
+clause 4.4, and makes HWF1.3 the minimum for employees aged 21 or over in
+HWF1 under clause 39.3. The 1 September 2026 column of its Schedule 1 gives
+AUD 2,706.30 per fortnight before the later CPI adjustment. Queensland Health's
+[indexed wage table](https://www.health.qld.gov.au/hrpolicies/wage-rates/aboriginal-torres-strait-hw)
+lists AUD 2,719.40 for HWF1.3 after its stated uplift. Clause 7.1 applies the
+award as if HWF1–HWF7 were in its operational stream, but the corresponding
+pay-point mapping has not been established. The table's footnote cites an
+inconsistent agreement number; the operative clause is in the certified No. 3
+agreement itself.
+Clause 81.1 acknowledges HWF1 health worker trainees; the declared target
+uses that occupation without assuming an actual person or appointment.
+
+The [HHS general employees award reprint](https://www.qirc.qld.gov.au/sites/default/files/2026-09/hospital_health_010926.pdf#page=22)
+lists operational level 2 point 1 at AUD 2,497 per fortnight from 1 September
+2026. Its Schedule 2 lists cleaner as an indicative operational occupation;
+Schedule 6 describes OO2 duties but does not classify every cleaner as OO2.
+The [employer's indexed table](https://www.health.qld.gov.au/hrpolicies/wage-rates/operational)
+lists HHS OO2.1 at AUD 2,519.00 for a 76-hour fortnight. The separate
+public-service table lists AUD 2,521.20 for a 72.5-hour fortnight. EB12
+clause 2.2.4 preserves the corresponding award floor, and the employer notes
+that award amounts apply where higher. The nominal expiry of both 2025
+agreements is 31 August 2028; it does not itself establish termination.
+
+Three held primary PDFs have SHA-256 fingerprints: HWF EB3
+`e3291808a595f692fc5b014298ecfd71ba07863412bfa7aa56482fb29e247179`, EB12
+`0fdb9ca5b521bf21f6db7c5b12e00da13f5daa0fbb9ec45383a71182baa48fc5`, and
+the award reprint
+`6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b`.
+The two employer wage pages are indexed observations, not held source bytes;
+direct retrieval of the HWF page returned HTTP 403. The
+[source inventory](../../reviews/workforce-qld-support-sources.json) and
+[two finer targets](../../reviews/workforce-qld-support-fine-scopes.json)
+record these limits and retain unknown employer, employment type and work
+pattern. Neither target establishes an individual entitlement, accepted
+quote or complete cost. Two broad cells gained conditional references, for
+360 of 576 with a reference and 216 without; all defaults remain excluded.
+
+Twenty-seven focused source-gap and new scope tests passed on Python 3.15.2.
+The unchanged installed wheel verified all three held hashes and loaded the
+two finer targets against the 576 decisions; its 92 installed Python modules
+matched the current source bytes. Both targets retain unknown employer,
+employment type and work pattern, and the review does not choose a price.
 
 ## Victorian scientist reconciliation — 6 November 2026
 

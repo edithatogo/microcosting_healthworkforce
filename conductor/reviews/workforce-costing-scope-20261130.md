@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 46 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 48 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 24 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 358 targets have at least one specific salary, condition or source-scope
+The 360 targets have at least one specific salary, condition or source-scope
 reference; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,11 +29,32 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 218 targets have
+not an accepted price. The other 216 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
+
+For Queensland public Aboriginal and Torres Strait Islander health work,
+the HWF EB3 agreement identifies eligible roles and requires employees aged
+21 or over in HWF1 to receive at least HWF1.3. Queensland Health's indexed
+2026 table lists HWF1.3 at AUD 2,719.40 per fortnight. Its agreement table
+predates the published CPI uplift. The relationship to the award's operational
+pay points remains unresolved; this is a review reference, not an accepted
+worker rate. [HWF EB3 clauses 4, 7 and 39](https://www.qirc.qld.gov.au/sites/default/files/2026-01/2026_cb159.pdf)
+· [Employer wage table](https://www.health.qld.gov.au/hrpolicies/wage-rates/aboriginal-torres-strait-hw)
+
+For a Queensland Health hospital and health service operational employee,
+the award's September 2026 reprint lists OO2.1 at AUD 2,497 per fortnight;
+the employer's indexed EB12 table lists AUD 2,519.00 for the same point and
+76-hour table. Queensland Health says the higher corresponding award rate
+applies where it exceeds the agreement rate. Its separate public-service
+table uses 72.5 hours and must not be substituted for this stream. A cleaner
+is an indicative operational occupation, not proof of OO2 classification.
+Both indexed wage pages remain referenced rather than held; select the actual
+appointment, governing instrument, age, classification, dates and employment
+basis before costing. [HHS award, clause 12.3 and Schedule 2](https://www.qirc.qld.gov.au/sites/default/files/2026-09/hospital_health_010926.pdf)
+· [Employer operational table](https://www.health.qld.gov.au/hrpolicies/wage-rates/operational)
 
 For Queensland public ambulance work, the QAS 2025 agreement's Schedule 3
 describes qualified Advanced Care Paramedics at Level 2 Band 2.
