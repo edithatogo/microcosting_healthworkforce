@@ -239,3 +239,21 @@ def price_exclusive_quotes(
         or any(a.input_kind == "analyst_assumption" for a in ordered),
         price_units(release, tuple(quantities)),
     )
+
+
+def extend_exclusive_quotes(
+    rule: ExclusiveQuoteRule,
+    release: UnitQuoteRelease,
+    previous: ExclusiveQuoteResult,
+    allocations: tuple[ExclusiveQuoteAllocation, ...],
+) -> ExclusiveQuoteResult:
+    """Revalidate supplied history and price one cumulative allocation set.
+
+    The caller must supply the complete prior result and coordinate concurrent
+    writers. The returned total includes both prior and new allocations.
+    """
+    checked = price_exclusive_quotes(rule, release, previous.allocations)
+    if checked != previous:
+        msg = "The prior result does not match the selected policy and release"
+        raise ValueError(msg)
+    return price_exclusive_quotes(rule, release, previous.allocations + allocations)

@@ -31,9 +31,24 @@ amount selection, salary/overtime bases and whole-period caps require their own
 source-qualified methods. In particular, non-overlap does not enforce a rolling
 24-hour on-call allowance cap: two adjacent short windows might still belong to
 one entitlement. The caller must qualify the window convention before using such
-units. No cross-call duplicate detection or automatic combination with salary,
-recall, tax, superannuation or other cost ledgers is performed. Public tests use
-fictional prices and policy data; they do not establish actual award applicability.
+units. There is no automatic combination with salary, recall, tax,
+superannuation or other cost ledgers. Public tests use fictional prices and
+policy data; they do not establish actual award applicability.
+
+## Extend a retained allocation history
+
+When pricing a later batch under the same policy and release, pass the complete
+prior result to `extend_exclusive_quotes(rule, release, previous, allocations)`.
+It recalculates the prior result to verify the policy, release and prices, then
+uses the same overlap and identity checks on the combined allocation set. An
+overlap with any retained earlier window or a reused allocation identity fails.
+Adjacent windows remain allowed. The result is a **cumulative** ledger and
+total; do not add it to the earlier total.
+
+The caller must retain and supply the complete prior history. This function is
+not a shared database or lock: independent or concurrent calls can omit each
+other, and separate ledgers still need reconciliation. It does not decide
+eligibility, a rolling entitlement cap or the composition of other payments.
 
 ## WA on-call and recall example
 
@@ -69,6 +84,7 @@ eligibility, complete history and absence of other payments. A matching PDF
 hash does not check individual values against the document. The case-description
 fingerprint does not establish that the allocations match that description or
 real events. The script does not automatically allocate time.
-Separate calls are not checked for duplicates. Real classifications, travel,
-guarantee and rate-boundary interactions, other allowances, tax and on-costs
-require their own evidence.
+Separate calls are checked only when their complete prior result is supplied
+to the extension above. Real classifications, travel, guarantee and
+rate-boundary interactions, other allowances, tax and on-costs require their
+own evidence.

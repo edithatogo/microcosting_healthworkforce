@@ -1,6 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Source-qualified alternatives cannot overlap a resource exposure."""
 
+from dataclasses import replace
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal, localcontext
 from fractions import Fraction
@@ -11,6 +12,7 @@ import pytest
 from microcosting_healthworkforce.exclusive_quotes import (
     ExclusiveQuoteAllocation,
     ExclusiveQuoteRule,
+    extend_exclusive_quotes,
     price_exclusive_quotes,
 )
 from tests.checks import assert_that
@@ -120,6 +122,59 @@ def test_adjacent_windows_allowed_without_elapsed_hour_entitlement() -> None:
     )
     result = price_exclusive_quotes(rule(), release(), (a, b))
     assert_that(result.prices.total == Fraction(413, 25))
+
+
+def test_successive_allocations_keep_one_cumulative_ledger() -> None:
+    """An adjacent second batch returns the total for both selected windows."""
+    first = allocation()
+    second = allocation(
+        allocation_id="second",
+        starts_at=first.ends_at,
+        ends_at=first.ends_at + timedelta(minutes=1),
+        quote_id="two_context-2026",
+    )
+    previous = price_exclusive_quotes(rule(), release(), (first,))
+    result = extend_exclusive_quotes(rule(), release(), previous, (second,))
+    assert_that(result == price_exclusive_quotes(rule(), release(), (first, second)))
+    assert_that(result.prices.total == Fraction(413, 25))
+    assert_that(len(previous.allocations) == 1)
+
+
+def test_successive_allocations_reject_overlaps_and_reused_ids() -> None:
+    """Later calls cannot duplicate an earlier resource window or identity."""
+    first = allocation()
+    previous = price_exclusive_quotes(rule(), release(), (first,))
+    second = allocation(
+        allocation_id="second",
+        starts_at=first.ends_at,
+        ends_at=first.ends_at + timedelta(minutes=1),
+    )
+    previous = extend_exclusive_quotes(rule(), release(), previous, (second,))
+    overlapping = allocation(
+        allocation_id="other",
+        starts_at=first.starts_at,
+        ends_at=first.starts_at + timedelta(minutes=1),
+    )
+    with pytest.raises(ValueError, match="overlap"):
+        extend_exclusive_quotes(rule(), release(), previous, (overlapping,))
+    repeated_id = allocation(
+        starts_at=second.ends_at,
+        ends_at=second.ends_at + timedelta(minutes=1),
+    )
+    with pytest.raises(ValueError, match="unique"):
+        extend_exclusive_quotes(rule(), release(), previous, (repeated_id,))
+
+
+def test_successive_allocations_revalidate_prior_result_and_release() -> None:
+    """A forged prior ledger or a changed release cannot inherit old history."""
+    first = allocation()
+    previous = price_exclusive_quotes(rule(), release(), (first,))
+    forged = replace(previous, prices=replace(previous.prices, total=Fraction(0)))
+    with pytest.raises(ValueError, match="prior result"):
+        extend_exclusive_quotes(rule(), release(), forged, ())
+    changed_release = release().model_copy(update={"release_id": "another-release"})
+    with pytest.raises(ValueError, match="prior result"):
+        extend_exclusive_quotes(rule(), changed_release, previous, ())
 
 
 @pytest.mark.parametrize(
