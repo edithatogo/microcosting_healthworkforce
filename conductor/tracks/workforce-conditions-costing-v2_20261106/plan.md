@@ -473,6 +473,22 @@ four comparator tests also passed from an extracted source archive without the
 workbook. An installed wheel outside the checkout reproduced the complete
 private report byte for byte.
 
+### Archived component-amount reconciliation — 2 December 2026
+
+An opt-in amount comparison reuses the same reviewed component rows and
+base-case identities. Three explicit patterns reproduce all 300 archived
+amount cells: 266 exactly and 34 within the existing tolerance. The shared
+rate pattern, direct-field pattern and annual-leave scaling preserve the
+original cell and model-input identities in a private fingerprint-bound
+report. The archived salary-times-loading proxy differs from the larger
+loading contribution in the full annual model for 13 of 25 rows. Do not sum
+the proxies into a full cost or interpret them as accepted conditions. Seven
+focused amount and existing-share tests passed on Python 3.15.2, including a
+zero midpoint in amount mode and rejected missing inputs. Seven focused tests
+also passed from the extracted source archive without the workbook. An
+installed wheel outside the checkout reproduced the amount report and the
+unchanged share report byte for byte.
+
 ### Shared identity-row index — 1 December 2026
 
 The component adapter and other candidate sections now share one index for
