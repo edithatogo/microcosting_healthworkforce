@@ -13,11 +13,11 @@ such scopes. Review these scopes individually.
 | Public | 96 | 55 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 24 | Identify the appointing university, hospital or institute and the staff stream. |
+| Research and academic | 96 | 25 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 367 targets have at least one specific salary, condition or source-scope
+The 368 targets have at least one specific salary, condition or source-scope
 reference; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,11 +29,27 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 209 targets have
+not an accepted price. The other 208 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
+
+The ANU eHealth Clinical Psychologist advertisement identifies a fixed-term,
+0.2 FTE ANU Officer 8 (Specialist) role with an annual full-time-equivalent
+range of AUD 124,392–133,017. The 18 June 2026 column of the University's
+agreement Schedule 3.1 contains those amounts at ANUO8 steps 1 and 2. Clause
+22.3 specifies the first full pay period commencing on or after the stated date;
+the actual payroll boundary and the position's individual pay point are not
+established. The advertisement offers 17.5% superannuation; clause 25.1 of
+the retained agreement states 17% for non-casual staff. An advertised benefit
+can exceed an agreement rate, so this difference is not itself proof of an
+error. Verify the current instrument, applicable contract and contribution
+basis before valuing the additional amount. This one role does not establish an
+appointment, a current universal university rate or the historical Victorian
+study wages. [Advertisement](https://jobs.anu.edu.au/jobs/ehealth-clinical-psychologist-canberra-act-act-australia)
+· [Agreement, clauses 22.3 and 25.1 and Schedule 3.1](https://services.anu.edu.au/files/2024-03/ANU%20Enterprise%20Agreement%202023-2026%20Approved.pdf)
+· [Employer salary schedule](https://services.anu.edu.au/human-resources/enterprise-agreement/schedule-3-professional-staff-salaries)
 
 The Tasmanian Department of Health's allied-health employment register lists
 pharmacists and medical scientists among Level 1–2 professions and advertises

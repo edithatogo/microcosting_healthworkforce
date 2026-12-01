@@ -314,3 +314,28 @@ An installed native replay of the synthetic intraday rate change is available
 with `python -m pytest tests/test_dapane_dated.py -q` in the provider's
 qualified environment with Dapane installed. The exact total is `190/3` AUD,
 with native line-rounded total `63.33` AUD.
+
+## ANU salary-only example
+
+The [fictional ANU psychology release](../examples/dapane/anu-psychology-synthetic-reference.json)
+uses the published ANUO8 step-one annual amount with an explicitly hypothetical
+appointment and a two-day fixture horizon. The employment, payroll date and
+superannuation are not qualified for any individual. From a repository checkout,
+run either example to write a new result file:
+
+```sh
+microcosting-healthworkforce-units \
+  --release examples/dapane/anu-psychology-synthetic-reference.json \
+  --request examples/dapane/anu-psychology-synthetic-request.json \
+  --output anu-snapshot.json
+microcosting-healthworkforce-units \
+  --release examples/dapane/anu-psychology-synthetic-reference.json \
+  --request examples/dapane/anu-psychology-synthetic-events.json \
+  --output anu-events.json
+```
+
+Each request explicitly supplies an annual-equivalent quantity of 0.2 and
+produces AUD 24,878.40 of base salary. The dated request allocates that quantity
+across two dates; neither command derives a roster, employment duration, actual
+pay, superannuation or savings. Confirm the employer, classification, pay point,
+operative instrument and pay-period boundary before valuing a real appointment.

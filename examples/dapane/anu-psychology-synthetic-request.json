@@ -1,0 +1,15 @@
+{
+  "mode": "snapshot",
+  "as_of": "2026-12-02",
+  "quantities": [
+    {
+      "quantity_id": "assumed-0.2-annual-exposure",
+      "quote_id": "anu-anuo8-step1-2026-annual",
+      "unit": "annum",
+      "quantity": "0.2",
+      "valued_on": "2026-12-02",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Hypothetical annual-equivalent exposure at the advertised 0.2 FTE; no employment duration or cash payment is inferred."
+    }
+  ]
+}

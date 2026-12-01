@@ -143,7 +143,7 @@ supersession ancestors. Inspect `portfolio.sources` for individual records and
 edges. A related source, even one verified for a different scope, does not
 establish the target's eligibility. A known broad cell may have no declared
 finer targets; a linked cell may still contain unexamined roles. The complete
-six-batch input used for the present reconciliation is exercised in
+nine-batch input used for the present reconciliation is exercised in
 `tests/test_source_portfolio.py`.
 
 ## Queensland nursing vehicle costs
