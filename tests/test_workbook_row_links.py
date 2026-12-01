@@ -166,7 +166,12 @@ def test_unmatched_populated_row_fails(tmp_path: Path) -> None:
 
 def test_original_output_sections_match_their_selected_identity_rows() -> None:
     """All reviewed same-row candidates retain their original workbook cells."""
-    catalog = read_workbook_catalog(Path("data/Labour Model - v3, 20240328.xlsx"))
+    workbook = (
+        Path(__file__).resolve().parent.parent
+        / "data"
+        / "Labour Model - v3, 20240328.xlsx"
+    )
+    catalog = read_workbook_catalog(workbook)
     extraction = load_candidate_profile().reconcile(catalog).extraction
     tables = {table.definition.table_id: table for table in extraction.tables}
     pairs: list[tuple[str, str]] = []
