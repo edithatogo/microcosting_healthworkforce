@@ -132,11 +132,39 @@ resource and one consistent allocation. The first activity begins at the
 declared history boundary and all activities must fit within the supplied pay
 period. The caller supplies every eligible worked hour and must review continuity
 and the meaning of any changed threshold; the library cannot establish these
-facts. Minimum guarantees, recall, paid non-work, tiered overtime, other
-premiums, rounding, cash and backpay are not automatically composed. Comparison
+facts. Minimum guarantees, recall, paid non-work, other premiums, rounding, cash
+and backpay are not automatically composed. Tiered overtime has the separate
+explicit route below. Comparison
 and reimbursement options are separate from this request. These examples do not
 establish a real worker's eligibility or an accepted award interpretation.
 
+
+## Tiered overtime across assignments
+
+`cost_assignment_tiered_overtime` reuses the existing assignment overtime and
+tier-increment methods. It counts the assignment base once, retains each tier's
+incremental premium and source-qualified slices, and carries the declared prior
+worked hours across assignment boundaries. A single supplied tier rule must cover
+every selected assignment slice; its source must apply to each release. The caller
+must review continuity and all eligibility assumptions. Minimum guarantees, recall,
+other premiums, rounding, cash and backpay remain separate.
+
+The checked-in fictional example has a $50 hour followed by a $60 hour, nine
+prior hours, and tier thresholds 9.5 and 10.5 at 1.55 and 2.05 times salary.
+Base pay is AUD 110; the incremental premiums are AUD 46.75 and 15.00, giving
+exactly `687/4` AUD. Both sources and employment are synthetic. From a checkout:
+
+```sh
+microcosting-healthworkforce-v2 \
+  --timeline examples/dapane/assignment-tiered-synthetic-timeline.json \
+  --assignment-tiered-overtime examples/dapane/assignment-tiered-synthetic-request.json \
+  --output /tmp/assignment-tiered.json
+```
+
+Save the validated timeline and request when constructing another case. Result
+amounts and worked hours use rational strings; a `1/3` must not be parsed as a
+floating-point oracle. A real entitlement requires independently verified source
+coverage and the actual assignment, period and eligible-work history.
 
 ## Explicit JSON requests and CLI
 

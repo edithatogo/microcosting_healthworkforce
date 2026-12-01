@@ -80,6 +80,10 @@ jobs:
             --release "$GITHUB_WORKSPACE/examples/dapane/sa-aha-floor-synthetic-reference.json" \
             --request "$GITHUB_WORKSPACE/examples/dapane/sa-aha-floor-synthetic-request.json" \
             --output "$RUNNER_TEMP/workforce-highest.json"
+          "$RUNNER_TEMP/workforce-wheel/bin/microcosting-healthworkforce-v2" \
+            --timeline "$GITHUB_WORKSPACE/examples/dapane/assignment-tiered-synthetic-timeline.json" \
+            --assignment-tiered-overtime "$GITHUB_WORKSPACE/examples/dapane/assignment-tiered-synthetic-request.json" \
+            --output "$RUNNER_TEMP/workforce-tiered.json"
           "$RUNNER_TEMP/workforce-wheel/bin/python" -I - <<'PY'
           import json
           import os
@@ -94,6 +98,9 @@ jobs:
           assert result["mode"] == "highest" and result["result"]["scenario"] is True
           assert Fraction(result["result"]["prices"]["total"]) == Fraction(67979, 5)
           assert result["result"]["selections"][0]["selected_quote_id"] == "aha2-3-undertaking-floor"
+          tiered = json.loads((Path(os.environ["RUNNER_TEMP"]) / "workforce-tiered.json").read_text())
+          assert Fraction(tiered["total"]) == Fraction(687, 4)
+          assert [Fraction(tier["premium"]) for tier in tiered["tiers"]] == [Fraction(187, 4), Fraction(15)]
           PY
       - name: Qualify source archive without workbook
         shell: bash
@@ -113,6 +120,9 @@ jobs:
                   "LICENSE", "tests/__init__.py", "tests/checks.py",
                   "tests/test_anu_psychology_source.py", "tests/test_source_portfolio.py",
                   "tests/test_sa_aha_floor.py", "tests/test_workbook_all_projection.py",
+                  "tests/test_assignment_tiered_overtime.py",
+                  "examples/dapane/assignment-tiered-synthetic-timeline.json",
+                  "examples/dapane/assignment-tiered-synthetic-request.json",
                   "examples/dapane/sa-aha-floor-synthetic-reference.json",
                   "examples/dapane/sa-aha-floor-synthetic-request.json",
                   "conductor/reviews/workforce-sa-wa-allied-fine-scopes.json",
@@ -134,7 +144,8 @@ jobs:
           "$GITHUB_WORKSPACE/.venv/bin/python" -c 'from pathlib import Path; import microcosting_healthworkforce as m; assert Path(m.__file__).resolve().is_relative_to(Path.cwd())'
           "$GITHUB_WORKSPACE/.venv/bin/python" -m pytest --disable-socket --allow-unix-socket --timeout=120 \
             tests/test_anu_psychology_source.py tests/test_source_portfolio.py \
-            tests/test_sa_aha_floor.py tests/test_workbook_all_projection.py -q
+            tests/test_sa_aha_floor.py tests/test_workbook_all_projection.py \
+            tests/test_assignment_tiered_overtime.py -q
       - name: Upload coverage using GitHub OIDC
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:
