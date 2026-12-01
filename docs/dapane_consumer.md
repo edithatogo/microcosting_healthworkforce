@@ -109,6 +109,18 @@ throughout an employment period. The example includes no hourly conversion,
 allowances, superannuation or other employment costs.
 [Agreement](https://www.agd.sa.gov.au/industrial-relations/current-agreements/Nursing-midwifery-EA-2022.pdf#page=52)
 
+Two hypothetical WA Resident Medical Officer Year 1 releases keep distinct
+2026 annual salary schedules separate: the [general example](../examples/dapane/wa-medical-general-2026-reference.json)
+uses AUD 102,377 and the [northern WA Country Health Service example](../examples/dapane/wa-medical-north-2026-reference.json)
+uses AUD 128,760. The northern schedule applies to specified appointments north
+of 26 degrees south and replaces inconsistent provisions. These are alternatives,
+not additive amounts. Each uses a fictional appointment and a one-day valuation
+window; Dapane marks the example synthetic and unvalidated. A fractional annual
+unit is a valuation quantity, not a payroll period or service duration. Neither
+example proves actual coverage, location, classification or payroll timing, and
+neither includes allowances, superannuation or other employment costs.
+[Agreement](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf)
+
 Two additional hypothetical NSW releases use the same assumed 30 November
 pay-period start and 1 December knowledge date:
 

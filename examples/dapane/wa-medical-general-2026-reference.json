@@ -1,0 +1,55 @@
+{
+  "release_id": "wa-medical-general-hypothetical-20261130",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-01",
+  "jurisdiction": "WA",
+  "employer": "Hypothetical WA public health provider outside Schedule 3",
+  "classification": "Resident Medical Officer Year 1",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "wa-medical-2024-general-captured-20261201",
+        "title": "WA Health System – Medical Practitioners – AMA Industrial Agreement 2024",
+        "uri": "https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf",
+        "edition": "Schedule 1, Table 1, PDF page 85, 2026 annual base salary column",
+        "jurisdiction": "WA",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "1328d12a620336fbe609e67873b80779fc248a4af7c3ed7073b221f7f3649a25",
+        "retrieved_at": "2026-12-01T14:37:48+10:00",
+        "published_on": null,
+        "effective_from": "2024-11-28",
+        "effective_to": null,
+        "verified_through": "2026-12-01",
+        "nominal_expiry": "2027-09-02",
+        "employers": [
+          "Hypothetical WA public health provider outside Schedule 3"
+        ],
+        "classifications": [
+          "Resident Medical Officer Year 1"
+        ],
+        "supersedes": [],
+        "reason": "Synthetic scope assumes the employer, location, classification and payroll circumstances. The one-day horizon is a fixture boundary, not the agreement expiry. A real appointment and its applicable conditions remain unverified."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "wa-rmo1-general-20261130",
+      "component": "base_salary",
+      "unit": "year",
+      "amount": "102377",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "wa-medical-2024-general-captured-20261201",
+      "source_sha256": "1328d12a620336fbe609e67873b80779fc248a4af7c3ed7073b221f7f3649a25",
+      "citation": "Schedule 1, Table 1, printed page 83: Resident Medical Officer Year 1, on and from 3 September 2026.",
+      "status": "accepted"
+    }
+  ]
+}

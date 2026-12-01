@@ -1092,3 +1092,25 @@ and Dapane. It does not establish an actual employer, payroll period, duration
 of service or a current salary. The broad public nursing target remains
 excluded from default costing. This adds one conditional reference; 285 of
 576 screening targets now have at least one, with 291 lacking one.
+
+## WA public medical geographic references — 1 December 2026
+
+The [2024 medical practitioners agreement](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf)
+lists 2026 Resident Medical Officer Year 1 annual salary of AUD 102,377 in
+Schedule 1 and AUD 128,760 in Schedule 3. The latter applies to WA Country
+Health Service appointments north of 26 degrees south and prevails over
+inconsistent provisions. The retained PDF has SHA-256
+`1328d12a620336fbe609e67873b80779fc248a4af7c3ed7073b221f7f3649a25`.
+The commission register identifies registration on 28 November 2024 and
+listed the agreement in force at this review; nominal expiry is 2 September
+2027. It excludes clinical academics employed under its named separate agreement
+or a replacement.
+
+Separate [general](../../../examples/dapane/wa-medical-general-2026-reference.json)
+and [northern](../../../examples/dapane/wa-medical-north-2026-reference.json)
+synthetic examples value three-quarters of an annual unit at AUD 307131/4 and
+AUD 96,570 respectively. They do not establish a real employer, location,
+classification, payroll period or service duration. The broad public medical
+target remains excluded from default costing. This adds one conditional target
+reference; 286 of 576 screening targets now have at least one, with 290 lacking
+one. Source coverage, allowances and real appointment applicability remain open.

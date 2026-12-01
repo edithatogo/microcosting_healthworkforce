@@ -20,7 +20,7 @@ from tests.checks import assert_that
 from tests.test_source_registry import source
 
 SCREENED_TARGETS = 576
-SCOPED_REFERENCES = 285
+SCOPED_REFERENCES = 286
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:
@@ -200,6 +200,13 @@ def test_costing_scope_matches_every_published_screening_target() -> None:
         ),
     )
     assert_that(nsw_nursing.exclusion_reason == "public_appointment")
+    wa_medical = decisions[GapTarget("WA", "medical", "public")]
+    assert_that(
+        wa_medical.scoped_reference
+        == "WA 2024 medical agreement RMO Year 1 general and northern 2026 references",
+    )
+    assert_that(wa_medical.default_costing == "excluded")
+    assert_that(wa_medical.exclusion_reason == "public_appointment")
     nursing_references = {
         "SA": "SA 2022 nursing agreement RN/M Level 1 2025 annual references",
         "NT": "NT agreement Nurse 2 annual table references; pay dates unresolved",
