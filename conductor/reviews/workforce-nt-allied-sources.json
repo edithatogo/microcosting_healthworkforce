@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "nt-health-allied-register-2026",
+      "title": "NT Health Allied Health Register of Interest",
+      "uri": "https://jobs.nt.gov.au/Home/JobDetails?rtfId=360251",
+      "edition": "Employer recruitment register captured 2 December 2026; publication date unconfirmed",
+      "jurisdiction": "NT",
+      "kind": "employer recruitment register",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "9eb611c25000a0461d2884c940ded3918c5ef1f3abe026d69560bc852296d109",
+      "retrieved_at": "2026-12-01T21:29:41Z",
+      "reason": "An advertisement is not an appointment or entitlement; employer, selection, classification, pay point, employment basis, applicable agreement and dates require confirmation."
+    }
+  ]
+}
