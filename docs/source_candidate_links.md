@@ -82,11 +82,33 @@ provide its own validated inventory and source registry.
 
 The Queensland HPDO batch also uses `FineScopeInventory`, but its related
 source registry combines the award record in
-`conductor/reviews/workforce-qld-hpdo-sources.json` with the existing source
+`conductor/reviews/workforce-qld-hpdo-award-source.json` with the existing source
 records inside `examples/dapane/qld-hp3p1-release.json` and
 `examples/dapane/qld-hp3p2-release.json`. The four broad public screening cells
 remain excluded from default costing. See the source-coverage plan for the
 conditional disciplines, dated reference and distinct verification horizons.
+
+```python
+from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
+
+award = SourceRegistry.model_validate_json(
+    (reviews / "workforce-qld-hpdo-award-source.json").read_text()
+)
+releases = [
+    UnitQuoteRelease.model_validate_json(
+        (Path("examples/dapane") / f"qld-hp3p{point}-release.json").read_text()
+    )
+    for point in (1, 2)
+]
+qld_sources = SourceRegistry(
+    records=award.records
+    + tuple(record for release in releases for record in release.sources.records)
+)
+qld_inventory = FineScopeInventory.model_validate_json(
+    (reviews / "workforce-qld-hpdo-fine-scopes.json").read_text()
+)
+qld_result = review_fine_scopes(decisions, qld_inventory, qld_sources)
+```
 
 ## Queensland nursing vehicle costs
 

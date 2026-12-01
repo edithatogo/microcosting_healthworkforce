@@ -4,6 +4,8 @@
 from datetime import date
 from pathlib import Path
 
+import pytest
+
 from microcosting_healthworkforce.source_fine_scopes import (
     FineScopeInventory,
     review_fine_scopes,
@@ -24,7 +26,7 @@ def test_qld_hpdo_fine_scopes_keep_appointment_and_basis_unresolved() -> None:
         (_REVIEWS / "workforce-qld-hpdo-fine-scopes.json").read_text(),
     )
     award = SourceRegistry.model_validate_json(
-        (_REVIEWS / "workforce-qld-hpdo-sources.json").read_text(),
+        (_REVIEWS / "workforce-qld-hpdo-award-source.json").read_text(),
     )
     releases = {
         point: UnitQuoteRelease.model_validate_json(
@@ -34,7 +36,11 @@ def test_qld_hpdo_fine_scopes_keep_appointment_and_basis_unresolved() -> None:
     }
     registry = SourceRegistry(
         records=award.records
-        + tuple(release.sources.records[0] for release in releases.values()),
+        + tuple(
+            record
+            for release in releases.values()
+            for record in release.sources.records
+        ),
     )
     decisions = load_scope_review(
         _REVIEWS / "workforce-source-gap-screening-20261106.csv",
@@ -63,29 +69,44 @@ def test_qld_hpdo_fine_scopes_keep_appointment_and_basis_unresolved() -> None:
             GapTarget("QLD", "research_academic", "public"),
         },
     )
-    technician = "qld-hpdo-medical-laboratory-technician-hp3-1-20260901"
-    assert_that(
-        {
-            link.broad.profession_family
-            for link in inventory.links
-            if link.scope_id == technician
-        }
-        == {"health_science_pathology", "technical_assistant"},
-    )
+    technician_families = {
+        "medical-laboratory-technician": {
+            "health_science_pathology",
+            "technical_assistant",
+        },
+        "pharmacy-technician": {"pharmacy", "technical_assistant"},
+    }
+    for role, families in technician_families.items():
+        for point in releases:
+            scope_id = f"qld-hpdo-{role}-hp3-{point}-20260901"
+            assert_that(
+                {
+                    link.broad.profession_family
+                    for link in inventory.links
+                    if link.scope_id == scope_id
+                }
+                == families,
+            )
     assert_that(
         all(
-            release.sources.records[0].applicability == "verified"
+            any(
+                source.source_id == quote.source_id
+                and source.applicability == "verified"
+                for source in release.sources.records
+            )
             for release in releases.values()
+            for quote in release.quotes
         ),
     )
     for item in inventory.targets:
         assert_that(item.effective_from == date(2026, 9, 1))
         assert_that(item.effective_to is None)
-        assert_that(item.pay_point is not None)
         assert_that(item.employer is None)
         assert_that(item.employment_type is None)
         assert_that(item.work_pattern is None)
-        point = item.pay_point or ""
+        point = item.pay_point
+        if point is None:
+            pytest.fail("Queensland reference target is missing a pay point")
         assert_that(releases[point].quotes[0].source_id in item.source_ids)
         assert_that("employer" in report.missing_dimensions[item.scope_id])
         assert_that("employment_type" in report.missing_dimensions[item.scope_id])

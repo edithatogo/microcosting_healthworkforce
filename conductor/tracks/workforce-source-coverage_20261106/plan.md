@@ -258,7 +258,7 @@ independent source acquisitions. They are possible review routes, not proof that
 any role is classified at HP3. Other occupations and pay points remain outside
 this batch.
 
-The inventory links the [September 2026 award source](../../reviews/workforce-qld-hpdo-sources.json)
+The inventory links the [September 2026 award source](../../reviews/workforce-qld-hpdo-award-source.json)
 to the existing [HP3.1](../../../examples/dapane/qld-hp3p1-release.json) and
 [HP3.2](../../../examples/dapane/qld-hp3p2-release.json) source records.
 The recorded start is the wage-reference date, not an appointment date; an
