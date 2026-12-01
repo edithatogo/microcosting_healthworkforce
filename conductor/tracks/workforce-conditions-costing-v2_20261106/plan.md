@@ -441,6 +441,20 @@ hours separately. Scientific assumptions remain in the modernization plan.
 
 ## Phase 2: Semantic tables and complete parameter/assumption extraction
 
+### Identity-keyed component records — 1 December 2026
+
+The historical component worksheet now exposes 60 archived records keyed by
+table, jurisdiction and personnel label. Their 840 data cells retain their
+original values, types, units, roles and coordinates. The 25 annual-amount and
+25 share rows stay separate from the five formatted ALL rows for each measure;
+display ranges are not parsed as numeric observations. Incomplete rows,
+duplicate identities, Excel errors and wrong source types fail this adapter;
+the raw catalogue remains available for examination. This is one qualified
+worksheet mapping, not complete workbook semantics or source-backed pricing.
+Four focused tests passed on Python 3.15.2. An installed wheel outside the
+checkout read the pinned workbook and returned the same 25, five, 25 and five
+rows without converting their source values.
+
 - [~] Task: Verify the semantic mapping and unit tests.
   - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
     component dollars/shares, Medicare data/method notes and assumptions.
