@@ -1,6 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Segment catalogued workbook cells using explicit, reviewable table definitions."""
 
+import re
 from dataclasses import dataclass
 from decimal import Decimal
 from types import MappingProxyType
@@ -71,6 +72,7 @@ class IndexedTableRow:
     row: int
     identity_cells: tuple[TableCell, ...]
     cells: tuple[TableCell, ...]
+    identity_sources: tuple[CellRecord, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -159,19 +161,41 @@ def extract_tables(
     )
 
 
-def _literal_identity(cell: TableCell | None, table_id: str, row: int) -> str:
-    if cell is not None and cell.source.excel_type == "s":
-        value = cell.source.value
+def _identity_source(
+    cell: TableCell | None,
+    table_id: str,
+    row: int,
+    source_cells: Mapping[str, CellRecord] | None,
+) -> tuple[str, CellRecord]:
+    origin = cell.source if cell is not None else None
+    if (
+        origin is not None
+        and origin.excel_type == "f"
+        and isinstance(origin.value, str)
+        and source_cells is not None
+    ):
+        reference = re.fullmatch(r"=\$?([A-Z]{1,3})\$?([1-9][0-9]*)", origin.value)
+        target = source_cells.get("".join(reference.groups())) if reference else None
+        if (
+            target is None
+            or origin.cached_type == "e"
+            or (origin.cached is not None and origin.cached != target.value)
+        ):
+            origin = None
+        else:
+            origin = target
+    if origin is not None and origin.excel_type == "s":
+        value = origin.value
         if isinstance(value, str) and value.strip():
-            return value
+            return value, origin
     msg = f"Invalid table row identity: {table_id} row {row}"
     raise ValueError(msg)
 
 
-def index_table_rows(
+def _index_table_rows(
     table: ExtractedTable,
+    source_cells: Mapping[str, CellRecord] | None,
 ) -> Mapping[tuple[str, ...], IndexedTableRow]:
-    """Index explicit literal identity labels while preserving original cells."""
     identity_columns = tuple(
         column_index_from_string(column.column)
         for column in table.definition.columns
@@ -195,10 +219,16 @@ def index_table_rows(
     result: dict[tuple[str, ...], IndexedTableRow] = {}
     seen: set[tuple[str, ...]] = set()
     for row_number, cells in rows.items():
-        identity = tuple(
-            _literal_identity(cells.get(column), table.definition.table_id, row_number)
+        resolved = tuple(
+            _identity_source(
+                cells.get(column),
+                table.definition.table_id,
+                row_number,
+                source_cells,
+            )
             for column in identity_columns
         )
+        identity = tuple(value for value, _ in resolved)
         folded = tuple(value.strip().casefold() for value in identity)
         if folded in seen:
             msg = (
@@ -210,8 +240,45 @@ def index_table_rows(
             row_number,
             tuple(cells[column] for column in identity_columns),
             tuple(cells[column] for column in sorted(cells)),
+            tuple(source for _, source in resolved),
         )
     return MappingProxyType(result)
+
+
+def index_table_rows(
+    table: ExtractedTable,
+) -> Mapping[tuple[str, ...], IndexedTableRow]:
+    """Index explicit literal identity labels while preserving original cells."""
+    return _index_table_rows(table, None)
+
+
+def index_direct_reference_rows(
+    extraction: TableExtraction,
+    catalog: WorkbookCatalog,
+    table_id: str,
+) -> Mapping[tuple[str, ...], IndexedTableRow]:
+    """Resolve single same-sheet identity references to literal source cells."""
+    if extraction.workbook_sha256 != catalog.sha256:
+        msg = "The workbook catalogue does not match the extraction"
+        raise ValueError(msg)
+    matches = [
+        table for table in extraction.tables if table.definition.table_id == table_id
+    ]
+    if len(matches) != 1:
+        msg = "The extraction must contain one requested section"
+        raise ValueError(msg)
+    (table,) = matches
+    sheets = [sheet for sheet in catalog.sheets if sheet.name == table.definition.sheet]
+    if len(sheets) != 1:
+        msg = "The workbook catalogue must contain the section sheet"
+        raise ValueError(msg)
+    source_cells = {cell.coordinate: cell for cell in sheets[0].cells}
+    if len(source_cells) != len(sheets[0].cells) or any(
+        source_cells.get(cell.coordinate) != cell.source for cell in table.cells
+    ):
+        msg = "The section cells do not match the workbook catalogue"
+        raise ValueError(msg)
+    return _index_table_rows(table, source_cells)
 
 
 def extract_vehicle_opening_amounts(

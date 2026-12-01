@@ -472,6 +472,20 @@ Ten focused tests passed on Python 3.15.2. An installed wheel reproduced the
 same section counts outside the checkout. The complete 60-row component-record
 output matched the prior installed wheel's output fingerprint.
 
+### Direct-reference identity lineage — 1 December 2026
+
+An opt-in, catalogue-bound index traces 990 identity formulas in two
+publication sections directly to nonblank literal cells on the same sheet.
+The 330 resulting rows retain both the original formula cells and the literal
+source cells; missing formula caches remain missing. Expressions, formula
+chains, missing/error targets, conflicting caches and mismatched workbook
+fingerprints fail closed. This is source-reference lineage, not an Excel
+recalculation or scientific acceptance. With the literal index, 112 sections
+and 2,567 rows are indexable; eight identity-bearing sections remain open and
+147 sections declare no identity columns. Fourteen focused tests passed on
+Python 3.15.2, including both complete original sections and the existing
+literal and component contracts.
+
 - [~] Task: Verify the semantic mapping and unit tests.
   - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
     component dollars/shares, Medicare data/method notes and assumptions.

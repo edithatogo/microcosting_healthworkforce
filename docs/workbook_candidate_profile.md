@@ -64,6 +64,34 @@ rows) meet that rule. Ten identity-bearing sections need separate review, and
 147 sections declare no identity columns. These
 counts do not establish complete semantic or source-backed acceptance.
 
+## Trace direct-reference identity labels
+
+Two additional sections contain identity formulas that refer directly to
+literal cells on the same sheet. Use an explicit catalogue-bound index to
+trace them:
+
+```python
+from microcosting_healthworkforce.workbook_tables import index_direct_reference_rows
+
+rows = index_direct_reference_rows(
+    review.extraction,
+    catalog,
+    "WS10-R01-formatted_formula",
+)
+row = rows[("Admin staff", "Annual Leave", "ALL")]
+```
+
+`row.identity_cells` retains the original formula cells and their cache state;
+`row.identity_sources` retains the referenced literal cells. Literal identity
+cells are also accepted; an identity formula must be a single same-sheet cell
+reference to a nonblank literal. The catalogue and extraction must have
+matching workbook fingerprints and section cells. The adapter rejects formula
+chains, expressions, missing or error targets, and conflicting cached values. It
+does not recalculate Excel or fill a missing cache. The original workbook has
+330 such rows and 990 identity references in these two sections. Together with
+the literal index above, 112 sections and 2,567 rows can be indexed; eight
+identity-bearing sections still require review.
+
 ## Read component records
 
 The mapped `Components $ and %` worksheet can also be read by its original
