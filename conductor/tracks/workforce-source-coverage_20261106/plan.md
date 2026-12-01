@@ -553,6 +553,20 @@ broad cells with a conditional reference and 201 with a route or exclusion;
 all broad default costing remains excluded. Ten reviewed batches contain 35
 scopes, 41 links to 27 broad cells, 34 source IDs and 27 held fingerprints.
 
+### NT allied-health recruitment source — 2 December 2026
+
+The held [NT Health allied-health recruitment register](https://jobs.nt.gov.au/Home/JobDetails?rtfId=360251)
+names pharmacists and dental or oral-health therapists for potential
+Professional 1–3 appointments. The [source record](../../reviews/workforce-nt-allied-sources.json)
+and [fine scopes](../../reviews/workforce-nt-allied-fine-scopes.json) add two
+conditional references. Selection, pay point, employment basis, governing
+agreement, dates and roster remain unresolved for an actual worker. The screen
+now has 377 of 576 broad cells with a conditional reference and 199 with a
+route or exclusion; every broad default remains excluded. Eleven reviewed
+batches contain 37 scopes, 43 links to 29 broad cells, 35 source IDs and 28
+held fingerprints. Expired vacancy pages with removed details are not held
+as evidence of their earlier content.
+
 ## Victorian scientist reconciliation — 6 November 2026
 
 The [source reconciliation](../../reviews/victorian-scientist-source-reconciliation-20261106.md)

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "nt-health-allied-pharmacist",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "NT Department of Health; individual appointment unconfirmed",
+      "occupation": "Pharmacist",
+      "source_ids": [
+        "nt-health-allied-register-2026"
+      ]
+    },
+    {
+      "scope_id": "nt-health-allied-oral-health-therapist",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "NT Department of Health; individual appointment unconfirmed",
+      "occupation": "Dental or Oral Health Therapist",
+      "source_ids": [
+        "nt-health-allied-register-2026"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "nt-health-allied-pharmacist",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nt-health-allied-oral-health-therapist",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "dental",
+        "sector": "public"
+      }
+    }
+  ]
+}
