@@ -1520,6 +1520,22 @@ payments are synthetic assumptions. The example does not establish an
 individual entitlement or a complete payroll cost. Further recall guarantees,
 travel, cross-call duplicate detection and boundary interactions remain open.
 
+### WA workplace repeat-recall example — 1 December 2026
+
+The [fictional two-call replay](../../../docs/recall_windows.md#wa-workplace-repeat-recall-example)
+uses the existing synthetic Consultant Year 1 weekday quote and the selected
+first-commencement window method. Two qualifying workplace calls within three
+hours retain 25 minutes of actual work and one three-hour guarantee, priced at
+AUD 247.50 per hour for exactly AUD 742.50. Clause 33(2)(d) provides the
+selected minimum and addresses a further minimum for a subsequent call;
+clause 33(2)(e) separately describes an actual-time-only case.
+
+The appointment, eligibility, complete history, selected contiguous payment
+window and rate are assumptions for this example. The replay does not decide
+on-call payment during a guarantee or qualify travel, ordinary duty, exact
+boundary or three-or-more-call interactions. It does not establish a real
+entitlement or the complete WA recall rules.
+
 ### Historical sensitivity input links
 
 Each row below joins the archived scenario field to the same parameter key in

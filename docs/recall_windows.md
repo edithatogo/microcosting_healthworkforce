@@ -37,3 +37,37 @@ The adapter supplies planned flat-rate guarantee costing. Combining guarantees
 with work-based cumulative overtime, source-specific eligibility, payroll
 rounding or separately payable overlapping duties requires explicit rule
 qualification; guarantee time must not silently become overtime work history.
+
+## WA workplace repeat-recall example
+
+The [WA medical practitioners agreement](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf#page=44)
+clause 33(2)(d) describes a three-hour minimum for the selected workplace
+recall and no further minimum when a practitioner recommences work within
+three hours of starting a previous qualifying recall. Clause 33(2)(e) treats
+the separately described senior-practitioner case differently: its payment is
+for actual time without that minimum.
+
+The fictional example assumes an eligible Consultant Year 1 at a metropolitan
+hospital, with no earlier relevant recall. On Monday 30 November 2026, the
+first call is worked from 18:00 to 18:15 and the second from 19:00 to 19:10
+Perth time. The selected first-commencement method places both calls in one
+three-hour window. It retains 25 minutes of actual work and prices the
+three-hour guarantee at the existing example's selected weekday recall quote
+of AUD 247.50 per hour, for an exact total of AUD 742.50.
+
+With the hash-matching agreement held privately, run from the checkout:
+
+```sh
+.venv/bin/python -m scripts.replay_wa_repeat_recall \
+  --agreement /private/path/to/medical-agreement.pdf \
+  --output /private/path/to/new-receipt.json
+```
+
+The example reuses the existing synthetic quote and source record; it does not
+derive eligibility or validate the quoted amount from the PDF. It assumes the
+minimum is a contiguous paid window at that rate and that both calls and the
+window are within the selected weekday period. The result does not establish
+an individual entitlement or resolve chains of three or more recalls, boundary
+cases, travel, normal-duty interaction, on-call payment during a guarantee,
+other allowances or payroll rounding. The source and appointment must be
+reviewed for any real case.

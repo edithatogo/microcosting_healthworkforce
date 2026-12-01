@@ -19,6 +19,7 @@ from microcosting_healthworkforce.dapane_adapter import (
 )
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from scripts import replay_wa_oncall_recall as reference
+from scripts import replay_wa_repeat_recall as repeat_reference
 from tests.checks import assert_that
 
 if TYPE_CHECKING:
@@ -54,6 +55,38 @@ def test_separate_roster_periods_price_exactly(scenario: tuple[Path, Path]) -> N
     assert_that(prices == [Decimal(165) * Decimal("1.5"), Decimal("26.02")])
     digest = sha256(scenario[1].read_bytes()).hexdigest()
     assert_that(result.rule.source_sha256 == digest)
+
+
+def test_repeat_recall_preserves_work_and_one_guarantee(
+    scenario: tuple[Path, Path],
+) -> None:
+    """Two fictional calls inside one three-hour window cost one guarantee."""
+    result = repeat_reference.replay(*scenario)
+    assert_that(len(result.windows) == 1)
+    window = result.windows[0]
+    minute = 60 * 1_000_000
+    expected_calls = 2
+    assert_that(len(window.events) == expected_calls)
+    assert_that(window.worked_microseconds == 25 * minute)
+    assert_that(window.payable_microseconds == 180 * minute)
+    assert_that(
+        Fraction(
+            result.ledger.exact_total_numerator,
+            result.ledger.exact_total_denominator,
+        )
+        == Fraction(1485, 2),
+    )
+    assert_that(
+        result.ledger.rows[0].source_sha256
+        == sha256(scenario[1].read_bytes()).hexdigest(),
+    )
+
+
+def test_repeat_recall_requires_the_held_source(scenario: tuple[Path, Path]) -> None:
+    """The synthetic replay cannot substitute another agreement edition."""
+    scenario[1].write_bytes(b"different agreement")
+    with pytest.raises(ValueError, match="Source bytes"):
+        repeat_reference.replay(*scenario)
 
 
 def test_selected_allocations_replay_in_dapane(scenario: tuple[Path, Path]) -> None:
