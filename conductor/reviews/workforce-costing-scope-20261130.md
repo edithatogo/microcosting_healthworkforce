@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 53 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 55 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 24 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 365 targets have at least one specific salary, condition or source-scope
+The 367 targets have at least one specific salary, condition or source-scope
 reference; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,11 +29,22 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 211 targets have
+not an accepted price. The other 209 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
+
+The Tasmanian Department of Health's allied-health employment register lists
+pharmacists and medical scientists among Level 1–2 professions and advertises
+AUD 81,614–117,074 pro rata across several possible employment bases. Those
+amounts match the first and qualified upper points in the agreement's December
+2025 column. The agreement separately lists December 2026 amounts, effective
+from the first full pay period commencing on or after 1 December 2026. The
+register does not establish an individual's appointment, qualification,
+payroll dates, casual loading or applicable current amount.
+[Employer register](https://careers.jobs.tas.gov.au/jobs/allied-health-professional-fixed-term-and-casual-employment-register-2026-2028-north-tas-australia-north-west-south-statewide)
+· [Agreement, Schedule 5 Table 1](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855133/Allied-Health-Professionals-Public-Sector-Union-Wages-Agreement-2025.pdf#page=100)
 
 Three Canberra Health Services position descriptions identify a rotational
 clinical pharmacist at Pharmacist Level 2/3, a senior diagnostic genomics

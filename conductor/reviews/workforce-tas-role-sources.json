@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "tas-allied-health-agreement-2025",
+      "title": "Allied Health Professionals Public Sector Union Wages Agreement 2025",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855133/Allied-Health-Professionals-Public-Sector-Union-Wages-Agreement-2025.pdf",
+      "edition": "[2026] TASIC 18, T15332",
+      "jurisdiction": "TAS",
+      "kind": "filed agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "retrieved_at": "2026-11-06T13:45:11Z",
+      "effective_from": "2025-07-01",
+      "nominal_expiry": "2028-06-30",
+      "reason": "Schedule 1 scope, appointment, qualification, pay point, payroll period and later variations must be assessed separately."
+    },
+    {
+      "source_id": "tas-doh-ahp-recruitment-2026-2028",
+      "title": "Tasmanian Department of Health allied health professional employment register 2026-2028",
+      "uri": "https://careers.jobs.tas.gov.au/jobs/allied-health-professional-fixed-term-and-casual-employment-register-2026-2028-north-tas-australia-north-west-south-statewide",
+      "edition": "Observed 1 December 2026; register closes 30 June 2028",
+      "jurisdiction": "TAS",
+      "kind": "employer employment register",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "4b6fa3232101c1c9e0db2b5f2b5d005dbed4ed2697cf2b78fc5c32ff69bc714f",
+      "retrieved_at": "2026-12-01T11:53:12Z",
+      "reason": "The advertised range and role list do not establish appointment, individual pay point or the date of a later wage increase."
+    }
+  ]
+}
