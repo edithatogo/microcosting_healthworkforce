@@ -1114,3 +1114,24 @@ classification, payroll period or service duration. The broad public medical
 target remains excluded from default costing. This adds one conditional target
 reference; 286 of 576 screening targets now have at least one, with 290 lacking
 one. Source coverage, allowances and real appointment applicability remain open.
+
+## NSW public pharmacist weekly reference — 1 December 2026
+
+The [2025 pharmacists award](https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-pharmacists.pdf#page=5)
+lists Grade 1 Year 1 and Year 5 at AUD 1,668.95 and AUD 2,171.37 per week
+in the column for the first full pay period on or after 1 July 2026. The
+captured PDF has SHA-256
+`a70730aa2a9e25c5bae7894a7664c549415fd7f71e3cd6e9dc61aa050f9e8df7`.
+Clause 8 covers specified NSW Health Service classifications and excludes the
+County of Yancowinna. The [Commission index](https://irc.nsw.gov.au/industrial-instruments/awards/IRC_procedures_legislation_awards_index_H.html)
+records the award made on 14 October 2025, effective from 1 July 2025 and
+published on 21 January 2026. Review later variations and the applicable pay
+calendar separately.
+
+The [synthetic Year 1 example](../../../examples/dapane/nsw-pharmacist-grade1-2026-reference.json)
+assumes a covered NSW Health Service appointment outside the excluded county
+and a 30 November 2026 period start. Three-quarters of a weekly valuation unit
+is exactly AUD 100137/80 in Workforce and Dapane. It is not evidence of an
+actual appointment, payroll proration or complete labour cost. The broad
+target remains excluded from default costing. The register has 287 of 576
+targets with a conditional reference and 289 without one.

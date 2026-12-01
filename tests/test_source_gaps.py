@@ -20,7 +20,7 @@ from tests.checks import assert_that
 from tests.test_source_registry import source
 
 SCREENED_TARGETS = 576
-SCOPED_REFERENCES = 286
+SCOPED_REFERENCES = 287
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:
@@ -200,6 +200,12 @@ def test_costing_scope_matches_every_published_screening_target() -> None:
         ),
     )
     assert_that(nsw_nursing.exclusion_reason == "public_appointment")
+    nsw_pharmacy = decisions[GapTarget("NSW", "pharmacy", "public")]
+    assert_that(
+        nsw_pharmacy.scoped_reference
+        == "NSW 2025 pharmacists award Grade 1 2026 weekly references",
+    )
+    assert_that(nsw_pharmacy.default_costing == "excluded")
     wa_medical = decisions[GapTarget("WA", "medical", "public")]
     assert_that(
         wa_medical.scoped_reference
