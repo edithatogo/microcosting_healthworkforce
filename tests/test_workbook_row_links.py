@@ -11,7 +11,7 @@ import openpyxl
 import pytest
 
 from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
-from microcosting_healthworkforce.workbook_profile import load_candidate_profile
+from microcosting_healthworkforce.workbook_row_crosswalk import build_row_crosswalk
 from microcosting_healthworkforce.workbook_tables import (
     ColumnMeaning,
     LinkedTableRow,
@@ -23,7 +23,7 @@ from tests.checks import assert_that
 
 if TYPE_CHECKING:
     from microcosting_healthworkforce.workbook_catalog import WorkbookCatalog
-    from microcosting_healthworkforce.workbook_tables import TableExtraction
+    from microcosting_healthworkforce.workbook_tables import TableCell, TableExtraction
 
 
 def _example(
@@ -172,37 +172,35 @@ def test_original_output_sections_match_their_selected_identity_rows() -> None:
         / "Labour Model - v3, 20240328.xlsx"
     )
     catalog = read_workbook_catalog(workbook)
-    extraction = load_candidate_profile().reconcile(catalog).extraction
+    crosswalk = build_row_crosswalk(catalog)
+    extraction = crosswalk.extraction
     tables = {table.definition.table_id: table for table in extraction.tables}
-    pairs: list[tuple[str, str]] = []
-    three_parts = 3
-    for name in tables:
-        parts = name.split("-")
-        if parts[0] in ("WS01", "WS02") and parts[-1].startswith("year"):
-            base = "-".join(parts[:-1]) + "-inputs"
-        elif (
-            parts[0] == "WS06"
-            and len(parts) == three_parts
-            and parts[1] in ("R01", "R02", "R03", "R04", "R05")
-            and parts[2] != "inputs"
-        ):
-            base = "-".join(parts[:2]) + "-inputs"
-        elif (
-            parts[0] == "WS07"
-            and len(parts) == three_parts
-            and parts[2] != "identities"
-        ):
-            base = "-".join(parts[:2]) + "-identities"
-        else:
-            continue
-        pairs.append((base, name))
     expected_sections, expected_rows = 137, 955
-    assert_that(len(pairs) == expected_sections)
+    expected_indexed, indexed_rows = 128, 2697
+    assert_that(len(crosswalk.linked) == expected_sections)
+    assert_that(len(crosswalk.indexed) == expected_indexed)
+    assert_that(sum(len(rows) for rows in crosswalk.indexed.values()) == indexed_rows)
+    remaining_sections = 8
+    assert_that(len(crosswalk.other) == remaining_sections)
+    assert_that(crosswalk.other["WS06-R06-isolated"] == "unresolved_value")
+    assert_that(crosswalk.other["WS20-R01"] == "unresolved_value")
+    assert_that(
+        set(crosswalk.indexed) | set(crosswalk.linked) | set(crosswalk.other)
+        == set(tables),
+    )
+    direct = next(iter(crosswalk.indexed["WS10-R01-formatted_formula"].values()))
+    assert_that(any(cell.source.excel_type == "f" for cell in direct.identity_cells))
+    assert_that(any(source.excel_type == "s" for source in direct.identity_sources))
+    with pytest.raises(TypeError):
+        cast("dict[str, str]", crosswalk.other)["WS06-R06-isolated"] = "context"
     linked_rows = 0
-    for base, name in pairs:
-        rows = link_table_rows(extraction, catalog, base, name)
+    formula_cells: list[TableCell] = []
+    for name, rows in crosswalk.linked.items():
         linked_rows += len(rows)
         returned_cells = [cell for row in rows.values() for cell in row.value_cells]
+        formula_cells.extend(
+            cell for cell in returned_cells if cell.source.excel_type == "f"
+        )
         target = tables[name]
         expected_cells = [
             cell
@@ -220,8 +218,13 @@ def test_original_output_sections_match_their_selected_identity_rows() -> None:
             assert_that(same_row)
             assert_that(all(cell.table_id == name for cell in row.value_cells))
     assert_that(linked_rows == expected_rows)
-    example = link_table_rows(extraction, catalog, "WS01-R01-inputs", "WS01-R01-year0")
+    expected_formulas = 4425
+    assert_that(len(formula_cells) == expected_formulas)
+    assert_that(all(cell.source.cached is None for cell in formula_cells))
+    example = crosswalk.linked["WS01-R01-year0"]
     row = example[("VIC", "Lab technician", "LT")]
     expected_row = 4
     assert_that(row.identity.row == expected_row)
     assert_that(all(cell.coordinate.endswith("4") for cell in row.value_cells))
+    with pytest.raises(ValueError, match="SHA-256"):
+        build_row_crosswalk(replace(catalog, sha256="0" * 64))

@@ -181,6 +181,34 @@ number does not itself prove that two sections have the same meaning: the caller
 must review the pairing. These links do not calculate formulas, resolve missing
 caches or establish accepted prices or scientific validity.
 
+## Reconcile the candidate row crosswalk
+
+`build_row_crosswalk(catalog)` assembles the existing reviewed identity indexes
+and same-row output links into one read-only view of the fingerprinted workbook.
+It also identifies sections that are context, headers, an unevaluated formula
+or unresolved values. Original cells remain available in the extraction; no
+value or missing cache is replaced.
+
+```python
+from microcosting_healthworkforce.workbook_row_crosswalk import build_row_crosswalk
+
+crosswalk = build_row_crosswalk(catalog)
+source_row = crosswalk.indexed["WS01-R01-inputs"][("VIC", "Lab technician", "LT")]
+output_row = crosswalk.linked["WS01-R01-year0"][("VIC", "Lab technician", "LT")]
+```
+
+For the pinned edition, all 273 candidate sections have a structural
+disposition: 128 indexed sections, 137 linked output sections and eight other
+sections. The indexed sections contain 2,697 identity rows; the output links
+contain 955 row associations and retain 6,555 populated output cells, including
+4,425 formulas without saved caches. The two unresolved historical values retain
+their unresolved disposition. Changed source fingerprints, invalid identities,
+incompatible links and unclassified sections fail instead of being inferred.
+
+This accounts for structural sections and original cells. The remaining unit,
+formula meaning, source applicability and scientific review tasks are separate;
+the crosswalk does not calculate formulas or certify historical results.
+
 ## Compare historical enrolment literals
 
 For the same fingerprinted workbook, `extract_medicare_observations(catalog)`
