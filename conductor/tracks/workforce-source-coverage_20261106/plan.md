@@ -217,6 +217,18 @@ response does not establish instrument coverage, currency, rights or scope.
     record unresolved ownership/identity/access questions without starting a
     competing source or native operation.
 
+### Screening breakdown — 1 December 2026
+
+The [source-scope report](../../../docs/source_candidate_links.md#summarize-screening-decisions)
+reconciles the existing decisions by jurisdiction, profession family and sector,
+with optional exact-label filters and input fingerprints. The current register
+contains 576 broad targets: 353 have a conditional reference, 223 do not, and
+all remain excluded from default costing. Each jurisdiction contains 72 targets;
+each sector contains 96. The contracted-service sector has no scoped references
+in this edition. These are screening cells, not individual applicability,
+accepted prices, distinct source editions or acquisitions. Actual employer,
+classification, instrument chains and source acceptance remain open.
+
 ## Victorian scientist reconciliation — 6 November 2026
 
 The [source reconciliation](../../reviews/victorian-scientist-source-reconciliation-20261106.md)
