@@ -13,7 +13,7 @@ lazy from datetime import date
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from microcosting_healthworkforce.source_gaps import GapTarget  # noqa: TC001 - Pydantic resolves this type at runtime.
-from microcosting_healthworkforce.source_registry import SourceRegistry
+from microcosting_healthworkforce.source_registry import SourceRecord, SourceRegistry
 
 if TYPE_CHECKING:
     from microcosting_healthworkforce.source_gaps import ScopeDecision
@@ -213,4 +213,130 @@ def review_fine_scopes(
             for item in sorted(inventory.targets, key=lambda value: value.scope_id)
         },
         source_ids=tuple(sorted(linked_sources)),
+    )
+
+
+@dataclass(frozen=True)
+class FineScopePortfolio:
+    """Reconciled declared targets, source records and their batch provenance."""
+
+    inventory: FineScopeInventory
+    sources: SourceRegistry
+    review: FineScopeReview
+    scope_batches: dict[str, tuple[str, ...]]
+    source_batches: dict[str, tuple[str, ...]]
+
+    def targets_for(self, broad: GapTarget) -> tuple[FineScope, ...]:
+        """Return declared review targets for a known broad cell, not coverage."""
+        linked = {link.broad for link in self.inventory.links}
+        if broad not in linked and broad not in self.review.unlinked_broad:
+            msg = "Unknown broad target"
+            raise ValueError(msg)
+        identities = {
+            link.scope_id for link in self.inventory.links if link.broad == broad
+        }
+        return tuple(
+            item for item in self.inventory.targets if item.scope_id in identities
+        )
+
+    def related_source_chain(self, scope_id: str) -> tuple[str, ...]:
+        """Return directly related IDs and supersession ancestors, not eligibility."""
+        target = next(
+            (item for item in self.inventory.targets if item.scope_id == scope_id),
+            None,
+        )
+        if target is None:
+            msg = "Unknown fine scope"
+            raise ValueError(msg)
+        by_id = {record.source_id: record for record in self.sources.records}
+        seen: set[str] = set()
+        pending = list(target.source_ids)
+        while pending:
+            identity = pending.pop()
+            if identity not in seen:
+                seen.add(identity)
+                pending.extend(by_id[identity].supersedes)
+        return tuple(sorted(seen))
+
+    @property
+    def held_fingerprints(self) -> dict[str, tuple[str, ...]]:
+        """Group held records by identical bytes, not by acquisition or coverage."""
+        groups: dict[str, list[str]] = {}
+        for record in self.sources.records:
+            if record.sha256 is not None:
+                groups.setdefault(record.sha256, []).append(record.source_id)
+        return {
+            digest: tuple(sorted(identities))
+            for digest, identities in sorted(groups.items())
+        }
+
+
+def review_fine_scope_batches(
+    decisions: Mapping[GapTarget, ScopeDecision],
+    batches: Mapping[str, tuple[FineScopeInventory, SourceRegistry]],
+) -> FineScopePortfolio:
+    """Combine individually validated batches while retaining their provenance.
+
+    Equal IDs must describe equal records; case variants or conflicting records
+    fail closed. Different IDs with the same hash remain separate records. A
+    shared target or source is counted once, regardless of the number of links.
+    The resulting links and source chains are leads, not qualified coverage.
+    """
+    if (
+        not batches
+        or any(not name or name != name.strip() for name in batches)
+        or len({name.casefold() for name in batches}) != len(batches)
+    ):
+        msg = "Source batches require distinct, nonblank, unpadded names"
+        raise ValueError(msg)
+
+    targets: dict[str, FineScope] = {}
+    sources: dict[str, SourceRecord] = {}
+    links: set[tuple[str, GapTarget]] = set()
+    scope_names: dict[str, set[str]] = {}
+    source_names: dict[str, set[str]] = {}
+    for batch_name, (inventory, registry) in sorted(batches.items()):
+        review_fine_scopes(decisions, inventory, registry)
+        for item in inventory.targets:
+            key = item.scope_id.casefold()
+            if key in targets and targets[key] != item:
+                msg = "Conflicting fine scope identity across batches"
+                raise ValueError(msg)
+            targets[key] = item
+            scope_names.setdefault(item.scope_id, set()).add(batch_name)
+        for record in registry.records:
+            key = record.source_id.casefold()
+            if key in sources and sources[key] != record:
+                msg = "Conflicting source identity across batches"
+                raise ValueError(msg)
+            sources[key] = record
+            source_names.setdefault(record.source_id, set()).add(batch_name)
+        links.update((link.scope_id, link.broad) for link in inventory.links)
+
+    combined_inventory = FineScopeInventory(
+        targets=tuple(sorted(targets.values(), key=lambda item: item.scope_id)),
+        links=tuple(
+            FineScopeLink(scope_id=scope_id, broad=broad)
+            for scope_id, broad in sorted(
+                links,
+                key=lambda pair: (
+                    pair[0],
+                    pair[1].jurisdiction,
+                    pair[1].profession_family,
+                    pair[1].sector,
+                ),
+            )
+        ),
+    )
+    combined_sources = SourceRegistry(
+        records=tuple(sources[key] for key in sorted(sources)),
+    )
+    return FineScopePortfolio(
+        inventory=combined_inventory,
+        sources=combined_sources,
+        review=review_fine_scopes(decisions, combined_inventory, combined_sources),
+        scope_batches={key: tuple(sorted(value)) for key, value in scope_names.items()},
+        source_batches={
+            key: tuple(sorted(value)) for key, value in source_names.items()
+        },
     )
