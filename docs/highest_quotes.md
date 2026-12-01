@@ -1,6 +1,6 @@
-# Highest comparable quoted allowances
+# Highest comparable unit quotes
 
-`price_highest_quotes` in `src.highest_quotes` pays one maximum rate per explicitly
+`price_highest_quotes` in `microcosting_healthworkforce.highest_quotes` pays one maximum rate per explicitly
 qualified exposure window. The same API supports snapshots and dated windows.
 It preserves eligible losing prices, every tied winning quote ID and one
 lexicographically selected paid ID. Ties do not produce multiple payments.
@@ -35,3 +35,15 @@ whole-period higher-of rule, rolling 24-hour cap, minimum engagement, incrementa
 height/scaffold interpretation or cross-call duplicate detection. It does not
 combine the winning allowance with salary, taxes or employer on-cost ledgers.
 Public tests use fictional prices and source assertions.
+
+## Explicit salary-floor scenario
+
+A [fictional South Australian assistant release](../examples/dapane/sa-aha-floor-synthetic-reference.json)
+and [request](../examples/dapane/sa-aha-floor-synthetic-request.json) compare
+the published AHA1 increment 1 and AHA2 increment 3 annual amounts under an
+explicit assumption that the approval undertaking applies. An annual-equivalent
+quantity of 0.2 gives the single higher quote `67979/5` AUD. This quantity is
+provided independently of the one-hour exposure window; it does not imply a
+full year of service, an actual appointment or an automatic duration calculation.
+The source scope, award equivalence and payroll boundary must be verified for
+any real case. See the [unit CLI guide](unit_quote_cli.md) for a runnable request.

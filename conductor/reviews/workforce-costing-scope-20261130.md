@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 55 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 59 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 25 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 368 targets have at least one specific salary, condition or source-scope
+The 372 targets have at least one specific salary, condition or source-scope
 reference; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,11 +29,24 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 208 targets have
+not an accepted price. The other 204 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
+
+The South Australian Allied Health Professionals, Assistants and Psychologists
+Enterprise Agreement 2025 names occupational therapists, dental therapists and
+pharmacists. Its approval undertaking sets an AHA2 increment 3 salary floor
+for certain allied-health assistants whose award classification would be OS1 or
+the first two OS2 increments. Schedule 2.2 lists AHA1 increment 1 at AUD 52,382
+and AHA2 increment 3 at AUD 67,979 for the first full pay period on or after
+1 May 2026. The employer, covered agency, award equivalence, applicable payroll
+period and later variations must be verified for an actual case. The [WA Country
+Health Service salary page](https://www.wacountry.health.wa.gov.au/Our-workforce/Work-with-us/Allied-health-and-health-science-careers/Salaries-and-benefits---Allied-Health-Professionals)
+lists a distinct allied-health classification stream; its [career page](https://www.wacountry.health.wa.gov.au/Our-workforce/Work-with-us/Allied-health-and-health-science-careers)
+identifies physiotherapy among its roles. These references do not establish an
+individual appointment or a universal rate. [SA agreement and undertaking](https://www.sahealth.sa.gov.au/wps/wcm/connect/7bf26112-eada-4777-a5b1-cdde7a344c41/Allied%2BHealth%2BProfessionals%2C%2BAssistants%2Band%2BPsychologists%2BEnterprise%2BAgreement%2B2025.pdf?MOD=AJPERES)
 
 The ANU eHealth Clinical Psychologist advertisement identifies a fixed-term,
 0.2 FTE ANU Officer 8 (Specialist) role with an annual full-time-equivalent

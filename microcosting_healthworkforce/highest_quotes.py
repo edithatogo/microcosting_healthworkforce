@@ -1,5 +1,5 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""Highest-only pricing of complete reviewed comparable allowance alternatives."""
+"""Highest-only pricing of complete reviewed comparable unit-quote alternatives."""
 
 from dataclasses import dataclass
 from datetime import date, timedelta

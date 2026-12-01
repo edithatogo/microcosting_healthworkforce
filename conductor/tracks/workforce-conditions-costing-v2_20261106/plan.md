@@ -2072,3 +2072,28 @@ verified to come from that extracted tree. The CI workflow now repeats this
 bounded archive check and runs the two synthetic requests with an installed
 wheel. The full workbook suite still requires the original workbook and its
 existing qualification; the source-review subset does not close Phase 7.
+
+
+### Source-linked assistant floor scenario — 2 December 2026
+
+The South Australian agreement's approval undertaking identifies an AHA2.3
+salary floor for a subset of allied-health assistants. The new highest-quote
+CLI mode delegates to the existing same-unit comparison and requires explicit
+eligibility, a reviewed comparison and a scoped release. The accompanying
+synthetic release assumes an eligible AHA1.1 assignment and compares the
+1 May 2026 schedule amounts of AUD 52,382 and 67,979; 0.2 annual-equivalent
+units select the latter once for the exact result `67979/5` AUD. The fixture
+horizon, employment, equivalence and quantity are assumptions. In particular,
+the exposure window does not derive annual duration. This is not an accepted
+worker rate, comprehensive award implementation or completion of phases 2–7.
+
+The focused interface, comparison, source and portfolio checks passed after
+correcting the overlapping-scope count. Fourteen source and example checks then
+passed from an extracted source archive, with the import verified in that tree.
+The installed wheel ran the snapshot, event and highest CLI examples outside the
+checkout; the latter preserved the exact selected fraction. Both artifact steps
+used Python 3.15.2. The wheel SHA-256 was
+`dd0cda76dac303fa2db3450181a46802dabdba72a6e88a308b08e81a02dad074`;
+the source archive SHA-256 was
+`85a07eb5df3ac4559f27f1fec6abedf8b018792814291da0c4af2cf440bfa94d`.
+These checks do not qualify the full workbook or whole workforce track.

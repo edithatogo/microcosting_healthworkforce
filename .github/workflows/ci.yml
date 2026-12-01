@@ -76,6 +76,10 @@ jobs:
               --request "$GITHUB_WORKSPACE/examples/dapane/anu-psychology-synthetic-$mode.json" \
               --output "$RUNNER_TEMP/workforce-$mode.json"
           done
+          "$RUNNER_TEMP/workforce-wheel/bin/microcosting-healthworkforce-units" \
+            --release "$GITHUB_WORKSPACE/examples/dapane/sa-aha-floor-synthetic-reference.json" \
+            --request "$GITHUB_WORKSPACE/examples/dapane/sa-aha-floor-synthetic-request.json" \
+            --output "$RUNNER_TEMP/workforce-highest.json"
           "$RUNNER_TEMP/workforce-wheel/bin/python" -I - <<'PY'
           import json
           import os
@@ -86,6 +90,10 @@ jobs:
               result = json.loads((Path(os.environ["RUNNER_TEMP"]) / f"workforce-{name}.json").read_text())
               assert result["mode"] == mode
               assert Fraction(result["result"]["total"]) == Fraction(124392, 5)
+          result = json.loads((Path(os.environ["RUNNER_TEMP"]) / "workforce-highest.json").read_text())
+          assert result["mode"] == "highest" and result["result"]["scenario"] is True
+          assert Fraction(result["result"]["prices"]["total"]) == Fraction(67979, 5)
+          assert result["result"]["selections"][0]["selected_quote_id"] == "aha2-3-undertaking-floor"
           PY
       - name: Qualify source archive without workbook
         shell: bash
@@ -104,6 +112,11 @@ jobs:
               required = (
                   "LICENSE", "tests/__init__.py", "tests/checks.py",
                   "tests/test_anu_psychology_source.py", "tests/test_source_portfolio.py",
+                  "tests/test_sa_aha_floor.py",
+                  "examples/dapane/sa-aha-floor-synthetic-reference.json",
+                  "examples/dapane/sa-aha-floor-synthetic-request.json",
+                  "conductor/reviews/workforce-sa-wa-allied-fine-scopes.json",
+                  "conductor/reviews/workforce-sa-wa-allied-sources.json",
                   "examples/dapane/anu-psychology-synthetic-reference.json",
                   "examples/dapane/anu-psychology-synthetic-request.json",
                   "examples/dapane/anu-psychology-synthetic-events.json",
@@ -120,7 +133,7 @@ jobs:
           cd "$RUNNER_TEMP/workforce-extracted"/*/
           "$GITHUB_WORKSPACE/.venv/bin/python" -c 'from pathlib import Path; import microcosting_healthworkforce as m; assert Path(m.__file__).resolve().is_relative_to(Path.cwd())'
           "$GITHUB_WORKSPACE/.venv/bin/python" -m pytest --disable-socket --allow-unix-socket --timeout=120 \
-            tests/test_anu_psychology_source.py tests/test_source_portfolio.py -q
+            tests/test_anu_psychology_source.py tests/test_source_portfolio.py tests/test_sa_aha_floor.py -q
       - name: Upload coverage using GitHub OIDC
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:

@@ -1,5 +1,5 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""Price explicit snapshot or dated-event quantities against a unit-quote release."""
+"""Price explicit unit quantities or reviewed highest-quote alternatives."""
 
 import argparse
 from dataclasses import dataclass
@@ -10,6 +10,12 @@ lazy from datetime import date
 
 from pydantic import Field, TypeAdapter, model_validator
 
+from microcosting_healthworkforce.highest_quotes import (
+    HighestQuoteCase,
+    HighestQuoteResult,
+    HighestQuoteRule,
+    price_highest_quotes,
+)
 from microcosting_healthworkforce.unit_quotes import (
     QuoteModel,
     QuoteQuantity,
@@ -42,8 +48,16 @@ class QuoteEventsRequest(QuoteModel):
     quantities: tuple[QuoteQuantity, ...] = Field(min_length=1)
 
 
+class QuoteHighestRequest(QuoteModel):
+    """Reviewed comparable alternatives for one or more explicit windows."""
+
+    mode: Literal["highest"]
+    rule: HighestQuoteRule
+    cases: tuple[HighestQuoteCase, ...] = Field(min_length=1)
+
+
 type QuoteRequest = Annotated[
-    QuoteSnapshotRequest | QuoteEventsRequest,
+    QuoteSnapshotRequest | QuoteEventsRequest | QuoteHighestRequest,
     Field(discriminator="mode"),
 ]
 
@@ -59,8 +73,19 @@ class UnitQuoteRun:
     result: UnitQuoteResult
 
 
+@dataclass(frozen=True)
+class HighestQuoteRun:
+    """The input-byte identity and complete highest-comparison result."""
+
+    schema_version: Literal[1]
+    mode: Literal["highest"]
+    as_of: None
+    request_sha256: str
+    result: HighestQuoteResult
+
+
 def main(argv: list[str] | None = None) -> int:
-    """Validate explicit mode/units, reuse price_units and create one new output."""
+    """Validate a request, call the selected calculator and create one new output."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release", type=Path, required=True)
     parser.add_argument("--request", type=Path, required=True)
@@ -71,17 +96,28 @@ def main(argv: list[str] | None = None) -> int:
     try:
         release = UnitQuoteRelease.model_validate_json(release_bytes)
         request = TypeAdapter(QuoteRequest).validate_json(request_bytes)
-        result = price_units(release, request.quantities)
+        request_sha256 = sha256(request_bytes).hexdigest()
+        if isinstance(request, QuoteHighestRequest):
+            highest = HighestQuoteRun(
+                1,
+                request.mode,
+                None,
+                request_sha256,
+                price_highest_quotes(request.rule, release, request.cases),
+            )
+            output_bytes = TypeAdapter(HighestQuoteRun).dump_json(highest, indent=2)
+        else:
+            run = UnitQuoteRun(
+                1,
+                request.mode,
+                request.as_of if isinstance(request, QuoteSnapshotRequest) else None,
+                request_sha256,
+                price_units(release, request.quantities),
+            )
+            output_bytes = TypeAdapter(UnitQuoteRun).dump_json(run, indent=2)
     except ValueError as error:
         parser.error(str(error))
-    run = UnitQuoteRun(
-        1,
-        request.mode,
-        request.as_of if isinstance(request, QuoteSnapshotRequest) else None,
-        sha256(request_bytes).hexdigest(),
-        result,
-    )
-    output_bytes = TypeAdapter(UnitQuoteRun).dump_json(run, indent=2) + b"\n"
+    output_bytes += b"\n"
     with args.output.open("xb") as output:
         output.write(output_bytes)
     return 0

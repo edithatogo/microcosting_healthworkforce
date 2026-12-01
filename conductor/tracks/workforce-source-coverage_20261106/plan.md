@@ -520,6 +520,24 @@ ACT and Tasmanian cases: 27 declared scopes, 33 links to 19 broad cells, 30
 source IDs and 23 distinct held fingerprints. These are review artefacts,
 not a census or accepted worker rates.
 
+### South Australian and WA allied-health sources — 2 December 2026
+
+The [held SA agreement](https://www.sahealth.sa.gov.au/wps/wcm/connect/7bf26112-eada-4777-a5b1-cdde7a344c41/Allied%2BHealth%2BProfessionals%2C%2BAssistants%2Band%2BPsychologists%2BEnterprise%2BAgreement%2B2025.pdf?MOD=AJPERES)
+identifies occupational therapists, dental therapists, pharmacists and allied-health
+assistants. Its approval undertaking creates an AHA2 increment 3 floor only for
+certain assistants whose award classification would be OS1 or OS2 increments 1–2.
+Schedule 2.2 gives AHA1.1 AUD 52,382 and AHA2.3 AUD 67,979 for the first full pay
+period on or after 1 May 2026. The [WA employer salary page](https://www.wacountry.health.wa.gov.au/Our-workforce/Work-with-us/Allied-health-and-health-science-careers/Salaries-and-benefits---Allied-Health-Professionals)
+and [career page](https://www.wacountry.health.wa.gov.au/Our-workforce/Work-with-us/Allied-health-and-health-science-careers)
+provide a separate WACHS physiotherapy reference. Actual appointment, award
+coverage, equivalence, classification, relevant pay period and later changes remain
+unresolved. The [source records](../../reviews/workforce-sa-wa-allied-sources.json)
+and [fine scopes](../../reviews/workforce-sa-wa-allied-fine-scopes.json) add four
+first references: 372 of 576 broad cells now have a conditional reference and 204
+have only a route or exclusion; every broad default remains excluded. Ten reviewed
+batches contain 32 scopes, 38 links to 24 broad cells, 33 source IDs and 26 held
+fingerprints. Those counts do not establish applicable real-world rates.
+
 ## Victorian scientist reconciliation — 6 November 2026
 
 The [source reconciliation](../../reviews/victorian-scientist-source-reconciliation-20261106.md)

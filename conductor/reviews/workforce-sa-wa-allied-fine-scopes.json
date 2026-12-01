@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "sa-ahp-occupational-therapist",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian state public sector",
+      "employer_class": "Covered public agency; individual appointment unconfirmed",
+      "occupation": "Occupational Therapist",
+      "instrument_family": "Allied Health Professionals, Assistants and Psychologists Enterprise Agreement 2025",
+      "source_ids": [
+        "sa-ahp-aha-2025-agreement"
+      ]
+    },
+    {
+      "scope_id": "sa-ahp-dental-therapist",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian state public sector",
+      "employer_class": "Covered public agency; individual appointment unconfirmed",
+      "occupation": "Dental Therapist",
+      "instrument_family": "Allied Health Professionals, Assistants and Psychologists Enterprise Agreement 2025",
+      "source_ids": [
+        "sa-ahp-aha-2025-agreement"
+      ]
+    },
+    {
+      "scope_id": "sa-ahp-pharmacist",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian state public sector",
+      "employer_class": "Covered public agency; individual appointment unconfirmed",
+      "occupation": "Pharmacist",
+      "instrument_family": "Allied Health Professionals, Assistants and Psychologists Enterprise Agreement 2025",
+      "source_ids": [
+        "sa-ahp-aha-2025-agreement"
+      ]
+    },
+    {
+      "scope_id": "sa-allied-health-assistant",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian state public sector",
+      "employer_class": "Covered public agency; individual appointment unconfirmed",
+      "occupation": "Allied Health Assistant",
+      "instrument_family": "Allied Health Professionals, Assistants and Psychologists Enterprise Agreement 2025",
+      "source_ids": [
+        "sa-ahp-aha-2025-agreement"
+      ]
+    },
+    {
+      "scope_id": "wa-country-allied-physiotherapist",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian state public sector",
+      "employer_class": "WA Country Health Service; individual appointment unconfirmed",
+      "occupation": "Physiotherapist",
+      "instrument_family": "Health Service Union of WA Award (Specified Callings); applicable agreement to be confirmed",
+      "source_ids": [
+        "wa-country-allied-salary-2026",
+        "wa-country-allied-roles-2026"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "sa-ahp-occupational-therapist",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "allied_health",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "sa-ahp-dental-therapist",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "dental",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "sa-ahp-pharmacist",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "sa-allied-health-assistant",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-country-allied-physiotherapist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "allied_health",
+        "sector": "public"
+      }
+    }
+  ]
+}
