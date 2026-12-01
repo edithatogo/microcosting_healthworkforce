@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "vic-monash-ot-grade2",
+      "jurisdiction": "VIC",
+      "employer_class": "Monash Health advertised role; individual appointment unconfirmed",
+      "occupation": "Occupational Therapist",
+      "classification": "Occupational Therapist Grade 2",
+      "source_ids": [
+        "vic-monash-ot-9995-2026"
+      ]
+    },
+    {
+      "scope_id": "vic-av-triage-paramedic",
+      "jurisdiction": "VIC",
+      "employer_class": "Ambulance Victoria advertised role; individual appointment unconfirmed",
+      "occupation": "Triage Practitioner, paramedic pathway",
+      "instrument_family": "Ambulance Victoria Enterprise Agreement 2024 as named in advertisement",
+      "source_ids": [
+        "vic-av-triage-1957499-2026",
+        "vic-av-annual-report-2024-25"
+      ]
+    },
+    {
+      "scope_id": "vic-alfred-aboriginal-trainee",
+      "jurisdiction": "VIC",
+      "employer_class": "Alfred Health historical advertised role; individual appointment unconfirmed",
+      "occupation": "Aboriginal Mental Health Trainee",
+      "source_ids": [
+        "vic-alfred-trainee-76305-2025"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "vic-monash-ot-grade2",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "allied_health",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-av-triage-paramedic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-alfred-aboriginal-trainee",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "public"
+      }
+    }
+  ]
+}

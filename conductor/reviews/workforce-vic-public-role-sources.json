@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "vic-monash-ot-9995-2026",
+      "title": "Monash Health Occupational Therapist Grade 2, requisition 9995",
+      "uri": "https://careers.monashhealth.org/job/Bentleigh-East-Occupational-Therapist%2C-Grade-2-Moorabbin-Hospital-VIC-3165/1370902866/",
+      "edition": "Employer advertisement posted 25 November 2026; captured 2 December 2026",
+      "jurisdiction": "VIC",
+      "kind": "employer recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "e529953cd206d1b9711c5e569256b22784a11d9701f021e9df46597350b23f89",
+      "retrieved_at": "2026-12-01T23:52:40.945754Z",
+      "published_on": "2026-11-25",
+      "reason": "The advertisement describes an ongoing 0.6 EFT Grade 2 role; the industrial instrument, individual appointment, pay point and effective period are unconfirmed."
+    },
+    {
+      "source_id": "vic-av-triage-1957499-2026",
+      "title": "Ambulance Victoria Triage Practitioner, job AV/1957499",
+      "uri": "https://careers.ambulance.vic.gov.au/jobs/AV-1957499",
+      "edition": "Employer advertisement posted 13 November 2026; captured 2 December 2026",
+      "jurisdiction": "VIC",
+      "kind": "employer recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "cb55e1a5e4ce5d52e9c57cabdae21ab9b21ebffab51aeaa38f427348c055245c",
+      "retrieved_at": "2026-12-01T23:51:56.102774Z",
+      "published_on": "2026-11-13",
+      "reason": "The advertisement accepts eligible paramedics or nurses and names AVEA 2024 and the Triage Practitioner ALS salary reference; no individual appointment, pay point, roster or salary amount is established."
+    },
+    {
+      "source_id": "vic-alfred-trainee-76305-2025",
+      "title": "Alfred Health Aboriginal Mental Health Trainee, job 76305",
+      "uri": "https://careers.alfredhealth.org.au/job/RYAN6/AC1FSLMH6/aboriginal-mental-health-trainee",
+      "edition": "Historical employer advertisement closed 7 December 2025; captured 2 December 2026",
+      "jurisdiction": "VIC",
+      "kind": "historical employer recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "86476137f7ea4cfadd1cd0b26239873eedcf02cf4426dba8e45475849d8f920f",
+      "retrieved_at": "2026-12-01T23:52:42.338607Z",
+      "reason": "The closed 2025 advertisement describes a fixed-term trainee role. Its current employer identity, industrial instrument, classification, appointment, pay point and effective period are unconfirmed."
+    },
+    {
+      "source_id": "vic-av-annual-report-2024-25",
+      "title": "Ambulance Victoria annual report 2024-25: Our people",
+      "uri": "https://www.ambulance.vic.gov.au/annual-report-2024-25/our-people",
+      "edition": "2024-25 annual report web page; captured 2 December 2026",
+      "jurisdiction": "VIC",
+      "kind": "employer annual report",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "abb1e08dd60757cca74d05c54d73cfe6b8e40f0aebff887a641b71c8a97ecbd7",
+      "retrieved_at": "2026-12-01T23:51:56.102458Z",
+      "reason": "The employer reports that AVEA 2024 became operational on 21 February 2025. The report is not the agreement text and does not establish coverage, a pay point or a salary for an individual."
+    }
+  ]
+}

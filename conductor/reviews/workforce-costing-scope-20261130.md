@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 72 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 75 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 25 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 385 targets have at least one specific salary, condition or source-scope
+The 388 targets have at least one specific salary, condition or source-scope
 reference; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,11 +29,20 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 191 targets have
+not an accepted price. The other 188 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
+
+Three further Victorian public references identify a Monash Health Grade 2
+occupational therapist advertisement, an Ambulance Victoria triage practitioner
+advertisement with a paramedic entry pathway, and an Alfred Health Aboriginal
+mental-health trainee advertisement that closed in 2025. The last is historical;
+its current employer and industrial instrument remain unconfirmed. The
+Ambulance Victoria advertisement names AVEA 2024, and the employer's annual
+report describes its commencement. These are conditional role references, not
+evidence of an individual appointment, salary or complete instrument chain.
 
 The South Australian Allied Health Professionals, Assistants and Psychologists
 Enterprise Agreement 2025 names occupational therapists, dental therapists and

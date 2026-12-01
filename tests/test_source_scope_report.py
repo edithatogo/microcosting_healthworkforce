@@ -140,8 +140,8 @@ def test_command_records_scope_and_input_fingerprints(
         receipt["summary"]["total"]
         == {
             "targets": 12,
-            "with_reference": 5,
-            "without_reference": 7,
+            "with_reference": 8,
+            "without_reference": 4,
             "excluded_default": 12,
         },
     )
