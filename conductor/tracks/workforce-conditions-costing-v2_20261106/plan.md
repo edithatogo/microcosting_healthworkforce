@@ -896,6 +896,24 @@ and no Excel workbooks. Minimum guarantees, recall, tiered and other interacting
 rules remain separate. The v2 CLI accepts this path through an explicit
 assignment-overtime request; no phase is closed by this bounded addition.
 
+A separate assignment-tiered request now composes the existing assignment
+and cumulative tier calculators. The caller supplies one reviewed tier rule,
+complete eligible history and explicit continuity across all assignment changes;
+the rule source must apply to every dated class. The fictional $50-to-$60
+example with 1.55 and 2.05 tiers gives base AUD 110 and increments AUD 46.75
+and 15, for the exact total `687/4` AUD. The API and v2 CLI retain each tier and
+assignment slice while counting base once. This does not establish an actual
+worker's entitlement, infer changing rule interpretations or compose minimum,
+recall or other premiums. Thirty affected assignment, tier and CLI checks
+passed, followed by the four final new checks including segmentation and
+single-release reduction. Twenty-one source-review and synthetic tests passed
+from the extracted source archive without the workbook; the installed wheel
+reproduced the tiered CLI result outside the checkout. Both used Python 3.15.2.
+The wheel SHA-256 is
+`0bc6b2ef32079313680cd983ca0453767b272afa17adcdde4ba7fe31209f9a7b` and the
+source archive SHA-256 is
+`91bc372513ab2db4100859d1e86c1d4ef7e19f52286eda244c4f2b47c4e68ca5`.
+
 Tiered overtime now forms incremental multipliers exactly from the supplied
 Decimal inputs and projects the base, each premium and total from rational
 amounts. At Decimal precision two, the earlier calculation turned a 1.55

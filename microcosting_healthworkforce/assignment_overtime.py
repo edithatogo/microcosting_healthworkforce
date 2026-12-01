@@ -25,6 +25,11 @@ from microcosting_healthworkforce.roster_costing import (
     review_overtime_rules,
     select_overtime_rule,
 )
+from microcosting_healthworkforce.tiered_overtime import (
+    OvertimeTier,
+    TieredOvertimeRule,
+    incremental_tier_rules,
+)
 from microcosting_healthworkforce.unit_quotes import QuoteModel
 lazy from microcosting_healthworkforce.costing import Activity
 
@@ -131,4 +136,72 @@ def cost_assignment_overtime(
         rows=tuple(rows),
         premium=premium_total,
         total=assignment.total + premium_total,
+    )
+
+
+class AssignmentTieredOvertimeRequest(QuoteModel):
+    """Reviewed continuous work, assignment history and cumulative tiers."""
+
+    period: PayPeriod
+    rule: TieredOvertimeRule
+    activities: tuple[Activity, ...] = Field(min_length=1)
+    continuity_reviewed: Literal[True]
+    continuity_basis: str
+
+
+@dataclass(frozen=True)
+class AssignmentTierPremium:
+    """One incremental tier and its exact assignment-slice evidence."""
+
+    tier: OvertimeTier
+    incremental_multiplier: Decimal
+    rows: tuple[AssignmentOvertimeRow, ...]
+    premium: Fraction
+
+
+@dataclass(frozen=True)
+class AssignmentTieredOvertimeCost:
+    """An assignment ledger with base counted once and additive tier premiums."""
+
+    method_id: Literal["assignment_tiered_salary_overtime_v1"]
+    request: AssignmentTieredOvertimeRequest
+    assignment: AssignmentCost
+    tiers: tuple[AssignmentTierPremium, ...]
+    premium: Fraction
+    total: Fraction
+
+
+def cost_assignment_tiered_overtime(
+    timeline: AssignmentTimeline,
+    request: AssignmentTieredOvertimeRequest,
+) -> AssignmentTieredOvertimeCost:
+    """Compose existing reviewed single-threshold costs without duplicating base."""
+    request = AssignmentTieredOvertimeRequest.model_validate(request.model_dump())
+    assignment: AssignmentCost | None = None
+    tiers: list[AssignmentTierPremium] = []
+    for tier, incremental, rule in incremental_tier_rules(request.rule):
+        single = AssignmentOvertimeRequest(
+            period=request.period,
+            rules=(rule,),
+            activities=request.activities,
+            continuity_reviewed=request.continuity_reviewed,
+            continuity_basis=request.continuity_basis,
+        )
+        priced = cost_assignment_overtime(timeline, single)
+        if assignment is None:
+            assignment = priced.assignment
+        tiers.append(
+            AssignmentTierPremium(tier, incremental, priced.rows, priced.premium),
+        )
+    if assignment is None:
+        msg = "At least one overtime tier is required"
+        raise ValueError(msg)
+    premium = sum((tier.premium for tier in tiers), Fraction(0))
+    return AssignmentTieredOvertimeCost(
+        "assignment_tiered_salary_overtime_v1",
+        request,
+        assignment,
+        tuple(tiers),
+        premium,
+        assignment.total + premium,
     )

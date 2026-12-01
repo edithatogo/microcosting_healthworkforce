@@ -95,6 +95,31 @@ def _exact_increment(current: Decimal, previous: Decimal) -> tuple[Decimal, Deci
         return increment, Decimal(1) + increment
 
 
+def incremental_tier_rules(
+    rule: TieredOvertimeRule,
+) -> tuple[tuple[OvertimeTier, Decimal, OvertimeRule], ...]:
+    """Turn total multipliers into reviewed additive single-threshold rules."""
+    rule = TieredOvertimeRule.model_validate(rule.model_dump())
+    previous = Decimal(1)
+    result: list[tuple[OvertimeTier, Decimal, OvertimeRule]] = []
+    for tier in rule.tiers:
+        incremental, applied_multiplier = _exact_increment(tier.multiplier, previous)
+        single = OvertimeRule(
+            rule_id=rule.rule_id,
+            threshold_hours=tier.threshold_hours,
+            multiplier=applied_multiplier,
+            source_id=rule.source_id,
+            source_sha256=rule.source_sha256,
+            citation=rule.citation,
+            effective_from=rule.effective_from,
+            effective_to=rule.effective_to,
+            reviewed=rule.reviewed,
+        )
+        result.append((tier, incremental, single))
+        previous = tier.multiplier
+    return tuple(result)
+
+
 def cost_tiered_overtime(
     release: ConditionRelease,
     period: PayPeriod,
@@ -114,20 +139,7 @@ def cost_tiered_overtime(
     exact_base: Fraction | None = None
     exact_premiums = Fraction(0)
     method_id = "cumulative_salary_overtime_tiers_v1"
-    previous = Decimal(1)
-    for tier in rule.tiers:
-        incremental, applied_multiplier = _exact_increment(tier.multiplier, previous)
-        single = OvertimeRule(
-            rule_id=rule.rule_id,
-            threshold_hours=tier.threshold_hours,
-            multiplier=applied_multiplier,
-            source_id=rule.source_id,
-            source_sha256=rule.source_sha256,
-            citation=rule.citation,
-            effective_from=rule.effective_from,
-            effective_to=rule.effective_to,
-            reviewed=rule.reviewed,
-        )
+    for tier, incremental, single in incremental_tier_rules(rule):
         result = cost_overtime_period(
             release,
             period,
@@ -157,7 +169,6 @@ def cost_tiered_overtime(
                 rows=result.rows,
             ),
         )
-        previous = tier.multiplier
     if exact_base is None:
         msg = "At least one overtime tier is required"
         raise ValueError(msg)
