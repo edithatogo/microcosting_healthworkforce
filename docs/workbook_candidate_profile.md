@@ -40,7 +40,8 @@ For a section with explicit literal identity columns, use the shared row index:
 from microcosting_healthworkforce.workbook_tables import index_table_rows
 
 section = next(
-    table for table in review.extraction.tables
+    table
+    for table in review.extraction.tables
     if table.definition.table_id == "WS01-R01-inputs"
 )
 rows = index_table_rows(section)
