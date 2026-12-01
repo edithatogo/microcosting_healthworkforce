@@ -20,7 +20,7 @@ from tests.checks import assert_that
 from tests.test_source_registry import source
 
 SCREENED_TARGETS = 576
-SCOPED_REFERENCES = 361
+SCOPED_REFERENCES = 362
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:
@@ -436,6 +436,24 @@ def test_sa_public_ancillary_reference_remains_conditional() -> None:
     assert_that(
         item.scoped_reference
         == "SA weekly paid 2025 health ancillary Level 2 2026 schedules",
+    )
+    assert_that(item.default_costing == "excluded")
+    assert_that(item.exclusion_reason == "public_appointment")
+
+
+def test_sa_public_aboriginal_health_reference_remains_conditional() -> None:
+    """One advertised role does not price every public health-worker role."""
+    reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
+    decisions = source_gaps.load_scope_review(
+        reviews / "workforce-source-gap-screening-20261106.csv",
+        reviews / "workforce-costing-scope-20261130.csv",
+    )
+    item = decisions[
+        GapTarget("SA", "aboriginal_torres_strait_islander_health", "public")
+    ]
+    assert_that(
+        item.scoped_reference
+        == "SA WCHN ASO5 Aboriginal health worker 2026 role and salary table",
     )
     assert_that(item.default_costing == "excluded")
     assert_that(item.exclusion_reason == "public_appointment")
