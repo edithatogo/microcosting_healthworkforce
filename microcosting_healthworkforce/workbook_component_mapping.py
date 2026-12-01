@@ -187,6 +187,9 @@ def extract_component_records(catalog: WorkbookCatalog) -> ComponentRecords:
             if cells.keys() != expected:
                 msg = f"Incomplete component row: {definition.table_id} row {row}"
                 raise ValueError(msg)
+            if any(value != value.strip() for value in entry[0]):
+                msg = f"Invalid component row identity: {definition.table_id} row {row}"
+                raise ValueError(msg)
             identity = (cells[identity_columns[0]], cells[identity_columns[1]])
             key = (definition.table_id, entry[0][0], entry[0][1])
             components = tuple(cells[column] for column in component_columns)

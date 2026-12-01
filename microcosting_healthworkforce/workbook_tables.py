@@ -162,7 +162,7 @@ def extract_tables(
 def _literal_identity(cell: TableCell | None, table_id: str, row: int) -> str:
     if cell is not None and cell.source.excel_type == "s":
         value = cell.source.value
-        if isinstance(value, str) and value and value == value.strip():
+        if isinstance(value, str) and value.strip():
             return value
     msg = f"Invalid table row identity: {table_id} row {row}"
     raise ValueError(msg)
@@ -199,7 +199,7 @@ def index_table_rows(
             _literal_identity(cells.get(column), table.definition.table_id, row_number)
             for column in identity_columns
         )
-        folded = tuple(value.casefold() for value in identity)
+        folded = tuple(value.strip().casefold() for value in identity)
         if folded in seen:
             msg = (
                 f"Duplicate table row identity: {table.definition.table_id} {identity}"
@@ -209,7 +209,7 @@ def index_table_rows(
         result[identity] = IndexedTableRow(
             row_number,
             tuple(cells[column] for column in identity_columns),
-            tuple(cells.values()),
+            tuple(cells[column] for column in sorted(cells)),
         )
     return MappingProxyType(result)
 

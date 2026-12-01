@@ -114,6 +114,11 @@ def test_identity_index_retains_cells_and_rejects_ambiguous_keys(
     assert_that(rows[("NSW", "nurse")].cells[-1].source.cached is None)
     assert_that(rows[("QLD", "nurse")].cells[-1].source.excel_type == "e")
     assert_that(len(rows[("VIC", "nurse")].cells) == identity_cells)
+    shuffled = index_table_rows(replace(table, cells=tuple(reversed(table.cells))))
+    assert_that(
+        [cell.coordinate for cell in shuffled[("NSW", "nurse")].cells]
+        == ["A2", "B2", "C2"],
+    )
     with pytest.raises(TypeError):
         cast("dict[tuple[str, ...], IndexedTableRow]", rows)[("NSW", "nurse")] = rows[
             ("NSW", "nurse")
@@ -133,7 +138,9 @@ def test_identity_index_retains_cells_and_rejects_ambiguous_keys(
             ),
         )
 
-    with pytest.raises(ValueError, match="row identity"):
+    padded = index_table_rows(changed("A3", " QLD "))
+    assert_that((" QLD ", "nurse") in padded)
+    with pytest.raises(ValueError, match="Duplicate"):
         index_table_rows(changed("A3", " NSW "))
     with pytest.raises(ValueError, match="Duplicate"):
         index_table_rows(changed("A3", "nsw"))

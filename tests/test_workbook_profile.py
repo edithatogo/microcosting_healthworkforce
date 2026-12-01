@@ -109,7 +109,11 @@ def test_candidate_identity_index_keeps_unresolved_sections_explicit() -> None:
         else:
             indexed_sections += 1
             indexed_rows += len(rows)
-    expected_sections, expected_rows, expected_no_identity = 105, 647, 147
+            if table.definition.table_id == "WS08-R01":
+                key = ("Lab technician", "VIC", "Leave Loading (%)\t\t")
+                assert_that(key in rows)
+                assert_that(rows[key].identity_cells[-1].source.value == key[-1])
+    expected_sections, expected_rows, expected_no_identity = 110, 2237, 147
     assert_that(indexed_sections == expected_sections)
     assert_that(indexed_rows == expected_rows)
     assert_that(no_identity == expected_no_identity)
@@ -117,11 +121,7 @@ def test_candidate_identity_index_keeps_unresolved_sections_explicit() -> None:
         unresolved
         == {
             "WS04-R01-reordered",
-            "WS08-R01",
-            "WS09-R01",
-            "WS10-R01-numeric",
             "WS10-R01-formatted_formula",
-            "WS10-R01-formatted_archive",
             "WS10-R01-jurisdiction_display",
             "WS10-R01-display_other_below",
             "WS10-R01-display_formula",
@@ -130,7 +130,6 @@ def test_candidate_identity_index_keeps_unresolved_sections_explicit() -> None:
             "WS10-R01-comparison-3",
             "WS10-R01-comparison-4",
             "WS10-R01-comparison-5",
-            "WS11-R01",
         },
     )
 

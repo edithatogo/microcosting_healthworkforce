@@ -151,6 +151,14 @@ def test_component_records_reject_missing_or_duplicate_identities() -> None:
     )
     with pytest.raises(ValueError, match="row identity"):
         extract_component_records(changed_catalog(padded))
+    padded_unique = tuple(
+        replace(cell, value=" Medical scientist ", cached=" Medical scientist ")
+        if cell.coordinate == "B4"
+        else cell
+        for cell in sheet.cells
+    )
+    with pytest.raises(ValueError, match="component row identity"):
+        extract_component_records(changed_catalog(padded_unique))
     case_duplicate = tuple(
         replace(cell, value="LAB TECHNICIAN", cached="LAB TECHNICIAN")
         if cell.coordinate == "B4"

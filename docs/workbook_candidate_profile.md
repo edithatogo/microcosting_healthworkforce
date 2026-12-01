@@ -48,16 +48,19 @@ row = rows[("VIC", "Lab technician", "LT")]
 ```
 
 Key order follows the section's declared identity columns. Each read-only row
-retains its source row number, identity cells and all populated cells, including
-formula text, missing formula caches and Excel errors in non-identity fields.
+retains its source row number, identity cells and all populated cells in worksheet
+column order, including formula text, missing formula caches and Excel errors in
+non-identity fields.
 A blank cell is absent from the populated-cell tuple; it is not converted to
 zero. Keep the section definition and `review.extraction.workbook_sha256`
 alongside the index for its sheet and workbook identity.
 
-The index rejects missing, padded, duplicate or non-literal identity labels;
-it does not evaluate formulas to make keys. For this pinned workbook, 105
-candidate sections (647 rows) meet that rule. Fifteen identity-bearing sections
-need separate review, and 147 sections declare no identity columns. These
+The index retains whitespace in literal labels, including the original tabs in
+some sensitivity labels. It rejects missing, blank or non-literal identities
+and detects duplicates after trimming and case-folding; it does not evaluate
+formulas to make keys. For this pinned workbook, 110 candidate sections (2,237
+rows) meet that rule. Ten identity-bearing sections need separate review, and
+147 sections declare no identity columns. These
 counts do not establish complete semantic or source-backed acceptance.
 
 ## Read component records

@@ -461,10 +461,11 @@ five rows without converting their source values.
 The component adapter and other candidate sections now share one index for
 explicit, complete literal identity labels. It retains populated source cells,
 including formula text, absent caches and Excel errors in value fields; an
-unpopulated cell is not filled with zero. Keys preserve source spelling, reject
-padding and case-only duplicates, and follow the declared column order. The
-index is read-only. For the pinned workbook, 105 sections and 647 rows can be
-indexed. Fifteen identity-bearing sections fail closed for further review,
+unpopulated cell is not filled with zero. Keys preserve source spelling and
+whitespace, reject blank labels and whitespace- or case-equivalent duplicates,
+and follow the declared column order. The index is read-only. For the pinned
+workbook, 110 sections and 2,237 rows can be indexed. Ten identity-bearing
+sections fail closed for further review,
 including formula-derived or missing labels; 147 have no declared identity
 columns. This does not establish complete workbook semantics or accepted prices.
 Ten focused tests passed on Python 3.15.2. An installed wheel reproduced the
