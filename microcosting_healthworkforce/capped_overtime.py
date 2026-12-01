@@ -10,10 +10,12 @@ from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from microcosting_healthworkforce.condition_history import release_sha256
 from microcosting_healthworkforce.conditions import (
     ConditionCostResult,
     ConditionRelease,
     cost_condition_activity,
+    exact_hourly_components,
 )
 from microcosting_healthworkforce.costing import Activity
 
@@ -24,6 +26,22 @@ class DailyTier(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     starts_at_hours: Decimal = Field(ge=0, allow_inf_nan=False)
     multiplier: Decimal = Field(gt=0, allow_inf_nan=False)
+
+
+class PayrollBasisReview(BaseModel):
+    """Explicitly review the capped rule against one exact condition release."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    release_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    evidence: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_evidence(self) -> Self:
+        """Require a substantive explanation of the reviewed salary basis."""
+        if not self.evidence.strip():
+            msg = "Payroll basis review evidence must not be blank"
+            raise ValueError(msg)
+        return self
 
 
 class CappedDailyRule(BaseModel):
@@ -43,6 +61,10 @@ class CappedDailyRule(BaseModel):
         default=None,
         ge=0,
         allow_inf_nan=False,
+    )
+    payroll_basis_review: PayrollBasisReview | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
     )
 
     @model_validator(mode="after")
@@ -106,7 +128,11 @@ class CappedOvertimeResult:
     time_off_cash: Fraction | None = None
 
 
-def _uncapped_salary_rate(release: ConditionRelease, day: date) -> Fraction:
+def _uncapped_salary_rate(
+    release: ConditionRelease,
+    day: date,
+    rule: CappedDailyRule,
+) -> Fraction:
     current = [
         c for c in release.conditions if c.effective_from <= day < c.effective_to
     ]
@@ -114,11 +140,18 @@ def _uncapped_salary_rate(release: ConditionRelease, day: date) -> Fraction:
     if salary.included_components:
         msg = "Capped overtime requires salary without bundled components"
         raise ValueError(msg)
-    if salary.payroll_salary_divisor is not None:
-        msg = "Capped overtime requires a separately qualified payroll salary basis"
+    if salary.payroll_salary_divisor is not None and rule.payroll_basis_review is None:
+        msg = "Capped overtime requires a reviewed payroll salary basis"
         raise ValueError(msg)
-    paid_hours = next(c for c in current if c.kind == "paid_hours")
-    return Fraction(salary.value) / Fraction(paid_hours.value)
+    if salary.payroll_salary_divisor is None and rule.payroll_basis_review is not None:
+        msg = "A payroll basis review requires a declared salary divisor"
+        raise ValueError(msg)
+    if rule.payroll_basis_review is not None and (
+        rule.payroll_basis_review.release_sha256 != release_sha256(release)
+    ):
+        msg = "Payroll basis review does not match the condition release"
+        raise ValueError(msg)
+    return exact_hourly_components(release, day)[salary.component]
 
 
 def cost_capped_daily_overtime(
@@ -168,7 +201,7 @@ def cost_capped_daily_overtime(
         msg = "Capped overtime source hash mismatch"
         raise ValueError(msg)
     base = cost_condition_activity(release, activity, local_timezone)
-    salary_rate = _uncapped_salary_rate(release, day)
+    salary_rate = _uncapped_salary_rate(release, day, rule)
     basis = min(salary_rate, Fraction(rule.salary_cap_hourly))
     elapsed = end - start
     micros = (elapsed.days * 86400 + elapsed.seconds) * 1000000 + elapsed.microseconds

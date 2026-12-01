@@ -806,9 +806,9 @@ rate as the ordinary ledger, including a separately sourced rational payroll
 divisor. Previously it used annual paid hours for the premium even when the
 ordinary salary used the payroll divisor. The shared correction also affects
 the tiered and minimum-engagement interaction methods. The rule's applicability
-and salary basis still require review; capped overtime retains its separate
-payroll-basis restriction. Results with a payroll divisor carry v2 cumulative
-or tiered method IDs; releases without a divisor retain the v1 IDs and
+and salary basis still require review; capped overtime retained a separate
+payroll-basis restriction at that checkpoint. Results with a payroll divisor
+carry v2 cumulative or tiered method IDs; releases without a divisor retain the v1 IDs and
 arithmetic. Historic v1 results with a divisor require their original code
 revision for replay.
 
@@ -956,6 +956,17 @@ slightly from an independently projected total under finite precision.
     and applicable full checks; retain any unresolved method/coverage blockers.
 
 ## Phase 5: Effective-dated activity/roster dynamic costing
+
+Capped daily overtime can now use an explicit payroll salary divisor when a
+separate review names the exact canonical condition-release hash and explains
+the basis. A changed release invalidates that review. The method reuses the
+ordinary ledger's rational salary rate, applies the supplied sourced hourly
+cap, and retains non-salary components once. Existing rules without a divisor
+retain their serialized form and arithmetic. Twenty-one focused capped-overtime
+cases passed on Python 3.15.2, including a nonterminating divisor, capped and
+uncapped rates, time-off cash, missing review and a changed release. The review
+and source fields remain caller assertions, not evidence of a real worker's
+eligibility or resolution of every award interaction.
 
 Assignment-path overtime composes the existing reviewed cumulative salary
 overtime calculation with dated assignment and local-calendar slices. It
@@ -1551,9 +1562,9 @@ qualification before it can use a payroll-derived salary rate.
 
 The implemented optional rational salary divisor applies to salary and
 salary-based fractions in static and dynamic costing. Annual capacity
-uses paid hours, and capped overtime rejects the separate payroll basis
-until its applicability is qualified. Existing release hashes omit the
-new field when absent.
+uses paid hours. At that checkpoint capped overtime rejected the separate
+payroll basis; the Phase 5 update describes the later review-bound support.
+Existing release hashes omit the new field when absent.
 
 ## NT nursing pay-point progression
 
