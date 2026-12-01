@@ -749,8 +749,9 @@ review.
 The complete official HTML capture retained privately has SHA-256
 `84060de9f839df44e470bd08db81c3c539389aa836b8c3a379ab210b5ff17d86`.
 Ninety-six conditional register links reuse this one reference; 46 targets
-gain their first reference. The register now has 284 of 576 targets with a
-narrow reference and 292 without one. No broad default price is accepted.
+gain their first reference. At that checkpoint the register had 284 of 576
+targets with a narrow reference and 292 without one. No broad default price
+was accepted.
 Two hypothetical releases keep the hourly categories separate. For a
 45-minute ordinary activity, Workforce and Dapane agree on exact totals of
 AUD 5253/200 and AUD 10161/400. Eighteen focused cases passed on Python 3.15.2.
@@ -1073,3 +1074,21 @@ reference. Every broad cell remains
 excluded from default costing. Review the actual employer and appointment,
 pay period, current instrument chain and conditions before accepting a price.
 The historical Victorian technician and bioinformatics gaps remain unresolved.
+
+## SA public nursing historical reference — 1 December 2026
+
+Appendix 6 of the [2022 agreement](https://www.agd.sa.gov.au/industrial-relations/current-agreements/Nursing-midwifery-EA-2022.pdf#page=52)
+lists the 2025 annual amounts of AUD 74,831 and AUD 102,103 for Registered
+Nurse/Midwife Level 1 increments one and nine. The captured PDF has SHA-256
+`36deefdc6f5a810fd641ecc45320cdb7d89a12349d879dda50fca41f3094e912`.
+The table refers to the first full pay period after the cited date. The
+agreement's nominal expiry, the approval-order versus agreement operation-date
+distinction and the unqualified current interim-pay authority remain separate.
+
+The [synthetic example](../../../examples/dapane/sa-nursing-2025-reference.json)
+selects the first increment in a hypothetical one-day 2025 scope. An assumed
+three-quarter annual valuation quantity gives AUD 224493/4 in both Workforce
+and Dapane. It does not establish an actual employer, payroll period, duration
+of service or a current salary. The broad public nursing target remains
+excluded from default costing. This adds one conditional reference; 285 of
+576 screening targets now have at least one, with 291 lacking one.

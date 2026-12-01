@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 36 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 37 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 24 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 32 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 284 targets have at least one reference to a specific salary or condition
+The 285 targets have at least one reference to a specific salary or condition
 case; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -28,11 +28,23 @@ higher-education general-staff reference; 46 of those targets had no prior
 reference. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 292 targets have
+not an accepted price. The other 291 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
+
+For South Australian public nursing, Appendix 6 of the 2022 agreement lists
+the 2025 annual amounts of AUD 74,831 and AUD 102,103 for the first and ninth
+increments of Registered Nurse/Midwife Level 1. Its heading uses the first full
+pay period after the cited date. The employer's 2022 advice separately describes
+first-full-pay-period commencement; the approval order and agreement also retain
+their previously recorded different operation dates. The agreement's nominal
+expiry was 31 July 2025. These historical rows do not establish a current rate,
+an actual pay calendar or an individual appointment. Current interim-pay
+authority and subsequent instruments remain to be qualified.
+[Agreement, Appendix 6](https://www.agd.sa.gov.au/industrial-relations/current-agreements/Nursing-midwifery-EA-2022.pdf#page=52)
+· [Approval and date context](public-nursing-source-chain-20261107.md#sources-and-material-distinctions)
 
 The reviewed NT Health P2 diagnostic radiographer example uses the
 employer's October 2026 position description and a declared full-time

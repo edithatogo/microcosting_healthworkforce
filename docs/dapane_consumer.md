@@ -98,6 +98,17 @@ scope; it does not verify a real appointment. This change alters release and
 artifact hashes. Preserve earlier outputs for historical replay and re-export
 with a new pin when using the revised examples.
 
+The [South Australian historical nursing example](../examples/dapane/sa-nursing-2025-reference.json)
+uses the 2025 annual salary of AUD 74,831 for a hypothetical Registered
+Nurse/Midwife Level 1 first-increment appointment. The one-day quote horizon
+and the employer, classification and pay-period assumptions are fictional.
+The selected 2022 agreement's Appendix 6 states the 2025 annual amount; its
+nominal expiry and the unresolved later interim-pay authority are separate.
+A fractional annual unit is a valuation quantity, not evidence of service
+throughout an employment period. The example includes no hourly conversion,
+allowances, superannuation or other employment costs.
+[Agreement](https://www.agd.sa.gov.au/industrial-relations/current-agreements/Nursing-midwifery-EA-2022.pdf#page=52)
+
 Two additional hypothetical NSW releases use the same assumed 30 November
 pay-period start and 1 December knowledge date:
 
