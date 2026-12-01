@@ -44,6 +44,22 @@
       "sha256": "c5276a76696ef39e50acb8322255140e17528fcdc351261263de48b21544b3ca",
       "retrieved_at": "2026-12-01T14:53:08Z",
       "reason": "The listed disciplines and recruitment pools do not establish individual classification, appointment or salary."
+    },
+    {
+      "source_id": "wa-pacts-2024-agreement",
+      "title": "WA Health System - HSUWA - PACTS Industrial Agreement 2024",
+      "uri": "https://fsfhg.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Salaried-officers/WA-HEALTH-SYSTEM---HSUWA---PACTS-INDUSTRIAL-AGREEMENT-2024.pdf",
+      "edition": "Registered 19 March 2025, 2025 WAIRC 00175",
+      "jurisdiction": "WA",
+      "kind": "registered industrial agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "f789fc7dd8e6184ebdbe34ea16b55a998fa9e3d2a8b547fb8b922846cba1d985",
+      "retrieved_at": "2026-12-01T21:15:10Z",
+      "effective_from": "2025-03-19",
+      "nominal_expiry": "2027-06-30",
+      "reason": "The covered employer, appointment, qualification, instrument, classification, pay point and relevant dates must be verified; other dental instruments may apply."
     }
   ]
 }

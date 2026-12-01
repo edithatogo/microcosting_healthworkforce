@@ -2,6 +2,7 @@
 """Qualify held allied-health sources and a fictional salary-floor comparison."""
 
 import json
+from datetime import date
 from decimal import Decimal, localcontext
 from fractions import Fraction
 from hashlib import sha256
@@ -52,6 +53,9 @@ def test_allied_sources_are_narrow_conditional_references() -> None:
         GapTarget("SA", "pharmacy", "public"),
         GapTarget("SA", "technical_assistant", "public"),
         GapTarget("WA", "allied_health", "public"),
+        GapTarget("WA", "dental", "public"),
+        GapTarget("WA", "pharmacy", "public"),
+        GapTarget("WA", "health_science_pathology", "public"),
     }
     assert_that({link.broad for link in inventory.links} == expected)
     assert_that(all(decisions[item].scoped_reference is not None for item in expected))
@@ -60,6 +64,28 @@ def test_allied_sources_are_narrow_conditional_references() -> None:
     assert_that(all(item.applicability == "unresolved" for item in registry.records))
     assert_that(all(report.missing_dimensions.values()))
     assert_that("pay_point" in report.missing_dimensions["sa-allied-health-assistant"])
+    source = next(
+        record
+        for record in registry.records
+        if record.source_id == "wa-pacts-2024-agreement"
+    )
+    assert_that(source.effective_from == date(2025, 3, 19))
+    assert_that(source.nominal_expiry == date(2027, 6, 30))
+    for scope_id in (
+        "wa-pacts-dentist",
+        "wa-pacts-pharmacist",
+        "wa-pacts-medical-scientist",
+    ):
+        missing = set(report.missing_dimensions[scope_id])
+        assert_that({"employer", "classification", "pay_point"} <= missing)
+    with pytest.raises(ValueError, match="No verified source coverage"):
+        registry.require_applicable(
+            "wa-pacts-2024-agreement",
+            date(2026, 12, 1),
+            "WA",
+            "PathWest Laboratory Medicine WA",
+            "P-1.1",
+        )
 
 
 def test_assumed_floor_is_a_single_exact_annual_quote() -> None:
