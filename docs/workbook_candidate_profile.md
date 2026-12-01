@@ -342,6 +342,30 @@ accept the resulting rates. Lower, midpoint and upper salary values are
 alternatives, not independent components to add together. The formatted ALL
 rows remain separate text and are not included in this numerical audit.
 
+## Compare archived component amounts
+
+The same command accepts `--amounts` to compare each archived amount with
+the corresponding supplied base-case fields. Three explicit patterns cover the
+reviewed columns: direct values, midpoint salary multiplied by a rate, and
+midpoint salary multiplied by annual-leave weeks divided by 52. The report
+retains each original cell, the input field names and values, both input hashes,
+exact rational differences and the same comparison statuses. A zero cost
+midpoint is allowed in this mode because it is not used as a denominator.
+
+```sh
+python -m microcosting_healthworkforce.workbook_component_shares \
+  --workbook '/private/path/Labour Model - v3, 20240328.xlsx' \
+  --base-case /private/path/base_case_results.csv --amounts \
+  --output /private/path/component-amount-audit.json
+```
+
+The retained inputs reproduce all 300 amount cells: 266 exactly and 34 within
+tolerance. The archived leave-loading proxy is midpoint salary times the
+loading rate. The full annual model instead includes that loading on salary
+plus the annual-leave fraction; the two loading amounts differ in 13 of the
+25 archived rows. These proxies are historical comparisons, not a complete
+breakdown of the annual model or evidence of a real payroll entitlement.
+
 ## Trace the inputs into a successor review
 
 Use the same catalogue and the directory containing the three original JSON

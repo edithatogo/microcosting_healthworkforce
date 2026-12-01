@@ -138,6 +138,7 @@ jobs:
                   "tests/test_tiered_roster_cli.py",
                   "tests/test_minimum_tiered_interaction.py", "tests/test_minimum_tiered_cli.py",
                   "tests/test_workbook_component_shares.py",
+                  "tests/test_workbook_component_amounts.py",
                   "examples/dapane/minimum-tiered-synthetic-request.json",
                   "examples/dapane/tiered-roster-synthetic-release.json",
                   "examples/dapane/tiered-roster-synthetic-request.json",
@@ -167,7 +168,7 @@ jobs:
             tests/test_sa_aha_floor.py tests/test_workbook_all_projection.py \
             tests/test_assignment_tiered_overtime.py tests/test_tiered_roster_cli.py \
             tests/test_minimum_tiered_interaction.py tests/test_minimum_tiered_cli.py \
-            tests/test_workbook_component_shares.py -q
+            tests/test_workbook_component_shares.py tests/test_workbook_component_amounts.py -q
       - name: Upload coverage using GitHub OIDC
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:
