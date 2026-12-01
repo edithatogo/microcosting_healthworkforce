@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 50 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 53 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 24 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 362 targets have at least one specific salary, condition or source-scope
+The 365 targets have at least one specific salary, condition or source-scope
 reference; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,11 +29,24 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 214 targets have
+not an accepted price. The other 211 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
+
+Three Canberra Health Services position descriptions identify a rotational
+clinical pharmacist at Pharmacist Level 2/3, a senior diagnostic genomics
+scientist at Health Professional Level 3, and a community Aboriginal Health
+Worker at Professional Officer Class 2. The employer's agreement guide lists
+pharmacists and health professionals under the health-professional agreement,
+and professional officers under the technical-professional agreement. The
+descriptions are role-specific references; confirm the employing entity,
+appointment, pay point, employment basis, operative instruments and period
+before costing. [Pharmacist](https://www.canberrahealthservices.act.gov.au/careers/position-descriptions/allied-health-and-corporate-pds/clinical-pharmacist-division-of-medicine-rotational-pharmacist-level-23-pharmacy)
+· [Scientist](https://www.canberrahealthservices.act.gov.au/careers/position-descriptions/allied-health-and-corporate-pds/senior-genomics-scientist-health-professional-officer-level-3-diagnostic-genomics)
+· [Aboriginal health worker](https://www.canberrahealthservices.act.gov.au/careers/position-descriptions/allied-health-and-corporate-pds/aboriginal-health-worker-community-professional-officer-class-2-aboriginal-and-torres-strait-islander-health-hub)
+· [Agreement guide](https://www.canberrahealthservices.act.gov.au/careers/enterprise-agreeements)
 
 For one South Australian public Aboriginal health role, the Women's and
 Children's Health Network advertises an ASO5 Aboriginal Health Worker or

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "act-health-professional-2023-2026",
+      "title": "ACT Public Sector Health Professional Enterprise Agreement 2023-2026",
+      "uri": "https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0006/2510448/ACTPS-Health-Professional-Enterprise-Agreement-2023-2026.pdf",
+      "edition": "Approved 13 June 2024; retrieved edition includes 2026 variation",
+      "kind": "approved agreement and variation",
+      "sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "retrieved_at": "2026-12-01T11:45:53Z",
+      "effective_from": "2024-06-20",
+      "nominal_expiry": "2026-03-31",
+      "reason": "Coverage, later variations, appointment and first-full-pay-period dates remain unresolved.",
+      "jurisdiction": "ACT",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved"
+    },
+    {
+      "source_id": "act-technical-professional-2023-2026",
+      "title": "ACT Public Sector Technical and Other Professional Enterprise Agreement 2023-2026",
+      "uri": "https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0019/2382220/ACTPS-Technical-and-Other-Professionals-EA-2023-2026.pdf",
+      "edition": "2024 FWCA 157; retrieved edition includes variation material",
+      "kind": "approved agreement and variation",
+      "sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "retrieved_at": "2026-12-01T11:45:53Z",
+      "effective_from": "2024-01-23",
+      "nominal_expiry": "2026-03-31",
+      "reason": "Coverage, later variations, appointment and first-full-pay-period dates remain unresolved.",
+      "jurisdiction": "ACT",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved"
+    },
+    {
+      "source_id": "act-chs-agreement-coverage-20261201",
+      "title": "Canberra Health Services enterprise agreement classification guide",
+      "uri": "https://www.canberrahealthservices.act.gov.au/careers/enterprise-agreeements",
+      "edition": "Captured 1 December 2026",
+      "kind": "employer agreement guide",
+      "sha256": "fd5ca28b5144dbad0035e22060ed67009e1906627f2f23c23798f82bbcaf6c0c",
+      "retrieved_at": "2026-12-01T11:45:54Z",
+      "reason": "Employer guide is a classification lead, not an individual coverage or current-rate determination.",
+      "jurisdiction": "ACT",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved"
+    },
+    {
+      "source_id": "act-chs-clinical-pharmacist-p72155",
+      "title": "Canberra Health Services clinical pharmacist rotational position description",
+      "uri": "https://www.canberrahealthservices.act.gov.au/careers/position-descriptions/allied-health-and-corporate-pds/clinical-pharmacist-division-of-medicine-rotational-pharmacist-level-23-pharmacy",
+      "edition": "P72155, captured 1 December 2026",
+      "kind": "employer role description",
+      "sha256": "98042ec8a79fca1e61bda4766236943e5e594948cfd7a31063a29e53f2da46be",
+      "retrieved_at": "2026-12-01T11:44:18Z",
+      "reason": "Describes a PH2/3 role, not an appointment, pay point, conditions or date of application.",
+      "jurisdiction": "ACT",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved"
+    },
+    {
+      "source_id": "act-chs-genomics-scientist-p71299",
+      "title": "Canberra Health Services senior genomics scientist position description",
+      "uri": "https://www.canberrahealthservices.act.gov.au/careers/position-descriptions/allied-health-and-corporate-pds/senior-genomics-scientist-health-professional-officer-level-3-diagnostic-genomics",
+      "edition": "P71299, captured 1 December 2026",
+      "kind": "employer role description",
+      "sha256": "f02d759a0e9ef39ba4c56d47e8534ad1b6dfb21125159bb0056464065cf85161",
+      "retrieved_at": "2026-12-01T11:44:08Z",
+      "reason": "Describes an HP3 role, not an appointment, pay point, conditions or date of application.",
+      "jurisdiction": "ACT",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved"
+    },
+    {
+      "source_id": "act-chs-aboriginal-health-p72473",
+      "title": "Canberra Health Services Aboriginal Health Worker community position description",
+      "uri": "https://www.canberrahealthservices.act.gov.au/careers/position-descriptions/allied-health-and-corporate-pds/aboriginal-health-worker-community-professional-officer-class-2-aboriginal-and-torres-strait-islander-health-hub",
+      "edition": "P72473, captured 1 December 2026",
+      "kind": "employer role description",
+      "sha256": "23e86dc2fa68cbb3a8a0f891e555fc7b932c23e5d728c9da91affc9a9b4cda38",
+      "retrieved_at": "2026-12-01T11:41:47Z",
+      "reason": "Describes one PO2 role, not an appointment, pay point, conditions or date of application.",
+      "jurisdiction": "ACT",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved"
+    }
+  ]
+}

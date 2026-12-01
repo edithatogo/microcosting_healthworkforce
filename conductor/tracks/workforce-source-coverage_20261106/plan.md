@@ -442,6 +442,36 @@ The unchanged installed wheel matched 92 source modules, verified the three
 held source hashes and reviewed both endpoint targets against the 576 broad
 decisions. The role and its salary steps remain conditional review evidence.
 
+### ACT role-specific source batch — 1 December 2026
+
+Three Canberra Health Services position descriptions identify a rotational
+clinical pharmacist (Pharmacist Level 2/3), senior diagnostic genomics scientist
+(Health Professional Level 3) and community Aboriginal Health Worker
+(Professional Officer Class 2). The employer's agreement guide lists the first
+two classifications in the health-professional agreement and the third in the
+technical-professional agreement. These descriptions identify positions, not an
+individual worker, employment basis, legal employing entity or pay point.
+
+In the health-professional agreement's 4 December 2025 table column, the
+pharmacist Level 2.1 and 3.4 amounts are AUD 99,336 and 128,816 per year;
+the separately labelled personal upgrade 3.5 is AUD 135,130. Health
+Professional 3.1 and 3.4 are AUD 111,639 and 120,057; its personal upgrade
+3.5 is AUD 126,060. The technical-professional agreement's corresponding
+column lists Professional Officer Class 2 amounts from AUD 102,657 to 116,592.
+The table headings and clause C2.2.7's first-full-pay-period trigger are
+distinct; later variations and actual payroll dates remain to be checked.
+These are historical source-table values, not accepted current worker costs.
+[Health-professional table, PDF page 180](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0006/2510448/ACTPS-Health-Professional-Enterprise-Agreement-2023-2026.pdf#page=180)
+· [Pharmacist table, PDF page 189](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0006/2510448/ACTPS-Health-Professional-Enterprise-Agreement-2023-2026.pdf#page=189)
+· [Professional-officer table, PDF page 197](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0019/2382220/ACTPS-Technical-and-Other-Professionals-EA-2023-2026.pdf#page=197)
+
+The [source records](../../reviews/workforce-act-role-sources.json) and
+[three declared scopes](../../reviews/workforce-act-role-fine-scopes.json)
+retain held-byte fingerprints without redistributing the source documents.
+The 576-cell screen now has 365 conditional references and 211 cells without
+one; all defaults remain excluded. The latter are review routes, not a count of
+applicable pay rates. Other roles within the three linked cells remain open.
+
 ## Victorian scientist reconciliation — 6 November 2026
 
 The [source reconciliation](../../reviews/victorian-scientist-source-reconciliation-20261106.md)

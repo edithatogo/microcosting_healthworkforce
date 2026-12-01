@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "act-chs-clinical-pharmacist-ph2-3",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "Canberra Health Services directorate; employing entity to be confirmed",
+      "occupation": "Clinical Pharmacist - Division of Medicine (Rotational)",
+      "classification": "Pharmacist Level 2/3",
+      "instrument_family": "ACTPS Health Professional Enterprise Agreement 2023-2026",
+      "source_ids": [
+        "act-health-professional-2023-2026",
+        "act-chs-agreement-coverage-20261201",
+        "act-chs-clinical-pharmacist-p72155"
+      ]
+    },
+    {
+      "scope_id": "act-chs-diagnostic-genomics-hp3",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "Canberra Health Services directorate; employing entity to be confirmed",
+      "occupation": "Senior Genomics Scientist",
+      "classification": "Health Professional Level 3",
+      "instrument_family": "ACTPS Health Professional Enterprise Agreement 2023-2026",
+      "source_ids": [
+        "act-health-professional-2023-2026",
+        "act-chs-agreement-coverage-20261201",
+        "act-chs-genomics-scientist-p71299"
+      ]
+    },
+    {
+      "scope_id": "act-chs-community-aboriginal-health-po2",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "Canberra Health Services directorate; employing entity to be confirmed",
+      "occupation": "Aboriginal Health Worker - Community",
+      "classification": "Professional Officer Class 2",
+      "instrument_family": "ACTPS Technical and Other Professional Enterprise Agreement 2023-2026",
+      "source_ids": [
+        "act-technical-professional-2023-2026",
+        "act-chs-agreement-coverage-20261201",
+        "act-chs-aboriginal-health-p72473"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "act-chs-clinical-pharmacist-ph2-3",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "act-chs-diagnostic-genomics-hp3",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "act-chs-community-aboriginal-health-po2",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "public"
+      }
+    }
+  ]
+}
