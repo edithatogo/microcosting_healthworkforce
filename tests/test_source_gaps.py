@@ -20,7 +20,7 @@ from tests.checks import assert_that
 from tests.test_source_registry import source
 
 SCREENED_TARGETS = 576
-SCOPED_REFERENCES = 353
+SCOPED_REFERENCES = 357
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:
@@ -176,6 +176,34 @@ def test_discovery_leads_require_complete_unambiguous_scope() -> None:
     unknown = GapTarget("NSW", "unknown", "public")
     result = screen_gaps((unknown,), (replace(lead, profession_families=("unknown",)),))
     assert_that(result[0].lead_ids == ("lead",))
+
+
+def test_qld_practitioner_links_remain_conditional() -> None:
+    """Named disciplines do not promote a broad target to default costing."""
+    reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
+    decisions = source_gaps.load_scope_review(
+        reviews / "workforce-source-gap-screening-20261106.csv",
+        reviews / "workforce-costing-scope-20261130.csv",
+    )
+    references = {
+        "pharmacy": "QLD HPDO practitioner scope for pharmacists and technicians",
+        "health_science_pathology": (
+            "QLD HPDO practitioner scope for medical laboratory "
+            "scientists and technicians"
+        ),
+        "technical_assistant": (
+            "QLD HPDO practitioner scope for specified health technicians"
+        ),
+        "research_academic": (
+            "QLD HPDO practitioner scope for specified research "
+            "and clinical trial roles"
+        ),
+    }
+    for family, reference in references.items():
+        item = decisions[GapTarget("QLD", family, "public")]
+        assert_that(item.scoped_reference == reference)
+        assert_that(item.default_costing == "excluded")
+        assert_that(item.required_scope.strip() != "")
 
 
 def test_costing_scope_matches_every_published_screening_target() -> None:

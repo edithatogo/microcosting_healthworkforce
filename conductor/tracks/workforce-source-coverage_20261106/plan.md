@@ -221,13 +221,30 @@ response does not establish instrument coverage, currency, rights or scope.
 
 The [source-scope report](../../../docs/source_candidate_links.md#summarize-screening-decisions)
 reconciles the existing decisions by jurisdiction, profession family and sector,
-with optional exact-label filters and input fingerprints. The current register
-contains 576 broad targets: 353 have a conditional reference, 223 do not, and
-all remain excluded from default costing. Each jurisdiction contains 72 targets;
+with optional exact-label filters and input fingerprints. At this checkpoint the
+register contained 576 broad targets: 353 had a conditional reference and 223
+did not. All were excluded from default costing. Each jurisdiction contains 72 targets;
 each sector contains 96. The contracted-service sector has no scoped references
 in this edition. These are screening cells, not individual applicability,
 accepted prices, distinct source editions or acquisitions. Actual employer,
 classification, instrument chains and source acceptance remain open.
+
+### Queensland practitioner scope links — 1 December 2026
+
+The held [September 2026 HPDO award reprint, Schedule 2, PDF pages 42–43](https://www.qirc.qld.gov.au/sites/default/files/2026-09/health_practitioners_010926.pdf#page=42)
+lists pharmacists and technicians, medical laboratory scientists and
+technicians, and specified researchers and clinical-trial roles among eligible
+disciplines. The definition also requires the stated service-delivery and
+clinical involvement or management conditions. Four Queensland public-sector
+screening cells now reference this narrow candidate scope. The existing
+[HP3.1 and HP3.2 wage references](#queensland-health-hp3-pay-point-2--29-november-2026)
+are available only if the actual appointment and pay point are established.
+These links do not classify every technician, researcher or worker in a broad
+family; clinical assistants have a separate award and transition chain.
+Employer, duties, classification, period and instrument precedence remain
+open, and all four defaults remain excluded. The register now has 357 broad
+targets with a conditional reference and 219 without one; those are not
+counts of accepted prices, workers or source acquisitions.
 
 ## Victorian scientist reconciliation — 6 November 2026
 
