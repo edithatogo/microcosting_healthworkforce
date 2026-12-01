@@ -1,0 +1,48 @@
+{
+  "release_id": "sa-ancillary-nonregional-hypothetical-20261130",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-01",
+  "jurisdiction": "SA",
+  "employer": "Hypothetical non-regional SA public health employer",
+  "classification": "Health ancillary level 2 increment 2",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "sa-weekly-paid-2025-synthetic-reference",
+        "title": "South Australian Public Sector Wages Parity Enterprise Agreement: Weekly Paid 2025",
+        "uri": "https://www.saet.sa.gov.au/app/uploads/2025/12/ET-25-04997-EA-Order.pdf",
+        "edition": "Schedule 2.8, printed page 71, 2026 weekly column",
+        "jurisdiction": "SA",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "cfe55207c54d21650b631825facf0205eb300a8aaba0bffff28682a98a637d92",
+        "retrieved_at": "2026-12-01T10:52:09Z",
+        "effective_from": "2026-11-30",
+        "verified_through": "2026-12-01",
+        "nominal_expiry": "2028-06-30",
+        "employers": ["Hypothetical non-regional SA public health employer"],
+        "classifications": ["Health ancillary level 2 increment 2"],
+        "reason": "Synthetic scope assumes a covered appointment outside regional and direct care schedules and a 30 November pay-period start; the one-day horizon is a fixture boundary, not legal expiry or proof of an employee's pay."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "sa-ancillary-l2i2-week-20261130",
+      "component": "base_salary",
+      "unit": "week",
+      "amount": "1268.82",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "sa-weekly-paid-2025-synthetic-reference",
+      "source_sha256": "cfe55207c54d21650b631825facf0205eb300a8aaba0bffff28682a98a637d92",
+      "citation": "Schedule 2.8, printed page 71, level 2 increment 2, first full pay period on or after 1 July 2026.",
+      "status": "accepted"
+    }
+  ]
+}
