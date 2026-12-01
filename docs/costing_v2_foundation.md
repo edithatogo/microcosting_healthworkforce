@@ -171,6 +171,22 @@ engagements, or combine penalties. The caller's completeness and review assertio
 must be supported outside the calculation. Unsupported combinations must remain
 outside this method until their actual interaction is modelled and verified.
 
+## Capped daily overtime with a payroll divisor
+
+The capped daily method can use a release's separate payroll salary divisor
+when its `CappedDailyRule` includes a `PayrollBasisReview`. The review contains
+the canonical `release_sha256` and a nonblank explanation of why that divisor
+and the rule's sourced hourly cap apply together. The calculation rejects a
+missing review, a review for a different release, or a review when the release
+does not declare a divisor. Changing the release requires a new review.
+
+The method reuses the exact salary basis from the ordinary ledger and replaces
+only its salary contribution with the selected capped tier or time-off cash.
+Other components remain in the base ledger once. Existing rules without a
+payroll divisor retain their earlier serialized form and arithmetic. Source
+and review fields are assertions: the caller must establish the current
+instrument, the cap, worker eligibility and the selected rule interaction.
+
 ## Paid capacity and replacement-cover scenarios
 
 `src.capacity_costing.capacity_scenario` calculates paid cost from a dated
