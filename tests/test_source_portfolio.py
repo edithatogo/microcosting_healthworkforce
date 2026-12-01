@@ -21,7 +21,7 @@ from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from tests.checks import assert_that
 from tests.test_source_registry import source
 
-_BASELINE_COUNTS = (37, 43, 29, 35, 28)
+_BASELINE_COUNTS = (42, 48, 34, 40, 33)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:

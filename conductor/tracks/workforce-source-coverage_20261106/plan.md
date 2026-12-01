@@ -567,6 +567,21 @@ batches contain 37 scopes, 43 links to 29 broad cells, 35 source IDs and 28
 held fingerprints. Expired vacancy pages with removed details are not held
 as evidence of their earlier content.
 
+### Tasmanian health role sources — 2 December 2026
+
+Five held Department of Health recruitment pages identify conditional scopes for
+oral-health therapists, dental assistants, administrative assistants, TasEquip
+asset maintenance officers and intensive-care paramedics. The [source records](../../reviews/workforce-tas-role-sources.json)
+and [fine scopes](../../reviews/workforce-tas-role-fine-scopes.json) retain the
+advertised roles and classifications. An advertisement does not establish an
+individual appointment, actual pay point, operative agreement or payroll period;
+its stated range is not an accepted current rate. The oral-health page says
+"No. 2 of 2025"; its relationship to the separately held 2025 allied-health
+agreement remains unresolved. The screen now has 382 of 576
+broad cells with a conditional reference and 194 with a route or exclusion; every
+broad default remains excluded. Eleven reviewed batches contain 42 scopes, 48
+links to 34 broad cells, 40 source IDs and 33 held fingerprints.
+
 ## Victorian scientist reconciliation — 6 November 2026
 
 The [source reconciliation](../../reviews/victorian-scientist-source-reconciliation-20261106.md)

@@ -30,6 +30,76 @@
       "sha256": "4b6fa3232101c1c9e0db2b5f2b5d005dbed4ed2697cf2b78fc5c32ff69bc714f",
       "retrieved_at": "2026-12-01T11:53:12Z",
       "reason": "The advertised range and role list do not establish appointment, individual pay point or the date of a later wage increase."
+    },
+    {
+      "source_id": "tas-doh-oral-health-register-2026",
+      "title": "Tasmanian Department of Health Oral Health Therapist/Dental Therapist employment register",
+      "uri": "https://careers.jobs.tas.gov.au/jobs/oral-health-therapist-dental-therapist-employment-register-north-tas-australia-north-west-south-statewide",
+      "edition": "Employer recruitment page captured 2 December 2026; publication date unconfirmed",
+      "jurisdiction": "TAS",
+      "kind": "employer recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "383efa2563bce7e51196531a3a1ceb06714a37bfebcacb4419251031b913a01c",
+      "retrieved_at": "2026-12-01T21:38:12Z",
+      "reason": "Advertised role, classification and range do not establish an appointment, applicable agreement, pay point, actual payroll period or entitlement."
+    },
+    {
+      "source_id": "tas-doh-dental-assistant-register-2026",
+      "title": "Tasmanian Department of Health Dental Assistant employment register",
+      "uri": "https://careers.jobs.tas.gov.au/jobs/dental-assistant-employment-register-north-tas-australia-north-west-south-statewide",
+      "edition": "Employer recruitment page captured 2 December 2026; publication date unconfirmed",
+      "jurisdiction": "TAS",
+      "kind": "employer recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "9a005f9b77549482c7a5ec83c4415963bfb7324dc4f758885116b22132a8eaa5",
+      "retrieved_at": "2026-12-01T21:38:12Z",
+      "reason": "Advertised role, classification and range do not establish an appointment, applicable agreement, pay point, actual payroll period or entitlement."
+    },
+    {
+      "source_id": "tas-doh-administrative-assistant-2026",
+      "title": "Tasmanian Department of Health Administrative Assistant 502206",
+      "uri": "https://careers.jobs.tas.gov.au/jobs/administrative-assistant-502206-north-west-tas-australia",
+      "edition": "Employer recruitment page captured 2 December 2026; publication date unconfirmed",
+      "jurisdiction": "TAS",
+      "kind": "employer recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "828d70633faa30a716b81c21363720f44612dc8a13220fe96a3b2bb326964932",
+      "retrieved_at": "2026-12-01T21:38:12Z",
+      "reason": "Advertised role, classification and range do not establish an appointment, applicable agreement, pay point, actual payroll period or entitlement."
+    },
+    {
+      "source_id": "tas-doh-tasequip-maintenance-2026",
+      "title": "Tasmanian Department of Health TasEquip Asset Officer Maintenance 511458",
+      "uri": "https://careers.jobs.tas.gov.au/jobs/tasequip-asset-officer-maintenance-511458-north-west-tas-australia",
+      "edition": "Employer recruitment page captured 2 December 2026; publication date unconfirmed",
+      "jurisdiction": "TAS",
+      "kind": "employer recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "c18aeecd73fa8830a7a553f4ca2a8155cfb825b00b5e467aa468570016d278e0",
+      "retrieved_at": "2026-12-01T21:38:46Z",
+      "reason": "Advertised role, classification and range do not establish an appointment, applicable agreement, pay point, actual payroll period or entitlement."
+    },
+    {
+      "source_id": "tas-doh-ic-paramedic-register-2026",
+      "title": "Tasmanian Department of Health Intensive Care Paramedic employment register",
+      "uri": "https://careers.jobs.tas.gov.au/jobs/intensive-care-paramedic-fixed-term-and-casual-employment-register-statewide-tas-australia-south-north-north-west",
+      "edition": "Employer recruitment page captured 2 December 2026; publication date unconfirmed",
+      "jurisdiction": "TAS",
+      "kind": "employer recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "79caa9aab998806c3af22b1a3af395fe4fd5a2b5cdba72967cc81298e3ff8f39",
+      "retrieved_at": "2026-12-01T21:38:46Z",
+      "reason": "Advertised role, classification and range do not establish an appointment, applicable agreement, pay point, actual payroll period or entitlement."
     }
   ]
 }
