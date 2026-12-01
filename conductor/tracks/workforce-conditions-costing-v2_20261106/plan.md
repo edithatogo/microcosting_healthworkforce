@@ -456,6 +456,23 @@ pricing. Five focused tests passed on Python 3.15.2. An installed wheel outside
 the checkout read the pinned workbook and returned the same 25, five, 25 and
 five rows without converting their source values.
 
+### Archived component-share reconciliation — 2 December 2026
+
+The component-share audit joins the 25 archived amount and share rows to an
+explicit Year 0 base-case output by jurisdiction and personnel. Dividing each
+archived amount by the supplied midpoint cost reproduced 300 archived shares:
+79 exactly and 221 within relative and absolute `1e-9`. The private report
+retains original cell addresses, rational differences and fingerprints of both
+inputs. It rejects invalid or missing cells, Excel errors, duplicate or
+unmatched identities and nonpositive denominators. The ALL display rows remain
+text; salary bounds are alternatives. This relationship does not establish the
+original generation procedure, source applicability or scientific acceptance.
+Nine focused mapping and comparator tests passed on Python 3.15.2; the final
+four comparator tests were rerun after tightening the empty-row check. The
+four comparator tests also passed from an extracted source archive without the
+workbook. An installed wheel outside the checkout reproduced the complete
+private report byte for byte.
+
 ### Shared identity-row index — 1 December 2026
 
 The component adapter and other candidate sections now share one index for
