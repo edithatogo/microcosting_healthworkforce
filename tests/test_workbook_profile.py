@@ -24,7 +24,7 @@ def test_candidate_profile_reconciles_original_workbook() -> None:
     profile = load_candidate_profile()
     reconciled = profile.reconcile(catalog)
     extraction = reconciled.extraction
-    expected_sections = 268
+    expected_sections = 273
     expected_cells = 27929
     expected_regions = 94
     assert_that(len(extraction.tables) == expected_sections)
@@ -140,6 +140,66 @@ def test_candidate_layouts_separate_weights_and_publication_views() -> None:
             assert_that(cells[f"{column}{row.row}"] == flat_cells[f"AK{flat_row.row}"])
 
 
+def test_publication_blocks_keep_context_and_match_archived_views() -> None:
+    """Retain one source label per block without filling the blank rows."""
+    catalog = read_workbook_catalog(Path("data/Labour Model - v3, 20240328.xlsx"))
+    extraction = load_candidate_profile().reconcile(catalog).extraction
+    tables = {table.definition.table_id: table for table in extraction.tables}
+    headers = {
+        cell.coordinate: cell.source.value
+        for cell in tables["WS10-R01-jurisdiction_headers"].cells
+    }
+    archive = index_table_rows(tables["WS10-R01-formatted_archive"])
+    salary = index_table_rows(tables["WS10-R01-display_other_below"])
+    expected_labels = (
+        "Admin staff",
+        "Bioinformatics staff",
+        "Lab technician",
+        "Medical scientist",
+        "Pathologists",
+    )
+    expected_variables, expected_jurisdictions = 11, 6
+    compared = 0
+    for number, label in enumerate(expected_labels, start=1):
+        block = tables[f"WS10-R01-jurisdiction_display-{number}"]
+        context = [c for c in block.cells if c.column_name == "personnel_type"]
+        assert_that(len(context) == 1)
+        assert_that(context[0].source.value == label and context[0].role == "context")
+        rows = index_table_rows(block)
+        assert_that(len(rows) == expected_variables)
+        for (axis,), row in rows.items():
+            cells = {cell.coordinate: cell.source.value for cell in row.cells}
+            for column in ("V", "W", "X", "Y", "Z", "AA"):
+                jurisdiction = headers[f"{column}2"]
+                if not isinstance(jurisdiction, str):
+                    msg = "Publication header must retain its literal jurisdiction"
+                    raise TypeError(msg)
+                if axis == "Base Salary":
+                    other = salary[(label, jurisdiction, axis)]
+                    source_column = "AK"
+                else:
+                    other = archive[(label, axis, jurisdiction)]
+                    source_column = "R"
+                other_cells = {c.coordinate: c.source.value for c in other.cells}
+                assert_that(
+                    cells[f"{column}{row.row}"]
+                    == other_cells[f"{source_column}{other.row}"],
+                )
+                compared += 1
+
+        comparison = tables[f"WS10-R01-comparison-{number}"]
+        labels = [
+            c
+            for c in comparison.cells
+            if c.column_name == "denominator_personnel_label"
+        ]
+        assert_that(len(labels) == 1)
+        assert_that(labels[0].source.value == label and labels[0].role == "context")
+        assert_that(len(index_table_rows(comparison)) == expected_jurisdictions)
+    expected_displays = 330
+    assert_that(compared == expected_displays)
+
+
 def test_candidate_identity_index_keeps_unresolved_sections_explicit() -> None:
     """Index only sections whose declared identities are complete literal labels."""
     catalog = read_workbook_catalog(Path("data/Labour Model - v3, 20240328.xlsx"))
@@ -163,7 +223,7 @@ def test_candidate_identity_index_keeps_unresolved_sections_explicit() -> None:
                 key = ("Lab technician", "VIC", "Leave Loading (%)\t\t")
                 assert_that(key in rows)
                 assert_that(rows[key].identity_cells[-1].source.value == key[-1])
-    expected_sections, expected_rows, expected_no_identity = 113, 2277, 147
+    expected_sections, expected_rows, expected_no_identity = 123, 2362, 148
     assert_that(indexed_sections == expected_sections)
     assert_that(indexed_rows == expected_rows)
     assert_that(no_identity == expected_no_identity)
@@ -171,13 +231,7 @@ def test_candidate_identity_index_keeps_unresolved_sections_explicit() -> None:
         unresolved
         == {
             "WS10-R01-formatted_formula",
-            "WS10-R01-jurisdiction_display",
             "WS10-R01-display_formula",
-            "WS10-R01-comparison-1",
-            "WS10-R01-comparison-2",
-            "WS10-R01-comparison-3",
-            "WS10-R01-comparison-4",
-            "WS10-R01-comparison-5",
         },
     )
 

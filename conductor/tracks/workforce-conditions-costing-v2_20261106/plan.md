@@ -501,6 +501,22 @@ unresolved. The historical displays are not accepted prices or statistical
 intervals. Fourteen affected tests passed on Python 3.15.2, and an installed
 wheel reproduced the inventory and the 30 display comparisons.
 
+### Publication block context — 1 December 2026
+
+The jurisdiction display is separated into its original headers and five
+personnel blocks. Each block retains its one original personnel label as
+context and indexes its eleven sensitivity rows by their literal labels.
+Five ratio blocks similarly retain one denominator label as context and index
+six jurisdiction or ALL rows. No missing label is filled. All 330 wide
+displays match the separate archive or base-salary display by block label,
+variable and jurisdiction or ALL. The profile reconciles all 27,929 populated
+cells in 273 sections and 94 physical regions. Literal and direct-reference
+indexes cover 125 sections and 2,692 rows; 148 sections declare no identity
+columns. These figures do not establish complete semantic or source-backed
+acceptance. Thirteen affected workbook tests passed on Python 3.15.2.
+An installed wheel reproduced the inventory, all 330 display comparisons and
+the source lineage of all 120 ratio formulas.
+
 - [~] Task: Verify the semantic mapping and unit tests.
   - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
     component dollars/shares, Medicare data/method notes and assumptions.

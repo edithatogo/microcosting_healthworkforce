@@ -18,7 +18,7 @@ review = load_candidate_profile().reconcile(catalog)
 declared column meanings. `review.regions` binds each of the 94 physical regions
 to its candidate sections. Every section belongs to one region and every
 non-header cell has an explicit semantic role. The result accounts for all 20
-sheets, 268 sections and 27,929 populated cells. It records the empty percentage
+sheets, 273 sections and 27,929 populated cells. It records the empty percentage
 sheet and retains the unresolved historical values in `Labour - Prices (DSA)!AK39`
 and `PSA - Validation!A2` at their original coordinates.
 
@@ -59,9 +59,9 @@ alongside the index for its sheet and workbook identity.
 The index retains whitespace in literal labels, including the original tabs in
 some sensitivity labels. It rejects missing, blank or non-literal identities
 and detects duplicates after trimming and case-folding; it does not evaluate
-formulas to make keys. For this pinned workbook, 113 candidate sections (2,277
-rows) meet that rule. Eight identity-bearing sections need separate review, and
-147 sections declare no identity columns. These counts do not establish complete
+formulas to make keys. For this pinned workbook, 123 candidate sections (2,362
+rows) meet that rule. Two identity-bearing sections use direct references, and
+148 sections declare no identity columns. These counts do not establish complete
 semantic or source-backed acceptance.
 
 The five reordered Medicare enrolment rows and their fraction-sum formula are
@@ -73,6 +73,17 @@ intervals. Callers using earlier profiles should read the weight check from
 `WS04-R01-fraction-sum` and the wide identity labels from
 `WS10-R01-display_other_below_2`; those cells were previously grouped into
 their adjacent sections.
+
+The jurisdiction display has a separate header section and five personnel
+blocks. Each block retains its single original personnel label as context;
+its rows are keyed by sensitivity variable. The five comparison blocks retain
+their single denominator label as context and key rows by jurisdiction or ALL.
+Context cells remain present only at their original coordinates; no blank
+labels are filled. All 330 wide displays match separate archived rows when
+joined by the block label, variable and jurisdiction or ALL. Callers using the
+former `WS10-R01-jurisdiction_display` section should select
+`WS10-R01-jurisdiction_display-1` through `-5` and read each block's context
+cell. Comparison-row keys no longer include the table-level denominator label.
 
 ## Trace direct-reference identity labels
 
@@ -99,8 +110,9 @@ matching workbook fingerprints and section cells. The adapter rejects formula
 chains, expressions, missing or error targets, and conflicting cached values. It
 does not recalculate Excel or fill a missing cache. The original workbook has
 330 such rows and 990 identity references in these two sections. Together with
-the literal index above, 115 sections and 2,607 rows can be indexed; six
-identity-bearing sections still require review.
+the literal index above, 125 sections and 2,692 rows can be indexed. This covers
+the currently declared identity-bearing sections, not every workbook semantic
+or source-backed costing requirement.
 
 ## Read component records
 
