@@ -246,6 +246,37 @@ open, and all four defaults remain excluded. The register now has 357 broad
 targets with a conditional reference and 219 without one; those are not
 counts of accepted prices, workers or source acquisitions.
 
+### Queensland practitioner finer scopes — 1 December 2026
+
+The [finer-scope inventory](../../reviews/workforce-qld-hpdo-fine-scopes.json)
+enumerates six named Schedule 2 disciplines or roles with the two previously
+qualified HP3 pay-point references: 12 conditional targets and 16 review links
+to four existing Queensland public screening cells. Pharmacy technicians and
+medical laboratory technicians each link to their discipline family and the
+technical-assistant family; these links do not count as separate workers or
+independent source acquisitions. They are possible review routes, not proof that
+any role is classified at HP3. Other occupations and pay points remain outside
+this batch.
+
+The inventory links the [September 2026 award source](../../reviews/workforce-qld-hpdo-award-source.json)
+to the existing [HP3.1](../../../examples/dapane/qld-hp3p1-release.json) and
+[HP3.2](../../../examples/dapane/qld-hp3p2-release.json) source records.
+The recorded start is the wage-reference date, not an appointment date; an
+unknown end is not evidence of continuing operation. The HP3.1 and HP3.2
+source records have separate exclusive verification horizons of 16 and
+30 November 2026. The award's Schedule 2.1 conditions, employer coverage,
+actual duties, appointment, grade, pay point, employment basis, roster,
+instrument chain and pay-period dates still require review for an actual
+worker. Source-level verification of a published table cell does not establish
+any finer target's applicability or a complete employment cost.
+
+Five focused finer-scope tests passed on Python 3.15.2; the Queensland case
+was rerun after its overlap assertion was added. The unchanged installed wheel
+also reviewed the 12 targets and 16 links against all 576 screening decisions,
+with employer and employment type still missing on every target and every
+broad default excluded. These are conditional review identities, not accepted
+employment coverage.
+
 ## Victorian scientist reconciliation — 6 November 2026
 
 The [source reconciliation](../../reviews/victorian-scientist-source-reconciliation-20261106.md)

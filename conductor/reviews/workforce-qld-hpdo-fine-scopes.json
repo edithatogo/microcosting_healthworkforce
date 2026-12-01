@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "qld-hpdo-pharmacist-hp3-1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "Queensland Health employer covered by HPDO award",
+      "occupation": "pharmacist",
+      "classification": "HP3",
+      "pay_point": "1",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Award",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qld-hpdo-award-reprint-20260901",
+        "qld-health-hp-reference-20261009"
+      ]
+    },
+    {
+      "scope_id": "qld-hpdo-pharmacist-hp3-2-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "Queensland Health employer covered by HPDO award",
+      "occupation": "pharmacist",
+      "classification": "HP3",
+      "pay_point": "2",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Award",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qld-hpdo-award-reprint-20260901",
+        "qld-health-hp3-wage-table-capture-20261129"
+      ]
+    },
+    {
+      "scope_id": "qld-hpdo-pharmacy-technician-hp3-1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "Queensland Health employer covered by HPDO award",
+      "occupation": "pharmacy technician",
+      "classification": "HP3",
+      "pay_point": "1",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Award",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qld-hpdo-award-reprint-20260901",
+        "qld-health-hp-reference-20261009"
+      ]
+    },
+    {
+      "scope_id": "qld-hpdo-pharmacy-technician-hp3-2-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "Queensland Health employer covered by HPDO award",
+      "occupation": "pharmacy technician",
+      "classification": "HP3",
+      "pay_point": "2",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Award",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qld-hpdo-award-reprint-20260901",
+        "qld-health-hp3-wage-table-capture-20261129"
+      ]
+    },
+    {
+      "scope_id": "qld-hpdo-medical-laboratory-scientist-hp3-1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "Queensland Health employer covered by HPDO award",
+      "occupation": "medical laboratory scientist",
+      "classification": "HP3",
+      "pay_point": "1",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Award",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qld-hpdo-award-reprint-20260901",
+        "qld-health-hp-reference-20261009"
+      ]
+    },
+    {
+      "scope_id": "qld-hpdo-medical-laboratory-scientist-hp3-2-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "Queensland Health employer covered by HPDO award",
+      "occupation": "medical laboratory scientist",
+      "classification": "HP3",
+      "pay_point": "2",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Award",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qld-hpdo-award-reprint-20260901",
+        "qld-health-hp3-wage-table-capture-20261129"
+      ]
+    },
+    {
+      "scope_id": "qld-hpdo-medical-laboratory-technician-hp3-1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "Queensland Health employer covered by HPDO award",
+      "occupation": "medical laboratory technician",
+      "classification": "HP3",
+      "pay_point": "1",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Award",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qld-hpdo-award-reprint-20260901",
+        "qld-health-hp-reference-20261009"
+      ]
+    },
+    {
+      "scope_id": "qld-hpdo-medical-laboratory-technician-hp3-2-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "Queensland Health employer covered by HPDO award",
+      "occupation": "medical laboratory technician",
+      "classification": "HP3",
+      "pay_point": "2",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Award",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qld-hpdo-award-reprint-20260901",
+        "qld-health-hp3-wage-table-capture-20261129"
+      ]
+    },
+    {
+      "scope_id": "qld-hpdo-researcher-hp3-1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "Queensland Health employer covered by HPDO award",
+      "occupation": "researcher",
+      "classification": "HP3",
+      "pay_point": "1",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Award",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qld-hpdo-award-reprint-20260901",
+        "qld-health-hp-reference-20261009"
+      ]
+    },
+    {
+      "scope_id": "qld-hpdo-researcher-hp3-2-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "Queensland Health employer covered by HPDO award",
+      "occupation": "researcher",
+      "classification": "HP3",
+      "pay_point": "2",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Award",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qld-hpdo-award-reprint-20260901",
+        "qld-health-hp3-wage-table-capture-20261129"
+      ]
+    },
+    {
+      "scope_id": "qld-hpdo-clinical-trial-coordinator-hp3-1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "Queensland Health employer covered by HPDO award",
+      "occupation": "clinical trial coordinator",
+      "classification": "HP3",
+      "pay_point": "1",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Award",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qld-hpdo-award-reprint-20260901",
+        "qld-health-hp-reference-20261009"
+      ]
+    },
+    {
+      "scope_id": "qld-hpdo-clinical-trial-coordinator-hp3-2-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "Queensland Health employer covered by HPDO award",
+      "occupation": "clinical trial coordinator",
+      "classification": "HP3",
+      "pay_point": "2",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Award",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qld-hpdo-award-reprint-20260901",
+        "qld-health-hp3-wage-table-capture-20261129"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "qld-hpdo-pharmacist-hp3-1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-pharmacist-hp3-2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-pharmacy-technician-hp3-1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-pharmacy-technician-hp3-1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-pharmacy-technician-hp3-2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-pharmacy-technician-hp3-2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-medical-laboratory-scientist-hp3-1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-medical-laboratory-scientist-hp3-2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-medical-laboratory-technician-hp3-1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-medical-laboratory-technician-hp3-1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-medical-laboratory-technician-hp3-2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-medical-laboratory-technician-hp3-2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-researcher-hp3-1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "research_academic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-researcher-hp3-2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "research_academic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-clinical-trial-coordinator-hp3-1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "research_academic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-hpdo-clinical-trial-coordinator-hp3-2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "research_academic",
+        "sector": "public"
+      }
+    }
+  ]
+}
