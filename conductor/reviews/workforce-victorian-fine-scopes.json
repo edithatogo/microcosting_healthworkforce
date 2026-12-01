@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "victorian-study-laboratory-technician",
+      "jurisdiction": "VIC",
+      "occupation": "study laboratory technician labour category",
+      "source_ids": [
+        "victorian-workforce-study-table-s2",
+        "vcgs-2022-technician-comparator"
+      ]
+    },
+    {
+      "scope_id": "victorian-study-bioinformatics",
+      "jurisdiction": "VIC",
+      "occupation": "study bioinformatics labour category",
+      "source_ids": [
+        "victorian-workforce-study-table-s2",
+        "vcgs-2021-bioinformatics-comparator",
+        "mcri-athena-swan-2023"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "victorian-study-laboratory-technician",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "technical_assistant",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "victorian-study-laboratory-technician",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "technical_assistant",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "victorian-study-bioinformatics",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "victorian-study-bioinformatics",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    }
+  ]
+}

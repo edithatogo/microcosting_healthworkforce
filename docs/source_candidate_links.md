@@ -33,6 +33,53 @@ screening cells, not accepted worker coverage, source editions, acquisitions,
 payroll prices or instrument chains. Use each reviewed decision and its source
 record to investigate the remaining evidence for a specific target.
 
+## Review finer applicability scopes
+
+`FineScopeInventory` records declared targets separately from broad screening
+cells. A target may link to more than one broad cell; these links are review
+routes, not proof of sector or employer applicability. The
+`review_fine_scopes` function validates link and source identities against an
+existing scope review and `SourceRegistry`, then reports the declared target
+IDs, link count, broad cells without links, missing dimensions and related
+source IDs. A linked cell may contain additional targets and must not be
+treated as fully expanded. Source records remain separate from an acceptance
+decision, even if a source has verified applicability for another scope.
+
+Null dimensions mean unknown, including either end of an effective interval;
+they are not wildcards or open-ended dates. When both interval endpoints are
+known, the interval is half-open and must be nonempty. Identical fully specified
+targets must share an ID and use multiple links; partly unknown targets are not
+automatically combined. Declared target counts are neither a census nor accepted
+prices. The checked-in Victorian study inventory and its source records provide
+two unresolved examples. They link the published bounds and related position
+descriptions as leads without asserting that the study used either comparator.
+
+```python
+from pathlib import Path
+from microcosting_healthworkforce.source_fine_scopes import (
+    FineScopeInventory,
+    review_fine_scopes,
+)
+from microcosting_healthworkforce.source_gaps import load_scope_review
+from microcosting_healthworkforce.source_registry import SourceRegistry
+
+reviews = Path("conductor/reviews")
+inventory = FineScopeInventory.model_validate_json(
+    (reviews / "workforce-victorian-fine-scopes.json").read_text()
+)
+sources = SourceRegistry.model_validate_json(
+    (reviews / "workforce-victorian-scope-sources.json").read_text()
+)
+decisions = load_scope_review(
+    reviews / "workforce-source-gap-screening-20261106.csv",
+    reviews / "workforce-costing-scope-20261130.csv",
+)
+result = review_fine_scopes(decisions, inventory, sources)
+```
+
+The paths identify the repository's reviewed inputs; a separate application can
+provide its own validated inventory and source registry.
+
 ## Queensland nursing vehicle costs
 
 For excess private-vehicle travel, use EB12 clause 22 to establish the
