@@ -456,6 +456,22 @@ pricing. Five focused tests passed on Python 3.15.2. An installed wheel outside
 the checkout read the pinned workbook and returned the same 25, five, 25 and
 five rows without converting their source values.
 
+### Shared identity-row index — 1 December 2026
+
+The component adapter and other candidate sections now share one index for
+explicit, complete literal identity labels. It retains populated source cells,
+including formula text, absent caches and Excel errors in value fields; an
+unpopulated cell is not filled with zero. Keys preserve source spelling and
+whitespace, reject blank labels and whitespace- or case-equivalent duplicates,
+and follow the declared column order. The index is read-only. For the pinned
+workbook, 110 sections and 2,237 rows can be indexed. Ten identity-bearing
+sections fail closed for further review,
+including formula-derived or missing labels; 147 have no declared identity
+columns. This does not establish complete workbook semantics or accepted prices.
+Ten focused tests passed on Python 3.15.2. An installed wheel reproduced the
+same section counts outside the checkout. The complete 60-row component-record
+output matched the prior installed wheel's output fingerprint.
+
 - [~] Task: Verify the semantic mapping and unit tests.
   - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
     component dollars/shares, Medicare data/method notes and assumptions.

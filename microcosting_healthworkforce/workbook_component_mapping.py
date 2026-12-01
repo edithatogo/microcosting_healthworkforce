@@ -13,6 +13,7 @@ from microcosting_healthworkforce.workbook_tables import (
     TableCell,
     TableDefinition,
     extract_tables,
+    index_table_rows,
 )
 
 if TYPE_CHECKING:
@@ -117,27 +118,6 @@ def component_table_definitions(workbook_sha256: str) -> tuple[TableDefinition, 
     )
 
 
-def _component_identity(
-    definition: TableDefinition,
-    row: int,
-    identity: tuple[TableCell, TableCell],
-) -> tuple[str, str, str]:
-    jurisdiction = identity[0].source.value
-    personnel = identity[1].source.value
-    if (
-        not isinstance(jurisdiction, str)
-        or not jurisdiction
-        or jurisdiction != jurisdiction.strip()
-        or not isinstance(personnel, str)
-        or not personnel
-        or personnel != personnel.strip()
-        or any(cell.source.excel_type != "s" for cell in identity)
-    ):
-        msg = f"Invalid component row identity: {definition.table_id} row {row}"
-        raise ValueError(msg)
-    return definition.table_id, jurisdiction, personnel
-
-
 def _component_columns(
     definition: TableDefinition,
 ) -> tuple[tuple[int, int], tuple[int, ...]]:
@@ -187,7 +167,6 @@ def extract_component_records(catalog: WorkbookCatalog) -> ComponentRecords:
     """Preserve complete reviewed rows without interpreting display text as numbers."""
     tables = extract_tables(catalog, component_table_definitions(catalog.sha256))
     records: dict[tuple[str, str, str], ComponentRecord] = {}
-    seen: set[tuple[str, str, str]] = set()
     for table in tables.tables:
         definition = table.definition
         _, first_row, _, last_row = range_boundaries(definition.area)
@@ -196,24 +175,23 @@ def extract_component_records(catalog: WorkbookCatalog) -> ComponentRecords:
             raise ValueError(msg)
         identity_columns, component_columns = _component_columns(definition)
         expected = {*identity_columns, *component_columns}
-        rows: dict[int, dict[int, TableCell]] = {}
-        for cell in table.cells:
-            if cell.source.row not in definition.header_rows:
-                rows.setdefault(cell.source.row, {})[cell.source.column] = cell
+        rows = {item.row: (key, item) for key, item in index_table_rows(table).items()}
         for row in range(first_row, last_row + 1):
             if row in definition.header_rows:
                 continue
-            cells = rows.get(row, {})
+            entry = rows.get(row)
+            if entry is None:
+                msg = f"Incomplete component row: {definition.table_id} row {row}"
+                raise ValueError(msg)
+            cells = {cell.source.column: cell for cell in entry[1].cells}
             if cells.keys() != expected:
                 msg = f"Incomplete component row: {definition.table_id} row {row}"
                 raise ValueError(msg)
-            identity = (cells[identity_columns[0]], cells[identity_columns[1]])
-            key = _component_identity(definition, row, identity)
-            normalized = (key[0], key[1].casefold(), key[2].casefold())
-            if normalized in seen:
-                msg = f"Duplicate component row identity: {key}"
+            if any(value != value.strip() for value in entry[0]):
+                msg = f"Invalid component row identity: {definition.table_id} row {row}"
                 raise ValueError(msg)
-            seen.add(normalized)
+            identity = (cells[identity_columns[0]], cells[identity_columns[1]])
+            key = (definition.table_id, entry[0][0], entry[0][1])
             components = tuple(cells[column] for column in component_columns)
             for cell in components:
                 _validate_component(cell)

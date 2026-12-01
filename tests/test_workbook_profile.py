@@ -8,7 +8,10 @@ import pytest
 
 from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
 from microcosting_healthworkforce.workbook_profile import load_candidate_profile
-from microcosting_healthworkforce.workbook_tables import extract_tables
+from microcosting_healthworkforce.workbook_tables import (
+    extract_tables,
+    index_table_rows,
+)
 from tests.checks import assert_that
 
 
@@ -85,6 +88,50 @@ def test_candidate_profile_does_not_apply_to_other_source() -> None:
     """Coordinates from one historical workbook are never inferred for another."""
     with pytest.raises(ValueError, match="SHA-256"):
         load_candidate_profile().table_definitions("0" * 64)
+
+
+def test_candidate_identity_index_keeps_unresolved_sections_explicit() -> None:
+    """Index only sections whose declared identities are complete literal labels."""
+    catalog = read_workbook_catalog(Path("data/Labour Model - v3, 20240328.xlsx"))
+    extraction = load_candidate_profile().reconcile(catalog).extraction
+    indexed_sections = 0
+    indexed_rows = 0
+    unresolved: set[str] = set()
+    no_identity = 0
+    for table in extraction.tables:
+        if not any(column.role == "identity" for column in table.definition.columns):
+            no_identity += 1
+            continue
+        try:
+            rows = index_table_rows(table)
+        except ValueError:
+            unresolved.add(table.definition.table_id)
+        else:
+            indexed_sections += 1
+            indexed_rows += len(rows)
+            if table.definition.table_id == "WS08-R01":
+                key = ("Lab technician", "VIC", "Leave Loading (%)\t\t")
+                assert_that(key in rows)
+                assert_that(rows[key].identity_cells[-1].source.value == key[-1])
+    expected_sections, expected_rows, expected_no_identity = 110, 2237, 147
+    assert_that(indexed_sections == expected_sections)
+    assert_that(indexed_rows == expected_rows)
+    assert_that(no_identity == expected_no_identity)
+    assert_that(
+        unresolved
+        == {
+            "WS04-R01-reordered",
+            "WS10-R01-formatted_formula",
+            "WS10-R01-jurisdiction_display",
+            "WS10-R01-display_other_below",
+            "WS10-R01-display_formula",
+            "WS10-R01-comparison-1",
+            "WS10-R01-comparison-2",
+            "WS10-R01-comparison-3",
+            "WS10-R01-comparison-4",
+            "WS10-R01-comparison-5",
+        },
+    )
 
 
 def test_all_component_formulas_expose_first_jurisdiction_salary_basis() -> None:
