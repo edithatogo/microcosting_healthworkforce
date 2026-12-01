@@ -46,14 +46,15 @@ components = extract_component_records(catalog)
 row = components.records[("component_dollars", "NSW", "Lab technician")]
 ```
 
-The result binds the workbook fingerprint and retains the archived table
+The read-only result binds the workbook fingerprint and retains the archived table
 definition, both identity cells and the twelve original component cells in each
 row. Separate keys distinguish annual amounts, fractions, and their formatted
 ALL summaries. Formatted ranges remain text; the adapter performs no arithmetic
-or rounding. It rejects an incomplete row, a duplicate identity within a table,
-an Excel error in a component or a value of the wrong source type. The raw
-catalogue remains available for examining such cells. This is a mapping of the
-hash-pinned historical worksheet, not an accepted price or condition.
+or rounding. It rejects padded or case-only duplicate identities, an incomplete
+row, an Excel error in a component or a value of the wrong source type. Original
+identity spelling is retained. The raw catalogue remains available for
+examining such cells. This is a mapping of the hash-pinned historical worksheet,
+not an accepted price or condition.
 
 ## Trace the inputs into a successor review
 

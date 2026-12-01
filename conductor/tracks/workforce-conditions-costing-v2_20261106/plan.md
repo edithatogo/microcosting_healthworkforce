@@ -448,12 +448,13 @@ table, jurisdiction and personnel label. Their 840 data cells retain their
 original values, types, units, roles and coordinates. The 25 annual-amount and
 25 share rows stay separate from the five formatted ALL rows for each measure;
 display ranges are not parsed as numeric observations. Incomplete rows,
-duplicate identities, Excel errors and wrong source types fail this adapter;
-the raw catalogue remains available for examination. This is one qualified
-worksheet mapping, not complete workbook semantics or source-backed pricing.
-Four focused tests passed on Python 3.15.2. An installed wheel outside the
-checkout read the pinned workbook and returned the same 25, five, 25 and five
-rows without converting their source values.
+duplicate or padded identities, Excel errors and wrong source types fail this
+adapter; the raw catalogue remains available for examination. The record map
+is read-only and its columns follow the reviewed definitions. This is one
+qualified worksheet mapping, not complete workbook semantics or source-backed
+pricing. Five focused tests passed on Python 3.15.2. An installed wheel outside
+the checkout read the pinned workbook and returned the same 25, five, 25 and
+five rows without converting their source values.
 
 - [~] Task: Verify the semantic mapping and unit tests.
   - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
