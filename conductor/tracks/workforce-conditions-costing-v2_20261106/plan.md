@@ -928,6 +928,21 @@ the tiered roster outside the checkout. Wheel SHA-256
 source archive SHA-256
 `59261d68818e9a496e860b494ffc6e2804b954eb169ad79db0a8cfb57ce3da3d`.
 
+The separate selected minimum-and-tiered interaction composes the existing
+minimum/overtime and cumulative-tier methods for one local-day activity and
+one release. Its fictional two-tier example is exactly `815/4` AUD: the
+ordinary minimum is counted once and premiums apply only to actual work.
+The v2 CLI preserves the request and release fingerprints and per-tier source
+evidence. The interaction, minimum and overtime authorities and complete
+history remain caller-supplied; other rule combinations are not inferred.
+After preserving the existing interaction's JSON field order, 25 affected
+interaction, source and CLI checks passed on Python 3.15.2. Six new checks
+also passed from the extracted source archive without the workbook, and an
+installed wheel reproduced the exact CLI result outside the checkout. Six
+existing conditions CLI checks passed before the final interaction-only
+adjustment. This is a bounded calculation, not completion of the dynamic phase
+or proof of an actual worker's entitlement.
+
 Tiered overtime now forms incremental multipliers exactly from the supplied
 Decimal inputs and projects the base, each premium and total from rational
 amounts. At Decimal precision two, the earlier calculation turned a 1.55

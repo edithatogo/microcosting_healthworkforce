@@ -49,6 +49,11 @@ from microcosting_healthworkforce.roster_costing import (
     PayPeriod,
     cost_overtime_period,
 )
+from microcosting_healthworkforce.rule_interaction import (
+    TieredInteractionResult,
+    TieredInteractionRules,
+    cost_minimum_with_tiered_overtime,
+)
 from microcosting_healthworkforce.tiered_overtime import (
     TieredOvertimeResult,
     TieredOvertimeRule,
@@ -72,6 +77,26 @@ class RosterRequest(QuoteModel):
     rule: OvertimeRule | tuple[OvertimeRule, ...] | TieredOvertimeRule
     activities: tuple[Activity, ...]
     timezone: str
+
+
+class TieredMinimumRequest(QuoteModel):
+    """One actual engagement with an explicitly reviewed tiered interaction."""
+
+    period: PayPeriod
+    rules: TieredInteractionRules
+    activity: Activity
+    timezone: str
+
+
+@dataclass(frozen=True)
+class TieredMinimumRun:
+    """Bind the selected interaction to the exact request and release."""
+
+    schema_version: Literal[1]
+    request_sha256: str
+    release_sha256: str
+    request: TieredMinimumRequest
+    result: TieredInteractionResult
 
 
 @dataclass(frozen=True)
@@ -215,6 +240,7 @@ def _parser() -> argparse.ArgumentParser:
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--activity", type=Path)
     inputs.add_argument("--roster", type=Path)
+    inputs.add_argument("--minimum-tiered", type=Path)
     inputs.add_argument("--snapshot", type=Path)
     inputs.add_argument("--capacity", type=Path)
     inputs.add_argument("--assignment-request", type=Path)
@@ -268,16 +294,11 @@ def _timeline_output(parser: argparse.ArgumentParser, args: argparse.Namespace) 
     )
 
 
-def main(argv: list[str] | None = None) -> int:
-    """Validate both inputs, then create a new output without overwriting files."""
-    parser = _parser()
-    args = parser.parse_args(argv)
-    _validate_comparison_options(parser, args)
-    if args.timeline is not None:
-        encoded = _timeline_output(parser, args)
-        with args.output.open("x", encoding="utf-8") as output:
-            output.write(encoded + "\n")
-        return 0
+def _validate_single_release_options(
+    parser: argparse.ArgumentParser,
+    args: argparse.Namespace,
+) -> None:
+    """Reject assignment-only and misplaced timezone options."""
     if (
         args.assignment_request is not None
         or args.assignment_overtime is not None
@@ -288,8 +309,38 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--activity requires --timezone")
     if args.activity is None and args.timezone is not None:
         parser.error("--timezone applies only to --activity")
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Validate both inputs, then create a new output without overwriting files."""
+    parser = _parser()
+    args = parser.parse_args(argv)
+    _validate_comparison_options(parser, args)
+    if args.timeline is not None:
+        encoded = _timeline_output(parser, args)
+        with args.output.open("x", encoding="utf-8") as output:
+            output.write(encoded + "\n")
+        return 0
+    _validate_single_release_options(parser, args)
     release = _load_release(args.release, args.workbook_origins)
-    if args.roster is not None:
+    if args.minimum_tiered is not None:
+        request_bytes = args.minimum_tiered.read_bytes()
+        request = TieredMinimumRequest.model_validate_json(request_bytes)
+        result = TieredMinimumRun(
+            1,
+            sha256(request_bytes).hexdigest(),
+            release_sha256(release),
+            request,
+            cost_minimum_with_tiered_overtime(
+                release,
+                request.period,
+                request.rules,
+                request.activity,
+                request.timezone,
+            ),
+        )
+        encoded = TypeAdapter(TieredMinimumRun).dump_json(result).decode()
+    elif args.roster is not None:
         roster_bytes = args.roster.read_bytes()
         roster = RosterRequest.model_validate_json(roster_bytes)
         if isinstance(roster.rule, TieredOvertimeRule):
