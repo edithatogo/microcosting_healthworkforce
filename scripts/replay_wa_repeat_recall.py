@@ -9,14 +9,22 @@ from zoneinfo import ZoneInfo
 
 from microcosting_healthworkforce.costing import CostRelease, RatePeriod
 from microcosting_healthworkforce.dapane_adapter import strict_json_object
-from microcosting_healthworkforce.recall_costing import RecallCost, cost_recall_windows
-from microcosting_healthworkforce.recall_windows import RecallEvent
+from microcosting_healthworkforce.recall_costing import (
+    RecallCost,
+    RollingRecallCost,
+    cost_recall_windows,
+    cost_rolling_recall_payments,
+)
+from microcosting_healthworkforce.recall_windows import (
+    RecallEvent,
+    plan_rolling_recall_payments,
+)
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from scripts.replay_wa_oncall_recall import SCENARIO
 
 
-def replay(scenario: Path, agreement: Path) -> RecallCost:
-    """Price two assumed eligible calls inside one explicitly selected guarantee."""
+def _prices(scenario: Path, agreement: Path) -> CostRelease:
+    """Verify the held edition and reuse its explicitly selected recall rate."""
     data = strict_json_object(scenario.read_text(encoding="utf-8"))
     release = UnitQuoteRelease.model_validate_json(json.dumps(data["release"]))
     if (
@@ -54,14 +62,19 @@ def replay(scenario: Path, agreement: Path) -> RecallCost:
         citation=quote.citation,
         reviewed=True,
     )
-    prices = CostRelease(
+    return CostRelease(
         release_id=release.release_id + "-repeat-recall",
         method_id="flat_hourly_v1",
         currency=release.currency,
         sources=release.sources,
         rates=(rate,),
     )
-    start = datetime(2026, 11, 30, 18, tzinfo=zone)
+
+
+def replay(scenario: Path, agreement: Path) -> RecallCost:
+    """Price two assumed eligible calls inside one explicitly selected guarantee."""
+    prices = _prices(scenario, agreement)
+    start = datetime(2026, 11, 30, 18, tzinfo=ZoneInfo("Australia/Perth"))
     events = (
         RecallEvent("first", "fictional-worker", start, start + timedelta(minutes=15)),
         RecallEvent(
@@ -78,6 +91,34 @@ def replay(scenario: Path, agreement: Path) -> RecallCost:
         timedelta(hours=3),
         "anchored_first_recall_v1",
     )
+
+
+def replay_rolling(scenario: Path, agreement: Path) -> RollingRecallCost:
+    """Compare three fictional calls using an explicit previous-start convention."""
+    prices = _prices(scenario, agreement)
+    start = datetime(2026, 11, 30, 18, tzinfo=ZoneInfo("Australia/Perth"))
+    events = (
+        RecallEvent("first", "fictional-worker", start, start + timedelta(minutes=5)),
+        RecallEvent(
+            "second",
+            "fictional-worker",
+            start + timedelta(hours=2),
+            start + timedelta(hours=2, minutes=10),
+        ),
+        RecallEvent(
+            "third",
+            "fictional-worker",
+            start + timedelta(hours=4),
+            start + timedelta(hours=4, minutes=10),
+        ),
+    )
+    plan = plan_rolling_recall_payments(
+        events,
+        timedelta(hours=3),
+        "previous_start_half_open_v1",
+        complete_history=True,
+    )
+    return cost_rolling_recall_payments(prices, "hypothetical-consultant", plan)
 
 
 def main() -> None:

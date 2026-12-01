@@ -1565,6 +1565,33 @@ on-call payment during a guarantee or qualify travel, ordinary duty, exact
 boundary or three-or-more-call interactions. It does not establish a real
 entitlement or the complete WA recall rules.
 
+### Previous-start recall comparison — 1 December 2026
+
+The [separately selected method](../../../docs/recall_windows.md#previous-start-recall-payments)
+uses each supplied qualifying start as the reference for the next call. It
+requires an explicit complete-history assertion, retains original work and
+decisions, and prices disjoint minimum and uncovered actual-work intervals
+through the existing effective-dated ledger. It re-derives the plan before
+pricing. A call exactly at the minimum boundary starts another minimum under
+the selected half-open convention. No legal eligibility, travel, overtime or
+on-call interaction is inferred.
+
+In a synthetic WA three-call comparison, calls at 18:00, 20:00 and 22:00
+retain 25 worked minutes and produce one 180-minute minimum plus ten later
+actual minutes. At the existing AUD 247.50 hourly reference the exact total
+is AUD 3135/4. The source-specific treatment of longer chains, exact boundaries
+and minimum allocation remains unqualified; this is a selectable calculation,
+not an accepted individual entitlement. The earlier first-anchor method and
+its two-call replay are unchanged.
+
+Twenty-five focused recall and source-example cases passed on Python 3.15.2,
+including an independent small-minute-set comparison, a rate boundary, a
+daylight-saving transition and tampered-plan rejection. An offline-built wheel
+was installed outside the checkout; its 90 Python modules matched source bytes.
+It verified the held agreement hash and reproduced the fictional three-call
+result. Dapane independently returned the same exact amount for the selected
+19/6 hours; it does not enforce the interval selection.
+
 ### Historical sensitivity input links
 
 Each row below joins the archived scenario field to the same parameter key in

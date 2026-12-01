@@ -38,6 +38,52 @@ with work-based cumulative overtime, source-specific eligibility, payroll
 rounding or separately payable overlapping duties requires explicit rule
 qualification; guarantee time must not silently become overtime work history.
 
+## Previous-start recall payments
+
+`plan_rolling_recall_payments` offers a separate, explicitly selected
+`previous_start_half_open_v1` convention. Every supplied event is assumed to
+be a qualifying recall. The caller must set `complete_history=True` after
+establishing that the supplied events include every earlier qualifying start
+that could affect the first one. This interface does not resume partial batches.
+
+Under this convention, a new minimum applies when a start is at least the
+minimum duration after the preceding event's start. The plan retains every
+original event and the prior event used for each decision. It represents the union
+of selected minimum intervals and actual work outside them, as disjoint
+intervals. Gaps outside a minimum are not paid. Exact equality starts a new
+minimum for this selected half-open convention; the source-specific boundary
+interpretation still requires review.
+
+Pass the resulting plan to `cost_rolling_recall_payments(release, resource_id,
+plan)`. The cost function re-derives the plan from its events before using the
+existing effective-dated pricing ledger. Ledger activity IDs use the index of
+the corresponding `paid_intervals` entry; one interval can produce multiple
+rows when rates change. Rates and their composition remain caller-supplied.
+This method does not infer travel, on-call payments, overtime, rounding or
+actual payroll eligibility.
+
+The [WA medical agreement](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf#page=44)
+clause 33(2)(d) refers to a previous qualifying workplace recall. The
+[three-call synthetic replay](../scripts/replay_wa_repeat_recall.py) selects
+the previous-start convention for calls at 18:00, 20:00 and 22:00, with
+5, 10 and 10 minutes of work. It assumes the first three-hour minimum is
+allocated continuously from 18:00. The plan prices that minimum and the
+10 minutes of actual work at 22:00, not the intervening hour. At the selected
+AUD 247.50 hourly quote, the total is exactly AUD 3135/4.
+
+From the source checkout, call `replay_rolling(SCENARIO, agreement_path)` in
+`scripts.replay_wa_repeat_recall`, supplying the held agreement PDF path.
+The installed Dapane consumer independently prices the selected 19/6 hours
+at the same quote and returns the same exact total. Dapane does not decide
+the recall intervals or enforce this grouping convention.
+
+The source is checked by hash in the replay. The appointment, complete
+history, qualifying recalls, contiguous minimum allocation and rate are
+synthetic assumptions. A source-specific interpretation for longer chains,
+the exact boundary, normal duty, travel and interaction with on-call pay remain
+unqualified. The result is a comparison scenario, not an entitlement or a
+complete payroll cost.
+
 ## WA workplace repeat-recall example
 
 The [WA medical practitioners agreement](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf#page=44)

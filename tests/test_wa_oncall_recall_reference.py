@@ -89,6 +89,30 @@ def test_repeat_recall_requires_the_held_source(scenario: tuple[Path, Path]) -> 
         repeat_reference.replay(*scenario)
 
 
+def test_three_call_previous_start_replay_preserves_actual_work(
+    scenario: tuple[Path, Path],
+) -> None:
+    """The selected convention prices a guarantee and ten later work minutes."""
+    result = repeat_reference.replay_rolling(*scenario)
+    assert_that(
+        [d.minimum_applies for d in result.plan.decisions] == [True, False, False],
+    )
+    assert_that(result.plan.worked_microseconds == 25 * 60_000_000)
+    assert_that(result.plan.payable_microseconds == 190 * 60_000_000)
+    assert_that(
+        Fraction(
+            result.ledger.exact_total_numerator,
+            result.ledger.exact_total_denominator,
+        )
+        == Fraction(3135, 4),
+    )
+    expected_rows = 2
+    assert_that(len(result.ledger.rows) == expected_rows)
+    scenario[1].write_bytes(b"different agreement")
+    with pytest.raises(ValueError, match="Source bytes"):
+        repeat_reference.replay_rolling(*scenario)
+
+
 def test_selected_allocations_replay_in_dapane(scenario: tuple[Path, Path]) -> None:
     """The selected synthetic prices also reach the shared exact consumer."""
     pytest.importorskip("dapane", reason="Dapane is an optional installed consumer")

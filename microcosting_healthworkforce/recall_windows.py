@@ -30,6 +30,39 @@ class RecallWindow:
     payable_microseconds: int
 
 
+@dataclass(frozen=True)
+class RollingRecallDecision:
+    """Retain the previous event used to decide a further minimum."""
+
+    event: RecallEvent
+    previous_event_id: str | None
+    minimum_applies: bool
+
+
+@dataclass(frozen=True)
+class RecallPaidInterval:
+    """One disjoint minimum or actual-work interval to be priced."""
+
+    kind: Literal["minimum", "actual"]
+    event_id: str
+    allocation_id: str
+    starts_at: datetime
+    ends_at: datetime
+
+
+@dataclass(frozen=True)
+class RollingRecallPlan:
+    """The selected convention, original events and disjoint payable time."""
+
+    method: Literal["previous_start_half_open_v1"]
+    minimum: timedelta
+    complete_history: bool
+    decisions: tuple[RollingRecallDecision, ...]
+    paid_intervals: tuple[RecallPaidInterval, ...]
+    worked_microseconds: int
+    payable_microseconds: int
+
+
 def _micros(value: timedelta) -> int:
     return (value.days * 86400 + value.seconds) * 1000000 + value.microseconds
 
@@ -110,3 +143,131 @@ def plan_recall_windows(
             ),
         )
     return tuple(result)
+
+
+def _rolling_decisions(
+    ordered: list[RecallEvent],
+    minimum: timedelta,
+) -> tuple[list[RollingRecallDecision], list[RecallPaidInterval]]:
+    """Choose minima from the preceding qualifying start."""
+    decisions: list[RollingRecallDecision] = []
+    guarantees: list[RecallPaidInterval] = []
+    prior: RecallEvent | None = None
+    for event in ordered:
+        start = event.starts_at.astimezone(UTC)
+        if prior is not None and start < prior.ends_at.astimezone(UTC):
+            msg = "Recall work intervals overlap"
+            raise ValueError(msg)
+        applies = prior is None or start >= prior.starts_at.astimezone(UTC) + minimum
+        decisions.append(
+            RollingRecallDecision(event, prior.event_id if prior else None, applies),
+        )
+        if applies:
+            guarantees.append(
+                RecallPaidInterval(
+                    "minimum",
+                    event.event_id,
+                    event.allocation_id,
+                    start,
+                    start + minimum,
+                ),
+            )
+        prior = event
+    return decisions, guarantees
+
+
+def _actual_outside_minima(
+    event: RecallEvent,
+    guarantees: list[RecallPaidInterval],
+    first_possible: int,
+) -> list[RecallPaidInterval]:
+    """Subtract guaranteed time from one original work interval."""
+    end = event.ends_at.astimezone(UTC)
+    cursor = event.starts_at.astimezone(UTC)
+    paid: list[RecallPaidInterval] = []
+    for index in range(first_possible, len(guarantees)):
+        guarantee = guarantees[index]
+        if guarantee.starts_at >= end:
+            break
+        if cursor < guarantee.starts_at:
+            paid.append(
+                RecallPaidInterval(
+                    "actual",
+                    event.event_id,
+                    event.allocation_id,
+                    cursor,
+                    min(end, guarantee.starts_at),
+                ),
+            )
+        cursor = max(cursor, guarantee.ends_at)
+        if cursor >= end:
+            break
+    if cursor < end:
+        paid.append(
+            RecallPaidInterval(
+                "actual",
+                event.event_id,
+                event.allocation_id,
+                cursor,
+                end,
+            ),
+        )
+    return paid
+
+
+def _rolling_paid_intervals(
+    ordered: list[RecallEvent],
+    guarantees: list[RecallPaidInterval],
+) -> list[RecallPaidInterval]:
+    """Retain the union of minima and original work as disjoint intervals."""
+    paid = list(guarantees)
+    first_possible = 0
+    for event in ordered:
+        start = event.starts_at.astimezone(UTC)
+        while (
+            first_possible < len(guarantees)
+            and guarantees[first_possible].ends_at <= start
+        ):
+            first_possible += 1
+        paid.extend(_actual_outside_minima(event, guarantees, first_possible))
+    paid.sort(key=lambda item: (item.starts_at, item.ends_at))
+    return paid
+
+
+def plan_rolling_recall_payments(
+    events: tuple[RecallEvent, ...],
+    minimum: timedelta,
+    method: Literal["previous_start_half_open_v1"],
+    *,
+    complete_history: bool,
+) -> RollingRecallPlan:
+    """Plan a selected previous-start convention without paying gaps twice.
+
+    Every supplied event is asserted to be a qualifying recall. The caller
+    attests that the history is complete, including that no omitted earlier
+    qualifying start affects the first event. A start strictly within the
+    minimum after the preceding start receives no new minimum. Actual work
+    outside all minimum intervals remains payable; gaps remain unpaid. This
+    is a selected calculation convention, not an eligibility decision.
+    """
+    if method != "previous_start_half_open_v1" or minimum <= timedelta(0):
+        msg = "Select the supported method and a positive minimum"
+        raise ValueError(msg)
+    if complete_history is not True:
+        msg = "Rolling recall planning requires complete qualifying history"
+        raise ValueError(msg)
+    ordered = _ordered_events(events)
+    decisions, guarantees = _rolling_decisions(ordered, minimum)
+    paid = _rolling_paid_intervals(ordered, guarantees)
+    return RollingRecallPlan(
+        method,
+        minimum,
+        complete_history,
+        tuple(decisions),
+        tuple(paid),
+        sum(
+            _micros(e.ends_at.astimezone(UTC) - e.starts_at.astimezone(UTC))
+            for e in ordered
+        ),
+        sum(_micros(item.ends_at - item.starts_at) for item in paid),
+    )
