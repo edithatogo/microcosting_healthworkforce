@@ -90,6 +90,14 @@ other employment costs. Their `verified` and `accepted` fields apply only to
 the fictional scope. Actual employer coverage, classification, pay period and
 any overriding instrument require separate review.
 
+The hypothetical award releases retain the actual published source URLs and
+fingerprints, but mark the selected scenario as `synthetic`. Dapane exports
+therefore report synthetic evidence and unvalidated status for the scenario.
+The quote model's required `verified` field applies only to that constructed
+scope; it does not verify a real appointment. This change alters release and
+artifact hashes. Preserve earlier outputs for historical replay and re-export
+with a new pin when using the revised examples.
+
 Two additional hypothetical NSW releases use the same assumed 30 November
 pay-period start and 1 December knowledge date:
 
@@ -107,6 +115,16 @@ prices as alternatives. A fractional annual unit is a valuation quantity, not
 proof of coverage throughout a real employment period. Employer, award,
 classification, pay period, agency order and additional costs remain
 case-specific.
+
+Two more hypothetical releases use the [Higher Education General Staff
+Award](https://awards.fairwork.gov.au/MA000007.html) HEW 5.1 annual minimum of
+AUD 66,928.49, with the published hourly price selected by staff category:
+[PACCT staff](../examples/dapane/ma000007-pacct-reference.json) use AUD 35.02
+and [other staff](../examples/dapane/ma000007-other-reference.json) use
+AUD 33.87. The award's hourly columns use 36.75 and 38 weekly hours
+respectively. These are alternatives for a reviewed classification, not
+amounts to combine. The employer is hypothetical, and the same date, source,
+eligibility and additional-cost limitations apply.
 
 ## Historical salary references
 

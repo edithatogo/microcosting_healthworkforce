@@ -62,6 +62,20 @@ _CASES = (
         Fraction(61074),
         Fraction(3081, 100),
     ),
+    (
+        "ma000007-pacct-reference.json",
+        ("year", "66928.49"),
+        "35.02",
+        Fraction(20078547, 400),
+        Fraction(5253, 200),
+    ),
+    (
+        "ma000007-other-reference.json",
+        ("year", "66928.49"),
+        "33.87",
+        Fraction(20078547, 400),
+        Fraction(10161, 400),
+    ),
 )
 _DAPANE_CASES = tuple((case[0], case[4]) for case in _CASES)
 
@@ -91,6 +105,7 @@ def test_national_examples_keep_published_units_and_boundaries(
 ) -> None:
     """Keep independently published prices and reject dates outside the example."""
     release = UnitQuoteRelease.model_validate_json((_EXAMPLES / filename).read_bytes())
+    assert_that(release.sources.records[0].kind == "synthetic")
     base_unit, base_amount = base
     quotes = {quote.unit: quote for quote in release.quotes}
     assert_that(set(quotes) == {base_unit, "hour"})
@@ -130,6 +145,10 @@ def test_national_examples_replay_in_dapane(
         price_year=2026,
     )
     artifact = export_dapane_quotes(release, (binding,))
+    exported = cast("list[JsonObject]", artifact["quotes"])
+    source = cast("JsonObject", exported[0]["source"])
+    assert_that(source["evidence"] == "synthetic")
+    assert_that(source["validation"] == "unvalidated")
     report = evaluate_dapane(
         json.dumps(artifact, allow_nan=False),
         (_quantity(quote.quote_id, "hour"),),

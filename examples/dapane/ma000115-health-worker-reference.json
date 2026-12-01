@@ -15,7 +15,7 @@
         "uri": "https://awards.fairwork.gov.au/MA000115.html",
         "edition": "Captured 1 December 2026; clause 16.1(a)(ii), Grade 3, Level 1",
         "jurisdiction": "NSW",
-        "kind": "published_wage_reference",
+        "kind": "synthetic",
         "holding": "held",
         "authority": "primary",
         "applicability": "verified",
@@ -33,7 +33,7 @@
           "generalist health worker grade 3 level 1"
         ],
         "supersedes": [],
-        "reason": "Published table verified for this fictional scenario; actual employer coverage, classification and pay period are assumed, not established."
+        "reason": "Synthetic scenario uses the cited published table; employer coverage, staff category, classification and actual pay period are assumed, not verified."
       }
     ]
   },

@@ -8,25 +8,27 @@ release needs the employer, occupation and classification, basis of employment,
 operative instrument and valuation date. A broad target can contain several
 such scopes. Review these scopes individually.
 
-| Sector | Targets | Targets with a scoped reference | Required decision |
+| Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
 | Public | 96 | 36 | Select the public employer, appointment and dated instrument chain. |
-| Private | 96 | 88 | Match the employer and classified duties to the applicable agreement or award. |
-| Not-for-profit | 96 | 89 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 9 | Identify the appointing university, hospital or institute and the staff stream. |
-| Agency and on-hire | 96 | 16 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
+| Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
+| Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
+| Research and academic | 96 | 24 | Identify the appointing university, hospital or institute and the staff stream. |
+| Agency and on-hire | 96 | 32 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 238 targets have at least one reference to a specific salary or condition
-case. Eighty private
-and not-for-profit links reuse five classification groups from the national
+The 284 targets have at least one reference to a specific salary or condition
+case; a reference does not cover every employer or role in its broad target.
+Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
 three other national award references. Fifty-six medical-practitioner and
 higher-education academic links reuse two further conditional award references;
-55 of those targets had no prior reference. The
+55 of those targets had no prior reference. Ninety-six links reuse a separate
+higher-education general-staff reference; 46 of those targets had no prior
+reference. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 338 targets have
+not an accepted price. The other 292 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -127,6 +129,16 @@ setting, duties, classification and payroll period. For on-hire work also
 check any protected-pay order and the separate agency charge. These links do
 not establish an actual appointment or a fully loaded cost, and broad default
 costing remains excluded.
+
+The [Higher Education General Staff Award](https://awards.fairwork.gov.au/MA000007.html)
+lists HEW 5.1 at AUD 66,928.49 annually, AUD 35.02 per hour for professional,
+administrative, clerical, computing and technical (PACCT) staff, and
+AUD 33.87 per hour for other staff. The published hourly columns use 36.75
+and 38 weekly hours respectively. They are alternative bases, not rates to
+combine. The award covers only its defined higher-education industry and
+general-staff classifications, with conditional on-hire coverage and
+exclusions. Actual employer, duties, staff category, classification,
+instrument and pay period remain unverified.
 
 For NSW public nursing, the 2025 Public Health System Nurses' and Midwives'
 State Award lists weekly salaries of AUD 1,566.70 for a first-year registered
