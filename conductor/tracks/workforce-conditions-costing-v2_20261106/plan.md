@@ -558,6 +558,23 @@ the checkout. Matching values do not prove how they were copied or establish a
 scientifically appropriate workforce weight. The PSA's estimand, weights and
 original annual inputs remain open in modernization.
 
+### Medicare measure identities — 1 December 2026
+
+The historical Medicare table now exposes a read-only semantic view of all
+153 measure-by-jurisdiction observations: 117 card counts, 27 person counts
+and nine persons-per-card ratios. Each record retains the original measure and
+jurisdiction labels and the value cell, its unit, Excel type, formula, cache
+and archive status. The candidate profile also treats the five summary measure
+labels as identities, bringing the literal and direct-reference row indexes to
+128 sections and 2,697 rows; 145 sections have no declared identity columns.
+Missing value cells and changed, missing or duplicate
+identities fail; source error cells remain errors. This is a bound archival
+crosswalk, not a new calculation, accepted rate, individual eligibility or
+validation of the original weighting assumption. Fourteen focused observation,
+profile, row-link and weighting tests passed on Python 3.15.2; focused lint,
+formatting and strict type checks also passed. An offline-built wheel reproduced
+all 153 observations and five indexed summary rows outside the checkout.
+
 - [~] Task: Verify the semantic mapping and unit tests.
   - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
     component dollars/shares, Medicare data/method notes and assumptions.

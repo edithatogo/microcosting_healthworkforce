@@ -9218,7 +9218,7 @@
           "column": "A",
           "name": "measure_label",
           "unit": null,
-          "role": "label"
+          "role": "identity"
         }
       ],
       "header_rows": []
@@ -9288,7 +9288,7 @@
           "column": "A",
           "name": "measure_label",
           "unit": null,
-          "role": "label"
+          "role": "identity"
         }
       ],
       "header_rows": []
@@ -9358,7 +9358,7 @@
           "column": "A",
           "name": "measure_label",
           "unit": null,
-          "role": "label"
+          "role": "identity"
         }
       ],
       "header_rows": []

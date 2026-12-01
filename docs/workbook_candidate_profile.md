@@ -92,9 +92,9 @@ alongside the index for its sheet and workbook identity.
 The index retains whitespace in literal labels, including the original tabs in
 some sensitivity labels. It rejects missing, blank or non-literal identities
 and detects duplicates after trimming and case-folding; it does not evaluate
-formulas to make keys. For this pinned workbook, 123 candidate sections (2,362
+formulas to make keys. For this pinned workbook, 126 candidate sections (2,367
 rows) meet that rule. Two identity-bearing sections use direct references, and
-148 sections declare no identity columns. These counts do not establish complete
+145 sections declare no identity columns. These counts do not establish complete
 semantic or source-backed acceptance.
 
 The five reordered Medicare enrolment rows and their fraction-sum formula are
@@ -143,7 +143,7 @@ matching workbook fingerprints and section cells. The adapter rejects formula
 chains, expressions, missing or error targets, and conflicting cached values. It
 does not recalculate Excel or fill a missing cache. The original workbook has
 330 such rows and 990 identity references in these two sections. Together with
-the literal index above, 125 sections and 2,692 rows can be indexed. This covers
+the literal index above, 128 sections and 2,697 rows can be indexed. This covers
 the currently declared identity-bearing sections, not every workbook semantic
 or source-backed costing requirement.
 
@@ -175,13 +175,36 @@ row without a matching identity and supports direct-reference identity labels.
 
 For the pinned workbook, 137 explicitly selected Year 0–4, DSA and archived
 output sections link to 955 identity rows and retain 6,555 populated output
-cells, including 4,425 formulas with absent caches. Eleven other sections
+cells, including 4,425 formulas with absent caches. Eight other sections
 without declared identity columns are outside that selected set. A shared row
 number does not itself prove that two sections have the same meaning: the caller
 must review the pairing. These links do not calculate formulas, resolve missing
 caches or establish accepted prices or scientific validity.
 
 ## Compare historical enrolment literals
+
+For the same fingerprinted workbook, `extract_medicare_observations(catalog)`
+provides a read-only mapping keyed by the original measure and jurisdiction
+labels. The 153 records cover 117 card counts, 27 person counts and nine
+persons-per-card ratios. Every record retains the original measure label,
+jurisdiction header and value cell, including its unit, type, formula, error
+and cache state. The nine jurisdiction headers must match the reviewed layout;
+missing or duplicate identities and missing value cells fail. An Excel error is
+retained as a source cell rather than converted to zero or a calculated value.
+
+```python
+from microcosting_healthworkforce.workbook_weight_mapping import (
+    extract_medicare_observations,
+)
+
+observations = extract_medicare_observations(catalog)
+row = observations.observations[("Total eligible persons", "NSW")]
+# row.measure_cell, row.jurisdiction_cell and row.value_cell retain lineage.
+```
+
+These observations remain `archived_candidate` values. The mapping does not
+evaluate formulas, establish individual eligibility, or validate the scientific
+choice of historical Medicare counts as workforce weights.
 
 `compare_enrolment_weight_literals` compares the labelled Medicare eligible
 person counts with the original and reordered weighting-sheet literals in the

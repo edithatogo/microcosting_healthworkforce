@@ -2,6 +2,7 @@
 """Candidate mapping for the original workbook's Medicare weighting inputs."""
 
 from dataclasses import dataclass
+from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 from microcosting_healthworkforce.workbook_tables import (
@@ -11,6 +12,8 @@ from microcosting_healthworkforce.workbook_tables import (
 )
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from microcosting_healthworkforce.workbook_catalog import WorkbookCatalog
     from microcosting_healthworkforce.workbook_tables import ExtractedTable, TableCell
 
@@ -249,6 +252,83 @@ def _label(item: TableCell) -> str:
         msg = "Historical weighting identity is not a literal label"
         raise ValueError(msg)
     return value
+
+
+@dataclass(frozen=True)
+class MedicareObservation:
+    """An archived measure with its original row, header and value cells."""
+
+    measure: str
+    jurisdiction: str
+    unit: str
+    status: str
+    measure_cell: TableCell
+    jurisdiction_cell: TableCell
+    value_cell: TableCell
+
+
+@dataclass(frozen=True)
+class MedicareObservations:
+    """A workbook-bound, identity-keyed view of the historical source table."""
+
+    workbook_sha256: str
+    observations: Mapping[tuple[str, str], MedicareObservation]
+
+
+def extract_medicare_observations(catalog: WorkbookCatalog) -> MedicareObservations:
+    """Expose labelled counts and ratios without calculating or accepting them.
+
+    The pinned workbook's jurisdiction headers and measure labels retain their
+    source cells. Value cells, including any errors, formulas or absent caches,
+    are returned as captured rather than converted into assumed observations.
+    """
+    extraction = extract_tables(catalog, weight_table_definitions(catalog.sha256))
+    tables = {table.definition.table_id: table for table in extraction.tables}
+    jurisdictions = ("NSW", "VIC", "QLD", "SA", "WA", "TAS", "ACT", "NT", "Australia")
+    headers = tuple(
+        _cell(tables, "medicare_card_distribution", f"{column}5")
+        for column in "BCDEFGHIJ"
+    )
+    if tuple(_label(header) for header in headers) != jurisdictions:
+        msg = "Historical Medicare jurisdiction identities have changed"
+        raise ValueError(msg)
+
+    sections = (
+        ("medicare_card_distribution", range(6, 18), "cards"),
+        ("medicare_total_cards", range(18, 19), "cards"),
+        ("medicare_persons", range(19, 22), "persons"),
+        ("medicare_persons_per_card", range(22, 23), "persons/card"),
+    )
+    observations: dict[tuple[str, str], MedicareObservation] = {}
+    measures: set[str] = set()
+    for table_id, rows, unit in sections:
+        for row in rows:
+            measure_cell = _cell(tables, table_id, f"A{row}")
+            measure = _label(measure_cell)
+            if measure.casefold() in measures:
+                msg = "Duplicate historical Medicare measure identity"
+                raise ValueError(msg)
+            measures.add(measure.casefold())
+            for column, jurisdiction, header in zip(
+                "BCDEFGHIJ",
+                jurisdictions,
+                headers,
+                strict=True,
+            ):
+                value_cell = _cell(tables, table_id, f"{column}{row}")
+                if value_cell.unit != unit:
+                    msg = "Historical Medicare measure unit has changed"
+                    raise ValueError(msg)
+                observations[measure, jurisdiction] = MedicareObservation(
+                    measure=measure,
+                    jurisdiction=jurisdiction,
+                    unit=unit,
+                    status=tables[table_id].definition.status,
+                    measure_cell=measure_cell,
+                    jurisdiction_cell=header,
+                    value_cell=value_cell,
+                )
+    return MedicareObservations(catalog.sha256, MappingProxyType(observations))
 
 
 def _count(item: TableCell) -> int:
