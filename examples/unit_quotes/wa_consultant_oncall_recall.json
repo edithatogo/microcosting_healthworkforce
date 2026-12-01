@@ -1,0 +1,126 @@
+{
+  "case_evidence": "Fictional Consultant Year 1 rostered on call at a hypothetical WA metropolitan public hospital from 18:00 to 22:00 Perth time on Monday 30 November 2026; workplace recall work and payment cover 18:00 to 21:00, followed by one on-call hour without recall. Eligibility, appointment, complete history and the absence of other payments are assumed.",
+  "release": {
+    "release_id": "wa-consultant-oncall-recall-hypothetical-20261130",
+    "method_id": "direct_unit_quote_v1",
+    "currency": "AUD",
+    "as_known_on": "2026-12-01",
+    "jurisdiction": "WA",
+    "employer": "Hypothetical WA metropolitan public hospital",
+    "classification": "Consultant Year 1",
+    "sources": {
+      "schema_version": 1,
+      "records": [
+        {
+          "source_id": "wa-medical-2024-oncall-recall-captured-20261201",
+          "title": "WA Health System – Medical Practitioners – AMA Industrial Agreement 2024",
+          "uri": "https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf",
+          "edition": "Clause 33, printed pages 39–42, 2026 tables",
+          "jurisdiction": "WA",
+          "kind": "synthetic",
+          "holding": "held",
+          "authority": "primary",
+          "applicability": "verified",
+          "sha256": "1328d12a620336fbe609e67873b80779fc248a4af7c3ed7073b221f7f3649a25",
+          "retrieved_at": "2026-12-01T14:37:48+10:00",
+          "published_on": null,
+          "effective_from": "2024-11-28",
+          "effective_to": null,
+          "verified_through": "2026-12-01",
+          "nominal_expiry": "2027-09-02",
+          "employers": [
+            "Hypothetical WA metropolitan public hospital"
+          ],
+          "classifications": [
+            "Consultant Year 1"
+          ],
+          "supersedes": [],
+          "reason": "Synthetic scope assumes employer, appointment, on-call roster, recall eligibility and payment period. The one-day horizon is a fixture boundary, not the agreement expiry. Actual applicability remains unverified."
+        }
+      ]
+    },
+    "quotes": [
+      {
+        "quote_id": "wa-consultant-oncall",
+        "component": "on_call",
+        "unit": "hour",
+        "amount": "26.02",
+        "starts_on": "2026-11-30",
+        "ends_on": "2026-12-01",
+        "known_from": "2026-12-01",
+        "source_id": "wa-medical-2024-oncall-recall-captured-20261201",
+        "source_sha256": "1328d12a620336fbe609e67873b80779fc248a4af7c3ed7073b221f7f3649a25",
+        "citation": "Clause 33(1)(c)(ii), printed page 39: senior practitioner on-call allowance, on and from 3 September 2026.",
+        "status": "accepted"
+      },
+      {
+        "quote_id": "wa-consultant-recall-day",
+        "component": "recall",
+        "unit": "hour",
+        "amount": "247.50",
+        "starts_on": "2026-11-30",
+        "ends_on": "2026-12-01",
+        "known_from": "2026-12-01",
+        "source_id": "wa-medical-2024-oncall-recall-captured-20261201",
+        "source_sha256": "1328d12a620336fbe609e67873b80779fc248a4af7c3ed7073b221f7f3649a25",
+        "citation": "Clause 33(2)(c)(i) and (v), printed pages 40–41: 150% of Consultant Year 1 recall rate AUD 165 per hour, on and from 3 September 2026.",
+        "status": "accepted"
+      }
+    ]
+  },
+  "rule": {
+    "rule_id": "wa-consultant-oncall-recall-exclusive",
+    "components": [
+      "on_call",
+      "recall"
+    ],
+    "unit": "hour",
+    "local_timezone": "Australia/Perth",
+    "source_id": "wa-medical-2024-oncall-recall-captured-20261201",
+    "source_sha256": "1328d12a620336fbe609e67873b80779fc248a4af7c3ed7073b221f7f3649a25",
+    "citation": "Clause 33(1)(c)(iii), printed page 39: no on-call allowance for a period receiving recall payment.",
+    "reviewed": true,
+    "interpretation_kind": "source_reviewed",
+    "interpretation_basis": "On-call allowance and recall payment are allocated to disjoint periods in this fictional case.",
+    "effective_from": "2026-11-30",
+    "effective_to": "2026-12-01",
+    "as_known_on": "2026-12-01",
+    "jurisdiction": "WA",
+    "employer": "Hypothetical WA metropolitan public hospital",
+    "classification": "Consultant Year 1"
+  },
+  "allocations": [
+    {
+      "allocation_id": "synthetic-recall",
+      "resource_id": "hypothetical-consultant",
+      "starts_at": "2026-11-30T18:00:00+08:00",
+      "ends_at": "2026-11-30T21:00:00+08:00",
+      "valued_on": "2026-11-30",
+      "quantity": "3",
+      "eligibility_verified": true,
+      "history_complete": true,
+      "selection_basis": "Fictional selected paid interval; no payroll inference",
+      "input_kind": "analyst_assumption",
+      "evidence_id": "synthetic-wa-consultant-case",
+      "evidence_sha256": "9dd11389ebfefd8965267431d7a4099c3de3c1839e506e5d86024afeb2aea1b4",
+      "known_on": "2026-12-01",
+      "quote_id": "wa-consultant-recall-day"
+    },
+    {
+      "allocation_id": "synthetic-oncall",
+      "resource_id": "hypothetical-consultant",
+      "starts_at": "2026-11-30T21:00:00+08:00",
+      "ends_at": "2026-11-30T22:00:00+08:00",
+      "valued_on": "2026-11-30",
+      "quantity": "1",
+      "eligibility_verified": true,
+      "history_complete": true,
+      "selection_basis": "Fictional selected paid interval; no payroll inference",
+      "input_kind": "analyst_assumption",
+      "evidence_id": "synthetic-wa-consultant-case",
+      "evidence_sha256": "9dd11389ebfefd8965267431d7a4099c3de3c1839e506e5d86024afeb2aea1b4",
+      "known_on": "2026-12-01",
+      "quote_id": "wa-consultant-oncall"
+    }
+  ]
+}

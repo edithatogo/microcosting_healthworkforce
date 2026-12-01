@@ -34,3 +34,41 @@ one entitlement. The caller must qualify the window convention before using such
 units. No cross-call duplicate detection or automatic combination with salary,
 recall, tax, superannuation or other cost ledgers is performed. Public tests use
 fictional prices and policy data; they do not establish actual award applicability.
+
+## WA on-call and recall example
+
+The [synthetic consultant scenario](../examples/unit_quotes/wa_consultant_oncall_recall.json)
+uses one fictional WA metropolitan appointment on Monday 30 November 2026.
+The [medical practitioners agreement](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf#page=41)
+states a senior-practitioner on-call allowance of AUD 26.02 per hour from
+3 September 2026 and excludes it for a period receiving recall payment. For
+the selected weekday recall, clause 33 uses 150% of the Consultant Year 1
+recall reference rate of AUD 165 per hour, giving AUD 247.50 per hour.
+
+The caller explicitly allocates three hours to recall and the following hour
+to on-call, producing AUD 742.50 and AUD 26.02 respectively. The exact total
+is AUD 19213/25. The selected three hours are all worked recall time; no
+additional minimum is inferred. The shared exclusive-quote function rejects
+overlap within this supplied allocation set.
+After Workforce validates that selection, the selected quantities also replay
+to the same exact total in Dapane. Dapane's quotation evaluator does not enforce
+this exclusivity rule.
+
+With the hash-matching agreement PDF held privately, run from the checkout:
+
+```sh
+.venv/bin/python scripts/replay_wa_oncall_recall.py \
+  --agreement /private/path/to/medical-agreement.pdf \
+  --output /private/path/to/new-receipt.json
+```
+
+The script verifies the held PDF and the fictional case-description fingerprint,
+rejects duplicate keys and floating JSON numbers, then creates a new receipt.
+The example assumes the appointment, roster,
+eligibility, complete history and absence of other payments. A matching PDF
+hash does not check individual values against the document. The case-description
+fingerprint does not establish that the allocations match that description or
+real events. The script does not automatically allocate time.
+Separate calls are not checked for duplicates. Real classifications, travel,
+guarantee and rate-boundary interactions, other allowances, tax and on-costs
+require their own evidence.
