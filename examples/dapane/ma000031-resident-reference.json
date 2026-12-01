@@ -1,0 +1,68 @@
+{
+  "release_id": "ma000031-hypothetical-pay-period-20261130",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-01",
+  "jurisdiction": "NSW",
+  "employer": "Hypothetical employer assumed covered by MA000031",
+  "classification": "resident medical practitioner pay point 1",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "ma000031-captured-20261201",
+        "title": "Medical Practitioners Award 2020",
+        "uri": "https://awards.fairwork.gov.au/MA000031.html",
+        "edition": "Captured 1 December 2026; clause 16.1(b), resident medical practitioner pay point 1",
+        "jurisdiction": "NSW",
+        "kind": "published_wage_reference",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "b7ee62dba68cd5a8d0715dc6f83373cf92c78eadfee20c9a09670e44d2a5a5fd",
+        "retrieved_at": "2026-12-01T13:13:41+10:00",
+        "published_on": null,
+        "effective_from": "2026-07-01",
+        "effective_to": null,
+        "verified_through": "2026-12-02",
+        "nominal_expiry": null,
+        "employers": [
+          "Hypothetical employer assumed covered by MA000031"
+        ],
+        "classifications": [
+          "resident medical practitioner pay point 1"
+        ],
+        "supersedes": [],
+        "reason": "Published table verified for this fictional scenario; actual employer coverage, classification and pay period are assumed, not established."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "ma000031-week-20261130",
+      "component": "base_salary",
+      "unit": "week",
+      "amount": "1356.33",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "ma000031-captured-20261201",
+      "source_sha256": "b7ee62dba68cd5a8d0715dc6f83373cf92c78eadfee20c9a09670e44d2a5a5fd",
+      "citation": "Clause 16.1(b), resident medical practitioner pay point 1; separately published minimum week column. The synthetic valuation date is the assumed pay-period start.",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "ma000031-hour-20261130",
+      "component": "base_salary",
+      "unit": "hour",
+      "amount": "35.69",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "ma000031-captured-20261201",
+      "source_sha256": "b7ee62dba68cd5a8d0715dc6f83373cf92c78eadfee20c9a09670e44d2a5a5fd",
+      "citation": "Clause 16.1(b), resident medical practitioner pay point 1; separately published minimum hour column. The synthetic valuation date is the assumed pay-period start.",
+      "status": "accepted"
+    }
+  ]
+}
