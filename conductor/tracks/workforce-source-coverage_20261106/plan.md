@@ -1174,3 +1174,34 @@ new links, prior references and default exclusions. A separate row comparison
 confirmed that only the 64 previously blank reference fields changed. The
 previously qualified installed wheel loaded the revised register outside the
 checkout; all 90 installed Python modules matched the current source bytes.
+
+## NSW public health classification references — 1 December 2026
+
+The [health-professional award](https://www.health.nsw.gov.au/careers/conditions/Awards/health-professional.pdf#page=15)
+lists Level 1 Year 1 at AUD 79,419 annually in its first-full-pay-period-on-or-
+after-1-July-2026 column. Schedule A includes occupational therapists;
+clause 14 excludes the County of Yancowinna. The captured PDF has SHA-256
+`3d53e404cc458cc513dfc0cf9bc5d1c0147072ca15aff09f6f095b01c3b5c16f`.
+
+The [Aboriginal health-workers award](https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-nsw-health-ahw.pdf)
+defines and scopes that classification and refers to the separate
+[salary award](https://www.health.nsw.gov.au/careers/conditions/Awards/health-professionals-salaries.pdf#page=5),
+which lists first year at AUD 67,612 annually in the same 2026 pay-period
+column. The captured PDFs have SHA-256
+`bc6f13d3db5f38d82bc326073f017ffce6b9dd2f50bed7ddeb1a405146ec2b9b` and
+`b1350302627b11d98b38ff71c640fc0cb10201546dbc03f016df07e85306fb0b`
+respectively. The worker award permits eligible qualified workers to begin
+at Year 2; check qualification, prior service and the actual appointment.
+
+Two hypothetical one-day releases assume covered appointments outside the
+County of Yancowinna and a 30 November 2026 pay-period start. Three-quarters
+of an annual valuation unit gives AUD 238257/4 and AUD 50,709. This does not
+establish real employment, service duration, payroll proration, a later
+variation or complete labour cost. The two broad public targets remain
+excluded from default costing. The register now has 353 of 576 broad targets
+with a conditional reference and 223 without one.
+
+Eight focused register and example cases passed on Python 3.15.2. A reused
+installed wheel outside the checkout verified all three held source hashes,
+loaded the revised register and reproduced both exact amounts through Workforce
+and Dapane. Its 90 installed Python modules matched the current source bytes.

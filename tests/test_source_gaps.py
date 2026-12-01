@@ -20,7 +20,7 @@ from tests.checks import assert_that
 from tests.test_source_registry import source
 
 SCREENED_TARGETS = 576
-SCOPED_REFERENCES = 351
+SCOPED_REFERENCES = 353
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:
@@ -320,6 +320,35 @@ def test_costing_scope_matches_every_published_screening_target() -> None:
         }
         == legacy_rows,
     )
+
+
+@pytest.mark.parametrize(
+    ("family", "reference"),
+    [
+        (
+            "allied_health",
+            "NSW 2025 health professionals award Level 1 2026 annual references",
+        ),
+        (
+            "aboriginal_torres_strait_islander_health",
+            "NSW 2025 Aboriginal health worker 2026 annual references",
+        ),
+    ],
+)
+def test_nsw_public_classifications_remain_conditional(
+    family: str,
+    reference: str,
+) -> None:
+    """A selected classification does not price its entire broad target."""
+    reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
+    decisions = source_gaps.load_scope_review(
+        reviews / "workforce-source-gap-screening-20261106.csv",
+        reviews / "workforce-costing-scope-20261130.csv",
+    )
+    item = decisions[GapTarget("NSW", family, "public")]
+    assert_that(item.scoped_reference == reference)
+    assert_that(item.default_costing == "excluded")
+    assert_that(item.exclusion_reason == "public_appointment")
 
 
 @pytest.mark.parametrize(
