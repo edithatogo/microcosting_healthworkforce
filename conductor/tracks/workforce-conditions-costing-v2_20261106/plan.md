@@ -1489,6 +1489,25 @@ at the successor rate, exactly AUD 35/3. All 18 focused exclusion tests passed
 on Python 3.15.2. Tasmanian minimum, rounding and crossing-call applicability
 still require a dated interpretation or worked payroll evidence.
 
+### WA on-call and recall allocation — 1 December 2026
+
+The [synthetic WA consultant example](../../../docs/exclusive_quotes.md#wa-on-call-and-recall-example)
+uses the medical agreement's 2026 senior on-call allowance of AUD 26.02 per
+hour and its Consultant Year 1 recall reference of AUD 165 per hour. On the
+selected weekday, the 150% recall rate is AUD 247.50 per hour. Three explicit
+recall hours followed by one separate on-call hour total AUD 19213/25. Clause
+33(1)(c)(iii) excludes the on-call allowance for a period receiving recall
+payment; the existing exclusive-quote interface rejects overlapping selections
+within the supplied set. The source PDF's SHA-256 is
+`1328d12a620336fbe609e67873b80779fc248a4af7c3ed7073b221f7f3649a25`.
+The validated selection also replays to that exact total in the installed
+Dapane consumer; the consumer does not itself enforce this exclusivity rule.
+
+The roster, appointment, eligibility, complete history and absence of other
+payments are synthetic assumptions. The example does not establish an
+individual entitlement or a complete payroll cost. Further recall guarantees,
+travel, cross-call duplicate detection and boundary interactions remain open.
+
 ### Historical sensitivity input links
 
 Each row below joins the archived scenario field to the same parameter key in
