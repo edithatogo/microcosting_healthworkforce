@@ -576,6 +576,20 @@ focused lint, formatting and strict type checks also passed. An offline-built
 wheel reproduced all 153 observations and five indexed summary rows outside
 the checkout.
 
+### Workbook structural crosswalk — 1 December 2026
+
+The [candidate row crosswalk](../../../docs/workbook_candidate_profile.md#reconcile-the-candidate-row-crosswalk)
+now assembles the existing reviewed mappings into one fingerprint-bound view.
+All 273 sections have an explicit structural disposition: 128 identity-indexed,
+137 linked to selected same-row identities and eight context, header, formula
+or unresolved sections. The indexes contain 2,697 rows, and the output links
+retain 955 row associations and 6,555 populated cells. The 4,425 linked output
+formulas still have no saved caches; the two unresolved historical values stay
+unresolved. This is structural accounting, not completed semantic, source or
+scientific qualification. Five focused row-link tests, lint, formatting and
+strict type checks passed on Python 3.15.2. An offline-built wheel reproduced
+the section, row, cell and absent-cache counts outside the checkout.
+
 - [~] Task: Verify the semantic mapping and unit tests.
   - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
     component dollars/shares, Medicare data/method notes and assumptions.
