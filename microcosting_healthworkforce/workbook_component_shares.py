@@ -99,7 +99,7 @@ class ComponentAmountAudit:
     passed: bool
 
 
-def _base_rows(
+def read_component_base_rows(
     payload: bytes,
     *,
     require_midpoint: bool,
@@ -138,7 +138,7 @@ def _base_rows(
 def _base_cases(payload: bytes) -> dict[tuple[str, str], Fraction]:
     """Read one positive midpoint per unique supplied jurisdiction and role."""
     result: dict[tuple[str, str], Fraction] = {}
-    for key, row in _base_rows(payload, require_midpoint=True).items():
+    for key, row in read_component_base_rows(payload, require_midpoint=True).items():
         try:
             value = Fraction(row[DENOMINATOR_COLUMN])
         except (TypeError, ValueError, ZeroDivisionError) as exc:
@@ -165,7 +165,8 @@ def _number(cell: TableCell) -> Fraction:
     return Fraction(str(value))
 
 
-def _status(actual: Fraction, expected: Fraction) -> ShareStatus:
+def component_comparison_status(actual: Fraction, expected: Fraction) -> ShareStatus:
+    """Classify an exact-rational comparison using the reviewed tolerance."""
     if actual == expected:
         return "exact"
     limit = max(TOLERANCE, TOLERANCE * max(abs(actual), abs(expected)))
@@ -241,7 +242,7 @@ def compare_component_shares(
                     midpoint_cost=str(denominator),
                     expected_share=str(expected),
                     absolute_difference=str(abs(observed - expected)),
-                    status=_status(observed, expected),
+                    status=component_comparison_status(observed, expected),
                 ),
             )
     if not comparisons:
@@ -296,7 +297,7 @@ def compare_component_amounts(
     Leave loading here is the archive's salary-times-loading proxy. It is not
     the larger loading contribution in the original annual model expression.
     """
-    rows = _base_rows(base_case, require_midpoint=False)
+    rows = read_component_base_rows(base_case, require_midpoint=False)
     amounts = {
         (place, role): record
         for (table, place, role), record in records.records.items()
@@ -334,7 +335,7 @@ def compare_component_amounts(
                     inputs=inputs,
                     expected_amount=str(expected),
                     absolute_difference=str(abs(observed - expected)),
-                    status=_status(observed, expected),
+                    status=component_comparison_status(observed, expected),
                 ),
             )
     counts = dict(Counter(item.status for item in comparisons))
