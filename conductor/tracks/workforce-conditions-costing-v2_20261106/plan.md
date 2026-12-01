@@ -590,6 +590,20 @@ scientific qualification. Five focused row-link tests, lint, formatting and
 strict type checks passed on Python 3.15.2. An offline-built wheel reproduced
 the section, row, cell and absent-cache counts outside the checkout.
 
+### Assumption-to-field reconciliation — 1 December 2026
+
+The five original assumption labels and rationales now have indexed row
+identities and a fingerprint-bound reconciliation with the existing reviewed
+input fields. The links retain the original cells, field units, proposed
+successors and separate `scenario_only` or `source_required` dispositions;
+they do not establish empirical values, an entitlement or an accepted price.
+This brings the structural crosswalk to 129 indexed sections and 2,702 rows,
+137 linked output sections and seven other sections. Twelve focused bridge,
+existing assumption/input lineage, profile and row-link tests passed on Python
+3.15.2, along with focused lint, formatting and strict type checks. An
+offline-built wheel reproduced all five links and section counts outside the
+checkout.
+
 - [~] Task: Verify the semantic mapping and unit tests.
   - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
     component dollars/shares, Medicare data/method notes and assumptions.

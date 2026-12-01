@@ -4,6 +4,7 @@
 import json
 from dataclasses import asdict, dataclass
 from hashlib import sha256
+from types import MappingProxyType
 from typing import TYPE_CHECKING, Literal
 
 from openpyxl.utils.cell import column_index_from_string
@@ -171,7 +172,7 @@ _FIELDS = {
         "Verified upper endpoint and instrument scope",
     ),
 }
-_ASSUMPTION_ROWS = {"N": 2, "Q": 3, "U": 4, "S": 5, "R": 6}
+ASSUMPTION_ROWS = MappingProxyType({"N": 2, "Q": 3, "U": 4, "S": 5, "R": 6})
 _VARIANT_ROLES = frozenset(
     {
         "archived_aggregate_input",
@@ -328,7 +329,7 @@ def _workbook_fields(
     result: list[WorkbookField] = []
     for column, review in _FIELDS.items():
         meaning = columns[column]
-        note_row = _ASSUMPTION_ROWS.get(column)
+        note_row = ASSUMPTION_ROWS.get(column)
         rationale = (
             (link("Assumptions", f"A{note_row}"), link("Assumptions", f"B{note_row}"))
             if note_row is not None

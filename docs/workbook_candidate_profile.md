@@ -92,9 +92,9 @@ alongside the index for its sheet and workbook identity.
 The index retains whitespace in literal labels, including the original tabs in
 some sensitivity labels. It rejects missing, blank or non-literal identities
 and detects duplicates after trimming and case-folding; it does not evaluate
-formulas to make keys. For this pinned workbook, 126 candidate sections (2,367
+formulas to make keys. For this pinned workbook, 127 candidate sections (2,372
 rows) meet that rule. Two identity-bearing sections use direct references, and
-145 sections declare no identity columns. These counts do not establish complete
+144 sections declare no identity columns. These counts do not establish complete
 semantic or source-backed acceptance.
 
 The five reordered Medicare enrolment rows and their fraction-sum formula are
@@ -143,7 +143,7 @@ matching workbook fingerprints and section cells. The adapter rejects formula
 chains, expressions, missing or error targets, and conflicting cached values. It
 does not recalculate Excel or fill a missing cache. The original workbook has
 330 such rows and 990 identity references in these two sections. Together with
-the literal index above, 128 sections and 2,697 rows can be indexed. This covers
+the literal index above, 129 sections and 2,702 rows can be indexed. This covers
 the currently declared identity-bearing sections, not every workbook semantic
 or source-backed costing requirement.
 
@@ -175,7 +175,7 @@ row without a matching identity and supports direct-reference identity labels.
 
 For the pinned workbook, 137 explicitly selected Year 0–4, DSA and archived
 output sections link to 955 identity rows and retain 6,555 populated output
-cells, including 4,425 formulas with absent caches. Eight other sections
+cells, including 4,425 formulas with absent caches. Seven other sections
 without declared identity columns are outside that selected set. A shared row
 number does not itself prove that two sections have the same meaning: the caller
 must review the pairing. These links do not calculate formulas, resolve missing
@@ -198,8 +198,8 @@ output_row = crosswalk.linked["WS01-R01-year0"][("VIC", "Lab technician", "LT")]
 ```
 
 For the pinned edition, all 273 candidate sections have a structural
-disposition: 128 indexed sections, 137 linked output sections and eight other
-sections. The indexed sections contain 2,697 identity rows; the output links
+disposition: 129 indexed sections, 137 linked output sections and seven other
+sections. The indexed sections contain 2,702 identity rows; the output links
 contain 955 row associations and retain 6,555 populated output cells, including
 4,425 formulas without saved caches. The two unresolved historical values retain
 their unresolved disposition. Changed source fingerprints, invalid identities,
@@ -306,6 +306,13 @@ the unit, historical role, successor use and evidence requirement for the
 21 primary fields across the 25 state and profession rows. Five fields link
 to the matching label and rationale in the `Assumptions` sheet. Blank source
 cells and absent formula caches keep distinct states.
+
+`link_workbook_assumptions(crosswalk, lineage)` reconciles those five reviewed
+field bindings with the original indexed assumption rows. Each result retains
+the original label and rationale cells and the existing field's unit, proposed
+successor and review disposition. It rejects a different workbook, missing or
+changed bindings and non-text source notes. The historical rationale is not an
+empirical prior, entitlement, observed leave rate or approved costing input.
 
 The `variants` records retain the separately typed sensitivity, weighted,
 fixed-header and source fields. For example, primary indexation remains a
