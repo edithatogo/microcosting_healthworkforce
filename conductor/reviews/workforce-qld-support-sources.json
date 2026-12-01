@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "qld-hwf-eb3",
+      "title": "Aboriginal and Torres Strait Islander Health Workforce (Queensland Health) Certified Agreement (No. 3) 2025",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2026-01/2026_cb159.pdf",
+      "edition": "CB/2025/159 certified 23 December 2025",
+      "jurisdiction": "QLD",
+      "kind": "certified agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "e3291808a595f692fc5b014298ecfd71ba07863412bfa7aa56482fb29e247179",
+      "retrieved_at": "2026-12-01T10:37:17Z",
+      "effective_from": "2025-12-23",
+      "nominal_expiry": "2028-08-31",
+      "reason": "Eligible roles and the HWF1.3 adult minimum require a covered appointment; the corresponding award pay point and later wage adjustments need review."
+    },
+    {
+      "source_id": "qld-eb12",
+      "title": "Queensland Public Health Sector Certified Agreement (No. 12) 2025",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb157.pdf",
+      "edition": "CB/2025/157 certified 23 December 2025",
+      "jurisdiction": "QLD",
+      "kind": "certified agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "0fdb9ca5b521bf21f6db7c5b12e00da13f5daa0fbb9ec45383a71182baa48fc5",
+      "retrieved_at": "2026-12-01T10:37:18Z",
+      "effective_from": "2025-12-23",
+      "nominal_expiry": "2028-08-31",
+      "reason": "Coverage, classification, award stream and current wage adjustments require assessment for a particular appointment."
+    },
+    {
+      "source_id": "qld-hhs-general-award-20260901",
+      "title": "Hospital and Health Service General Employees (Queensland Health) Award – State 2015",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2026-09/hospital_health_010926.pdf",
+      "edition": "1 September 2026 reprint",
+      "jurisdiction": "QLD",
+      "kind": "award reprint",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "retrieved_at": "2026-12-01T10:37:17Z",
+      "published_on": "2026-09-11",
+      "effective_from": "2026-09-01",
+      "reason": "The operational award table and level statements require an actual appointment and instrument comparison; HWF correspondence has not been established."
+    },
+    {
+      "source_id": "qld-hwf-wage-page",
+      "title": "Queensland Health Aboriginal and Torres Strait Islander health workforce wage rates",
+      "uri": "https://www.health.qld.gov.au/hrpolicies/wage-rates/aboriginal-torres-strait-hw",
+      "edition": "indexed 1 September 2026 table observed 1 December 2026",
+      "jurisdiction": "QLD",
+      "kind": "published wage table",
+      "holding": "referenced_only",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "effective_from": "2026-09-01",
+      "reason": "Indexed table observed; direct retrieval returned HTTP 403 and no full byte capture was held. Award mapping and individual eligibility are unassessed."
+    },
+    {
+      "source_id": "qld-operational-wage-page",
+      "title": "Queensland Health operational stream wage rates",
+      "uri": "https://www.health.qld.gov.au/hrpolicies/wage-rates/operational",
+      "edition": "indexed 1 September 2026 table observed 1 December 2026",
+      "jurisdiction": "QLD",
+      "kind": "published wage table",
+      "holding": "referenced_only",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "effective_from": "2026-09-01",
+      "reason": "Indexed table observed without a full byte capture. Its separate award streams and actual appointment require assessment."
+    }
+  ]
+}

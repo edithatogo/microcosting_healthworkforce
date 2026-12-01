@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "qld-hwf-health-worker-hwf1-3",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "Queensland Health employer covered by HWF EB3",
+      "occupation": "Aboriginal and Torres Strait Islander health worker trainee",
+      "classification": "HWF1",
+      "pay_point": "HWF1.3",
+      "instrument_family": "HWF EB3 and Hospital and Health Service General Employees Award",
+      "effective_from": "2026-09-01",
+      "source_ids": ["qld-hwf-eb3", "qld-hhs-general-award-20260901", "qld-hwf-wage-page"]
+    },
+    {
+      "scope_id": "qld-hhs-operational-officer-oo2-1",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "Queensland Health employer covered by the HHS General Employees Award",
+      "occupation": "operational support worker",
+      "classification": "OO2",
+      "pay_point": "1",
+      "instrument_family": "EB12 and Hospital and Health Service General Employees Award",
+      "effective_from": "2026-09-01",
+      "source_ids": ["qld-eb12", "qld-hhs-general-award-20260901", "qld-operational-wage-page"]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "qld-hwf-health-worker-hwf1-3",
+      "broad": {"jurisdiction": "QLD", "profession_family": "aboriginal_torres_strait_islander_health", "sector": "public"}
+    },
+    {
+      "scope_id": "qld-hhs-operational-officer-oo2-1",
+      "broad": {"jurisdiction": "QLD", "profession_family": "operational_support", "sector": "public"}
+    }
+  ]
+}
