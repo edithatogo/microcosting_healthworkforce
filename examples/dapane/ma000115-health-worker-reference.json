@@ -1,0 +1,68 @@
+{
+  "release_id": "ma000115-hypothetical-pay-period-20261130",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-01",
+  "jurisdiction": "NSW",
+  "employer": "Hypothetical employer assumed covered by MA000115",
+  "classification": "generalist health worker grade 3 level 1",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "ma000115-captured-20261201",
+        "title": "Aboriginal and Torres Strait Islander Health Workers and Practitioners and Aboriginal Community Controlled Health Services Award 2020",
+        "uri": "https://awards.fairwork.gov.au/MA000115.html",
+        "edition": "Captured 1 December 2026; clause 16.1(a)(ii), Grade 3, Level 1",
+        "jurisdiction": "NSW",
+        "kind": "published_wage_reference",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "981cb77551533a465a1c26bee2f160f1ba57a9081f5f309ec5056ba8a164c3f0",
+        "retrieved_at": "2026-12-01T07:21:46.875780+10:00",
+        "published_on": null,
+        "effective_from": "2026-07-01",
+        "effective_to": null,
+        "verified_through": "2026-12-02",
+        "nominal_expiry": null,
+        "employers": [
+          "Hypothetical employer assumed covered by MA000115"
+        ],
+        "classifications": [
+          "generalist health worker grade 3 level 1"
+        ],
+        "supersedes": [],
+        "reason": "Published table verified for this fictional scenario; actual employer coverage, classification and pay period are assumed, not established."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "ma000115-week-20261130",
+      "component": "base_salary",
+      "unit": "week",
+      "amount": "1244.80",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "ma000115-captured-20261201",
+      "source_sha256": "981cb77551533a465a1c26bee2f160f1ba57a9081f5f309ec5056ba8a164c3f0",
+      "citation": "Clause 16.1(a)(ii), Grade 3, Level 1; separately published minimum week column. The synthetic valuation date is the assumed pay-period start.",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "ma000115-hour-20261130",
+      "component": "base_salary",
+      "unit": "hour",
+      "amount": "32.76",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "ma000115-captured-20261201",
+      "source_sha256": "981cb77551533a465a1c26bee2f160f1ba57a9081f5f309ec5056ba8a164c3f0",
+      "citation": "Clause 16.1(a)(ii), Grade 3, Level 1; separately published minimum hour column. The synthetic valuation date is the assumed pay-period start.",
+      "status": "accepted"
+    }
+  ]
+}

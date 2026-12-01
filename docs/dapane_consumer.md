@@ -66,6 +66,30 @@ the HTML is not redistributed. Clause 15.1(c)(i) cites the variation effective
 from the first full pay period on or after 1 July 2026. Coverage, actual
 classification, period and any applicable agreement require separate review.
 
+Three further source-backed examples use the same bounded approach for a
+hypothetical NSW employer and a pay period assumed to start on 30 November
+2026. Their knowledge date is 1 December 2026. The one-day quote interval is
+an example boundary, not an award expiry or a real employer's pay calendar.
+
+| Example | Published weekly minimum | Published hourly minimum |
+| --- | ---: | ---: |
+| [MA000012 community pharmacist](../examples/dapane/ma000012-pharmacist-reference.json) | AUD 1,586.30 | AUD 41.74 |
+| [MA000098 Ambulance Officer Year 1](../examples/dapane/ma000098-ambulance-reference.json) | AUD 1,309.50 | AUD 34.46 |
+| [MA000115 Generalist Health Worker Grade 3 Level 1](../examples/dapane/ma000115-health-worker-reference.json) | AUD 1,244.80 | AUD 32.76 |
+
+The amounts come from the [Pharmacy Industry Award](https://awards.fairwork.gov.au/MA000012.html),
+[Ambulance and Patient Transport Industry Award](https://awards.fairwork.gov.au/MA000098.html)
+and [Aboriginal and Torres Strait Islander Health Workers and Practitioners
+and Aboriginal Community Controlled Health Services Award](https://awards.fairwork.gov.au/MA000115.html).
+Their source fingerprints and clause references are in the releases; the held
+HTML is not redistributed. The selected variations apply from the first full
+pay period starting on or after 1 July 2026. Weekly and hourly prices are
+alternatives for the same work, not amounts to add together. The examples
+cover ordinary minimums only, without superannuation, allowances, penalties or
+other employment costs. Their `verified` and `accepted` fields apply only to
+the fictional scope. Actual employer coverage, classification, pay period and
+any overriding instrument require separate review.
+
 ## Historical salary references
 
 The installed exporter reads the frozen GHA salary snapshot, checks its

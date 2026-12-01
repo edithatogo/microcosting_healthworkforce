@@ -1,0 +1,68 @@
+{
+  "release_id": "ma000012-hypothetical-pay-period-20261130",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-01",
+  "jurisdiction": "NSW",
+  "employer": "Hypothetical employer assumed covered by MA000012",
+  "classification": "community pharmacy pharmacist",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "ma000012-captured-20261201",
+        "title": "Pharmacy Industry Award 2020",
+        "uri": "https://awards.fairwork.gov.au/MA000012.html",
+        "edition": "Captured 1 December 2026; clause 16.1, Table 3",
+        "jurisdiction": "NSW",
+        "kind": "published_wage_reference",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "9a5583e5ca26dd82d84f755c876b28e990e8e89185bc4811d48f4dd043cd0656",
+        "retrieved_at": "2026-12-01T07:21:46.813771+10:00",
+        "published_on": null,
+        "effective_from": "2026-07-01",
+        "effective_to": null,
+        "verified_through": "2026-12-02",
+        "nominal_expiry": null,
+        "employers": [
+          "Hypothetical employer assumed covered by MA000012"
+        ],
+        "classifications": [
+          "community pharmacy pharmacist"
+        ],
+        "supersedes": [],
+        "reason": "Published table verified for this fictional scenario; actual employer coverage, classification and pay period are assumed, not established."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "ma000012-week-20261130",
+      "component": "base_salary",
+      "unit": "week",
+      "amount": "1586.30",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "ma000012-captured-20261201",
+      "source_sha256": "9a5583e5ca26dd82d84f755c876b28e990e8e89185bc4811d48f4dd043cd0656",
+      "citation": "Clause 16.1, Table 3; separately published minimum week column. The synthetic valuation date is the assumed pay-period start.",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "ma000012-hour-20261130",
+      "component": "base_salary",
+      "unit": "hour",
+      "amount": "41.74",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "ma000012-captured-20261201",
+      "source_sha256": "9a5583e5ca26dd82d84f755c876b28e990e8e89185bc4811d48f4dd043cd0656",
+      "citation": "Clause 16.1, Table 3; separately published minimum hour column. The synthetic valuation date is the assumed pay-period start.",
+      "status": "accepted"
+    }
+  ]
+}
