@@ -90,8 +90,9 @@ empty lead list are neither proof of coverage nor proof an instrument is absent.
 
 `src.conditions.ConditionRelease` stores explicitly reviewed, dated conditions
 with source hashes and citations. `annual_salary_components_v1` divides annual
-salary and fixed annual components by explicitly supplied annual paid hours, and
-applies each specified fraction to salary only. It does not infer which fractions
+salary and fixed annual components by explicitly supplied annual paid hours unless
+an explicit payroll salary divisor supplies the salary basis, and applies each
+specified fraction to salary only. It does not infer which fractions
 share a base, derive annual hours from weekly hours, or calculate leave coverage.
 `cost_condition_activity` applies those dated conditions to an activity by local
 calendar day, using actual elapsed time and retaining condition identities in
@@ -100,6 +101,27 @@ must resolve the actual effective dates of first-full-pay-period changes; this
 method does not derive pay cycles. Source applicability and review are assertions
 supplied by the release author, not conclusions independently established by code.
 Candidate workbook values cannot be used in an accepted release without review.
+
+An optional rational `payroll_salary_divisor` may list independently reviewed
+`sources` when the divisor relies on documents other than the salary source.
+Each citation has its own source identity, byte hash and, when needed, reviewed
+retrospective authority. The release checks each source's stated scope and
+knowledge dates. A source-less divisor continues to use the enclosing salary
+condition's source; its historical serialized form and release fingerprint are
+unchanged. The checks do not derive the divisor or establish that an award applies.
+
+The [synthetic NSW dental example](../examples/dapane/nsw-dental-divisor-synthetic-release.json)
+combines a full-time-equivalent annual salary with separate salary, weekly-rate
+and hours sources. The [dental award](https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-dental-officers.pdf)
+defines weekly rates using `52.17857`; the
+[professional conditions award](https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-ph-prof-associated-staff.pdf)
+states a one-thirty-eighth hourly rate for permanent part-time employees and a
+three-hour minimum for each start. The example's exact divisor is therefore
+`99139283/50000` for this specified calculation. The fictional appointment,
+applicable first full pay period, and 52-week annual capacity are assumptions.
+The activity calculation prices supplied task time; it does not determine a
+complete engagement or apply its minimum. This is not an employee's entitlement
+or a conclusion that every dental appointment has the same conditions.
 
 The separate `microcosting-healthworkforce-v2` command accepts a condition-release
 JSON file, an activity JSON file, a local IANA timezone and an output path:

@@ -31,12 +31,51 @@ class WorkbookConditionOrigin(BaseModel):
     review_evidence: str = Field(min_length=1)
 
 
+def _is_none(value: object) -> bool:
+    """Omit newly optional evidence from existing serialized releases."""
+    return value is None
+
+
+def _is_empty(value: tuple[object, ...]) -> bool:
+    """Keep absent source lists out of historical serialized releases."""
+    return not value
+
+
+class PayrollDivisorEvidence(BaseModel):
+    """A separately reviewed source for an annual payroll salary divisor."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    source_id: str = Field(min_length=1)
+    source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    citation: str = Field(min_length=1)
+    retrospective: RetrospectiveAuthority | None = Field(
+        default=None,
+        exclude_if=_is_none,
+    )
+
+    @model_validator(mode="after")
+    def valid_citation(self) -> Self:
+        """Require a specific, nonblank reference to the divisor authority."""
+        if not self.source_id.strip() or not self.citation.strip():
+            msg = "Payroll divisor source and citation must not be blank"
+            raise ValueError(msg)
+        return self
+
+
 class PayrollSalaryDivisor(BaseModel):
-    """Exact annual divisor sourced by the enclosing salary condition."""
+    """Exact annual divisor with optional independent source citations.
+
+    Existing releases without a separate source retain the enclosing salary
+    condition's source and their original serialized representation.
+    """
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     numerator: int = Field(gt=0)
     denominator: int = Field(gt=0)
+    sources: tuple[PayrollDivisorEvidence, ...] = Field(
+        default=(),
+        exclude_if=_is_empty,
+    )
 
 
 class Condition(BaseModel):
@@ -155,30 +194,53 @@ class ConditionRelease(BaseModel):
 
     def require_publications_by(self, knowledge_date: date | None) -> None:
         """Reject a used source published after an explicit knowledge cutoff."""
-        used = {item.source_id for item in self.conditions}
+        used = self._used_source_ids()
         for source in self.sources.records:
             if source.source_id in used:
                 source.require_published_by(knowledge_date)
 
     def require_retrievals_by(self, knowledge_date: date | None) -> None:
         """Reject used source captures after an explicit knowledge cutoff."""
-        used = {item.source_id for item in self.conditions}
+        used = self._used_source_ids()
         for source in self.sources.records:
             if source.source_id in used:
                 source.require_retrieved_by(knowledge_date)
 
+    def _used_source_ids(self) -> set[str]:
+        """Include independently cited divisors in knowledge-date checks."""
+        used = {item.source_id for item in self.conditions}
+        for item in self.conditions:
+            divisor = item.payroll_salary_divisor
+            if divisor is not None:
+                used.update(source.source_id for source in divisor.sources)
+        return used
+
     def _validate_source(self, item: Condition) -> None:
-        """Check the source at knowledge dates and the entire entitlement interval."""
-        authority = item.retrospective
-        dates = (item.effective_from, item.effective_to - timedelta(days=1))
+        """Validate salary and independently cited divisor evidence separately."""
+        self._validate_reference(item, item)
+        divisor = item.payroll_salary_divisor
+        if divisor is not None:
+            divisor = PayrollSalaryDivisor.model_validate(divisor.model_dump())
+            for evidence in divisor.sources:
+                self._validate_reference(item, evidence)
+
+    def _validate_reference(
+        self,
+        item: Condition,
+        reference: Condition | PayrollDivisorEvidence,
+    ) -> None:
+        """Check one source across its own entitlement and knowledge dates."""
+        effective_from = item.effective_from
+        effective_to = item.effective_to
+        authority = reference.retrospective
+        dates = (effective_from, effective_to - timedelta(days=1))
         if authority is not None:
             if self.as_known_at is None or authority.as_known_at != self.as_known_at:
                 msg = "Retrospective conditions require the release knowledge date"
                 raise ValueError(msg)
-            if item.effective_from < authority.known_from and (
-                item.effective_from < authority.entitlement_from
-                or min(item.effective_to, authority.known_from)
-                > authority.entitlement_to
+            if effective_from < authority.known_from and (
+                effective_from < authority.entitlement_from
+                or min(effective_to, authority.known_from) > authority.entitlement_to
             ):
                 msg = "Date outside reviewed retrospective entitlement interval"
                 raise ValueError(msg)
@@ -190,7 +252,7 @@ class ConditionRelease(BaseModel):
                     raise ValueError(msg)
                 continue
             source = self.sources.require_applicable(
-                item.source_id,
+                reference.source_id,
                 when,
                 self.jurisdiction,
                 self.employer,
@@ -198,8 +260,13 @@ class ConditionRelease(BaseModel):
             ).require_published_by(
                 authority.known_from if authority is not None else self.as_known_at,
             )
-            if source.sha256 != item.source_sha256:
-                msg = "Condition source hash mismatch"
+            if source.sha256 != reference.source_sha256:
+                label = (
+                    "Condition"
+                    if isinstance(reference, Condition)
+                    else "Payroll divisor"
+                )
+                msg = f"{label} source hash mismatch"
                 raise ValueError(msg)
 
 
