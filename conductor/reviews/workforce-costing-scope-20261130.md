@@ -11,19 +11,22 @@ such scopes. Review these scopes individually.
 | Sector | Targets | Targets with a scoped reference | Required decision |
 | --- | ---: | ---: | --- |
 | Public | 96 | 36 | Select the public employer, appointment and dated instrument chain. |
-| Private | 96 | 72 | Match the employer and classified duties to the applicable agreement or award. |
-| Not-for-profit | 96 | 73 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 2 | Identify the appointing university, hospital or institute and the staff stream. |
-| Agency and on-hire | 96 | 0 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
+| Private | 96 | 88 | Match the employer and classified duties to the applicable agreement or award. |
+| Not-for-profit | 96 | 89 | Identify the employing entity and service. Check any tax exemption for its own scope. |
+| Research and academic | 96 | 9 | Identify the appointing university, hospital or institute and the staff stream. |
+| Agency and on-hire | 96 | 16 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 183 references describe specific salary or condition cases. Eighty private
+The 238 targets have at least one reference to a specific salary or condition
+case. Eighty private
 and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
-three other national award references. The
+three other national award references. Fifty-six medical-practitioner and
+higher-education academic links reuse two further conditional award references;
+55 of those targets had no prior reference. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 393 targets have
+not an accepted price. The other 338 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -104,6 +107,26 @@ acquisitions or verified employer decisions. WA requires its industrial-system
 determination. Select the employer, instrument, work, classification, payroll
 period and any other conditions before costing; all broad defaults remain
 excluded.
+
+Two further national references apply only where their specific coverage and
+classification requirements are met. The [Medical Practitioners Award](https://awards.fairwork.gov.au/MA000031.html)
+lists a resident medical practitioner at pay point 1 at AUD 70,529 per year,
+AUD 1,356.33 per week and AUD 35.69 per hour. Its definition is limited to
+specified healthcare settings, and clause 4.3 addresses on-hire employees
+subject to its conditions and exclusions. The [Higher Education Academic
+Staff Award](https://awards.fairwork.gov.au/MA000006.html) lists Level A step 6
+at AUD 81,432 per year and AUD 41.08 per hour. Its industry definition and
+academic classification do not automatically cover an independent research
+institute or every research worker; a relevant doctorate or specified
+coordination duties also trigger the step-6 floor described in the award.
+
+The selected rate variations apply from the first full pay period starting on
+or after 1 July 2026. These are alternative published rate bases, not amounts
+to add. Confirm the employer's industrial system, applicable instrument,
+setting, duties, classification and payroll period. For on-hire work also
+check any protected-pay order and the separate agency charge. These links do
+not establish an actual appointment or a fully loaded cost, and broad default
+costing remains excluded.
 
 For NSW public nursing, the 2025 Public Health System Nurses' and Midwives'
 State Award lists weekly salaries of AUD 1,566.70 for a first-year registered

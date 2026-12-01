@@ -90,6 +90,24 @@ other employment costs. Their `verified` and `accepted` fields apply only to
 the fictional scope. Actual employer coverage, classification, pay period and
 any overriding instrument require separate review.
 
+Two additional hypothetical NSW releases use the same assumed 30 November
+pay-period start and 1 December knowledge date:
+
+| Example | Published alternative | Published hourly minimum |
+| --- | ---: | ---: |
+| [MA000031 resident medical practitioner, pay point 1](../examples/dapane/ma000031-resident-reference.json) | AUD 1,356.33/week | AUD 35.69 |
+| [MA000006 academic Level A, step 6](../examples/dapane/ma000006-academic-reference.json) | AUD 81,432/year | AUD 41.08 |
+
+The medical award covers specified settings and has conditional on-hire
+coverage. The academic award applies to its defined higher-education industry
+and covered classifications; it does not automatically cover an independent
+research institute. A relevant doctoral qualification or specified coordination
+duties also trigger the step-6 floor. Use the independently published unit
+prices as alternatives. A fractional annual unit is a valuation quantity, not
+proof of coverage throughout a real employment period. Employer, award,
+classification, pay period, agency order and additional costs remain
+case-specific.
+
 ## Historical salary references
 
 The installed exporter reads the frozen GHA salary snapshot, checks its

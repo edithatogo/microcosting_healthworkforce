@@ -705,6 +705,37 @@ replayed a 45-minute hourly quantity through the installed Dapane consumer.
 These examples do not establish real appointments, eligibility or fully
 loaded employment costs; all broad default exclusions remain unchanged.
 
+### Medical and higher-education academic references — 1 December 2026
+
+The [Medical Practitioners Award](https://awards.fairwork.gov.au/MA000031.html)
+clause 16.1(b) lists resident medical practitioner pay point 1 as AUD 70,529
+annually, AUD 1,356.33 weekly and AUD 35.69 hourly. Clause 12.2 defines the
+classification; clauses 4.1–4.4 limit the covered settings and address
+on-hire and exclusions. The [Higher Education Academic Staff Award](https://awards.fairwork.gov.au/MA000006.html)
+clause 16.1 lists Level A step 6 as AUD 81,432 annually and AUD 41.08 hourly.
+Its coverage is limited to the defined higher education industry and
+classifications; its step-6 footnote and Schedule A require case-specific
+review. Both cited 2026 variations apply from the first full pay period
+starting on or after 1 July 2026.
+
+The privately retained official HTML copies captured on 1 December have
+SHA-256 `b7ee62dba68cd5a8d0715dc6f83373cf92c78eadfee20c9a09670e44d2a5a5fd`
+for MA000031 and `d123e035d1bbbdbc4b50cde489b8703c802341faa3d3a56801df78b8233a9aca`
+for MA000006. Fifty-six conditional register links reuse those two references;
+55 targets gain their first scoped reference, while the prior Victorian MCRI
+reference is preserved. The register now has 238 of 576 targets with a
+scoped reference and 338 without one. Actual employer, instrument,
+classification, pay period and on-hire order remain unverified, and every
+broad default remains excluded.
+
+The two source rows also have bounded hypothetical unit-quote releases. For
+a 45-minute ordinary activity at the separately published hourly rates,
+Workforce and Dapane agree on exact totals of AUD 10707/400 and AUD 3081/100.
+The academic annual price remains a separate valuation unit; a fractional
+annual quantity does not establish a real employment interval. Eleven focused
+register and example cases passed on Python 3.15.2. These examples assume
+coverage and do not establish an individual entitlement or fully loaded cost.
+
 ## Source identity validation — 1 December 2026
 
 Screening previously accepted padded or blank target identities and incomplete

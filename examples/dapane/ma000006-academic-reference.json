@@ -1,0 +1,68 @@
+{
+  "release_id": "ma000006-hypothetical-pay-period-20261130",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-01",
+  "jurisdiction": "NSW",
+  "employer": "Hypothetical employer assumed covered by MA000006",
+  "classification": "academic Level A step 6",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "ma000006-captured-20261201",
+        "title": "Higher Education Industry—Academic Staff—Award 2020",
+        "uri": "https://awards.fairwork.gov.au/MA000006.html",
+        "edition": "Captured 1 December 2026; clause 16.1, Level A step 6",
+        "jurisdiction": "NSW",
+        "kind": "published_wage_reference",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "d123e035d1bbbdbc4b50cde489b8703c802341faa3d3a56801df78b8233a9aca",
+        "retrieved_at": "2026-12-01T13:13:41+10:00",
+        "published_on": null,
+        "effective_from": "2026-07-01",
+        "effective_to": null,
+        "verified_through": "2026-12-02",
+        "nominal_expiry": null,
+        "employers": [
+          "Hypothetical employer assumed covered by MA000006"
+        ],
+        "classifications": [
+          "academic Level A step 6"
+        ],
+        "supersedes": [],
+        "reason": "Published table verified for this fictional scenario; actual employer coverage, classification and pay period are assumed, not established."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "ma000006-year-20261130",
+      "component": "base_salary",
+      "unit": "year",
+      "amount": "81432",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "ma000006-captured-20261201",
+      "source_sha256": "d123e035d1bbbdbc4b50cde489b8703c802341faa3d3a56801df78b8233a9aca",
+      "citation": "Clause 16.1, Level A step 6; separately published minimum year column. The synthetic valuation date is the assumed pay-period start.",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "ma000006-hour-20261130",
+      "component": "base_salary",
+      "unit": "hour",
+      "amount": "41.08",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "ma000006-captured-20261201",
+      "source_sha256": "d123e035d1bbbdbc4b50cde489b8703c802341faa3d3a56801df78b8233a9aca",
+      "citation": "Clause 16.1, Level A step 6; separately published minimum hour column. The synthetic valuation date is the assumed pay-period start.",
+      "status": "accepted"
+    }
+  ]
+}

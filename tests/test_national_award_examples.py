@@ -29,24 +29,38 @@ _KNOWLEDGE = date(2026, 12, 1)
 _CASES = (
     (
         "ma000012-pharmacist-reference.json",
-        "1586.30",
+        ("week", "1586.30"),
         "41.74",
         Fraction(47589, 40),
         Fraction(6261, 200),
     ),
     (
         "ma000098-ambulance-reference.json",
-        "1309.50",
+        ("week", "1309.50"),
         "34.46",
         Fraction(7857, 8),
         Fraction(5169, 200),
     ),
     (
         "ma000115-health-worker-reference.json",
-        "1244.80",
+        ("week", "1244.80"),
         "32.76",
         Fraction(4668, 5),
         Fraction(2457, 100),
+    ),
+    (
+        "ma000031-resident-reference.json",
+        ("week", "1356.33"),
+        "35.69",
+        Fraction(406899, 400),
+        Fraction(10707, 400),
+    ),
+    (
+        "ma000006-academic-reference.json",
+        ("year", "81432"),
+        "41.08",
+        Fraction(61074),
+        Fraction(3081, 100),
     ),
 )
 _DAPANE_CASES = tuple((case[0], case[4]) for case in _CASES)
@@ -65,22 +79,23 @@ def _quantity(quote_id: str, unit: str) -> QuoteQuantity:
 
 
 @pytest.mark.parametrize(
-    ("filename", "weekly", "hourly", "weekly_total", "hourly_total"),
+    ("filename", "base", "hourly", "base_total", "hourly_total"),
     _CASES,
 )
 def test_national_examples_keep_published_units_and_boundaries(
     filename: str,
-    weekly: str,
+    base: tuple[str, str],
     hourly: str,
-    weekly_total: Fraction,
+    base_total: Fraction,
     hourly_total: Fraction,
 ) -> None:
     """Keep independently published prices and reject dates outside the example."""
     release = UnitQuoteRelease.model_validate_json((_EXAMPLES / filename).read_bytes())
+    base_unit, base_amount = base
     quotes = {quote.unit: quote for quote in release.quotes}
-    assert_that(set(quotes) == {"week", "hour"})
+    assert_that(set(quotes) == {base_unit, "hour"})
     for unit, expected, total in (
-        ("week", weekly, weekly_total),
+        (base_unit, base_amount, base_total),
         ("hour", hourly, hourly_total),
     ):
         quote = quotes[unit]
