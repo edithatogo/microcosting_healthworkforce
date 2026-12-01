@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "qas-2025-certified-agreement",
+      "title": "Queensland Ambulance Service Certified Agreement 2025",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb140.pdf",
+      "edition": "CB/2025/140 certified 27 November 2025",
+      "jurisdiction": "QLD",
+      "kind": "certified agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "67506d2418caca2315b63cd9d0f1b535fe30d03667213208f1578a994808e21a",
+      "retrieved_at": "2026-12-01T10:14:43.722330Z",
+      "effective_from": "2025-11-27",
+      "nominal_expiry": "2028-08-31",
+      "reason": "Certified agreement and ACP progression requirements; actual appointment and coverage remain unassessed."
+    },
+    {
+      "source_id": "qas-2016-award-20260901-reprint",
+      "title": "Ambulance Service Employees Award – State 2016",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2026-09/ambulance_service_010926.pdf",
+      "edition": "1 September 2026 reprint",
+      "jurisdiction": "QLD",
+      "kind": "award reprint",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "976b7f2dbfc295c5bcd1eccc84fd1016743db91b9d7c1c558a7b80836bce44b1",
+      "retrieved_at": "2026-12-01T10:15:05.924256Z",
+      "published_on": "2026-09-11",
+      "effective_from": "2026-09-01",
+      "reason": "Award reprint and coverage route; actual appointment and instrument precedence remain unassessed."
+    }
+  ]
+}

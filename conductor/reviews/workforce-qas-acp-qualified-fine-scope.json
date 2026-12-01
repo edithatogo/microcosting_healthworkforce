@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "qas-acp-qualified-level2-band2-increment1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "qualified advanced care paramedic",
+      "classification": "Level 2 Band 2",
+      "pay_point": "Increment 1",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-updated-wage-schedule"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "qas-acp-qualified-level2-band2-increment1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    }
+  ]
+}
