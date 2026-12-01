@@ -11,6 +11,11 @@ from microcosting_healthworkforce.assignment_costing import (
     AssignmentCost,
     AssignmentTimeline,
 )
+from microcosting_healthworkforce.assignment_overtime import (
+    AssignmentOvertimeCost,
+    AssignmentOvertimeRequest,
+    cost_assignment_overtime,
+)
 from microcosting_healthworkforce.assignment_requests import (
     AssignmentActivitiesRequest,
     AssignmentCostWithReimbursements,
@@ -153,6 +158,14 @@ def _validate_comparison_options(
     parser: argparse.ArgumentParser,
     args: argparse.Namespace,
 ) -> None:
+    if args.assignment_overtime is not None and (
+        args.compare_assignment_request is not None
+        or args.alternative_timeline is not None
+        or args.reimbursements is not None
+    ):
+        parser.error(
+            "Assignment overtime cannot be combined with comparison or reimbursements",
+        )
     if args.reimbursements is not None and (
         args.timeline is None or args.compare_assignment_request is not None
     ):
@@ -179,6 +192,7 @@ def _parser() -> argparse.ArgumentParser:
     inputs.add_argument("--snapshot", type=Path)
     inputs.add_argument("--capacity", type=Path)
     inputs.add_argument("--assignment-request", type=Path)
+    inputs.add_argument("--assignment-overtime", type=Path)
     parser.add_argument("--compare-assignment-request", type=Path)
     parser.add_argument("--alternative-timeline", type=Path)
     parser.add_argument("--reimbursements", type=Path)
@@ -188,34 +202,47 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _timeline_output(parser: argparse.ArgumentParser, args: argparse.Namespace) -> str:
+    """Validate and dispatch the selected assignment path without guessing a mode."""
+    if (
+        (args.assignment_request is None and args.assignment_overtime is None)
+        or args.timezone is not None
+        or args.workbook_origins is not None
+    ):
+        parser.error("--timeline requires an assignment request and state timezones")
+    timeline = AssignmentTimeline.model_validate_json(args.timeline.read_bytes())
+    if args.assignment_overtime is not None:
+        overtime = AssignmentOvertimeRequest.model_validate_json(
+            args.assignment_overtime.read_bytes(),
+        )
+        result = cost_assignment_overtime(timeline, overtime)
+        return TypeAdapter(AssignmentOvertimeCost).dump_json(result).decode()
+    if args.assignment_request is None:
+        parser.error("--timeline requires an assignment request")
+    request = TypeAdapter(AssignmentRequest).validate_json(
+        args.assignment_request.read_bytes(),
+    )
+    return _assignment_output(
+        timeline,
+        request,
+        args.compare_assignment_request,
+        args.alternative_timeline,
+        args.reimbursements,
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     """Validate both inputs, then create a new output without overwriting files."""
     parser = _parser()
     args = parser.parse_args(argv)
     _validate_comparison_options(parser, args)
     if args.timeline is not None:
-        if (
-            args.assignment_request is None
-            or args.timezone is not None
-            or args.workbook_origins is not None
-        ):
-            parser.error("--timeline requires --assignment-request and state timezones")
-        timeline = AssignmentTimeline.model_validate_json(args.timeline.read_bytes())
-        request = TypeAdapter(AssignmentRequest).validate_json(
-            args.assignment_request.read_bytes(),
-        )
-        encoded = _assignment_output(
-            timeline,
-            request,
-            args.compare_assignment_request,
-            args.alternative_timeline,
-            args.reimbursements,
-        )
+        encoded = _timeline_output(parser, args)
         with args.output.open("x", encoding="utf-8") as output:
             output.write(encoded + "\n")
         return 0
-    if args.assignment_request is not None:
-        parser.error("--assignment-request requires --timeline")
+    if args.assignment_request is not None or args.assignment_overtime is not None:
+        parser.error("Assignment requests require --timeline")
     if args.activity is not None and args.timezone is None:
         parser.error("--activity requires --timezone")
     if args.activity is None and args.timezone is not None:

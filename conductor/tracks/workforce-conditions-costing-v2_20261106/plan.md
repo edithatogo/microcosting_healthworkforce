@@ -808,6 +808,23 @@ slightly from an independently projected total under finite precision.
 
 ## Phase 5: Effective-dated activity/roster dynamic costing
 
+Assignment-path overtime composes the existing reviewed cumulative salary
+overtime calculation with dated assignment and local-calendar slices. It
+retains one exact worked-hours accumulator across assignment changes and checks
+the rule source against each state's classification and date. The caller must
+explicitly review continuity and supply complete eligible work history. The
+synthetic $50-to-$60 transition at a 1.5 multiplier totals $140; it is not
+evidence of a real appointment or entitlement. A separate synthetic assignment
+reuses the documented award fortnight example and its source pins, giving
+AUD 51.48 with AUD 12.87 premium. Fifty affected assignment, roster and request
+tests plus 23 existing interaction, tiered, payroll-divisor and CLI tests passed
+on Python 3.15.2; focused lint, format and type checks passed. An offline-built
+wheel exercised both the API and installed CLI outside the checkout, reproducing
+the $140 result. The wheel and source archive contain the new module and licence
+and no Excel workbooks. Minimum guarantees, recall, tiered and other interacting
+rules remain separate. The v2 CLI accepts this path through an explicit
+assignment-overtime request; no phase is closed by this bounded addition.
+
 Tiered overtime now forms incremental multipliers exactly from the supplied
 Decimal inputs and projects the base, each premium and total from rational
 amounts. At Decimal precision two, the earlier calculation turned a 1.55

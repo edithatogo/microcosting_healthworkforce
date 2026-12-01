@@ -17,7 +17,6 @@ from microcosting_healthworkforce.conditions import (
     exact_hourly_components,
 )
 from microcosting_healthworkforce.costing import Activity
-lazy from microcosting_healthworkforce.conditions import ConditionCostSegment
 
 
 class PayPeriod(BaseModel):
@@ -133,12 +132,13 @@ class RosterCostResult(BaseModel):
     release_sha256: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
 
 
-def _require_rule_source(
+def require_overtime_rule_source(
     release: ConditionRelease,
     rule: OvertimeRule,
     day: date,
     final_day: date,
 ) -> None:
+    """Check the reviewed overtime source against a release and date range."""
     for check_day in (day, final_day):
         source = release.sources.require_applicable(
             rule.source_id,
@@ -153,14 +153,15 @@ def _require_rule_source(
             raise ValueError(msg)
 
 
-def _exact_segment(
+def exact_overtime_segment(
     release: ConditionRelease,
     rule: OvertimeRule,
-    segment: ConditionCostSegment,
+    interval: tuple[datetime, datetime],
     day: date,
     cumulative: Fraction,
 ) -> tuple[Fraction, Fraction, Fraction]:
-    elapsed = segment.ends_at - segment.starts_at
+    """Calculate a validated segment's exact work, ordinary hours and premium."""
+    elapsed = interval[1] - interval[0]
     microseconds = (
         elapsed.days * 86400 + elapsed.seconds
     ) * 1000000 + elapsed.microseconds
@@ -182,7 +183,8 @@ def _exact_segment(
     return hours, ordinary, premium
 
 
-def _require_single_worker(ordered: list[Activity]) -> None:
+def require_single_overtime_worker(ordered: list[Activity]) -> None:
+    """Require unique work events for one worker and allocation."""
     if (
         len({a.activity_id for a in ordered}) != len(ordered)
         or len({a.resource_id for a in ordered}) != 1
@@ -194,9 +196,10 @@ def _require_single_worker(ordered: list[Activity]) -> None:
         raise ValueError(msg)
 
 
-def _reviewed_rules(
+def review_overtime_rules(
     rule: OvertimeRule | tuple[OvertimeRule, ...],
 ) -> tuple[OvertimeRule, ...]:
+    """Revalidate, sort and reject overlapping explicit rule periods."""
     supplied = (rule,) if isinstance(rule, OvertimeRule) else rule
     ordered = tuple(
         sorted(
@@ -213,11 +216,12 @@ def _reviewed_rules(
     return ordered
 
 
-def _select_rule(
+def select_overtime_rule(
     rules: tuple[OvertimeRule, ...],
     day: date,
     final_day: date,
 ) -> OvertimeRule:
+    """Select a rule only when it covers the complete local-date segment."""
     for rule in rules:
         if rule.effective_from <= day and final_day < rule.effective_to:
             return rule
@@ -242,7 +246,7 @@ def cost_overtime_period(
     """
     release = ConditionRelease.model_validate(release.model_dump())
     period = PayPeriod.model_validate(period.model_dump())
-    rules = _reviewed_rules(rule)
+    rules = review_overtime_rules(rule)
     zone = ZoneInfo(local_timezone)
     ordered = sorted(
         (Activity.model_validate(a.model_dump()) for a in activities),
@@ -251,7 +255,7 @@ def cost_overtime_period(
     if not ordered:
         msg = "At least one activity and its complete history are required"
         raise ValueError(msg)
-    _require_single_worker(ordered)
+    require_single_overtime_worker(ordered)
     if ordered[0].starts_at.astimezone(UTC) != period.history_through.astimezone(UTC):
         msg = "History must be stated through the first activity start"
         raise ValueError(msg)
@@ -287,12 +291,12 @@ def cost_overtime_period(
             final_day = (
                 (segment.ends_at - timedelta(microseconds=1)).astimezone(zone).date()
             )
-            rule = _select_rule(rules, day, final_day)
-            _require_rule_source(release, rule, day, final_day)
-            exact_hours, exact_ordinary, premium_delta = _exact_segment(
+            rule = select_overtime_rule(rules, day, final_day)
+            require_overtime_rule_source(release, rule, day, final_day)
+            exact_hours, exact_ordinary, premium_delta = exact_overtime_segment(
                 release,
                 rule,
-                segment,
+                (segment.starts_at, segment.ends_at),
                 day,
                 exact_cumulative,
             )

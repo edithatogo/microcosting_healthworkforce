@@ -103,6 +103,40 @@ settlement, productive capacity, overtime and source-specific progression rules
 remain separate. No automatic FTE, month-length, payroll-cycle, approval or source
 priority rule is added. Existing single-release CLI behavior and PSA are unchanged.
 
+## Cumulative overtime across assignments
+
+`cost_assignment_overtime(timeline, request)` composes the dated assignment
+ledger with the existing reviewed salary-only cumulative overtime method. The
+request supplies one pay period, a complete worked-hours history, one or more
+dated overtime rules and the actual activities. It must affirm that the eligible
+work history continues across the declared assignment changes and give a
+nonblank basis for that assertion. Each rule's source, hash, employer,
+classification and local date are checked in every applicable assignment.
+
+For example, with nine prior eligible hours and a ten-hour threshold, a
+fictional one-hour assignment at $50 followed by one hour at $60 and a 1.5
+salary multiplier costs $140: $50 ordinary plus $90 overtime. The counter is
+not reset at the assignment boundary. Rows preserve exact rational ordinary and
+overtime hours, the cumulative total before each slice, the premium, the full
+selected rule and the underlying assignment, decision and release lineage.
+
+To call the CLI, save an `AssignmentOvertimeRequest.model_dump_json()` to
+`overtime.json` and use:
+
+```bash
+uv run --locked microcosting-healthworkforce-v2 --timeline timeline.json --assignment-overtime overtime.json --output result.json
+```
+
+The timeline subject must match every activity, and overtime requires one full
+resource and one consistent allocation. The first activity begins at the
+declared history boundary and all activities must fit within the supplied pay
+period. The caller supplies every eligible worked hour and must review continuity
+and the meaning of any changed threshold; the library cannot establish these
+facts. Minimum guarantees, recall, paid non-work, tiered overtime, other
+premiums, rounding, cash and backpay are not automatically composed. Comparison
+and reimbursement options are separate from this request. These examples do not
+establish a real worker's eligibility or an accepted award interpretation.
+
 
 ## Explicit JSON requests and CLI
 
