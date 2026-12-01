@@ -517,6 +517,18 @@ acceptance. Thirteen affected workbook tests passed on Python 3.15.2.
 An installed wheel reproduced the inventory, all 330 display comparisons and
 the source lineage of all 120 ratio formulas.
 
+### Same-row output links — 1 December 2026
+
+The [catalogue-checked row link](../../../docs/workbook_candidate_profile.md#link-a-selected-output-section-to-row-identities)
+associates explicitly selected sections on the same worksheet without copying
+source cells. For the pinned workbook, 137 selected Year 0–4, DSA and archived
+output sections link to 955 identity rows and retain 6,555 populated output
+cells. All 4,425 formulas in those linked cells still have absent caches; no
+calculation or replacement value is inferred. Eleven of the 148 sections
+without declared identity columns are outside the selected set. The caller
+must review each relationship and its meaning; structural alignment is not
+source-backed pricing or scientific acceptance.
+
 - [~] Task: Verify the semantic mapping and unit tests.
   - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
     component dollars/shares, Medicare data/method notes and assumptions.

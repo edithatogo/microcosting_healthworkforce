@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass
 from decimal import Decimal
 from types import MappingProxyType
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from openpyxl.utils.cell import column_index_from_string, range_boundaries
 
@@ -73,6 +73,14 @@ class IndexedTableRow:
     identity_cells: tuple[TableCell, ...]
     cells: tuple[TableCell, ...]
     identity_sources: tuple[CellRecord, ...] = ()
+
+
+@dataclass(frozen=True)
+class LinkedTableRow:
+    """One indexed identity and the separate section's original row cells."""
+
+    identity: IndexedTableRow
+    value_cells: tuple[TableCell, ...]
 
 
 @dataclass(frozen=True)
@@ -286,6 +294,122 @@ def index_direct_reference_rows(
         msg = "The section cells do not match the workbook catalogue"
         raise ValueError(msg)
     return _index_table_rows(table, source_cells)
+
+
+def _linked_sections(
+    extraction: TableExtraction,
+    catalog: WorkbookCatalog,
+    identity_id: str,
+    value_id: str,
+) -> tuple[ExtractedTable, ExtractedTable]:
+    if extraction.workbook_sha256 != catalog.sha256:
+        msg = "The workbook catalogue does not match the extraction"
+        raise ValueError(msg)
+    if identity_id == value_id:
+        msg = "Linked sections must be distinct"
+        raise ValueError(msg)
+    selected: list[ExtractedTable] = []
+    for table_id in (identity_id, value_id):
+        matches = [
+            table
+            for table in extraction.tables
+            if table.definition.table_id == table_id
+        ]
+        if len(matches) != 1:
+            msg = "The extraction must contain one of each requested section"
+            raise ValueError(msg)
+        selected.append(matches[0])
+    return selected[0], selected[1]
+
+
+def _finite_range(definition: TableDefinition) -> tuple[int, int, int, int]:
+    bounds = range_boundaries(definition.area)
+    if None in bounds:
+        msg = "Linked sections require finite ranges"
+        raise ValueError(msg)
+    return cast("tuple[int, int, int, int]", bounds)
+
+
+def _linked_layout(
+    identity: ExtractedTable,
+    values: ExtractedTable,
+) -> tuple[int, int, set[int]]:
+    if identity.definition.sheet != values.definition.sheet:
+        msg = "Linked sections must be on the same sheet"
+        raise ValueError(msg)
+    if any(column.role == "identity" for column in values.definition.columns):
+        msg = "The value section must not declare separate identity columns"
+        raise ValueError(msg)
+    i_col, i_row, i_last_col, i_last_row = _finite_range(identity.definition)
+    v_col, v_row, v_last_col, v_last_row = _finite_range(values.definition)
+    if not (i_last_col < v_col or v_last_col < i_col) or not (
+        i_row <= v_row <= v_last_row <= i_last_row
+    ):
+        msg = "Linked section ranges must have disjoint columns and covered rows"
+        raise ValueError(msg)
+    identity_headers = {
+        row for row in identity.definition.header_rows if v_row <= row <= v_last_row
+    }
+    value_headers = {
+        row for row in values.definition.header_rows if v_row <= row <= v_last_row
+    }
+    if identity_headers != value_headers:
+        msg = "Linked sections must agree on header rows"
+        raise ValueError(msg)
+    return v_row, v_last_row, value_headers
+
+
+def _check_linked_cells(
+    catalog: WorkbookCatalog,
+    identity: ExtractedTable,
+    values: ExtractedTable,
+) -> None:
+    checked = extract_tables(catalog, (identity.definition, values.definition)).tables
+    for original, expected in zip((identity, values), checked, strict=True):
+        actual_cells = {cell.coordinate: cell for cell in original.cells}
+        expected_cells = {cell.coordinate: cell for cell in expected.cells}
+        if len(actual_cells) != len(original.cells) or actual_cells != expected_cells:
+            msg = "The section cells do not match the workbook catalogue"
+            raise ValueError(msg)
+
+
+def link_table_rows(
+    extraction: TableExtraction,
+    catalog: WorkbookCatalog,
+    identity_id: str,
+    value_id: str,
+) -> Mapping[tuple[str, ...], LinkedTableRow]:
+    """Link caller-selected same-sheet sections by their original row numbers.
+
+    The caller reviews the meaning of the relationship. The function checks
+    catalogue integrity and layout, retains empty value rows, and does not
+    infer values, recompute formulas or establish source applicability.
+    """
+    identity, values = _linked_sections(extraction, catalog, identity_id, value_id)
+    v_row, v_last_row, value_headers = _linked_layout(identity, values)
+    _check_linked_cells(catalog, identity, values)
+    indexed = index_direct_reference_rows(extraction, catalog, identity_id)
+    selected_rows = {
+        row.row: (key, row)
+        for key, row in indexed.items()
+        if v_row <= row.row <= v_last_row and row.row not in value_headers
+    }
+    if not selected_rows:
+        msg = "The value range contains no identity rows"
+        raise ValueError(msg)
+    value_rows: dict[int, list[TableCell]] = {}
+    for cell in values.cells:
+        if cell.source.row in value_headers:
+            continue
+        if cell.source.row not in selected_rows:
+            msg = "A populated value row has no matching identity"
+            raise ValueError(msg)
+        value_rows.setdefault(cell.source.row, []).append(cell)
+    linked: dict[tuple[str, ...], LinkedTableRow] = {}
+    for number, (key, row) in selected_rows.items():
+        cells = tuple(sorted(value_rows.get(number, []), key=lambda c: c.source.column))
+        linked[key] = LinkedTableRow(row, cells)
+    return MappingProxyType(linked)
 
 
 def extract_vehicle_opening_amounts(
