@@ -1,0 +1,55 @@
+{
+  "release_id": "sa-nursing-hypothetical-20250203",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-01",
+  "jurisdiction": "SA",
+  "employer": "Hypothetical SA public nursing employer",
+  "classification": "Registered Nurse/Midwife Level 1 first increment",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "sa-nursing-ea-2022-captured-20261201",
+        "title": "Nursing/Midwifery (South Australian Public Sector) Enterprise Agreement 2022",
+        "uri": "https://www.agd.sa.gov.au/industrial-relations/current-agreements/Nursing-midwifery-EA-2022.pdf",
+        "edition": "Appendix 6, PDF page 52, 2025 annual salary column",
+        "jurisdiction": "SA",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "36deefdc6f5a810fd641ecc45320cdb7d89a12349d879dda50fca41f3094e912",
+        "retrieved_at": "2026-12-01T14:26:11+10:00",
+        "published_on": null,
+        "effective_from": "2025-02-03",
+        "effective_to": null,
+        "verified_through": "2025-02-04",
+        "nominal_expiry": "2025-07-31",
+        "employers": [
+          "Hypothetical SA public nursing employer"
+        ],
+        "classifications": [
+          "Registered Nurse/Midwife Level 1 first increment"
+        ],
+        "supersedes": [],
+        "reason": "Synthetic scope assumes the employer, classification and a relevant pay period after the January trigger. The one-day horizon is a fixture boundary, not the agreement's operation or expiry date. Current interim pay authority is not established."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "sa-rnm1-first-20250203",
+      "component": "base_salary",
+      "unit": "year",
+      "amount": "74831",
+      "starts_on": "2025-02-03",
+      "ends_on": "2025-02-04",
+      "known_from": "2026-12-01",
+      "source_id": "sa-nursing-ea-2022-captured-20261201",
+      "source_sha256": "36deefdc6f5a810fd641ecc45320cdb7d89a12349d879dda50fca41f3094e912",
+      "citation": "Appendix 6, printed page 51: Registered Nurse/Midwife Level 1, first increment, 2025 annual column. The example assumes the applicable full pay period has begun.",
+      "status": "accepted"
+    }
+  ]
+}

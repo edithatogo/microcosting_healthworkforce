@@ -20,7 +20,7 @@ from tests.checks import assert_that
 from tests.test_source_registry import source
 
 SCREENED_TARGETS = 576
-SCOPED_REFERENCES = 284
+SCOPED_REFERENCES = 285
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:
@@ -201,6 +201,7 @@ def test_costing_scope_matches_every_published_screening_target() -> None:
     )
     assert_that(nsw_nursing.exclusion_reason == "public_appointment")
     nursing_references = {
+        "SA": "SA 2022 nursing agreement RN/M Level 1 2025 annual references",
         "NT": "NT agreement Nurse 2 annual table references; pay dates unresolved",
         "TAS": "TAS 2023 nursing agreement Grade 3 2025 salary references",
         "VIC": "VIC public nursing agreement 2026 RN Grade 2 weekly references",
