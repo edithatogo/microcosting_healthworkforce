@@ -543,6 +543,21 @@ formula input. This is a comparison with an earlier saved edition, not a
 recalculation of the delivered workbook, an ALL or weighted-row check, or
 acceptance of source applicability and scientific assumptions.
 
+### Historical Medicare weighting literals — 1 December 2026
+
+The [workbook comparison](../../../docs/workbook_candidate_profile.md#compare-historical-enrolment-literals)
+matches eight jurisdiction counts and the Australia total to the corresponding
+historical Medicare eligible-person cells. The separately reordered selection
+contains the same five states; the two sums of their literal counts are both
+25,542,702. The result retains source coordinates, numeric mismatches and
+unevaluated formula cells; missing labels, duplicate identities, Excel errors
+and non-integer counts fail. The five original selection references are checked
+against their corresponding literal rows. Five focused workbook tests passed
+on Python 3.15.2; an offline-built wheel reproduced the comparison outside
+the checkout. Matching values do not prove how they were copied or establish a
+scientifically appropriate workforce weight. The PSA's estimand, weights and
+original annual inputs remain open in modernization.
+
 - [~] Task: Verify the semantic mapping and unit tests.
   - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
     component dollars/shares, Medicare data/method notes and assumptions.

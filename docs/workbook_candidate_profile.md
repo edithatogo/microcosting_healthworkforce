@@ -181,6 +181,36 @@ number does not itself prove that two sections have the same meaning: the caller
 must review the pairing. These links do not calculate formulas, resolve missing
 caches or establish accepted prices or scientific validity.
 
+## Compare historical enrolment literals
+
+`compare_enrolment_weight_literals` compares the labelled Medicare eligible
+person counts with the original and reordered weighting-sheet literals in the
+fingerprinted workbook. It returns the original source cells, their addresses,
+matching indicators and the workbook's formula cells. It rejects missing or
+duplicate identities, non-integer counts, Excel errors and changed five-state
+selection references; a numeric mismatch is reported rather than silently
+corrected. Formula text and cached values are retained without evaluating Excel.
+
+```python
+from pathlib import Path
+from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
+from microcosting_healthworkforce.workbook_weight_mapping import (
+    compare_enrolment_weight_literals,
+)
+
+catalog = read_workbook_catalog(Path("/private/path/Labour Model - v3, 20240328.xlsx"))
+comparison = compare_enrolment_weight_literals(catalog)
+for row in comparison.counts:
+    print(row.jurisdiction, row.enrolment.coordinate, row.original_matches)
+```
+
+In the retained edition, the eight jurisdiction literals and Australia total
+match their enrolment cells, the reordered selection contains the same five
+states, and both sums of those five sets of literals are 25,542,702. Equal
+values do not prove copying or make historical Medicare enrolment an accepted
+workforce weight. The original PSA estimand and scientific weighting choice
+remain separate questions.
+
 ## Read component records
 
 The mapped `Components $ and %` worksheet can also be read by its original
