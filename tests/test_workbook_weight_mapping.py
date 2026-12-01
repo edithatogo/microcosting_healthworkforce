@@ -1,7 +1,9 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Check historical Medicare units, denominators and original cell lineage."""
 
+from dataclasses import replace
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -9,9 +11,17 @@ from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
 from microcosting_healthworkforce.workbook_profile import load_candidate_profile
 from microcosting_healthworkforce.workbook_tables import extract_tables
 from microcosting_healthworkforce.workbook_weight_mapping import (
+    compare_enrolment_weight_literals,
     weight_table_definitions,
 )
 from tests.checks import assert_that
+
+if TYPE_CHECKING:
+    from microcosting_healthworkforce.workbook_catalog import (
+        Scalar,
+        SheetCatalog,
+        WorkbookCatalog,
+    )
 
 
 def test_weight_mapping_separates_count_types_and_formulas() -> None:
@@ -75,3 +85,80 @@ def test_method_change_person_counts_have_consistent_archival_disposition() -> N
     )
     assert_that(isinstance(note.value, str))
     assert_that("September 2005" in str(note.value))
+
+
+def _with_weight_cell(
+    catalog: WorkbookCatalog,
+    coordinate: str,
+    *,
+    value: Scalar,
+    excel_type: str,
+) -> WorkbookCatalog:
+    """Simulate a changed cell to exercise review failures and mismatches."""
+    sheets: list[SheetCatalog] = []
+    for sheet in catalog.sheets:
+        if sheet.name == "Weightings":
+            cells = tuple(
+                replace(cell, value=value, excel_type=excel_type)
+                if cell.coordinate == coordinate
+                else cell
+                for cell in sheet.cells
+            )
+            sheets.append(replace(sheet, cells=cells))
+        else:
+            sheets.append(sheet)
+    return replace(catalog, sheets=tuple(sheets))
+
+
+def test_historical_enrolments_match_original_and_reordered_weight_literals() -> None:
+    """Compare all source addresses without claiming scientific acceptance."""
+    catalog = read_workbook_catalog(Path("data/Labour Model - v3, 20240328.xlsx"))
+    report = compare_enrolment_weight_literals(catalog)
+    expected_count, expected_selected, expected_total = 9, 5, 25_542_702
+    assert_that(report.workbook_sha256 == catalog.sha256)
+    assert_that(len(report.counts) == expected_count)
+    assert_that(all(row.original_matches for row in report.counts))
+    selected = [row for row in report.counts if row.reordered is not None]
+    assert_that(len(selected) == expected_selected)
+    assert_that(all(row.reordered_matches for row in selected))
+    assert_that(
+        set(report.original_five_state_jurisdictions)
+        == set(report.reordered_five_state_jurisdictions),
+    )
+    assert_that(
+        report.original_five_state_total
+        == report.reordered_five_state_total
+        == expected_total,
+    )
+    assert_that(report.eight_state_total == report.australia_total)
+    nsw = next(row for row in report.counts if row.jurisdiction == "NSW")
+    assert_that(nsw.enrolment.coordinate == "B19")
+    assert_that(nsw.original.coordinate == "B2")
+    assert_that(nsw.reordered is not None and nsw.reordered.coordinate == "G4")
+    assert_that(report.selection_formulas[0].source.value == "=B2")
+    assert_that(report.original_fraction_formulas[0].source.value == "=C2/C$10")
+    assert_that(
+        report.reordered_fraction_formulas[0].source.value == "=G2/SUM(G$2:G$6)",
+    )
+    assert_that(report.denominator_formula.source.value == "=SUM(C2:C6)")
+    assert_that(report.fraction_sum_formula.source.value == "=SUM(H2:H6)")
+
+
+def test_weight_comparison_reports_mismatch_and_rejects_excel_error() -> None:
+    """Do not hide a changed literal or coerce an Excel error into a count."""
+    catalog = read_workbook_catalog(Path("data/Labour Model - v3, 20240328.xlsx"))
+    changed = _with_weight_cell(catalog, "B2", value=1, excel_type="n")
+    report = compare_enrolment_weight_literals(changed)
+    nsw = next(row for row in report.counts if row.jurisdiction == "NSW")
+    assert_that(not nsw.original_matches)
+    assert_that(nsw.reordered_matches)
+    assert_that(report.eight_state_total != report.australia_total)
+    error = _with_weight_cell(catalog, "B2", value="#DIV/0!", excel_type="e")
+    with pytest.raises(ValueError, match="count"):
+        compare_enrolment_weight_literals(error)
+    duplicate = _with_weight_cell(catalog, "F2", value="sa", excel_type="s")
+    with pytest.raises(ValueError, match="Duplicate"):
+        compare_enrolment_weight_literals(duplicate)
+    changed_selection = _with_weight_cell(catalog, "C2", value="=B3", excel_type="f")
+    with pytest.raises(ValueError, match="selection"):
+        compare_enrolment_weight_literals(changed_selection)
