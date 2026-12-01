@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "sa-wchn-aboriginal-health-aso5-step1",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian state industrial system",
+      "employer_class": "SA Health public health network",
+      "employer": "Women's and Children's Health Network",
+      "occupation": "Aboriginal Health Worker or Aboriginal Clinical Health Practitioner",
+      "classification": "Administrative Services Officer 5",
+      "pay_point": "1",
+      "employment_type": "full-time fixed-term",
+      "instrument_family": "SA Public Sector Enterprise Agreement: Salaried 2026",
+      "source_ids": ["sa-salaried-2026", "sa-wchn-job-949158", "sa-wchn-role-949158"]
+    },
+    {
+      "scope_id": "sa-wchn-aboriginal-health-aso5-step4",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian state industrial system",
+      "employer_class": "SA Health public health network",
+      "employer": "Women's and Children's Health Network",
+      "occupation": "Aboriginal Health Worker or Aboriginal Clinical Health Practitioner",
+      "classification": "Administrative Services Officer 5",
+      "pay_point": "4",
+      "employment_type": "full-time fixed-term",
+      "instrument_family": "SA Public Sector Enterprise Agreement: Salaried 2026",
+      "source_ids": ["sa-salaried-2026", "sa-wchn-job-949158", "sa-wchn-role-949158"]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "sa-wchn-aboriginal-health-aso5-step1",
+      "broad": {"jurisdiction": "SA", "profession_family": "aboriginal_torres_strait_islander_health", "sector": "public"}
+    },
+    {
+      "scope_id": "sa-wchn-aboriginal-health-aso5-step4",
+      "broad": {"jurisdiction": "SA", "profession_family": "aboriginal_torres_strait_islander_health", "sector": "public"}
+    }
+  ]
+}

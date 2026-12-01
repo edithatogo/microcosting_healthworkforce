@@ -398,14 +398,49 @@ assumes an appointment outside the regional and direct-care schedules and a
 30 November 2026 pay-period start. It prices an assumed three-quarter weekly
 unit at exactly AUD 190323/200. That exposure is not payroll proration or an
 actual worker entitlement. The regional comparison remains unresolved and no
-regional quote is accepted. The register now has 361 of 576 broad cells with a
-conditional reference and 215 without; all broad defaults remain excluded.
+regional quote is accepted. At that checkpoint the register had 361 of 576
+broad cells with a conditional reference and 215 without; all broad defaults
+remained excluded.
 
 Twenty-nine focused source-gap and SA-reference tests passed on Python 3.15.2.
 The unchanged installed Workforce wheel matched the current 92 Python modules,
 verified the source hash and reviewed both targets. Installed Workforce and
 Dapane reproduced the same exact synthetic amount, with the export labelled
 synthetic and unvalidated. No regional higher-of comparison was inferred.
+
+### SA Health Aboriginal health-worker role — 1 December 2026
+
+The Women's and Children's Health Network's [job 949158](https://careers.pageuppeople.com/532/cai/en/job/949158/myh-north-aboriginal-clinical-health-practitioner-aboriginal-health-worker)
+advertises an Aboriginal Health Worker or Aboriginal Clinical Health
+Practitioner role at ASO5, full-time and fixed-term, with an annual salary
+range of AUD 92,122–102,456. Its linked role description also identifies
+ASO5. The advertisement is a role reference, not evidence of an actual
+employee or the historical Victorian study input.
+
+The [approved 2026 salaried agreement](https://www.agd.sa.gov.au/industrial-relations/current-agreements/South-Australian-Public-Sector-Enterprise-Agreement_-Salaried-2026-1.pdf)
+commenced on 4 March 2026; nominal expiry is 1 July 2027. Appendix 2,
+Schedule 1.1 lists ASO5 increments 1–4 as AUD 92,122, 95,410, 98,937 and
+102,456 in the column for the first full pay period commencing on or after
+1 July 2026. Clause 7.4 addresses a salary below the applicable award. The
+advertised endpoints match the first and fourth increments, but the actual
+pay point, pay-period start and award comparison remain unassessed.
+
+The [source records](../../reviews/workforce-sa-aboriginal-sources.json) and
+[two review targets](../../reviews/workforce-sa-aboriginal-fine-scopes.json)
+link the role to the two table endpoints without accepting an individual
+rate. The three held source fingerprints are: agreement
+`3eb77b852d99aead06978af60efef2c9f1cb49c549061b08d0156be1657a57a4`,
+advertisement `7ce448f09fe516d88dc87fcb482b76462315bf5ed5d833c3c81bc3adb5139c23`,
+and role description
+`829cfed93598a8179923db87fca138c891753a1db5a18fb428bf1ae107ef3877`.
+Raw employer documents remain private. The two endpoints share one broad
+review cell: 362 of 576 cells now have a conditional reference and 214 do
+not; all defaults remain excluded.
+
+Twenty-nine focused source-gap and SA role tests passed on Python 3.15.2.
+The unchanged installed wheel matched 92 source modules, verified the three
+held source hashes and reviewed both endpoint targets against the 576 broad
+decisions. The role and its salary steps remain conditional review evidence.
 
 ## Victorian scientist reconciliation — 6 November 2026
 

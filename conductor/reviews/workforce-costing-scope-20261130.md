@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 49 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 50 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 24 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 361 targets have at least one specific salary, condition or source-scope
+The 362 targets have at least one specific salary, condition or source-scope
 reference; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,11 +29,22 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 215 targets have
+not an accepted price. The other 214 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
+
+For one South Australian public Aboriginal health role, the Women's and
+Children's Health Network advertises an ASO5 Aboriginal Health Worker or
+Aboriginal Clinical Health Practitioner as a full-time fixed-term position,
+with an annual range of AUD 92,122–102,456. The 2026 salaried agreement's
+ASO5 table has matching first and fourth increments for the first full pay
+period on or after 1 July 2026. This is a particular advertised role, not a
+default rate for all Aboriginal health work; appointment, step, pay-period
+start, applicable award floor and later changes remain to be assessed.
+[Employer role listing](https://careers.pageuppeople.com/532/cai/en/job/949158/myh-north-aboriginal-clinical-health-practitioner-aboriginal-health-worker)
+· [Salaried 2026 agreement](https://www.agd.sa.gov.au/industrial-relations/current-agreements/South-Australian-Public-Sector-Enterprise-Agreement_-Salaried-2026-1.pdf)
 
 For South Australian public health ancillary employees, the approved Weekly
 Paid 2025 agreement lists Level 2 increment 2 at AUD 1,268.82 per week in
