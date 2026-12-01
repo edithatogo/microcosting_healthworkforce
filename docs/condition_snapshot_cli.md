@@ -11,6 +11,27 @@ file. Activity costing uses `--activity activity.json --timezone UTC` instead;
 the two input modes are mutually exclusive. Snapshot hours represent nominal
 paid hours; capacity, overtime and leave cover need their explicit methods.
 
+## Reproducible calculation receipts
+
+Use `--snapshot-receipt snapshot.json` or `--activity-receipt activity.json`
+instead of the corresponding ordinary mode to retain the resolved release,
+its canonical fingerprint, the parsed request, the SHA-256 of the exact
+request-file bytes and the unchanged result. Activity receipts also retain the
+explicit `--timezone`. The request hash covers the file bytes; the timezone is
+a separate receipt field. Workbook origins supplied on the command line are
+bound into the resolved release before it is fingerprinted.
+
+```sh
+microcosting-healthworkforce-v2 --release release.json \
+  --activity-receipt activity.json --timezone Australia/Brisbane \
+  --output receipt.json
+```
+
+Receipts include the supplied release and request and should be stored under
+the same privacy rules as those inputs. A fingerprint identifies content; it
+does not establish source authenticity, eligibility or an award entitlement.
+The ordinary snapshot and activity output formats remain unchanged.
+
 ## Productive capacity and replacement cover
 
 Use `microcosting-healthworkforce-v2 --release release.json --capacity capacity.json --output result.json`
