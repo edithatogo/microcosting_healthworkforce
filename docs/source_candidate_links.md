@@ -11,6 +11,28 @@ remains `applicability_unassessed`; source bytes and their hashes must be
 verified independently before relying on a holding assertion. A candidate link
 does not promote a `SourceRecord` or create an accepted condition release.
 
+## Summarize screening decisions
+
+The source-scope report groups the reviewed screening targets by jurisdiction,
+profession family and sector. It counts targets with and without a conditional
+reference, and targets excluded from default costing. Optional filters use exact
+register labels; an empty selection is rejected.
+
+```sh
+python -m microcosting_healthworkforce.source_scope_report \
+  --screening conductor/reviews/workforce-source-gap-screening-20261106.csv \
+  --review conductor/reviews/workforce-costing-scope-20261130.csv \
+  --jurisdiction VIC --sector public --output /private/path/scope-report.json
+```
+
+The command writes a new JSON file and records both input SHA-256 values. Omit
+the filters for the complete register. Each breakdown sums to the selected
+target total; do not add totals across dimensions. A reference may be shared by
+many targets or describe more than one source. These are counts of broad
+screening cells, not accepted worker coverage, source editions, acquisitions,
+payroll prices or instrument chains. Use each reviewed decision and its source
+record to investigate the remaining evidence for a specific target.
+
 ## Queensland nursing vehicle costs
 
 For excess private-vehicle travel, use EB12 clause 22 to establish the
