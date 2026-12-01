@@ -15,7 +15,9 @@ from microcosting_healthworkforce.costing import (
 from microcosting_healthworkforce.recall_windows import (
     RecallEvent,
     RecallWindow,
+    RollingRecallPlan,
     plan_recall_windows,
+    plan_rolling_recall_payments,
 )
 
 
@@ -25,6 +27,15 @@ class RecallCost:
 
     method_id: str
     windows: tuple[RecallWindow, ...]
+    ledger: CostResult
+
+
+@dataclass(frozen=True)
+class RollingRecallCost:
+    """Keep previous-start decisions and their effective-dated ledger together."""
+
+    method_id: str
+    plan: RollingRecallPlan
     ledger: CostResult
 
 
@@ -56,5 +67,45 @@ def cost_recall_windows(
     return RecallCost(
         "anchored_window_flat_rate_v1",
         windows,
+        cost_dynamic(release, activities),
+    )
+
+
+def cost_rolling_recall_payments(
+    release: CostRelease,
+    resource_id: str,
+    plan: RollingRecallPlan,
+) -> RollingRecallCost:
+    """Price disjoint planned intervals with explicit, precomputed rates.
+
+    The caller qualifies the convention, eligibility and rate composition.
+    No travel, rounding, on-call interaction or overtime history is inferred.
+    """
+    if not resource_id.strip():
+        msg = "Recall pricing requires a resource identity"
+        raise ValueError(msg)
+    checked = plan_rolling_recall_payments(
+        tuple(decision.event for decision in plan.decisions),
+        plan.minimum,
+        plan.method,
+        complete_history=plan.complete_history,
+    )
+    if checked != plan:
+        msg = "Recall payment plan does not match its original events"
+        raise ValueError(msg)
+    activities = tuple(
+        Activity(
+            activity_id=f"recall-payment:{index}",
+            resource_id=resource_id,
+            allocation_id=interval.allocation_id,
+            starts_at=interval.starts_at,
+            ends_at=interval.ends_at,
+            resources=Decimal(1),
+        )
+        for index, interval in enumerate(plan.paid_intervals)
+    )
+    return RollingRecallCost(
+        "previous_start_flat_rate_v1",
+        plan,
         cost_dynamic(release, activities),
     )
