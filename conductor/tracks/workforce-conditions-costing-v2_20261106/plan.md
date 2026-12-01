@@ -898,6 +898,18 @@ requirements. [Hourly availability method](../../../docs/costing_v2_foundation.m
 
 ## Phase 4: Static snapshot and quantity-based microcosting
 
+The optional capacity receipt binds the existing calculation to the exact
+request bytes and the canonical resolved condition-release fingerprint. It
+includes the parsed scenario, complete resolved release and unchanged result,
+including source citations and any accepted workbook origins. Identical release
+IDs with changed contents therefore produce different fingerprints. The existing
+`--capacity` result remains unchanged. This is input and calculation provenance,
+not evidence that assumptions, source assertions or individual eligibility are
+valid. [Capacity receipt](../../../docs/costing_v2_foundation.md#paid-capacity-and-replacement-cover-scenarios)
+Five focused receipt and existing capacity CLI cases passed on Python 3.15.2,
+including a changed release with the same ID, resolved workbook origins,
+invalid mode combinations, invalid inputs and the unchanged calculation output.
+
 Flat-hourly snapshots now require a real timezone-aware valuation instant even
 when the resource list is empty. Previously a missing or naive instant could
 produce an empty zero-cost result without validation. Valid empty snapshots

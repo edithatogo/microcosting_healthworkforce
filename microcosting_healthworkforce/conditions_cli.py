@@ -33,6 +33,7 @@ from microcosting_healthworkforce.assignment_requests import (
 )
 from microcosting_healthworkforce.capacity_costing import (
     CapacityScenarioInputs,
+    CapacityScenarioResult,
     capacity_scenario,
 )
 from microcosting_healthworkforce.condition_history import release_sha256
@@ -120,6 +121,18 @@ class CapacityRequest(CapacityScenarioInputs):
     """Explicit annual capacity assumptions and valuation date."""
 
     as_of: date
+
+
+@dataclass(frozen=True)
+class CapacityReceipt:
+    """Bind a capacity result to the submitted request and resolved release."""
+
+    schema_version: Literal[1]
+    request_sha256: str
+    release_sha256: str
+    release: ConditionRelease
+    request: CapacityRequest
+    result: CapacityScenarioResult
 
 
 def _load_release(release_path: Path, origin_path: Path | None) -> ConditionRelease:
@@ -243,6 +256,7 @@ def _parser() -> argparse.ArgumentParser:
     inputs.add_argument("--minimum-tiered", type=Path)
     inputs.add_argument("--snapshot", type=Path)
     inputs.add_argument("--capacity", type=Path)
+    inputs.add_argument("--capacity-receipt", type=Path)
     inputs.add_argument("--assignment-request", type=Path)
     inputs.add_argument("--assignment-overtime", type=Path)
     inputs.add_argument("--assignment-tiered-overtime", type=Path)
@@ -366,16 +380,30 @@ def main(argv: list[str] | None = None) -> int:
                 roster.activities,
                 roster.timezone,
             ).model_dump_json()
-    elif args.capacity is not None:
-        capacity = CapacityRequest.model_validate_json(args.capacity.read_bytes())
+    elif args.capacity is not None or args.capacity_receipt is not None:
+        path = args.capacity if args.capacity is not None else args.capacity_receipt
+        request_bytes = path.read_bytes()
+        capacity = CapacityRequest.model_validate_json(request_bytes)
         assumptions = CapacityScenarioInputs.model_validate_json(
             capacity.model_dump_json(exclude={"as_of"}),
         )
-        encoded = capacity_scenario(
+        result = capacity_scenario(
             release,
             capacity.as_of,
             assumptions,
-        ).model_dump_json()
+        )
+        if args.capacity_receipt is not None:
+            receipt = CapacityReceipt(
+                1,
+                sha256(request_bytes).hexdigest(),
+                release_sha256(release),
+                release,
+                capacity,
+                result,
+            )
+            encoded = TypeAdapter(CapacityReceipt).dump_json(receipt).decode()
+        else:
+            encoded = result.model_dump_json()
     elif args.snapshot is not None:
         request = SnapshotRequest.model_validate_json(args.snapshot.read_bytes())
         encoded = cost_condition_snapshot(
