@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 37 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 38 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 24 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 32 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 285 targets have at least one reference to a specific salary or condition
+The 286 targets have at least one reference to a specific salary or condition
 case; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -28,11 +28,26 @@ higher-education general-staff reference; 46 of those targets had no prior
 reference. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 291 targets have
+not an accepted price. The other 290 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
+
+For WA public medical appointments, the 2024 medical practitioners agreement
+lists Resident Medical Officer Year 1 annual base salary of AUD 102,377 in
+Schedule 1 and AUD 128,760 in Schedule 3, both on and from 3 September 2026.
+Schedule 3 applies to WA Country Health Service appointments north of 26 degrees
+south and prevails over inconsistent agreement provisions. These are alternative
+scopes, not amounts to combine. The agreement excludes clinical academics
+employed under its named separate agreement or a replacement.
+The agreement was registered on 28 November 2024 and has a nominal expiry of
+2 September 2027; the commission register listed it in force at this review.
+Confirm the actual employer, instrument, location, appointment, payroll period,
+subsequent changes and additional costs before pricing.
+[Agreement, Schedule 1](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf#page=85)
+· [Schedule 3](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf#page=106)
+· [Commission register](https://www.wairc.wa.gov.au/resources/agreements?id=WAH041)
 
 For South Australian public nursing, Appendix 6 of the 2022 agreement lists
 the 2025 annual amounts of AUD 74,831 and AUD 102,103 for the first and ninth
