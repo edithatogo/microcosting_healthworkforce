@@ -316,6 +316,32 @@ identity spelling is retained. The raw catalogue remains available for
 examining such cells. This is a mapping of the hash-pinned historical worksheet,
 not an accepted price or condition.
 
+## Compare archived component shares
+
+An optional audit joins the archived annual amount and share rows to an
+explicitly supplied Year 0 base-case CSV by jurisdiction and personnel. It
+compares each share with the archived amount divided by that row's calculated
+midpoint cost. The private report retains both original cell addresses, the
+workbook and CSV fingerprints, the exact rational comparison and separate
+exact, within-tolerance and different statuses. Missing or duplicate
+identities, invalid or zero denominators, missing cells and Excel errors are
+rejected rather than silently filled. The absolute and relative tolerance is
+`1e-9`, matching the historical projection audit.
+
+```sh
+python -m microcosting_healthworkforce.workbook_component_shares \
+  --workbook '/private/path/Labour Model - v3, 20240328.xlsx' \
+  --base-case /private/path/base_case_results.csv \
+  --output /private/path/component-share-audit.json
+```
+
+The retained workbook and base-case output reproduce all 300 comparisons:
+79 are exact and 221 are within tolerance. This identifies a reproducible
+relationship; it does not establish the original generation procedure or
+accept the resulting rates. Lower, midpoint and upper salary values are
+alternatives, not independent components to add together. The formatted ALL
+rows remain separate text and are not included in this numerical audit.
+
 ## Trace the inputs into a successor review
 
 Use the same catalogue and the directory containing the three original JSON
