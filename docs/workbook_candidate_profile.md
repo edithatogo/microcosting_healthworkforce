@@ -32,6 +32,39 @@ The historical worksheet and `project_workbook_costs` cover Year 0 through
 Year 4. The default compatibility runner uses `project_costs` and includes
 Year 5. Each calculation keeps its existing indexation method.
 
+## Compare the historical projection cache
+
+The retained first workbook edition has cached values for the 25 state and
+personnel rows. The delivered edition has the same 3,029 raw cells, types,
+number formats and formulas on `Labour - Prices`, but its selected output
+formulas have no cached values. The comparison checks both workbook hashes,
+the sheet cells and defined names before using the earlier cache as a separate
+historical reference.
+
+The audit reuses the configured midpoint formula with the original lower and
+upper salary inputs, then runs the existing workbook projection. It compares
+annual and hourly lower, midpoint and upper costs for Years 0–4 by their
+original addresses. In the retained editions, 307 of 750 values are exactly
+equal and 443 are within relative and absolute tolerance `1e-9`; the maximum
+absolute difference is approximately `2.33e-10`. The delivered edition is
+not recalculated or modified. The historical salary midpoint is itself a
+cached formula input.
+
+```sh
+.venv/bin/python -m microcosting_healthworkforce.workbook_projection_audit \
+  --workbook 'data/Labour Model - v3, 20240328.xlsx' \
+  --historical /private/path/to/earlier-cached-workbook.xlsx \
+  --output /private/path/to/new-projection-receipt.json
+```
+
+The receipt pins both editions, the formula configuration and compatibility
+run. It retains each address, historical value and Excel type, model result
+and comparison status; missing caches and Excel errors in compared outputs
+remain distinct and cause a nonzero exit. A match is evidence against the
+earlier saved cache, not a recalculation of the delivered workbook. It does
+not qualify ALL or weighted rows, sensitivity scenarios, the annual PSA,
+individual employment conditions or scientific acceptance.
+
 ## Index a candidate section by its declared identities
 
 For a section with explicit literal identity columns, use the shared row index:
