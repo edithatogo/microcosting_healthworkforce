@@ -221,7 +221,6 @@ class ConditionRelease(BaseModel):
         divisor = item.payroll_salary_divisor
         if divisor is not None:
             divisor = PayrollSalaryDivisor.model_validate(divisor.model_dump())
-        if divisor is not None:
             for evidence in divisor.sources:
                 self._validate_reference(item, evidence)
 
