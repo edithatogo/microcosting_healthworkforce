@@ -5,17 +5,108 @@ from hashlib import sha256
 from pathlib import Path
 
 import pytest
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 
 from microcosting_healthworkforce.workbook_archive_mapping import (
     PublicationComparison,
     archive_table_definitions,
+    audit_sensitivity_baselines,
     compare_publication_bounds,
     replay_publication_bounds,
 )
 from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
 from microcosting_healthworkforce.workbook_tables import extract_tables
 from tests.checks import assert_that
+
+
+def test_sensitivity_baseline_audit_preserves_conflicts_and_missing_caches() -> None:
+    """Separate archived midpoint comparisons from configured DSA variations."""
+    audit = audit_sensitivity_baselines(
+        Path("data/Labour Model - v3, 20240328.xlsx"),
+    )
+    assert_that(audit.primary_sheet == "Labour - Prices")
+    assert_that(audit.dsa_sheet == "Labour - Prices (DSA)")
+    assert_that(audit.archive_sheet == "Labour - Prices (DSA, Values)")
+    inputs = audit.input_comparisons
+    expected_pairs, missing_caches = 300, 26
+    assert_that(len(inputs) == expected_pairs)
+    assert_that(sum(row.matches is None for row in inputs) == missing_caches)
+    assert_that(
+        {
+            parameter: sum(
+                row.matches is False for row in inputs if row.parameter == parameter
+            )
+            for parameter in ("superannuation", "weekly_hours", "private_practice")
+        }
+        == {"superannuation": 25, "weekly_hours": 13, "private_practice": 5},
+    )
+    example = next(
+        row
+        for row in inputs
+        if row.jurisdiction == "vic"
+        and row.personnel_type == "lab technician"
+        and row.parameter == "superannuation"
+    )
+    assert_that(example.primary_cell.coordinate == "J4")
+    assert_that(example.dsa_cell.coordinate == "K4")
+    assert_that((example.primary_cell.value, example.dsa_cell.value) == (0.105, 0.11))
+    salary = next(row for row in inputs if row.parameter == "salary")
+    assert_that(salary.primary_cell.excel_type == "f")
+    assert_that(salary.primary_cell.cached is None and salary.matches is None)
+
+    archived = audit.archive_comparisons
+    jurisdiction_matches = 250
+    assert_that(len(archived) == expected_pairs)
+    assert_that(sum(row.matches for row in archived) == jurisdiction_matches)
+    assert_that(all(row.matches == (row.jurisdiction != "all") for row in archived))
+    aggregate = next(
+        row
+        for row in archived
+        if row.jurisdiction == "all"
+        and row.personnel_type == "lab technician"
+        and row.scenario == "Superannuation Rate"
+    )
+    assert_that(aggregate.baseline_cell.coordinate == "D29")
+    assert_that(aggregate.scenario_cell.coordinate == "J29")
+    assert_that(aggregate.dsa_baseline_formula.coordinate == "AV34")
+    assert_that(aggregate.dsa_scenario_formula.coordinate == "BB34")
+    expected_formula = "=AVERAGE(AV28,AV22,AV16,AV10,AV4)"
+    assert_that(aggregate.dsa_baseline_formula.value == expected_formula)
+    assert_that(aggregate.dsa_scenario_formula.excel_type == "f")
+
+
+def test_sensitivity_baseline_audit_rejects_a_different_workbook(
+    tmp_path: Path,
+) -> None:
+    """The fixed coordinates cannot silently apply to another workbook edition."""
+    source = Path("data/Labour Model - v3, 20240328.xlsx")
+    other = tmp_path / "other.xlsx"
+    other.write_bytes(source.read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="SHA-256"):
+        audit_sensitivity_baselines(other)
+
+
+def test_sensitivity_baseline_audit_retains_excel_errors(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """An error is neither a zero nor a numeric mismatch."""
+    book = load_workbook(Path("data/Labour Model - v3, 20240328.xlsx"))
+    book["Labour - Prices"]["J4"] = "#DIV/0!"
+    altered = tmp_path / "error.xlsx"
+    book.save(altered)
+    book.close()
+    monkeypatch.setattr(
+        "microcosting_healthworkforce.workbook_archive_mapping.WORKBOOK_SHA256",
+        sha256(altered.read_bytes()).hexdigest(),
+    )
+    audit = audit_sensitivity_baselines(altered)
+    row = next(
+        item for item in audit.input_comparisons if item.primary_cell.coordinate == "J4"
+    )
+    assert_that(row.primary_cell.excel_type == "e")
+    assert_that(row.primary_cell.value == "#DIV/0!")
+    assert_that(row.matches is None)
 
 
 def test_archived_long_tables_preserve_units_and_complete_cells() -> None:

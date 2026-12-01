@@ -27,11 +27,41 @@ HISTORICAL_WORKBOOK_SHA256 = (
 )
 _PUBLICATION = "Labour - Prices (DSA, Pub)"
 _DSA = "Labour - Prices (DSA)"
+_PRIMARY = "Labour - Prices"
+_DSA_VALUES = "Labour - Prices (DSA, Values)"
 _HOURLY_ARCHIVE = "Labour - Prices (DSA,Val,Lo (2)"
 _BASELINE = "Labour - Pr (PSA,Val,Hr)"
 _BOUND_ROW_COLUMNS = 6
 _BOUNDS = ("lower", "midpoint", "upper")
 _DSA_INPUT_ROWS = range(4, 39)
+_STATE_ROLE_ROWS = 25
+_PERSONNEL_TYPES = 5
+_MIDPOINT_INPUTS = (
+    ("superannuation", "J", "K"),
+    ("weekly_hours", "K", "N"),
+    ("productive_fraction", "L", "Q"),
+    ("average_penalties", "M", "T"),
+    ("public_holiday_penalty", "N", "W"),
+    ("private_practice", "O", "Z"),
+    ("attraction_and_retention", "P", "AC"),
+    ("sick_leave", "Q", "AF"),
+    ("professional_development", "R", "AI"),
+    ("annual_leave", "S", "AL"),
+    ("annual_leave_loading", "T", "AO"),
+    ("salary", "W", "AS"),
+)
+_ARCHIVE_MIDPOINTS = (
+    ("Superannuation Rate", "I", "J", "BB"),
+    ("Hours worked per week", "O", "P", "BH"),
+    ("Average Penalties", "U", "V", "BN"),
+    ("Public Holiday Penalty", "AA", "AB", "BT"),
+    ("Private Practice Loading", "AG", "AH", "BZ"),
+    ("Attraction and Retention Allowance", "AM", "AN", "CF"),
+    ("Sick Leave", "AS", "AT", "CL"),
+    ("Professional Development Allowance", "AY", "AZ", "CR"),
+    ("Annual Leave", "BE", "BF", "CX"),
+    ("Leave Loading (%)", "BK", "BL", "DD"),
+)
 _SCENARIO_LABELS = {
     "hours worked": "hours worked per week",
     "superannuation": "superannuation rate",
@@ -140,6 +170,44 @@ class PublicationComparison:
     matches_baseline: bool
 
 
+@dataclass(frozen=True)
+class SensitivityInputComparison:
+    """Retain both original cells and their available numeric comparison."""
+
+    jurisdiction: str
+    personnel_type: str
+    parameter: str
+    primary_cell: CellRecord
+    dsa_cell: CellRecord
+    matches: bool | None
+
+
+@dataclass(frozen=True)
+class SensitivityArchiveComparison:
+    """Compare an archived scenario midpoint to the archived base midpoint."""
+
+    jurisdiction: str
+    personnel_type: str
+    scenario: str
+    baseline_cell: CellRecord
+    scenario_cell: CellRecord
+    dsa_baseline_formula: CellRecord
+    dsa_scenario_formula: CellRecord
+    matches: bool
+
+
+@dataclass(frozen=True)
+class SensitivityBaselineAudit:
+    """A workbook-bound diagnostic, not a scenario or scientific oracle."""
+
+    workbook_sha256: str
+    primary_sheet: str
+    dsa_sheet: str
+    archive_sheet: str
+    input_comparisons: tuple[SensitivityInputComparison, ...]
+    archive_comparisons: tuple[SensitivityArchiveComparison, ...]
+
+
 def _label(cell: CellRecord) -> str:
     value = cell.value
     if not isinstance(value, str) or not value.strip() or cell.excel_type != "s":
@@ -158,6 +226,130 @@ def _number(cell: CellRecord) -> int | float:
         msg = f"Expected a finite numeric literal at {cell.coordinate}"
         raise ValueError(msg)
     return value
+
+
+def _available_number(cell: CellRecord) -> int | float | None:
+    value = cell.value if cell.excel_type == "n" else cell.cached
+    usable = cell.excel_type == "n" or (
+        cell.excel_type == "f" and cell.cached_type == "n"
+    )
+    if not usable or isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return value if isfinite(value) else None
+
+
+def _sensitivity_rows(
+    cells: dict[str, CellRecord],
+    rows: range,
+) -> dict[tuple[str, str], int]:
+    result: dict[tuple[str, str], int] = {}
+    for row in rows:
+        jurisdiction, personnel = cells.get(f"A{row}"), cells.get(f"B{row}")
+        if jurisdiction is None and personnel is None:
+            continue
+        if jurisdiction is None or personnel is None:
+            msg = f"Incomplete sensitivity identity at row {row}"
+            raise ValueError(msg)
+        key = (_label(jurisdiction), _label(personnel))
+        if key in result:
+            msg = f"Duplicate sensitivity identity at row {row}"
+            raise ValueError(msg)
+        result[key] = row
+    return result
+
+
+def audit_sensitivity_baselines(path: Path) -> SensitivityBaselineAudit:
+    """Compare original inputs and archived midpoints without inferring caches.
+
+    The fixed addresses apply only to the reviewed workbook. An unavailable
+    formula cache or Excel error has no numeric match outcome; the original
+    cell record remains available to the caller.
+    """
+    catalog = read_workbook_catalog(path, sheet_names=(_PRIMARY, _DSA, _DSA_VALUES))
+    if catalog.sha256 != WORKBOOK_SHA256:
+        msg = "Sensitivity baseline audit requires the reviewed workbook SHA-256"
+        raise ValueError(msg)
+    sheets = {
+        sheet.name: {cell.coordinate: cell for cell in sheet.cells}
+        for sheet in catalog.sheets
+    }
+    primary, dsa, archive = (sheets[name] for name in (_PRIMARY, _DSA, _DSA_VALUES))
+    primary_rows = _sensitivity_rows(primary, range(4, 33))
+    dsa_rows = _sensitivity_rows(dsa, _DSA_INPUT_ROWS)
+    archive_rows = _sensitivity_rows(archive, range(4, 34))
+    states = {key for key in dsa_rows if key[0] != "all"}
+    all_roles = {("all", role) for _, role in states}
+    if (
+        len(primary_rows) != _STATE_ROLE_ROWS
+        or len(all_roles) != _PERSONNEL_TYPES
+        or set(primary_rows) != states
+        or set(dsa_rows) != states | all_roles
+        or set(archive_rows) != states | all_roles
+    ):
+        msg = "Sensitivity baseline identities disagree"
+        raise ValueError(msg)
+
+    inputs: list[SensitivityInputComparison] = []
+    for jurisdiction, personnel in primary_rows:
+        key = (jurisdiction, personnel)
+        for parameter, primary_column, dsa_column in _MIDPOINT_INPUTS:
+            first = primary[f"{primary_column}{primary_rows[key]}"]
+            second = dsa[f"{dsa_column}{dsa_rows[key]}"]
+            first_value, second_value = (
+                _available_number(first),
+                _available_number(second),
+            )
+            matches = (
+                None
+                if first_value is None or second_value is None
+                else first_value == second_value
+            )
+            inputs.append(
+                SensitivityInputComparison(
+                    jurisdiction,
+                    personnel,
+                    parameter,
+                    first,
+                    second,
+                    matches,
+                ),
+            )
+
+    archived: list[SensitivityArchiveComparison] = []
+    if _label(archive["C1"]) != "base case" or _label(archive["D3"]) != "mp":
+        msg = "Archived base midpoint header disagrees"
+        raise ValueError(msg)
+    for scenario, heading_column, value_column, dsa_column in _ARCHIVE_MIDPOINTS:
+        if (
+            _label(archive[f"{heading_column}1"]) != scenario.casefold()
+            or _label(archive[f"{value_column}3"]) != "mp"
+        ):
+            msg = "Archived sensitivity midpoint header disagrees"
+            raise ValueError(msg)
+        for (jurisdiction, personnel), row in archive_rows.items():
+            baseline = archive[f"D{row}"]
+            value = archive[f"{value_column}{row}"]
+            dsa_row = dsa_rows[jurisdiction, personnel]
+            archived.append(
+                SensitivityArchiveComparison(
+                    jurisdiction,
+                    personnel,
+                    scenario,
+                    baseline,
+                    value,
+                    dsa[f"AV{dsa_row}"],
+                    dsa[f"{dsa_column}{dsa_row}"],
+                    _number(baseline) == _number(value),
+                ),
+            )
+    return SensitivityBaselineAudit(
+        catalog.sha256,
+        _PRIMARY,
+        _DSA,
+        _DSA_VALUES,
+        tuple(inputs),
+        tuple(archived),
+    )
 
 
 def _bound_rows(
@@ -382,11 +574,24 @@ def main() -> None:
     parser = ArgumentParser(description="Compare pinned workbook publication bounds.")
     parser.add_argument("workbook", type=Path)
     parser.add_argument(
+        "--audit-midpoints",
+        action="store_true",
+        help="Compare primary and archived sensitivity baselines by cell address.",
+    )
+    parser.add_argument(
         "--historical-workbook",
         type=Path,
         help="Replay the calculation using the original Excel workbook with caches.",
     )
     args = parser.parse_args()
+    if args.audit_midpoints:
+        if args.historical_workbook is not None:
+            parser.error(
+                "--audit-midpoints cannot be combined with --historical-workbook",
+            )
+        audit = audit_sensitivity_baselines(args.workbook)
+        sys.stdout.write(json.dumps(asdict(audit), indent=2, default=str) + "\n")
+        return
     if args.historical_workbook is not None:
         result = replay_publication_bounds(args.workbook, args.historical_workbook)
         sys.stdout.write(json.dumps(result, indent=2) + "\n")
