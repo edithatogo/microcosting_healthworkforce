@@ -80,6 +80,14 @@ result = review_fine_scopes(decisions, inventory, sources)
 The paths identify the repository's reviewed inputs; a separate application can
 provide its own validated inventory and source registry.
 
+The Queensland HPDO batch also uses `FineScopeInventory`, but its related
+source registry combines the award record in
+`conductor/reviews/workforce-qld-hpdo-sources.json` with the existing source
+records inside `examples/dapane/qld-hp3p1-release.json` and
+`examples/dapane/qld-hp3p2-release.json`. The four broad public screening cells
+remain excluded from default costing. See the source-coverage plan for the
+conditional disciplines, dated reference and distinct verification horizons.
+
 ## Queensland nursing vehicle costs
 
 For excess private-vehicle travel, use EB12 clause 22 to establish the

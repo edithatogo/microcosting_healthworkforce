@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "title": "Health Practitioners and Dental Officers (Queensland Health) Award – State 2015",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2026-09/health_practitioners_010926.pdf",
+      "edition": "1 September 2026 reprint",
+      "jurisdiction": "QLD",
+      "kind": "award reprint",
+      "holding": "referenced_only",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "published_on": "2026-09-11",
+      "effective_from": "2026-09-01",
+      "reason": "Schedule 2 lists eligible disciplines and additional duty conditions; actual appointments and classification remain unassessed."
+    }
+  ]
+}
