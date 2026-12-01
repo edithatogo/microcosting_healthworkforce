@@ -20,11 +20,8 @@ def extracted() -> TableExtraction:
 
 def test_publication_literals_are_display_text_and_labels() -> None:
     """Display strings never become accepted numeric intervals or pay rates."""
-    table = next(
-        t
-        for t in extracted().tables
-        if t.definition.table_id == "WS10-R01-display_other_below"
-    )
+    tables = {table.definition.table_id: table for table in extracted().tables}
+    table = tables["WS10-R01-display_other_below"]
     cells = {c.coordinate: c for c in table.cells}
     assert_that(table.definition.status == "archived_candidate")
     for row in range(35, 65):
@@ -32,6 +29,8 @@ def test_publication_literals_are_display_text_and_labels() -> None:
         assert_that(c.role == "presentation" and c.unit is None)
         assert_that(c.column_name == "flattened_hourly_bounds_display")
         assert_that(isinstance(c.source.value, str) and c.source.excel_type != "f")
+    wide = tables["WS10-R01-display_other_below_2"]
+    cells = {c.coordinate: c for c in wide.cells}
     for row in range(37, 42):
         assert_that(cells[f"AM{row}"].role == "identity")
         assert_that(cells[f"AM{row}"].column_name == "wide_display_personnel_type")

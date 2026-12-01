@@ -12,6 +12,9 @@ from microcosting_healthworkforce.workbook_tables import (
     extract_tables,
     index_table_rows,
 )
+from microcosting_healthworkforce.workbook_weight_mapping import (
+    weight_table_definitions,
+)
 from tests.checks import assert_that
 
 
@@ -21,7 +24,7 @@ def test_candidate_profile_reconciles_original_workbook() -> None:
     profile = load_candidate_profile()
     reconciled = profile.reconcile(catalog)
     extraction = reconciled.extraction
-    expected_sections = 267
+    expected_sections = 268
     expected_cells = 27929
     expected_regions = 94
     assert_that(len(extraction.tables) == expected_sections)
@@ -90,6 +93,53 @@ def test_candidate_profile_does_not_apply_to_other_source() -> None:
         load_candidate_profile().table_definitions("0" * 64)
 
 
+def test_candidate_layouts_separate_weights_and_publication_views() -> None:
+    """Keep weight checks and the two archived display layouts distinct."""
+    catalog = read_workbook_catalog(Path("data/Labour Model - v3, 20240328.xlsx"))
+    extraction = load_candidate_profile().reconcile(catalog).extraction
+    tables = {table.definition.table_id: table for table in extraction.tables}
+    weight_rows = index_table_rows(tables["WS04-R01-reordered"])
+    expected_states = 5
+    assert_that(len(weight_rows) == expected_states)
+    targeted = extract_tables(catalog, weight_table_definitions(catalog.sha256))
+    targeted_cells = {
+        cell.coordinate: cell.source
+        for table in targeted.tables
+        if table.definition.table_id in {"weight_reordered", "weight_fraction_sum"}
+        for cell in table.cells
+    }
+    candidate_cells = {
+        cell.coordinate: cell.source
+        for table_id in ("WS04-R01-reordered", "WS04-R01-fraction-sum")
+        for cell in tables[table_id].cells
+        if cell.source.row > 1
+    }
+    assert_that(candidate_cells == targeted_cells)
+    assert_that(candidate_cells["H7"].value == "=SUM(H2:H6)")
+
+    flat = index_table_rows(tables["WS10-R01-display_other_below"])
+    wide_table = tables["WS10-R01-display_other_below_2"]
+    wide = index_table_rows(wide_table)
+    expected_flat, expected_wide = 30, 5
+    assert_that(len(flat) == expected_flat and len(wide) == expected_wide)
+    headers = {cell.coordinate: cell.source.value for cell in wide_table.cells}
+    meanings = {column.column: column for column in wide_table.definition.columns}
+    for (personnel, axis), row in wide.items():
+        cells = {cell.coordinate: cell.source.value for cell in row.cells}
+        for column in ("AO", "AP", "AQ", "AR", "AS", "AT"):
+            jurisdiction = headers[f"{column}36"]
+            if not isinstance(jurisdiction, str):
+                msg = "Publication header must retain its literal jurisdiction"
+                raise TypeError(msg)
+            assert_that(
+                meanings[column].name == f"{jurisdiction.lower()}_archived_display",
+            )
+            assert_that(meanings[column].role == "presentation")
+            flat_row = flat[(personnel, jurisdiction, axis)]
+            flat_cells = {cell.coordinate: cell.source.value for cell in flat_row.cells}
+            assert_that(cells[f"{column}{row.row}"] == flat_cells[f"AK{flat_row.row}"])
+
+
 def test_candidate_identity_index_keeps_unresolved_sections_explicit() -> None:
     """Index only sections whose declared identities are complete literal labels."""
     catalog = read_workbook_catalog(Path("data/Labour Model - v3, 20240328.xlsx"))
@@ -113,17 +163,15 @@ def test_candidate_identity_index_keeps_unresolved_sections_explicit() -> None:
                 key = ("Lab technician", "VIC", "Leave Loading (%)\t\t")
                 assert_that(key in rows)
                 assert_that(rows[key].identity_cells[-1].source.value == key[-1])
-    expected_sections, expected_rows, expected_no_identity = 110, 2237, 147
+    expected_sections, expected_rows, expected_no_identity = 113, 2277, 147
     assert_that(indexed_sections == expected_sections)
     assert_that(indexed_rows == expected_rows)
     assert_that(no_identity == expected_no_identity)
     assert_that(
         unresolved
         == {
-            "WS04-R01-reordered",
             "WS10-R01-formatted_formula",
             "WS10-R01-jurisdiction_display",
-            "WS10-R01-display_other_below",
             "WS10-R01-display_formula",
             "WS10-R01-comparison-1",
             "WS10-R01-comparison-2",

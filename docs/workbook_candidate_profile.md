@@ -18,7 +18,7 @@ review = load_candidate_profile().reconcile(catalog)
 declared column meanings. `review.regions` binds each of the 94 physical regions
 to its candidate sections. Every section belongs to one region and every
 non-header cell has an explicit semantic role. The result accounts for all 20
-sheets, 267 sections and 27,929 populated cells. It records the empty percentage
+sheets, 268 sections and 27,929 populated cells. It records the empty percentage
 sheet and retains the unresolved historical values in `Labour - Prices (DSA)!AK39`
 and `PSA - Validation!A2` at their original coordinates.
 
@@ -59,10 +59,20 @@ alongside the index for its sheet and workbook identity.
 The index retains whitespace in literal labels, including the original tabs in
 some sensitivity labels. It rejects missing, blank or non-literal identities
 and detects duplicates after trimming and case-folding; it does not evaluate
-formulas to make keys. For this pinned workbook, 110 candidate sections (2,237
-rows) meet that rule. Ten identity-bearing sections need separate review, and
-147 sections declare no identity columns. These
-counts do not establish complete semantic or source-backed acceptance.
+formulas to make keys. For this pinned workbook, 113 candidate sections (2,277
+rows) meet that rule. Eight identity-bearing sections need separate review, and
+147 sections declare no identity columns. These counts do not establish complete
+semantic or source-backed acceptance.
+
+The five reordered Medicare enrolment rows and their fraction-sum formula are
+separate sections. The archived base-salary publication layout is also split
+into a 30-row flattened view and a five-row wide view, retaining its original
+headers and display text. The two views agree for all 30 role and jurisdiction
+or ALL combinations. These are historical displays, not accepted prices or
+intervals. Callers using earlier profiles should read the weight check from
+`WS04-R01-fraction-sum` and the wide identity labels from
+`WS10-R01-display_other_below_2`; those cells were previously grouped into
+their adjacent sections.
 
 ## Trace direct-reference identity labels
 
@@ -89,7 +99,7 @@ matching workbook fingerprints and section cells. The adapter rejects formula
 chains, expressions, missing or error targets, and conflicting cached values. It
 does not recalculate Excel or fill a missing cache. The original workbook has
 330 such rows and 990 identity references in these two sections. Together with
-the literal index above, 112 sections and 2,567 rows can be indexed; eight
+the literal index above, 115 sections and 2,607 rows can be indexed; six
 identity-bearing sections still require review.
 
 ## Read component records
