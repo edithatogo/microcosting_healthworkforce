@@ -2052,7 +2052,7 @@ contribution basis are verified.
 A source-distribution inspection also found that the generated archive includes
 source-review tests but omits their review metadata, example files and test
 helpers. The installed wheel can be exercised with separately supplied inputs;
-source-distribution test reproducibility remains a packaging gap for Phase 7.
+this source-review packaging gap is addressed in the following checkpoint.
 
 The source and portfolio checks passed 41 focused tests on Python 3.15.2;
 Ruff and focused strict type checking passed. Both synthetic requests were run
@@ -2061,3 +2061,14 @@ and returned the exact fraction 124392/5. Both archives contained the Apache
 license and no workbook. The wheel SHA-256 is
 `6273ecfebb340f79afbd02efdb489058bc8e7d580857d6ed717674bbcbe7bce4`;
 this is a bounded example, not final phase qualification.
+
+### Source distribution correction — 2 December 2026
+
+The source archive now includes the public source-review metadata, synthetic
+Dapane examples and Python test helpers required by the source-review subset.
+It excludes the original workbook. Seven focused source and portfolio checks
+passed from an extracted archive using Python 3.15.2; the imported package was
+verified to come from that extracted tree. The CI workflow now repeats this
+bounded archive check and runs the two synthetic requests with an installed
+wheel. The full workbook suite still requires the original workbook and its
+existing qualification; the source-review subset does not close Phase 7.

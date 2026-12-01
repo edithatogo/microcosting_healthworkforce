@@ -137,8 +137,11 @@ the full pre-merge run. `make ci` runs the full local suite through the locked
 environment. [Conductor verification workflow](https://github.com/edithatogo/microcosting_healthworkforce/blob/main/conductor/workflow.md#verification-and-release)
 
 CI uses the same runtime and lock, with pytest coverage, Ruff formatting and ALL
-lint rules, strict basedpyright, Bandit, a wheel build and an installed CLI help
-check outside the checkout. Loader tests use the pre-existing tracked workbook
+lint rules, strict basedpyright, Bandit, a wheel build and installed CLI checks
+outside the checkout. The source archive includes selected synthetic examples, source
+review metadata and test helpers; CI verifies its source-review subset after
+extraction. It excludes the original workbook, so workbook tests require a
+separately supplied copy. Loader tests use the pre-existing tracked workbook
 and require LibreOffice. Full workbook reconciliation is a separate local
 acceptance gate. CI does not upload workbooks, generated tables, figures or
 private run receipts.
