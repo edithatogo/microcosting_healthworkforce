@@ -1,0 +1,55 @@
+{
+  "release_id": "nsw-health-professional-hypothetical-20261130",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-01",
+  "jurisdiction": "NSW",
+  "employer": "Hypothetical NSW Health Service outside County of Yancowinna",
+  "classification": "Occupational Therapist Level 1 Year 1",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "nsw-health-professionals-2025-captured-20261201",
+        "title": "NSW Health Service Health Professionals (State) Award 2025",
+        "uri": "https://www.health.nsw.gov.au/careers/conditions/Awards/health-professional.pdf",
+        "edition": "Table 1, PDF page 15, 2026 annual salary column",
+        "jurisdiction": "NSW",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "3d53e404cc458cc513dfc0cf9bc5d1c0147072ca15aff09f6f095b01c3b5c16f",
+        "retrieved_at": "2026-12-01T17:16:08+10:00",
+        "published_on": null,
+        "effective_from": "2025-07-01",
+        "effective_to": null,
+        "verified_through": "2026-12-01",
+        "nominal_expiry": null,
+        "employers": [
+          "Hypothetical NSW Health Service outside County of Yancowinna"
+        ],
+        "classifications": [
+          "Occupational Therapist Level 1 Year 1"
+        ],
+        "supersedes": [],
+        "reason": "Synthetic scope assumes a covered NSW Health Service appointment, classification, location and relevant 30 November pay-period start. The one-day quote horizon is a fixture boundary, not evidence of service or actual eligibility."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "nsw-health-professional-l1y1-20261130",
+      "component": "base_salary",
+      "unit": "year",
+      "amount": "79419",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "nsw-health-professionals-2025-captured-20261201",
+      "source_sha256": "3d53e404cc458cc513dfc0cf9bc5d1c0147072ca15aff09f6f095b01c3b5c16f",
+      "citation": "Table 1, printed page 15: Health Professional Level 1 Year 1, first full pay period on or after 1 July 2026.",
+      "status": "accepted"
+    }
+  ]
+}

@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 39 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 41 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 24 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 351 targets have at least one reference to a specific salary or condition
+The 353 targets have at least one reference to a specific salary or condition
 case; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,7 +29,7 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 225 targets have
+not an accepted price. The other 223 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -211,6 +211,20 @@ variations and roster before using either price; the example does not establish
 an employee's pay or calculate allowances.
 [Award, Table 1](https://www.health.nsw.gov.au/careers/conditions/Awards/nurses.PDF#page=95)
 · [NSW Health bulletin](https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/IB2026_018.pdf#page=6)
+
+For two NSW Health Service classifications, the 2026 annual salary column
+lists AUD 79,419 for a Level 1 Year 1 health professional and AUD 67,612
+for a first-year Aboriginal Health Worker. Both columns apply from the first
+full pay period on or after 1 July 2026. The health-professional award lists
+occupational therapists among its classifications and excludes the County of
+Yancowinna. The Aboriginal health-worker award defines that role separately,
+points to the salary award, and allows eligible qualified workers to commence
+at Year 2. Its scope and applicable Broken Hill provisions require their own
+review; the hypothetical examples select appointments outside that county.
+These are narrow source references, not actual appointments or complete costs.
+[Health professionals award, Table 1](https://www.health.nsw.gov.au/careers/conditions/Awards/health-professional.pdf#page=15)
+· [Aboriginal health workers award](https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-nsw-health-ahw.pdf)
+· [Health professional salaries award, Table 1](https://www.health.nsw.gov.au/careers/conditions/Awards/health-professionals-salaries.pdf#page=5)
 
 For Victorian public nursing, Appendix 2 of the approved 2024–2028 agreement
 lists weekly salaries on and from 30 November 2026 of AUD 1,619.00 for RN

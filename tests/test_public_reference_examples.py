@@ -35,7 +35,7 @@ class ReferenceCase(NamedTuple):
     quote_id: str
     amount: int
     expected: Fraction
-    nominal_expiry: date
+    nominal_expiry: date | None
 
 
 _CASES = [
@@ -71,6 +71,28 @@ _CASES = [
             date(2027, 9, 2),
         ),
         id="wa-north",
+    ),
+    pytest.param(
+        ReferenceCase(
+            "nsw-health-professional-2026-reference.json",
+            date(2026, 11, 30),
+            "nsw-health-professional-l1y1-20261130",
+            79419,
+            Fraction(238257, 4),
+            None,
+        ),
+        id="nsw-health-professional",
+    ),
+    pytest.param(
+        ReferenceCase(
+            "nsw-aboriginal-health-worker-2026-reference.json",
+            date(2026, 11, 30),
+            "nsw-aboriginal-health-worker-y1-20261130",
+            67612,
+            Fraction(50709),
+            None,
+        ),
+        id="nsw-aboriginal-health-worker",
     ),
 ]
 
@@ -168,6 +190,19 @@ def test_wa_reference_quotes_do_not_cross_geographic_scopes() -> None:
         price_units(general, (_quantity(north.quotes[0].quote_id, when),))
     with pytest.raises(ValueError, match="No quote with the requested identity"):
         price_units(north, (_quantity(general.quotes[0].quote_id, when),))
+
+
+def test_nsw_health_worker_retains_distinct_scope_and_salary_sources() -> None:
+    """The salary table does not replace the separate classification award."""
+    release = UnitQuoteRelease.model_validate_json(
+        (_EXAMPLES / "nsw-aboriginal-health-worker-2026-reference.json").read_bytes(),
+    )
+    salary, scope = release.sources.records
+    assert_that(release.quotes[0].source_id == salary.source_id)
+    assert_that(salary.uri.endswith("health-professionals-salaries.pdf"))
+    assert_that(scope.uri.endswith("hsu-nsw-health-ahw.pdf"))
+    assert_that(scope.sha256 != salary.sha256)
+    assert_that(scope.kind == salary.kind == "synthetic")
 
 
 def _nsw_pharmacist() -> tuple[UnitQuoteRelease, QuoteQuantity]:

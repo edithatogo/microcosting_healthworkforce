@@ -131,6 +131,23 @@ quote excludes other costs. Confirm the actual employer, registration, grade,
 applicable instrument and payroll calendar before costing.
 [Award, clause 8 and Table 1](https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-pharmacists.pdf#page=5)
 
+Two further NSW examples use published annual base salaries for fictional
+Health Service appointments outside the County of Yancowinna: an
+[occupational therapist Level 1 Year 1](../examples/dapane/nsw-health-professional-2026-reference.json)
+at AUD 79,419 and an [Aboriginal Health Worker Year 1](../examples/dapane/nsw-aboriginal-health-worker-2026-reference.json)
+at AUD 67,612. Each assumes the relevant 2026 first-full-pay-period condition
+and uses a one-day valuation window. Three-quarters of an annual unit yields
+AUD 238257/4 and AUD 50,709 respectively; it does not establish a period of
+service or payroll proration. The health-professional award excludes the
+County of Yancowinna. The health-worker example's separate scope award and
+salary award are both recorded; its qualification and prior-service rules
+can affect entry and progression. The Dapane quote binds the salary source;
+retain the Workforce release for the separate scope-award citation. Neither
+example includes other employment costs or establishes a real appointment.
+[Health professionals award](https://www.health.nsw.gov.au/careers/conditions/Awards/health-professional.pdf#page=15)
+· [Aboriginal health workers award](https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-nsw-health-ahw.pdf)
+· [Salary award](https://www.health.nsw.gov.au/careers/conditions/Awards/health-professionals-salaries.pdf#page=5)
+
 Two additional hypothetical NSW releases use the same assumed 30 November
 pay-period start and 1 December knowledge date:
 
