@@ -32,6 +32,30 @@ The historical worksheet and `project_workbook_costs` cover Year 0 through
 Year 4. The default compatibility runner uses `project_costs` and includes
 Year 5. Each calculation keeps its existing indexation method.
 
+## Read component records
+
+The mapped `Components $ and %` worksheet can also be read by its original
+jurisdiction and personnel labels:
+
+```python
+from microcosting_healthworkforce.workbook_component_mapping import (
+    extract_component_records,
+)
+
+components = extract_component_records(catalog)
+row = components.records[("component_dollars", "NSW", "Lab technician")]
+```
+
+The read-only result binds the workbook fingerprint and retains the archived table
+definition, both identity cells and the twelve original component cells in each
+row. Separate keys distinguish annual amounts, fractions, and their formatted
+ALL summaries. Formatted ranges remain text; the adapter performs no arithmetic
+or rounding. It rejects padded or case-only duplicate identities, an incomplete
+row, an Excel error in a component or a value of the wrong source type. Original
+identity spelling is retained. The raw catalogue remains available for
+examining such cells. This is a mapping of the hash-pinned historical worksheet,
+not an accepted price or condition.
+
 ## Trace the inputs into a successor review
 
 Use the same catalogue and the directory containing the three original JSON
