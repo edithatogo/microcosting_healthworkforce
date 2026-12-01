@@ -582,6 +582,21 @@ broad cells with a conditional reference and 194 with a route or exclusion; ever
 broad default remains excluded. Eleven reviewed batches contain 42 scopes, 48
 links to 34 broad cells, 40 source IDs and 33 held fingerprints.
 
+### NSW public health sources — 2 December 2026
+
+The held [dental-officer award](https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-dental-officers.pdf),
+[HSU salary attachment](https://www.health.nsw.gov.au/careers/conditions/Documents/health-services-union-attachments/hsu-pay-rates-2026.pdf)
+and [paramedic award](https://lpab.nsw.gov.au/content/dam/dcj/ctsd/irc/documents/current-awards/008---nsw-ambulance-paramedics-state-award/20260805-008-AIRC-C10190.pdf)
+support three conditional [fine scopes](../../reviews/workforce-nsw-public-fine-scopes.json)
+for a dental officer, hospital assistant and paramedic. The paramedic award
+excludes employees located in the County of Yancowinna. The salary attachment
+and paramedic award use first-full-pay-period triggers; actual payroll dates,
+eligibility, appointment and pay point remain unverified. The screen now has
+385 of 576 broad cells with a conditional reference and 191 with a route or
+exclusion; all broad default costing remains excluded. Twelve reviewed batches
+contain 45 scopes, 51 links to 37 broad cells, 43 source IDs and 36 held
+fingerprints.
+
 ## Victorian scientist reconciliation — 6 November 2026
 
 The [source reconciliation](../../reviews/victorian-scientist-source-reconciliation-20261106.md)

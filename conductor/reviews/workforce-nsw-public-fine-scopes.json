@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "nsw-public-dental-officer-level1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW public hospital; individual appointment unconfirmed",
+      "occupation": "Dental Officer",
+      "classification": "Dental Officer Level 1",
+      "instrument_family": "Health Employees' Dental Officers (State) Award 2025",
+      "source_ids": [
+        "nsw-dental-officers-award-2025",
+        "nsw-hsu-pay-attachment-2026"
+      ]
+    },
+    {
+      "scope_id": "nsw-public-hospital-assistant-grade1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW public health employer; individual appointment unconfirmed",
+      "occupation": "Hospital Assistant",
+      "classification": "Hospital Assistant Grade 1",
+      "instrument_family": "Health Employees (State) Award",
+      "source_ids": [
+        "nsw-hsu-pay-attachment-2026"
+      ]
+    },
+    {
+      "scope_id": "nsw-ambulance-paramedic-level1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Ambulance; individual appointment and location unconfirmed",
+      "occupation": "Paramedic",
+      "classification": "Paramedic Level 1",
+      "instrument_family": "NSW Ambulance Paramedics (State) Award 2026",
+      "source_ids": [
+        "nsw-ambulance-paramedics-award-2026"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "nsw-public-dental-officer-level1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "dental",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-public-hospital-assistant-grade1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "operational_support",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-ambulance-paramedic-level1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    }
+  ]
+}
