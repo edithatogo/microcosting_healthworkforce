@@ -366,6 +366,36 @@ plus the annual-leave fraction; the two loading amounts differ in 13 of the
 25 archived rows. These proxies are historical comparisons, not a complete
 breakdown of the annual model or evidence of a real payroll entitlement.
 
+## Reconcile the annual calculation with archived proxies
+
+The annual bridge combines the existing amount comparison with the selected
+Year 0 midpoint output. It excludes the lower and upper salary alternatives
+from the component sum. The reviewed historical formula has two further terms:
+one midpoint salary and midpoint salary multiplied by leave weeks divided by
+52 and by the leave-loading rate. The original model divides the entire raw
+annual amount by productive time. This is a statement about the historical
+formula, not a decision that those terms should be used in a successor cost.
+
+```sh
+python -m microcosting_healthworkforce.workbook_annual_bridge \
+  --workbook '/private/path/Labour Model - v3, 20240328.xlsx' \
+  --base-case /private/path/base_case_results.csv \
+  --formulas /private/path/formulas.json \
+  --output /private/path/annual-bridge.json
+```
+
+The report retains the ten source cell addresses per row, exact rational
+amounts and SHA-256 fingerprints for the workbook, supplied output and
+reviewed formula edition. It rejects a changed formula edition, incomplete
+components, invalid or zero productive time and mismatches. A different formula
+requires its own review; no zero-to-one legacy fallback is applied here.
+
+With the retained workbook and original base-case output, the bridge reconciles
+all 25 state-role rows: two exactly and 23 within the existing relative and
+absolute tolerance of `1e-9`. Thirteen rows have a nonzero leave-loading
+interaction. The supplied output's fingerprint does not establish its origin
+or scientific acceptance; the original workbook, data and report remain private.
+
 ## Trace the inputs into a successor review
 
 Use the same catalogue and the directory containing the three original JSON

@@ -489,6 +489,30 @@ also passed from the extracted source archive without the workbook. An
 installed wheel outside the checkout reproduced the amount report and the
 unchanged share report byte for byte.
 
+### Annual formula and archive bridge — 2 December 2026
+
+The [annual bridge](../../../docs/workbook_candidate_profile.md#reconcile-the-annual-calculation-with-archived-proxies)
+joins the reviewed archived component values to the supplied Year 0 midpoint.
+It exposes two terms in the historical raw formula that are not present in the
+sum of the ten midpoint proxies: another salary-sized term and a salary, leave
+weeks and loading interaction. The full raw amount is divided by productive
+time. All 25 retained state-role rows reconcile: two exactly and 23 within the
+existing `1e-9` tolerance; the interaction is nonzero in 13 rows. The report
+retains each component address and fingerprints of the workbook, output and
+exact reviewed formula edition. It rejects changed formula bytes and unresolved
+or zero productive time rather than applying a fallback.
+
+This bridges historical arithmetic to source cells. It does not establish that
+the extra term is intended, that the workbook's values are applicable or that
+the successor should count salary or leave cover twice. The existing legacy
+formula is unchanged; source-backed costing and scientific review remain open.
+The original 25 midpoint formula cells also use the same relative formula
+pattern. Eleven affected bridge and existing component tests passed on Python
+3.15.2 after the shared comparison helpers were exposed. An offline-built
+wheel, installed outside the checkout, reproduced the private
+bridge report byte for byte. Its module matched the source, both the wheel and
+source archive included the licence, and neither carried workbooks or PDFs.
+
 ### Shared identity-row index — 1 December 2026
 
 The component adapter and other candidate sections now share one index for
