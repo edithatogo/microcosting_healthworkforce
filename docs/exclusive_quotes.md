@@ -65,8 +65,10 @@ With the hash-matching agreement PDF held privately, run from the checkout:
 The script verifies the held PDF and the fictional case-description fingerprint,
 rejects duplicate keys and floating JSON numbers, then creates a new receipt.
 The example assumes the appointment, roster,
-eligibility, complete history and absence of other payments. It does not verify
-that a case description matches real events or automatically allocate time.
+eligibility, complete history and absence of other payments. A matching PDF
+hash does not check individual values against the document. The case-description
+fingerprint does not establish that the allocations match that description or
+real events. The script does not automatically allocate time.
 Separate calls are not checked for duplicates. Real classifications, travel,
 guarantee and rate-boundary interactions, other allowances, tax and on-costs
 require their own evidence.

@@ -33,13 +33,13 @@ def scenario(tmp_path: Path) -> tuple[Path, Path]:
     agreement = tmp_path / "fictional.pdf"
     agreement.write_bytes(b"synthetic agreement bytes")
     digest = sha256(agreement.read_bytes()).hexdigest()
-    data = json.loads(reference.SCENARIO.read_text())
+    data = json.loads(reference.SCENARIO.read_text(encoding="utf-8"))
     data["release"]["sources"]["records"][0]["sha256"] = digest
     for quote in data["release"]["quotes"]:
         quote["source_sha256"] = digest
     data["rule"]["source_sha256"] = digest
     path = tmp_path / "scenario.json"
-    path.write_text(json.dumps(data))
+    path.write_text(json.dumps(data), encoding="utf-8")
     return path, agreement
 
 
@@ -60,7 +60,7 @@ def test_selected_allocations_replay_in_dapane(scenario: tuple[Path, Path]) -> N
     """The selected synthetic prices also reach the shared exact consumer."""
     pytest.importorskip("dapane", reason="Dapane is an optional installed consumer")
     result = reference.replay(*scenario)
-    data = json.loads(scenario[0].read_text())
+    data = json.loads(scenario[0].read_text(encoding="utf-8"))
     release = UnitQuoteRelease.model_validate_json(json.dumps(data["release"]))
     bindings = tuple(
         DapaneQuoteBinding(
@@ -100,9 +100,9 @@ def test_overlapping_recall_and_oncall_are_rejected(
 ) -> None:
     """Different quote identities cannot make one paid interval non-overlapping."""
     path, agreement = scenario
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(encoding="utf-8"))
     data["allocations"][1]["starts_at"] = "2026-11-30T20:00:00+08:00"
-    path.write_text(json.dumps(data))
+    path.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ValueError, match="overlap"):
         reference.replay(path, agreement)
 
@@ -114,9 +114,9 @@ def test_wrong_source_or_case_evidence_is_rejected(scenario: tuple[Path, Path]) 
     with pytest.raises(ValueError, match="Source bytes"):
         reference.replay(path, agreement)
     agreement.write_bytes(b"synthetic agreement bytes")
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(encoding="utf-8"))
     data["case_evidence"] += " changed"
-    path.write_text(json.dumps(data))
+    path.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ValueError, match="case evidence"):
         reference.replay(path, agreement)
 
@@ -124,13 +124,13 @@ def test_wrong_source_or_case_evidence_is_rejected(scenario: tuple[Path, Path]) 
 def test_inexact_or_duplicate_json_is_rejected(scenario: tuple[Path, Path]) -> None:
     """Do not silently round input numbers or accept duplicate keys."""
     path, agreement = scenario
-    original = path.read_text()
+    original = path.read_text(encoding="utf-8")
     data = json.loads(original)
     data["release"]["quotes"][1]["amount"] = 247.5
-    path.write_text(json.dumps(data))
+    path.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ValueError, match="floating"):
         reference.replay(path, agreement)
-    path.write_text('{"case_evidence":"duplicate",' + original[1:])
+    path.write_text('{"case_evidence":"duplicate",' + original[1:], encoding="utf-8")
     with pytest.raises(ValueError, match="Duplicate"):
         reference.replay(path, agreement)
 
@@ -142,11 +142,11 @@ def test_real_case_claims_are_rejected(
 ) -> None:
     """The example cannot label observed case evidence as synthetic output."""
     path, agreement = scenario
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(encoding="utf-8"))
     if changed == "source":
         data["release"]["sources"]["records"][0]["kind"] = "published"
     else:
         data["allocations"][0]["input_kind"] = "observed_case_evidence"
-    path.write_text(json.dumps(data))
+    path.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ValueError, match="only accepts synthetic"):
         reference.replay(path, agreement)
