@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 38 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 39 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 24 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 32 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 286 targets have at least one reference to a specific salary or condition
+The 287 targets have at least one reference to a specific salary or condition
 case; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -28,7 +28,7 @@ higher-education general-staff reference; 46 of those targets had no prior
 reference. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 290 targets have
+not an accepted price. The other 289 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -60,6 +60,18 @@ an actual pay calendar or an individual appointment. Current interim-pay
 authority and subsequent instruments remain to be qualified.
 [Agreement, Appendix 6](https://www.agd.sa.gov.au/industrial-relations/current-agreements/Nursing-midwifery-EA-2022.pdf#page=52)
 · [Approval and date context](public-nursing-source-chain-20261107.md#sources-and-material-distinctions)
+
+For NSW public pharmacy, the 2025 award's Table 1 lists Grade 1 Year 1 and
+Year 5 at AUD 1,668.95 and AUD 2,171.37 per week in the 2026 column. The
+column applies from the first full pay period on or after 1 July 2026. The
+award covers specified NSW Health Service classifications and excludes the
+County of Yancowinna. The Commission register records the award made on
+14 October 2025, effective from 1 July 2025 and published on 21 January 2026.
+The award says it remains in force for two years from 1 July 2025; subsequent
+variations, the actual employer, registration, classification and pay calendar
+still require review. The amounts are salary references, not complete costs.
+[Award, clause 8 and Table 1](https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-pharmacists.pdf#page=5)
+· [Commission register, code 723](https://irc.nsw.gov.au/industrial-instruments/awards/IRC_procedures_legislation_awards_index_H.html)
 
 The reviewed NT Health P2 diagnostic radiographer example uses the
 employer's October 2026 position description and a declared full-time

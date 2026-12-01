@@ -1,0 +1,55 @@
+{
+  "release_id": "nsw-pharmacist-grade1-hypothetical-20261130",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-01",
+  "jurisdiction": "NSW",
+  "employer": "Hypothetical NSW Health Service outside County of Yancowinna",
+  "classification": "Registered Pharmacist Grade 1 Year 1",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "nsw-pharmacists-2025-captured-20261201",
+        "title": "Health Employees' Pharmacists (State) Award 2025",
+        "uri": "https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-pharmacists.pdf",
+        "edition": "Table 1, PDF page 5, 2026 weekly salary column",
+        "jurisdiction": "NSW",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "a70730aa2a9e25c5bae7894a7664c549415fd7f71e3cd6e9dc61aa050f9e8df7",
+        "retrieved_at": "2026-12-01T06:42:55Z",
+        "published_on": null,
+        "effective_from": "2025-07-01",
+        "effective_to": null,
+        "verified_through": "2026-12-01",
+        "nominal_expiry": null,
+        "employers": [
+          "Hypothetical NSW Health Service outside County of Yancowinna"
+        ],
+        "classifications": [
+          "Registered Pharmacist Grade 1 Year 1"
+        ],
+        "supersedes": [],
+        "reason": "Synthetic scope assumes the employer, location, registration, grade and pay-period start. The one-day quote horizon is a fixture boundary. A real appointment and its applicable conditions remain unverified."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "nsw-pharmacist-g1y1-weekly-20261130",
+      "component": "base_salary",
+      "unit": "week",
+      "amount": "1668.95",
+      "starts_on": "2026-11-30",
+      "ends_on": "2026-12-01",
+      "known_from": "2026-12-01",
+      "source_id": "nsw-pharmacists-2025-captured-20261201",
+      "source_sha256": "a70730aa2a9e25c5bae7894a7664c549415fd7f71e3cd6e9dc61aa050f9e8df7",
+      "citation": "Table 1, printed page 5: Pharmacist Grade 1 Year 1, first full pay period on or after 1 July 2026.",
+      "status": "accepted"
+    }
+  ]
+}

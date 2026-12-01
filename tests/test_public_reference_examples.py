@@ -168,3 +168,67 @@ def test_wa_reference_quotes_do_not_cross_geographic_scopes() -> None:
         price_units(general, (_quantity(north.quotes[0].quote_id, when),))
     with pytest.raises(ValueError, match="No quote with the requested identity"):
         price_units(north, (_quantity(general.quotes[0].quote_id, when),))
+
+
+def _nsw_pharmacist() -> tuple[UnitQuoteRelease, QuoteQuantity]:
+    release = UnitQuoteRelease.model_validate_json(
+        (_EXAMPLES / "nsw-pharmacist-grade1-2026-reference.json").read_bytes(),
+    )
+    quantity = QuoteQuantity(
+        quantity_id="synthetic-three-quarter-week-unit",
+        quote_id="nsw-pharmacist-g1y1-weekly-20261130",
+        unit="week",
+        quantity=Decimal("0.75"),
+        valued_on=date(2026, 11, 30),
+        quantity_kind="analyst_assumption",
+        basis="Synthetic valuation quantity, not an elapsed payroll period",
+    )
+    return release, quantity
+
+
+def test_nsw_pharmacist_weekly_reference_is_narrow_and_exact() -> None:
+    """The weekly rate is not an hourly rate or a real appointment."""
+    release, quantity = _nsw_pharmacist()
+    (quote,) = release.quotes
+    assert_that(release.sources.records[0].kind == "synthetic")
+    assert_that("outside County of Yancowinna" in release.employer)
+    assert_that(quote.unit == "week" and quote.amount == Decimal("1668.95"))
+    assert_that(price_units(release, (quantity,)).total == Fraction(100137, 80))
+    with pytest.raises(ValueError, match="outside"):
+        price_units(
+            release,
+            (quantity.model_copy(update={"valued_on": date(2026, 12, 1)}),),
+        )
+
+
+def test_nsw_pharmacist_weekly_reference_replays_in_dapane() -> None:
+    """The exact selected quantity retains synthetic provenance in Dapane."""
+    pytest.importorskip("dapane", reason="Dapane is an optional installed consumer")
+    release, quantity = _nsw_pharmacist()
+    binding = DapaneQuoteBinding(
+        provider_quote_id=quantity.quote_id,
+        quote_id=quantity.quote_id,
+        target="hypothetical-pharmacist",
+        unit="week",
+        per_quantity="1",
+        components=("base_salary",),
+        component_basis="Published weekly base amount only",
+        price_year=2026,
+    )
+    artifact = export_dapane_quotes(release, (binding,))
+    source = cast(
+        "JsonObject",
+        cast("list[JsonObject]", artifact["quotes"])[0]["source"],
+    )
+    assert_that(
+        source["evidence"] == "synthetic" and source["validation"] == "unvalidated",
+    )
+    report = evaluate_dapane(
+        json.dumps(artifact, allow_nan=False),
+        (quantity,),
+        expected_sha256=str(artifact["artifact_sha256"]),
+        run_id="hypothetical-pharmacist",
+        knowledge_cutoff=_KNOWN_ON,
+    )
+    totals = cast("JsonObject", report["totals"])
+    assert_that(totals["exact"] == {"numerator": "100137", "denominator": "80"})

@@ -121,6 +121,16 @@ example proves actual coverage, location, classification or payroll timing, and
 neither includes allowances, superannuation or other employment costs.
 [Agreement](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf)
 
+The [NSW public pharmacist example](../examples/dapane/nsw-pharmacist-grade1-2026-reference.json)
+selects the award's Grade 1 Year 1 weekly amount of AUD 1,668.95 for a
+fictional NSW Health Service appointment outside the County of Yancowinna.
+Its one-day valuation window assumes the 2026 first-full-pay-period condition
+has been met. Three-quarters of a weekly valuation unit gives exactly AUD
+100137/80; it is not an assertion about a real payroll period or service. The
+quote excludes other costs. Confirm the actual employer, registration, grade,
+applicable instrument and payroll calendar before costing.
+[Award, clause 8 and Table 1](https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-pharmacists.pdf#page=5)
+
 Two additional hypothetical NSW releases use the same assumed 30 November
 pay-period start and 1 December knowledge date:
 
