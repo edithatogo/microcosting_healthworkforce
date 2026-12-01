@@ -21,7 +21,7 @@ from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from tests.checks import assert_that
 from tests.test_source_registry import source
 
-_BASELINE_COUNTS = (21, 27, 13, 19, 12)
+_BASELINE_COUNTS = (27, 33, 19, 30, 23)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -160,6 +160,18 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
         "sa-aboriginal": (
             inventory("workforce-sa-aboriginal-fine-scopes.json"),
             sources("workforce-sa-aboriginal-sources.json"),
+        ),
+        "act-health": (
+            inventory("workforce-act-role-fine-scopes.json"),
+            sources("workforce-act-role-sources.json"),
+        ),
+        "tas-health": (
+            inventory("workforce-tas-role-fine-scopes.json"),
+            sources("workforce-tas-role-sources.json"),
+        ),
+        "anu-psychology": (
+            inventory("workforce-anu-psychology-fine-scopes.json"),
+            sources("workforce-anu-psychology-sources.json"),
         ),
     }
     decisions = load_scope_review(

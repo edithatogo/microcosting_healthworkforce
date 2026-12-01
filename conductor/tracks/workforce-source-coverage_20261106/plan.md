@@ -497,6 +497,29 @@ share the same two source identities. The screen now has 367 cells with a
 conditional reference and 209 without one; all 576 remain excluded from
 default costing. These links do not exhaust either broad cell.
 
+### ANU clinical psychologist source case — 2 December 2026
+
+The [ANU advertisement](https://jobs.anu.edu.au/jobs/ehealth-clinical-psychologist-canberra-act-act-australia)
+identifies a fixed-term, 0.2 FTE eHealth clinical psychologist position at
+ANUO8 (Specialist). The [agreement](https://services.anu.edu.au/files/2024-03/ANU%20Enterprise%20Agreement%202023-2026%20Approved.pdf)
+Schedule 3.1 lists the advertised AUD 124,392 and 133,017 full-time-equivalent
+endpoints at steps 1 and 2 in its 18 June 2026 column. Clause 22.3 specifies a
+first-full-pay-period boundary. The actual appointment, pay point, applicable
+instrument, payroll period and any later changes require verification. The
+advertised 17.5% superannuation and the retained agreement's 17% clause 25.1
+are distinct evidence; do not silently select either for an individual.
+
+The [held source records](../../reviews/workforce-anu-psychology-sources.json)
+and [conditional scope](../../reviews/workforce-anu-psychology-fine-scopes.json)
+add a specific reference for ACT allied health in research/academic employment.
+The screen now has 368 of 576 targets with a conditional reference and 208
+without; all remain excluded from default costing. A synthetic step-one annual
+quantity example remains salary-only and does not establish an appointment.
+A nine-batch cross-review incorporates this scope and the previously recorded
+ACT and Tasmanian cases: 27 declared scopes, 33 links to 19 broad cells, 30
+source IDs and 23 distinct held fingerprints. These are review artefacts,
+not a census or accepted worker rates.
+
 ## Victorian scientist reconciliation — 6 November 2026
 
 The [source reconciliation](../../reviews/victorian-scientist-source-reconciliation-20261106.md)

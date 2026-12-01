@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "anu-enterprise-agreement-2023-2026",
+      "title": "The Australian National University Enterprise Agreement 2023-2026",
+      "uri": "https://services.anu.edu.au/files/2024-03/ANU%20Enterprise%20Agreement%202023-2026%20Approved.pdf",
+      "edition": "ANU approved agreement copy; captured 2 December 2026 AEST",
+      "jurisdiction": "ACT",
+      "kind": "approved agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "8a9ac3c1e45ea4b49b0d3aa20e833ecb2151fdf935dc53f5dff05bb1f916416d",
+      "retrieved_at": "2026-12-01T14:12:27Z",
+      "nominal_expiry": "2026-06-30",
+      "reason": "Confirm operation, any variation, appointment, classification, pay-period start and individual terms; nominal expiry alone does not establish cessation."
+    },
+    {
+      "source_id": "anu-professional-salary-20260618",
+      "title": "ANU Schedule 3 Professional staff salaries",
+      "uri": "https://services.anu.edu.au/human-resources/enterprise-agreement/schedule-3-professional-staff-salaries",
+      "edition": "Employer web schedule captured 2 December 2026 AEST",
+      "jurisdiction": "ACT",
+      "kind": "employer salary schedule",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "e8bfcdc91fc6b39e28c6187813bcaf53a9cf018ec4bc3f069b345b22b5961689",
+      "retrieved_at": "2026-12-01T14:12:27Z",
+      "reason": "The listed salary schedule does not establish appointment, selected step, payroll boundary, or a later instrument."
+    },
+    {
+      "source_id": "anu-ehealth-psychologist-564023",
+      "title": "ANU eHealth Clinical Psychologist position 564023",
+      "uri": "https://jobs.anu.edu.au/jobs/ehealth-clinical-psychologist-canberra-act-act-australia",
+      "edition": "Employer advertisement captured 2 December 2026 AEST",
+      "jurisdiction": "ACT",
+      "kind": "employer advertisement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "d8244e241632ed569b1fe5049948440671301ad7ca02b37499d16fc9225784ca",
+      "retrieved_at": "2026-12-01T14:12:27Z",
+      "reason": "Advertisement does not establish an appointment or its pay point; advertised superannuation and the agreement clause differ and their relationship is unverified."
+    }
+  ]
+}

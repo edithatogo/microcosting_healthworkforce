@@ -1,0 +1,52 @@
+{
+  "release_id": "anu-psychology-step1-hypothetical-20261202",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-02",
+  "jurisdiction": "ACT",
+  "employer": "Hypothetical ANU clinical psychologist employer",
+  "classification": "Hypothetical ANUO8 Specialist step 1",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "anu-agreement-synthetic-psychology-step1",
+        "title": "The Australian National University Enterprise Agreement 2023-2026",
+        "uri": "https://services.anu.edu.au/files/2024-03/ANU%20Enterprise%20Agreement%202023-2026%20Approved.pdf",
+        "edition": "Schedule 3.1 ANUO8 step 1, 18 June 2026 column, and clause 22.3",
+        "jurisdiction": "ACT",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "8a9ac3c1e45ea4b49b0d3aa20e833ecb2151fdf935dc53f5dff05bb1f916416d",
+        "retrieved_at": "2026-12-01T14:12:27Z",
+        "effective_from": "2026-12-01",
+        "verified_through": "2026-12-03",
+        "nominal_expiry": "2026-06-30",
+        "employers": [
+          "Hypothetical ANU clinical psychologist employer"
+        ],
+        "classifications": [
+          "Hypothetical ANUO8 Specialist step 1"
+        ],
+        "reason": "Synthetic scope assumes the agreement applies, the 18 June column is operative after a first full pay period, and step 1 is selected. The two-day horizon is a fixture boundary; no real appointment or entitlement is established."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "anu-anuo8-step1-2026-annual",
+      "component": "base_salary",
+      "unit": "annum",
+      "amount": "124392",
+      "starts_on": "2026-12-01",
+      "ends_on": "2026-12-03",
+      "known_from": "2026-12-01",
+      "source_id": "anu-agreement-synthetic-psychology-step1",
+      "source_sha256": "8a9ac3c1e45ea4b49b0d3aa20e833ecb2151fdf935dc53f5dff05bb1f916416d",
+      "citation": "Schedule 3.1, ANUO8 step 1, 18 June 2026 column; clause 22.3 first full pay period.",
+      "status": "accepted"
+    }
+  ]
+}

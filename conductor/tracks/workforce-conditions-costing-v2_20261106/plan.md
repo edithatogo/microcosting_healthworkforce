@@ -2030,3 +2030,34 @@ passed 15 tests on Python 3.15.2, including missing-cache and Excel-error cases.
 An installed wheel reproduced the address-level audit outside the checkout.
 This does not establish historical copy operations, source applicability or
 scientific acceptance.
+
+### ANU salary and pay-period reference — 2 December 2026
+
+The held ANU agreement Schedule 3.1 lists AUD 124,392 per full-time-equivalent
+annum for ANUO8 step 1 in the 18 June 2026 column. The linked psychologist
+advertisement specifies 0.2 FTE and a two-step range; no employee, individual
+step or actual employment duration is established. The synthetic
+[unit-quote release](../../../examples/dapane/anu-psychology-synthetic-reference.json),
+[snapshot request](../../../examples/dapane/anu-psychology-synthetic-request.json)
+and [dated-event request](../../../examples/dapane/anu-psychology-synthetic-events.json)
+price an explicit assumed 0.2 annual unit at AUD 24,878.40. The event request
+uses two explicitly allocated quantities. Neither example calculates a roster,
+actual salary, cash payment or superannuation. The quote's
+two-day validity is a fixture boundary, not a legal expiry. Clause 22.3's
+first-full-pay-period rule is tested using supplied fictional calendars; the
+real employer's period remains unknown. The advertised 17.5% superannuation
+and the retained agreement's 17% remain separate until applicable terms and
+contribution basis are verified.
+
+A source-distribution inspection also found that the generated archive includes
+source-review tests but omits their review metadata, example files and test
+helpers. The installed wheel can be exercised with separately supplied inputs;
+source-distribution test reproducibility remains a packaging gap for Phase 7.
+
+The source and portfolio checks passed 41 focused tests on Python 3.15.2;
+Ruff and focused strict type checking passed. Both synthetic requests were run
+through an isolated installed wheel with copied inputs outside the checkout
+and returned the exact fraction 124392/5. Both archives contained the Apache
+license and no workbook. The wheel SHA-256 is
+`6273ecfebb340f79afbd02efdb489058bc8e7d580857d6ed717674bbcbe7bce4`;
+this is a bounded example, not final phase qualification.

@@ -1,0 +1,23 @@
+{
+  "mode": "events",
+  "quantities": [
+    {
+      "quantity_id": "fictional-part-a",
+      "quote_id": "anu-anuo8-step1-2026-annual",
+      "unit": "annum",
+      "quantity": "0.08",
+      "valued_on": "2026-12-01",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Hypothetical allocated annual unit; no period, employee or roster is inferred."
+    },
+    {
+      "quantity_id": "fictional-part-b",
+      "quote_id": "anu-anuo8-step1-2026-annual",
+      "unit": "annum",
+      "quantity": "0.12",
+      "valued_on": "2026-12-02",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Hypothetical allocated annual unit; no period, employee or roster is inferred."
+    }
+  ]
+}

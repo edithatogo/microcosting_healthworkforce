@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "act-anu-ehealth-clinical-psychologist-anuo8",
+      "jurisdiction": "ACT",
+      "industrial_system": "Commonwealth national workplace relations system",
+      "employer_class": "University employment; individual appointment not established",
+      "employer": "Australian National University",
+      "occupation": "Clinical psychologist",
+      "classification": "ANU Officer 8 (Specialist)",
+      "employment_type": "Fixed-term part-time role advertised at 0.2 FTE",
+      "instrument_family": "The Australian National University Enterprise Agreement 2023-2026; operation to be confirmed",
+      "source_ids": [
+        "anu-enterprise-agreement-2023-2026",
+        "anu-professional-salary-20260618",
+        "anu-ehealth-psychologist-564023"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "act-anu-ehealth-clinical-psychologist-anuo8",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "allied_health",
+        "sector": "research_academic"
+      }
+    }
+  ]
+}
