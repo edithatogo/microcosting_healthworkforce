@@ -12,7 +12,7 @@ from microcosting_healthworkforce.source_registry import SourceRegistry
 from tests.checks import assert_that
 
 
-def test_tas_register_links_two_roles_without_assuming_a_worker_or_pay_point() -> None:
+def test_tas_register_links_roles_without_assuming_a_worker_or_pay_point() -> None:
     """The shared source and several employment options do not multiply prices."""
     reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
     inventory = FineScopeInventory.model_validate_json(
@@ -27,18 +27,56 @@ def test_tas_register_links_two_roles_without_assuming_a_worker_or_pay_point() -
     )
     report = review_fine_scopes(decisions, inventory, sources)
     roles = {
-        "tas-doh-ahp-pharmacist-level1-2": ("Pharmacist", "pharmacy"),
+        "tas-doh-ahp-pharmacist-level1-2": (
+            "Pharmacist",
+            "pharmacy",
+            "Allied Health Professional Level 1-2",
+            "tas-doh-ahp-recruitment-2026-2028",
+        ),
         "tas-doh-ahp-medical-scientist-level1-2": (
             "Medical Scientist",
             "health_science_pathology",
+            "Allied Health Professional Level 1-2",
+            "tas-doh-ahp-recruitment-2026-2028",
+        ),
+        "tas-doh-oral-health-therapist": (
+            "Dental or Oral Health Therapist",
+            "dental",
+            "Allied Health Professional Level 1-2",
+            "tas-doh-oral-health-register-2026",
+        ),
+        "tas-doh-dental-assistant": (
+            "Dental Assistant",
+            "technical_assistant",
+            "General Stream Band 3",
+            "tas-doh-dental-assistant-register-2026",
+        ),
+        "tas-doh-administrative-assistant": (
+            "Administrative Assistant",
+            "administrative_managerial",
+            "General Stream Band 2",
+            "tas-doh-administrative-assistant-2026",
+        ),
+        "tas-doh-tasequip-maintenance": (
+            "Asset Officer Maintenance",
+            "operational_support",
+            "Operational Health Officer Level 2",
+            "tas-doh-tasequip-maintenance-2026",
+        ),
+        "tas-doh-intensive-care-paramedic": (
+            "Intensive Care Paramedic",
+            "ambulance_paramedic",
+            "Intensive Care Paramedic",
+            "tas-doh-ic-paramedic-register-2026",
         ),
     }
     assert_that({item.scope_id for item in inventory.targets} == set(roles))
     for item in inventory.targets:
-        occupation, family = roles[item.scope_id]
+        occupation, family, classification, source_id = roles[item.scope_id]
         broad = GapTarget("TAS", family, "public")
         assert_that(item.occupation == occupation)
-        assert_that(item.classification == "Allied Health Professional Level 1-2")
+        assert_that(item.classification == classification)
+        assert_that(source_id in item.source_ids)
         assert_that(
             any(
                 link.scope_id == item.scope_id and link.broad == broad
@@ -56,6 +94,13 @@ def test_tas_register_links_two_roles_without_assuming_a_worker_or_pay_point() -
                 "effective_to",
             }.issubset(report.missing_dimensions[item.scope_id]),
         )
+    oral = next(
+        item
+        for item in inventory.targets
+        if item.scope_id == "tas-doh-oral-health-therapist"
+    )
+    assert_that(oral.instrument_family is None)
+    assert_that(oral.source_ids == ("tas-doh-oral-health-register-2026",))
     assert_that(
         all(
             record.holding == "held" and record.applicability == "unresolved"

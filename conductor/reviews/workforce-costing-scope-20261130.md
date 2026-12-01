@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 64 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 69 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 25 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 377 targets have at least one specific salary, condition or source-scope
+The 382 targets have at least one specific salary, condition or source-scope
 reference; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,7 +29,7 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 199 targets have
+not an accepted price. The other 194 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -47,6 +47,20 @@ Health Service salary page](https://www.wacountry.health.wa.gov.au/Our-workforce
 lists a distinct allied-health classification stream; its [career page](https://www.wacountry.health.wa.gov.au/Our-workforce/Work-with-us/Allied-health-and-health-science-careers)
 identifies physiotherapy among its roles. These references do not establish an
 individual appointment or a universal rate. [SA agreement and undertaking](https://www.sahealth.sa.gov.au/wps/wcm/connect/7bf26112-eada-4777-a5b1-cdde7a344c41/Allied%2BHealth%2BProfessionals%2C%2BAssistants%2Band%2BPsychologists%2BEnterprise%2BAgreement%2B2025.pdf?MOD=AJPERES)
+
+Five Tasmanian Department of Health recruitment pages identify narrow role
+references: an [oral-health therapist](https://careers.jobs.tas.gov.au/jobs/oral-health-therapist-dental-therapist-employment-register-north-tas-australia-north-west-south-statewide),
+[dental assistant](https://careers.jobs.tas.gov.au/jobs/dental-assistant-employment-register-north-tas-australia-north-west-south-statewide),
+[administrative assistant](https://careers.jobs.tas.gov.au/jobs/administrative-assistant-502206-north-west-tas-australia),
+[asset maintenance officer](https://careers.jobs.tas.gov.au/jobs/tasequip-asset-officer-maintenance-511458-north-west-tas-australia)
+and [intensive-care paramedic](https://careers.jobs.tas.gov.au/jobs/intensive-care-paramedic-fixed-term-and-casual-employment-register-statewide-tas-australia-south-north-north-west).
+The advertised classifications and employment options are source references,
+not individual appointments or accepted rates. Confirm the governing instrument,
+classification, pay point, actual payroll period and any later variation before
+pricing. The oral-health advertisement calls its agreement "No. 2 of 2025";
+that wording has not been reconciled with the separately held 2025 agreement.
+The latter's wage-effective dates and payroll-period rules remain distinct from
+an advertisement's range or closing date.
 
 The [NT Health allied-health recruitment register](https://jobs.nt.gov.au/Home/JobDetails?rtfId=360251)
 names pharmacists and dental or oral-health therapists among the professions

@@ -26,6 +26,65 @@
         "tas-allied-health-agreement-2025",
         "tas-doh-ahp-recruitment-2026-2028"
       ]
+    },
+    {
+      "scope_id": "tas-doh-oral-health-therapist",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian state public sector",
+      "employer_class": "Tasmanian Department of Health; individual appointment to be confirmed",
+      "occupation": "Dental or Oral Health Therapist",
+      "classification": "Allied Health Professional Level 1-2",
+      "source_ids": [
+        "tas-doh-oral-health-register-2026"
+      ]
+    },
+    {
+      "scope_id": "tas-doh-dental-assistant",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian state public sector",
+      "employer_class": "Tasmanian Department of Health; individual appointment to be confirmed",
+      "occupation": "Dental Assistant",
+      "classification": "General Stream Band 3",
+      "instrument_family": "Health and Human Services (Tasmanian State Service) Award",
+      "source_ids": [
+        "tas-doh-dental-assistant-register-2026"
+      ]
+    },
+    {
+      "scope_id": "tas-doh-administrative-assistant",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian state public sector",
+      "employer_class": "Tasmanian Department of Health; individual appointment to be confirmed",
+      "occupation": "Administrative Assistant",
+      "classification": "General Stream Band 2",
+      "instrument_family": "Health and Human Services (Tasmanian State Service) Award",
+      "source_ids": [
+        "tas-doh-administrative-assistant-2026"
+      ]
+    },
+    {
+      "scope_id": "tas-doh-tasequip-maintenance",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian state public sector",
+      "employer_class": "Tasmanian Department of Health; individual appointment to be confirmed",
+      "occupation": "Asset Officer Maintenance",
+      "classification": "Operational Health Officer Level 2",
+      "instrument_family": "Health and Human Services (Tasmanian State Service) Award",
+      "source_ids": [
+        "tas-doh-tasequip-maintenance-2026"
+      ]
+    },
+    {
+      "scope_id": "tas-doh-intensive-care-paramedic",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian state public sector",
+      "employer_class": "Tasmanian Department of Health; individual appointment to be confirmed",
+      "occupation": "Intensive Care Paramedic",
+      "classification": "Intensive Care Paramedic",
+      "instrument_family": "Ambulance Tasmania Award",
+      "source_ids": [
+        "tas-doh-ic-paramedic-register-2026"
+      ]
     }
   ],
   "links": [
@@ -42,6 +101,46 @@
       "broad": {
         "jurisdiction": "TAS",
         "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "tas-doh-oral-health-therapist",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "dental",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "tas-doh-dental-assistant",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "tas-doh-administrative-assistant",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "administrative_managerial",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "tas-doh-tasequip-maintenance",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "operational_support",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "tas-doh-intensive-care-paramedic",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "ambulance_paramedic",
         "sector": "public"
       }
     }
