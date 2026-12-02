@@ -99,6 +99,46 @@ microcosting-healthworkforce-units \
   --output /tmp/vic-pharmacist-events.json
 ```
 
+### WCHN ASO5 annual salary comparison
+
+The ASO5 example uses one release and comparison template with four pairs of
+published annual rates. Each run selects one increment and retains both the
+selected agreement rate and the lower award rate. Its synthetic Adelaide
+fortnight starts on 6 July 2026 for both sources. The release values one annual
+rate unit on 30 November 2026 under the held editions.
+[Agreement, Schedule 1.1](https://www.agd.sa.gov.au/industrial-relations/current-agreements/South-Australian-Public-Sector-Enterprise-Agreement_-Salaried-2026-1.pdf#page=72) ·
+[Interim Award, Schedule 4](https://www.saet.sa.gov.au/app/uploads/2026/10/427p.pdf#page=77)
+
+| ASO5 increment | Agreement (AUD/year) | Award (AUD/year) | Difference (AUD/year) |
+| --- | ---: | ---: | ---: |
+| 1 | 92,122 | 86,081 | 6,041 |
+| 2 | 95,410 | 88,598 | 6,812 |
+| 3 | 98,937 | 91,298 | 7,639 |
+| 4 | 102,456 | 93,997 | 8,459 |
+
+Choose `step` from 1 to 4. The assignment, increment and payroll boundaries
+are scenario assumptions. An individual costing needs the actual appointment,
+increment, payroll boundary, hours and evidence for any later changes.
+[Example inputs](../examples/dapane/sa-wchn-aso5-synthetic.json) ·
+[Pay-period convention](pay_period_effective.md)
+
+```sh
+sample=examples/dapane/sa-wchn-aso5-synthetic.json
+step=1
+run=$(mktemp -d)
+jq --argjson step "$step" '
+  (.increments[] | select(.step == $step)) as $rates
+  | .release
+  | .release_id += "-step\($step)"
+  | .quotes |= map(.amount = $rates[.component]
+                   | .citation += ", adult increment \($step)")
+' "$sample" > "$run/release.json"
+jq '.request' "$sample" > "$run/request.json"
+microcosting-healthworkforce-units \
+  --release "$run/release.json" --request "$run/request.json" \
+  --output "$run/result.json"
+```
+
 ### Royal Perth transport example
 
 The fictional covered Level 7 first-year Transport Officer uses the clause

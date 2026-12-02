@@ -31,7 +31,7 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_BASELINE_COUNTS = (153, 165, 137, 152, 144)
+_BASELINE_COUNTS = (153, 165, 137, 153, 145)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -225,7 +225,7 @@ def test_source_follow_up_preserves_scope_and_historical_identity(
     workbook = rows.validate_python(document["workbook_references"])
     assert_that(
         (len(broad), len(fine), len(sources), len(historical), len(workbook))
-        == (576, 153, 152, 69, 25),
+        == (576, 153, 153, 69, 25),
     )
     assert_that(
         len({str(item["source_id"]) for item in sources}) == len(sources),

@@ -15,7 +15,7 @@
       "retrieved_at": "2026-12-01T11:11:27Z",
       "effective_from": "2026-03-04",
       "nominal_expiry": "2027-07-01",
-      "reason": "The ASO5 salary schedule has a first-full-pay-period trigger; appointment, pay point, award floor and any later variation remain to be checked."
+      "reason": "The ASO5 salary schedule has a first-full-pay-period trigger. The attached Schedule 4 award edition supports a same-step comparison. Appointment, pay point, actual payroll boundary and later changes still require evidence."
     },
     {
       "source_id": "sa-wchn-job-949158",
@@ -45,6 +45,20 @@
       "sha256": "829cfed93598a8179923db87fca138c891753a1db5a18fb428bf1ae107ef3877",
       "retrieved_at": "2026-12-01T11:11:42Z",
       "reason": "The linked role description supports the advertised ASO5 role, not an individual employee or automatic salary selection. Raw source remains private."
+    },
+    {
+      "source_id": "sa-salaried-interim-award-2026-floor",
+      "title": "S.A. Public Sector Salaried Employees Interim Award",
+      "uri": "https://www.saet.sa.gov.au/app/uploads/2026/10/427p.pdf",
+      "edition": "July 2026 reprint, Schedule 4, Administrative Services Stream Level V",
+      "jurisdiction": "SA",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "d57b2fc32e9773d28ba3190eedf2e2aa67c4cab31aa9e01eab0c32a388a85e9a",
+      "retrieved_at": "2026-12-02T12:14:56Z",
+      "reason": "Schedule 4 supplies the Level V adult annual award comparison from the first pay period on or after 1 July 2026. The assumed same-step costing case does not establish a particular appointment or pay-period start."
     }
   ]
 }

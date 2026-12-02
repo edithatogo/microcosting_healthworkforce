@@ -847,6 +847,16 @@ verified all 38 source metadata input hashes. The output SHA-256 was
 The focused regression checks the data fingerprint and existing-output protection.
 [Reproduction](../../../docs/condition_release_history.md#freeze-the-successor-candidate)
 
+### WCHN ASO5 annual award comparison — 2 December 2026
+
+The installed unit-quote calculator compared two published annual rates at
+each of the four hypothetical ASO5 steps. The existing pay-period rule
+resolved both instrument references to 6 July 2026 under the declared
+calendar. One template and one comparable-quote rule cover every step.
+A real rate still requires the applicable appointment, pay point, hours,
+payroll boundaries and later variations.
+[Runnable comparison](../../../docs/unit_quote_cli.md#wchn-aso5-annual-salary-comparison)
+
 ### Salary and paid-hours condition overlap — 2 December 2026
 
 The accepted-release validator now identifies overlapping salary or paid-hours

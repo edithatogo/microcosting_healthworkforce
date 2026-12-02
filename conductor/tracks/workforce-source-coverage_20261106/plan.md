@@ -442,6 +442,18 @@ The unchanged installed wheel matched 92 source modules, verified the three
 held source hashes and reviewed both endpoint targets against the 576 broad
 decisions. The role and its salary steps remain conditional review evidence.
 
+#### Same-step award comparison — 2 December 2026
+
+The held July 2026 Interim Award reprint lists Administrative Services
+Stream Level V adult increments of AUD 86,081, 88,598, 91,298 and 93,997.
+The installed comparison selected the agreement annual rate at all four
+same-step amounts. The declared 6 July pay-period start and appointment
+scope make this a pricing example. The actual employee's pay point, hours,
+payroll calendar and later applicable changes remain open. Both role
+endpoints remain conditional with default costing excluded.
+[Award, Schedule 4](https://www.saet.sa.gov.au/app/uploads/2026/10/427p.pdf#page=77) ·
+[Runnable example](../../../docs/unit_quote_cli.md#wchn-aso5-annual-salary-comparison)
+
 ### ACT role-specific source batch — 1 December 2026
 
 Three Canberra Health Services position descriptions identify a rotational

@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "purpose": "At the ASO5 increment selected in the release, assume a covered WCHN assignment and compare one annual rate unit using the declared payroll calendar.",
+  "calendar": {
+    "calendar_id": "wchn-synthetic-fortnight-july-2026",
+    "boundaries": [
+      "2026-06-22T00:00:00+09:30",
+      "2026-07-06T00:00:00+09:30",
+      "2026-07-20T00:00:00+09:30"
+    ],
+    "complete": true
+  },
+  "commencement_rules": [
+    {
+      "rule_id": "synthetic-wchn-salaried-agreement-boundary",
+      "jurisdiction": "SA",
+      "employer": "Hypothetical covered WCHN appointment",
+      "classification": "Administrative Services Officer 5",
+      "timezone": "Australia/Adelaide",
+      "trigger_at": "2026-07-01T00:00:00+09:30",
+      "source_id": "sa-wchn-salaried-2026-synthetic",
+      "source_sha256": "3eb77b852d99aead06978af60efef2c9f1cb49c549061b08d0156be1657a57a4",
+      "citation": "Salaried 2026 clause 7.2.2 and Schedule 1.1",
+      "reviewed": true
+    },
+    {
+      "rule_id": "synthetic-wchn-interim-award-boundary",
+      "jurisdiction": "SA",
+      "employer": "Hypothetical covered WCHN appointment",
+      "classification": "Administrative Services Officer 5",
+      "timezone": "Australia/Adelaide",
+      "trigger_at": "2026-07-01T00:00:00+09:30",
+      "source_id": "sa-wchn-interim-award-2026-synthetic",
+      "source_sha256": "d57b2fc32e9773d28ba3190eedf2e2aa67c4cab31aa9e01eab0c32a388a85e9a",
+      "citation": "July 2026 Interim Award Schedule 4 operative date",
+      "reviewed": true
+    }
+  ],
+  "release": {
+    "release_id": "sa-wchn-aso5-salary-comparison-synthetic-20261130",
+    "method_id": "direct_unit_quote_v1",
+    "currency": "AUD",
+    "as_known_on": "2026-12-02",
+    "jurisdiction": "SA",
+    "employer": "Hypothetical covered WCHN appointment",
+    "classification": "Administrative Services Officer 5",
+    "sources": {
+      "schema_version": 1,
+      "records": [
+        {
+          "source_id": "sa-wchn-salaried-2026-synthetic",
+          "title": "South Australian Public Sector Enterprise Agreement: Salaried 2026",
+          "uri": "https://www.agd.sa.gov.au/industrial-relations/current-agreements/South-Australian-Public-Sector-Enterprise-Agreement_-Salaried-2026-1.pdf",
+          "edition": "ET-26-00776 approved 4 March 2026; Appendix 2 Schedule 1.1",
+          "jurisdiction": "SA",
+          "kind": "approved agreement and order",
+          "holding": "held",
+          "authority": "primary",
+          "applicability": "verified",
+          "sha256": "3eb77b852d99aead06978af60efef2c9f1cb49c549061b08d0156be1657a57a4",
+          "retrieved_at": "2026-12-01T11:11:27Z",
+          "effective_from": "2026-07-01",
+          "nominal_expiry": "2027-07-01",
+          "reason": "Fictional case assumes both instruments cover the stated classification and uses a declared payroll calendar. The evidence horizon limits the example to the advertised comparison date.",
+          "verified_through": "2026-12-01",
+          "employers": [
+            "Hypothetical covered WCHN appointment"
+          ],
+          "classifications": [
+            "Administrative Services Officer 5"
+          ]
+        },
+        {
+          "source_id": "sa-wchn-interim-award-2026-synthetic",
+          "title": "S.A. Public Sector Salaried Employees Interim Award",
+          "uri": "https://www.saet.sa.gov.au/app/uploads/2026/10/427p.pdf",
+          "edition": "July 2026 reprint, Schedule 4, Administrative Services Stream Level V",
+          "jurisdiction": "SA",
+          "kind": "state award",
+          "holding": "held",
+          "authority": "primary",
+          "applicability": "verified",
+          "sha256": "d57b2fc32e9773d28ba3190eedf2e2aa67c4cab31aa9e01eab0c32a388a85e9a",
+          "retrieved_at": "2026-12-02T12:14:56Z",
+          "reason": "Fictional case assumes both instruments cover the stated classification and uses a declared payroll calendar. The evidence horizon limits the example to the advertised comparison date.",
+          "effective_from": "2026-07-01",
+          "verified_through": "2026-12-01",
+          "employers": [
+            "Hypothetical covered WCHN appointment"
+          ],
+          "classifications": [
+            "Administrative Services Officer 5"
+          ]
+        }
+      ]
+    },
+    "quotes": [
+      {
+        "quote_id": "agreement_annual",
+        "component": "agreement_annual",
+        "unit": "annum",
+        "starts_on": "2026-07-06",
+        "ends_on": "2026-12-01",
+        "known_from": "2026-12-02",
+        "source_id": "sa-wchn-salaried-2026-synthetic",
+        "source_sha256": "3eb77b852d99aead06978af60efef2c9f1cb49c549061b08d0156be1657a57a4",
+        "citation": "Appendix 2 Schedule 1.1, PDF p. 72",
+        "status": "accepted"
+      },
+      {
+        "quote_id": "award_annual",
+        "component": "award_annual",
+        "unit": "annum",
+        "starts_on": "2026-07-06",
+        "ends_on": "2026-12-01",
+        "known_from": "2026-12-02",
+        "source_id": "sa-wchn-interim-award-2026-synthetic",
+        "source_sha256": "d57b2fc32e9773d28ba3190eedf2e2aa67c4cab31aa9e01eab0c32a388a85e9a",
+        "citation": "Schedule 4, PDF p. 77",
+        "status": "accepted"
+      }
+    ]
+  },
+  "request": {
+    "mode": "highest",
+    "rule": {
+      "selection": {
+        "rule_id": "sa-wchn-aso5-same-step-floor-synthetic",
+        "components": [
+          "agreement_annual",
+          "award_annual"
+        ],
+        "unit": "annum",
+        "local_timezone": "Australia/Adelaide",
+        "source_id": "sa-wchn-salaried-2026-synthetic",
+        "source_sha256": "3eb77b852d99aead06978af60efef2c9f1cb49c549061b08d0156be1657a57a4",
+        "citation": "Salaried 2026 clauses 7.2 and 7.4 and Appendix 2 Schedule 1.1",
+        "reviewed": true,
+        "interpretation_kind": "analyst_assumption",
+        "interpretation_basis": "Four fictional covered assignments, each at one ASO5 step. Apply the same step of the annual Interim Award comparison.",
+        "effective_from": "2026-07-06",
+        "effective_to": "2026-12-01",
+        "as_known_on": "2026-12-02",
+        "jurisdiction": "SA",
+        "employer": "Hypothetical covered WCHN appointment",
+        "classification": "Administrative Services Officer 5"
+      },
+      "comparability_reviewed": true,
+      "comparability_basis": "Compare annual base salary at the same declared step and date for each case. The supplied unit exposure is for comparing rates."
+    },
+    "cases": [
+      {
+        "exposure": {
+          "allocation_id": "synthetic-wchn-aso5-same-step-comparison",
+          "resource_id": "synthetic-wchn-aso5",
+          "starts_at": "2026-11-30T09:00:00+10:30",
+          "ends_at": "2026-11-30T10:00:00+10:30",
+          "valued_on": "2026-11-30",
+          "quantity": "1",
+          "eligibility_verified": true,
+          "history_complete": true,
+          "selection_basis": "At the ASO5 increment selected in the release, assume a covered WCHN assignment and compare one annual rate unit using the declared payroll calendar.",
+          "input_kind": "analyst_assumption",
+          "evidence_id": "synthetic-wchn-aso5-same-step-assumption",
+          "evidence_sha256": "5afd8f9ff51cd3f7e1d402f01838ccc8179c2999e0d90e1acfbd58f218ac4e03",
+          "known_on": "2026-12-02"
+        },
+        "alternatives": [
+          {
+            "component": "agreement_annual",
+            "eligible": true,
+            "quote_id": "agreement_annual",
+            "basis": "At the ASO5 increment selected in the release, assume a covered WCHN assignment and compare one annual rate unit using the declared payroll calendar.",
+            "input_kind": "analyst_assumption",
+            "known_on": "2026-12-02",
+            "evidence_id": "synthetic-wchn-aso5-same-step-assumption",
+            "evidence_sha256": "5afd8f9ff51cd3f7e1d402f01838ccc8179c2999e0d90e1acfbd58f218ac4e03"
+          },
+          {
+            "component": "award_annual",
+            "eligible": true,
+            "quote_id": "award_annual",
+            "basis": "At the ASO5 increment selected in the release, assume a covered WCHN assignment and compare one annual rate unit using the declared payroll calendar.",
+            "input_kind": "analyst_assumption",
+            "known_on": "2026-12-02",
+            "evidence_id": "synthetic-wchn-aso5-same-step-assumption",
+            "evidence_sha256": "5afd8f9ff51cd3f7e1d402f01838ccc8179c2999e0d90e1acfbd58f218ac4e03"
+          }
+        ]
+      }
+    ]
+  },
+  "increments": [
+    {"step": 1, "agreement_annual": "92122", "award_annual": "86081"},
+    {"step": 2, "agreement_annual": "95410", "award_annual": "88598"},
+    {"step": 3, "agreement_annual": "98937", "award_annual": "91298"},
+    {"step": 4, "agreement_annual": "102456", "award_annual": "93997"}
+  ]
+}

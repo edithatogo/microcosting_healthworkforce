@@ -459,6 +459,30 @@ byte. Twenty-two focused source and candidate checks passed.
 The report carries the existing source decisions forward. Its next actions
 identify the evidence still needed for an individual source or appointment.
 
+## WCHN ASO5 award-floor comparison
+
+The installed Python 3.15.2 CLI matched all eight annual amounts from the
+held schedules and retained each losing award quote. Both source triggers
+resolved to 6 July 2026 in the synthetic Adelaide calendar. Eight focused
+source, comparison and candidate tests passed. The package check matched
+102 installed runtime files to the source distribution and reused the
+verified wheel to run all four increments outside the checkout.
+[Runnable comparison](../../docs/unit_quote_cli.md#wchn-aso5-annual-salary-comparison)
+
+The new data edition includes 153 source records and 145 distinct held
+fingerprints. The workbook crosswalk and all 576 default-costing exclusions
+matched the previous edition. The award remains unresolved for an individual
+appointment pending its pay point, hours, actual payroll boundaries and
+applicable later variations.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Source distribution | `8276582ee564333240bceec799eb77711cfa0dad180220d60082a6a947e817d9` |
+| Installed wheel | `099fe9ccffa397317423e23188bd2ca02b67589902c279e9c556abe2ed0d38bf` |
+| Successor candidate | `1c47a3ef6c22a83f4a14736096eb4c1b590b003416dfb17fb784c567dff24756` |
+| Candidate data edition | `739cdb0512efaacaafa5a9d51d437701f377b63f8a0285f401771f7147e61c68` |
+| Installed qualification | `774c16ad86805c5e0f207561d58d8d7b7b99b835b91885e90b074b4567be931f` |
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |
