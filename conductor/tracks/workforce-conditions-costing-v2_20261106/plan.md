@@ -819,7 +819,7 @@ between a parameter and its reviewed source column.
   - [ ] Keep entitlements, observed utilisation, analyst assumptions, statistical
     weights and uncertainty distributions as different typed record classes.
 - [~] Task: Build the versioned successor candidate and accepted-subset machinery.
-  - [~] Freeze schema/data/method versions, manifests, lineage and complete v1-to-v2
+  - [x] Freeze schema/data/method versions, manifests, lineage and complete v1-to-v2
     changes; never overwrite earlier inputs/releases or silently revise a published ID.
   - [x] Admit only verified applicable records to an accepted costing subset.
     Retain unknown or unresolved records in the candidate and review.
@@ -828,6 +828,24 @@ between a parameter and its reviewed source column.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Independently inspect sampled and material numeric/rule citations and full
     release diffs; report source verification separately from model-method acceptance.
+
+### Frozen successor candidate — 2 December 2026
+
+A single JSON candidate combines the existing workbook input crosswalk and
+source coverage handoff. The manifest records schema version 1, the
+`annual_salary_components_v1` condition method and data SHA-256
+`5500e2bc511b96d4f19203d4681e88c8fcf4e7f57151abb126c3f47f429f7417`.
+It preserves 2,516 historical input addresses, 69 configuration pointers,
+reviewed source scope and explicit missing applicability. The existing
+condition review still governs admission to an accepted release.
+
+The wheel ran outside the checkout on Python 3.15.2 against versioned
+metadata and the separately supplied original workbook. The installed result
+matched the prior workbook crosswalk and coverage payload fingerprints and
+verified all 38 source metadata input hashes. The output SHA-256 was
+`0996c57e6a7fab2459097e7c84418876bef1c7aa9fe201be2916df6a5e3994e4`.
+The focused regression checks the data fingerprint and existing-output protection.
+[Reproduction](../../../docs/condition_release_history.md#freeze-the-successor-candidate)
 
 ### Royal Perth patient transport wage transition — 2 December 2026
 

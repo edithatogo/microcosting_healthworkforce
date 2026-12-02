@@ -1009,7 +1009,7 @@ still need the specific appointment, classification and dated instruments.
 - [~] Task: Produce a versioned coverage release and source-to-extraction handoff.
   - [x] Generate a candidate handoff for the current screened decisions and
     declared source batches, with exact metadata input fingerprints.
-  - [ ] Freeze register/schema/manifest versions, applicability decisions, source
+  - [x] Freeze register/schema/manifest versions, applicability decisions, source
     hashes, duplicate/supersession edges and all unresolved-target dispositions.
   - [ ] Publish only approved source-code/metadata documentation; source PDFs,
     restricted contracts, values and private evidence remain outside public packets.
@@ -1025,6 +1025,12 @@ still need the specific appointment, classification and dated instruments.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Supply one terminal evidence handoff with exact revision, covered denominator,
     source batches, tests, remaining blockers and private artifact locations.
+
+The [frozen successor candidate](../workforce-conditions-costing-v2_20261106/plan.md#frozen-successor-candidate--2-december-2026)
+includes the existing coverage handoff with the same payload fingerprint.
+Its installed replay verified the 38 source metadata inputs. The candidate
+preserves all 576 scope decisions and the two unresolved Victorian source
+records.
 
 ### Reproducible candidate source handoff — 2 December 2026
 

@@ -151,3 +151,33 @@ For explicitly declared changes between classifications, use the separate
 [assignment timeline costing API](assignment_costing.md). It composes independently
 scoped condition releases with dated decision evidence while preserving this
 single-classification history contract.
+
+## Freeze the successor candidate
+
+Run the installed Python 3.15.2 package with the reviewed source checkout and
+the retained original workbook. The checkout supplies the three original
+configurations in `data/` and the files declared by the source coverage manifest.
+
+```sh
+/path/to/installed/bin/python -m microcosting_healthworkforce.successor_bundle \
+  --root "/path/to/reviewed-source" \
+  --workbook "/path/to/retained-workbook.xlsx" \
+  --output "/private/path/workforce-successor-candidate.json"
+shasum -a 256 "/private/path/workforce-successor-candidate.json"
+```
+
+The candidate records its schema version, condition method and data release
+fingerprint. The fingerprint covers the UTF-8 JSON in `data` with sorted keys,
+compact separators and non-ASCII characters retained. The workbook crosswalk
+records each historical field's successor disposition, original cells and
+remaining evidence needs. The configuration links identify historical formulas,
+scenarios and exploratory parameters by pointer and file hash. The source
+handoff carries input hashes, scope decisions, source editions, supersession
+and unresolved applicability.
+[Workbook crosswalk](workbook_candidate_profile.md#trace-the-inputs-into-a-successor-review)
+· [Source handoff](source_candidate_links.md#freeze-the-source-coverage-handoff)
+
+Keep the file checksum with the input editions and source review evidence.
+The command writes a complete file at a new path for each edition. Apply the
+existing candidate review and release pin to admit verified conditions for a
+specific scope.
