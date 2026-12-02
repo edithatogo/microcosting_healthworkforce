@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from microcosting_healthworkforce import exclusive_quotes
+from microcosting_healthworkforce import exclusive_quotes, recall_windows
 from microcosting_healthworkforce.dapane_adapter import (
     DapaneQuoteBinding,
     evaluate_dapane,
@@ -267,6 +267,94 @@ def test_complete_zero_recall_history_prices_the_roster(
             roster,
             replace(plan, complete_history=False),
             recall.quote_id,
+        )
+
+
+def test_wa_workplace_recall_uses_work_and_payment_clocks(
+    scenario: tuple[Path, Path],
+) -> None:
+    """Pay qualifying travel and stop actual recall pay at normal duty."""
+    result = repeat_reference.replay_workplace_recall(*scenario)
+    plan = result.plan
+    assert_that(
+        [decision.minimum_applies for decision in plan.decisions] == [True, False],
+    )
+    assert_that(plan.observed_work_microseconds == 55 * 60_000_000)
+    assert_that(plan.payable_microseconds == 210 * 60_000_000)
+    assert_that(
+        [item.kind for item in plan.paid_intervals] == ["minimum", "actual"],
+    )
+    second = plan.recalls[1]
+    paid = plan.paid_intervals[1]
+    assert_that(paid.starts_at == second.event.starts_at)
+    assert_that(paid.ends_at == second.normal_duty_starts_at)
+    assert_that(
+        Fraction(
+            result.ledger.exact_total_numerator,
+            result.ledger.exact_total_denominator,
+        )
+        == Fraction(3465, 4),
+    )
+
+
+def test_exact_two_hour_travel_treatment_must_be_selected(
+    scenario: tuple[Path, Path],
+) -> None:
+    """Retain caller-selected treatment at the precise source boundary."""
+    first, second = repeat_reference.replay_workplace_recall(*scenario).plan.recalls
+    duty = second.normal_duty_starts_at
+    if duty is None:
+        pytest.fail("The example needs a normal-duty boundary")
+    boundary = replace(second, recalled_at=duty - timedelta(hours=2))
+    with pytest.raises(ValueError, match="exact two-hour"):
+        recall_windows.plan_wa_workplace_recall_payments(
+            (first, boundary),
+            "wa_previous_start_contiguous_v1",
+            complete_history=True,
+        )
+    include = recall_windows.plan_wa_workplace_recall_payments(
+        (first, boundary),
+        "wa_previous_start_contiguous_v1",
+        complete_history=True,
+        travel_at_two_hours="include",
+    )
+    exclude = recall_windows.plan_wa_workplace_recall_payments(
+        (first, boundary),
+        "wa_previous_start_contiguous_v1",
+        complete_history=True,
+        travel_at_two_hours="exclude",
+    )
+    assert_that(
+        include.payable_microseconds - exclude.payable_microseconds == 7 * 60_000_000,
+    )
+
+
+def test_wa_on_call_departure_and_conflicting_minimum_placement(
+    scenario: tuple[Path, Path],
+) -> None:
+    """Keep on-call travel out and reject two overlapping minimum windows."""
+    first, second = repeat_reference.replay_workplace_recall(*scenario).plan.recalls
+    first = replace(first, on_call=True)
+    selected = recall_windows.plan_wa_workplace_recall_payments(
+        (first, second),
+        "wa_previous_start_contiguous_v1",
+        complete_history=True,
+    )
+    assert_that(selected.eligible_intervals[0].starts_at == first.event.starts_at)
+    delayed = replace(
+        second,
+        event=replace(
+            second.event,
+            starts_at=second.event.starts_at + timedelta(minutes=30),
+            ends_at=second.event.ends_at + timedelta(minutes=30),
+        ),
+        normal_duty_starts_at=None,
+    )
+    with pytest.raises(ValueError, match="Overlapping WA minimum placements"):
+        recall_windows.plan_wa_workplace_recall_payments(
+            (first, delayed),
+            "wa_previous_start_contiguous_v1",
+            complete_history=True,
         )
 
 

@@ -81,8 +81,9 @@ The source is checked by hash in the replay. The appointment, complete
 history, qualifying recalls, contiguous minimum allocation and rate are
 synthetic assumptions. The [combined on-call example](exclusive_quotes.md#price-a-rolling-recall-plan-with-an-on-call-roster)
 applies the same paid intervals to an eligible fictional roster.
-A source-specific interpretation for longer chains, exact boundary cases,
-normal duty and travel still requires evidence.
+A source-specific interpretation for longer chains and the exact further-minimum
+boundary still requires evidence. The [workplace travel example](#wa-workplace-travel-and-normal-duty)
+supplies the journey and normal-duty clocks for a separate selected case.
 
 ## WA workplace repeat-recall example
 
@@ -144,3 +145,47 @@ The example checks the held PDF's fingerprint and supplies the reviewed
 time intervals and rates explicitly. The costing engine applies each rate
 to elapsed time. A real payroll calculation needs evidence of appointment,
 authorisation, the actual interval and any other applicable components.
+
+## WA workplace travel and normal duty
+
+`plan_wa_workplace_recall_payments` accepts complete qualifying workplace
+recall history for one worker. Each record supplies the employer's call
+time, original work start and end, on-call status, outbound journey start
+and next normal-duty start. Supply `None` for an explicitly absent journey
+or normal-duty boundary. Use timezone-aware timestamps throughout.
+
+The WA payment clock begins at work for an on-call practitioner. A
+qualifying off-call journey can start payment at departure. A call less
+than two hours before normal duty excludes that journey. Select a reviewed
+`include` or `exclude` treatment if the case is exactly at two hours.
+Eligible elapsed recall stops when work finishes or normal duty starts,
+whichever comes first. [WA medical agreement, clause 33(2)(f) and (g)](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf#page=44)
+
+The selected `wa_previous_start_contiguous_v1` convention checks new
+minimums against original work starts. It places each chosen three-hour
+minimum from the eligible payment start. The plan retains original work,
+eligible elapsed recall and the final paid intervals. Qualifying work
+inside a paid minimum is counted once. Overlapping minimum placements
+require a reviewed allocation. The caller qualifies contiguous placement,
+the previous work start, entitlement and applicable rates for the case.
+The pricing function rederives the plan before using the dated ledger.
+Supply rate periods that reflect any applicable threshold or premium.
+
+### Worked WA recall travel example
+
+The fictional first call is directed at 16:50, departs at 17:00 and works
+17:40 to 17:50. The selected 17:00 to 20:00 minimum includes its journey.
+For the second call, the direction is at 20:05 and work starts at 20:15.
+Normal duty starts at 20:45, so the 20:08 journey is excluded and the second
+recall pays 30 minutes. The second work start is two hours 35 minutes after
+the first. The source-bound replay prices 210 minutes at the selected
+weekday rate of AUD 247.50 per hour, for an exact total of AUD 866.25.
+The plan retains all 55 supplied work minutes, including the 15 minutes
+after normal duty starts.
+
+```sh
+.venv/bin/python -m scripts.replay_wa_repeat_recall \
+  --workplace-travel \
+  --agreement /private/path/to/medical-agreement.pdf \
+  --output /private/path/to/new-receipt.json
+```

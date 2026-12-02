@@ -27,13 +27,17 @@ from microcosting_healthworkforce.exclusive_quotes import (
 from microcosting_healthworkforce.recall_costing import (
     RecallCost,
     RollingRecallCost,
+    WaWorkplaceRecallCost,
     cost_recall_windows,
     cost_rolling_recall_payments,
+    cost_wa_workplace_recall_payments,
 )
 from microcosting_healthworkforce.recall_windows import (
     RecallEvent,
     RollingRecallPlan,
+    WaWorkplaceRecall,
     plan_rolling_recall_payments,
+    plan_wa_workplace_recall_payments,
 )
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from scripts.replay_wa_oncall_recall import SCENARIO, load_synthetic_case
@@ -185,6 +189,46 @@ def replay_rolling_with_on_call(
     )
 
 
+def replay_workplace_recall(scenario: Path, agreement: Path) -> WaWorkplaceRecallCost:
+    """Replay two fictional WA off-call journeys with the next normal shift."""
+    prices = _prices(scenario, agreement, suffix="workplace-travel")
+    start = datetime(2026, 11, 30, 17, tzinfo=ZoneInfo("Australia/Perth"))
+    first_work = start + timedelta(minutes=40)
+    second_work = start + timedelta(hours=3, minutes=15)
+    duty = start + timedelta(hours=3, minutes=45)
+    worker = "fictional-worker"
+    first = WaWorkplaceRecall(
+        event=RecallEvent(
+            "first",
+            worker,
+            first_work,
+            first_work + timedelta(minutes=10),
+        ),
+        recalled_at=start - timedelta(minutes=10),
+        on_call=False,
+        journey_starts_at=start,
+        normal_duty_starts_at=duty,
+    )
+    second = WaWorkplaceRecall(
+        event=RecallEvent(
+            "second",
+            worker,
+            second_work,
+            second_work + timedelta(minutes=45),
+        ),
+        recalled_at=start + timedelta(hours=3, minutes=5),
+        on_call=False,
+        journey_starts_at=start + timedelta(hours=3, minutes=8),
+        normal_duty_starts_at=duty,
+    )
+    plan = plan_wa_workplace_recall_payments(
+        (first, second),
+        "wa_previous_start_contiguous_v1",
+        complete_history=True,
+    )
+    return cost_wa_workplace_recall_payments(prices, "hypothetical-consultant", plan)
+
+
 def replay_senior_extension(scenario: Path, agreement: Path) -> CostResult:
     """Price an assumed authorised extension under clause 33(2)(a)(ii) and (e)."""
     prices = _prices(scenario, agreement, suffix="senior-extension")
@@ -264,8 +308,18 @@ def main() -> None:
         action="store_true",
         help="Price the previous-start recall plan and its on-call roster",
     )
+    method.add_argument(
+        "--workplace-travel",
+        action="store_true",
+        help="Replay WA eligible travel and normal-duty recall boundaries",
+    )
     args = parser.parse_args()
-    if args.rolling_on_call:
+    if args.workplace_travel:
+        receipt = TypeAdapter(WaWorkplaceRecallCost).dump_python(
+            replay_workplace_recall(args.scenario, args.agreement),
+            mode="json",
+        )
+    elif args.rolling_on_call:
         receipt = TypeAdapter(OnCallRollingRecallResult).dump_python(
             replay_rolling_with_on_call(args.scenario, args.agreement),
             mode="json",
