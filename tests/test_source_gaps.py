@@ -20,7 +20,7 @@ from tests.checks import assert_that
 from tests.test_source_registry import source
 
 SCREENED_TARGETS = 576
-SCOPED_REFERENCES = 475
+SCOPED_REFERENCES = 480
 
 
 def test_leads_remain_unverified_and_are_scoped() -> None:

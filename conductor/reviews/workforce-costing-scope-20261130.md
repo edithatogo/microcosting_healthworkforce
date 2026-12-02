@@ -13,11 +13,11 @@ such scopes. Review these scopes individually.
 | Public | 96 | 96 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 91 | Identify the appointing university, hospital or institute and the staff stream. |
+| Research and academic | 96 | 96 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 475 targets have at least one specific salary, condition or source-scope
+The 480 targets have at least one specific salary, condition or source-scope
 reference for a defined subset of employers or roles.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,8 +29,8 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 101 targets comprise five research appointment
-routes and 96 purchased-service exclusions. The 1,329
+not an accepted price. The 96 targets without a scoped reference are
+genuine purchased-service exclusions. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
@@ -249,6 +249,26 @@ require independent employee rates and quantities before microcosting.
 [Research scopes](workforce-research-appointments-fine-scopes.json) ·
 [Tasmanian sources](workforce-tas-role-sources.json) ·
 [Tasmanian scopes](workforce-tas-role-fine-scopes.json)
+
+### Remaining research and academic source combinations — 2 December 2026
+
+Six held records supply conditional references for the five remaining
+research and academic combinations.
+
+| Jurisdiction | Scoped evidence | Inputs still needed for costing |
+| --- | --- | --- |
+| VIC | WEHI Safety Advisor supporting research facilities, ongoing full-time at Professional Services Employee Level 6. The 2024 advertisement gives AUD 88,811–96,133 annually. | Confirm the appointed pay step, applicable instrument and chargeable time for the valuation period. |
+| WA | Curtin PRECRU documents doctoral research by an employed St John WA paramedic. | Confirm the research appointment or stipend and any ambulance employment time allocated to research. |
+| TAS | University of Tasmania College of Health and Medicine Aboriginal Research Fellow and a separate Hobart School of Medicine laboratory technical role. | Confirm each appointment, classification, paid work, allocation and operative pay dates. Establish secondment terms separately. |
+| NT | Menzies Darwin research laboratory operations and a historical Laboratory Assistant position description at GSL 3 and 1.0 FTE. | Confirm the historical appointment, location for that edition, appointed pay step and applicable instrument. |
+
+The Menzies description gives AUD 45,091–50,503 for its historical role.
+The PDF creation date identifies the held file. The salary-effective date
+remains unknown. All 576 default prices remain excluded. The two original
+Victorian study wage records still require separate historical evidence.
+
+[Research sources](workforce-research-appointments-sources.json) ·
+[Research scopes](workforce-research-appointments-fine-scopes.json)
 
 ### Public hospital, ambulance and research appointments — 2 December 2026
 

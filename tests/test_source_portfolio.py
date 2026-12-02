@@ -21,7 +21,7 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_BASELINE_COUNTS = (140, 152, 127, 139, 131)
+_BASELINE_COUNTS = (145, 157, 132, 145, 137)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:

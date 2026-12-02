@@ -987,6 +987,23 @@ broad defaults remain excluded. Five research cells and the two original
 Victorian wage inputs remain open.
 [Source review](../../reviews/workforce-costing-scope-20261130.md#dental-education-and-pathology-research-sources--2-december-2026)
 
+### Remaining research and academic source combinations — 2 December 2026
+
+Six held records add five conditional references, one for each remaining
+combination. They cover Victorian research facility safety,
+Western Australian paramedic research, Tasmanian Aboriginal health research
+and laboratory technical support, and Northern Territory laboratory
+operations. Each reference retains the scope of the original document.
+
+The installed handoff reconciles 480 of 576 scoped references, including
+96 of 96 research and academic combinations. The 96 genuine purchased
+service combinations retain their exclusion. It records 145 fine scopes,
+157 links to 132 cells, 145 source IDs and 137 distinct held fingerprints.
+All 576 default prices remain excluded. The historical Victorian
+lab technician and bioinformatics wage records remain open. Priced cases
+still need the specific appointment, classification and dated instruments.
+[Source review](../../reviews/workforce-costing-scope-20261130.md#remaining-research-and-academic-source-combinations--2-december-2026)
+
 ## Phase 5: Coverage release, documentation and terminal handoff
 
 - [~] Task: Produce a versioned coverage release and source-to-extraction handoff.
