@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from microcosting_healthworkforce.source_coverage_handoff import load_coverage_handoff
 from microcosting_healthworkforce.source_fine_scopes import (
     FineScope,
     FineScopeInventory,
@@ -14,11 +15,10 @@ from microcosting_healthworkforce.source_fine_scopes import (
 from microcosting_healthworkforce.source_gaps import (
     GapTarget,
     ScopeDecision,
-    load_scope_review,
 )
 from microcosting_healthworkforce.source_registry import SourceRegistry
-from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from tests.checks import assert_that
+from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _BASELINE_COUNTS = (94, 104, 81, 91, 83)
@@ -113,100 +113,12 @@ def test_conflicting_cross_batch_identities_are_rejected() -> None:
 def test_current_batches_reconcile_with_original_decisions() -> None:
     """Exercise the actual reviewed inventories and their source dependencies."""
     root = Path(__file__).resolve().parents[1]
-    reviews = root / "conductor" / "reviews"
-    examples = root / "examples" / "dapane"
-
-    def inventory(name: str) -> FineScopeInventory:
-        return FineScopeInventory.model_validate_json((reviews / name).read_text())
-
-    def sources(name: str) -> SourceRegistry:
-        return SourceRegistry.model_validate_json((reviews / name).read_text())
-
-    def release(name: str) -> UnitQuoteRelease:
-        return UnitQuoteRelease.model_validate_json((examples / name).read_text())
-
-    qld = sources("workforce-qld-hpdo-award-source.json").records + tuple(
-        record
-        for point in (1, 2)
-        for record in release(f"qld-hp3p{point}-release.json").sources.records
-    )
-    qas = (
-        sources("workforce-qas-instruments.json").records
-        + release(
-            "qas-acp-qualified-release.json",
-        ).sources.records
-    )
-    batches = {
-        "victorian-study": (
-            inventory("workforce-victorian-fine-scopes.json"),
-            sources("workforce-victorian-scope-sources.json"),
-        ),
-        "qld-hpdo": (
-            inventory("workforce-qld-hpdo-fine-scopes.json"),
-            SourceRegistry(records=qld),
-        ),
-        "qld-ambulance": (
-            inventory("workforce-qas-acp-qualified-fine-scope.json"),
-            SourceRegistry(records=qas),
-        ),
-        "qld-support": (
-            inventory("workforce-qld-support-fine-scopes.json"),
-            sources("workforce-qld-support-sources.json"),
-        ),
-        "sa-ancillary": (
-            inventory("workforce-sa-ancillary-fine-scopes.json"),
-            sources("workforce-sa-ancillary-source.json"),
-        ),
-        "sa-aboriginal": (
-            inventory("workforce-sa-aboriginal-fine-scopes.json"),
-            sources("workforce-sa-aboriginal-sources.json"),
-        ),
-        "act-health": (
-            inventory("workforce-act-role-fine-scopes.json"),
-            sources("workforce-act-role-sources.json"),
-        ),
-        "tas-health": (
-            inventory("workforce-tas-role-fine-scopes.json"),
-            sources("workforce-tas-role-sources.json"),
-        ),
-        "anu-psychology": (
-            inventory("workforce-anu-psychology-fine-scopes.json"),
-            sources("workforce-anu-psychology-sources.json"),
-        ),
-        "sa-wa-allied": (
-            inventory("workforce-sa-wa-allied-fine-scopes.json"),
-            sources("workforce-sa-wa-allied-sources.json"),
-        ),
-        "nt-allied": (
-            inventory("workforce-nt-allied-fine-scopes.json"),
-            sources("workforce-nt-allied-sources.json"),
-        ),
-        "nt-public": (
-            inventory("workforce-nt-public-role-fine-scopes.json"),
-            sources("workforce-nt-public-role-sources.json"),
-        ),
-        "nsw-public": (
-            inventory("workforce-nsw-public-fine-scopes.json"),
-            sources("workforce-nsw-public-sources.json"),
-        ),
-        "vic-public": (
-            inventory("workforce-vic-public-role-fine-scopes.json"),
-            sources("workforce-vic-public-role-sources.json"),
-        ),
-        "broader-public": (
-            inventory("workforce-public-sector-fine-scopes.json"),
-            sources("workforce-public-sector-sources.json"),
-        ),
-        "research-appointments": (
-            inventory("workforce-research-appointments-fine-scopes.json"),
-            sources("workforce-research-appointments-sources.json"),
-        ),
-    }
-    decisions = load_scope_review(
-        reviews / "workforce-source-gap-screening-20261106.csv",
-        reviews / "workforce-costing-scope-20261130.csv",
-    )
-    portfolio = review_fine_scope_batches(decisions, batches)
+    handoff = load_coverage_handoff(root)
+    decisions = handoff.decisions
+    portfolio = handoff.portfolio
+    assert_that(handoff.summary.total.targets == SCREENED_TARGETS)
+    assert_that(handoff.summary.total.with_reference == SCOPED_REFERENCES)
+    assert_that(handoff.payload()["status"] == "candidate")
     assert_that(
         (
             len(portfolio.inventory.targets),
