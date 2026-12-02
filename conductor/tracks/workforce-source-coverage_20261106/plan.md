@@ -834,12 +834,20 @@ including the MCRI schedule and classification.
     HTTP 403. The [FWC register](https://www.fwc.gov.au/documents/agreements/resources/agreements2023.pdf)
     links the matter to instrument AE520978 and decision reference PR764853. The
     FWC approved-agreement PDF route also returned HTTP 403. The private [held-source batch](../../reviews/nt-tas-held-source-batch-20261107.md)
-    includes the complete NT nursing PDF. The operative successor check remains open. The indexed 122-page
-    OCPE copy did expose clauses 3, 19 and 39. Clause 19 separates retrospective
+    includes the complete NT nursing PDF. Clause 19 separates retrospective
     salary effects from approval and uses first-full-pay-period triggers for
     2023–2025. Clause 39 separates ordinary full-time rostering from school RN
     averaging. Overtime triggers also differ by employment basis. Resolve
     appointment, roster and pay calendar before admitting conditions.
+  - On 3 December 2026 the OCPE current-agreement index still linked to the
+    approved 2022–2026 agreement, AE520978. The 1 December bulletin schedules
+    the proposed 2026–2030 agreement's ballot to open on 9 December. It ties
+    the proposed backpay to the first full pay period beginning on or after
+    9 August 2026, subject to an affirmative vote and Fair Work Commission
+    approval. Check the approval, final instrument and applicable payroll
+    calendar before using any successor rates.
+    [OCPE current agreement index](https://ocpe.nt.gov.au/employment-terms-and-conditions/current-enterprise-agreements/enterprise-agreements-current)
+    · [OCPE 1 December bulletin](https://ocpe.nt.gov.au/employment-terms-and-conditions/current-enterprise-agreements/enterprise-agreement-negotiations/ntps-nurses-and-midwives-enterprise-agreement/bulletin-8)
   - [ ] Include health/medical/nursing and general professional/technical/support
     streams, with employer and classification mappings.
   - [ ] Distinguish agreement approval, conditions commencement, wage-effective
