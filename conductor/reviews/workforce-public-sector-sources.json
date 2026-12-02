@@ -479,6 +479,24 @@
       "reason": "Confirm employing entity, qualification, grade, increment, transfer provisions and applicable pay period. The published scope does not identify the original Victorian study appointment."
     },
     {
+      "source_id": "wa-health-ama-medical-practitioners-agreement-2016",
+      "title": "WA Health System - Medical Practitioners - AMA Industrial Agreement 2016",
+      "uri": "https://downloads.wairc.wa.gov.au/agreements/wah020.pdf",
+      "edition": "2017 WAIRC 00020, PSAAG 5/2016. Registration order and clauses 3 and 6, PDF pages 1, 5 and 6.",
+      "jurisdiction": "WA",
+      "kind": "registered agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "04077e96f5690c25210de97fae3597529c7a63e69fe914cbcb13de8c22ace9f5",
+      "retrieved_at": "2026-12-02T18:59:35Z",
+      "approved_on": "2017-01-13",
+      "effective_from": "2017-01-13",
+      "effective_to": "2022-09-02",
+      "nominal_expiry": "2019-09-30",
+      "reason": "Official copy corresponding to the HIST-069 filename. The Commission register records cancellation on 2 September 2022. Clause 3 excludes clinical academics on their separate agreement and senior executives. Confirm the historic employer, appointment and pay period."
+    },
+    {
       "source_id": "wa-health-ama-medical-practitioners-agreement-2024",
       "title": "WA Health System – Medical Practitioners – AMA Industrial Agreement 2024",
       "uri": "https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf",

@@ -1052,15 +1052,15 @@
       "historical_path": "data/source_docs/wah020.pdf",
       "historical_jurisdiction_heading": "WA",
       "historical_map_line": "-   `wah020.pdf`: Unidentified document.",
-      "document_class": "unidentified_document",
+      "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "WA Health System - Medical Practitioners - AMA Industrial Agreement 2016",
+      "official_identifier_source": "https://www.wairc.wa.gov.au/resources/agreements?id=WAH020",
+      "industrial_system_if_identifier_verified": "Western Australian public sector",
       "applicability_status": "unresolved",
       "issues": [
-        "Identifier/title/issuer not recovered"
+        "The Commission register matches the historical filename. Recover the archived copy and original appointment separately."
       ],
       "historical_commit": "b486e6d"
     }

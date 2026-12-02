@@ -32,8 +32,8 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 284
-_SOURCE_RECORD_COUNT = 188
-_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 511, 480, _SOURCE_RECORD_COUNT, 179)
+_SOURCE_RECORD_COUNT = 189
+_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 511, 480, _SOURCE_RECORD_COUNT, 180)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -340,6 +340,24 @@ def test_source_follow_up_preserves_scope_and_historical_identity(
     assert_that(len(verified) == directly_verified)
     assert_that(all(row["next_action"] is None for row in verified))
     assert_that(any(row["cell"] == "Labour - Prices!D18" for row in workbook))
+    historical_wa = next(row for row in historical if row["candidate_id"] == "HIST-069")
+    assert_that(
+        historical_wa["historical_map_line"]
+        == "-   `wah020.pdf`: Unidentified document."
+        and historical_wa["holding_status"] == "referenced_only_not_held"
+        and historical_wa["applicability_status"] == "unresolved",
+    )
+    assert_that(
+        historical_wa["official_identifier_source"]
+        == "https://www.wairc.wa.gov.au/resources/agreements?id=WAH020",
+    )
+    official_wa = next(
+        row
+        for row in sources
+        if row["source_id"] == "wa-health-ama-medical-practitioners-agreement-2016"
+    )
+    assert_that(official_wa["holding"] == "held")
+    assert_that(official_wa["applicability"] == "unresolved")
     retained_patterns = {"HIST-017", "HIST-018", "HIST-052"}
     pattern_rows = [
         row for row in historical if str(row["candidate_id"]) in retained_patterns

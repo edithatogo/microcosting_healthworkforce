@@ -801,8 +801,13 @@ its own evidence before admission into an accepted costing release.
   - [ ] Retrieve primary instruments, approval/commencement evidence, variations
     and wage schedules through supported official routes; retain byte hashes,
     retrieval/access history, terms and source lineage privately.
-  - [ ] Resolve national award identifier reversals and state-misfiled entries;
-    preserve old labels rather than rewriting historical evidence.
+  - [x] Resolve the national award identifier reversals and national awards
+    filed under state headings. The five historical references keep their
+    original filenames, headings and labels. Fair Work identifies the three
+    national awards by code. The underlying archived copies still need
+    recovery. [HPSS MA000027](https://awards.fairwork.gov.au/MA000027.html)
+    · [Medical Practitioners MA000031](https://awards.fairwork.gov.au/MA000031.html)
+    · [Nurses MA000034](https://awards.fairwork.gov.au/MA000034.html)
   - [ ] Record instrument-specific eligibility. Inherited GHA QLD allowance and
     WA Arrangement A evidence cannot be treated as universal role entitlements.
   - [ ] Hand the first frozen verified batch to the extraction track; retain
@@ -835,6 +840,18 @@ ten endpoints. Four amounts match selected schedule entries. The shared
 record also covers all 50 endpoints across the original study workbook.
 The original Victorian employers, grades and pay periods remain open,
 including the MCRI schedule and classification.
+
+The WA Commission links `wah020.pdf` to the WA Health System medical
+practitioners agreement registered on 13 January 2017 under PSAAG 5/2016.
+Clause 6 says it takes effect on registration and continues if a
+replacement is delayed. Its nominal expiry was 30 September 2019 and the
+Commission records cancellation on 2 September 2022. Clause 3 excludes
+clinical academics covered by a separate agreement and senior executives.
+The historical register retains the original filename and unidentified
+label. The coverage register records the official 93-page copy and its
+hash. The archived copy, original appointment and later wage basis remain
+unresolved. [Commission register](https://www.wairc.wa.gov.au/resources/agreements?id=WAH020)
+· [Registration order and agreement](https://downloads.wairc.wa.gov.au/agreements/wah020.pdf)
 
 ## Phase 3: Missing jurisdictions and broader public-sector workforce
 
