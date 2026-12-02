@@ -29,7 +29,52 @@ Entitlement pricing, payroll backpay settlement and cash timing are separate
 calculations.
 
 For a reviewed payroll adjustment, pass matched entitlement and credited amounts
-to `reconcile_adjustment` in `src.adjustment_settlement`. Each line identifies
+to `reconcile_adjustment` in `microcosting_healthworkforce.adjustment_settlement`. Each line identifies
 its component, half-open interval and evidence for both amounts. The result is a
 signed difference per line and an exact net balance. The request can retain a
 planned payment date. Actual payment and recovery require separate evidence.
+
+## NT pharmacy transition
+
+The amendment to Determination 1020 of 2026 took effect on signing on 13 May
+2026. For covered work, the transition text compares amounts already received
+with amounts due under a hypothetical 6 February commencement. The comparison
+ends on 12 May, represented as the half-open interval `[2026-02-06, 2026-05-13)`.
+The example supplies fictional eligibility, matched credits and the reviewed
+decision to include both allowance lines. [NT determination, pages 1–2](https://ocpe.nt.gov.au/__data/assets/pdf_file/0007/1613437/amendment-of-determination-1020-of-2026-market-and-retention-allowances.pdf)
+
+Use `reconcile_retrospective_adjustment` for the source-bound comparison. It
+checks the held edition for the declared scope on the crystallisation date and
+requires the evidence to be available at review. Every matched line must fit
+within the reviewed entitlement interval. The result retains the exact
+differences, appointment scope, held source and optional planned payment date.
+
+| Fictional allowance | Hypothetical entitlement (AUD) | Matched credits (AUD) | Difference (AUD) |
+| --- | ---: | ---: | ---: |
+| Pharmacist market allowance | 2,700 | 1,800 | 900 |
+| Darwin pharmacist retention | 5,000 | 4,000 | 1,000 |
+| **Total** | **7,700** | **5,800** | **1,900** |
+
+The market line applies the published 15% to an assumed AUD 18,000 eligible
+salary for the matched work. The retention line uses the published Darwin
+amount for a fictional full-time pharmacist with the required continuous
+service. The selected evidence records later review and leaves the payment
+date unknown. [Replay inputs](../examples/dapane/nt-pharmacy-transition-synthetic.json)
+
+```python
+import json
+from pathlib import Path
+
+from microcosting_healthworkforce.adjustment_settlement import (
+    RetrospectiveAdjustment,
+    reconcile_retrospective_adjustment,
+)
+from microcosting_healthworkforce.source_registry import SourceRegistry
+
+case = Path("examples/dapane/nt-pharmacy-transition-synthetic.json")
+payload = json.loads(case.read_bytes())
+request = RetrospectiveAdjustment.model_validate_json(json.dumps(payload["request"]))
+sources = SourceRegistry.model_validate_json(json.dumps(payload["sources"]))
+result = reconcile_retrospective_adjustment(request, sources)
+assert result.net_difference == 1900
+```

@@ -1,0 +1,75 @@
+{
+  "request": {
+    "settlement": {
+      "case_id": "synthetic-nt-darwin-pharmacy-transition",
+      "currency": "AUD",
+      "crystallised_on": "2026-05-13",
+      "reviewed_on": "2026-12-02",
+      "as_known_on": "2026-12-02",
+      "planned_payment_on": null,
+      "review_evidence": "Fictional qualifying non-casual Darwin pharmacist with a full continuous year before 6 February 2026 and reviewed work in the transition. The assumed matched salary base is unchanged between the two ledgers.",
+      "lines": [
+        {
+          "line_id": "market",
+          "component": "market_allowance",
+          "starts_on": "2026-02-06",
+          "ends_on": "2026-05-13",
+          "entitled": "2700",
+          "credited": "1800",
+          "entitlement_evidence": "Amended determination page 1 pharmacist market clause 1(a). Fifteen percent of a hypothetical AUD 18,000 eligible salary across the matched interval.",
+          "credit_evidence": "Fictional reviewed market cash credits totalling AUD 1,800 for the same work."
+        },
+        {
+          "line_id": "retention",
+          "component": "retention_allowance",
+          "starts_on": "2026-02-06",
+          "ends_on": "2026-05-13",
+          "entitled": "5000",
+          "credited": "4000",
+          "entitlement_evidence": "Amended determination page 1 pharmacist retention clause 2(a). Hypothetical full-time Darwin pharmacist meeting the continuous service condition.",
+          "credit_evidence": "Fictional reviewed AUD 4,000 retention payment for the matched assessment, with no concurrent clause 53 payment assumed."
+        }
+      ]
+    },
+    "authority": {
+      "entitlement_from": "2026-02-06",
+      "entitlement_to": "2026-05-13",
+      "known_from": "2026-11-07",
+      "as_known_at": "2026-12-02",
+      "citation": "Amendment of Determination 1020 of 2026, page 2 transitional period, signed 13 May 2026.",
+      "reviewed": true
+    },
+    "jurisdiction": "NT",
+    "employer": "NT Department of Health",
+    "classification": "Fictional Darwin professional-stream pharmacist",
+    "source_id": "nt-ocpe-determination-1020-2026-fictional-darwin-transition",
+    "source_sha256": "8258463311f240e8b4825b4f5b8457623f3b9ef9aa41b4515fbe1c0a9b2a5baa"
+  },
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "nt-ocpe-determination-1020-2026-fictional-darwin-transition",
+        "title": "Amendment of Determination 1020 of 2026, Market and Retention Allowances",
+        "uri": "https://ocpe.nt.gov.au/__data/assets/pdf_file/0007/1613437/amendment-of-determination-1020-of-2026-market-and-retention-allowances.pdf",
+        "edition": "Amended Determination 1020 of 2026, signed 13 May 2026. Pharmacist market and retention conditions on page 1 and transitional period on page 2.",
+        "jurisdiction": "NT",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "8258463311f240e8b4825b4f5b8457623f3b9ef9aa41b4515fbe1c0a9b2a5baa",
+        "retrieved_at": "2026-11-07T00:27:40.114668Z",
+        "effective_from": "2026-05-13",
+        "reason": "Published instrument and fictional matching under an assumed NTPS Department of Health Professional Stream appointment. Verification covers this case's crystallisation date. Actual appointment, credits and salary eligibility need independent evidence.",
+        "verified_through": "2026-05-14",
+        "employers": [
+          "NT Department of Health"
+        ],
+        "classifications": [
+          "Fictional Darwin professional-stream pharmacist"
+        ]
+      }
+    ]
+  }
+}

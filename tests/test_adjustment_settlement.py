@@ -1,21 +1,27 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Check exact settlement and rejection of overlapping payroll credits."""
 
+import json
 from datetime import date
 from decimal import Decimal
 from fractions import Fraction
+from pathlib import Path
 
 import pytest
+from pydantic import TypeAdapter
 
 from microcosting_healthworkforce.adjustment_settlement import (
     AdjustmentLine,
     AdjustmentSettlement,
+    RetrospectiveAdjustment,
     reconcile_adjustment,
+    reconcile_retrospective_adjustment,
 )
 from microcosting_healthworkforce.capped_overtime import (
     DailyHistory,
     cost_capped_daily_overtime,
 )
+from microcosting_healthworkforce.source_registry import SourceRegistry
 from tests.checks import assert_that
 from tests.test_capped_overtime import activity, release, rule
 
@@ -66,41 +72,87 @@ def test_settlement_retains_signed_lines_and_separate_cash_date() -> None:
         )
 
 
+def pharmacy_transition() -> tuple[RetrospectiveAdjustment, SourceRegistry]:
+    """Load the shipped hypothetical comparison and its held source metadata."""
+    root = Path(__file__).resolve().parents[1]
+    case = root / "examples/dapane/nt-pharmacy-transition-synthetic.json"
+    payload = TypeAdapter(dict[str, object]).validate_json(case.read_bytes())
+    return (
+        RetrospectiveAdjustment.model_validate_json(json.dumps(payload["request"])),
+        SourceRegistry.model_validate_json(json.dumps(payload["sources"])),
+    )
+
+
 def test_pharmacy_transition_preserves_components_and_effective_boundary() -> None:
-    """Use reviewed counterfactual and credited amounts for the transition."""
-    market = AdjustmentLine(
-        line_id="market",
-        component="pharmacy-market",
-        starts_on=date(2026, 2, 6),
-        ends_on=date(2026, 5, 13),
-        entitled=Decimal("150.25"),
-        credited=Decimal("100.10"),
-        entitlement_evidence="synthetic amended market calculation",
-        credit_evidence="synthetic prior market payment",
+    """An earlier comparison is joined to the source effective at crystallisation."""
+    request, sources = pharmacy_transition()
+    result = reconcile_retrospective_adjustment(request, sources)
+    assert_that(result.differences == (Fraction(900), Fraction(1000)))
+    assert_that(result.net_difference == Fraction(1900))
+    assert_that(result.request == request)
+    assert_that(result.source.sha256 == request.source_sha256)
+    assert_that(result.source.effective_from == date(2026, 5, 13))
+    assert_that(result.request.authority.entitlement_from == date(2026, 2, 6))
+    assert_that(result.request.settlement.planned_payment_on is None)
+
+
+def test_retrospective_adjustment_rejects_dates_outside_the_review() -> None:
+    """The authorised work interval and authority availability are both binding."""
+    request, sources = pharmacy_transition()
+    first, *other = request.settlement.lines
+    after_transition = first.model_copy(update={"ends_on": date(2026, 5, 14)})
+    invalid_window = request.settlement.model_copy(
+        update={"lines": (after_transition, *other)},
     )
-    retention = market.model_copy(
-        update={
-            "line_id": "retention",
-            "component": "pharmacy-retention",
-            "entitled": Decimal("110.10"),
-            "credited": Decimal("120.25"),
-        },
+    with pytest.raises(ValueError, match="retrospective entitlement interval"):
+        reconcile_retrospective_adjustment(
+            request.model_copy(update={"settlement": invalid_window}),
+            sources,
+        )
+    early_review = request.settlement.model_copy(
+        update={"reviewed_on": date(2026, 5, 14)},
     )
-    result = reconcile_adjustment(
-        AdjustmentSettlement(
-            case_id="synthetic-pharmacy-transition",
-            currency="AUD",
-            crystallised_on=date(2026, 5, 13),
-            reviewed_on=date(2026, 5, 14),
-            as_known_on=date(2026, 5, 14),
-            planned_payment_on=None,
-            review_evidence="synthetic reviewed matched transition window",
-            lines=(market, retention),
+    with pytest.raises(ValueError, match="knowledge"):
+        reconcile_retrospective_adjustment(
+            request.model_copy(update={"settlement": early_review}),
+            sources,
+        )
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({"source_sha256": "0" * 64}, "source hash"),
+        (
+            {"classification": "Unmatched staff classification"},
+            "verified source coverage",
         ),
+    ],
+)
+def test_retrospective_source_binding(
+    changes: dict[str, str],
+    message: str,
+) -> None:
+    """An authority for a different scope or source edition cannot settle amounts."""
+    request, sources = pharmacy_transition()
+    with pytest.raises(ValueError, match=message):
+        reconcile_retrospective_adjustment(
+            request.model_copy(update=changes),
+            sources,
+        )
+
+
+def test_settlement_accepts_exact_fractional_entitlement() -> None:
+    """The settlement consumes an upstream rational result without decimal rounding."""
+    request, _sources = pharmacy_transition()
+    line = request.settlement.lines[0].model_copy(
+        update={"entitled": Fraction(10000, 3)},
     )
-    assert_that(result.differences == (Fraction("50.15"), Fraction("-10.15")))
-    assert_that(result.net_difference == Fraction(40))
-    assert_that(result.request.planned_payment_on is None)
+    settlement = request.settlement.model_copy(update={"lines": (line,)})
+    result = reconcile_adjustment(settlement)
+    assert_that(result.net_difference == Fraction(4600, 3))
+    replay = AdjustmentSettlement.model_validate_json(settlement.model_dump_json())
+    assert_that(reconcile_adjustment(replay) == result)
 
 
 def test_time_off_cash_settlement_uses_entitlement_not_base_adjustment() -> None:
