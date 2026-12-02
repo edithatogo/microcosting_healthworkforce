@@ -1363,12 +1363,12 @@ outside the checkout. The Dapane quote snapshots retain synthetic provenance.
 
 ## Phase 7: Installed qualification, source-only integration and handoff
 
-- [ ] Task: Run coherent final verification without weakening existing gates.
-  - [ ] Run affected/full strict tests, coverage, format/lint/type/security and
+- [x] Task: Run coherent final verification without weakening existing gates.
+  - [x] Run affected/full strict tests, coverage, format/lint/type/security and
     applicable mutation checks; retain cacheprovider and default zero retries.
-  - [ ] Build/inspect wheel and sdist for source/licence correctness and absence
+  - [x] Build/inspect wheel and sdist for source/licence correctness and absence
     of real documents, values, private receipts or raw workbook payloads.
-  - [ ] Exercise installed static/dynamic/legacy APIs and CLI outside the checkout.
+  - [x] Exercise installed static/dynamic/legacy APIs and CLI outside the checkout.
     Arrange owner-run original-workbook parity only for changed numerical paths;
     otherwise reuse exact unchanged source/runtime/native evidence with attribution.
 - [ ] Task: Freeze candidate/accepted releases and source-integration packet.
@@ -1380,6 +1380,11 @@ outside the checkout. The Dapane quote snapshots retain synthetic provenance.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Deliver one terminal handoff, update both tracks and the modernization
     dependency map, and retain blocked source/method tasks instead of false completion.
+
+The [shared package qualification](../../reviews/workforce-package-qualification-20261202.md)
+binds the inspected archives, installed static and dated ledger replays, and
+the original-workbook evidence to the qualified source. The open source and
+method decisions remain part of the release and handoff requirements.
 
 ## Dependencies, safe parallel progress and stop conditions
 

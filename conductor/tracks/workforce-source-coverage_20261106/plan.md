@@ -1015,8 +1015,8 @@ still need the specific appointment, classification and dated instruments.
     restricted contracts, values and private evidence remain outside public packets.
   - [ ] Update workbook/source documentation, matrix definitions and reproducible
     acquisition/recovery instructions; no automatic recurring acquisition job.
-- [ ] Task: Run applicable final qualification and source integration.
-  - [ ] Validate register/link/hash consistency and focused/full code gates, inspect
+- [~] Task: Run applicable final qualification and source integration.
+  - [x] Validate register/link/hash consistency and focused/full code gates, inspect
     package contents where changed, and reuse unchanged workbook/native receipts.
   - [ ] Use integration preflight, whole outgoing-range privacy scans and exact-head
     Actions before any authorised merge; verify receiving main before pruning.
@@ -1031,6 +1031,11 @@ includes the existing coverage handoff with the same payload fingerprint.
 Its installed replay verified the 38 source metadata inputs. The candidate
 preserves all 576 scope decisions and the two unresolved Victorian source
 records.
+
+The [shared installed-package qualification](../../reviews/workforce-package-qualification-20261202.md#coverage-candidate-and-installed-costing)
+reproduced the candidate from the archived source metadata. It records the
+coverage denominator, archive checks and evidence still required for
+historical and employer-specific cases.
 
 ### Reproducible candidate source handoff — 2 December 2026
 

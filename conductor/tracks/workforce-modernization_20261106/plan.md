@@ -366,9 +366,9 @@ badge route if applied. Metadata application is a separate repository task.
 
 - [x] Task: Record adopt/defer decisions for QMC, marimo, ty and documentation UI.
 - [x] Task: Record JAX/NumPyro and NMB/VOI prerequisites as deferred scope.
-- [ ] Task: Run coherent final full gates and clean installed-package checks.
-  - [ ] Reuse exact unchanged evidence and obtain designated-owner oracle readback.
-  - [ ] Separate implementation completion from unresolved scientific acceptance.
+- [x] Task: Run coherent final full gates and clean installed-package checks.
+  - [x] Reuse exact unchanged evidence and obtain designated-owner oracle readback.
+  - [x] Separate implementation completion from unresolved scientific acceptance.
 - [ ] Task: Prepare reviewed source-only integration packet for the integrator.
   - [ ] Screen complete outgoing history; exclude data and private artifacts.
   - [ ] Require exact-head hosted checks and receiving-main readback if later authorized.
@@ -385,8 +385,10 @@ badge route if applied. Metadata application is a separate repository task.
 | JAX or NumPyro | Defer | Establish a measured numerical or inference requirement beyond the current NumPy and Polars implementation and retain an independent comparison. |
 | NMB or VOI | Defer | Specify the decision alternatives, effectiveness outcomes, willingness-to-pay and agreed estimand. |
 
-Final package qualification, integration and scientific acceptance remain
-open. [Documentation and package evidence](#documentation-build-checkpoint--30-november-2026)
+The [shared package qualification](../../reviews/workforce-package-qualification-20261202.md)
+records the installed workbook, DSA and exploratory PSA comparison and the
+reused native test and mutation runs. The scientific acceptance requirements
+remain in Phase 2.
 
 ## Integration checkpoint — 6 November 2026
 

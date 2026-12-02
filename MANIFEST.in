@@ -1,6 +1,8 @@
 # Project-authored source-review metadata and examples; raw sources stay out.
+include uv.lock
 recursive-include tests *.py
 recursive-include examples/dapane *.json *.sha256
+include examples/unit_quotes/release.json examples/unit_quotes/snapshot.json examples/unit_quotes/events.json
 include conductor/reviews/workforce-*-fine-scope*.json
 include conductor/reviews/workforce-*-source*.json
 include conductor/reviews/workforce-qas-instruments.json
