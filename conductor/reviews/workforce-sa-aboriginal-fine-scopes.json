@@ -12,7 +12,12 @@
       "pay_point": "1",
       "employment_type": "full-time fixed-term",
       "instrument_family": "SA Public Sector Enterprise Agreement: Salaried 2026",
-      "source_ids": ["sa-salaried-2026", "sa-wchn-job-949158", "sa-wchn-role-949158"]
+      "source_ids": [
+        "sa-salaried-2026",
+        "sa-wchn-job-949158",
+        "sa-wchn-role-949158",
+        "sa-salaried-interim-award-2026-floor"
+      ]
     },
     {
       "scope_id": "sa-wchn-aboriginal-health-aso5-step4",
@@ -25,7 +30,12 @@
       "pay_point": "4",
       "employment_type": "full-time fixed-term",
       "instrument_family": "SA Public Sector Enterprise Agreement: Salaried 2026",
-      "source_ids": ["sa-salaried-2026", "sa-wchn-job-949158", "sa-wchn-role-949158"]
+      "source_ids": [
+        "sa-salaried-2026",
+        "sa-wchn-job-949158",
+        "sa-wchn-role-949158",
+        "sa-salaried-interim-award-2026-floor"
+      ]
     }
   ],
   "links": [
