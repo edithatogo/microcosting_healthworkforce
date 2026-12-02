@@ -40,6 +40,54 @@
       "kind": "employer classification context",
       "holding": "referenced_only",
       "reason": "Describes MCRI professional levels and steps; the report's 2018–2022 staff data excludes VCGS. Aggregate figures are not the 2022 salary schedule or study inputs."
+    },
+    {
+      "source_id": "vic-health-allied-admin-agreement-2021-2025",
+      "title": "Health and Allied Services, Managers and Administrative Workers (Victorian Public Sector) Enterprise Agreement 2021-2025",
+      "uri": "https://westernhealth.org.au/sites/default/files/2025-08/Health%20Allied-%20Managers%20and%20Admin%20Enterprise%20Agreement%202021-2025.pdf",
+      "edition": "2022 FWCA 1295",
+      "jurisdiction": "VIC",
+      "kind": "approved enterprise agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "db84fc0bb3b7ea577a33e7818e6f73b54347e60c6e8f4875331bf4d2f02add39",
+      "retrieved_at": "2026-12-02T09:45:12Z",
+      "effective_from": "2022-04-20",
+      "nominal_expiry": "2025-06-30",
+      "reason": "Schedule 3B Part 1 supplies the dated weekly rates cited by the workbook. Confirm the study role's employing entity, classification and pay point. The cited rates annualise to different amounts from the entered study bounds."
+    },
+    {
+      "source_id": "vic-medical-scientists-agreement-2021-2025",
+      "title": "Medical Scientists, Pharmacists and Psychologists Victorian Public Sector Enterprise Agreement 2021-2025",
+      "uri": "https://moynehealth.vic.gov.au/wp-content/uploads/2023/07/2021-2025-Medical-Scientists-Pharmacists-and-Psychologists-Victorian-Public-Sector-Single-Interest-Employers-Enterprise-Agr.pdf",
+      "edition": "2022 FWCA 4030",
+      "jurisdiction": "VIC",
+      "kind": "approved enterprise agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "184c2235b2550194a316521ef919ef1415ea9dba6f3003d7dab3ed28127dfde0",
+      "retrieved_at": "2026-11-06T00:17:06.509625Z",
+      "effective_from": "2022-11-28",
+      "nominal_expiry": "2025-11-30",
+      "reason": "The December 2022 schedule has RX1 and RZ7 amount matches. The workbook's lower grade label names RX4. Confirm the appointment, qualifications, increments and applicable payroll period."
+    },
+    {
+      "source_id": "vic-medical-specialists-agreement-2022-2026",
+      "title": "Medical Specialists (Victorian Public Health Sector) (AMA Victoria/ASMOF) Enterprise Agreement 2022-2026",
+      "uri": "https://amavic.com.au/media/rppjzdei/amavic_medical-specialists-enterprise-agreement-2022-2026.pdf",
+      "edition": "2022 FWCA 3771 (AE517968)",
+      "jurisdiction": "VIC",
+      "kind": "approved enterprise agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "4e5eae6493b54a74fff53a21270bda0d76bbe21890035a0163610c456f62f727",
+      "retrieved_at": "2026-12-02T09:45:37Z",
+      "effective_from": "2022-11-03",
+      "nominal_expiry": "2026-02-28",
+      "reason": "Appendix 2 Table 1.1 has matching Year 1 and Year 9 amounts for full-time doctors without additional private practice income. Confirm employer, year of service, salary arrangement and relevant payroll period."
     }
   ]
 }

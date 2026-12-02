@@ -737,7 +737,7 @@ its own evidence before admission into an accepted costing release.
 ## Phase 2: Historical source recovery and five-state public baseline
 
 - [~] Task: Recover the original instrument editions and supporting schedules.
-  - [ ] Resolve VIC HPA/MSEBA, grade/reference conflicts and employer-specific
+  - [~] Resolve VIC HPA/MSEBA, grade/reference conflicts and employer-specific
     MCRI bioinformatics applicability; preserve historical/current editions.
   - [ ] Resolve SA technical/ASO/PO/scientist/medical sources without treating an
     email or costing workbook as a legal pay instrument.
@@ -778,6 +778,13 @@ stream still require appointment evidence. The updated handoff has 149
 fine scopes, 161 links, 147 source IDs and 139 held fingerprints. The
 480 conditional broad references and all 576 default-cost exclusions are
 retained.
+
+The [Victorian salary qualification](../../reviews/workforce-package-qualification-20261202.md#victorian-historical-salary-schedules)
+links three dated agreements to the five workbook rows and compares all
+ten endpoints. Four amounts match selected schedule entries. The shared
+record also covers all 50 endpoints across the original study workbook.
+The original Victorian employers, grades and pay periods remain open,
+including the MCRI schedule and classification.
 
 ## Phase 3: Missing jurisdictions and broader public-sector workforce
 

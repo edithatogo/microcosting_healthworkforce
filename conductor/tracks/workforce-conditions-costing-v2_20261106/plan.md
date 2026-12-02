@@ -1107,6 +1107,12 @@ adds eight exact static and dated payroll calculations and their annual
 capacity basis. The original appointments and wider successor
 releases remain open.
 
+The [Victorian salary qualification](../../reviews/workforce-package-qualification-20261202.md#victorian-historical-salary-schedules)
+reuses the installed static and dated pricing and the existing bundled
+component check. It verifies nine declared historical examples and the
+four duplicate-availability rejections. Eligibility and payment for paid
+recall still require a reviewed case.
+
 ## Phase 5: Effective-dated activity/roster dynamic costing
 
 ### Declared appointment FTE transition — 2 December 2026
