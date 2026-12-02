@@ -401,6 +401,38 @@
         "profession_family": "research_academic",
         "sector": "public"
       }
+    },
+    {
+      "scope_id": "nsw-health-joint-clinical-academic",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "medical",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "wa-health-uwa-joint-clinical-academic",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "medical",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-health-nurse-research-specialist",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "nursing_midwifery",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "tas-public-health-project-research-nurse",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "nursing_midwifery",
+        "sector": "research_academic"
+      }
     }
   ]
 }

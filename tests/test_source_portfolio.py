@@ -21,7 +21,7 @@ from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from tests.checks import assert_that
 from tests.test_source_registry import source
 
-_BASELINE_COUNTS = (73, 79, 61, 71, 63)
+_BASELINE_COUNTS = (85, 95, 73, 80, 72)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -197,6 +197,10 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
             inventory("workforce-public-sector-fine-scopes.json"),
             sources("workforce-public-sector-sources.json"),
         ),
+        "research-appointments": (
+            inventory("workforce-research-appointments-fine-scopes.json"),
+            sources("workforce-research-appointments-sources.json"),
+        ),
     }
     decisions = load_scope_review(
         reviews / "workforce-source-gap-screening-20261106.csv",
@@ -222,6 +226,14 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
             for target, decision in decisions.items()
             if target.sector == "public"
         ),
+    )
+    nt_research_nurse = portfolio.targets_for(
+        GapTarget("NT", "nursing_midwifery", "research_academic"),
+    )
+    assert_that(len(nt_research_nurse) == 1)
+    assert_that(
+        nt_research_nurse
+        == portfolio.targets_for(GapTarget("NT", "research_academic", "public")),
     )
     assert_that(all(portfolio.review.missing_dimensions.values()))
     assert_that(

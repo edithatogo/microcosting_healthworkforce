@@ -803,13 +803,13 @@ its own evidence before admission into an accepted costing release.
 
 ## Phase 4: Private, not-for-profit, research, agency and contracted services
 
-- [ ] Task: Enumerate employer/industry-specific coverage and source routes.
+- [~] Task: Enumerate employer/industry-specific coverage and source routes.
   - [ ] Identify relevant national awards, enterprise agreements, employer
     schedules and appropriately authorised contract templates, rather than
     assigning one public instrument to an entire private profession.
   - [ ] Separate employee entitlements from agency charging/service fees and
     contracted-service terms; record relevant tax/on-cost questions as gaps.
-- [ ] Task: Acquire and verify later-sector batches.
+- [~] Task: Acquire and verify later-sector batches.
   - [ ] Preserve access/reuse restrictions; do not solicit confidential individual
     contracts, send messages or acquire new permissions/subscriptions by default.
   - [ ] Reconcile employer/occupation/industrial-system applicability and dated
@@ -818,6 +818,18 @@ its own evidence before admission into an accepted costing release.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Inspect source rights, applicability, gaps and unchanged private bindings;
     retain an honest batch/track status if the declared scope remains incomplete.
+
+### Research appointment review — 2 December 2026
+
+Nine held university sources add 12 appointment scopes. Four existing public
+scopes also link to the research review through their original role and source
+identities. Twelve additional research cells now have narrow references across
+six jurisdictions, bringing that sector to 37 of 96 and overall coverage to
+421 of 576. The 155 other cells are 59 research-appointment routes and 96
+service-contract routes. The portfolio has 85 fine scopes and 95 links to 73
+broad cells, with 80 source identities and 72 held fingerprints. Individual
+appointments, wage-effective dates and the applicable pay editions remain open
+for costing. [Research appointment review](../../reviews/workforce-costing-scope-20261130.md#research-and-university-appointments--2-december-2026)
 
 ## Phase 5: Coverage release, documentation and terminal handoff
 
