@@ -1,7 +1,8 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""Run explicit single-release or assignment-path costing from JSON."""
+"""Run single-release, knowledge-dated or assignment-path costing from JSON."""
 
 import argparse
+import json
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
@@ -36,7 +37,11 @@ from microcosting_healthworkforce.capacity_costing import (
     CapacityScenarioResult,
     capacity_scenario,
 )
-from microcosting_healthworkforce.condition_history import release_sha256
+from microcosting_healthworkforce.condition_history import (
+    ConditionHistory,
+    ReleasePin,
+    release_sha256,
+)
 from microcosting_healthworkforce.conditions import (
     ConditionCostResult,
     ConditionRelease,
@@ -299,7 +304,19 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     sources = parser.add_mutually_exclusive_group(required=True)
     sources.add_argument("--release", type=Path)
+    sources.add_argument("--history", type=Path, help="Reviewed condition history JSON")
     sources.add_argument("--timeline", type=Path)
+    history_selection = parser.add_mutually_exclusive_group()
+    history_selection.add_argument(
+        "--knowledge-date",
+        type=date.fromisoformat,
+        help="Select the latest history edition known by this date (YYYY-MM-DD)",
+    )
+    history_selection.add_argument(
+        "--replay-pin",
+        type=Path,
+        help="Replay the exact edition in a saved release pin JSON",
+    )
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--activity", type=Path)
     inputs.add_argument("--activity-receipt", type=Path)
@@ -443,18 +460,12 @@ def _minimum_engagement_output(release: ConditionRelease, path: Path) -> str:
     return TypeAdapter(MinimumEngagementReceipt).dump_json(recorded).decode()
 
 
-def main(argv: list[str] | None = None) -> int:
-    """Validate both inputs, then create a new output without overwriting files."""
-    parser = _parser()
-    args = parser.parse_args(argv)
-    _validate_comparison_options(parser, args)
-    if args.timeline is not None:
-        encoded = _timeline_output(parser, args)
-        with args.output.open("x", encoding="utf-8") as output:
-            output.write(encoded + "\n")
-        return 0
-    _validate_single_release_options(parser, args)
-    release = _load_release(args.release, args.workbook_origins)
+def _single_release_output(
+    parser: argparse.ArgumentParser,
+    args: argparse.Namespace,
+    release: ConditionRelease,
+) -> str:
+    """Dispatch the existing single-release calculation on a validated edition."""
     if args.minimum_engagement is not None:
         encoded = _minimum_engagement_output(release, args.minimum_engagement)
     elif args.minimum_tiered is not None:
@@ -545,6 +556,55 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(
             "An activity and timezone, a snapshot or a capacity request is required",
         )
+    return encoded
+
+
+def _history_output(parser: argparse.ArgumentParser, args: argparse.Namespace) -> str:
+    """Apply the existing costing modes to a selected or replayed edition."""
+    if args.workbook_origins is not None:
+        parser.error("Include workbook origins in the reviewed history edition")
+    selection: date | Path | None = args.knowledge_date or args.replay_pin
+    if selection is None:
+        parser.error("--history requires --knowledge-date or --replay-pin")
+    history_bytes = args.history.read_bytes()
+    history = ConditionHistory.model_validate_json(history_bytes)
+    if isinstance(selection, date):
+        release, pin = history.select(selection)
+    else:
+        pin = ReleasePin.model_validate_json(selection.read_bytes())
+        release = history.replay(pin)
+    output = _single_release_output(parser, args, release)
+    metadata = json.dumps(
+        {
+            "schema_version": 1,
+            "history_sha256": sha256(history_bytes).hexdigest(),
+            "release_pin": pin.model_dump(mode="json"),
+        },
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    # Embed the existing serializer's JSON without reparsing numeric fields.
+    return metadata.removesuffix("}") + f',"output":{output}}}'
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Validate both inputs, then create a new output without overwriting files."""
+    parser = _parser()
+    args = parser.parse_args(argv)
+    _validate_comparison_options(parser, args)
+    if args.history is None and (
+        args.knowledge_date is not None or args.replay_pin is not None
+    ):
+        parser.error("--knowledge-date and --replay-pin require --history")
+    if args.timeline is not None:
+        encoded = _timeline_output(parser, args)
+    else:
+        _validate_single_release_options(parser, args)
+        if args.history is not None:
+            encoded = _history_output(parser, args)
+        else:
+            release = _load_release(args.release, args.workbook_origins)
+            encoded = _single_release_output(parser, args, release)
     with args.output.open("x", encoding="utf-8") as output:
         output.write(encoded)
         output.write("\n")

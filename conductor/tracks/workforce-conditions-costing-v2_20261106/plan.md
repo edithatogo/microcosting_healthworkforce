@@ -1090,7 +1090,7 @@ individual sources, wider rule composition or the complete dynamic phase.
 
 ## Phase 6: API/CLI integration, scenarios and documentation
 
-- [ ] Task: Write failing public-interface integration tests first.
+- [~] Task: Write failing public-interface integration tests first.
   - [ ] Cover explicit static/dynamic selection, input/release/method paths, invalid
     requests, output lineage and unchanged default legacy CLI behaviour.
   - [ ] Verify new scenario wrappers call the same selected cost function; keep PSA
@@ -2296,3 +2296,19 @@ and the exact total `16718850000/99139283` AUD, with request, release and
 rule-source provenance. Eligibility and the pay period are fixture assumptions.
 Sixteen focused CLI and minimum rule checks passed on Python 3.15.2, including
 rejection of a mismatched rule-source hash before writing a receipt.
+
+### Knowledge-dated costing CLI — 2 December 2026
+
+The [v2 CLI](../../../docs/condition_release_history.md#select-or-replay-an-edition-from-the-cli)
+now uses the existing condition history to select a release at a supplied
+knowledge date or replay a saved release pin. Both choices run through the
+same existing single-release calculation. The result retains the exact
+submitted history fingerprint and selected pin. The selected edition keeps
+its own source and workbook lineage.
+
+In the fictional correction, two hours of February work give AUD 100 as
+known in March, then AUD 110 as known from June. The original pin reproduces
+the AUD 100 receipt after the correction is appended. Nineteen focused
+history, CLI and minimum-engagement checks passed on Python 3.15.2. The
+checks include rejection of altered edition content and invalid history
+options before an output file is created.

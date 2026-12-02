@@ -60,6 +60,61 @@ The history is linear for one scope. Price dated work through the selected
 release and apply separate payroll evidence for legal pay-period and payment
 timing.
 
+## Select or replay an edition from the CLI
+
+Use `--history` with `--knowledge-date` to choose a reviewed edition for any
+single-release costing request. Use `--replay-pin` with a saved pin to repeat
+the selection against the retained history, including after an edition is
+appended. Keep the work date or activity interval in the same costing request.
+Include workbook origins in the reviewed edition before sealing the history.
+
+The version 1 output records the submitted history file's SHA-256, the
+`release_pin` and the usual calculation JSON under `output`. Use
+`--snapshot-receipt` or `--activity-receipt` to include the request and its
+fingerprint in that calculation JSON. For dated activities, also supply the
+local timezone. Retain the original request and applicable rule review for
+replay.
+
+From a checkout with the v2 CLI and `jq` available, reuse the fictional
+[salary release](../examples/dapane/tiered-roster-synthetic-release.json).
+This example changes the annual salary from AUD 100,000 to 110,000 in a
+fictional correction first known on 1 June 2026. Both editions cover the
+same two hours of February work.
+
+```sh
+run_dir=$(mktemp -d)
+jq -n --slurpfile original examples/dapane/tiered-roster-synthetic-release.json '
+  $original[0] as $release
+  | {editions: [
+      {release: $release, known_from: "2026-01-01"},
+      {
+        release: ($release
+          | .release_id = "step-one-corrected"
+          | (.conditions[] | select(.kind == "salary")).value = "110000"),
+        known_from: "2026-06-01",
+        supersedes: $release.release_id
+      }
+    ]}
+' > "$run_dir/history.json"
+printf '%s\n' '{"as_of":"2026-02-01","hours":"2"}' > "$run_dir/work.json"
+
+microcosting-healthworkforce-v2 --history "$run_dir/history.json" \
+  --knowledge-date 2026-03-01 --snapshot-receipt "$run_dir/work.json" \
+  --output "$run_dir/original.json"
+microcosting-healthworkforce-v2 --history "$run_dir/history.json" \
+  --knowledge-date 2026-06-01 --snapshot-receipt "$run_dir/work.json" \
+  --output "$run_dir/correction.json"
+jq '.release_pin' "$run_dir/original.json" > "$run_dir/pin.json"
+microcosting-healthworkforce-v2 --history "$run_dir/history.json" \
+  --replay-pin "$run_dir/pin.json" --snapshot-receipt "$run_dir/work.json" \
+  --output "$run_dir/replay.json"
+```
+
+The original snapshot costs AUD 100. The correction costs AUD 110. Replaying
+the original pin returns the original AUD 100 receipt and checks the edition's
+canonical hash. Appending to the history changes the history file hash.
+This scenario assumes the scope of both fictional salary editions.
+
 ## Review candidate conditions
 
 A `ConditionCandidateSet` retains proposed typed values, their held source
