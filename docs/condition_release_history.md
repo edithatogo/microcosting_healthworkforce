@@ -1,7 +1,8 @@
 # Knowledge-dated condition releases
 
 `ConditionHistory` stores a caller-reviewed linear series of full condition
-releases for one jurisdiction, employer, classification and costing method.
+releases for one jurisdiction, employer, classification, employment basis and
+costing method.
 Each edition has a unique release ID, a `known_from` date and, after the first,
 the identity it supersedes. Knowledge dates must increase. These are explicit
 modeller assertions; the library does not infer a decision's publication date,
@@ -152,10 +153,19 @@ given date, independently of component labels. A candidate may retain
 competing records for review. A release can use different bases in adjacent
 periods.
 
+Declare the appointment's work pattern on the candidate or directly on the
+release, for example `"employment_basis":{"kind":"part_time","fte":"1/2"}`.
+FTE is an exact fraction of the full-time ordinary-hours schedule. Supply an
+FTE of one for `full_time`, a positive fraction below one for `part_time`, or
+a known fraction when available for `casual`. A condition with its own basis
+must match the release's basis. The candidate and release fingerprints include
+the declaration, and the static and dated results retain it. Historical
+inputs without an explicit basis keep their original JSON and fingerprints.
+
 For explicitly declared changes between classifications, use the separate
 [assignment timeline costing API](assignment_costing.md). It composes independently
-scoped condition releases with dated decision evidence while preserving this
-single-classification history contract.
+scoped condition releases with dated decision evidence and supports changes
+in employment basis under the same classification.
 
 ## Freeze the successor candidate
 

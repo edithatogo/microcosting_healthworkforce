@@ -3,11 +3,18 @@
 
 from datetime import UTC, date, datetime, time, timedelta
 from fractions import Fraction
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 from zoneinfo import ZoneInfo
 lazy from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    TypeAdapter,
+    field_validator,
+    model_validator,
+)
 
 from microcosting_healthworkforce.numeric import fraction_to_decimal
 lazy from microcosting_healthworkforce.costing import Activity
@@ -18,6 +25,34 @@ lazy from microcosting_healthworkforce.source_registry import SourceRegistry
 
 ConditionKind = Literal["salary", "paid_hours", "fixed_annual", "salary_fraction"]
 ConditionUnit = Literal["AUD/year", "hours/year", "fraction"]
+_FRACTION_ADAPTER = TypeAdapter(Fraction)
+
+
+class EmploymentBasis(BaseModel):
+    """Declared work pattern and ordinary-hours fraction for one appointment."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    kind: Literal["full_time", "part_time", "casual"]
+    fte: Fraction | None = Field(default=None, gt=0, le=1)
+
+    @field_validator("fte", mode="before")
+    @classmethod
+    def restore_fraction(cls, value: object) -> object:
+        """Restore the exact fraction string when revalidating a serialized release."""
+        if isinstance(value, str):
+            return _FRACTION_ADAPTER.validate_python(value, strict=False)
+        return value
+
+    @model_validator(mode="after")
+    def consistent_fraction(self) -> Self:
+        """Require the declared fraction to agree with the work pattern."""
+        if self.kind == "full_time" and self.fte != 1:
+            msg = "Full-time employment basis requires an FTE of one"
+            raise ValueError(msg)
+        if self.kind == "part_time" and (self.fte is None or self.fte == 1):
+            msg = "Part-time employment basis requires an FTE below one"
+            raise ValueError(msg)
+        return self
 
 
 class WorkbookConditionOrigin(BaseModel):
@@ -34,6 +69,12 @@ class WorkbookConditionOrigin(BaseModel):
 def _is_none(value: object) -> bool:
     """Omit newly optional evidence from existing serialized releases."""
     return value is None
+
+
+OptionalEmploymentBasis = Annotated[
+    EmploymentBasis | None,
+    Field(exclude_if=_is_none),
+]
 
 
 def _is_empty(value: tuple[object, ...]) -> bool:
@@ -97,6 +138,7 @@ class Condition(BaseModel):
     included_components: tuple[str, ...] = ()
     workbook_origin: WorkbookConditionOrigin | None = None
     payroll_salary_divisor: PayrollSalaryDivisor | None = None
+    employment_basis: OptionalEmploymentBasis = None
 
     @model_validator(mode="after")
     def valid_condition(self) -> Self:
@@ -148,6 +190,7 @@ class ConditionRelease(BaseModel):
     as_known_at: date | None = None
     sources: SourceRegistry
     conditions: tuple[Condition, ...]
+    employment_basis: OptionalEmploymentBasis = None
 
     @model_validator(mode="after")
     def validate_release(self) -> Self:
@@ -167,7 +210,7 @@ class ConditionRelease(BaseModel):
             ):
                 msg = "Workbook conditions require verified cell applicability"
                 raise ValueError(msg)
-            self._validate_source(item)
+            self._validate_condition_evidence(item)
         self.require_publications_by(self.as_known_at)
         self.require_retrievals_by(self.as_known_at)
         for index, left in enumerate(self.conditions):
@@ -228,8 +271,14 @@ class ConditionRelease(BaseModel):
                 used.update(source.source_id for source in divisor.sources)
         return used
 
-    def _validate_source(self, item: Condition) -> None:
-        """Validate salary and independently cited divisor evidence separately."""
+    def _validate_condition_evidence(self, item: Condition) -> None:
+        """Validate the condition's declared scope and each cited source."""
+        if (
+            item.employment_basis is not None
+            and item.employment_basis != self.employment_basis
+        ):
+            msg = "Condition employment basis does not match the release"
+            raise ValueError(msg)
         self._validate_reference(item, item)
         divisor = item.payroll_salary_divisor
         if divisor is not None:
@@ -319,6 +368,7 @@ class ConditionCostResult(BaseModel):
     exact_total_numerator: int
     exact_total_denominator: int = Field(gt=0)
     segments: tuple[ConditionCostSegment, ...]
+    employment_basis: OptionalEmploymentBasis = None
 
 
 def exact_hourly_components(
@@ -378,6 +428,7 @@ class ConditionSnapshotResult(BaseModel):
     exact_total_numerator: int
     exact_total_denominator: int = Field(gt=0)
     conditions: tuple[Condition, ...]
+    employment_basis: OptionalEmploymentBasis = None
 
 
 def cost_condition_snapshot(
@@ -415,6 +466,7 @@ def cost_condition_snapshot(
         conditions=tuple(
             c for c in release.conditions if c.effective_from <= when < c.effective_to
         ),
+        employment_basis=release.employment_basis,
     )
 
 
@@ -482,4 +534,5 @@ def cost_condition_activity(
         exact_total_numerator=exact_total.numerator,
         exact_total_denominator=exact_total.denominator,
         segments=tuple(segments),
+        employment_basis=release.employment_basis,
     )

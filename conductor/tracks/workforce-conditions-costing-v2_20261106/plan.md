@@ -1084,6 +1084,8 @@ slightly from an independently projected total under finite precision.
   - [ ] Separate explicit resource quantities, accepted unit prices, component
     rules, paid cost and productive capacity; emit totals, currency/price date,
     method/release/source lineage and diagnostic decisions.
+  - [x] Retain the declared appointment work pattern and FTE through candidate
+    review, acceptance and nominal-hour valuation.
   - [x] Reuse the existing legacy calculation through an explicit compatibility
     adapter; introduce no silent change to its defaults, direct outputs or priors.
   - [ ] Reject unresolved v2 inputs rather than applying legacy zero/neutral fallbacks.
@@ -1095,6 +1097,23 @@ slightly from an independently projected total under finite precision.
     and applicable full checks; retain any unresolved method/coverage blockers.
 
 ## Phase 5: Effective-dated activity/roster dynamic costing
+
+### Declared appointment FTE transition — 2 December 2026
+
+The candidate and release can identify a full-time, part-time or casual work
+pattern with an exact declared FTE. The same validator rejects a condition
+tagged for a different appointment basis. A reviewed change of basis uses
+adjacent assignment states and separately pinned releases.
+
+In the same-classification synthetic case, a half-time appointment prices an
+hour at AUD 54 and the full-time appointment prices an hour at AUD 52.
+The dated activity across the change costs exactly AUD 106. The release
+includes the reviewed amounts for each appointment, while the request
+supplies the worked hours. All 62 affected cases passed on Python 3.15.2.
+The installed CLI reproduced the scoped snapshot and both dated rows and
+rejected a mismatched condition before writing an output. Earlier candidate
+and release fingerprints and three CLI outputs matched byte for byte.
+[Worked example](../../../docs/assignment_costing.md#quantities-ledgers-and-replay)
 
 ### WA authorised senior-practitioner extension
 

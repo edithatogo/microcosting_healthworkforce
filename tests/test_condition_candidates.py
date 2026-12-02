@@ -1,6 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Review held candidate values and unresolved gaps into a pinned release."""
 
+import json
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -179,6 +180,42 @@ def test_review_requires_one_active_pay_basis(
     selected, _ = build_condition_subset(draft, chosen)
     result = cost_condition_snapshot(selected, date(2026, 6, 1), Decimal(2))
     assert_that(result.total == Decimal(100))
+
+
+def test_review_keeps_conditions_in_the_declared_employment_basis(
+    candidates: ConditionCandidateSet,
+) -> None:
+    """Bind reviewed appointment amounts and reject a different declared basis."""
+    part_time = {"kind": "part_time", "fte": "1/2"}
+    full_time = {"kind": "full_time", "fte": "1"}
+    salary, hours = candidates.conditions
+    conditions = [
+        salary.model_dump(mode="json") | {"employment_basis": full_time},
+        hours.model_dump(mode="json") | {"value": "1000"},
+    ]
+    draft_data = candidates.model_dump(mode="json") | {
+        "employment_basis": part_time,
+        "conditions": conditions,
+    }
+    draft = ConditionCandidateSet.model_validate_json(json.dumps(draft_data))
+    wrong_review = review(draft)
+    with pytest.raises(ValueError, match=r"employment basis.*release"):
+        build_condition_subset(draft, wrong_review)
+
+    conditions[0] = salary.model_dump(mode="json") | {
+        "employment_basis": part_time,
+        "value": "50000",
+    }
+    corrected = ConditionCandidateSet.model_validate_json(json.dumps(draft_data))
+    with pytest.raises(ValueError, match="hash does not match"):
+        build_condition_subset(corrected, wrong_review)
+    accepted, _ = build_condition_subset(corrected, review(corrected))
+    priced = cost_condition_snapshot(accepted, date(2026, 6, 1), Decimal(2))
+    assert_that(priced.total == Decimal(100))
+    assert_that(priced.model_dump(mode="json")["employment_basis"] == part_time)
+    assert_that(
+        priced.conditions[0].model_dump(mode="json")["employment_basis"] == part_time,
+    )
 
 
 def test_review_rejects_missing_or_stale_dispositions(

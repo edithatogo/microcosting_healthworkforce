@@ -77,25 +77,29 @@ result = cost_assignment_snapshot(
 
 The supplied release must actually cover the requested local dates and be known
 at the cutoff. Add contiguous states with their own decision evidence and
-independently scoped releases for declared classification changes. Existing
-`ConditionHistory` continues to model editions within one classification.
+independently scoped releases for changes in classification or employment
+basis. `ConditionHistory` models successive editions within one scope.
 
 ## Quantities, ledgers and replay
 
 Activities must name the timeline subject and contain at most one resource.
 Duplicate IDs, overlap for that subject and empty activity requests fail.
 Explicit zero quantities still require state and price coverage throughout.
-Changing employment FTE does not automatically multiply worked hours or an
-already proportionate salary again; quantities and annual salary/paid-hours bases
-remain explicit inputs with their own interpretation.
+Use the reviewed salary, paid hours and allowances for each appointment.
+For a synthetic half-time appointment with AUD 50,000 salary, 1,000 annual paid
+hours and an AUD 4,000 fixed annual allowance, one hour costs AUD 54. Its
+full-time successor supplies AUD 100,000 salary and 2,000 paid hours with the
+same allowance. One hour costs AUD 52. An activity spanning one hour in each
+state costs exactly AUD 106.
 
 Results retain the validated complete timeline, original ordered activities or
 snapshot instant, every state/decision/release pin, condition IDs and exact
 rational hours/component amounts. Totals are `Fraction` values in AUD, aggregated
 before any caller-selected rounding. Decimal projections in underlying condition
 pricing do not become the aggregation oracle. Preserve the timeline SHA-256 with
-the run; changing a source, decision, interval or knowledge assertion changes
-that pin. Reusing a release ID for different content within a path fails.
+the run. The pin includes the declared employment basis, and each row links
+its cost to the corresponding state and release. Reusing a release ID for
+different content within a path fails.
 
 A frozen earlier timeline can be replayed independently of a later decision
 snapshot. The result is a nominal-hour valuation: historical cash paid, backpay,
