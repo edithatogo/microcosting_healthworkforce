@@ -500,5 +500,355 @@
         }
       ]
     }
-  }
+  },
+  "overtime": {
+    "profiles": {
+      "first-two-hours": [
+        {
+          "threshold_hours": "0",
+          "multiplier": "1.5"
+        },
+        {
+          "threshold_hours": "2",
+          "multiplier": "2"
+        }
+      ],
+      "first-three-hours": [
+        {
+          "threshold_hours": "0",
+          "multiplier": "1.5"
+        },
+        {
+          "threshold_hours": "3",
+          "multiplier": "2"
+        }
+      ],
+      "double-time": [
+        {
+          "threshold_hours": "0",
+          "multiplier": "2"
+        }
+      ],
+      "double-and-a-half-time": [
+        {
+          "threshold_hours": "0",
+          "multiplier": "2.5"
+        }
+      ]
+    },
+    "awards": [
+      {
+        "source_id": "ma000007-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000007-hew-5-1-other-20260701"
+        ],
+        "basis": "minimum_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-two-hours",
+          "saturday": "first-two-hours",
+          "sunday": "double-time",
+          "public_holiday": "double-and-a-half-time"
+        },
+        "citation": "Clause 22.1, read with clause 15.",
+        "scope": "Approved full-time overtime outside or beyond ordinary or rostered hours for non-PACCT staff. Recall and rest-break provisions have separate conditions."
+      },
+      {
+        "source_id": "ma000007-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000007-hew-5-1-pacct-20260701"
+        ],
+        "basis": "minimum_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-three-hours",
+          "saturday": "first-three-hours",
+          "sunday": "double-time",
+          "public_holiday": "double-and-a-half-time"
+        },
+        "citation": "Clause 22.1, read with clause 15, including the PACCT exception.",
+        "scope": "Approved full-time overtime outside or beyond ordinary or rostered hours for PACCT staff. The three-hour first tier applies Monday to Saturday. Recall and rest-break provisions have separate conditions."
+      },
+      {
+        "source_id": "ma000012-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000012-community-pharmacist-20260701"
+        ],
+        "basis": "minimum_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-two-hours",
+          "saturday": "first-two-hours",
+          "sunday": "double-time",
+          "public_holiday": "double-and-a-half-time"
+        },
+        "citation": "Clauses 21.2 and 21.4, Table 5.",
+        "scope": "Full-time overtime at the applicable classification minimum when the appointment meets a clause 21.2 trigger. Review hours, shift and roster records."
+      },
+      {
+        "source_id": "ma000027-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000027-physiotherapist-aqf7-year1-20260701",
+          "ma000027-dental-assistant-level3-20260701",
+          "ma000027-pathology-collector-level5-20260701",
+          "ma000027-health-industry-cleaner-level1-20260701"
+        ],
+        "basis": "minimum_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-two-hours",
+          "saturday": "first-two-hours",
+          "sunday": "double-time",
+          "public_holiday": "double-and-a-half-time"
+        },
+        "citation": "Clauses 25.1(a) and 25.2.",
+        "scope": "Full-time eligible overtime for the linked pay points. The clause 25.2 rate substitutes for the clause 26 penalties and loadings. Review overtime triggers and rest periods separately."
+      },
+      {
+        "source_id": "ma000031-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000031-resident-medical-practitioner-1-20260701"
+        ],
+        "basis": "ordinary_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-two-hours",
+          "saturday": "first-two-hours",
+          "sunday": "double-time",
+          "public_holiday": "double-and-a-half-time"
+        },
+        "citation": "Clauses 20.1 and 20.2, full-time column.",
+        "scope": "Eligible full-time resident medical practitioner overtime using the ordinary hourly rate. The published scope excludes senior doctors. Review the actual hours and any specific roster provisions."
+      },
+      {
+        "source_id": "ma000034-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000034-non-aged-care-nurse-level1-point1-20260701"
+        ],
+        "basis": "minimum_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-two-hours",
+          "saturday": "first-two-hours",
+          "sunday": "double-time",
+          "public_holiday": "double-and-a-half-time"
+        },
+        "citation": "Clause 19.1(a)–(c), read with clause 13.",
+        "scope": "Eligible full-time overtime for the named non-aged-care level and pay point. The rate substitutes for shift and weekend loadings. Registered nurse levels 4 and 5 are outside the general provision."
+      },
+      {
+        "source_id": "ma000098-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000098-ambulance-officer-year1-20260701"
+        ],
+        "basis": "ordinary_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-two-hours",
+          "saturday": "double-time",
+          "sunday": "double-time",
+          "public_holiday": "double-and-a-half-time"
+        },
+        "citation": "Clauses 20.1 and 20.2, excess-hours and public-holiday rows.",
+        "scope": "Eligible full-time work above fixed hours, with each day calculated separately. For public holidays use excess over rostered hours. Review the separate rules for spread of hours, rest and on-call work."
+      },
+      {
+        "source_id": "ma000115-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000115-generalist-grade3-level1-20260701"
+        ],
+        "basis": "minimum_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-two-hours"
+        },
+        "citation": "Clause 20.1(a), read with clause 13.3(a).",
+        "scope": "Full-time weekday overtime exceeding fixed hours or outside the ordinary span. Public holidays, weekend interactions and the broken-shift spread in clause 20.1(b) require separate review."
+      }
+    ]
+  },
+  "on_call": [
+    {
+      "source_id": "ma000027-official-award-source-20261201",
+      "source_sha256": "0a35755a0bd01020ff71218b29a7c10e6240a4b4cccfd53d0ae3c6967b5dff74",
+      "wage_candidate_ids": [
+        "ma000027-physiotherapist-aqf7-year1-20260701",
+        "ma000027-dental-assistant-level3-20260701",
+        "ma000027-pathology-collector-level5-20260701",
+        "ma000027-health-industry-cleaner-level1-20260701"
+      ],
+      "citation": "MA000027 on-call allowance provisions.",
+      "scope": "Employer-required on-call duty. Review the applicable day and the 24-hour or part-period allocation.",
+      "rates": {
+        "monday_to_saturday": {
+          "value": "26.34",
+          "basis": "AUD_per_24_hours_or_part",
+          "citation": "Clause 23.2(d)(i)."
+        },
+        "sunday_or_public_holiday": {
+          "value": "52.56",
+          "basis": "AUD_per_24_hours_or_part",
+          "citation": "Clause 23.2(d)(ii)."
+        }
+      },
+      "first_full_pay_period_on_or_after": "2026-07-01"
+    },
+    {
+      "source_id": "ma000031-official-award-source-20261201",
+      "source_sha256": "b7ee62dba68cd5a8d0715dc6f83373cf92c78eadfee20c9a09670e44d2a5a5fd",
+      "wage_candidate_ids": [
+        "ma000031-resident-medical-practitioner-1-20260701"
+      ],
+      "citation": "MA000031 on-call allowance provisions.",
+      "scope": "A covered non-senior medical practitioner required to be on-call. Supply the reviewed daily rate and the qualifying days.",
+      "rates": {
+        "non_senior_practitioner": {
+          "value": "0.10",
+          "basis": "fraction_of_daily_rate",
+          "citation": "Clause 20.3(a)."
+        }
+      }
+    },
+    {
+      "source_id": "ma000031-official-award-source-20261201",
+      "source_sha256": "b7ee62dba68cd5a8d0715dc6f83373cf92c78eadfee20c9a09670e44d2a5a5fd",
+      "wage_candidate_ids": [],
+      "citation": "MA000031 on-call allowance provisions.",
+      "scope": "Separate senior doctor provision. The allowance is part of salary for all purposes, including leave and superannuation. No senior wage point is linked in this candidate.",
+      "rates": {
+        "senior_doctor": {
+          "value": "0.10",
+          "basis": "fraction_of_annual_base_salary",
+          "citation": "Clause 20.3(c)."
+        }
+      },
+      "salary_for_all_purposes": true
+    },
+    {
+      "source_id": "ma000034-official-award-source-20261201",
+      "source_sha256": "7f8a0c3732106698bdb60d7f0586c71396d135c8ffc90a00c3f487f6100cc18f",
+      "wage_candidate_ids": [
+        "ma000034-non-aged-care-nurse-level1-point1-20260701"
+      ],
+      "citation": "MA000034 on-call allowance provisions.",
+      "scope": "Employer-required on-call duty at the employee's private residence or another agreed place. The major portion determines the day category for the entire on-call period.",
+      "rates": {
+        "weekday": {
+          "value": "28.66",
+          "basis": "AUD_per_24_hours_or_part",
+          "citation": "Clause 17.2(a)(i)."
+        },
+        "saturday": {
+          "value": "43.17",
+          "basis": "AUD_per_24_hours_or_part",
+          "citation": "Clause 17.2(a)(i)–(ii)."
+        },
+        "sunday_public_holiday_or_non_rostered_day": {
+          "value": "50.37",
+          "basis": "AUD_per_24_hours_or_part",
+          "citation": "Clause 17.2(a)(i)."
+        }
+      },
+      "first_full_pay_period_on_or_after": "2026-07-01"
+    },
+    {
+      "source_id": "ma000098-official-award-source-20261201",
+      "source_sha256": "735977f04fca8f627b06af6ca67e346647a7534c32a7ee4b95f2848497d28269",
+      "wage_candidate_ids": [
+        "ma000098-ambulance-officer-year1-20260701"
+      ],
+      "citation": "MA000098 on-call allowance provisions.",
+      "scope": "Distinguish rostered off-duty readiness from radio or telephone control-call work. Review eligibility, complete paid units and interaction with recall.",
+      "rates": {
+        "on_call": {
+          "value": "4.38",
+          "basis": "AUD_per_hour_or_part",
+          "citation": "Clause 18.2(h)."
+        },
+        "control_call": {
+          "value": "6.24",
+          "basis": "AUD_per_hour_or_part",
+          "citation": "Clause 18.2(i)."
+        }
+      },
+      "first_full_pay_period_on_or_after": "2026-07-01"
+    },
+    {
+      "source_id": "ma000115-official-award-source-20261201",
+      "source_sha256": "981cb77551533a465a1c26bee2f160f1ba57a9081f5f309ec5056ba8a164c3f0",
+      "wage_candidate_ids": [
+        "ma000115-generalist-grade3-level1-20260701"
+      ],
+      "citation": "MA000115 on-call allowance provisions.",
+      "scope": "Employer-rostered readiness after ordinary working hours. Review the off-duty or public holiday period and any separate recall payment.",
+      "rates": {
+        "off_duty": {
+          "value": "24.52",
+          "basis": "AUD_per_24_hours_or_part",
+          "citation": "Clause 20.7(a)(i)."
+        },
+        "public_holiday": {
+          "value": "49.05",
+          "basis": "AUD_per_24_hours_or_part",
+          "citation": "Clause 20.7(a)(ii)."
+        }
+      },
+      "first_full_pay_period_on_or_after": "2026-07-01"
+    }
+  ],
+  "progression": [
+    {
+      "source_id": "ma000027-official-award-source-20261201",
+      "wage_candidate_ids": [
+        "ma000027-physiotherapist-aqf7-year1-20260701"
+      ],
+      "citation": "Clause 16.1.",
+      "scope": "Full-time annual movement, or 1,824 hours of similar experience for part-time or casual progression. Review acquired and used skills and the applicable commencement.",
+      "next_pay_point": "AQF Level 7—2nd – 3rd year",
+      "next_amounts_aud": {
+        "week": "1409.00",
+        "hour": "37.08"
+      },
+      "next_wage_citation": "Clause 16.3(c), AQF Level 7—2nd – 3rd year.",
+      "part_time_or_casual_hours": 1824
+    },
+    {
+      "source_id": "ma000031-official-award-source-20261201",
+      "wage_candidate_ids": [
+        "ma000031-resident-medical-practitioner-1-20260701"
+      ],
+      "citation": "Clause 16.2.",
+      "scope": "Full-time annual movement, or 1,824 hours of similar experience for part-time or casual progression. Review acquired and used skills and the applicable commencement.",
+      "next_pay_point": "Pay point 2",
+      "next_amounts_aud": {
+        "year": "73370",
+        "week": "1410.96",
+        "hour": "37.13"
+      },
+      "next_wage_citation": "Clause 16.1(b), Pay point 2.",
+      "part_time_or_casual_hours": 1824
+    },
+    {
+      "source_id": "ma000034-official-award-source-20261201",
+      "wage_candidate_ids": [
+        "ma000034-non-aged-care-nurse-level1-point1-20260701"
+      ],
+      "citation": "Clause 15.2.",
+      "scope": "Non-aged-care progression by annual movement for full-time staff or 1,786 experience hours for part-time or casual staff. Review skills, practice knowledge and the applicable commencement.",
+      "next_pay_point": "Pay point 2",
+      "next_amounts_aud": {
+        "week": "1244.50",
+        "hour": "32.75"
+      },
+      "next_wage_citation": "Clause 15.1(c)(i), Pay point 2.",
+      "part_time_or_casual_hours": 1786
+    },
+    {
+      "source_id": "ma000115-official-award-source-20261201",
+      "wage_candidate_ids": [
+        "ma000115-generalist-grade3-level1-20260701"
+      ],
+      "citation": "Clause 12.3.",
+      "scope": "Within-grade progression after continuous employment, competency and satisfactory performance. Review any required use of enhanced skills or the employer's applicable appraisal, and the pay-change date.",
+      "next_pay_point": "Level 2",
+      "next_amounts_aud": {
+        "week": "1310.00",
+        "hour": "34.47"
+      },
+      "next_wage_citation": "Clause 16.1(a)(ii), Level 2.",
+      "minimum_continuous_months": 12
+    }
+  ]
 }

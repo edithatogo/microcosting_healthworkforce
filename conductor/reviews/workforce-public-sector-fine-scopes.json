@@ -168,8 +168,10 @@
       "occupation": "Medical Retrieval Consultant, Coordination",
       "classification": "SMO2.1–SMO2.3",
       "employment_type": "Casual",
+      "instrument_family": "Medical Officers Northern Territory Public Sector 2026–2029 Enterprise Agreement",
       "source_ids": [
-        "nt-health-medical-retrieval-360658"
+        "nt-health-medical-retrieval-360658",
+        "nt-medical-2026"
       ]
     },
     {
@@ -433,6 +435,22 @@
         "vic-allied-health-agreement-ae518146"
       ],
       "pay_point": "1"
+    },
+    {
+      "scope_id": "wa-study-pathologist-arrangement-a-2022",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian public health system",
+      "employer_class": "WA public health employers covered by clause 3 of the registered agreement",
+      "occupation": "Pathologist",
+      "classification": "Consultant under Arrangement A",
+      "employment_type": "full-time",
+      "instrument_family": "WA Health System - Medical Practitioners - AMA Industrial Agreement 2022",
+      "effective_from": "2022-09-02",
+      "effective_to": "2023-07-01",
+      "source_ids": [
+        "wa-health-ama-medical-practitioners-agreement-2022-registration",
+        "wa-health-ama-medical-practitioners-agreement-2022-varied-2024"
+      ]
     },
     {
       "scope_id": "wa-public-resident-medical-officer-year1",
@@ -771,6 +789,14 @@
       "broad": {
         "jurisdiction": "VIC",
         "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-study-pathologist-arrangement-a-2022",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "medical",
         "sector": "public"
       }
     },

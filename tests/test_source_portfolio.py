@@ -31,9 +31,9 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 284
-_SOURCE_RECORD_COUNT = 187
-_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 511, 480, _SOURCE_RECORD_COUNT, 178)
+_FINE_SCOPE_COUNT = 285
+_SOURCE_RECORD_COUNT = 191
+_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 512, 480, _SOURCE_RECORD_COUNT, 182)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -165,6 +165,38 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
         & {scope.scope_id for scope in portfolio.targets_for(tas_research)},
     )
     sources = {record.source_id: record for record in portfolio.sources.records}
+    pathologist = next(
+        scope
+        for scope in portfolio.targets_for(GapTarget("WA", "medical", "public"))
+        if scope.scope_id == "wa-study-pathologist-arrangement-a-2022"
+    )
+    registered, varied = (sources[source] for source in pathologist.source_ids)
+    assert_that(pathologist.employer is None and pathologist.pay_point is None)
+    assert_that(
+        pathologist.effective_from == registered.approved_on == date(2022, 9, 2),
+    )
+    assert_that(varied.approved_on == date(2024, 3, 28))
+    assert_that(registered.applicability == varied.applicability == "unresolved")
+    assert_that(
+        set(portfolio.related_source_chain(pathologist.scope_id))
+        == {
+            registered.source_id,
+            varied.source_id,
+            "wa-health-ama-medical-practitioners-agreement-2016",
+        },
+    )
+    assert_that(
+        sources["wa-health-ama-medical-practitioners-agreement-2024"].supersedes
+        == (varied.source_id,),
+    )
+    nt_medical = sources["nt-medical-2026"]
+    assert_that(
+        portfolio.related_source_chain("nt-health-aeromedical-retrieval-consultant")
+        == ("nt-health-medical-retrieval-360658", nt_medical.source_id),
+    )
+    assert_that(nt_medical.approved_on == date(2026, 10, 13))
+    assert_that(nt_medical.effective_from == date(2026, 10, 20))
+    assert_that(nt_medical.applicability == "unresolved")
     national_awards = [
         sources[source_id]
         for source_id, batches in portfolio.source_batches.items()
@@ -332,6 +364,24 @@ def test_source_follow_up_preserves_scope_and_historical_identity(
     assert_that(len(verified) == directly_verified)
     assert_that(all(row["next_action"] is None for row in verified))
     assert_that(any(row["cell"] == "Labour - Prices!D18" for row in workbook))
+    historical_wa = next(row for row in historical if row["candidate_id"] == "HIST-069")
+    assert_that(
+        historical_wa["historical_map_line"]
+        == "-   `wah020.pdf`: Unidentified document."
+        and historical_wa["holding_status"] == "referenced_only_not_held"
+        and historical_wa["applicability_status"] == "unresolved",
+    )
+    assert_that(
+        historical_wa["official_identifier_source"]
+        == "https://www.wairc.wa.gov.au/resources/agreements?id=WAH020",
+    )
+    official_wa = next(
+        row
+        for row in sources
+        if row["source_id"] == "wa-health-ama-medical-practitioners-agreement-2016"
+    )
+    assert_that(official_wa["holding"] == "held")
+    assert_that(official_wa["applicability"] == "unresolved")
     retained_patterns = {"HIST-017", "HIST-018", "HIST-052"}
     pattern_rows = [
         row for row in historical if str(row["candidate_id"]) in retained_patterns

@@ -178,6 +178,106 @@ def test_published_superannuation_changes_cap_and_basis_at_the_local_payday() ->
         )
 
 
+def test_published_overtime_reuses_profiles_with_distinct_award_scopes() -> None:
+    """Keep the original wage basis, day and source when profiles coincide."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    raw = (root / "workforce-national-award-source-rates.json").read_bytes()
+    batch = PublishedWageCandidates.model_validate_json(raw)
+    schedule = batch.overtime
+    if schedule is None:
+        pytest.fail("Expected the held overtime schedule")
+    by_wage = {
+        wage_id: award
+        for award in schedule.awards
+        for wage_id in award.wage_candidate_ids
+    }
+    academic = "ma000006-academic-level-a-step-6-20260701"
+    assert_that(
+        set(by_wage) == {row.candidate_id for row in batch.records} - {academic},
+    )
+    profile_count = 4
+    assert_that(len(schedule.profiles) == profile_count)
+    pacct = by_wage["ma000007-hew-5-1-pacct-20260701"]
+    other = by_wage["ma000007-hew-5-1-other-20260701"]
+    ambulance = by_wage["ma000098-ambulance-officer-year1-20260701"]
+    health_worker = by_wage["ma000115-generalist-grade3-level1-20260701"]
+    assert_that(pacct.basis == other.basis == "minimum_hourly_rate")
+    assert_that(ambulance.basis == "ordinary_hourly_rate")
+    assert_that(pacct.day_profiles["weekday"] == pacct.day_profiles["saturday"])
+    assert_that(other.day_profiles["weekday"] == ambulance.day_profiles["weekday"])
+    assert_that(ambulance.day_profiles["saturday"] == ambulance.day_profiles["sunday"])
+    assert_that(ambulance.day_profiles["weekday"] != ambulance.day_profiles["saturday"])
+    assert_that(set(health_worker.day_profiles) == {"weekday"})
+    pacct_tiers = schedule.profiles[pacct.day_profiles["weekday"]]
+    assert_that(
+        [(tier.threshold_hours, tier.multiplier) for tier in pacct_tiers]
+        == [(Decimal(0), Decimal("1.5")), (Decimal(3), Decimal(2))],
+    )
+
+    legacy = batch.model_dump_json(exclude={"overtime"})
+    assert_that(
+        PublishedWageCandidates.model_validate_json(legacy).model_dump_json() == legacy,
+    )
+    unknown_profile = raw.replace(
+        b'"weekday": "first-two-hours"',
+        b'"weekday": "unknown"',
+    )
+    with pytest.raises(ValueError, match="defined overtime profile"):
+        PublishedWageCandidates.model_validate_json(unknown_profile)
+    profiles = {
+        **schedule.profiles,
+        "first-two-hours": tuple(reversed(schedule.profiles["first-two-hours"])),
+    }
+    with pytest.raises(ValueError, match="Overtime tiers must increase"):
+        type(schedule).model_validate({"profiles": profiles, "awards": schedule.awards})
+
+
+def test_published_on_call_and_progression_keep_each_award_basis() -> None:
+    """Freeze exact quoted terms apart from individual eligibility and payroll dates."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    raw = (root / "workforce-national-award-source-rates.json").read_bytes()
+    batch = PublishedWageCandidates.model_validate_json(raw)
+    sources = SourceRegistry.model_validate_json(
+        (root / "workforce-national-award-sources.json").read_bytes(),
+    )
+    batch.check_sources(sources)
+    ambulance = next(
+        item for item in batch.on_call if item.source_id.startswith("ma000098")
+    )
+    assert_that(ambulance.rates["on_call"].value == "4.38")
+    assert_that(ambulance.rates["control_call"].basis == "AUD_per_hour_or_part")
+    assert_that(ambulance.first_full_pay_period_on_or_after == date(2026, 7, 1))
+    senior = next(item for item in batch.on_call if item.salary_for_all_purposes)
+    assert_that(senior.wage_candidate_ids == ())
+    assert_that(senior.rates["senior_doctor"].basis == "fraction_of_annual_base_salary")
+    assert_that(senior.rates["senior_doctor"].value == "0.10")
+    assert_that(senior.first_full_pay_period_on_or_after is None)
+    wrong_hash = senior.model_copy(update={"source_sha256": "0" * 64})
+    with pytest.raises(ValueError, match="held primary source"):
+        batch.model_copy(update={"on_call": (wrong_hash,)}).check_sources(sources)
+
+    by_award = {item.source_id[:8]: item for item in batch.progression}
+    assert_that(
+        {key: item.part_time_or_casual_hours for key, item in by_award.items()}
+        == {"ma000027": 1824, "ma000031": 1824, "ma000034": 1786, "ma000115": None},
+    )
+    assert_that(
+        by_award["ma000034"].next_amounts_aud == {"week": "1244.50", "hour": "32.75"},
+    )
+    continuous_service_months = 12
+    assert_that(
+        by_award["ma000115"].minimum_continuous_months == continuous_service_months,
+    )
+
+    legacy = batch.model_dump_json(exclude={"on_call", "progression"})
+    assert_that(
+        PublishedWageCandidates.model_validate_json(legacy).model_dump_json() == legacy,
+    )
+    malformed = raw.replace(b'"value": "4.38"', b'"value": 4.38')
+    with pytest.raises(ValueError, match="valid string"):
+        PublishedWageCandidates.model_validate_json(malformed)
+
+
 def pending(identity: str, kind: str, value: str, unit: str) -> Condition:
     """Reuse the supported condition record with an explicit candidate status."""
     return condition(identity, kind, value, unit).model_copy(

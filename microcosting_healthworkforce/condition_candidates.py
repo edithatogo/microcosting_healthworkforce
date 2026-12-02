@@ -21,6 +21,10 @@ lazy from microcosting_healthworkforce.source_registry import SourceRegistry
 lazy from microcosting_healthworkforce.superannuation import (
     GeneralSuperannuationSchedule,
 )
+lazy from microcosting_healthworkforce.tiered_overtime import OvertimeTiers
+
+_PublishedDecimal = Annotated[str, Field(pattern=r"^[0-9]+(?:\.[0-9]+)?$")]
+_PublishedAmounts = dict[Literal["year", "week", "hour"], _PublishedDecimal]
 
 
 class PublishedWageCandidate(BaseModel):
@@ -35,10 +39,7 @@ class PublishedWageCandidate(BaseModel):
     trigger_on: date
     date_basis: Literal["first_full_pay_period"]
     last_published_day: date | None = None
-    amounts_aud: dict[
-        Literal["year", "week", "hour"],
-        Annotated[str, Field(pattern=r"^[0-9]+(?:\.[0-9]+)?$")],
-    ] = Field(min_length=1)
+    amounts_aud: _PublishedAmounts = Field(min_length=1)
 
     @model_validator(mode="after")
     def valid_published_dates(self) -> Self:
@@ -118,6 +119,76 @@ class PublishedSuperannuation(BaseModel):
     commonwealth: GeneralSuperannuationSchedule
 
 
+class PublishedAwardOvertime(_PublishedWageCondition):
+    """The published hourly basis and rates for reviewed full-time overtime."""
+
+    basis: Literal["minimum_hourly_rate", "ordinary_hourly_rate"]
+    day_profiles: dict[
+        Literal["weekday", "saturday", "sunday", "public_holiday"],
+        str,
+    ] = Field(min_length=1)
+
+
+class PublishedOvertimeSchedule(BaseModel):
+    """Share rate tiers while retaining each award's coverage and citation."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    profiles: dict[Annotated[str, Field(pattern=r"\S")], OvertimeTiers] = Field(
+        min_length=1,
+    )
+    awards: tuple[PublishedAwardOvertime, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def check_profiles(self) -> Self:
+        """Require every linked profile to cover already eligible overtime."""
+        used = {
+            profile for award in self.awards for profile in award.day_profiles.values()
+        }
+        if used != self.profiles.keys():
+            msg = "Every defined overtime profile must match the published award links"
+            raise ValueError(msg)
+        if any(tiers[0].threshold_hours != 0 for tiers in self.profiles.values()):
+            msg = "Published overtime profiles must start at zero eligible hours"
+            raise ValueError(msg)
+        return self
+
+
+class PublishedOnCallRate(BaseModel):
+    """A printed cash amount per payable unit or a fraction of an explicit base."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    value: _PublishedDecimal
+    basis: Literal[
+        "AUD_per_hour_or_part",
+        "AUD_per_24_hours_or_part",
+        "fraction_of_daily_rate",
+        "fraction_of_annual_base_salary",
+    ]
+    citation: str = Field(pattern=r"\S")
+
+
+class PublishedOnCallAllowance(_PublishedWageCondition):
+    """Pin a scoped allowance, including clauses without a linked wage row."""
+
+    source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    wage_candidate_ids: tuple[str, ...] = ()
+    rates: dict[Annotated[str, Field(pattern=r"\S")], PublishedOnCallRate] = Field(
+        min_length=1,
+    )
+    first_full_pay_period_on_or_after: date | None = None
+    salary_for_all_purposes: Literal[True] | None = None
+
+
+class PublishedProgression(_PublishedWageCondition):
+    """A source-linked next point and its stated service or experience basis."""
+
+    next_pay_point: str = Field(pattern=r"\S")
+    next_amounts_aud: _PublishedAmounts = Field(min_length=1)
+    next_wage_citation: str = Field(pattern=r"\S")
+    part_time_or_casual_hours: int | None = Field(default=None, gt=0)
+    minimum_continuous_months: int | None = Field(default=None, gt=0)
+
+
 class PublishedWageCandidates(BaseModel):
     """Exact published amounts, pay-period triggers and related conditions."""
 
@@ -137,13 +208,33 @@ class PublishedWageCandidates(BaseModel):
         default=None,
         exclude_if=lambda value: value is None,
     )
+    overtime: PublishedOvertimeSchedule | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
+    on_call: tuple[PublishedOnCallAllowance, ...] = Field(
+        default=(),
+        exclude_if=lambda values: not values,
+    )
+    progression: tuple[PublishedProgression, ...] = Field(
+        default=(),
+        exclude_if=lambda values: not values,
+    )
 
     @model_validator(mode="after")
     def check_condition_links(self) -> Self:
         """Keep each condition tied to distinct wage rows from the same edition."""
         row_sources = {item.candidate_id: item.source_id for item in self.records}
-        awards = () if self.superannuation is None else self.superannuation.awards
-        for rules in (self.ordinary_hours, self.leave_loading, awards):
+        super_awards = () if self.superannuation is None else self.superannuation.awards
+        overtime_awards = () if self.overtime is None else self.overtime.awards
+        for rules in (
+            self.ordinary_hours,
+            self.leave_loading,
+            super_awards,
+            overtime_awards,
+            self.on_call,
+            self.progression,
+        ):
             links = [
                 (wage_id, rule.source_id)
                 for rule in rules
@@ -163,7 +254,7 @@ class PublishedWageCandidates(BaseModel):
             msg = "Published wage candidate identities must be unique"
             raise ValueError(msg)
         registry = {record.source_id: record for record in sources.records}
-        for item in self.records:
+        for item in (*self.records, *self.on_call):
             source = registry.get(item.source_id)
             if (
                 source is None
@@ -171,7 +262,7 @@ class PublishedWageCandidates(BaseModel):
                 or source.authority != "primary"
                 or source.sha256 != item.source_sha256
             ):
-                msg = "Published wage candidate requires its held primary source"
+                msg = "Published candidate requires its held primary source"
                 raise ValueError(msg)
 
 

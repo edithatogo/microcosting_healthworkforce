@@ -19,6 +19,13 @@ class RecallEvent:
 
 
 @dataclass(frozen=True)
+class RecallCall(RecallEvent):
+    """Keep the documented commencement of a call alongside its work interval."""
+
+    call_started_at: datetime
+
+
+@dataclass(frozen=True)
 class RecallWindow:
     """An anchored guarantee plus its original non-overlapping work events."""
 
@@ -52,11 +59,17 @@ class RecallPaidInterval:
     ends_at: datetime
 
 
+type RollingRecallMethod = Literal[
+    "previous_start_half_open_v1",
+    "previous_call_start_half_open_v1",
+]
+
+
 @dataclass(frozen=True)
 class RollingRecallPlan:
     """The selected convention, original events and disjoint payable time."""
 
-    method: Literal["previous_start_half_open_v1"]
+    method: RollingRecallMethod
     minimum: timedelta
     complete_history: bool
     decisions: tuple[RollingRecallDecision, ...]
@@ -173,24 +186,55 @@ def plan_recall_windows(
     return tuple(result)
 
 
+def _call_start(event: RecallEvent) -> datetime:
+    clock = event.call_started_at if isinstance(event, RecallCall) else None
+    if clock is None:
+        msg = "Every recall needs a documented call commencement"
+        raise ValueError(msg)
+    if clock.utcoffset() is None:
+        msg = "Call commencement must be timezone-aware"
+        raise ValueError(msg)
+    start = clock.astimezone(UTC)
+    if start > event.starts_at.astimezone(UTC):
+        msg = "Call commencement cannot be later than the start of work"
+        raise ValueError(msg)
+    return start
+
+
 def _rolling_decisions(
     ordered: list[RecallEvent],
     minimum: timedelta,
+    *,
+    use_call_start: bool = False,
 ) -> list[RollingRecallDecision]:
-    """Choose minima from the preceding qualifying work start."""
-    decisions: list[RollingRecallDecision] = []
-    prior: RecallEvent | None = None
-    for event in ordered:
-        start = event.starts_at.astimezone(UTC)
-        if prior is not None and start < prior.ends_at.astimezone(UTC):
-            msg = "Recall work intervals overlap"
-            raise ValueError(msg)
-        applies = prior is None or start >= prior.starts_at.astimezone(UTC) + minimum
-        decisions.append(
-            RollingRecallDecision(event, prior.event_id if prior else None, applies),
+    """Select by the stated clock, returning decisions in work order."""
+    if any(
+        following.starts_at.astimezone(UTC) < prior.ends_at.astimezone(UTC)
+        for prior, following in pairwise(ordered)
+    ):
+        msg = "Recall work intervals overlap"
+        raise ValueError(msg)
+    timed = [
+        (
+            _call_start(event) if use_call_start else event.starts_at.astimezone(UTC),
+            event,
         )
-        prior = event
-    return decisions
+        for event in ordered
+    ]
+    timed.sort(key=lambda item: item[0])
+    decisions: dict[str, RollingRecallDecision] = {}
+    previous: tuple[datetime, str] | None = None
+    for start, event in timed:
+        if previous is not None and start == previous[0]:
+            msg = "Call commencements must be distinct to identify the previous call"
+            raise ValueError(msg)
+        decisions[event.event_id] = RollingRecallDecision(
+            event,
+            None if previous is None else previous[1],
+            previous is None or start - previous[0] >= minimum,
+        )
+        previous = (start, event.event_id)
+    return [decisions[event.event_id] for event in ordered]
 
 
 def _minimum_intervals(
@@ -270,7 +314,7 @@ def _rolling_paid_intervals(
 def plan_rolling_recall_payments(
     events: tuple[RecallEvent, ...],
     minimum: timedelta,
-    method: Literal["previous_start_half_open_v1"],
+    method: RollingRecallMethod,
     *,
     complete_history: bool,
 ) -> RollingRecallPlan:
@@ -278,23 +322,31 @@ def plan_rolling_recall_payments(
 
     Every supplied event is asserted to be a qualifying recall. The caller
     attests that the history is complete, including that no omitted earlier
-    qualifying start affects the first event. A start strictly within the
-    minimum after the preceding start receives no new minimum. Actual work
-    outside all minimum intervals remains payable; gaps remain unpaid. This
-    is a selected calculation convention, not an eligibility decision.
+    qualifying start affects the first event. Work starts determine eligibility
+    in `previous_start_half_open_v1`. The call-start method uses documented
+    call commencements. Both place each selected minimum from its work start.
+    Work outside the minimum intervals remains payable, excluding gaps.
     """
-    if method != "previous_start_half_open_v1" or minimum <= timedelta(0):
+    if method not in (
+        "previous_start_half_open_v1",
+        "previous_call_start_half_open_v1",
+    ) or minimum <= timedelta(0):
         msg = "Select the supported method and a positive minimum"
         raise ValueError(msg)
     if complete_history is not True:
         msg = "Rolling recall planning requires complete qualifying history"
         raise ValueError(msg)
     ordered = _ordered_events(events)
-    decisions = _rolling_decisions(ordered, minimum)
-    paid = _rolling_paid_intervals(
+    decisions = _rolling_decisions(
         ordered,
-        _minimum_intervals(decisions, ordered, minimum),
+        minimum,
+        use_call_start=method == "previous_call_start_half_open_v1",
     )
+    guarantees = _minimum_intervals(decisions, ordered, minimum)
+    if any(b.starts_at < a.ends_at for a, b in pairwise(guarantees)):
+        msg = "Overlapping recall minimum placements require a reviewed allocation"
+        raise ValueError(msg)
+    paid = _rolling_paid_intervals(ordered, guarantees)
     return RollingRecallPlan(
         method,
         minimum,

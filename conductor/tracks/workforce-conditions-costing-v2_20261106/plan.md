@@ -896,6 +896,39 @@ clauses and five ATO rows. Actual eligibility and payroll component
 bases, any award continuation or scheme and additional contributions
 still require appointment-specific evidence.
 
+The [national award overtime qualification](../../reviews/workforce-package-qualification-20261202.md#national-award-overtime-profiles)
+links 11 wage rows across seven held award editions to four shared
+profiles. All 41 supported wage and day combinations preserve their
+source clause and hourly basis. The existing tiered roster interface
+prices the four profiles. Review actual overtime triggers, day
+classification, roster history and overlapping entitlements before
+admitting any payroll rule. The academic row and unsupported health
+worker day types retain their source review requirements.
+
+The [on-call allowance qualification](../../reviews/workforce-package-qualification-20261202.md#national-award-on-call-quote-qualification)
+reuses the unit-quote API for nine fixed amounts and two percentage terms
+from five held awards. It retains the hourly or 24-hour unit and the
+daily or annual percentage base. The cases price explicitly selected
+payable quantities. Individual eligibility, mixed-day grouping,
+interactions with recall and allowances already included in salary
+retain their case-specific review requirements.
+
+The [pay-point qualification](../../reviews/workforce-package-qualification-20261202.md#national-award-pay-point-progression)
+replays 1,786- and 1,824-hour thresholds using one reviewed fictional
+credit history and the existing resolver. Exact hourly quotes from four
+held awards price both sides of declared pay changes. The generalist
+health-worker case retains the continuous-employment and performance
+requirements. Verify actual eligibility and the operative pay change
+before selecting the next price.
+
+An installed successor candidate now carries all 11 reviewed on-call
+terms and four next pay points. It retains the existing wage, ordinary
+hours, leave-loading, superannuation and overtime records and the
+workbook and source coverage payloads. The archived metadata keeps cash
+units, fractional bases, pay-period markers and progression thresholds.
+The senior salary provision has its own source link. Sixteen affected
+tests passed. [Candidate contract](../../../docs/condition_release_history.md#published-wage-candidates)
+
 ### WCHN ASO5 annual award comparison — 2 December 2026
 
 The installed unit-quote calculator compared two published annual rates at
@@ -1426,6 +1459,26 @@ evaluator agreed on the exact supplied interval costs. The package archives
 contain the modified runtime and licence. Longer-chain source interpretation,
 concurrent normal-duty payments and applicable rate changes stay subject to
 their own qualification.
+
+### Previous-call timing for on-call recalls — 3 December 2026
+
+The [installed ambulance-award case](../../../docs/recall_windows.md#previous-call-commencement)
+uses recorded call commencements to select the next minimum. It uses
+actual work starts to place the selected paid intervals. The planner retains
+both timestamps and reuses the previous-start decision and existing
+effective-dated cost ledger. Missing timestamps, ambiguous simultaneous
+calls and overlapping minimum placements fail validation.
+
+For the held MA000098 clause 20.6(b) example, the first and third calls
+qualify for 90-minute minima. The installed Python 3.15.2 wheel returns
+40 worked minutes and 200 payable minutes, exactly AUD `1000/3` at
+the fictional doubled rate. The previous work-start plan matches its
+retained installed output byte for byte. Forty-three affected tests
+passed. One optional Dapane comparison was skipped in this provider-only
+environment and then passed with the qualified native wheel. The installed
+Dapane 0.1.0 evaluator also priced the three new paid intervals at the
+same exact total, using integer-minute quantities. Actual call eligibility,
+payment placement and allowance interactions require scoped evidence.
 
 ## Phase 6: API/CLI integration, scenarios and documentation
 
@@ -2122,8 +2175,8 @@ and how capped travel is allocated around the exclusion boundary.
 The recall partitioner now supports a separately selected first-commencement
 anchor. In the synthetic 0, 45 and 90 minute sequence it admits the first
 and third calls and preserves the anchor across batches. Keep one convention
-throughout a history. The award-specific daily reset, minimum composition
-and worker applicability still need separate qualification.
+throughout a history. The rule’s treatment of a fully excluded call,
+minimum composition and worker applicability still need qualification.
 
 Resumable recall history now records the exclusion method and rejects
 resumption with a different method when an anchor exists. Untagged
@@ -2137,9 +2190,12 @@ records it. All 37 recall tests passed.
 
 A synthetic reset test confirms that a new complete observation window
 with no prior anchor admits a call that would be excluded under carry-over.
-This uses an explicit caller-supplied boundary. The award-specific definition
-of a day or night and treatment of a recall spanning that boundary remain
-open. All 17 recall exclusion tests passed.
+This uses an explicit caller-supplied boundary. Apply a reset only when
+its governing rule and boundary are established. For the Tasmanian rural
+agreement, qualify the elapsed-hour anchor and how clause 11.2 combines its
+exclusion, travel cap, rounding and two-hour minimum. All 17 recall
+exclusion tests passed at that checkpoint.
+[Three-call source comparison](../../reviews/workforce-costing-scope-20261130.md#remaining-exclusions-from-automatic-costing)
 
 ### NSW Health workbook comparison targets
 

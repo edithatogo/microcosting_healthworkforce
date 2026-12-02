@@ -198,6 +198,36 @@ earnings bases and cap windows, alongside any separately stated leave,
 absence and legacy tertiary contribution provisions.
 [General super guarantee pricing](period_contributions.md#price-the-australian-general-super-guarantee)
 
+The optional `overtime` section maps wage rows and local day types to four
+reusable rate profiles. Each link preserves the award clause and its minimum
+or ordinary hourly pay basis. For example, PACCT uses the three-hour first
+tier on weekdays and Saturdays. The named ambulance classification uses the
+two-hour weekday tier and a flat Saturday rate.
+
+For a reviewed full-time case, confirm the relevant clause, the local day
+type, the hourly basis and the complete eligible overtime history. Use the
+profile's tiers as an input to `TieredOvertimeRule` and the existing roster
+pricing interface. The first threshold is zero because the profile prices
+hours that already qualify. Apply the profile only to its reviewed local
+interval with the appropriate prior eligible hours. Missing day entries
+require source and applicability review. The award map does not determine
+public holidays, ordinary-hour thresholds or interactions with recall,
+breaks, allowances and other penalties.
+[Tiered roster pricing](condition_snapshot_cli.md#roster-overtime)
+
+The optional `on_call` section keeps the printed amount or fraction,
+its payable unit or salary base, and the clause for each context. The
+published first-full-pay-period trigger is recorded for the fixed amounts.
+The senior doctor provision retains its own held source and all-purpose
+salary basis separately from the resident wage row.
+
+The optional `progression` section keeps the next named pay point, its
+printed currency columns and the stated hours or continuous-service
+threshold. Review the employee's credited experience or service and
+performance, then supply the actual payroll change date before choosing
+the next quote.
+[National allowance and progression qualification](../conductor/reviews/workforce-package-qualification-20261202.md#national-award-on-call-quote-qualification)
+
 Resolve the actual legal employer, classification and pay calendar before
 reviewing a quote or condition for admission. Keep the candidate and the
 reviewed release as separate artifacts.

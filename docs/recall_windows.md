@@ -85,6 +85,31 @@ A source-specific interpretation for longer chains and the exact further-minimum
 boundary still requires evidence. The [workplace travel example](#wa-workplace-travel-and-normal-duty)
 supplies the journey and normal-duty clocks for a separate selected case.
 
+## Previous-call commencement
+
+Supply `RecallCall` records and select `previous_call_start_half_open_v1`
+when the reviewed rule measures from the previous call's commencement.
+Keep each `call_started_at` distinct, timezone-aware and no later than
+that call's work start. Calls determine the order for minimum eligibility.
+The returned decisions and paid intervals follow work order. Each selected
+minimum starts at the corresponding work start. If those minimum placements
+overlap, supply a reviewed allocation through the applicable pricing method.
+Both methods use `cost_rolling_recall_payments` to re-derive the decisions
+and price the retained intervals.
+
+For a fictional MA000098 clause 20.6(b) case, calls start at minutes 0,
+75 and 165. Work runs from 10 to 20, 110 to 130 and 170 to 180. A new
+90-minute minimum is selected for the first and third calls. The second
+adds 20 minutes of work. The plan retains 40 worked and 200 payable
+minutes. With a reviewed fictional ordinary rate of AUD 50 per hour
+and the clause's doubled rate, the total is exactly AUD 1000/3.
+[Ambulance Award, clause 20.6](https://awards.fairwork.gov.au/MA000098.html)
+
+This example assumes complete call and work records, a qualifying on-call
+roster and a contiguous minimum from work commencement. Verify those
+inputs, rate basis, allowance interaction and placement for the actual
+appointment.
+
 ## WA workplace repeat-recall example
 
 The [WA medical practitioners agreement](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf#page=44)

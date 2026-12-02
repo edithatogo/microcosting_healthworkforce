@@ -195,7 +195,7 @@ response does not establish instrument coverage, currency, rights or scope.
     verify the actual repo-local Python 3.15.2 interpreter.
   - [x] Read the GHA edition-22 source manifest and identify reusable public
     sources/failed requests; preserve evidence attribution and private ownership.
-- [ ] Task: Enumerate the target coverage denominator.
+- [~] Task: Enumerate the target coverage denominator.
   - The screening register contains 576 unique cells across eight jurisdictions,
     12 profession families and six sectors. The 96 public-sector cells define
     the first current-source screening batch. These counts measure review
@@ -205,13 +205,25 @@ response does not establish instrument coverage, currency, rights or scope.
     effective interval. Link overlapping sector cells to the same target when
     those dimensions match. Keep unknown dimensions unresolved and count
     historical recovery separately by workbook row and reference date.
-  - [ ] Expand broad families into occupational subtypes, employers/employer
+  - [~] Expand broad families into occupational subtypes, employers/employer
     classes, grades/pay points and employment bases; retain an explicit unknown
     category where scope is not yet enumerated.
-  - [ ] Separate eight jurisdictions, national industrial systems and six sector
+  - [x] Separate eight jurisdictions, national industrial systems and six sector
     dimensions; document overlaps without double counting accepted coverage.
-  - [ ] Define batch target IDs and priority: historical recovery and public
+  - [x] Define batch target IDs and priority: historical recovery and public
     sector first, then remaining sectors. No unattested completion percentages.
+
+    The installed follow-up report reproduced all 576 screening decisions
+    from the source archive. It retained 284 unique finer scopes and 511
+    links, with 109 scopes linked to multiple broad cells and 22 cells
+    linked to multiple scopes. The manifest names 17 source batches. The
+    report identifies five historical, 111 public and 168 later-sector
+    fine scopes, alongside 69 historical instrument entries and 25 original
+    workbook references. The audit verified 41 metadata hashes against
+    the archive. All 576 default prices remain excluded. The expansion
+    remains open for unknown occupational, employer, pay-point or date
+    dimensions.
+    [Run the source follow-up report](../../../docs/source_candidate_links.md#review-the-remaining-source-gaps)
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Manually inspect scope, source hashes, exclusions and reusable receipts;
     record unresolved ownership/identity/access questions without starting a
@@ -789,8 +801,13 @@ its own evidence before admission into an accepted costing release.
   - [ ] Retrieve primary instruments, approval/commencement evidence, variations
     and wage schedules through supported official routes; retain byte hashes,
     retrieval/access history, terms and source lineage privately.
-  - [ ] Resolve national award identifier reversals and state-misfiled entries;
-    preserve old labels rather than rewriting historical evidence.
+  - [x] Resolve the national award identifier reversals and national awards
+    filed under state headings. The five historical references keep their
+    original filenames, headings and labels. Fair Work identifies the three
+    national awards by code. The underlying archived copies still need
+    recovery. [HPSS MA000027](https://awards.fairwork.gov.au/MA000027.html)
+    · [Medical Practitioners MA000031](https://awards.fairwork.gov.au/MA000031.html)
+    · [Nurses MA000034](https://awards.fairwork.gov.au/MA000034.html)
   - [ ] Record instrument-specific eligibility. Inherited GHA QLD allowance and
     WA Arrangement A evidence cannot be treated as universal role entitlements.
   - [ ] Hand the first frozen verified batch to the extraction track; retain
@@ -824,6 +841,26 @@ record also covers all 50 endpoints across the original study workbook.
 The original Victorian employers, grades and pay periods remain open,
 including the MCRI schedule and classification.
 
+The WA Commission links `wah020.pdf` to the WA Health System medical
+practitioners agreement registered on 13 January 2017 under PSAAG 5/2016.
+Clause 6 says it takes effect on registration and continues if a
+replacement is delayed. Its nominal expiry was 30 September 2019 and the
+Commission records cancellation on 2 September 2022. Clause 3 excludes
+clinical academics covered by a separate agreement and senior executives.
+The historical register retains the original filename and unidentified
+label. The coverage register records the official 93-page copy and its
+hash. The archived copy, original appointment and later wage basis remain
+unresolved. [Commission register](https://www.wairc.wa.gov.au/resources/agreements?id=WAH020)
+· [Registration order and agreement](https://downloads.wairc.wa.gov.au/agreements/wah020.pdf)
+
+The [WA pathologist comparison](../../reviews/workforce-package-qualification-20261202.md#wa-pathologist-arrangement-a-salary-and-development-allowance)
+links the 2016, 2022 and 2024 medical practitioner agreements. The 2022
+registration order and March 2024 varied edition are held separately. A
+new fine scope reproduces the two historical salary endpoints, the
+development allowance and the ordinary full-time hours in row 32. The
+original study appointment, pay point and Arrangement A election
+remain open.
+
 ## Phase 3: Missing jurisdictions and broader public-sector workforce
 
 - [ ] Task: Acquire ACT, NT and TAS public-sector instrument chains.
@@ -834,12 +871,24 @@ including the MCRI schedule and classification.
     HTTP 403. The [FWC register](https://www.fwc.gov.au/documents/agreements/resources/agreements2023.pdf)
     links the matter to instrument AE520978 and decision reference PR764853. The
     FWC approved-agreement PDF route also returned HTTP 403. The private [held-source batch](../../reviews/nt-tas-held-source-batch-20261107.md)
-    includes the complete NT nursing PDF. The operative successor check remains open. The indexed 122-page
-    OCPE copy did expose clauses 3, 19 and 39. Clause 19 separates retrospective
+    includes the complete NT nursing PDF. Clause 19 separates retrospective
     salary effects from approval and uses first-full-pay-period triggers for
     2023–2025. Clause 39 separates ordinary full-time rostering from school RN
     averaging. Overtime triggers also differ by employment basis. Resolve
     appointment, roster and pay calendar before admitting conditions.
+  - On 3 December 2026 the OCPE current-agreement index still linked to the
+    approved 2022–2026 agreement, AE520978. The 1 December bulletin schedules
+    the proposed 2026–2030 agreement's ballot to open on 9 December. It ties
+    the proposed backpay to the first full pay period beginning on or after
+    9 August 2026, subject to an affirmative vote and Fair Work Commission
+    approval. Check the approval, final instrument and applicable payroll
+    calendar before using any successor rates.
+    [OCPE current agreement index](https://ocpe.nt.gov.au/employment-terms-and-conditions/current-enterprise-agreements/enterprise-agreements-current)
+    · [OCPE 1 December bulletin](https://ocpe.nt.gov.au/employment-terms-and-conditions/current-enterprise-agreements/enterprise-agreement-negotiations/ntps-nurses-and-midwives-enterprise-agreement/bulletin-8)
+  - NT Health’s casual medical retrieval scope now links the advertised
+    classification to the approved agreement AE534347. The two salary
+    columns and the selected casual minimum are recorded with a fictional
+    costing replay. [NT medical source qualification](../../reviews/workforce-package-qualification-20261202.md#nt-medical-retrieval-salary-and-casual-minimum)
   - [ ] Include health/medical/nursing and general professional/technical/support
     streams, with employer and classification mappings.
   - [ ] Distinguish agreement approval, conditions commencement, wage-effective
@@ -1749,6 +1798,15 @@ also says HS5–HS7. These rates cover the agreement's specified
 managers and administrative classifications.
 [Schedule 3B](https://westernhealth.org.au/sites/default/files/2025-08/Health%20Allied-%20Managers%20and%20Admin%20Enterprise%20Agreement%202021-2025.pdf#page=248)
 
+The signed managers and administrative workers agreement lists 87 employers
+in Schedule 1A, including the Royal Children’s and Royal Women’s hospitals.
+The list omits VCGS and MCRI. Schedule 3B Part 1, cited by the workbook,
+excludes those two hospitals and Part 2 gives their rates. The separate
+medical scientists agreement names VCGS in Schedule 11 for progression from
+Grade 1 Year 7 to Grade 2.
+[Managers and administrative workers agreement, Schedule 1A](https://westernhealth.org.au/sites/default/files/2025-08/Health%20Allied-%20Managers%20and%20Admin%20Enterprise%20Agreement%202021-2025.pdf#page=140)
+· [Medical scientists agreement, Schedule 11](https://moynehealth.vic.gov.au/wp-content/uploads/2023/07/2021-2025-Medical-Scientists-Pharmacists-and-Psychologists-Victorian-Public-Sector-Single-Interest-Employers-Enterprise-Agr.pdf#page=232)
+
 The July 2023 draft and the March 2024 `Labour - Prices` rows 4 and 7
 retain those weekly references alongside separately entered annual
 bounds. At 52 weeks, the cited weekly amounts give $92,856.40–$117,369.20
@@ -1763,10 +1821,15 @@ Reproducing the historical model needs the position description or descriptions
 and salary evidence actually used for each input. An identified individual's
 payroll or appointment is a separate requirement when costing that actual
 person; it is not a prerequisite for reproducing the model's input choices.
-The bioinformatics row records MCRI Professional and Administrative Salaries,
-levels 5–8; the applicable 2022 salary table and endpoint steps remain open.
-The technician's source description and classification also remain open. The
-published annual bounds remain historical model inputs, not accepted pay rates.
+The bioinformatics row cites MCRI Professional and Administrative Salaries,
+levels 5–8. The two March 2023 labour worksheets and the delivered March 2024
+price sheet retain source labels. The audit found no linked files, attached
+comments or embedded documents for the two rows. Filename searches of the two
+retained Git bundles yielded no copies of the missing documents. The
+historical document map identifies the payscales as separate PDFs. The study’s
+original technician position description and scale, and the dated 2022 MCRI
+schedule with endpoint steps, are still needed to qualify the provenance of
+the published annual bounds.
 
 The [finer scope inventory](../../reviews/workforce-victorian-fine-scopes.json)
 records both labour categories with unknown employment and date dimensions.

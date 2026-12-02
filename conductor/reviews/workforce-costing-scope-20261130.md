@@ -849,12 +849,18 @@ the premium or service-charge schedule and the applicable wage definition.
 
 ## Remaining exclusions from automatic costing
 
-- **Tasmanian rural medical repeat recalls.** Keep the one-hour exclusion
-  distinct from the two-hour guarantee. Leave the combined rule excluded
-  until a dated authority or worked payroll example resolves the anchor in
-  a three-call chain, the day or night boundary, and the order of travel caps,
-  exclusion, rounding and minimums. The S099 example is a separate clause.
-  [Rural medical source review](nt-tas-held-source-batch-20261107.md#repeat-recall-clause-and-further-conditions--7-november-2026)
+- **Tasmanian rural medical repeat recalls.** Clause 11.2 measures the
+  one-hour exclusion from recall commencement. It specifies time bands for
+  pricing, a 15-minute travel cap each way, nearest-quarter-hour rounding
+  and a two-hour minimum. Keep any separate reset tied to its own applicable
+  authority. In one fictional chain at 10:00, 10:45 and 11:30, the second
+  recall is wholly excluded. For the third recall, resetting from the second
+  commencement retains 10 of 25 actual minutes. Retaining the first anchor
+  keeps all 25. A dated interpretation or worked payroll example must resolve
+  this difference and how the travel cap, exclusion, rounding and minimum
+  apply together. Keep the S099 example as a separate rule.
+  [Rural medical agreement, clause 11.2](https://www.tic.tas.gov.au/__data/assets/pdf_file/0006/855339/Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=8)
+  · [Source review](nt-tas-held-source-batch-20261107.md#repeat-recall-clause-and-further-conditions--7-november-2026)
 - **Employer-specific allowances and on-costs.** Require the appointment
   and dated eligibility or approval, the location or scheme, pay codes,
   the applicable earnings base, caps and actual paid or earned quantity

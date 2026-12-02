@@ -189,6 +189,35 @@ receipt.
 · [Registered 2022 agreement](https://downloads.wairc.wa.gov.au/agreements/wah036.pdf)
 · [2024 replacement](https://www.wairc.wa.gov.au/resources/agreements?id=WAH043)
 
+## WA pathologist Arrangement A salary and development allowance
+
+The Commission registered **2022 WAIRC 00646** on 2 September 2022 and
+cancelled the 2016 agreement. The registration download contains the
+order. The held agreement is the March 2024 variation of the 2022
+edition, and the 2024 successor took effect on 28 November 2024. The
+source register preserves those dates and the separate 2 September
+2024 nominal expiry. The exact PDF from the historical source map is
+still unrecovered. [Original registration order](https://www.wairc.wa.gov.au/resources/decisions?id=202200646)
+· [2022 agreement as varied](https://www.wairc.wa.gov.au/resources/agreements?id=WAH033)
+· [2024 successor](https://www.wairc.wa.gov.au/resources/agreements?id=WAH041)
+
+In `Labour - Prices`, `V32` and `X32` match the July 2022 Schedule 1
+Table 2 rates for Arrangement A Consultants in Years 1 and 9, respectively
+AUD 297,757 and AUD 386,515 annually. `R32` matches the separate
+AUD 28,909 annual professional development allowance in clause 30(6)(a).
+It is payable pro rata fortnightly from the first pay period on or after
+the listed date. `K32` matches the 40-hour ordinary full-time average
+under clause 22(2)(a). [Salary schedule](https://downloads.wairc.wa.gov.au/agreements/wah033.pdf#page=79)
+· [Development allowance](https://downloads.wairc.wa.gov.au/agreements/wah033.pdf#page=38)
+· [Hours](https://downloads.wairc.wa.gov.au/agreements/wah033.pdf#page=25)
+
+On 1 November 2022, the installed static and activity APIs priced one
+ordinary hour in each fictional full-time PathWest appointment at
+exactly AUD 163333/1040 and AUD 12982/65, respectively. Each rate
+includes the two published components and uses the declared 52-week
+nominal model. The scope record leaves the study's original employer,
+pay point, Arrangement A election and pay period unresolved.
+
 ## Victorian historical salary schedules
 
 The dated comparisons now account for both salary endpoints in all 25
@@ -771,6 +800,127 @@ tables, matched the 102 library files and reproduced the prior candidate
 byte for byte. The new candidate adds the superannuation section and
 preserves the workbook, wage, ordinary-hours and leave-loading records.
 The 41 affected test cases passed across the focused runs.
+
+### National award overtime profiles
+
+Seven held award editions link 11 named wage rows to four shared tier
+profiles. Across 41 supported wage and day combinations, the source
+links retain the minimum or ordinary hourly basis and the cited clause.
+The higher-education PACCT row uses the three-hour first tier on
+weekdays and Saturdays. The named ambulance row uses double time on
+Saturday. The linked health worker scope currently covers weekday
+overtime. The held academic edition requires separate appointment
+evidence for overtime.
+[Award data](workforce-national-award-source-rates.json)
+
+One installed Python 3.15.2 candidate replay matched the prior workbook,
+source coverage, wage, ordinary-hours, leave-loading and superannuation
+values. It checked the hashes of the eight held award editions and matched
+the installed, packaged and source bytes for all 102 library files.
+The existing roster CLI priced four fictional eligible hours at AUD 50
+per hour. It returned exact totals of AUD 350 for the two-hour first tier,
+AUD 325 for the three-hour first tier, AUD 400 at double time and AUD 500
+at two and a half times pay. The 31 focused cases passed across the
+targeted runs. Appointment eligibility, the local calendar and interactions
+with recall, rest breaks and other payments require dated evidence.
+[Usage](../../docs/condition_release_history.md#published-wage-candidates)
+
+### Recorded call commencement and paid recall time
+
+The installed Python 3.15.2 release reused the rolling recall planner for
+the held MA000098 clause 20.6(b). It verified an exact 90-minute
+commencement boundary and retained the second call's 20 actual minutes
+between other calls' minima. A complete fictional history yielded 200
+paid minutes from 40 worked minutes at exactly AUD `1000/3`. The
+preceding wheel produced the same bytes for the original work-start plan.
+The changed planner matched its source, source archive and wheel. The
+qualification uses an explicit contiguous payment placement and rate.
+[Call and work chronology](../../docs/recall_windows.md#previous-call-commencement)
+
+An independent installed Dapane 0.1.0 replay priced the three supplied
+intervals of 90, 20 and 90 minutes through the existing hourly quote
+binding of 60 minutes. The native line amounts were exactly AUD 150,
+`100/3` and 150, matching the Workforce total of AUD `1000/3`. The
+optional WA on-call consumer test also passed with the qualified wheel.
+
+### National award on-call quote qualification
+
+One installed Python 3.15.2 replay checked nine fixed rates and two
+percentage terms across five held award editions. Each fictional case
+supplied a reviewed rate basis, local date and payable quantity to the
+existing unit-quote API.
+
+| Award | Reviewed input and exact result |
+| --- | --- |
+| Health Professionals and Support Services | AUD 26.34 for one Monday–Saturday period and AUD 52.56 for one Sunday or holiday period. [Clause 23.2(d)](https://awards.fairwork.gov.au/MA000027.html) |
+| Ambulance and Patient Transport | One six-hour, fifteen-minute interval represents seven hourly allowance units. Separate on-call and control-call cases return AUD 30.66 and 43.68. [Clauses 18.2(h)–(i)](https://awards.fairwork.gov.au/MA000098.html) |
+| Aboriginal and Torres Strait Islander Health Workers and Practitioners and Aboriginal Community Controlled Health Services | AUD 24.52 for one off-duty period and AUD 49.05 for one public holiday period. [Clause 20.7(a)](https://awards.fairwork.gov.au/MA000115.html) |
+| Nurses | AUD 28.66 for a weekday period, 43.17 for Saturday and 50.37 for Sunday. The overnight case puts two hours on Friday and six on Saturday and uses the Saturday rate for the whole period. [Clause 17.2(a)](https://awards.fairwork.gov.au/MA000034.html) |
+| Medical Practitioners | Ten per cent of a fictional AUD 400 daily base gives AUD 40. Ten per cent of a separate AUD 180,000 senior annual base gives AUD 18,000. The senior allowance forms part of salary for all purposes under the cited provision. [Clauses 20.3(a), (c)](https://awards.fairwork.gov.au/MA000031.html) |
+
+The fixed-rate clauses carry the July 2026 variation markers. Confirm
+the operative pay period for actual use. The examples preserve distinct
+hourly and 24-hour units and two separate percentage bases. Roster
+eligibility, period grouping across dates, ties and interactions with
+recall, salary inclusions and other allowances need scoped evidence.
+
+### National award pay-point progression
+
+A single installed replay checked four source editions and eight printed
+hourly rates. It gave the three hours-based cases the same fictional
+reviewed daily credits. The 1,786-hour threshold was attained on
+26 November 2026 and the 1,824-hour threshold on 1 December 2026. The
+credited-hours resolver returned no crossing when given only the credits
+before the threshold. Each costing case supplied a separate pay-change
+date for the reviewed appointment scenario.
+
+| Award and reviewed scope | Progression basis and quoted hourly change |
+| --- | --- |
+| AQF Level 7 physiotherapist | Clause 16.1 specifies 1,824 hours of similar experience for part-time or casual progression and considers acquired and used skills. The two rates are AUD 34.44 and 37.08. [Clauses 16.1 and 16.3(c)](https://awards.fairwork.gov.au/MA000027.html) |
+| Resident medical practitioner | Clause 16.2 uses the same 1,824-hour and skills basis. The two rates are AUD 35.69 and 37.13. [Clauses 16.1(b) and 16.2](https://awards.fairwork.gov.au/MA000031.html) |
+| Level 1 registered nurse outside aged care | Clause 15.2 specifies 1,786 hours of experience for part-time or casual progression and considers skills and practice knowledge. The two rates are AUD 32.09 and 32.75. [Clauses 15.1(c)(i) and 15.2](https://awards.fairwork.gov.au/MA000034.html) |
+| Grade 3 generalist health worker | Clause 12.3 uses 12 months of continuous employment and competency and performance criteria for within-grade levels. The two rates are AUD 32.76 and 34.47. [Clauses 12.3 and 16.1(a)(ii)](https://awards.fairwork.gov.au/MA000115.html) |
+
+The four dated cases used the existing quote API for one ordinary hour
+at each of the two supplied pay points. Actual credited service, skills
+or performance, classification and payroll commencement require scoped
+review. Keep the printed thresholds separate from payroll divisors.
+
+### Victorian clinical genetics scientist progression
+
+A fictional full-time VCGS Medical Scientist assignment supplied a pay change
+from Grade 1 Year 7 (RX7) to Grade 2 Year 1 (RY4) on 6 February 2023. The
+installed static API matched the two Schedule 2 weekly rates of AUD 1,696.60
+and AUD 1,746.40, a difference of AUD 49.80. At 38 ordinary hours per week,
+the activity API priced one hour at each grade at exactly AUD 3443/38
+in total. Actual progression requires the applicable Schedule 11 decision,
+classification and payroll date.
+[Salary schedule](https://moynehealth.vic.gov.au/wp-content/uploads/2023/07/2021-2025-Medical-Scientists-Pharmacists-and-Psychologists-Victorian-Public-Sector-Single-Interest-Employers-Enterprise-Agr.pdf#page=146)
+· [Progression conditions](https://moynehealth.vic.gov.au/wp-content/uploads/2023/07/2021-2025-Medical-Scientists-Pharmacists-and-Psychologists-Victorian-Public-Sector-Single-Interest-Employers-Enterprise-Agr.pdf#page=232)
+
+## NT medical retrieval salary and casual minimum
+
+The Fair Work Commission approved AE534347 on 13 October 2026. It
+operates from 20 October 2026. Schedule 1.1 maps the NT Health vacancy’s
+SMO2.1–SMO2.3 band to SMO7–SMO9. Its 12 March 2026 annual salary column
+lists AUD 277,324, 292,045 and 306,770. The vacancy’s advertised package
+endpoints of AUD 270,033 and 298,705 match the 2025 salary column. Use
+the agreement’s columns and pay triggers for a confirmed appointment.
+[Approval and schedule](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=138)
+· [NT Health vacancy](https://jobs.nt.gov.au/Home/JobDetails?rtfId=360658)
+
+For one fictional SMO2.1 daytime engagement on 1 December 2026, the
+installed snapshot and activity paths both returned exactly AUD
+788184/1565 in gross wages. Two worked hours were paid as three ordinary
+hours. The example uses the annual salary times 12/313 per fortnight,
+76 ordinary hours per fortnight and the 20% casual loading. Clause 46
+keeps overtime and shift premiums on the ordinary base and specifies
+superannuation treatment for a qualifying short engagement. Those
+components and the actual appointment and payroll facts require their
+own inputs. The source register retains the advertisement and held
+agreement together as a conditional reference.
+[Clauses 21, 46 and 47](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=56)
+· [Source register](workforce-public-sector-sources.json)
 
 ## Remaining evidence
 
