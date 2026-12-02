@@ -224,10 +224,50 @@ microcosting-healthworkforce-units \
   --output /tmp/flinders-casual-teaching.json
 ```
 
+## SA Consultant telephone and telemedicine additions
+
+Use `mode: "sa_remote_contact"` with a complete eligible remote-call or
+immediate-call roster under the signed 2022 agreement. The request needs
+`period_id`, aware `starts_at` and `ends_at`, `roster_kind` of `remote_call`
+or `immediate_call`, `eligibility_verified` and `history_complete` set to
+true, and `quantity_kind` and `basis` for the evidence. The two arrays
+hold the original observations.
+
+- Each `calls` entry supplies a unique `call_id`, aware `received_at`
+  and a reviewed `led_to_recall` decision. The fourth and subsequent calls
+  that end without recall or immediate recall each earn 15 minutes.
+- Each `telemedicine` entry supplies a distinct `interval_id` and aware
+  `starts_at` and `ends_at` for qualifying work from home. Intervals must be
+  disjoint and inside the roster. At 30 cumulative minutes, all worked time
+  earns the addition, including eligible totals under three hours.
+
+[Signed agreement, clauses 40.1–40.2](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=27)
+
+Pass `hourly_basis_quote_id` and `schedule_4_1_quote_id` for distinct
+accepted hourly quotes. The latter uses the held signed edition and the
+applicable Steps 1–4 or Senior Steps 5–9 Schedule 4.1 amount. Both quotes
+must cover the roster's Adelaide dates. When the selected rates change
+during a roster or eligible time needs a rounding decision, use reviewed
+dated quantities with the existing `events` mode. [Schedule 4.1](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=51)
+
+```sh
+microcosting-healthworkforce-units \
+  --release sa-reviewed-quotes.json --request sa-remote-contact.json \
+  --output sa-contact-additions.json
+```
+
+With an illustrative AUD 120 hourly basis, a Steps 1–4 supplement of
+AUD 19.24, four qualifying calls and two telemedicine intervals totalling
+30 minutes, the exact additions are AUD 19.81 for telephone and AUD 39.62
+for telemedicine. The output keeps both price components, the original
+observations, the worked and payable quantities, and the rule ID.
+Full payroll still requires an accepted hourly rate and evidence of its
+interaction with the other earnings.
+
 ## Output and exact arithmetic
 
 The output envelope carries `schema_version: 1`, explicit `mode`, snapshot
-`as_of` (null for events and highest comparisons), `request_sha256` of the exact
+`as_of` (null for events, highest comparisons and remote contacts), `request_sha256` of the exact
 request-file bytes and `result`. The pricing ledger retains the release identity and normalized release
 hash, method, currency, knowledge date, each original quantity and selected quote,
 source hashes/citations, exact row costs and total. Fractions are JSON strings;

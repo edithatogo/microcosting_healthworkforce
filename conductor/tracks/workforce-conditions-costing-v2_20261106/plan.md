@@ -1264,6 +1264,19 @@ Outstanding cases include a source-qualified total-pay basis, selected
 rounding and additional recall eligibility.
 [Recall examples](../../../docs/recall_windows.md#sa-consultant-recall-additions)
 
+### SA Consultant telephone and telemedicine thresholds
+
+The existing unit-quote command accepts a complete reviewed roster for
+clause 40. It prices the fourth and subsequent calls ending without
+recall and the full telemedicine duration once the cumulative threshold
+is reached. The declared overnight case has four qualifying calls, one
+call leading to recall and two telemedicine intervals of 10 and 20
+minutes. The existing price ledger records four exact component rows
+for total additions of AUD 59.43 at the declared hourly basis and
+reviewed Steps 1–4 quote. The worked proof leaves payroll basis and
+any unresolved rounding or overlapping entitlement decisions to source review.
+[Unit quote command and evidence](../../../docs/unit_quote_cli.md#sa-consultant-telephone-and-telemedicine-additions)
+
 ### Declared appointment FTE transition — 2 December 2026
 
 The candidate and release can identify a full-time, part-time or casual work
