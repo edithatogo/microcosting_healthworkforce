@@ -877,6 +877,11 @@ development allowance and the ordinary full-time hours in row 32. The
 original study appointment, pay point and Arrangement A election
 remain open.
 
+The [five-state historical wage batch](../../reviews/workforce-package-qualification-20261202.md#five-state-historical-salary-references)
+freezes 67 published salary references in one candidate. The November 2022 NSW
+Gazette supplies dated technical and scientific wage tables. Original appointments,
+eligibility and actual pay periods still require evidence for the individual rows.
+
 ## Phase 3: Missing jurisdictions and broader public-sector workforce
 
 - [ ] Task: Acquire ACT, NT and TAS public-sector instrument chains.

@@ -185,6 +185,21 @@
       "published_on": "2022-08-16",
       "effective_from": "2022-07-01",
       "nominal_expiry": "2023-07-01"
+    },
+    {
+      "source_id": "nsw-industrial-gazette-2022-11-04",
+      "title": "New South Wales Industrial Gazette, volume 393 part 1, 4 November 2022",
+      "uri": "https://irc.nsw.gov.au/documents/industrial-gazette/2022/041122ig.pdf",
+      "sha256": "08f4491b6c71d003144195b5ca99e11cc235a1dd7e9eb559e6e73e5791951334",
+      "edition": "Volume 393, Part 1. Technical award on PDF pp. 105–110, salary award on pp. 128–148 and Hospital Scientists award from p. 153.",
+      "kind": "industrial gazette",
+      "reason": "The technical and salary tables identify historical wage columns. Confirm the employing service, classification and first full pay period. The transferred scientific staff table has a separate scope.",
+      "jurisdiction": "NSW",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "retrieved_at": "2026-12-02T09:14:13Z",
+      "published_on": "2022-11-04"
     }
   ]
 }

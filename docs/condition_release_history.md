@@ -252,9 +252,13 @@ configurations in `data/` and the files declared by the source coverage manifest
 shasum -a 256 "/private/path/workforce-successor-candidate.json"
 ```
 
-Add `--wage-candidates private-wage-candidates.json` when the reviewed
-file with that name is supplied within `--root`. Keep the file with its
-source editions so its exact fingerprint can be reproduced.
+Add `--wage-candidates conductor/reviews/workforce-historical-wage-source-rates.json`
+to select the historical reference set for NSW, Queensland, South Australia,
+Victoria and Western Australia. The file is included in the source distribution.
+To freeze a combined edition, append its `records` to the reviewed national wage
+file, retain the national condition sections and select the resulting JSON within
+`--root`. Keep the reviewed input and source editions so its exact fingerprint can
+be reproduced. [Historical qualification](../conductor/reviews/workforce-package-qualification-20261202.md#five-state-historical-salary-references)
 
 The candidate records its schema version, condition method and data release
 fingerprint. The fingerprint covers the UTF-8 JSON in `data` with sorted keys,

@@ -877,6 +877,13 @@ and independent inspection tasks below retain their own scope.
 [Snapshot contract](../../../docs/condition_snapshot_cli.md) ·
 [Package evidence](../../reviews/workforce-package-qualification-20261202.md#condition-and-release-contract-checkpoint)
 
+### Historical wage input
+
+The [historical salary replay](../../reviews/workforce-package-qualification-20261202.md#five-state-historical-salary-references)
+exercises the existing successor command with 67 reviewed salary references covering
+five workbook jurisdictions. Candidate wage references, original workbook inputs
+and appointment-specific release approval retain their own provenance.
+
 ### Frozen successor candidate — 2 December 2026
 
 A single JSON candidate combines the existing workbook input crosswalk and
