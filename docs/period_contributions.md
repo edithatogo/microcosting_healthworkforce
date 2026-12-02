@@ -67,6 +67,36 @@ earned leaves 2,500 available. If the period adds 5,000 of eligible earnings
 at 12%, its capped contribution is 300. Each alternative is priced separately
 before comparing totals.
 
+## Price the Australian general super guarantee
+
+The successor candidate includes the ATO general rates and maximum
+contribution bases for 2022–23 through 2026–27. The quarterly
+ordinary-time-earnings schedule applies through 30 June 2026. The
+qualifying-earnings schedule starts on 1 July 2026 and uses a financial-year
+cap. The general fraction is 12% on both sides of that boundary. The
+published 2025–26 quarterly cap is AUD 62,500 and the published
+2026–27 annual cap is AUD 270,830.
+[ATO rate and cap tables](https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee) ·
+[ATO changeover guidance](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/payday-super-how-to-manage-super-during-the-changeover)
+
+Load the reviewed wage candidate and use
+`candidate.superannuation.commonwealth.contribution_rule(...)` with the
+local payment period, declared earnings basis, eligible component names
+and known prior eligible earnings at the start of that period. The
+builder selects the published cap window. Supply a separate period and
+history for each cap window. The resulting rule requires an AUD release
+and explicit payroll postings through `cost_contribution_payments`. Use
+the scoped ATO rates source in that release and substantiate component
+classification from the dated earnings rules.
+[ATO qualifying earnings guidance](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/what-payments-are-qualifying-earnings)
+
+The eight linked award clauses retain separately stated paid-leave,
+work-related absence and legacy tertiary-scheme provisions. Apply those
+provisions using the actual appointment and arrangement evidence. The
+general rule prices the minimum for reviewed eligible payments. Actual
+fund receipts, exceptions, offsets and payment deadlines require their
+own facts and calculations.
+
 ## Applicability and limitations
 
 The caller must substantiate the comparison period, eligibility, selected bases

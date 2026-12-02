@@ -5,6 +5,7 @@ import json
 from hashlib import sha256
 from typing import Annotated, Literal, Self
 lazy from datetime import date
+lazy from decimal import Decimal
 lazy from fractions import Fraction
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -17,6 +18,9 @@ from microcosting_healthworkforce.conditions import (
     WorkbookConditionOrigin,
 )
 lazy from microcosting_healthworkforce.source_registry import SourceRegistry
+lazy from microcosting_healthworkforce.superannuation import (
+    GeneralSuperannuationSchedule,
+)
 
 
 class PublishedWageCandidate(BaseModel):
@@ -94,6 +98,26 @@ class PublishedLeaveLoading(_PublishedWageCondition):
     ) = None
 
 
+class PublishedAwardSuperannuation(_PublishedWageCondition):
+    """Keep separately stated award conditions beside the statutory minimum."""
+
+    paid_leave_continuation: Literal[True] | None = None
+    work_related_absence_weeks: int | None = Field(default=None, gt=0)
+    legacy_tertiary_scheme_fraction: Decimal | None = Field(
+        default=None,
+        ge=0,
+        allow_inf_nan=False,
+    )
+
+
+class PublishedSuperannuation(BaseModel):
+    """Award clauses and one shared set of dated general Commonwealth terms."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    awards: tuple[PublishedAwardSuperannuation, ...] = Field(min_length=1)
+    commonwealth: GeneralSuperannuationSchedule
+
+
 class PublishedWageCandidates(BaseModel):
     """Exact published amounts, pay-period triggers and related conditions."""
 
@@ -109,12 +133,17 @@ class PublishedWageCandidates(BaseModel):
         default=(),
         exclude_if=lambda rules: not rules,
     )
+    superannuation: PublishedSuperannuation | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
 
     @model_validator(mode="after")
     def check_condition_links(self) -> Self:
         """Keep each condition tied to distinct wage rows from the same edition."""
         row_sources = {item.candidate_id: item.source_id for item in self.records}
-        for rules in (self.ordinary_hours, self.leave_loading):
+        awards = () if self.superannuation is None else self.superannuation.awards
+        for rules in (self.ordinary_hours, self.leave_loading, awards):
             links = [
                 (wage_id, rule.source_id)
                 for rule in rules

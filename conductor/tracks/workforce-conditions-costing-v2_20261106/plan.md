@@ -889,6 +889,13 @@ percentage branch across a change of wage quote. Employer-specific
 coverage, available leave, benchmark editions and prior cap consumption
 remain review inputs.
 
+The [superannuation qualification](../../reviews/workforce-package-qualification-20261202.md#general-super-guarantee-and-award-continuations)
+reuses the exact paid contribution path for both the quarterly and
+financial-year cap windows. The source intake keeps the eight award
+clauses and five ATO rows. Actual eligibility and payroll component
+bases, any award continuation or scheme and additional contributions
+still require appointment-specific evidence.
+
 ### WCHN ASO5 annual award comparison — 2 December 2026
 
 The installed unit-quote calculator compared two published annual rates at

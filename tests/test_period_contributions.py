@@ -125,6 +125,21 @@ def activity() -> Activity:
     )
 
 
+def test_declared_contribution_currency_matches_release() -> None:
+    """Keep a declared rule in the release currency."""
+    policy = rule().model_copy(update={"currency": "AUD"})
+    other = prices().model_copy(update={"currency": "USD"})
+    with pytest.raises(ValueError, match="rule currency and required payment dates"):
+        cost_contribution_payments(other, period(), policy, ())
+
+
+def test_payment_date_rule_requires_payroll_postings() -> None:
+    """Prevent an earned-work date from replacing a required payment date."""
+    policy = rule().model_copy(update={"requires_payment_dates": True})
+    with pytest.raises(ValueError, match="rule currency and required payment dates"):
+        cost_contribution_activities(prices(), period(), policy, (activity(),))
+
+
 def test_greater_of_period_totals_is_not_sum_of_segment_maxima() -> None:
     """20+10 versus15+15 tie30; choosing each segment's winner would overcharge35."""
     result = cost_contribution_activities(prices(), period(), rule(), (activity(),))
