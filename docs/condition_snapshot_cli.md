@@ -16,6 +16,11 @@ uses `--activity activity.json --timezone UTC`. Choose one input mode per
 request. Snapshot hours represent nominal paid hours. Select the relevant
 method for capacity, overtime or leave cover.
 
+Release IDs, condition IDs, component names and source IDs require nonblank,
+unpadded text. Use the same naming rule for components already included in
+salary. An explicit zero remains a named component with its source lineage.
+The supplied conditions determine which components appear in the result.
+
 ## Reproducible calculation receipts
 
 Use `--snapshot-receipt snapshot.json` or `--activity-receipt activity.json`

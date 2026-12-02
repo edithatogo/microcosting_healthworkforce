@@ -55,6 +55,53 @@ def test_registry_checks_publication_only_when_knowledge_is_explicit() -> None:
     )
 
 
+def test_approval_commencement_pay_effect_and_review_are_separate() -> None:
+    """Keep a dated approval distinct from effect and known evidence."""
+    review_date = date(2026, 6, 10)
+    approval_date = date(2026, 6, 9)
+    publication_date = date(2026, 6, 7)
+    source_start = date(2026, 1, 1)
+    record = source(
+        approved_on=approval_date,
+        published_on=publication_date,
+        effective_from=source_start,
+        retrieved_at=datetime(2026, 6, 7, tzinfo=UTC),
+    )
+    sources = SourceRegistry.model_validate_json(
+        SourceRegistry(records=(record,)).model_dump_json(),
+    )
+    (held,) = sources.records
+    assert_that(held.approved_on == approval_date)
+    assert_that(held.published_on == publication_date)
+    assert_that(held.effective_from == source_start)
+    authority = RetrospectiveAuthority(
+        entitlement_from=date(2026, 6, 1),
+        entitlement_to=date(2026, 7, 1),
+        known_from=approval_date,
+        as_known_at=review_date,
+        citation="Synthetic retrospective authority",
+        reviewed=True,
+    )
+    rule = period_rule(datetime(2026, 6, 3, tzinfo=UTC)).model_copy(
+        update={"retrospective": authority},
+    )
+    pay_date = first_full_period(rule, calendar(), sources).effective_date
+    assert_that(pay_date == date(2026, 6, 15))
+    original = condition_release()
+    conditions = tuple(
+        item.model_copy(update={"effective_from": pay_date})
+        for item in original.conditions
+    )
+    changed = original.model_copy(update={"sources": sources, "conditions": conditions})
+    before_approval = changed.model_copy(update={"as_known_at": date(2026, 6, 8)})
+    with pytest.raises(ValueError, match="approval postdates"):
+        cost_condition_snapshot(before_approval, pay_date, Decimal(1))
+    reviewed = changed.model_copy(update={"as_known_at": review_date})
+    assert_that(
+        cost_condition_snapshot(reviewed, pay_date, Decimal(1)).total == Decimal(50),
+    )
+
+
 def test_unit_quote_cannot_use_a_later_published_source() -> None:
     """A quote release rejects later publication even if retrieval was earlier."""
     current = quote_release()

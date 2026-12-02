@@ -144,6 +144,21 @@ class Condition(BaseModel):
     employment_basis: OptionalEmploymentBasis = None
 
     @model_validator(mode="after")
+    def identifiable_condition(self) -> Self:
+        """Require exact, nonblank keys for traceability and payment checks."""
+        if any(
+            not value or value != value.strip()
+            for value in (
+                self.condition_id,
+                self.component,
+                self.source_id,
+            )
+        ):
+            msg = "Condition ID, component and source ID must be nonblank and unpadded"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
     def valid_condition(self) -> Self:
         """Match rule kind to units and enforce bounded, nonempty periods."""
         units: dict[ConditionKind, ConditionUnit] = {
@@ -170,7 +185,7 @@ class Condition(BaseModel):
         if (
             (self.included_components and self.kind != "salary")
             or any(
-                not name.strip() or name == self.component
+                not name or name != name.strip() or name == self.component
                 for name in self.included_components
             )
             or len(set(self.included_components)) != len(self.included_components)
@@ -194,6 +209,14 @@ class ConditionRelease(BaseModel):
     sources: SourceRegistry
     conditions: tuple[Condition, ...]
     employment_basis: OptionalEmploymentBasis = None
+
+    @model_validator(mode="after")
+    def identifiable_release(self) -> Self:
+        """Require a stable release identity for pricing and replay."""
+        if not self.release_id or self.release_id != self.release_id.strip():
+            msg = "Release ID must be nonblank and unpadded"
+            raise ValueError(msg)
+        return self
 
     @model_validator(mode="after")
     def validate_release(self) -> Self:
@@ -252,7 +275,7 @@ class ConditionRelease(BaseModel):
         return self
 
     def require_publications_by(self, knowledge_date: date | None) -> None:
-        """Reject a used source published after an explicit knowledge cutoff."""
+        """Check used source publication and approval at the knowledge cutoff."""
         used = self._used_source_ids()
         for source in self.sources.records:
             if source.source_id in used:

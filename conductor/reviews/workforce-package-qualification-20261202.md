@@ -551,6 +551,27 @@ editions. The historical report retains 69 source-map references.
 | Installed wheel | `fb0ede54cec86f47e4e9911e7c3cab087e5d90d864906c233b174e58077f6e35` |
 | Installed qualification | `29c57baf00d10fe0f63b292249890070823dcd7f0ad30c80f0a35caa0324f82a` |
 
+## Condition and release contract checkpoint
+
+The installed Python 3.15.2 CLI rejected a blank ledger component and a held
+source approved after the declared knowledge cutoff. In the accepted
+synthetic comparison, the exact total was `1689/25` AUD both with a reviewed
+zero allowance and with the allowance omitted. The explicit zero retained its
+own row and condition evidence.
+
+Seventy-two focused tests passed across checked source scope and timing,
+typed conditions and units, named components, dated pricing, caps and
+exclusions. The source coverage and substituted roster outputs reproduced
+their previous bytes. The wheel and source archive matched the edited
+runtime and the archive contained the checked tests and dependency lock.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Source distribution | `3d7c9fb4de197478fcad7c07cee40c2a7fe05bcc3f290ead87bf8b9b5f9c01b1` |
+| Installed wheel | `dff4a010e1396961abc7f486efbe440ec3cb163b8e7572367e327a30a74d8bab` |
+| Explicit zero snapshot | `7262f45fb8a92664104c61aea7b37bb7944365c803feb18400263c2a618f7fc2` |
+| Installed qualification | `2f64f5d3d5f144435e931d3af69e65495a5d5dace122f15dff86dce508886513` |
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |
