@@ -857,6 +857,18 @@ at each of the two supplied pay points. Actual credited service, skills
 or performance, classification and payroll commencement require scoped
 review. Keep the printed thresholds separate from payroll divisors.
 
+### Victorian clinical genetics scientist progression
+
+A fictional full-time VCGS Medical Scientist assignment supplied a pay change
+from Grade 1 Year 7 (RX7) to Grade 2 Year 1 (RY4) on 6 February 2023. The
+installed static API matched the two Schedule 2 weekly rates of AUD 1,696.60
+and AUD 1,746.40, a difference of AUD 49.80. At 38 ordinary hours per week,
+the activity API priced one hour at each grade at exactly AUD 3443/38
+in total. Actual progression requires the applicable Schedule 11 decision,
+classification and payroll date.
+[Salary schedule](https://moynehealth.vic.gov.au/wp-content/uploads/2023/07/2021-2025-Medical-Scientists-Pharmacists-and-Psychologists-Victorian-Public-Sector-Single-Interest-Employers-Enterprise-Agr.pdf#page=146)
+· [Progression conditions](https://moynehealth.vic.gov.au/wp-content/uploads/2023/07/2021-2025-Medical-Scientists-Pharmacists-and-Psychologists-Victorian-Public-Sector-Single-Interest-Employers-Enterprise-Agr.pdf#page=232)
+
 ## NT medical retrieval salary and casual minimum
 
 The Fair Work Commission approved AE534347 on 13 October 2026. It
