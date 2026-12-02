@@ -115,6 +115,31 @@ def test_tiers_carry_over_assignment_change_and_count_base_once() -> None:
     )
 
 
+def test_assignment_tiers_resume_with_exact_work_history() -> None:
+    """Restart after forty minutes with the same cumulative tiers and assignments."""
+    current, spec = path_with_overtime_source(), tiered_request()
+    whole = spec.activities[0]
+    cutoff = whole.starts_at + timedelta(minutes=40)
+    first = whole.model_copy(update={"ends_at": cutoff})
+    rest = whole.model_copy(update={"activity_id": "rest", "starts_at": cutoff})
+    history = spec.period.model_copy(
+        update={"history_through": cutoff, "prior_hours": Fraction(29, 3)},
+    )
+    early = cost_assignment_tiered_overtime(
+        current,
+        spec.model_copy(update={"activities": (first,)}),
+    )
+    resumed = cost_assignment_tiered_overtime(
+        current,
+        spec.model_copy(update={"period": history, "activities": (rest,)}),
+    )
+    uninterrupted = cost_assignment_tiered_overtime(current, spec)
+    assert_that(resumed.request.period.prior_hours == Fraction(29, 3))
+    assert_that(early.total == Fraction(455, 12))
+    assert_that(resumed.total == Fraction(803, 6))
+    assert_that(early.total + resumed.total == uninterrupted.total == Fraction(687, 4))
+
+
 def test_tiered_assignment_is_segment_invariant_and_reduces_to_one_release() -> None:
     """Splitting work or selecting one assignment preserves the same tier method."""
     current, spec = path_with_overtime_source(), tiered_request()

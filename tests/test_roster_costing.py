@@ -384,6 +384,24 @@ def test_overtime_exact_total_is_invariant_for_fractional_hour_splits() -> None:
         == Fraction(b.exact_total_numerator, b.exact_total_denominator),
     )
 
+    resumed_period = period().model_copy(
+        update={"history_through": parts[0].ends_at, "prior_hours": Fraction(118, 3)},
+    )
+    early = cost_overtime_period(release(), period(), current_rule, parts[:1], "UTC")
+    resumed = cost_overtime_period(
+        release(),
+        resumed_period,
+        current_rule,
+        parts[1:],
+        "UTC",
+    )
+    assert_that(resumed.prior_hours == Fraction(118, 3))
+    assert_that(
+        Fraction(early.exact_total_numerator, early.exact_total_denominator)
+        + Fraction(resumed.exact_total_numerator, resumed.exact_total_denominator)
+        == expected,
+    )
+
 
 def test_overtime_rejects_multiple_or_incomplete_allocation_identities() -> None:
     """One pay period cannot combine separate or unidentified workers."""

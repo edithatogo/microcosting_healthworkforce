@@ -309,6 +309,33 @@ evidence. The installed receipt is `c934db8ab1f101b66eebf1f136dadc6395a4fd5e1ee4
 [Workbook and dated cost basis](#workbook-and-dated-cost-basis)
 · [Capacity and cover](../../docs/costing_v2_foundation.md#paid-capacity-and-replacement-cover-scenarios)
 
+## Exact overtime work history
+
+Overtime requests now use the existing exact quantity type to carry eligible
+worked hours between batches. Fractional history round-trips as a JSON string
+such as `"29/3"`. The elapsed-time limit and explicit complete-history checks
+still apply. Four focused regressions failed before the fix. The affected
+81 tests passed with exact carry-over in roster, assignment, session and
+capped daily overtime. [Roster inputs](../../docs/condition_snapshot_cli.md#roster-overtime)
+· [Assignment inputs](../../docs/assignment_costing.md)
+
+The installed Python 3.15.2 CLI reproduced the prior decimal assignment
+receipt byte for byte. Splitting the synthetic assignment at 40 minutes
+gave exact costs of AUD 455/12 and AUD 803/6, equal to the uninterrupted
+AUD 687/4. A separate Brisbane roster crossed local midnight into a new
+salary and reviewed rule. Its two batches priced at AUD 100/3 and AUD
+410/3, equal to the uninterrupted AUD 170. The resumed roster preserved
+both condition identities, both rule identities and the source fingerprint.
+History beyond the elapsed time failed before writing a result.
+
+The wheel SHA-256 is
+`4a58fa2daa6b8bc09ce54d0838acb33e314093cfe693348623ac70cc13681b85`.
+Only the four overtime modules and the wheel record changed from the
+prior wheel. The installed check receipt is
+`9fc0fd1e500faa3f141fef85a0f55a0052e5515ea7dbb07483c68f5461a9025b`.
+An explicit versioned holiday calendar and public-holiday precedence
+remain a separate capability gap.
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

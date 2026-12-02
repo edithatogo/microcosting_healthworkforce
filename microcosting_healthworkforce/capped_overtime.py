@@ -18,6 +18,7 @@ from microcosting_healthworkforce.conditions import (
     exact_hourly_components,
 )
 from microcosting_healthworkforce.costing import Activity
+lazy from microcosting_healthworkforce.unit_quotes import NonnegativeQuantity
 
 
 class DailyTier(BaseModel):
@@ -98,7 +99,7 @@ class DailyHistory(BaseModel):
     """Caller-supplied complete daily eligible overtime history."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
-    prior_hours: Decimal = Field(ge=0, allow_inf_nan=False)
+    prior_hours: NonnegativeQuantity
     complete: bool
     flat_cash_payable_hours: Decimal | None = Field(
         default=None,
@@ -133,7 +134,7 @@ class CappedOvertimeResult:
 
     base: ConditionCostResult
     rule: CappedDailyRule
-    prior_overtime_hours: Decimal
+    prior_overtime_hours: NonnegativeQuantity
     effective_salary_basis: Fraction
     adjustments: tuple[DailyTierAdjustment, ...]
     total: Fraction
@@ -186,7 +187,10 @@ def cost_capped_daily_overtime(
     release = ConditionRelease.model_validate(release.model_dump())
     rule = CappedDailyRule.model_validate(rule.model_dump())
     activity = Activity.model_validate(activity.model_dump())
-    history = DailyHistory.model_validate(history.model_dump())
+    history = DailyHistory.model_validate(
+        history.model_dump(exclude={"prior_hours"})
+        | {"prior_hours": history.prior_hours},
+    )
     if not history.complete:
         msg = "Complete nonnegative daily overtime history is required"
         raise ValueError(msg)

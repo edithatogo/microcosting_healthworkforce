@@ -1257,7 +1257,7 @@ individual sources, wider rule composition or the complete dynamic phase.
   - [ ] Cover wage/condition/classification/FTE transitions, uncovered/overlapping
     dates, pay-period boundaries, overnight shifts, explicit local calendars/timezones
     and duration/quantity units. Calendar/holiday inputs are versioned, not guessed.
-  - [ ] Cover ordering, cumulative overtime/eligibility history, exclusive/stacked
+  - [x] Cover ordering, cumulative overtime/eligibility history, exclusive/stacked
     rules, minimum engagements and state carry-over where the accepted rules need it.
   - [x] Check constant-rate/date reduction to static costing and segmentation/
     aggregation invariance where no threshold or approved rounding changes the result.
@@ -1271,13 +1271,20 @@ individual sources, wider rule composition or the complete dynamic phase.
     allow fixed-quantity price scenarios and changed quantities/rosters separately.
   - [x] Validate duplicate/overlapping resource allocations where the input contract
     requires it. Use synthetic opaque identities; no patient/staff data acquisition.
-- [ ] Task: Qualify dynamic results independently of stochastic uncertainty.
-  - [ ] Demonstrate simple hand-calculated dated activities and nontrivial rule
+- [x] Task: Qualify dynamic results independently of stochastic uncertainty.
+  - [x] Demonstrate simple hand-calculated dated activities and nontrivial rule
     boundaries; report unsupported rules as capability gaps rather than approximating
     them with an undocumented average multiplier.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Review temporal splits, state transitions, totals and provenance; retain
     failing boundary cases and verify no hidden quantity/cash-saving assumptions.
+
+The [installed overtime replay](../../reviews/workforce-package-qualification-20261202.md#exact-overtime-work-history)
+verified exact carry-over across a 40-minute batch boundary, both an
+assignment and a tier change, and a Brisbane midnight salary and rule
+transition. The existing exclusive, minimum and recall checks cover the
+reviewed interactions. Versioned calendar inputs and holiday precedence
+remain open at the temporal checkpoint.
 
 ### Rolling recall and paid on-call time — 2 December 2026
 
