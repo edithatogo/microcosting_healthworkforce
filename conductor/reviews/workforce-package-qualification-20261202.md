@@ -922,6 +922,39 @@ agreement together as a conditional reference.
 [Clauses 21, 46 and 47](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=56)
 · [Source register](workforce-public-sector-sources.json)
 
+## Five-state historical salary references
+
+The [historical wage input](workforce-historical-wage-source-rates.json) keeps
+67 dated salary references in the existing successor schema. It records the
+source fingerprint, specific grade, units as printed and the date basis.
+The NSW source register adds the held 4 November 2022 Gazette, including the
+technical and salary tables used for the scientific and transferred-staff
+comparisons. [NSW source register](workforce-nsw-public-sources.json)
+
+| Jurisdiction | Wage references | Dated comparisons |
+| --- | ---: | --- |
+| NSW | 13 | Administration predecessor and successor columns, specialist grades, technical and hospital scientist roles and a separate transferred-staff schedule |
+| Queensland | 20 | EB11, amended HPDO and the dated General Employees and Medical Officers award reprints |
+| South Australia | 15 | August 2022 salaried-classification columns and the two April 2022 consultant schedules |
+| Victoria | 8 | Allied and administration grades, medical scientist increments and fortnightly specialist rates |
+| Western Australia | 11 | PACTS salary columns, including the distinct 2023 scientist figure, and Arrangement A in the retained varied medical agreement |
+
+The input preserves the registered grade alternatives, including the NSW
+Step 5 and Senior specialist rates, Victorian RX1 and RX4, and the WA
+administration grades sharing a published amount. The WA July wage-column
+dates and instrument registration dates remain distinct. Candidate status
+requires appointment, scope and pay-period review before admitting a
+rate to an accepted release. [Successor command](../../docs/condition_release_history.md#freeze-the-successor-candidate)
+
+A Python 3.15.2 installation replayed the 67-row file from the extracted
+source distribution and then replayed all 79 references with the national
+condition sections intact. The workbook lineage matched the previous
+candidate. The coverage handoff retained all 576 default-price exclusions
+and 480 conditional references. All 103 runtime files matched the previously
+qualified installed wheel. Five focused source and successor tests passed.
+The historical wage input SHA-256 is
+`615ddfb39e9ff1ae7e6a1b419aede0eb6c8f0edf6f3c50eb606fdc523cef5d37`.
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

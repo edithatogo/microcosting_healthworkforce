@@ -3,12 +3,14 @@
 
 import json
 import sys
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
 import pytest
 from pydantic import JsonValue, TypeAdapter
 
+from microcosting_healthworkforce.condition_candidates import PublishedWageCandidates
 from microcosting_healthworkforce.source_coverage_handoff import (
     SourceCoverageHandoff,
     load_coverage_handoff,
@@ -32,8 +34,31 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 304
-_SOURCE_RECORD_COUNT = 200
-_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 533, 480, _SOURCE_RECORD_COUNT, 191)
+_SOURCE_RECORD_COUNT = 201
+_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 533, 480, _SOURCE_RECORD_COUNT, 192)
+
+
+def test_historical_wages_bind_held_primary_editions() -> None:
+    """The packaged reference set preserves source identity, dates and printed units."""
+    root = Path(__file__).resolve().parents[1]
+    wage_file = root / "conductor/reviews/workforce-historical-wage-source-rates.json"
+    candidates = PublishedWageCandidates.model_validate_json(wage_file.read_bytes())
+    sources = load_coverage_handoff(root).portfolio.sources
+    candidates.check_sources(sources)
+    jurisdictions = {
+        record.source_id: record.jurisdiction for record in sources.records
+    }
+    counts = Counter(jurisdictions[row.source_id] for row in candidates.records)
+    assert_that(counts == {"NSW": 13, "QLD": 20, "SA": 15, "VIC": 8, "WA": 11})
+    rows = {row.candidate_id: row for row in candidates.records}
+    vic_specialist = rows["vic-specialist-hm41-2022-03-01"]
+    assert_that(vic_specialist.date_basis == "first_full_pay_period")
+    assert_that(vic_specialist.trigger_on == date(2022, 3, 1))
+    assert_that(vic_specialist.amounts_aud == {"fortnight": "6596.65"})
+    wa_scientist = rows["wa-pacts-p4-2-2023-07-01"]
+    assert_that(wa_scientist.date_basis == "calendar")
+    assert_that(wa_scientist.trigger_on == date(2023, 7, 1))
+    assert_that(wa_scientist.amounts_aud == {"year": "140249"})
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:

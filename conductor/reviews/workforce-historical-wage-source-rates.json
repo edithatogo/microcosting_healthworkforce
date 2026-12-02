@@ -1,0 +1,830 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "records": [
+    {
+      "candidate_id": "nsw-admin-l1-y1-2021-07-01",
+      "classification": "Administration Officer Level 1 Year 1",
+      "source_id": "nsw-health-admin-award-2021",
+      "source_sha256": "586178a61872bc3848e1a91d4f99f46e3d001d39ea85b58526a997de84949099",
+      "citation": "Clause 8(i), Table 1, PDF pp. 143–144.",
+      "trigger_on": "2021-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "926.56"
+      }
+    },
+    {
+      "candidate_id": "nsw-admin-l4-y2-2021-07-01",
+      "classification": "Administration Officer Level 4 Year 2",
+      "source_id": "nsw-health-admin-award-2021",
+      "source_sha256": "586178a61872bc3848e1a91d4f99f46e3d001d39ea85b58526a997de84949099",
+      "citation": "Clause 8(i), Table 1, PDF pp. 143–144.",
+      "trigger_on": "2021-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1269.89"
+      }
+    },
+    {
+      "candidate_id": "nsw-admin-l1-y1-2022-07-01",
+      "classification": "Administration Officer Level 1 Year 1",
+      "source_id": "nsw-health-admin-award-2022",
+      "source_sha256": "5116e7c9fd2b531ab654f125b0cddb6740fa3925d0a4ff0c5456717b824c12e2",
+      "citation": "Clause 8(i), Table 1, PDF pp. 16–17.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "950.00"
+      }
+    },
+    {
+      "candidate_id": "nsw-admin-l4-y2-2022-07-01",
+      "classification": "Administration Officer Level 4 Year 2",
+      "source_id": "nsw-health-admin-award-2022",
+      "source_sha256": "5116e7c9fd2b531ab654f125b0cddb6740fa3925d0a4ff0c5456717b824c12e2",
+      "citation": "Clause 8(i), Table 1, PDF pp. 16–17.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1302.02"
+      }
+    },
+    {
+      "candidate_id": "nsw-hospital-scientist-y1-2022-07-01",
+      "classification": "Hospital Scientist (Scientific Officer) Year 1",
+      "source_id": "nsw-industrial-gazette-2022-11-04",
+      "source_sha256": "08f4491b6c71d003144195b5ca99e11cc235a1dd7e9eb559e6e73e5791951334",
+      "citation": "Health Professional and Medical Salaries Award Table 1, PDF pp. 132 and 140.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1292.77"
+      }
+    },
+    {
+      "candidate_id": "nsw-senior-hospital-scientist-y8-2022-07-01",
+      "classification": "Senior or Chief Hospital Scientist (Senior Scientific Officer) Year 8",
+      "source_id": "nsw-industrial-gazette-2022-11-04",
+      "source_sha256": "08f4491b6c71d003144195b5ca99e11cc235a1dd7e9eb559e6e73e5791951334",
+      "citation": "Health Professional and Medical Salaries Award Table 1, PDF pp. 132 and 140.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "2664.91"
+      }
+    },
+    {
+      "candidate_id": "nsw-senior-technical-y3-2022-07-01",
+      "classification": "Senior Technical Officer Year 3",
+      "source_id": "nsw-industrial-gazette-2022-11-04",
+      "source_sha256": "08f4491b6c71d003144195b5ca99e11cc235a1dd7e9eb559e6e73e5791951334",
+      "citation": "Technical Award Table 1, PDF pp. 108 and 110.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1831.87"
+      }
+    },
+    {
+      "candidate_id": "nsw-technical-g1-y1-2022-07-01",
+      "classification": "Technical Officer Grade 1 Year 1",
+      "source_id": "nsw-industrial-gazette-2022-11-04",
+      "source_sha256": "08f4491b6c71d003144195b5ca99e11cc235a1dd7e9eb559e6e73e5791951334",
+      "citation": "Technical Award Table 1, PDF pp. 108–109.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1154.19"
+      }
+    },
+    {
+      "candidate_id": "nsw-transferred-scientific-g1-y1-2022-07-01",
+      "classification": "Analyst, Chemist, Microbiologist or Scientific Officer, transferred staff, Grade 1 Year 1",
+      "source_id": "nsw-industrial-gazette-2022-11-04",
+      "source_sha256": "08f4491b6c71d003144195b5ca99e11cc235a1dd7e9eb559e6e73e5791951334",
+      "citation": "Health Professional and Medical Salaries Award Table 1, PDF pp. 132–133.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "67778"
+      }
+    },
+    {
+      "candidate_id": "nsw-transferred-scientific-g3-y3-2022-07-01",
+      "classification": "Analyst, Chemist, Microbiologist or Scientific Officer, transferred staff, Grade 3 Year 3",
+      "source_id": "nsw-industrial-gazette-2022-11-04",
+      "source_sha256": "08f4491b6c71d003144195b5ca99e11cc235a1dd7e9eb559e6e73e5791951334",
+      "citation": "Health Professional and Medical Salaries Award Table 1, PDF pp. 132–133.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "114763"
+      }
+    },
+    {
+      "candidate_id": "nsw-senior-staff-specialist-2022-07-01",
+      "classification": "Senior Staff Specialist",
+      "source_id": "nsw-staff-specialists-award-2022",
+      "source_sha256": "cec8e85de932104b204460dbb3cf52182a7b5b6aacda497a1fe6fd7edeef5832",
+      "citation": "Clause 32 and Schedule 1, PDF p. 39.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "241940"
+      }
+    },
+    {
+      "candidate_id": "nsw-staff-specialist-1-2022-07-01",
+      "classification": "Staff Specialist 1",
+      "source_id": "nsw-staff-specialists-award-2022",
+      "source_sha256": "cec8e85de932104b204460dbb3cf52182a7b5b6aacda497a1fe6fd7edeef5832",
+      "citation": "Clause 32 and Schedule 1, PDF p. 39.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "179078"
+      }
+    },
+    {
+      "candidate_id": "nsw-staff-specialist-5-2022-07-01",
+      "classification": "Staff Specialist 5",
+      "source_id": "nsw-staff-specialists-award-2022",
+      "source_sha256": "cec8e85de932104b204460dbb3cf52182a7b5b6aacda497a1fe6fd7edeef5832",
+      "citation": "Clause 32 and Schedule 1, PDF p. 39.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "220986"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-general-professional-l2-1",
+      "classification": "Professional Stream Level 2 1",
+      "source_id": "qld-general-employees-award-20220901",
+      "source_sha256": "736701e22426547ce901ce1e341c67d27b17d17c394ed475d98a4e04615d24e8",
+      "citation": "General Employees award reprint operative 1 September 2022. PDF p. 18.",
+      "trigger_on": "2022-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2646",
+        "year": "69031"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-general-professional-l6-4",
+      "classification": "Professional Stream Level 6 4",
+      "source_id": "qld-general-employees-award-20220901",
+      "source_sha256": "736701e22426547ce901ce1e341c67d27b17d17c394ed475d98a4e04615d24e8",
+      "citation": "General Employees award reprint operative 1 September 2022. PDF p. 19.",
+      "trigger_on": "2022-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5350",
+        "year": "139576"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-general-professional-l2-1-2023-03-01",
+      "classification": "Professional Stream Level 2 1",
+      "source_id": "qld-general-employees-award-20230301",
+      "source_sha256": "3555633cf424a5b6a2e7081cb323e7722c4924d1d5de8931cf1bd05e01a6f966",
+      "citation": "General Employees award reprint operative 1 March 2023. PDF p. 18.",
+      "trigger_on": "2023-03-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2646",
+        "year": "69031"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-general-professional-l6-4-2023-03-01",
+      "classification": "Professional Stream Level 6 4",
+      "source_id": "qld-general-employees-award-20230301",
+      "source_sha256": "3555633cf424a5b6a2e7081cb323e7722c4924d1d5de8931cf1bd05e01a6f966",
+      "citation": "General Employees award reprint operative 1 March 2023. PDF p. 19.",
+      "trigger_on": "2023-03-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5350",
+        "year": "139576"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-eb11-administrative-l3-4",
+      "classification": "Administrative Stream L3 4",
+      "source_id": "qld-health-eb11-administrative-2022",
+      "source_sha256": "e19751bdfcf5d5626cbb6f1d98f6a47bb49f1e81beb3916755664cd21b028651",
+      "citation": "EB11 Schedule 1 heading for the 1 September 2022 wage column. PDF p. 53.",
+      "trigger_on": "2022-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3062.60",
+        "year": "79901"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-eb11-professional-l1-1",
+      "classification": "Professional Stream L1 1",
+      "source_id": "qld-health-eb11-administrative-2022",
+      "source_sha256": "e19751bdfcf5d5626cbb6f1d98f6a47bb49f1e81beb3916755664cd21b028651",
+      "citation": "EB11 Schedule 1 heading for the 1 September 2022 wage column. PDF p. 54.",
+      "trigger_on": "2022-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1861.00",
+        "year": "48552"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-eb11-professional-l2-6",
+      "classification": "Professional Stream L2 6",
+      "source_id": "qld-health-eb11-administrative-2022",
+      "source_sha256": "e19751bdfcf5d5626cbb6f1d98f6a47bb49f1e81beb3916755664cd21b028651",
+      "citation": "EB11 Schedule 1 heading for the 1 September 2022 wage column. PDF p. 54.",
+      "trigger_on": "2022-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3520.20",
+        "year": "91840"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-eb11-technical-l1-1",
+      "classification": "Technical Stream L1 1",
+      "source_id": "qld-health-eb11-administrative-2022",
+      "source_sha256": "e19751bdfcf5d5626cbb6f1d98f6a47bb49f1e81beb3916755664cd21b028651",
+      "citation": "EB11 Schedule 1 heading for the 1 September 2022 wage column. PDF p. 55.",
+      "trigger_on": "2022-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1861.00",
+        "year": "48552"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-eb11-technical-l3-4",
+      "classification": "Technical Stream L3 4",
+      "source_id": "qld-health-eb11-administrative-2022",
+      "source_sha256": "e19751bdfcf5d5626cbb6f1d98f6a47bb49f1e81beb3916755664cd21b028651",
+      "citation": "EB11 Schedule 1 heading for the 1 September 2022 wage column. PDF p. 55.",
+      "trigger_on": "2022-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3520.20",
+        "year": "91840"
+      }
+    },
+    {
+      "candidate_id": "qld-public-eb11-administrative-l1-1",
+      "classification": "Administrative Stream L1 1",
+      "source_id": "qld-health-eb11-administrative-2022",
+      "source_sha256": "e19751bdfcf5d5626cbb6f1d98f6a47bb49f1e81beb3916755664cd21b028651",
+      "citation": "EB11 Schedule 1 heading for the 1 September 2022 wage column. PDF p. 53.",
+      "trigger_on": "2022-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1828.50",
+        "year": "47704"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-hpdo-hp2-1",
+      "classification": "HP2 1",
+      "source_id": "qld-health-hpdo-agreement-4-amended-20230801",
+      "source_sha256": "33cbcde611bdced6eae000cb21417a11960964259eb76bd3e19c9f0265f06b3a",
+      "citation": "HPDO Schedule 1 heading for the 17 October 2022 wage column. PDF p. 55.",
+      "trigger_on": "2022-10-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2659.60",
+        "year": "69387"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-hpdo-hp3-8",
+      "classification": "HP3 8",
+      "source_id": "qld-health-hpdo-agreement-4-amended-20230801",
+      "source_sha256": "33cbcde611bdced6eae000cb21417a11960964259eb76bd3e19c9f0265f06b3a",
+      "citation": "HPDO Schedule 1 heading for the 17 October 2022 wage column. PDF p. 55.",
+      "trigger_on": "2022-10-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4287.50",
+        "year": "111858"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-medical-l18-c2-1",
+      "classification": "L18 C2-1",
+      "source_id": "qld-medical-officers-award-20220901",
+      "source_sha256": "01c43d5264cce81d3e5e898a1c93025cb805748539a3bf8c8415b3e5140cf68e",
+      "citation": "Medical Officers award reprint operative 1 September 2022. PDF p. 20.",
+      "trigger_on": "2022-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7260",
+        "year": "189406"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-medical-l27-mo2-3",
+      "classification": "L27 MO2-3",
+      "source_id": "qld-medical-officers-award-20220901",
+      "source_sha256": "01c43d5264cce81d3e5e898a1c93025cb805748539a3bf8c8415b3e5140cf68e",
+      "citation": "Medical Officers award reprint operative 1 September 2022. PDF p. 20.",
+      "trigger_on": "2022-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "9162",
+        "year": "239027"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-medical-l29-mo4-1",
+      "classification": "L29 MO4-1",
+      "source_id": "qld-medical-officers-award-20220901",
+      "source_sha256": "01c43d5264cce81d3e5e898a1c93025cb805748539a3bf8c8415b3e5140cf68e",
+      "citation": "Medical Officers award reprint operative 1 September 2022. PDF p. 20.",
+      "trigger_on": "2022-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "10046",
+        "year": "262090"
+      }
+    },
+    {
+      "candidate_id": "qld-public-medical-officer-l18-mo1-1",
+      "classification": "L18 MO1-1",
+      "source_id": "qld-medical-officers-award-20220901",
+      "source_sha256": "01c43d5264cce81d3e5e898a1c93025cb805748539a3bf8c8415b3e5140cf68e",
+      "citation": "Medical Officers award reprint operative 1 September 2022. PDF p. 20.",
+      "trigger_on": "2022-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7260",
+        "year": "189406"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-medical-l18-c2-1-2023-03-01",
+      "classification": "L18 C2-1",
+      "source_id": "qld-medical-officers-award-20230301",
+      "source_sha256": "715ba5bdea86e7038071bb924d3a732c42b55044cb06ba71c913331e9ec07ace",
+      "citation": "Medical Officers award reprint operative 1 March 2023. PDF p. 20.",
+      "trigger_on": "2023-03-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7260",
+        "year": "189406"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-medical-l27-mo2-3-2023-03-01",
+      "classification": "L27 MO2-3",
+      "source_id": "qld-medical-officers-award-20230301",
+      "source_sha256": "715ba5bdea86e7038071bb924d3a732c42b55044cb06ba71c913331e9ec07ace",
+      "citation": "Medical Officers award reprint operative 1 March 2023. PDF p. 20.",
+      "trigger_on": "2023-03-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "9162",
+        "year": "239027"
+      }
+    },
+    {
+      "candidate_id": "qld-2022-medical-l29-mo4-1-2023-03-01",
+      "classification": "L29 MO4-1",
+      "source_id": "qld-medical-officers-award-20230301",
+      "source_sha256": "715ba5bdea86e7038071bb924d3a732c42b55044cb06ba71c913331e9ec07ace",
+      "citation": "Medical Officers award reprint operative 1 March 2023. PDF p. 20.",
+      "trigger_on": "2023-03-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "10046",
+        "year": "262090"
+      }
+    },
+    {
+      "candidate_id": "qld-public-medical-officer-l18-mo1-1-2023-03-01",
+      "classification": "L18 MO1-1",
+      "source_id": "qld-medical-officers-award-20230301",
+      "source_sha256": "715ba5bdea86e7038071bb924d3a732c42b55044cb06ba71c913331e9ec07ace",
+      "citation": "Medical Officers award reprint operative 1 March 2023. PDF p. 20.",
+      "trigger_on": "2023-03-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7260",
+        "year": "189406"
+      }
+    },
+    {
+      "candidate_id": "sa-smoea-2022-sch1-step1-20220414",
+      "classification": "Schedule 1 Consultant Step 1",
+      "source_id": "sa-health-salaried-medical-officers-agreement-2022",
+      "source_sha256": "13912dc0b0198c72e8a91420ca058abac4dd547a608b220b0417ecea65b8c530",
+      "citation": "Clause 6.1 and Schedule 1, 14 April 2022 column. PDF p. 44.",
+      "trigger_on": "2022-04-14",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "220914"
+      }
+    },
+    {
+      "candidate_id": "sa-smoea-2022-sch1-step9-20220414",
+      "classification": "Schedule 1 Senior Consultant Step 9",
+      "source_id": "sa-health-salaried-medical-officers-agreement-2022",
+      "source_sha256": "13912dc0b0198c72e8a91420ca058abac4dd547a608b220b0417ecea65b8c530",
+      "citation": "Clause 6.1 and Schedule 1, 14 April 2022 column. PDF p. 44.",
+      "trigger_on": "2022-04-14",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "291086"
+      }
+    },
+    {
+      "candidate_id": "sa-smoea-2022-sch2-step1-20220414",
+      "classification": "Schedule 2 Consultant Step 1",
+      "source_id": "sa-health-salaried-medical-officers-agreement-2022",
+      "source_sha256": "13912dc0b0198c72e8a91420ca058abac4dd547a608b220b0417ecea65b8c530",
+      "citation": "Clause 6.1 and Schedule 2, 14 April 2022 column. PDF p. 47.",
+      "trigger_on": "2022-04-14",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "185139"
+      }
+    },
+    {
+      "candidate_id": "sa-smoea-2022-sch2-step9-20220414",
+      "classification": "Schedule 2 Senior Consultant Step 9",
+      "source_id": "sa-health-salaried-medical-officers-agreement-2022",
+      "source_sha256": "13912dc0b0198c72e8a91420ca058abac4dd547a608b220b0417ecea65b8c530",
+      "citation": "Clause 6.1 and Schedule 2, 14 April 2022 column. PDF p. 47.",
+      "trigger_on": "2022-04-14",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "243948"
+      }
+    },
+    {
+      "candidate_id": "sa-aso2-1-2022-08-01",
+      "classification": "ASO2 increment 1",
+      "source_id": "sa-public-salaried-agreement-2021",
+      "source_sha256": "a9f6609303ee5591868a7203894d735a969375dcbee748662989ac9aa4eb1b32",
+      "citation": "Appendix 2, 1 August 2022 column, PDF p. 53.",
+      "trigger_on": "2022-08-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "56987"
+      }
+    },
+    {
+      "candidate_id": "sa-aso3-3-2022-08-01",
+      "classification": "ASO3 increment 3",
+      "source_id": "sa-public-salaried-agreement-2021",
+      "source_sha256": "a9f6609303ee5591868a7203894d735a969375dcbee748662989ac9aa4eb1b32",
+      "citation": "Appendix 2, 1 August 2022 column, PDF p. 53.",
+      "trigger_on": "2022-08-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "69919"
+      }
+    },
+    {
+      "candidate_id": "sa-mes1-degree-3-2022-08-01",
+      "classification": "MeS1 three-year degree",
+      "source_id": "sa-public-salaried-agreement-2021",
+      "source_sha256": "a9f6609303ee5591868a7203894d735a969375dcbee748662989ac9aa4eb1b32",
+      "citation": "Appendix 2, 1 August 2022 column, PDF p. 72.",
+      "trigger_on": "2022-08-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "66469"
+      }
+    },
+    {
+      "candidate_id": "sa-mes4-scientific-excellence-2022-08-01",
+      "classification": "MeS4 scientific excellence",
+      "source_id": "sa-public-salaried-agreement-2021",
+      "source_sha256": "a9f6609303ee5591868a7203894d735a969375dcbee748662989ac9aa4eb1b32",
+      "citation": "Appendix 2, 1 August 2022 column, PDF p. 72.",
+      "trigger_on": "2022-08-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "127744"
+      }
+    },
+    {
+      "candidate_id": "sa-mes5-scientific-excellence-2022-08-01",
+      "classification": "MeS5 scientific excellence",
+      "source_id": "sa-public-salaried-agreement-2021",
+      "source_sha256": "a9f6609303ee5591868a7203894d735a969375dcbee748662989ac9aa4eb1b32",
+      "citation": "Appendix 2, 1 August 2022 column, PDF p. 72.",
+      "trigger_on": "2022-08-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "142269"
+      }
+    },
+    {
+      "candidate_id": "sa-po1-degree-3-2022-08-01",
+      "classification": "PO1 three-year degree",
+      "source_id": "sa-public-salaried-agreement-2021",
+      "source_sha256": "a9f6609303ee5591868a7203894d735a969375dcbee748662989ac9aa4eb1b32",
+      "citation": "Appendix 2, 1 August 2022 column, PDF p. 78.",
+      "trigger_on": "2022-08-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "66469"
+      }
+    },
+    {
+      "candidate_id": "sa-po4-4-2022-08-01",
+      "classification": "PO4 increment 4",
+      "source_id": "sa-public-salaried-agreement-2021",
+      "source_sha256": "a9f6609303ee5591868a7203894d735a969375dcbee748662989ac9aa4eb1b32",
+      "citation": "Appendix 2, 1 August 2022 column, PDF p. 78.",
+      "trigger_on": "2022-08-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "116936"
+      }
+    },
+    {
+      "candidate_id": "sa-tgo0-adult-5-2022-08-01",
+      "classification": "TGO0 fifth adult year",
+      "source_id": "sa-public-salaried-agreement-2021",
+      "source_sha256": "a9f6609303ee5591868a7203894d735a969375dcbee748662989ac9aa4eb1b32",
+      "citation": "Appendix 2, 1 August 2022 column, PDF p. 79.",
+      "trigger_on": "2022-08-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "54432"
+      }
+    },
+    {
+      "candidate_id": "sa-tgo1-adult-1-2022-08-01",
+      "classification": "TGO1 first adult year",
+      "source_id": "sa-public-salaried-agreement-2021",
+      "source_sha256": "a9f6609303ee5591868a7203894d735a969375dcbee748662989ac9aa4eb1b32",
+      "citation": "Appendix 2, 1 August 2022 column, PDF p. 79.",
+      "trigger_on": "2022-08-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "54432"
+      }
+    },
+    {
+      "candidate_id": "sa-tgo3-3-2022-08-01",
+      "classification": "TGO3 increment 3",
+      "source_id": "sa-public-salaried-agreement-2021",
+      "source_sha256": "a9f6609303ee5591868a7203894d735a969375dcbee748662989ac9aa4eb1b32",
+      "citation": "Appendix 2, 1 August 2022 column, PDF p. 79.",
+      "trigger_on": "2022-08-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "86245"
+      }
+    },
+    {
+      "candidate_id": "sa-tgo5-3-2022-08-01",
+      "classification": "TGO5 increment 3",
+      "source_id": "sa-public-salaried-agreement-2021",
+      "source_sha256": "a9f6609303ee5591868a7203894d735a969375dcbee748662989ac9aa4eb1b32",
+      "citation": "Appendix 2, 1 August 2022 column, PDF p. 79.",
+      "trigger_on": "2022-08-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "101109"
+      }
+    },
+    {
+      "candidate_id": "vic-hpa-hs5-2022-07-01",
+      "classification": "Grade 5 Level 1 (HS5)",
+      "source_id": "vic-health-allied-admin-agreement-2021-2025",
+      "source_sha256": "db84fc0bb3b7ea577a33e7818e6f73b54347e60c6e8f4875331bf4d2f02add39",
+      "citation": "Schedule 3B Part 1, PDF p. 248.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1785.70"
+      }
+    },
+    {
+      "candidate_id": "vic-hpa-hs7-2022-07-01",
+      "classification": "Grade 7 (HS7)",
+      "source_id": "vic-health-allied-admin-agreement-2021-2025",
+      "source_sha256": "db84fc0bb3b7ea577a33e7818e6f73b54347e60c6e8f4875331bf4d2f02add39",
+      "citation": "Schedule 3B Part 1, PDF p. 248.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "2257.10"
+      }
+    },
+    {
+      "candidate_id": "vic-hpa-hs8-2022-07-01",
+      "classification": "Grade 8 (HS8)",
+      "source_id": "vic-health-allied-admin-agreement-2021-2025",
+      "source_sha256": "db84fc0bb3b7ea577a33e7818e6f73b54347e60c6e8f4875331bf4d2f02add39",
+      "citation": "Schedule 3B Part 1, PDF p. 248.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "2525.90"
+      }
+    },
+    {
+      "candidate_id": "vic-mseba-rx1-2022-12-01",
+      "classification": "Medical Scientist RX1",
+      "source_id": "vic-medical-scientists-agreement-2021-2025",
+      "source_sha256": "184c2235b2550194a316521ef919ef1415ea9dba6f3003d7dab3ed28127dfde0",
+      "citation": "Schedule 2, PDF pp. 145–146.",
+      "trigger_on": "2022-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1177.00"
+      }
+    },
+    {
+      "candidate_id": "vic-mseba-rx4-2022-12-01",
+      "classification": "Medical Scientist RX4",
+      "source_id": "vic-medical-scientists-agreement-2021-2025",
+      "source_sha256": "184c2235b2550194a316521ef919ef1415ea9dba6f3003d7dab3ed28127dfde0",
+      "citation": "Schedule 2, PDF pp. 145–146.",
+      "trigger_on": "2022-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1459.80"
+      }
+    },
+    {
+      "candidate_id": "vic-mseba-rz7-2022-12-01",
+      "classification": "Medical Scientist RZ7",
+      "source_id": "vic-medical-scientists-agreement-2021-2025",
+      "source_sha256": "184c2235b2550194a316521ef919ef1415ea9dba6f3003d7dab3ed28127dfde0",
+      "citation": "Schedule 2, PDF pp. 145–146.",
+      "trigger_on": "2022-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "2741.40"
+      }
+    },
+    {
+      "candidate_id": "vic-specialist-hm33-2022-03-01",
+      "classification": "Specialist Year 1 (HM33)",
+      "source_id": "vic-medical-specialists-agreement-2022-2026",
+      "source_sha256": "4e5eae6493b54a74fff53a21270bda0d76bbe21890035a0163610c456f62f727",
+      "citation": "Appendix 2 Table 1.1, PDF p. 126.",
+      "trigger_on": "2022-03-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "fortnight": "4797.50"
+      }
+    },
+    {
+      "candidate_id": "vic-specialist-hm41-2022-03-01",
+      "classification": "Specialist Year 9 (HM41)",
+      "source_id": "vic-medical-specialists-agreement-2022-2026",
+      "source_sha256": "4e5eae6493b54a74fff53a21270bda0d76bbe21890035a0163610c456f62f727",
+      "citation": "Appendix 2 Table 1.1, PDF p. 126.",
+      "trigger_on": "2022-03-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "fortnight": "6596.65"
+      }
+    },
+    {
+      "candidate_id": "wa-medical-a-consultant-y1-2022-07-01",
+      "classification": "Arrangement A Consultant Year 1",
+      "source_id": "wa-health-ama-medical-practitioners-agreement-2022-varied-2024",
+      "source_sha256": "9f8075a5df9ae1a67fa2cbf1a6ada1aa21860148b651a4a1bbb060d65f5e27d0",
+      "citation": "Schedule 1 Table 2, 1 July 2022 column, PDF p. 79 of the retained 2024 variation.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "297757"
+      }
+    },
+    {
+      "candidate_id": "wa-medical-a-consultant-y9-2022-07-01",
+      "classification": "Arrangement A Consultant Year 9",
+      "source_id": "wa-health-ama-medical-practitioners-agreement-2022-varied-2024",
+      "source_sha256": "9f8075a5df9ae1a67fa2cbf1a6ada1aa21860148b651a4a1bbb060d65f5e27d0",
+      "citation": "Schedule 1 Table 2, 1 July 2022 column, PDF p. 79 of the retained 2024 variation.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "386515"
+      }
+    },
+    {
+      "candidate_id": "wa-pacts-g1-2-1-2022-07-01",
+      "classification": "G-1/2.1",
+      "source_id": "wa-pacts-2022-agreement",
+      "source_sha256": "1eef47a45950617e88992b2eba84f6a32cf97e4cc8e9fd0fbec1e76414adfff7",
+      "citation": "Schedule 1, 1 July 2022 column, PDF p. 148. See clause 20.2 for eligibility at registration.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "57579"
+      }
+    },
+    {
+      "candidate_id": "wa-pacts-g1-2-8-2022-07-01",
+      "classification": "G-1/2.8",
+      "source_id": "wa-pacts-2022-agreement",
+      "source_sha256": "1eef47a45950617e88992b2eba84f6a32cf97e4cc8e9fd0fbec1e76414adfff7",
+      "citation": "Schedule 1, 1 July 2022 column, PDF p. 148. See clause 20.2 for eligibility at registration.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "69049"
+      }
+    },
+    {
+      "candidate_id": "wa-pacts-g2-4-2022-07-01",
+      "classification": "G-2.4",
+      "source_id": "wa-pacts-2022-agreement",
+      "source_sha256": "1eef47a45950617e88992b2eba84f6a32cf97e4cc8e9fd0fbec1e76414adfff7",
+      "citation": "Schedule 1, 1 July 2022 column, PDF p. 148. See clause 20.2 for eligibility at registration.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "69049"
+      }
+    },
+    {
+      "candidate_id": "wa-pacts-g4-1-2022-07-01",
+      "classification": "G-4.1",
+      "source_id": "wa-pacts-2022-agreement",
+      "source_sha256": "1eef47a45950617e88992b2eba84f6a32cf97e4cc8e9fd0fbec1e76414adfff7",
+      "citation": "Schedule 1, 1 July 2022 column, PDF p. 148. See clause 20.2 for eligibility at registration.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "79898"
+      }
+    },
+    {
+      "candidate_id": "wa-pacts-g4-3-2022-07-01",
+      "classification": "G-4.3",
+      "source_id": "wa-pacts-2022-agreement",
+      "source_sha256": "1eef47a45950617e88992b2eba84f6a32cf97e4cc8e9fd0fbec1e76414adfff7",
+      "citation": "Schedule 1, 1 July 2022 column, PDF p. 148. See clause 20.2 for eligibility at registration.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "85157"
+      }
+    },
+    {
+      "candidate_id": "wa-pacts-g5-4-2022-07-01",
+      "classification": "G-5.4",
+      "source_id": "wa-pacts-2022-agreement",
+      "source_sha256": "1eef47a45950617e88992b2eba84f6a32cf97e4cc8e9fd0fbec1e76414adfff7",
+      "citation": "Schedule 1, 1 July 2022 column, PDF p. 148. See clause 20.2 for eligibility at registration.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "93664"
+      }
+    },
+    {
+      "candidate_id": "wa-pacts-p1-1-2022-07-01",
+      "classification": "P-1.1",
+      "source_id": "wa-pacts-2022-agreement",
+      "source_sha256": "1eef47a45950617e88992b2eba84f6a32cf97e4cc8e9fd0fbec1e76414adfff7",
+      "citation": "Schedule 2, 1 July 2022 column, PDF p. 150. See clause 20.2 for eligibility at registration.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "77833"
+      }
+    },
+    {
+      "candidate_id": "wa-pacts-p4-2-2022-07-01",
+      "classification": "P-4.2",
+      "source_id": "wa-pacts-2022-agreement",
+      "source_sha256": "1eef47a45950617e88992b2eba84f6a32cf97e4cc8e9fd0fbec1e76414adfff7",
+      "citation": "Schedule 2, 1 July 2022 column, PDF p. 150. See clause 20.2 for eligibility at registration.",
+      "trigger_on": "2022-07-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "136164"
+      }
+    },
+    {
+      "candidate_id": "wa-pacts-p4-2-2023-07-01",
+      "classification": "P-4.2",
+      "source_id": "wa-pacts-2022-agreement",
+      "source_sha256": "1eef47a45950617e88992b2eba84f6a32cf97e4cc8e9fd0fbec1e76414adfff7",
+      "citation": "Schedule 2, 1 July 2023 column, PDF p. 150.",
+      "trigger_on": "2023-07-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "140249"
+      }
+    }
+  ]
+}
