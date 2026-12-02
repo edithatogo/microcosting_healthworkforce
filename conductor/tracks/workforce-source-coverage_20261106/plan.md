@@ -195,7 +195,7 @@ response does not establish instrument coverage, currency, rights or scope.
     verify the actual repo-local Python 3.15.2 interpreter.
   - [x] Read the GHA edition-22 source manifest and identify reusable public
     sources/failed requests; preserve evidence attribution and private ownership.
-- [ ] Task: Enumerate the target coverage denominator.
+- [~] Task: Enumerate the target coverage denominator.
   - The screening register contains 576 unique cells across eight jurisdictions,
     12 profession families and six sectors. The 96 public-sector cells define
     the first current-source screening batch. These counts measure review
@@ -205,13 +205,25 @@ response does not establish instrument coverage, currency, rights or scope.
     effective interval. Link overlapping sector cells to the same target when
     those dimensions match. Keep unknown dimensions unresolved and count
     historical recovery separately by workbook row and reference date.
-  - [ ] Expand broad families into occupational subtypes, employers/employer
+  - [~] Expand broad families into occupational subtypes, employers/employer
     classes, grades/pay points and employment bases; retain an explicit unknown
     category where scope is not yet enumerated.
-  - [ ] Separate eight jurisdictions, national industrial systems and six sector
+  - [x] Separate eight jurisdictions, national industrial systems and six sector
     dimensions; document overlaps without double counting accepted coverage.
-  - [ ] Define batch target IDs and priority: historical recovery and public
+  - [x] Define batch target IDs and priority: historical recovery and public
     sector first, then remaining sectors. No unattested completion percentages.
+
+    The installed follow-up report reproduced all 576 screening decisions
+    from the source archive. It retained 284 unique finer scopes and 511
+    links, with 109 scopes linked to multiple broad cells and 22 cells
+    linked to multiple scopes. The manifest names 17 source batches. The
+    report identifies five historical, 111 public and 168 later-sector
+    fine scopes, alongside 69 historical instrument entries and 25 original
+    workbook references. The audit verified 41 metadata hashes against
+    the archive. All 576 default prices remain excluded. The expansion
+    remains open for unknown occupational, employer, pay-point or date
+    dimensions.
+    [Run the source follow-up report](../../../docs/source_candidate_links.md#review-the-remaining-source-gaps)
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Manually inspect scope, source hashes, exclusions and reusable receipts;
     record unresolved ownership/identity/access questions without starting a
