@@ -592,10 +592,23 @@ for a dental officer, hospital assistant and paramedic. The paramedic award
 excludes employees located in the County of Yancowinna. The salary attachment
 and paramedic award use first-full-pay-period triggers; actual payroll dates,
 eligibility, appointment and pay point remain unverified. The screen now has
-385 of 576 broad cells with a conditional reference and 191 with a route or
-exclusion; all broad default costing remains excluded. Twelve reviewed batches
-contain 45 scopes, 51 links to 37 broad cells, 43 source IDs and 36 held
+388 of 576 broad cells with a conditional reference and 188 with a route or
+exclusion; all broad default costing remains excluded. Thirteen reviewed batches
+contain 48 scopes, 54 links to 40 broad cells, 47 source IDs and 40 held
 fingerprints.
+
+### Victorian public role references — 2 December 2026
+
+The [fine-scope batch](../../reviews/workforce-vic-public-role-fine-scopes.json)
+links three employer advertisements to public allied-health, paramedic and
+Aboriginal-health screening targets. Monash Health advertised a Grade 2
+occupational therapist; Ambulance Victoria advertised a triage practitioner
+with a paramedic pathway and named AVEA 2024. The Alfred Health Aboriginal
+mental-health trainee advertisement closed in 2025 and is historical only.
+The employer's annual report separately describes AVEA 2024's commencement.
+The advertisements do not establish appointments, individual pay points or
+complete instrument chains. The historical trainee's current employer and
+instrument remain unconfirmed. All broad default prices remain excluded.
 
 ## Victorian scientist reconciliation — 6 November 2026
 
