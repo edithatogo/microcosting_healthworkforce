@@ -1,0 +1,23 @@
+{
+  "mode": "events",
+  "quantities": [
+    {
+      "quantity_id": "quarter-week-before-change",
+      "quote_id": "wa-rph-transport-level7-year1-week-2026-08-04",
+      "unit": "week",
+      "quantity": "0.25",
+      "valued_on": "2026-08-04",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Explicit fictional exposure in weekly-equivalent units."
+    },
+    {
+      "quantity_id": "quarter-week-after-change",
+      "quote_id": "wa-rph-transport-level7-year1-week-2026-08-05",
+      "unit": "week",
+      "quantity": "0.25",
+      "valued_on": "2026-08-05",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Explicit fictional exposure in weekly-equivalent units."
+    }
+  ]
+}

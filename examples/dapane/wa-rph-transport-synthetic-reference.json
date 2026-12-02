@@ -1,0 +1,65 @@
+{
+  "release_id": "wa-rph-transport-synthetic-20261202",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-02",
+  "jurisdiction": "WA",
+  "employer": "Hypothetical covered Royal Perth Hospital transport appointment",
+  "classification": "Hospital Worker Level 7, first year",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "wa-hospital-support-2024-wairc-00964-synthetic",
+        "title": "WA Health System – United Workers Union (WA) – Hospital Support Workers Industrial Agreement 2024",
+        "uri": "https://www.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Miscellaneous-workers/WA-Health-System--United-Workers-Union-WA--Hospital-Support-Workers-Industrial-Agreement-2024.pdf",
+        "edition": "2024 WAIRC 00964. Order on PDF pages 1–2. Clauses 3, 6, 19.1–19.3 and 24.8. Printed pages 32–36 contain the wage table and reviewed classifications. Clause 24.8 is on printed page 45 (PDF page 48).",
+        "jurisdiction": "WA",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "049fed38de0c78f713631a8f39bebaf1a69f6802f7fd919edfe7783cd0605373",
+        "retrieved_at": "2026-12-02T01:14:31Z",
+        "effective_from": "2026-08-04",
+        "nominal_expiry": "2027-08-04",
+        "reason": "This example assumes a covered Level 7 first-year Transport Officer assigned at Royal Perth Hospital. The valuation interval bounds the example and does not redate the agreement. The explicit weeks are analytical exposures.",
+        "verified_through": "2026-08-06",
+        "employers": [
+          "Hypothetical covered Royal Perth Hospital transport appointment"
+        ],
+        "classifications": [
+          "Hospital Worker Level 7, first year"
+        ]
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "wa-rph-transport-level7-year1-week-2026-08-04",
+      "component": "base_salary",
+      "unit": "week",
+      "amount": "1349.46",
+      "starts_on": "2026-08-04",
+      "ends_on": "2026-08-05",
+      "known_from": "2026-12-02",
+      "source_id": "wa-hospital-support-2024-wairc-00964-synthetic",
+      "source_sha256": "049fed38de0c78f713631a8f39bebaf1a69f6802f7fd919edfe7783cd0605373",
+      "citation": "Clause 19.1, printed page 32 (PDF page 35), Level 7 first year, 5 August 2025 column. Clause 19.2, printed page 34, Transport Officer (RPH).",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "wa-rph-transport-level7-year1-week-2026-08-05",
+      "component": "base_salary",
+      "unit": "week",
+      "amount": "1414.46",
+      "starts_on": "2026-08-05",
+      "ends_on": "2026-08-06",
+      "known_from": "2026-12-02",
+      "source_id": "wa-hospital-support-2024-wairc-00964-synthetic",
+      "source_sha256": "049fed38de0c78f713631a8f39bebaf1a69f6802f7fd919edfe7783cd0605373",
+      "citation": "Clause 19.1, printed page 32 (PDF page 35), Level 7 first year, 5 August 2026 column. Clause 19.2, printed page 34, Transport Officer (RPH).",
+      "status": "accepted"
+    }
+  ]
+}

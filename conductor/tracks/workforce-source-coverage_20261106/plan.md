@@ -636,6 +636,23 @@ with a narrow reference and 185 with a source route or exclusion. The
 fourteen reviewed batches now contain 53 fine scopes, 59 links to 43 broad
 cells, 53 source IDs and 46 held fingerprints.
 
+### Broader public-sector references — 2 December 2026
+
+This batch qualifies 13 held editions and adds 15 fine scopes across six
+jurisdictions. The decision register now has 404 of 576 broad targets with a
+conditional source reference, including 91 of 96 public targets. The other
+172 targets retain a source route or exclusion. The 15 reviewed batches have
+68 fine scopes, 74 links to 56 broad cells, 66 source identities and 59 held
+fingerprints.
+
+The five public gaps are Tasmanian research appointments and the NT ambulance,
+pathology, technical-assistant and operational-support streams. The WA
+hospital transport and ambulance-duty provisions cover distinct support roles.
+The NT retrieval role and the historical Monash research description retain
+their discrepant recruitment fields. Confirm the actual appointment and
+instrument for every priced case. Both historical Victorian study gaps stay
+open. [Scope review](../../reviews/workforce-costing-scope-20261130.md#public-hospital-ambulance-and-research-appointments--2-december-2026)
+
 ## Victorian scientist reconciliation — 6 November 2026
 
 The [source reconciliation](../../reviews/victorian-scientist-source-reconciliation-20261106.md)

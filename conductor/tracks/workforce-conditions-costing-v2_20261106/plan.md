@@ -764,6 +764,16 @@ between a parameter and its reviewed source column.
   - [ ] Independently inspect sampled and material numeric/rule citations and full
     release diffs; report source verification separately from model-method acceptance.
 
+### Royal Perth patient transport wage transition — 2 December 2026
+
+The existing unit-quote interface carries the two clause 19.1 weekly rates
+for a fictional covered Royal Perth Transport Officer at Level 7, first year.
+It prices half a week on 5 August 2026 at exactly AUD 707.23. Supplying a
+quarter-week on each side of the 5 August change gives exactly AUD 690.98.
+The caller supplies each exposure and its dated quote. The examples cover
+weekly base salary. Confirm an individual appointment and any additional
+conditions separately. [Reproduction](../../../docs/unit_quote_cli.md#royal-perth-transport-example)
+
 ### Candidate and review checkpoint — 30 November 2026
 
 A frozen candidate set binds each proposed condition to held source hashes and

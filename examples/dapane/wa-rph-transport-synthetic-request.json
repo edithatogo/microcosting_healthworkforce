@@ -1,0 +1,15 @@
+{
+  "mode": "snapshot",
+  "as_of": "2026-08-05",
+  "quantities": [
+    {
+      "quantity_id": "half-week-exposure",
+      "quote_id": "wa-rph-transport-level7-year1-week-2026-08-05",
+      "unit": "week",
+      "quantity": "0.5",
+      "valued_on": "2026-08-05",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Explicit fictional exposure in weekly-equivalent units."
+    }
+  ]
+}
