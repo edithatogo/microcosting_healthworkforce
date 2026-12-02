@@ -24,7 +24,10 @@ lazy from microcosting_healthworkforce.superannuation import (
 lazy from microcosting_healthworkforce.tiered_overtime import OvertimeTiers
 
 _PublishedDecimal = Annotated[str, Field(pattern=r"^[0-9]+(?:\.[0-9]+)?$")]
-_PublishedAmounts = dict[Literal["year", "week", "hour"], _PublishedDecimal]
+_PublishedAmounts = dict[
+    Literal["year", "fortnight", "week", "hour"],
+    _PublishedDecimal,
+]
 
 
 class PublishedWageCandidate(BaseModel):
@@ -37,7 +40,7 @@ class PublishedWageCandidate(BaseModel):
     source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     citation: str = Field(pattern=r"\S")
     trigger_on: date
-    date_basis: Literal["first_full_pay_period"]
+    date_basis: Literal["first_full_pay_period", "calendar"]
     last_published_day: date | None = None
     amounts_aud: _PublishedAmounts = Field(min_length=1)
 
@@ -225,6 +228,9 @@ class PublishedWageCandidates(BaseModel):
     def check_condition_links(self) -> Self:
         """Keep each condition tied to distinct wage rows from the same edition."""
         row_sources = {item.candidate_id: item.source_id for item in self.records}
+        if len(row_sources) != len(self.records):
+            msg = "Published wage candidate IDs must be unique"
+            raise ValueError(msg)
         super_awards = () if self.superannuation is None else self.superannuation.awards
         overtime_awards = () if self.overtime is None else self.overtime.awards
         for rules in (

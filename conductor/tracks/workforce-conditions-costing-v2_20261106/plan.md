@@ -843,6 +843,14 @@ between a parameter and its reviewed source column.
     Retain unknown or unresolved records in the candidate and review.
   - [x] Define correction, supersession and reproducible rollback/re-selection
     without implying nationwide source completion or accepting unresolved assumptions.
+
+The [published wage intake](../../../docs/condition_release_history.md#published-wage-candidates)
+retains printed calendar dates and fortnight amounts alongside the existing
+first-full-pay-period, weekly, annual and hourly records. The installed
+successor command accepts one explicitly selected reviewed wage file and
+binds its bytes to the same held source registry and workbook crosswalk.
+Each wage candidate ID is unique.
+
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Independently inspect sampled and material numeric/rule citations and full
     release diffs; report source verification separately from model-method acceptance.

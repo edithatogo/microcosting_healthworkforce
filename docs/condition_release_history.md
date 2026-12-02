@@ -169,13 +169,18 @@ in employment basis under the same classification.
 
 ## Published wage candidates
 
-The successor bundle includes the reviewed published wage file when it is
-present under the source root. `data.published_wages` carries its exact input
-SHA-256, candidate status and source-linked rows. Each row keeps the
-year, week and hour columns as exact decimal strings. These columns are
-independent source values. The declared trigger identifies the first full
-pay period on or after the printed date. A last published day records the
-end of the cited transition table.
+The successor bundle includes the reviewed national wage file when it is
+present under the source root. Use `--wage-candidates` to select a reviewed
+JSON file inside that root, including a file with both national and state
+rows. `data.published_wages` carries the selected file's exact SHA-256,
+candidate status and source-linked rows. Each row retains its published
+year, fortnight, week or hour amounts as independent decimal strings.
+
+With `date_basis` set to `first_full_pay_period`, the declared trigger is
+the date on or after which the first full pay period must begin. Use
+`calendar` for a stated table or reprint date and cite its basis on the row.
+A last published day records the stated end of the cited table. Actual
+coverage and worker pay periods need their own evidence.
 
 The optional `ordinary_hours` section records exact minutes per week and
 links each cited basis to wage rows from the same source edition. Several
@@ -246,6 +251,10 @@ configurations in `data/` and the files declared by the source coverage manifest
   --output "/private/path/workforce-successor-candidate.json"
 shasum -a 256 "/private/path/workforce-successor-candidate.json"
 ```
+
+Add `--wage-candidates private-wage-candidates.json` when the reviewed
+file with that name is supplied within `--root`. Keep the file with its
+source editions so its exact fingerprint can be reproduced.
 
 The candidate records its schema version, condition method and data release
 fingerprint. The fingerprint covers the UTF-8 JSON in `data` with sorted keys,

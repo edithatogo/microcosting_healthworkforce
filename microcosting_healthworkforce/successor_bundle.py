@@ -13,6 +13,10 @@ from microcosting_healthworkforce.source_coverage_handoff import load_coverage_h
 from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
 from microcosting_healthworkforce.workbook_input_lineage import trace_workbook_inputs
 
+_DEFAULT_WAGE_CANDIDATES = Path(
+    "conductor/reviews/workforce-national-award-source-rates.json",
+)
+
 
 def _canonical_json(value: object) -> bytes:
     return json.dumps(
@@ -24,13 +28,31 @@ def _canonical_json(value: object) -> bytes:
     ).encode("utf-8")
 
 
+def _read_wage_candidates(root: Path, selected: Path | None) -> bytes | None:
+    """Read the selected candidate or the optional default from the source root."""
+    root = root.resolve()
+    path = (root / (selected or _DEFAULT_WAGE_CANDIDATES)).resolve()
+    if selected is None and not path.exists():
+        return None
+    if not path.is_relative_to(root):
+        msg = "Published wage candidates must be within the source root"
+        raise ValueError(msg)
+    return path.read_bytes()
+
+
 def main(argv: list[str] | None = None) -> None:
     """Write one complete candidate without replacing an existing file."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--workbook", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--wage-candidates",
+        type=Path,
+        help="reviewed wage candidate JSON within the source root",
+    )
     args = parser.parse_args(argv)
+    raw_wages = _read_wage_candidates(args.root, args.wage_candidates)
     lineage = trace_workbook_inputs(
         read_workbook_catalog(args.workbook),
         args.root / "data",
@@ -43,21 +65,21 @@ def main(argv: list[str] | None = None) -> None:
         "source_coverage": coverage.payload(),
     }
     changes = ["Bind the historical field dispositions and reviewed source handoff."]
-    wage_path = (
-        args.root / "conductor/reviews/workforce-national-award-source-rates.json"
-    ).resolve()
-    if wage_path.exists():
-        if not wage_path.is_relative_to(args.root.resolve()):
-            msg = "Published wage candidates must be within the source root"
-            raise ValueError(msg)
-        raw_wages = wage_path.read_bytes()
+    if raw_wages is not None:
         wage_candidates = PublishedWageCandidates.model_validate_json(raw_wages)
         wage_candidates.check_sources(coverage.portfolio.sources)
         data["published_wages"] = {
             **wage_candidates.model_dump(mode="json"),
             "input_sha256": sha256(raw_wages).hexdigest(),
         }
-        changes.append("Bind published wage candidates and their pay-period triggers.")
+        if any(row.date_basis == "calendar" for row in wage_candidates.records):
+            changes.append(
+                "Bind published wage candidates and their stated date bases.",
+            )
+        else:
+            changes.append(
+                "Bind published wage candidates and their pay-period triggers.",
+            )
         if wage_candidates.ordinary_hours:
             changes.append("Bind published ordinary-hours bases to their wage rows.")
         if wage_candidates.leave_loading:
