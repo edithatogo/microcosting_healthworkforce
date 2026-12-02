@@ -48,6 +48,36 @@ def test_published_wage_candidates_enforce_exact_values_and_held_source() -> Non
         PublishedWageCandidates.model_validate_json(malformed)
 
 
+def test_published_ordinary_hours_stay_with_their_source_and_wage_rows() -> None:
+    """Preserve source-specific minutes and reject misleading links."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    raw = (root / "workforce-national-award-source-rates.json").read_bytes()
+    batch = PublishedWageCandidates.model_validate_json(raw)
+    by_wage = {
+        wage_id: hours
+        for hours in batch.ordinary_hours
+        for wage_id in hours.wage_candidate_ids
+    }
+    pacct = by_wage["ma000007-hew-5-1-pacct-20260701"]
+    other = by_wage["ma000007-hew-5-1-other-20260701"]
+    academic = by_wage["ma000006-academic-level-a-step-6-20260701"]
+    pacct_minutes = 36 * 60 + 45
+    other_minutes = 38 * 60
+    assert_that(pacct.minutes_per_week == pacct_minutes)
+    assert_that(other.minutes_per_week == other_minutes)
+    assert_that(academic.basis == "nes_reference")
+    assert_that(set(by_wage) == {item.candidate_id for item in batch.records})
+
+    legacy = batch.model_dump(exclude={"ordinary_hours"})
+    invalid_source = pacct.model_copy(update={"source_id": academic.source_id})
+    for invalid in ((invalid_source,), (pacct, pacct)):
+        with pytest.raises(ValueError, match="distinct wage row with its own source"):
+            PublishedWageCandidates.model_validate(
+                {**legacy, "ordinary_hours": invalid},
+            )
+    assert_that(PublishedWageCandidates.model_validate(legacy).model_dump() == legacy)
+
+
 def pending(identity: str, kind: str, value: str, unit: str) -> Condition:
     """Reuse the supported condition record with an explicit candidate status."""
     return condition(identity, kind, value, unit).model_copy(

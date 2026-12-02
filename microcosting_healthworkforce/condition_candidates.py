@@ -47,13 +47,42 @@ class PublishedWageCandidate(BaseModel):
         return self
 
 
+class PublishedOrdinaryHours(BaseModel):
+    """One published weekly-hours basis shared by scoped wage rows."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    source_id: str = Field(pattern=r"\S")
+    wage_candidate_ids: tuple[str, ...] = Field(min_length=1)
+    minutes_per_week: int = Field(gt=0)
+    basis: Literal["full_time_ordinary", "nes_reference"]
+    citation: str = Field(pattern=r"\S")
+    scope: str = Field(pattern=r"\S")
+
+
 class PublishedWageCandidates(BaseModel):
-    """A versioned batch of exact published amounts and their source triggers."""
+    """Exact amounts, pay-period triggers and any published ordinary-hours bases."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     schema_version: Literal[1] = 1
     status: Literal["candidate"] = "candidate"
     records: tuple[PublishedWageCandidate, ...] = Field(min_length=1)
+    ordinary_hours: tuple[PublishedOrdinaryHours, ...] = Field(
+        default=(),
+        exclude_if=lambda hours: not hours,
+    )
+
+    @model_validator(mode="after")
+    def check_hours_links(self) -> Self:
+        """Keep each hours observation tied to wage rows from the same edition."""
+        row_sources = {item.candidate_id: item.source_id for item in self.records}
+        linked: set[str] = set()
+        for hours in self.ordinary_hours:
+            for wage_id in hours.wage_candidate_ids:
+                if wage_id in linked or row_sources.get(wage_id) != hours.source_id:
+                    msg = "Expected a distinct wage row with its own source"
+                    raise ValueError(msg)
+                linked.add(wage_id)
+        return self
 
     def check_sources(self, sources: SourceRegistry) -> None:
         """Verify distinct row identities and each held primary edition."""

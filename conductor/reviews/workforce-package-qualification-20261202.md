@@ -687,6 +687,38 @@ the preceding archive's candidate byte for byte and matched the native
 Dapane handoff at AUD `230329/900000`, rounded to AUD `0.26`. Only the
 successor test changed in the reviewed source archive after that replay.
 
+### Ordinary hours and pay-period verification
+
+Nine cited bases cover the 12 published wage rows. The four Health
+Professionals and Support Services classifications share 38 ordinary hours
+averaged over a fortnight or four weeks. The higher-education day-worker
+table distinguishes 36 hours 45 minutes for PACCT staff from 38 hours in
+the listed other categories. The academic observation is a National
+Employment Standards reference. The ambulance record also identifies the
+held award's separate 40-hour roster and its leave or accrued-day-off terms.
+[Wage and ordinary-hours records](workforce-national-award-source-rates.json)
+
+The installed Python 3.15.2 replay used a fictional Brisbane fortnight
+to resolve the 1 July trigger to 6 July 2026. It priced four health-service
+and two higher-education cases through the existing exact unit calculator.
+For the physiotherapist, the installed snapshot, split dated events and
+native Dapane gave exactly AUD 1,308.72 for 38 hours. The independent
+weekly figure is AUD 1,308.80. The CLI rejected a 5 July valuation using
+the new quote. The HEW 5.1 ordinary-hour exposures were exactly
+AUD 1,286.985 for PACCT and AUD 1,287.06 for the listed other day workers.
+Each exposure uses its own source value and declared hours.
+
+The installed successor reproduced the prior candidate byte for byte from
+the prior source archive. The new candidate preserved the workbook
+crosswalk, source coverage and all 12 published wage rows and bound the
+new ordinary-hours section. The replay used the separately retained
+workbook and three hash-checked configuration files. All 101 library
+files matched between the checkout, source archive, wheel and installation.
+The focused candidate and successor tests passed, including rejection of
+cross-source and repeated wage links.
+[Installed CLI](../../docs/unit_quote_cli.md) ·
+[Pay-period rule](../../docs/pay_period_effective.md)
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |
