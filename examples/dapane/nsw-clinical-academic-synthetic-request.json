@@ -1,0 +1,15 @@
+{
+  "mode": "snapshot",
+  "as_of": "2025-07-14",
+  "quantities": [
+    {
+      "quantity_id": "quarter-annual-exposure",
+      "quote_id": "nsw-clinical-academic-lecturer-y1-2025-annual-base",
+      "unit": "annum",
+      "quantity": "0.25",
+      "valued_on": "2025-07-14",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Explicit annual-equivalent exposure to the published NSW Health appointment base."
+    }
+  ]
+}

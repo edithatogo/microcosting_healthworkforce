@@ -1,0 +1,23 @@
+{
+  "mode": "events",
+  "quantities": [
+    {
+      "quantity_id": "eighth-annual-exposure-earlier",
+      "quote_id": "nsw-clinical-academic-lecturer-y1-2024-annual-base",
+      "unit": "annum",
+      "quantity": "0.125",
+      "valued_on": "2025-07-13",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Explicit annual-equivalent exposure to the published NSW Health appointment base."
+    },
+    {
+      "quantity_id": "eighth-annual-exposure-later",
+      "quote_id": "nsw-clinical-academic-lecturer-y1-2025-annual-base",
+      "unit": "annum",
+      "quantity": "0.125",
+      "valued_on": "2025-07-14",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Explicit annual-equivalent exposure to the published NSW Health appointment base."
+    }
+  ]
+}

@@ -310,3 +310,39 @@ def test_royal_perth_transport_replays_both_weekly_rates(tmp_path: Path) -> None
             release,
             (earlier.quantity.model_copy(update={"valued_on": date(2026, 8, 5)}),),
         )
+
+
+def test_nsw_clinical_academic_uses_published_appointment_base(
+    tmp_path: Path,
+) -> None:
+    """Price the two scoped annual amounts at their supplied exposures."""
+    prefix = "nsw-clinical-academic-synthetic"
+    release_path = _EXAMPLES / f"{prefix}-reference.json"
+    adapter = TypeAdapter(UnitQuoteRun)
+    for request, expected, amounts in (
+        ("request", Fraction(79033, 4), (79033,)),
+        ("events", Fraction(38941, 2), (76731, 79033)),
+    ):
+        output = tmp_path / f"clinical-academic-{request}.json"
+        assert_that(
+            main(
+                [
+                    "--release",
+                    str(release_path),
+                    "--request",
+                    str(_EXAMPLES / f"{prefix}-{request}.json"),
+                    "--output",
+                    str(output),
+                ],
+            )
+            == 0,
+        )
+        result = adapter.validate_json(output.read_bytes()).result
+        assert_that(result.total == expected)
+        assert_that(tuple(row.quote.amount for row in result.rows) == amounts)
+        assert_that(
+            all(
+                row.quote.component == "base_salary" and row.quote.unit == "annum"
+                for row in result.rows
+            ),
+        )
