@@ -3,7 +3,7 @@
 
 from datetime import UTC, date, datetime, time, timedelta
 from fractions import Fraction
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 from zoneinfo import ZoneInfo
 lazy from decimal import Decimal
 
@@ -71,6 +71,12 @@ def _is_none(value: object) -> bool:
     return value is None
 
 
+OptionalEmploymentBasis = Annotated[
+    EmploymentBasis | None,
+    Field(exclude_if=_is_none),
+]
+
+
 def _is_empty(value: tuple[object, ...]) -> bool:
     """Keep absent source lists out of historical serialized releases."""
     return not value
@@ -132,7 +138,7 @@ class Condition(BaseModel):
     included_components: tuple[str, ...] = ()
     workbook_origin: WorkbookConditionOrigin | None = None
     payroll_salary_divisor: PayrollSalaryDivisor | None = None
-    employment_basis: EmploymentBasis | None = Field(default=None, exclude_if=_is_none)
+    employment_basis: OptionalEmploymentBasis = None
 
     @model_validator(mode="after")
     def valid_condition(self) -> Self:
@@ -184,7 +190,7 @@ class ConditionRelease(BaseModel):
     as_known_at: date | None = None
     sources: SourceRegistry
     conditions: tuple[Condition, ...]
-    employment_basis: EmploymentBasis | None = Field(default=None, exclude_if=_is_none)
+    employment_basis: OptionalEmploymentBasis = None
 
     @model_validator(mode="after")
     def validate_release(self) -> Self:
@@ -362,7 +368,7 @@ class ConditionCostResult(BaseModel):
     exact_total_numerator: int
     exact_total_denominator: int = Field(gt=0)
     segments: tuple[ConditionCostSegment, ...]
-    employment_basis: EmploymentBasis | None = Field(default=None, exclude_if=_is_none)
+    employment_basis: OptionalEmploymentBasis = None
 
 
 def exact_hourly_components(
@@ -422,7 +428,7 @@ class ConditionSnapshotResult(BaseModel):
     exact_total_numerator: int
     exact_total_denominator: int = Field(gt=0)
     conditions: tuple[Condition, ...]
-    employment_basis: EmploymentBasis | None = Field(default=None, exclude_if=_is_none)
+    employment_basis: OptionalEmploymentBasis = None
 
 
 def cost_condition_snapshot(
