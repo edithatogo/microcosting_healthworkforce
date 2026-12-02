@@ -258,6 +258,18 @@ def test_source_follow_up_preserves_scope_and_historical_identity(
     assert_that(len(verified) == directly_verified)
     assert_that(all(row["next_action"] is None for row in verified))
     assert_that(any(row["cell"] == "Labour - Prices!D18" for row in workbook))
+    retained_patterns = {"HIST-017", "HIST-018", "HIST-052"}
+    pattern_rows = [
+        row for row in historical if str(row["candidate_id"]) in retained_patterns
+    ]
+    assert_that({str(row["candidate_id"]) for row in pattern_rows} == retained_patterns)
+    assert_that(
+        all(
+            row["holding_status"] == "referenced_only_not_held"
+            and row["applicability_status"] == "unresolved"
+            for row in pattern_rows
+        ),
+    )
 
 
 def test_source_follow_up_retains_access_failure_and_conflict() -> None:

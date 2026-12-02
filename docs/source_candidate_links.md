@@ -5,6 +5,12 @@ screening target and a held source edition in a validated `SourceRegistry`.
 It checks target identity, source identity, held status, jurisdiction and
 duplicate links. Existing discovery leads and candidate links are retained.
 
+Source registries require nonblank, unpadded IDs and reject IDs that differ
+only in case within a registry. Links use the exact stored ID. Titles, editions,
+jurisdictions, source kinds and any supplied employer or classification names
+require nonblank text and retain the supplied spelling. Separate scopes can keep
+distinct IDs for the same held bytes.
+
 These associations do not establish occupation, sector or employer coverage,
 worker eligibility, operative dates or industrial precedence. Every linked gap
 remains `applicability_unassessed`; source bytes and their hashes must be

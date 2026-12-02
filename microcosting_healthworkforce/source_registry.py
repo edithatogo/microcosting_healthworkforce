@@ -63,6 +63,25 @@ class SourceRecord(BaseModel):
         return value
 
     @model_validator(mode="after")
+    def identifiable_evidence(self) -> Self:
+        """Validate IDs and supplied labels without rewriting their values."""
+        if not self.source_id or self.source_id != self.source_id.strip():
+            message = "Source ID must be nonblank and unpadded"
+            raise ValueError(message)
+        labels = (
+            self.title,
+            self.edition,
+            self.jurisdiction,
+            self.kind,
+            *self.employers,
+            *self.classifications,
+        )
+        if any(not label.strip() for label in labels):
+            message = "Source evidence labels must be nonblank"
+            raise ValueError(message)
+        return self
+
+    @model_validator(mode="after")
     def consistent_evidence(self) -> Self:
         """Require bytes and scoped verification before admitting applicability."""
         if self.retrieved_at is not None and self.retrieved_at.utcoffset() is None:
@@ -134,9 +153,9 @@ class SourceRegistry(BaseModel):
 
     @model_validator(mode="after")
     def unique_lineage(self) -> Self:
-        """Reject duplicate IDs, missing lineage targets and cycles."""
+        """Reject duplicate or case-ambiguous IDs, missing targets and cycles."""
         by_id = {r.source_id: r for r in self.records}
-        if len(by_id) != len(self.records):
+        if len({identity.casefold() for identity in by_id}) != len(self.records):
             message = "Duplicate source identity"
             raise ValueError(message)
         visited: set[str] = set()

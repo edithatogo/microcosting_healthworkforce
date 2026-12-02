@@ -687,8 +687,8 @@ RX4–RZ7; author intent, employer and actual applicability remain unresolved.
 
 ## Phase 1: Executable source and gap registers
 
-- [~] Task: Write focused failing register-contract tests before implementation.
-  - [ ] Cover stable identity, duplicate/variation relationships, missing title/
+- [x] Task: Write focused failing register-contract tests before implementation.
+  - [x] Cover stable identity, duplicate/variation relationships, missing title/
     source bytes, pattern-only references and conflicting identifiers.
   - [x] Cover holding, authority and applicability as separate axes; a successful
     download must not automatically become verified applicability.
@@ -722,6 +722,22 @@ workbook source-row references. It compared the existing coverage output
 byte for byte and checked the held fingerprints separately from source
 identities. The open appointment and acquisition outcomes remain in their
 source phases.
+
+### Source identity checkpoint — 2 December 2026
+
+Ten regressions exposed blank source metadata, a padded identifier, and
+case-ambiguous IDs in a standalone registry. The checks now reject those
+inputs at source intake and at registry assembly. The existing tests cover
+conflicting cross-batch records and supersession, distinctly scoped IDs for
+identical source bytes, and rejection when held bytes or a title are missing.
+
+The installed Python 3.15.2 wheel reproduced the coverage and follow-up
+reports and the successor candidate exactly. The report retains all 69
+historical references, including three unresolved filename patterns or
+ranges. Fifty-two focused tests passed. Remaining acquisition and
+applicability requirements stay in their source phases.
+[Source registry tests](../../../tests/test_source_registry.py) ·
+[Installed qualification](../../reviews/workforce-package-qualification-20261202.md#source-identity-checkpoint)
 
 ### Cross-batch source reconciliation — 1 December 2026
 
