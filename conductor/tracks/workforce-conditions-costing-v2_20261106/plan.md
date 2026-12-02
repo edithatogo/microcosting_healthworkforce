@@ -2175,8 +2175,8 @@ and how capped travel is allocated around the exclusion boundary.
 The recall partitioner now supports a separately selected first-commencement
 anchor. In the synthetic 0, 45 and 90 minute sequence it admits the first
 and third calls and preserves the anchor across batches. Keep one convention
-throughout a history. The award-specific daily reset, minimum composition
-and worker applicability still need separate qualification.
+throughout a history. The rule’s treatment of a fully excluded call,
+minimum composition and worker applicability still need qualification.
 
 Resumable recall history now records the exclusion method and rejects
 resumption with a different method when an anchor exists. Untagged
@@ -2190,9 +2190,12 @@ records it. All 37 recall tests passed.
 
 A synthetic reset test confirms that a new complete observation window
 with no prior anchor admits a call that would be excluded under carry-over.
-This uses an explicit caller-supplied boundary. The award-specific definition
-of a day or night and treatment of a recall spanning that boundary remain
-open. All 17 recall exclusion tests passed.
+This uses an explicit caller-supplied boundary. Apply a reset only when
+its governing rule and boundary are established. For the Tasmanian rural
+agreement, qualify the elapsed-hour anchor and how clause 11.2 combines its
+exclusion, travel cap, rounding and two-hour minimum. All 17 recall
+exclusion tests passed at that checkpoint.
+[Three-call source comparison](../../reviews/workforce-costing-scope-20261130.md#remaining-exclusions-from-automatic-costing)
 
 ### NSW Health workbook comparison targets
 
