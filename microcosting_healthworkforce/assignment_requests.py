@@ -5,10 +5,9 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfo
-lazy from decimal import Decimal
 lazy from fractions import Fraction
 
-from pydantic import Field, TypeAdapter, computed_field, field_validator
+from pydantic import Field, computed_field, field_validator
 
 from microcosting_healthworkforce.assignment_costing import (
     AssignmentCost,
@@ -22,7 +21,7 @@ from microcosting_healthworkforce.reimbursement import (
     ReimbursementPeriod,
     build_reimbursement_ledger,
 )
-from microcosting_healthworkforce.unit_quotes import QuoteModel
+from microcosting_healthworkforce.unit_quotes import NonnegativeQuantity, QuoteModel
 lazy from microcosting_healthworkforce.costing import Activity
 
 
@@ -31,7 +30,7 @@ class AssignmentSnapshotRequest(QuoteModel):
 
     mode: Literal["snapshot"]
     when: datetime
-    hours: Decimal = Field(ge=0, allow_inf_nan=False)
+    hours: NonnegativeQuantity
 
     @field_validator("when")
     @classmethod
@@ -61,10 +60,12 @@ def run_assignment_request(
     request: AssignmentRequest,
 ) -> AssignmentCost:
     """Use the shared cost function for CLI and paired/scenario requests."""
-    request = TypeAdapter(AssignmentRequest).validate_python(request.model_dump())
     if isinstance(request, AssignmentSnapshotRequest):
-        return cost_assignment_snapshot(timeline, request.when, request.hours)
-    return cost_assignment_activities(timeline, request.activities)
+        # Pydantic serializes a Fraction even in a Python-mode dump.
+        snapshot = AssignmentSnapshotRequest.model_validate(dict(request))
+        return cost_assignment_snapshot(timeline, snapshot.when, snapshot.hours)
+    dated = AssignmentActivitiesRequest.model_validate(request.model_dump())
+    return cost_assignment_activities(timeline, dated.activities)
 
 
 @dataclass(frozen=True)

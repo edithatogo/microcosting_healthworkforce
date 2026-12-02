@@ -24,6 +24,7 @@ lazy from microcosting_healthworkforce.pay_period_effective import (
     RetrospectiveAuthority,
 )
 lazy from microcosting_healthworkforce.source_registry import SourceRegistry
+lazy from microcosting_healthworkforce.unit_quotes import NonnegativeQuantity
 
 ConditionKind = Literal["salary", "paid_hours", "fixed_annual", "salary_fraction"]
 ConditionUnit = Literal["AUD/year", "hours/year", "fraction"]
@@ -429,7 +430,7 @@ class SnapshotQuantity(BaseModel):
     """Explicit nonnegative resource hours for a dated static calculation."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
-    hours: Decimal = Field(ge=0, allow_inf_nan=False)
+    hours: NonnegativeQuantity
 
 
 class ConditionSnapshotResult(BaseModel):
@@ -443,7 +444,7 @@ class ConditionSnapshotResult(BaseModel):
     classification: str
     currency: Literal["AUD"] = "AUD"
     as_of: date
-    hours: Decimal
+    hours: NonnegativeQuantity
     components: dict[str, Decimal]
     total: Decimal
     exact_total_numerator: int
@@ -455,7 +456,7 @@ class ConditionSnapshotResult(BaseModel):
 def cost_condition_snapshot(
     release: ConditionRelease,
     when: date,
-    hours: Decimal,
+    hours: Decimal | Fraction,
 ) -> ConditionSnapshotResult:
     """Price supplied paid hours at one date, without inferring eligibility.
 
