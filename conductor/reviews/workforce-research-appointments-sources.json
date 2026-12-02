@@ -126,6 +126,76 @@
       "sha256": "488f68b1f94e587fa2d46a23b53a7a74490700f65175878fc3be9e9656e914a7",
       "retrieved_at": "2026-12-02T01:52:17Z",
       "reason": "The teaching and research advertisement gives a continuing full-time Senior Lecturer branch with Level C annual base AUD 144,054–165,918. Its Level B upper salary has incomplete digits in the held edition. That branch's upper amount is unresolved."
+    },
+    {
+      "source_id": "act-anu-clinical-support-564034",
+      "title": "Australian National University technical officer, clinical skills",
+      "uri": "https://jobs.anu.edu.au/jobs/technical-officer-scrubbing-gowning-gloving-canberra-act-act-australia",
+      "edition": "ANU recruitment 564034. Advertised closing date 6 December 2026.",
+      "jurisdiction": "ACT",
+      "kind": "employer research or education recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "a4b6b14746f42818f116dd479a30df9857b032cb659ec20b8ecda1ca1bb0f4c6",
+      "retrieved_at": "2026-12-02T02:43:43Z",
+      "reason": "ANU Officer 7 casual technical support for the Medical School at The Canberra Hospital campus. The advertised AUD 75.68–79.47 hourly cash range includes 25% casual loading. The notice states 12.5% superannuation separately. The university is the employer named in the vacancy."
+    },
+    {
+      "source_id": "vic-peter-mac-trials-scientist",
+      "title": "Peter MacCallum Cancer Centre clinical trials project officer",
+      "uri": "https://careers.petermac.org/job/MELBOURNE-Clinical-Trials-Project-Officer-VIC-3000/1370664766/",
+      "edition": "Employer vacancy 1370664766. Advertised closing date 6 December 2026.",
+      "jurisdiction": "VIC",
+      "kind": "employer research or education recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "af4dba3cddf93274f0d54f67cbe5dfac849da9154b99095ec591cde85d63fa6f",
+      "retrieved_at": "2026-12-02T02:43:43Z",
+      "reason": "Nexomics clinical-trial testing role, Medical Scientist Grade 3, RY9–RZ3, 80 hours per fortnight and ongoing. The employer identifies the medical scientists, pharmacists and psychologists agreement stream and advertises an annual base range of AUD 108,820–123,906. Applicable step, operative instrument and roster require review."
+    },
+    {
+      "source_id": "nt-menzies-head-laboratory-science",
+      "title": "Menzies School of Health Research head of laboratory science",
+      "uri": "https://www.naccho.org.au/job/head-of-laboratory-science/",
+      "edition": "Employer recruitment notice hosted by NACCHO, listed 16 October 2026 and closed 8 November 2026.",
+      "jurisdiction": "NT",
+      "kind": "employer research or education recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "acb011112f99b8d75b5d7439e26bebb6b8f817b97b96db5a6813b8a19da1691b",
+      "retrieved_at": "2026-12-02T02:43:44Z",
+      "reason": "The Northern Territory laboratory research leadership notice lists Academic Level D at AUD 162,446–178,015 and Level E at AUD 206,568 annual base, pro rata. The notice separately specifies total remuneration packages. Establish the appointment basis, classification and fraction for a real case."
+    },
+    {
+      "source_id": "qld-griffith-simulation-support",
+      "title": "Griffith University technical officer, nursing and midwifery simulation",
+      "uri": "https://jobs.smartrecruiters.com/GriffithUniversity/744000161185669",
+      "edition": "Employer vacancy 744000161185669, Logan. Advertised closing date 29 November 2026.",
+      "jurisdiction": "QLD",
+      "kind": "employer research or education recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "72101301f78cc83383452a3f133b2cac8c1e0d1ce89eb8a8ff66ed9acbfa8b51",
+      "retrieved_at": "2026-12-02T02:43:43Z",
+      "reason": "Continuing full-time nursing and midwifery education support at HEW Level 4. The employer lists the annual FTE base range as AUD 76,126–80,321 and lists superannuation separately. Stage and date of a covered appointment require their own evidence."
+    },
+    {
+      "source_id": "nsw-cancer-council-laboratory-manager",
+      "title": "Cancer Council NSW laboratory manager",
+      "uri": "https://www.ethicaljobs.com.au/members/ccnsw/laboratory-manager?categories=27",
+      "edition": "Employer advertisement posted 25 June 2026 in Sydney.",
+      "jurisdiction": "NSW",
+      "kind": "employer research or education recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "058bc8dee549d34aa11b4f3a7847642da81850f9a0e2d48ebf5f990737a74c58",
+      "retrieved_at": "2026-12-02T02:43:44Z",
+      "reason": "The full-time cancer research laboratory operations vacancy specifies facility setup, compliance and ongoing management. The notice leaves the pay table, grade and appointing terms open."
     }
   ]
 }

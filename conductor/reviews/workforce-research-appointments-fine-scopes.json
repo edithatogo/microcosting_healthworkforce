@@ -168,6 +168,90 @@
       "source_ids": [
         "nsw-csu-diagnostic-imaging-academic-20261202"
       ]
+    },
+    {
+      "scope_id": "act-anu-clinical-skills-support-officer-7",
+      "jurisdiction": "ACT",
+      "industrial_system": "National system if covered",
+      "employer_class": "Advertised research or health education appointment",
+      "employer": "Australian National University",
+      "occupation": "Clinical skills teaching technical officer",
+      "classification": "ANU Officer 7",
+      "employment_type": "Casual",
+      "work_pattern": null,
+      "source_ids": [
+        "act-anu-clinical-support-564034"
+      ]
+    },
+    {
+      "scope_id": "vic-peter-mac-clinical-trials-grade-3",
+      "jurisdiction": "VIC",
+      "industrial_system": "Victorian public health sector",
+      "employer_class": "Advertised research or health education appointment",
+      "employer": "Peter MacCallum Cancer Centre",
+      "occupation": "Nexomics clinical trials project officer",
+      "classification": "Medical Scientist Grade 3, RY9–RZ3",
+      "employment_type": "Ongoing",
+      "work_pattern": "Full time, 80 hours per fortnight",
+      "source_ids": [
+        "vic-peter-mac-trials-scientist"
+      ]
+    },
+    {
+      "scope_id": "nt-menzies-laboratory-science-academic-d",
+      "jurisdiction": "NT",
+      "industrial_system": "National system if covered",
+      "employer_class": "Advertised research or health education appointment",
+      "employer": "Menzies School of Health Research",
+      "occupation": "Head of Laboratory Science",
+      "classification": "Academic Level D",
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "nt-menzies-head-laboratory-science"
+      ]
+    },
+    {
+      "scope_id": "nt-menzies-laboratory-science-academic-e",
+      "jurisdiction": "NT",
+      "industrial_system": "National system if covered",
+      "employer_class": "Advertised research or health education appointment",
+      "employer": "Menzies School of Health Research",
+      "occupation": "Head of Laboratory Science",
+      "classification": "Academic Level E",
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "nt-menzies-head-laboratory-science"
+      ]
+    },
+    {
+      "scope_id": "qld-griffith-simulation-support-hew-4",
+      "jurisdiction": "QLD",
+      "industrial_system": "National system if covered",
+      "employer_class": "Advertised research or health education appointment",
+      "employer": "Griffith University",
+      "occupation": "Nursing and midwifery simulation technical officer",
+      "classification": "HEW Level 4",
+      "employment_type": "Continuing",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "qld-griffith-simulation-support"
+      ]
+    },
+    {
+      "scope_id": "nsw-cancer-council-research-laboratory-operations",
+      "jurisdiction": "NSW",
+      "industrial_system": "National system if covered",
+      "employer_class": "Advertised research or health education appointment",
+      "employer": "Cancer Council NSW",
+      "occupation": "Cancer research laboratory manager",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": "Full time",
+      "source_ids": [
+        "nsw-cancer-council-laboratory-manager"
+      ]
     }
   ],
   "links": [
@@ -264,6 +348,54 @@
       "broad": {
         "jurisdiction": "NSW",
         "profession_family": "allied_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "act-anu-clinical-skills-support-officer-7",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "operational_support",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-peter-mac-clinical-trials-grade-3",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "health_science_pathology",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-menzies-laboratory-science-academic-d",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "health_science_pathology",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-menzies-laboratory-science-academic-e",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "health_science_pathology",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-griffith-simulation-support-hew-4",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "operational_support",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nsw-cancer-council-research-laboratory-operations",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "operational_support",
         "sector": "research_academic"
       }
     }

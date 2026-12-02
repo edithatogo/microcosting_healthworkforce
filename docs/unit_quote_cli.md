@@ -143,6 +143,22 @@ microcosting-healthworkforce-units \
 
 Use the matching snapshot request with a fresh output path for the later column.
 
+### ANU casual clinical skills support example
+
+The ANU Officer 7 recruitment notice gives an hourly cash range of AUD
+75.68–79.47 inclusive of 25% casual loading and lists superannuation
+separately. The fictional 2.5-hour snapshot uses the advertised lower
+endpoint as the loaded cash quote and gives exactly AUD 189.20.
+An appointment, rate step and on-cost basis need their own evidence.
+[ANU recruitment 564034](https://jobs.anu.edu.au/jobs/technical-officer-scrubbing-gowning-gloving-canberra-act-act-australia)
+
+```sh
+microcosting-healthworkforce-units \
+  --release examples/dapane/act-anu-casual-support-synthetic-reference.json \
+  --request examples/dapane/act-anu-casual-support-synthetic-request.json \
+  --output /tmp/anu-casual-support.json
+```
+
 ## Output and exact arithmetic
 
 The output envelope carries `schema_version: 1`, explicit `mode`, snapshot

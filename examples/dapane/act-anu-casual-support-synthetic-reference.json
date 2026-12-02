@@ -1,0 +1,51 @@
+{
+  "release_id": "act-anu-564034-casual-clinical-support-hypothetical-v1",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-02",
+  "jurisdiction": "ACT",
+  "employer": "Hypothetical ANU clinical education employer",
+  "classification": "Hypothetical ANU Officer 7 casual",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "act-anu-564034-casual-clinical-support-synthetic",
+        "title": "Australian National University technical officer, clinical skills",
+        "uri": "https://jobs.anu.edu.au/jobs/technical-officer-scrubbing-gowning-gloving-canberra-act-act-australia",
+        "edition": "ANU recruitment 564034. Advertised closing date 6 December 2026.",
+        "jurisdiction": "ACT",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "sha256": "a4b6b14746f42818f116dd479a30df9857b032cb659ec20b8ecda1ca1bb0f4c6",
+        "retrieved_at": "2026-12-02T02:43:43Z",
+        "reason": "The scenario chooses the lower advertised casual hourly cash rate. This rate includes the casual loading. The exposure and one-day applicability are fictional.",
+        "applicability": "verified",
+        "effective_from": "2026-12-02",
+        "verified_through": "2026-12-03",
+        "employers": [
+          "Hypothetical ANU clinical education employer"
+        ],
+        "classifications": [
+          "Hypothetical ANU Officer 7 casual"
+        ]
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "act-anu-564034-loaded-cash-hour",
+      "component": "gross_cash_wage",
+      "unit": "hour",
+      "amount": "75.68",
+      "starts_on": "2026-12-02",
+      "ends_on": "2026-12-03",
+      "known_from": "2026-12-02",
+      "source_id": "act-anu-564034-casual-clinical-support-synthetic",
+      "source_sha256": "a4b6b14746f42818f116dd479a30df9857b032cb659ec20b8ecda1ca1bb0f4c6",
+      "citation": "ANU recruitment 564034 hourly rate, lower endpoint inclusive of 25% casual loading.",
+      "status": "accepted"
+    }
+  ]
+}
