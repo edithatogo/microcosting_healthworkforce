@@ -747,6 +747,31 @@ preserved the prior workbook, source coverage, wage and ordinary-hours
 values and added the eight loading clauses. All 101 library files matched
 the checkout, archive, wheel and installation.
 
+### General super guarantee and award continuations
+
+The successor binds five ATO rate and cap records from 2022–23 through
+2026–27. Eight held award clauses link the general minimum to all 12
+wage rows. The academic, higher-education general staff and pharmacy
+clauses retain paid-leave and qualifying work-related absence provisions.
+The two higher-education awards also retain their separate legacy
+tertiary-scheme clauses.
+[Statutory and award records](workforce-national-award-source-rates.json)
+
+The installed Python 3.15.2 payment calculator verified the 1 July 2026
+local-payday change. Fictional AUD 300 payments gave exact contributions
+of AUD 12 on 30 June with AUD 100 left in the quarter, and AUD 36 on
+1 July at the start of the annual window. A later fictional payment
+with AUD 30 available under the annual cap gave AUD 3.60. The 2022–23
+case gave AUD 31.50 on AUD 300. The instances use explicit posting dates,
+classified earnings and cap history.
+[Contribution interface](../../docs/period_contributions.md#price-the-australian-general-super-guarantee)
+
+The package proof checked all five amounts directly against the held ATO
+tables, matched the 102 library files and reproduced the prior candidate
+byte for byte. The new candidate adds the superannuation section and
+preserves the workbook, wage, ordinary-hours and leave-loading records.
+The 41 affected test cases passed across the focused runs.
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

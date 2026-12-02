@@ -192,6 +192,12 @@ supplies the applicable benchmark amount, cap consumption, pay basis
 and penalty amounts for pricing.
 [Leave-loading calculation](leave_pricing.md#compare-capped-loading-with-penalties)
 
+The optional `superannuation` section links the held award clauses to
+their wage rows and binds one shared ATO schedule. It preserves dated
+earnings bases and cap windows, alongside any separately stated leave,
+absence and legacy tertiary contribution provisions.
+[General super guarantee pricing](period_contributions.md#price-the-australian-general-super-guarantee)
+
 Resolve the actual legal employer, classification and pay calendar before
 reviewing a quote or condition for admission. Keep the candidate and the
 reviewed release as separate artifacts.

@@ -7,6 +7,7 @@ from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 from typing import TYPE_CHECKING
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -23,6 +24,7 @@ from microcosting_healthworkforce.condition_history import (
     ReleaseEdition,
 )
 from microcosting_healthworkforce.conditions import cost_condition_snapshot
+from microcosting_healthworkforce.period_contributions import ContributionPeriod
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from tests.checks import assert_that
 from tests.test_conditions import condition
@@ -110,6 +112,69 @@ def test_published_leave_loading_keeps_the_held_award_variations() -> None:
     with pytest.raises(ValueError, match="distinct wage row with its own source"):
         PublishedWageCandidates.model_validate(
             {**legacy, "leave_loading": (misplaced,)},
+        )
+
+
+def test_published_superannuation_changes_cap_and_basis_at_the_local_payday() -> None:
+    """The same general percentage spans two distinct statutory cap windows."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    raw = (root / "workforce-national-award-source-rates.json").read_bytes()
+    batch = PublishedWageCandidates.model_validate_json(raw)
+    captured = batch.superannuation
+    if captured is None:
+        pytest.fail("Expected the held superannuation bundle")
+    assert_that(
+        {wage for rule in captured.awards for wage in rule.wage_candidate_ids}
+        == {row.candidate_id for row in batch.records},
+    )
+    zone = ZoneInfo("Australia/Brisbane")
+    boundary = datetime(2026, 7, 1, tzinfo=zone)
+    previous = ContributionPeriod(
+        period_id="quarter-close",
+        resource_id="fictional-worker",
+        allocation_id="fictional-scope",
+        starts_at=datetime(2026, 6, 30, tzinfo=zone),
+        ends_at=boundary,
+        earnings_complete=True,
+    )
+    current = previous.model_copy(
+        update={
+            "period_id": "first-payday",
+            "starts_at": boundary.astimezone(UTC),
+            "ends_at": datetime(2026, 7, 2, tzinfo=zone),
+        },
+    )
+    bases = ("eligible-pay",)
+    no_prior_earnings = Decimal(0)
+    schedule = captured.commonwealth
+    old = schedule.contribution_rule(
+        previous,
+        earnings_basis="ordinary_time_earnings",
+        bases=bases,
+        prior_eligible_earnings=no_prior_earnings,
+        local_timezone=zone.key,
+    ).alternatives[0]
+    new = schedule.contribution_rule(
+        current,
+        earnings_basis="qualifying_earnings",
+        bases=bases,
+        prior_eligible_earnings=no_prior_earnings,
+        local_timezone=zone.key,
+    ).alternatives[0]
+    if old.cap is None or new.cap is None:
+        pytest.fail("Expected both reviewed cap windows")
+    assert_that(old.cap.limit == Decimal(62500))
+    assert_that(old.cap.ends_at == boundary)
+    assert_that(new.cap.limit == Decimal(270830))
+    assert_that(new.cap.ends_at == datetime(2027, 7, 1, tzinfo=zone))
+    assert_that(old.factors[0].fraction == new.factors[0].fraction == Decimal("0.12"))
+    with pytest.raises(ValueError, match="dated earnings basis"):
+        schedule.contribution_rule(
+            current,
+            earnings_basis="ordinary_time_earnings",
+            bases=bases,
+            prior_eligible_earnings=no_prior_earnings,
+            local_timezone=zone.key,
         )
 
 

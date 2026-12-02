@@ -353,5 +353,152 @@
       "citation": "Clause 22.2(a) and (b).",
       "scope": "Use ordinary pay for the percentage and a reviewed same-period weekend and shift penalty amount for eligible shiftworkers."
     }
-  ]
+  ],
+  "superannuation": {
+    "awards": [
+      {
+        "source_id": "ma000006-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000006-academic-level-a-step-6-20260701"
+        ],
+        "citation": "Clauses 19.2 and 19.5.",
+        "scope": "Retain the separate legacy tertiary-scheme condition for qualifying pre-12 September 2008 contributors. The absence rule requires the stated compensation or statutory payments and continued employment.",
+        "paid_leave_continuation": true,
+        "work_related_absence_weeks": 52,
+        "legacy_tertiary_scheme_fraction": "0.03"
+      },
+      {
+        "source_id": "ma000007-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000007-hew-5-1-other-20260701",
+          "ma000007-hew-5-1-pacct-20260701"
+        ],
+        "citation": "Clauses 21.2 and 21.5.",
+        "scope": "The legacy tertiary scheme and absence provisions apply only to the stated eligible arrangements. Work-related absence also requires the specified payments and continued employment.",
+        "paid_leave_continuation": true,
+        "work_related_absence_weeks": 52,
+        "legacy_tertiary_scheme_fraction": "0.03"
+      },
+      {
+        "source_id": "ma000012-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000012-community-pharmacist-20260701"
+        ],
+        "citation": "Clauses 20.2 and 20.5.",
+        "scope": "The separate absence provisions cover paid leave and bounded work-related absence with the prescribed payments and continued employment.",
+        "paid_leave_continuation": true,
+        "work_related_absence_weeks": 52
+      },
+      {
+        "source_id": "ma000027-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000027-physiotherapist-aqf7-year1-20260701",
+          "ma000027-dental-assistant-level3-20260701",
+          "ma000027-pathology-collector-level5-20260701",
+          "ma000027-health-industry-cleaner-level1-20260701"
+        ],
+        "citation": "Clause 24.2.",
+        "scope": "Employer contributions refer to the guarantee legislation for the linked health professional and support-service classifications."
+      },
+      {
+        "source_id": "ma000031-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000031-resident-medical-practitioner-1-20260701"
+        ],
+        "citation": "Clause 19.2.",
+        "scope": "Apply the statutory employer minimum to a reviewed eligible medical-practitioner appointment."
+      },
+      {
+        "source_id": "ma000034-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000034-non-aged-care-nurse-level1-point1-20260701"
+        ],
+        "citation": "Clause 18.2.",
+        "scope": "Assess the statutory employer minimum for the actual nursing appointment and its eligible payments."
+      },
+      {
+        "source_id": "ma000098-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000098-ambulance-officer-year1-20260701"
+        ],
+        "citation": "Clause 19.2.",
+        "scope": "The ambulance employer clause refers to the statutory minimum. The qualifying payroll components require a separate review."
+      },
+      {
+        "source_id": "ma000115-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000115-generalist-grade3-level1-20260701"
+        ],
+        "citation": "Clause 19.2.",
+        "scope": "The employer clause refers to the statutory minimum for the covered health-worker appointment."
+      }
+    ],
+    "commonwealth": {
+      "rates_source": {
+        "source_id": "ato-general-sg-rates-20261202",
+        "title": "Super guarantee",
+        "uri": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
+        "edition": "ATO page captured 2026-12-02T15:59:53Z",
+        "jurisdiction": "AUS",
+        "kind": "official_superannuation_guidance",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "unresolved",
+        "sha256": "708b5b9c8bf48182fdcb154eedfe0aa8034765daf3d2adbe63158075e85e7d14",
+        "retrieved_at": "2026-12-02T15:59:53Z",
+        "reason": "General rate and published cap windows from the ATO tables. An actual employer, employee and earnings basis require review."
+      },
+      "qualifying_earnings_source": {
+        "source_id": "ato-payday-super-qualifying-earnings-20261202",
+        "title": "What payments are qualifying earnings",
+        "uri": "https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/what-payments-are-qualifying-earnings",
+        "edition": "ATO page captured 2026-12-02T16:00:27Z",
+        "jurisdiction": "AUS",
+        "kind": "official_superannuation_guidance",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "unresolved",
+        "sha256": "36b8745d2cc57fb15870446d6c5b056175da90e8e4006d359f493ac069dc7ef2",
+        "retrieved_at": "2026-12-02T16:00:27Z",
+        "reason": "ATO qualifying-earnings classifications from 1 July 2026. Eligibility and component classification for actual payments require review."
+      },
+      "rates": [
+        {
+          "financial_year_start": "2022-07-01",
+          "earnings_basis": "ordinary_time_earnings",
+          "cap_window": "calendar_quarter",
+          "fraction": "0.105",
+          "maximum_base_aud": "60220"
+        },
+        {
+          "financial_year_start": "2023-07-01",
+          "earnings_basis": "ordinary_time_earnings",
+          "cap_window": "calendar_quarter",
+          "fraction": "0.11",
+          "maximum_base_aud": "62270"
+        },
+        {
+          "financial_year_start": "2024-07-01",
+          "earnings_basis": "ordinary_time_earnings",
+          "cap_window": "calendar_quarter",
+          "fraction": "0.115",
+          "maximum_base_aud": "65070"
+        },
+        {
+          "financial_year_start": "2025-07-01",
+          "earnings_basis": "ordinary_time_earnings",
+          "cap_window": "calendar_quarter",
+          "fraction": "0.12",
+          "maximum_base_aud": "62500"
+        },
+        {
+          "financial_year_start": "2026-07-01",
+          "earnings_basis": "qualifying_earnings",
+          "cap_window": "financial_year",
+          "fraction": "0.12",
+          "maximum_base_aud": "270830"
+        }
+      ]
+    }
+  }
 }

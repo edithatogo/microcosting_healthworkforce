@@ -165,6 +165,15 @@ class ContributionRule(FrozenModel):
     effective_to: date
     reviewed: bool
     local_timezone: str
+    currency: str | None = Field(
+        default=None,
+        pattern=r"^[A-Z]{3}$",
+        exclude_if=lambda value: value is None,
+    )
+    requires_payment_dates: bool = Field(
+        default=False,
+        exclude_if=lambda value: not value,
+    )
     required_capabilities: tuple[str, ...] = ()
 
     @model_validator(mode="after")
@@ -282,6 +291,11 @@ def _prepare(
     release = CostRelease.model_validate(release.model_dump())
     period = ContributionPeriod.model_validate(period.model_dump())
     rule = ContributionRule.model_validate(rule.model_dump())
+    if rule.currency not in (None, release.currency) or (
+        rule.requires_payment_dates and not paid_basis
+    ):
+        msg = "Match the contribution rule currency and required payment dates"
+        raise ValueError(msg)
     start, end = _utc(period.starts_at), _utc(period.ends_at)
     rates = [
         r

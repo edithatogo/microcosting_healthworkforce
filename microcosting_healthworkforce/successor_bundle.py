@@ -62,6 +62,8 @@ def main(argv: list[str] | None = None) -> None:
             changes.append("Bind published ordinary-hours bases to their wage rows.")
         if wage_candidates.leave_loading:
             changes.append("Bind published annual leave loading to its wage rows.")
+        if wage_candidates.superannuation is not None:
+            changes.append("Bind the national awards and dated general superannuation.")
     bundle = {
         "schema_version": 1,
         "status": "candidate",
