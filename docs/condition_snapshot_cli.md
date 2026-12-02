@@ -101,3 +101,35 @@ method `cumulative_salary_overtime_v2`; releases without a payroll divisor
 retain the v1 method and arithmetic.
 At AUD 50 per hour, a two-hour shift beginning with 39 eligible hours
 against a 40-hour threshold and a 1.5 multiplier costs AUD 125.
+
+
+### Full-day public-holiday pay
+
+For a roster with a reviewed single-threshold overtime policy, supply a
+`RosterHolidayPolicy` object in the existing `rule` input. The Python API
+accepts the same model in `cost_overtime_period`.
+
+- `overtime` is the reviewed ordinary overtime rule or succession of rules.
+- `holiday` is a separately sourced rule with `threshold_hours` set to zero
+  and the reviewed salary multiplier for all worked hours on the holiday.
+- `calendar` supplies `calendar_id`, `jurisdiction`, `locality`, `timezone`,
+  half-open `effective_from` and `effective_to` dates, the full local dates
+  in `holidays`, and the held `source_id`, `source_sha256` and `citation`.
+  Set `complete` to true only for the scope and dates you have reviewed.
+  Include the calendar edition in the release's source registry.
+- `precedence` is `"holiday_replaces_overtime"`. Use it where the review
+  establishes a single holiday rate for all worked hours.
+
+Select the calendar for the actual work locality and holiday arrangements.
+Every priced day must fall within its coverage. The engine checks the calendar
+jurisdiction, timezone, source fingerprint, scope and knowledge cutoff. The wage
+rules require their own evidence. Use a base release without a pre-priced
+holiday or overtime premium.
+
+The ledger retains cumulative eligible work and the threshold split across
+midnight. On a holiday row, `holiday_increment` records the exact salary
+premium as a rational string and `overtime_increment` is zero. The result
+includes the policy with the calendar and both rule sources. The method
+covers full-day cash replacement. Part-day holidays, stacking and holiday
+interactions with tiered, capped or minimum-engagement rules require separate
+methods. [Townsville qualification](../conductor/reviews/workforce-package-qualification-20261202.md#versioned-public-holiday-roster)

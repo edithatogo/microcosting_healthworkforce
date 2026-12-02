@@ -5,7 +5,7 @@ from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from fractions import Fraction
 from itertools import pairwise
-from typing import Self
+from typing import Literal, Self
 from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -13,11 +13,12 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from microcosting_healthworkforce.condition_history import release_sha256
 from microcosting_healthworkforce.conditions import (
     ConditionRelease,
-    cost_condition_activity,
     exact_hourly_components,
+    iter_validated_condition_segments,
 )
 from microcosting_healthworkforce.costing import Activity
-lazy from microcosting_healthworkforce.unit_quotes import NonnegativeQuantity
+from microcosting_healthworkforce.numeric import fraction_to_decimal
+from microcosting_healthworkforce.unit_quotes import NonnegativeQuantity, QuoteModel
 
 
 class PayPeriod(BaseModel):
@@ -91,6 +92,70 @@ class OvertimeRule(BaseModel):
         return self
 
 
+class HolidayCalendar(QuoteModel):
+    """A complete versioned list of full local holidays for one scope."""
+
+    calendar_id: str
+    jurisdiction: str
+    locality: str
+    timezone: str
+    effective_from: date
+    effective_to: date
+    holidays: tuple[date, ...]
+    source_id: str
+    source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    citation: str
+    complete: Literal[True]
+
+    @model_validator(mode="after")
+    def validate_dates(self) -> Self:
+        """Require a bounded edition with unique in-scope dates."""
+        if self.effective_to <= self.effective_from or any(
+            not self.effective_from <= day < self.effective_to for day in self.holidays
+        ):
+            msg = "Holiday dates must lie within a nonempty calendar interval"
+            raise ValueError(msg)
+        if len(set(self.holidays)) != len(self.holidays):
+            msg = "Holiday calendar dates must be unique"
+            raise ValueError(msg)
+        return self
+
+    def check_scope(self, release: ConditionRelease, timezone: str) -> None:
+        """Check the edition, scope and knowledge boundary before pricing."""
+        if self.jurisdiction != release.jurisdiction or self.timezone != timezone:
+            msg = "Holiday calendar jurisdiction and timezone must match the roster"
+            raise ValueError(msg)
+        for day in (self.effective_from, self.effective_to - timedelta(days=1)):
+            source = release.sources.require_applicable(
+                self.source_id,
+                day,
+                release.jurisdiction,
+                release.employer,
+                release.classification,
+            ).require_published_by(release.as_known_at)
+            source.require_retrieved_by(release.as_known_at)
+            if source.sha256 != self.source_sha256:
+                msg = "Holiday calendar source hash mismatch"
+                raise ValueError(msg)
+
+
+class RosterHolidayPolicy(QuoteModel):
+    """A reviewed holiday multiplier that replaces the overtime premium."""
+
+    calendar: HolidayCalendar
+    overtime: OvertimeRule | tuple[OvertimeRule, ...]
+    holiday: OvertimeRule
+    precedence: Literal["holiday_replaces_overtime"]
+
+    @model_validator(mode="after")
+    def validate_full_day_rule(self) -> Self:
+        """Use the holiday rate for all worked hours on each holiday date."""
+        if self.holiday.threshold_hours != 0:
+            msg = "A full-day holiday rule requires a zero threshold"
+            raise ValueError(msg)
+        return self
+
+
 class RosterCostRow(BaseModel):
     """Auditable activity segment, ordinary and threshold overtime hours."""
 
@@ -109,6 +174,10 @@ class RosterCostRow(BaseModel):
     citation: str
     threshold_hours: Decimal | None = None
     multiplier: Decimal | None = None
+    holiday_increment: Fraction | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
 
 
 class RosterCostResult(BaseModel):
@@ -131,6 +200,10 @@ class RosterCostResult(BaseModel):
     period: PayPeriod | None = None
     timezone: str | None = None
     release_sha256: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
+    holiday_policy: RosterHolidayPolicy | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
 
 
 def require_overtime_rule_source(
@@ -154,6 +227,36 @@ def require_overtime_rule_source(
             raise ValueError(msg)
 
 
+def _ordinary_hours(
+    hours: Fraction,
+    threshold_hours: Decimal,
+    cumulative: Fraction,
+) -> Fraction:
+    return min(hours, max(Fraction(0), Fraction(threshold_hours) - cumulative))
+
+
+def _salary_premium(
+    release: ConditionRelease,
+    day: date,
+    hours: Fraction,
+    multiplier: Decimal,
+) -> Fraction:
+    salary = next(
+        c
+        for c in release.conditions
+        if c.kind == "salary" and c.effective_from <= day < c.effective_to
+    )
+    premium = (
+        exact_hourly_components(release, day)[salary.component]
+        * (Fraction(multiplier) - 1)
+        * hours
+    )
+    if premium and salary.included_components:
+        msg = "Overtime premium requires salary without bundled components"
+        raise ValueError(msg)
+    return premium
+
+
 def exact_overtime_segment(
     release: ConditionRelease,
     rule: OvertimeRule,
@@ -163,25 +266,13 @@ def exact_overtime_segment(
 ) -> tuple[Fraction, Fraction, Fraction]:
     """Calculate a validated segment's exact work, ordinary hours and premium."""
     elapsed = interval[1] - interval[0]
-    microseconds = (
-        elapsed.days * 86400 + elapsed.seconds
-    ) * 1000000 + elapsed.microseconds
-    hours = Fraction(microseconds, 3600000000)
-    ordinary = min(hours, max(Fraction(0), Fraction(rule.threshold_hours) - cumulative))
-    salary = next(
-        c
-        for c in release.conditions
-        if c.kind == "salary" and c.effective_from <= day < c.effective_to
+    hours = Fraction(elapsed // timedelta(microseconds=1), 3_600_000_000)
+    ordinary = _ordinary_hours(hours, rule.threshold_hours, cumulative)
+    return (
+        hours,
+        ordinary,
+        _salary_premium(release, day, hours - ordinary, rule.multiplier),
     )
-    premium = (
-        exact_hourly_components(release, day)[salary.component]
-        * (Fraction(rule.multiplier) - 1)
-        * (hours - ordinary)
-    )
-    if premium and salary.included_components:
-        msg = "Overtime premium requires salary without bundled components"
-        raise ValueError(msg)
-    return hours, ordinary, premium
 
 
 def require_single_overtime_worker(ordered: list[Activity]) -> None:
@@ -230,25 +321,29 @@ def select_overtime_rule(
     raise ValueError(msg)
 
 
-def cost_overtime_period(
+def _holiday_rule_at(
     release: ConditionRelease,
-    period: PayPeriod,
-    rule: OvertimeRule | tuple[OvertimeRule, ...],
-    activities: tuple[Activity, ...],
-    local_timezone: str,
-) -> RosterCostResult:
-    """Cost one worker's complete period; multiply salary only above threshold.
+    policy: RosterHolidayPolicy | None,
+    day: date,
+    final_day: date,
+) -> OvertimeRule | None:
+    if policy is None:
+        return None
+    calendar = policy.calendar
+    if not calendar.effective_from <= day <= final_day < calendar.effective_to:
+        msg = "Holiday calendar does not cover activity date"
+        raise ValueError(msg)
+    if day not in calendar.holidays:
+        return None
+    holiday = select_overtime_rule((policy.holiday,), day, final_day)
+    require_overtime_rule_source(release, holiday, day, final_day)
+    return holiday
 
-    Successive rules use the same cumulative eligible hours within the period.
-    Other hourly components remain unchanged. The caller must supply all eligible
-    actual-work hours and an applicable reviewed rule; no eligibility, exclusions,
-    credited or guaranteed hours, rounding, premium stacking or pay-period
-    boundaries are inferred.
-    """
-    release = ConditionRelease.model_validate(release.model_dump())
-    period = PayPeriod.model_validate(dict(period))
-    rules = review_overtime_rules(rule)
-    zone = ZoneInfo(local_timezone)
+
+def _validate_roster_work(
+    period: PayPeriod,
+    activities: tuple[Activity, ...],
+) -> list[Activity]:
     ordered = sorted(
         (Activity.model_validate(a.model_dump()) for a in activities),
         key=lambda a: a.starts_at.astimezone(UTC),
@@ -260,7 +355,51 @@ def cost_overtime_period(
     if ordered[0].starts_at.astimezone(UTC) != period.history_through.astimezone(UTC):
         msg = "History must be stated through the first activity start"
         raise ValueError(msg)
-    previous_end = period.starts_at.astimezone(UTC)
+    period_start = period.starts_at.astimezone(UTC)
+    period_end = period.ends_at.astimezone(UTC)
+    previous_end = period_start
+    for activity in ordered:
+        start = activity.starts_at.astimezone(UTC)
+        end = activity.ends_at.astimezone(UTC)
+        if start < previous_end:
+            msg = "Activities overlap within one resource"
+            raise ValueError(msg)
+        if start < period_start or end > period_end:
+            msg = "Activity falls outside the explicit pay period"
+            raise ValueError(msg)
+        if activity.resources != Decimal(1):
+            msg = "Overtime requires exactly one resource"
+            raise ValueError(msg)
+        previous_end = end
+    return ordered
+
+
+def cost_overtime_period(
+    release: ConditionRelease,
+    period: PayPeriod,
+    rule: OvertimeRule | tuple[OvertimeRule, ...] | RosterHolidayPolicy,
+    activities: tuple[Activity, ...],
+    local_timezone: str,
+) -> RosterCostResult:
+    """Cost one worker's complete period; multiply salary only above threshold.
+
+    Successive rules use the same cumulative eligible hours within the period.
+    An explicit holiday policy can replace the premium on a full local date.
+    Other hourly components remain unchanged. The caller must supply all eligible
+    actual-work hours and an applicable reviewed rule; no eligibility, exclusions,
+    credited or guaranteed hours, rounding, premium stacking or pay-period
+    boundaries are inferred.
+    """
+    release = ConditionRelease.model_validate(release.model_dump())
+    period = PayPeriod.model_validate(dict(period))
+    zone = ZoneInfo(local_timezone)
+    holiday_policy = None
+    if isinstance(rule, RosterHolidayPolicy):
+        holiday_policy = RosterHolidayPolicy.model_validate(rule.model_dump())
+        holiday_policy.calendar.check_scope(release, local_timezone)
+        rule = holiday_policy.overtime
+    rules = review_overtime_rules(rule)
+    ordered = _validate_roster_work(period, activities)
     exact_cumulative = Fraction(period.prior_hours)
     exact_ordinary_total = Fraction(0)
     exact_overtime_total = Fraction(0)
@@ -268,56 +407,47 @@ def cost_overtime_period(
     exact_premium = Fraction(0)
     rows: list[RosterCostRow] = []
     for activity in ordered:
-        start = activity.starts_at.astimezone(UTC)
-        end = activity.ends_at.astimezone(UTC)
-        if start < previous_end:
-            msg = "Activities overlap within one resource"
-            raise ValueError(msg)
-        if start < period.starts_at.astimezone(UTC) or end > period.ends_at.astimezone(
-            UTC,
-        ):
-            msg = "Activity falls outside the explicit pay period"
-            raise ValueError(msg)
-        if activity.resources != Decimal(1):
-            msg = "Overtime requires exactly one resource"
-            raise ValueError(msg)
-        previous_end = end
-        activity_result = cost_condition_activity(release, activity, local_timezone)
-        exact_base += Fraction(
-            activity_result.exact_total_numerator,
-            activity_result.exact_total_denominator,
-        )
-        for segment in activity_result.segments:
+        for segment in iter_validated_condition_segments(release, activity, zone):
             day = segment.starts_at.astimezone(zone).date()
             final_day = (
                 (segment.ends_at - timedelta(microseconds=1)).astimezone(zone).date()
             )
             rule = select_overtime_rule(rules, day, final_day)
             require_overtime_rule_source(release, rule, day, final_day)
-            exact_hours, exact_ordinary, premium_delta = exact_overtime_segment(
-                release,
-                rule,
-                (segment.starts_at, segment.ends_at),
-                day,
+            holiday_rule = _holiday_rule_at(release, holiday_policy, day, final_day)
+            ordinary = _ordinary_hours(
+                segment.hours,
+                rule.threshold_hours,
                 exact_cumulative,
             )
-            exact_overtime = exact_hours - exact_ordinary
-            ordinary = Decimal(exact_ordinary.numerator) / exact_ordinary.denominator
-            overtime = Decimal(exact_overtime.numerator) / exact_overtime.denominator
-            increment = Decimal(premium_delta.numerator) / premium_delta.denominator
-            exact_cumulative += exact_hours
-            exact_ordinary_total += exact_ordinary
-            exact_overtime_total += exact_overtime
-            exact_premium += premium_delta
+            overtime = segment.hours - ordinary
+            premium = _salary_premium(
+                release,
+                day,
+                segment.hours if holiday_rule is not None else overtime,
+                (holiday_rule or rule).multiplier,
+            )
+            exact_cumulative += segment.hours
+            exact_ordinary_total += ordinary
+            exact_overtime_total += overtime
+            exact_base += sum(segment.components.values(), Fraction(0))
+            exact_premium += premium
             rows.append(
                 RosterCostRow(
                     activity_id=activity.activity_id,
                     starts_at=segment.starts_at,
                     ends_at=segment.ends_at,
-                    ordinary_hours=ordinary,
-                    overtime_hours=overtime,
-                    components=segment.components,
-                    overtime_increment=increment,
+                    ordinary_hours=fraction_to_decimal(ordinary),
+                    overtime_hours=fraction_to_decimal(overtime),
+                    components={
+                        name: fraction_to_decimal(value)
+                        for name, value in segment.components.items()
+                    },
+                    overtime_increment=(
+                        fraction_to_decimal(premium)
+                        if holiday_rule is None
+                        else Decimal(0)
+                    ),
                     condition_ids=segment.condition_ids,
                     rule_id=rule.rule_id,
                     source_id=rule.source_id,
@@ -325,16 +455,21 @@ def cost_overtime_period(
                     citation=rule.citation,
                     threshold_hours=rule.threshold_hours,
                     multiplier=rule.multiplier,
+                    holiday_increment=premium if holiday_rule is not None else None,
                 ),
             )
     exact_total = exact_base + exact_premium
+    method = (
+        "cumulative_salary_overtime_v2"
+        if any(c.payroll_salary_divisor is not None for c in release.conditions)
+        else "cumulative_salary_overtime_v1"
+    )
+    if holiday_policy is not None:
+        method = "cumulative_salary_overtime_with_holiday_v1"
     return RosterCostResult(
         release_id=release.release_id,
-        method_id=(
-            "cumulative_salary_overtime_v2"
-            if any(c.payroll_salary_divisor is not None for c in release.conditions)
-            else "cumulative_salary_overtime_v1"
-        ),
+        method_id=method,
+        holiday_policy=holiday_policy,
         release_sha256=release_sha256(release),
         resource_id=ordered[0].resource_id,
         allocation_id=ordered[0].allocation_id,
