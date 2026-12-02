@@ -1761,6 +1761,15 @@ also says HS5–HS7. These rates cover the agreement's specified
 managers and administrative classifications.
 [Schedule 3B](https://westernhealth.org.au/sites/default/files/2025-08/Health%20Allied-%20Managers%20and%20Admin%20Enterprise%20Agreement%202021-2025.pdf#page=248)
 
+The signed managers and administrative workers agreement lists 87 employers
+in Schedule 1A, including the Royal Children’s and Royal Women’s hospitals.
+The list omits VCGS and MCRI. Schedule 3B Part 1, cited by the workbook,
+excludes those two hospitals and Part 2 gives their rates. The separate
+medical scientists agreement names VCGS in Schedule 11 for progression from
+Grade 1 Year 7 to Grade 2.
+[Managers and administrative workers agreement, Schedule 1A](https://westernhealth.org.au/sites/default/files/2025-08/Health%20Allied-%20Managers%20and%20Admin%20Enterprise%20Agreement%202021-2025.pdf#page=140)
+· [Medical scientists agreement, Schedule 11](https://moynehealth.vic.gov.au/wp-content/uploads/2023/07/2021-2025-Medical-Scientists-Pharmacists-and-Psychologists-Victorian-Public-Sector-Single-Interest-Employers-Enterprise-Agr.pdf#page=232)
+
 The July 2023 draft and the March 2024 `Labour - Prices` rows 4 and 7
 retain those weekly references alongside separately entered annual
 bounds. At 52 weeks, the cited weekly amounts give $92,856.40–$117,369.20
@@ -1775,10 +1784,15 @@ Reproducing the historical model needs the position description or descriptions
 and salary evidence actually used for each input. An identified individual's
 payroll or appointment is a separate requirement when costing that actual
 person; it is not a prerequisite for reproducing the model's input choices.
-The bioinformatics row records MCRI Professional and Administrative Salaries,
-levels 5–8; the applicable 2022 salary table and endpoint steps remain open.
-The technician's source description and classification also remain open. The
-published annual bounds remain historical model inputs, not accepted pay rates.
+The bioinformatics row cites MCRI Professional and Administrative Salaries,
+levels 5–8. The two March 2023 labour worksheets and the delivered March 2024
+price sheet retain source labels. The audit found no linked files, attached
+comments or embedded documents for the two rows. Filename searches of the two
+retained Git bundles yielded no copies of the missing documents. The
+historical document map identifies the payscales as separate PDFs. The study’s
+original technician position description and scale, and the dated 2022 MCRI
+schedule with endpoint steps, are still needed to qualify the provenance of
+the published annual bounds.
 
 The [finer scope inventory](../../reviews/workforce-victorian-fine-scopes.json)
 records both labour categories with unknown employment and date dimensions.
