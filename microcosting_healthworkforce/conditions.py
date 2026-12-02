@@ -504,10 +504,14 @@ def iter_validated_condition_segments(
     release: ConditionRelease,
     activity: Activity,
     zone: ZoneInfo,
+    *,
+    split_points: tuple[datetime, ...] = (),
 ) -> Iterator[_PricedConditionSegment]:
-    """Price the local days of a validated activity and release exactly."""
+    """Price local days and any supplied sorted, unique UTC split points."""
     cursor = activity.starts_at.astimezone(UTC)
     end = activity.ends_at.astimezone(UTC)
+    points = (point for point in split_points if cursor < point < end)
+    boundary = next(points, end)
     while cursor < end:
         day = cursor.astimezone(zone).date()
         next_day = datetime.combine(day + timedelta(days=1), time.min, zone).astimezone(
@@ -516,7 +520,7 @@ def iter_validated_condition_segments(
         if next_day <= cursor:
             msg = "Timezone produces an unsupported calendar transition"
             raise ValueError(msg)
-        stop = min(end, next_day)
+        stop = min(boundary, next_day)
         microseconds = (stop - cursor) // timedelta(microseconds=1)
         hours = Fraction(microseconds, 3_600_000_000) * Fraction(activity.resources)
         conditions, components = price_validated_condition_hours(release, day, hours)
@@ -527,6 +531,8 @@ def iter_validated_condition_segments(
             tuple(c.condition_id for c in conditions),
             components,
         )
+        if stop == boundary:
+            boundary = next(points, end)
         cursor = stop
 
 

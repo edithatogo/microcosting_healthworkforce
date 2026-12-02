@@ -8,7 +8,14 @@ from itertools import pairwise
 from typing import Literal, Self
 from zoneinfo import ZoneInfo
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    field_validator,
+    model_validator,
+)
 
 from microcosting_healthworkforce.condition_history import release_sha256
 from microcosting_healthworkforce.conditions import (
@@ -92,8 +99,29 @@ class OvertimeRule(BaseModel):
         return self
 
 
+class PartDayHoliday(QuoteModel):
+    """A half-open holiday interval with explicitly supplied aware instants."""
+
+    starts_at: AwareDatetime
+    ends_at: AwareDatetime
+
+    @field_validator("starts_at", "ends_at")
+    @classmethod
+    def utc_instant(cls, value: datetime) -> datetime:
+        """Compare elapsed times correctly across local clock changes."""
+        return value.astimezone(UTC)
+
+    @model_validator(mode="after")
+    def valid_interval(self) -> Self:
+        """Require a positive holiday duration."""
+        if self.ends_at <= self.starts_at:
+            msg = "A part-day holiday requires a nonempty interval"
+            raise ValueError(msg)
+        return self
+
+
 class HolidayCalendar(QuoteModel):
-    """A complete versioned list of full local holidays for one scope."""
+    """A complete versioned list of full dates and timed holidays for one scope."""
 
     calendar_id: str
     jurisdiction: str
@@ -106,10 +134,14 @@ class HolidayCalendar(QuoteModel):
     source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     citation: str
     complete: Literal[True]
+    part_day_holidays: tuple[PartDayHoliday, ...] = Field(
+        default=(),
+        exclude_if=lambda value: not value,
+    )
 
     @model_validator(mode="after")
     def validate_dates(self) -> Self:
-        """Require a bounded edition with unique in-scope dates."""
+        """Require a bounded edition with disjoint and in-scope holiday times."""
         if self.effective_to <= self.effective_from or any(
             not self.effective_from <= day < self.effective_to for day in self.holidays
         ):
@@ -118,7 +150,32 @@ class HolidayCalendar(QuoteModel):
         if len(set(self.holidays)) != len(self.holidays):
             msg = "Holiday calendar dates must be unique"
             raise ValueError(msg)
+        if self.part_day_holidays:
+            self._check_part_day_holidays()
         return self
+
+    def _check_part_day_holidays(self) -> None:
+        zone = ZoneInfo(self.timezone)
+        ordered = sorted(
+            self.part_day_holidays,
+            key=lambda interval: interval.starts_at,
+        )
+        if any(first.ends_at > second.starts_at for first, second in pairwise(ordered)):
+            msg = "Part-day holiday intervals must not overlap"
+            raise ValueError(msg)
+        for interval in ordered:
+            first_day = interval.starts_at.astimezone(zone).date()
+            last_day = (
+                (interval.ends_at - timedelta(microseconds=1)).astimezone(zone).date()
+            )
+            if first_day != last_day or not (
+                self.effective_from <= first_day < self.effective_to
+            ):
+                msg = "A part-day holiday must lie within one covered local date"
+                raise ValueError(msg)
+            if first_day in self.holidays:
+                msg = "Part-day holidays must not overlap full holiday dates"
+                raise ValueError(msg)
 
     def check_scope(self, release: ConditionRelease, timezone: str) -> None:
         """Check the edition, scope and knowledge boundary before pricing."""
@@ -148,10 +205,10 @@ class RosterHolidayPolicy(QuoteModel):
     precedence: Literal["holiday_replaces_overtime"]
 
     @model_validator(mode="after")
-    def validate_full_day_rule(self) -> Self:
-        """Use the holiday rate for all worked hours on each holiday date."""
+    def validate_holiday_rule(self) -> Self:
+        """Apply the supplied holiday rate to all worked hours inside the holiday."""
         if self.holiday.threshold_hours != 0:
-            msg = "A full-day holiday rule requires a zero threshold"
+            msg = "A holiday rule requires a zero threshold"
             raise ValueError(msg)
         return self
 
@@ -324,6 +381,7 @@ def select_overtime_rule(
 def _holiday_rule_at(
     release: ConditionRelease,
     policy: RosterHolidayPolicy | None,
+    starts_at: datetime,
     day: date,
     final_day: date,
 ) -> OvertimeRule | None:
@@ -333,7 +391,10 @@ def _holiday_rule_at(
     if not calendar.effective_from <= day <= final_day < calendar.effective_to:
         msg = "Holiday calendar does not cover activity date"
         raise ValueError(msg)
-    if day not in calendar.holidays:
+    if day not in calendar.holidays and not any(
+        interval.starts_at <= starts_at < interval.ends_at
+        for interval in calendar.part_day_holidays
+    ):
         return None
     holiday = select_overtime_rule((policy.holiday,), day, final_day)
     require_overtime_rule_source(release, holiday, day, final_day)
@@ -384,7 +445,7 @@ def cost_overtime_period(
     """Cost one worker's complete period; multiply salary only above threshold.
 
     Successive rules use the same cumulative eligible hours within the period.
-    An explicit holiday policy can replace the premium on a full local date.
+    An explicit holiday policy can replace the premium inside declared holiday times.
     Other hourly components remain unchanged. The caller must supply all eligible
     actual-work hours and an applicable reviewed rule; no eligibility, exclusions,
     credited or guaranteed hours, rounding, premium stacking or pay-period
@@ -394,9 +455,19 @@ def cost_overtime_period(
     period = PayPeriod.model_validate(dict(period))
     zone = ZoneInfo(local_timezone)
     holiday_policy = None
+    boundaries: tuple[datetime, ...] = ()
     if isinstance(rule, RosterHolidayPolicy):
         holiday_policy = RosterHolidayPolicy.model_validate(rule.model_dump())
         holiday_policy.calendar.check_scope(release, local_timezone)
+        boundaries = tuple(
+            sorted(
+                {
+                    point
+                    for interval in holiday_policy.calendar.part_day_holidays
+                    for point in (interval.starts_at, interval.ends_at)
+                },
+            ),
+        )
         rule = holiday_policy.overtime
     rules = review_overtime_rules(rule)
     ordered = _validate_roster_work(period, activities)
@@ -407,14 +478,25 @@ def cost_overtime_period(
     exact_premium = Fraction(0)
     rows: list[RosterCostRow] = []
     for activity in ordered:
-        for segment in iter_validated_condition_segments(release, activity, zone):
+        for segment in iter_validated_condition_segments(
+            release,
+            activity,
+            zone,
+            split_points=boundaries,
+        ):
             day = segment.starts_at.astimezone(zone).date()
             final_day = (
                 (segment.ends_at - timedelta(microseconds=1)).astimezone(zone).date()
             )
             rule = select_overtime_rule(rules, day, final_day)
             require_overtime_rule_source(release, rule, day, final_day)
-            holiday_rule = _holiday_rule_at(release, holiday_policy, day, final_day)
+            holiday_rule = _holiday_rule_at(
+                release,
+                holiday_policy,
+                segment.starts_at,
+                day,
+                final_day,
+            )
             ordinary = _ordinary_hours(
                 segment.hours,
                 rule.threshold_hours,
@@ -465,7 +547,11 @@ def cost_overtime_period(
         else "cumulative_salary_overtime_v1"
     )
     if holiday_policy is not None:
-        method = "cumulative_salary_overtime_with_holiday_v1"
+        method = (
+            "cumulative_salary_overtime_with_holiday_v2"
+            if holiday_policy.calendar.part_day_holidays
+            else "cumulative_salary_overtime_with_holiday_v1"
+        )
     return RosterCostResult(
         release_id=release.release_id,
         method_id=method,

@@ -483,6 +483,30 @@ applicable later variations.
 | Candidate data edition | `739cdb0512efaacaafa5a9d51d437701f377b63f8a0285f401771f7147e61c68` |
 | Installed qualification | `774c16ad86805c5e0f207561d58d8d7b7b99b835b91885e90b074b4567be931f` |
 
+## Part-day public-holiday roster
+
+Two declared MA000027 Level 8 pay point 1 rosters use the same threshold and
+holiday premium rule. The held calendars specify 18:00 Brisbane
+and 19:00 Adelaide on 24 December 2026. Each replay prices 30 minutes before
+holiday commencement and 90 holiday minutes across both dates. A quarter hour
+at each nonholiday rate and three half-hours at the holiday rate reproduce
+`11823/80` AUD at both sites.
+[Calendar inputs](../../docs/condition_snapshot_cli.md#part-day-public-holiday-pay)
+
+The locked Python 3.15.2 wheel ran outside the checkout. The source archive
+and installed wheel matched the edited runtime files. The prior full-day
+Townsville result matched byte for byte. Sixty-seven focused cases passed,
+including partial-day end, overnight continuation, retention of cumulative
+hours and rejection of overlapping or invalid intervals. These scenarios use
+declared appointment and payroll assumptions and exact unrounded amounts.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Source distribution | `399d4754a1b2e17b0c8b6fad590ffc22390bf1b52dcd2e1d5f89dd2a6d614240` |
+| Installed wheel | `9e08a60c47f22cb557ec288d9831ae96c9638bd5f2f0f494142f541009dc0136` |
+| Prior full-day result replay | `a7c9f58d7a0c0ccedf7f9ec1253d11e68dad1d176ce2758d0791ba1b2007b2ae` |
+| Installed qualification | `ae5183d7a724704d3308c95b79fc9ddf70b81827dddd3c1530efd02e638f99e3` |
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

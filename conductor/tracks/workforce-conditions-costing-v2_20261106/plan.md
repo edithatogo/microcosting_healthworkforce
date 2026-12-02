@@ -1298,9 +1298,25 @@ transition. The existing exclusive, minimum and recall checks cover the
 reviewed interactions. The [versioned holiday replay](../../reviews/workforce-package-qualification-20261202.md#versioned-public-holiday-roster)
 closes the full-day calendar and cash-precedence checkpoint. The supported
 single-threshold roster carries work through local midnight and checks
-the calendar and rule sources. Part-day holidays, statutory substitution
-agreements and employer-specific stacking, minimums or time credits retain
-their own evidence and implementation needs.
+the calendar and rule sources. Statutory substitution agreements and
+employer-specific stacking, minimums or time credits retain their own
+evidence and implementation needs.
+
+### Timed public holidays — 2 December 2026
+
+The existing holiday roster prices explicitly dated part-day intervals
+through its exact salary and overtime calculator. It splits at the interval
+start, end and local midnight, preserves cumulative actual-work hours and
+rejects overlapping or out-of-scope calendar inputs.
+
+The installed Python 3.15.2 wheel reproduced two source-backed synthetic
+Christmas Eve cases. The Queensland and South Australian calendars differ
+by local start time and UTC offset. Both comparisons total exactly AUD
+147.7875 at the benchmark award rates. The previously qualified Townsville
+full-day result matched byte for byte. Sixty-seven focused condition,
+roster and assignment tests passed. Statutory substitutions and employer-
+specific interactions retain their separate evidence needs.
+[Calendar and replay](../../../docs/condition_snapshot_cli.md#part-day-public-holiday-pay)
 
 ### Rolling recall and paid on-call time — 2 December 2026
 

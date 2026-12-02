@@ -130,6 +130,47 @@ The ledger retains cumulative eligible work and the threshold split across
 midnight. On a holiday row, `holiday_increment` records the exact salary
 premium as a rational string and `overtime_increment` is zero. The result
 includes the policy with the calendar and both rule sources. The method
-covers full-day cash replacement. Part-day holidays, stacking and holiday
-interactions with tiered, capped or minimum-engagement rules require separate
-methods. [Townsville qualification](../conductor/reviews/workforce-package-qualification-20261202.md#versioned-public-holiday-roster)
+covers cash replacement for full dates and the timed intervals below. Stacking
+and holiday interactions with tiered, capped or minimum-engagement rules require
+separate review. [Townsville qualification](../conductor/reviews/workforce-package-qualification-20261202.md#versioned-public-holiday-roster)
+
+### Part-day public-holiday pay
+
+Add `part_day_holidays` to the same calendar. Each entry has `starts_at`
+and `ends_at` with explicit UTC offsets. The interval includes its start
+and excludes its end. It must fit within one covered date in the roster's
+timezone and may end at the next midnight. Use `holidays` for full dates.
+Calendar entries must be disjoint.
+
+For a Brisbane calendar covering 24–25 December 2026, use these date and
+time fields with the existing calendar scope and source fields.
+
+```json
+{
+  "holidays": ["2026-12-25"],
+  "part_day_holidays": [
+    {
+      "starts_at": "2026-12-24T18:00:00+10:00",
+      "ends_at": "2026-12-25T00:00:00+10:00"
+    }
+  ]
+}
+```
+
+The Adelaide calendar starts Christmas Eve at `2026-12-24T19:00:00+10:30`
+and ends it at `2026-12-25T00:00:00+10:30`. The same method splits activity
+at both interval endpoints and the local midnight. Holiday work continues
+to count towards the overtime threshold. Requests with timed holidays
+report `cumulative_salary_overtime_with_holiday_v2`.
+[Queensland calendar](https://www.qld.gov.au/recreation/travel/holidays/public) ·
+[South Australian calendar](https://safework.sa.gov.au/resources/public-holidays)
+
+The installed examples use a hypothetical Level 8 pay point 1 appointment
+under MA000027, with AUD 33.78 ordinary, AUD 50.67 first-tier weekday
+overtime and AUD 84.45 holiday rates. Each scenario has 75.75 prior
+hours, one hour straddling commencement and one hour straddling midnight.
+A quarter hour at each nonholiday rate and 1.5 holiday hours total exactly
+AUD 147.7875. The exact ledger leaves payroll rounding and actual eligibility
+to a separate review.
+[Award clauses 16.2(a), 25 and 33](https://awards.fairwork.gov.au/MA000027.html) ·
+[Installed qualification](../conductor/reviews/workforce-package-qualification-20261202.md#part-day-public-holiday-roster)

@@ -127,6 +127,47 @@ def test_holiday_override_keeps_cumulative_hours(tmp_path: Path) -> None:
     assert_that(policy.holiday.rule_id == "fictional-holiday")
 
 
+def test_timed_holidays_split_both_boundaries_and_keep_threshold(
+    tmp_path: Path,
+) -> None:
+    """Price adjacent timed/full-day holidays and resume overtime inside a day."""
+    args, output = _request(
+        tmp_path,
+        part_day_holidays=[
+            {
+                "starts_at": "2026-06-02T23:45:00+10:00",
+                "ends_at": "2026-06-03T00:00:00+10:00",
+            },
+            {
+                "starts_at": "2026-06-04T09:15:00+10:00",
+                "ends_at": "2026-06-04T09:45:00+10:00",
+            },
+        ],
+    )
+    assert_that(main(args) == 0)
+    result = RosterCostResult.model_validate_json(output.read_bytes())
+    assert_that(result.method_id == "cumulative_salary_overtime_with_holiday_v2")
+    assert_that(
+        Fraction(result.exact_total_numerator, result.exact_total_denominator)
+        == Fraction(825, 4),
+    )
+    assert_that(result.ordinary_hours == Decimal("0.75"))
+    assert_that(result.overtime_hours == Decimal("1.25"))
+    zone = ZoneInfo("Australia/Brisbane")
+    assert_that(
+        [row.starts_at.astimezone(zone).strftime("%d %H:%M") for row in result.rows]
+        == ["02 23:30", "02 23:45", "03 00:00", "04 09:00", "04 09:15", "04 09:45"],
+    )
+    assert_that(
+        [row.holiday_increment for row in result.rows]
+        == [None, Fraction(75, 4), Fraction(75, 2), None, Fraction(75, 2), None],
+    )
+    assert_that(
+        [row.overtime_increment for row in result.rows]
+        == [0, 0, 0, Decimal("6.25"), 0, Decimal("6.25")],
+    )
+
+
 @pytest.mark.parametrize(
     ("change", "message"),
     [
@@ -143,6 +184,45 @@ def test_unqualified_calendars_fail_before_output(
 ) -> None:
     """A calendar must cover the exact local scope and have held evidence."""
     args, output = _request(tmp_path, **change)
+    with pytest.raises(ValueError, match=message):
+        main(args)
+    assert_that(not output.exists())
+
+
+@pytest.mark.parametrize(
+    ("windows", "message"),
+    [
+        ([("2026-06-02T23:45:00+10:00", "2026-06-02T13:45:00Z")], "nonempty"),
+        ([("2026-06-02T23:45:00", "2026-06-03T00:00:00+10:00")], "timezone"),
+        (
+            [("2026-06-02T23:45:00+10:00", "2026-06-03T00:01:00+10:00")],
+            "one covered local date",
+        ),
+        (
+            [("2026-06-03T22:00:00+10:00", "2026-06-04T00:00:00+10:00")],
+            "overlap full holiday dates",
+        ),
+        (
+            [
+                ("2026-06-04T09:15:00+10:00", "2026-06-04T09:45:00+10:00"),
+                ("2026-06-03T23:30:00Z", "2026-06-04T10:00:00+10:00"),
+            ],
+            "intervals must not overlap",
+        ),
+    ],
+)
+def test_invalid_part_day_intervals_fail_before_output(
+    tmp_path: Path,
+    windows: list[tuple[str, str]],
+    message: str,
+) -> None:
+    """Reject ambiguous or overlapping intervals before any ledger is written."""
+    args, output = _request(
+        tmp_path,
+        part_day_holidays=[
+            {"starts_at": start, "ends_at": end} for start, end in windows
+        ],
+    )
     with pytest.raises(ValueError, match=message):
         main(args)
     assert_that(not output.exists())
