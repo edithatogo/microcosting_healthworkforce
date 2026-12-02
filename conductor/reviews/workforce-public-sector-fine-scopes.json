@@ -168,8 +168,10 @@
       "occupation": "Medical Retrieval Consultant, Coordination",
       "classification": "SMO2.1–SMO2.3",
       "employment_type": "Casual",
+      "instrument_family": "Medical Officers Northern Territory Public Sector 2026–2029 Enterprise Agreement",
       "source_ids": [
-        "nt-health-medical-retrieval-360658"
+        "nt-health-medical-retrieval-360658",
+        "nt-medical-2026"
       ]
     },
     {

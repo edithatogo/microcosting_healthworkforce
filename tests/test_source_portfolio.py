@@ -32,8 +32,8 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 284
-_SOURCE_RECORD_COUNT = 187
-_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 511, 480, _SOURCE_RECORD_COUNT, 178)
+_SOURCE_RECORD_COUNT = 188
+_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 511, 480, _SOURCE_RECORD_COUNT, 179)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -165,6 +165,14 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
         & {scope.scope_id for scope in portfolio.targets_for(tas_research)},
     )
     sources = {record.source_id: record for record in portfolio.sources.records}
+    nt_medical = sources["nt-medical-2026"]
+    assert_that(
+        portfolio.related_source_chain("nt-health-aeromedical-retrieval-consultant")
+        == ("nt-health-medical-retrieval-360658", nt_medical.source_id),
+    )
+    assert_that(nt_medical.approved_on == date(2026, 10, 13))
+    assert_that(nt_medical.effective_from == date(2026, 10, 20))
+    assert_that(nt_medical.applicability == "unresolved")
     national_awards = [
         sources[source_id]
         for source_id, batches in portfolio.source_batches.items()

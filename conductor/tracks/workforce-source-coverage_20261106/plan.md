@@ -848,6 +848,10 @@ including the MCRI schedule and classification.
     calendar before using any successor rates.
     [OCPE current agreement index](https://ocpe.nt.gov.au/employment-terms-and-conditions/current-enterprise-agreements/enterprise-agreements-current)
     · [OCPE 1 December bulletin](https://ocpe.nt.gov.au/employment-terms-and-conditions/current-enterprise-agreements/enterprise-agreement-negotiations/ntps-nurses-and-midwives-enterprise-agreement/bulletin-8)
+  - NT Health’s casual medical retrieval scope now links the advertised
+    classification to the approved agreement AE534347. The two salary
+    columns and the selected casual minimum are recorded with a fictional
+    costing replay. [NT medical source qualification](../../reviews/workforce-package-qualification-20261202.md#nt-medical-retrieval-salary-and-casual-minimum)
   - [ ] Include health/medical/nursing and general professional/technical/support
     streams, with employer and classification mappings.
   - [ ] Distinguish agreement approval, conditions commencement, wage-effective

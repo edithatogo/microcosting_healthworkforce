@@ -857,6 +857,30 @@ at each of the two supplied pay points. Actual credited service, skills
 or performance, classification and payroll commencement require scoped
 review. Keep the printed thresholds separate from payroll divisors.
 
+## NT medical retrieval salary and casual minimum
+
+The Fair Work Commission approved AE534347 on 13 October 2026. It
+operates from 20 October 2026. Schedule 1.1 maps the NT Health vacancy’s
+SMO2.1–SMO2.3 band to SMO7–SMO9. Its 12 March 2026 annual salary column
+lists AUD 277,324, 292,045 and 306,770. The vacancy’s advertised package
+endpoints of AUD 270,033 and 298,705 match the 2025 salary column. Use
+the agreement’s columns and pay triggers for a confirmed appointment.
+[Approval and schedule](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=138)
+· [NT Health vacancy](https://jobs.nt.gov.au/Home/JobDetails?rtfId=360658)
+
+For one fictional SMO2.1 daytime engagement on 1 December 2026, the
+installed snapshot and activity paths both returned exactly AUD
+788184/1565 in gross wages. Two worked hours were paid as three ordinary
+hours. The example uses the annual salary times 12/313 per fortnight,
+76 ordinary hours per fortnight and the 20% casual loading. Clause 46
+keeps overtime and shift premiums on the ordinary base and specifies
+superannuation treatment for a qualifying short engagement. Those
+components and the actual appointment and payroll facts require their
+own inputs. The source register retains the advertisement and held
+agreement together as a conditional reference.
+[Clauses 21, 46 and 47](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=56)
+· [Source register](workforce-public-sector-sources.json)
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |
