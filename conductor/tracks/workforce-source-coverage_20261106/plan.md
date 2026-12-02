@@ -653,6 +653,19 @@ their discrepant recruitment fields. Confirm the actual appointment and
 instrument for every priced case. Both historical Victorian study gaps stay
 open. [Scope review](../../reviews/workforce-costing-scope-20261130.md#public-hospital-ambulance-and-research-appointments--2-december-2026)
 
+### Public screening checkpoint — 2 December 2026
+
+The five residual public cells now have narrow references. Three use held NT
+instrument or employment evidence, one uses a historical Territory Pathology
+position description and one identifies a Tasmanian Department of Health
+Project/Research Nurse. The screen has 409 of 576 broad cells with a conditional
+reference and 167 with a route or exclusion. All 96 public cells have a
+conditional reference. The 15 reviewed batches contain 73 fine scopes,
+79 links to 61 broad cells, 71 source identities and 63 held fingerprints.
+Detailed employment bases, governing editions, dates, rates and individual
+eligibility remain case-specific. Both historical Victorian wage gaps remain
+open. [Scope review](../../reviews/workforce-costing-scope-20261130.md)
+
 ## Victorian scientist reconciliation — 6 November 2026
 
 The [source reconciliation](../../reviews/victorian-scientist-source-reconciliation-20261106.md)
@@ -770,9 +783,13 @@ its own evidence before admission into an accepted costing release.
   - [ ] Distinguish agreement approval, conditions commencement, wage-effective
     and first-full-pay-period dates, including retrospective pay/backpay evidence.
 - [~] Task: Fill profession and employment-basis gaps across all eight jurisdictions.
+  - [x] Record at least one conditional scope reference in all 96 broad public
+    cells across the eight jurisdictions and 12 profession families. See the
+    Public screening checkpoint above.
   - [ ] Cover nursing/midwifery, allied health, dental/pharmacy, ambulance/paramedic,
     Aboriginal and Torres Strait Islander health, science/technical/assistant,
-    administrative/managerial, operational/support and research-related roles.
+    administrative/managerial, operational/support and research-related roles
+    with case-specific employer, classification and dated instrument evidence.
   - [ ] Enumerate actual occupational/classification targets within families and
     identify separate awards, agreements, policies and wage schedules as needed.
   - [ ] Record permanent/part-time/casual, trainee, executive, on-call/visiting and

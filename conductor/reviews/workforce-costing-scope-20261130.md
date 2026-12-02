@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 91 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 96 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 25 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 404 targets have at least one specific salary, condition or source-scope
+The 409 targets have at least one specific salary, condition or source-scope
 reference; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,7 +29,7 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 172 targets have
+not an accepted price. The other 167 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -37,9 +37,10 @@ professional stream, whose exact occupational subtype must be supplied.
 
 ### Public hospital, ambulance and research appointments — 2 December 2026
 
-The [source register](workforce-public-sector-sources.json) records 13 held
-editions. The [fine scopes](workforce-public-sector-fine-scopes.json) connect
-15 appointment or instrument scopes to 13 public targets across six jurisdictions.
+The [source register](workforce-public-sector-sources.json) records 18 held
+edition references. The [fine scopes](workforce-public-sector-fine-scopes.json)
+connect 20 appointment or instrument scopes to 18 public targets across six
+jurisdictions.
 
 | Jurisdiction | New public cells | Narrow evidence |
 | --- | ---: | --- |
@@ -47,8 +48,8 @@ editions. The [fine scopes](workforce-public-sector-fine-scopes.json) connect
 | VIC | 2 | Monash Kingston food services and paediatric oncology research. The latter advertisement gives conflicting posting and closing dates. |
 | SA | 2 | Salaried SA Ambulance Level 2 work and the two separately advertised Lyell McEwin clinical-trials streams. |
 | WA | 5 | Royal Perth transport and the three-site All Purpose Orderly provision, patient-handling orderly, sterilisation technician, Level 1 Aboriginal Health Worker and joint clinical academic appointments. |
-| TAS | 1 | Hospital Aboriginal Health Liaison Officers identified in the Department of Health's parliamentary submission. |
-| NT | 2 | Casual medical retrieval coordination and the separately advertised Nurse Research Specialist. The retrieval salary and package fields need reconciliation. |
+| TAS | 2 | Hospital Aboriginal Health Liaison Officer and the Department of Health's Project/Research Nurse in its re-entry program. |
+| NT | 6 | Medical retrieval, Nurse Research Specialist, NT Health paramedic, Territory Pathology laboratory scientist, technical-stream Pharmacy Technician and Physical 2 health services support. |
 
 The WA transport scope describes hospital patient transport. The regional
 orderly allowance requires regular ambulance duties at Derby, Fitzroy Crossing
@@ -57,10 +58,18 @@ own evidence. The SA Ambulance approval began on 16 February 2026, with separate
 first-full-pay-period wage and pay-point triggers. The 30 March variation
 replaces the Emergency Operations Centre salary table.
 
-Five public cells still lack a narrow reference. They are Tasmanian research
-and academic appointments and NT ambulance and paramedic, pathology and health
-science, technical assistants and operational support. Each new scope leaves
-case-specific evidence open. All 576 default prices remain excluded.
+The retained NT sources identify Department of Health paramedics separately
+from St John employees, a technical-stream Pharmacy Technician under amended
+Determination 1020 of 2026, and Physical 2 health services duties under Schedule
+3. The Department's historical Professional 1 lab scientist description gives
+a separate Territory Pathology scope. The NT retrieval salary and package
+figures still need reconciliation. The Tasmanian re-entry register identifies
+a Project/Research Nurse by role. Its Enrolled Nurse Grade 2 label applies to
+the re-entry applicants, and the research nurse classification remains open.
+
+All 96 public cells now have a narrow conditional reference. The actual
+appointment, applicable instrument and valuation basis remain case-specific.
+All 576 default prices remain excluded.
 
 ### NT Health administrative appointments
 

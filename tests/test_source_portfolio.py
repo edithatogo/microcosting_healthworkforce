@@ -21,7 +21,7 @@ from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from tests.checks import assert_that
 from tests.test_source_registry import source
 
-_BASELINE_COUNTS = (68, 74, 56, 66, 59)
+_BASELINE_COUNTS = (73, 79, 61, 71, 63)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -215,6 +215,13 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
     )
     assert_that(
         all(decision.default_costing == "excluded" for decision in decisions.values()),
+    )
+    assert_that(
+        all(
+            decision.scoped_reference is not None
+            for target, decision in decisions.items()
+            if target.sector == "public"
+        ),
     )
     assert_that(all(portfolio.review.missing_dimensions.values()))
     assert_that(
