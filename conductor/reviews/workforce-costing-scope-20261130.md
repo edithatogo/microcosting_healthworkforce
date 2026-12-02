@@ -13,11 +13,11 @@ such scopes. Review these scopes individually.
 | Public | 96 | 96 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 70 | Identify the appointing university, hospital or institute and the staff stream. |
+| Research and academic | 96 | 75 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 454 targets have at least one specific salary, condition or source-scope
+The 459 targets have at least one specific salary, condition or source-scope
 reference for a defined subset of employers or roles.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,7 +29,7 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 122 targets comprise 26 research appointment
+not an accepted price. The other 117 targets comprise 21 research appointment
 routes and 96 purchased-service exclusions. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -169,6 +169,30 @@ The report and advertisements identify conditional routes for specific roles.
 Confirm the assigned duties and operative pay instruments before calculating
 any cost. [Source register](workforce-research-appointments-sources.json) ·
 [Appointment scopes](workforce-research-appointments-fine-scopes.json)
+
+### Clinical research and dental teaching appointments — 2 December 2026
+
+Six primary records support five further research and academic cells. Each
+scope retains the separate appointment and pay evidence it needs.
+
+| Jurisdiction | Scoped evidence | Open inputs for costing |
+| --- | --- | --- |
+| ACT | Canberra Hospital Clinical Trials Pharmacist P71082, Pharmacist Level 2/3. ANU Indigenous health research fellow vacancy 564046, Academic Level C. | The pharmacist's legal employer, appointed step, employment terms and first full pay period. The fellow's actual contract, pay step and dates. |
+| NSW | University of Sydney dentistry-qualified lecturer leading clinical teaching in dento-maxillofacial radiology, including dental research supervision. | Appointed grade, paid basis, instrument and dates. |
+| SA | Adelaide University registered dentist teaching periodontics and a clinical pharmacy academic who supervises research. | Dated employer and grade, paid basis and research allocation. The source describing a separate SA Pharmacy role requires its own case evidence. |
+
+ACT Gazette notice 02Q3C records AUD 99,336–128,816 annually. Its separate
+AUD 135,130 personal upgrade matches step 3.5. The ordinary endpoints match
+steps 2.1 and 3.4 in the held December 2025 agreement table. The position
+description and Gazette refer to the same position number. ANU advertises
+AUD 149,657–166,338 plus superannuation for a full-time fixed-term role
+starting in January 2027. Both amounts are tied to their recruitment
+editions. Case-level instrument and payroll date selection remains open.
+
+[ACT role sources](workforce-act-role-sources.json) ·
+[ACT role scopes](workforce-act-role-fine-scopes.json) ·
+[Academic sources](workforce-research-appointments-sources.json) ·
+[Academic scopes](workforce-research-appointments-fine-scopes.json)
 
 ### Public hospital, ambulance and research appointments — 2 December 2026
 

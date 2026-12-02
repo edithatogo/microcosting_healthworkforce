@@ -930,6 +930,27 @@ The previously qualified wheel and rebuilt archive match all 100 runtime
 files. The readback retained both shared-link cases and UWA's open work pattern.
 [Clinical academic and laboratory evidence](../../reviews/workforce-costing-scope-20261130.md#clinical-academic-and-laboratory-research-sources--2-december-2026)
 
+### Clinical research and dental teaching appointments — 2 December 2026
+
+Six held primary records add five conditional references across ACT, NSW
+and SA. They cover clinical trials pharmacy, Indigenous health research
+leadership, dental radiology teaching, periodontics and clinical pharmacy
+teaching. The pharmacist's role description and Gazette match position
+P71082. The role links to the existing ACT agreement, which provides
+the historical salary steps matching the notice. Actual employment terms
+and pay-effective dates remain open. The university profiles supply role
+evidence with limited classification and appointment dimensions.
+
+The register contains 459 of 576 conditional references and 75 of 96
+research references, with 124 fine scopes, 135 links to 111 cells, 122
+source IDs and 114 held fingerprints. All 576 broad default prices remain
+excluded. Twenty-one research cells and both historical Victorian wage
+inputs still require evidence.
+
+Nine targeted tests passed under Python 3.15.2. The scope and source records
+reuse the current installed source coverage handoff.
+[Appointment evidence](../../reviews/workforce-costing-scope-20261130.md#clinical-research-and-dental-teaching-appointments--2-december-2026)
+
 ## Phase 5: Coverage release, documentation and terminal handoff
 
 - [~] Task: Produce a versioned coverage release and source-to-extraction handoff.

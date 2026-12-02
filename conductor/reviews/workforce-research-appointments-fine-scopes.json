@@ -658,6 +658,53 @@
       "source_ids": [
         "vic-monash-health-allied-health-research-report-2013"
       ]
+    },
+    {
+      "scope_id": "act-anu-indigenous-health-fellow-c",
+      "jurisdiction": "ACT",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University Indigenous health research appointment",
+      "employer": "Australian National University",
+      "occupation": "Fellow, Indigenous health research leadership",
+      "classification": "Academic Level C",
+      "employment_type": "Fixed term",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "act-anu-indigenous-health-fellow-564046"
+      ]
+    },
+    {
+      "scope_id": "nsw-usyd-dental-radiology-clinical-educator",
+      "jurisdiction": "NSW",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University clinical academic role",
+      "employer": "University of Sydney",
+      "occupation": "Lecturer in Medical Imaging and Radiology, Sydney Dental School",
+      "source_ids": [
+        "nsw-usyd-dental-radiology-clinical-lecturer"
+      ]
+    },
+    {
+      "scope_id": "sa-adelaide-periodontics-senior-lecturer",
+      "jurisdiction": "SA",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University clinical academic role",
+      "employer": null,
+      "occupation": "Senior Lecturer in Periodontics",
+      "source_ids": [
+        "sa-adelaide-dental-periodontics-senior-lecturer"
+      ]
+    },
+    {
+      "scope_id": "sa-adelaide-pharmacy-clinical-academic",
+      "jurisdiction": "SA",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University clinical academic role",
+      "employer": null,
+      "occupation": "Clinical pharmacy academic",
+      "source_ids": [
+        "sa-adelaide-clinical-pharmacy-research-lecturer"
+      ]
     }
   ],
   "links": [
@@ -1034,6 +1081,38 @@
       "broad": {
         "jurisdiction": "VIC",
         "profession_family": "allied_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "act-anu-indigenous-health-fellow-c",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nsw-usyd-dental-radiology-clinical-educator",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "dental",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "sa-adelaide-periodontics-senior-lecturer",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "dental",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "sa-adelaide-pharmacy-clinical-academic",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "pharmacy",
         "sector": "research_academic"
       }
     }

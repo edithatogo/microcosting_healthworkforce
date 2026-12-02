@@ -630,6 +630,62 @@
       "sha256": "da555fc235bc63b6a345bc36407faf5e3c9b13eb2eb57a49ae1066481e3bcfe4",
       "retrieved_at": "2026-12-02T05:21:53Z",
       "reason": "The Allied Health report identifies clinician research through the joint Monash Health and Monash University Allied Health Research Unit. It describes the historical programme and clinical research scope. Each cost case needs an actual employer, discipline, employment basis, classification and research allocation."
+    },
+    {
+      "source_id": "act-anu-indigenous-health-fellow-564046",
+      "title": "Australian National University Indigenous health Fellow, vacancy 564046",
+      "uri": "https://jobs.anu.edu.au/jobs/fellow-indigenous-identified-position-canberra-act-act-australia",
+      "edition": "ANU employer notice 564046 captured 2 December 2026. Advertised closing date 6 December 2026.",
+      "jurisdiction": "ACT",
+      "kind": "employer academic research recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "7eacd8365d2ee72fee0a4226432fff9a35e98f159cc69dc451be57fa37187de3",
+      "retrieved_at": "2026-12-02T05:32:03Z",
+      "reason": "The Canberra-based Academic Level C role leads the Mayi Kuwayu Indigenous health and wellbeing study. Advertised terms are full time and fixed term for up to three years from January 2027, with annual base AUD 149,657–166,338 plus superannuation. Confirm the contract and selected step before costing."
+    },
+    {
+      "source_id": "nsw-usyd-dental-radiology-clinical-lecturer",
+      "title": "University of Sydney lecturer leading dento-maxillofacial radiology",
+      "uri": "https://profiles.sydney.edu.au/eduardo.delamare/about",
+      "edition": "University staff profile captured 2 December 2026. Original publication date unspecified.",
+      "jurisdiction": "NSW",
+      "kind": "university clinical academic role profile",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "3d12e650bff4181fee5019a42f378d6fcfa2521a4380fb0f15095fddc57ba534",
+      "retrieved_at": "2026-12-02T05:41:53Z",
+      "reason": "The university identifies a dentistry-qualified lecturer leading clinical dental radiology teaching and supervising dental research. Paid employment basis, formal grade, exact dates and pay step require case evidence."
+    },
+    {
+      "source_id": "sa-adelaide-dental-periodontics-senior-lecturer",
+      "title": "Adelaide University School of Dentistry senior lecturer in periodontics",
+      "uri": "https://researchers.adelaide.edu.au/profile/sabine.selbach",
+      "edition": "Adelaide University profile captured 2 December 2026. Original publication date unspecified.",
+      "jurisdiction": "SA",
+      "kind": "university dental academic role profile",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "edddaca4ea7a23618a89c944b4a469eed8af1680eb6ac5b6446a80c791d7a53a",
+      "retrieved_at": "2026-12-02T05:32:03Z",
+      "reason": "The publisher describes a registered dentist and Senior Lecturer in Periodontics with research activity. The reported appointment history crosses institutions. Confirm the dated appointing entity, grade, paid basis and research duties for the selected case."
+    },
+    {
+      "source_id": "sa-adelaide-clinical-pharmacy-research-lecturer",
+      "title": "Adelaide University School of Pharmacy and Biomedical Sciences clinical academic",
+      "uri": "https://researchers.adelaide.edu.au/profile/jacinta.johnson",
+      "edition": "Adelaide University profile captured 2 December 2026. Original publication date unspecified.",
+      "jurisdiction": "SA",
+      "kind": "university clinical pharmacy academic role profile",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "40d39ea3ebb75e2b08f0bc9e3b7fc31183080fed6c12b5d026ff634831411ca4",
+      "retrieved_at": "2026-12-02T05:33:01Z",
+      "reason": "The profile describes a credentialled advanced practice pharmacist teaching and supervising research in pharmacy. It also describes a separate SA Pharmacy research role. Identify the appointing entity, duties, grade, paid basis and dates for each cost component."
     }
   ]
 }
