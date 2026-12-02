@@ -14,6 +14,7 @@ from microcosting_healthworkforce.source_fine_scopes import (
     FineScopeInventory,
     review_fine_scope_batches,
 )
+from microcosting_healthworkforce.source_follow_up import build_source_follow_up
 from microcosting_healthworkforce.source_gaps import load_scope_review
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.source_scope_report import summarize_scope_review
@@ -126,10 +127,20 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--follow-up",
+        action="store_true",
+        help="write source and applicability follow-up actions",
+    )
     args = parser.parse_args()
     handoff = load_coverage_handoff(args.root)
+    payload = (
+        build_source_follow_up(handoff, args.root)
+        if args.follow_up
+        else handoff.payload()
+    )
     with args.output.open("x", encoding="utf-8") as stream:
-        json.dump(handoff.payload(), stream, indent=2, sort_keys=True, allow_nan=False)
+        json.dump(payload, stream, indent=2, sort_keys=True, allow_nan=False)
         stream.write("\n")
 
 

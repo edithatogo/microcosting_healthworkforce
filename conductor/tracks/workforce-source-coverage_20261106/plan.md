@@ -675,31 +675,41 @@ RX4–RZ7; author intent, employer and actual applicability remain unresolved.
 
 ## Phase 1: Executable source and gap registers
 
-- [ ] Task: Write focused failing register-contract tests before implementation.
+- [~] Task: Write focused failing register-contract tests before implementation.
   - [ ] Cover stable identity, duplicate/variation relationships, missing title/
     source bytes, pattern-only references and conflicting identifiers.
-  - [ ] Cover holding, authority and applicability as separate axes; a successful
+  - [x] Cover holding, authority and applicability as separate axes; a successful
     download must not automatically become verified applicability.
-  - [ ] Cover date provenance, unknown dates, nominal expiry versus continuing
+  - [x] Cover date provenance, unknown dates, nominal expiry versus continuing
     operation, retrieval hash changes and auditable status transitions.
-- [~] Task: Implement the bounded register and validation interface.
-  - [ ] Use existing Pydantic/Polars contracts and portable JSON/tabular manifests;
+- [x] Task: Implement the bounded register and validation interface.
+  - [x] Use existing Pydantic/Polars contracts and portable JSON/tabular manifests;
     do not introduce a database/cloud framework or duplicate extraction schemas.
-  - [ ] Preserve original map labels and code corrections with exact source
+  - [x] Preserve original map labels and code corrections with exact source
     citations, and import the legacy-row/region inventory losslessly.
-  - [ ] Add owner/priority/next-action/dependency fields and explicit failed,
+  - [x] Add owner/priority/next-action/dependency fields and explicit failed,
     restricted, unknown, conflicted and reasoned-not-applicable dispositions.
-- [~] Task: Verify register integrity and gap reports.
+- [x] Task: Verify register integrity and gap reports.
   - [x] Match the 576 reviewed decisions to the original screening targets.
     Preserve all 102 scoped references and require a reason and required
     evidence for every default-costing exclusion.
   - [x] Account for all 69 historical entries and 25 source-row references.
     Preserve patterns and range endpoints as recorded in the map.
-  - [ ] Verify jurisdiction/profession/sector totals and drill-down to instrument
+  - [x] Verify jurisdiction/profession/sector totals and drill-down to instrument
     chains without counting the same instrument repeatedly as new acquisition.
-- [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
-  - [ ] Review exact affected tests and inspect sample accepted/rejected records;
+- [x] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
+  - [x] Review exact affected tests and inspect sample accepted/rejected records;
     record full-gate evidence at the coherent source-code milestone.
+
+The [installed follow-up report](../../reviews/workforce-package-qualification-20261202.md#source-gap-follow-up)
+adds owner roles, priorities, next actions and linked evidence to the
+reviewed registers. The regression rejected the missing CLI mode before
+implementation. The package check accounted for all 576 broad decisions,
+153 declared scopes, 152 source editions, 69 historical entries and 25
+workbook source-row references. It compared the existing coverage output
+byte for byte and checked the held fingerprints separately from source
+identities. The open appointment and acquisition outcomes remain in their
+source phases.
 
 ### Cross-batch source reconciliation — 1 December 2026
 
@@ -1044,8 +1054,10 @@ still need the specific appointment, classification and dated instruments.
     package contents where changed, and reuse unchanged workbook/native receipts.
   - [x] Use integration preflight, whole outgoing-range privacy scans and exact-head
     Actions before any authorised merge; verify receiving main before pruning.
-  - [ ] Record the next owner/action for every unresolved source or applicability
+  - [x] Record the next owner/action for every unresolved source or applicability
     gap; track completion requires the approved target scope actually be resolved.
+    The [follow-up report](../../../docs/source_candidate_links.md#review-the-remaining-source-gaps)
+    records roles and actions for the declared gaps.
 - [x] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [x] Supply one terminal evidence handoff with exact revision, covered denominator,
     source batches, tests, remaining blockers and private artifact locations.
