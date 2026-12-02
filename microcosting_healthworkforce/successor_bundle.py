@@ -60,6 +60,8 @@ def main(argv: list[str] | None = None) -> None:
         changes.append("Bind published wage candidates and their pay-period triggers.")
         if wage_candidates.ordinary_hours:
             changes.append("Bind published ordinary-hours bases to their wage rows.")
+        if wage_candidates.leave_loading:
+            changes.append("Bind published annual leave loading to its wage rows.")
     bundle = {
         "schema_version": 1,
         "status": "candidate",

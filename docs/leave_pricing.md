@@ -61,6 +61,21 @@ increment using only the returned hours and the applicable rate for each
 portion. Provide the correct cap period and starting consumption for each
 run. Resetting prior consumption within one cap period can overstate loading.
 
+## Compare capped loading with penalties
+
+Supply `remaining_standard_cap` on a `LeaveLoadingComparison` when the
+reviewed remaining monetary maximum applies to the percentage amount.
+Supply the full eligible penalty amount and a reviewed `loading_basis_pay`
+when the percentage uses a different pay basis from the base leave ledger.
+The calculation caps the percentage amount before choosing the greater
+alternative.
+
+For a comparison period split at a price change, use one `comparison_id`
+and the same remaining cap on every contiguous row. The comparison uses
+the whole period's percentage and penalty totals. If the capped percentage
+wins, it is allocated in row order. The caller supplies the cap balance
+and prior consumption evidence for the reviewed period.
+
 ## Price historical weekend leave credit
 
 For the Victorian medical scientist agreement, group ordinary shifts by

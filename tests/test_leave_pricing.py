@@ -496,6 +496,27 @@ def test_leave_election_replaces_cash_and_preserves_days() -> None:
         select_leave_loading_alternative(base, rate, None)
 
 
+def test_cash_loading_caps_only_the_percentage_amount() -> None:
+    """A standard ceiling leaves the shift penalty alternative uncapped."""
+    base = Fraction(1000)
+    rate = Fraction(7, 40)
+    cap = Fraction(140)
+    larger = select_leave_loading_alternative(
+        base,
+        rate,
+        Fraction(160),
+        remaining_standard_cap=cap,
+    )
+    smaller = select_leave_loading_alternative(
+        base,
+        rate,
+        Fraction(110),
+        remaining_standard_cap=cap,
+    )
+    assert_that(larger.cash == Fraction(160))
+    assert_that(smaller.cash == cap)
+
+
 def test_paid_leave_ledger_retains_cash_and_allocated_election() -> None:
     """Cash enters the row total while elected days remain a quantity."""
     leave = schedule()
@@ -553,6 +574,42 @@ def test_grouped_loading_compares_once_across_a_rate_change() -> None:
             row.total == row.pricing.pricing.total * Fraction(6, 5)
             for row in result.rows
         ),
+    )
+
+
+@pytest.mark.parametrize(
+    ("cap", "cash_by_row"),
+    [
+        (175, (Fraction(0), Fraction(190))),
+        (195, (Fraction(6300, 73), Fraction(195) - Fraction(6300, 73))),
+    ],
+)
+def test_grouped_loading_caps_the_percentage_branch_once(
+    cap: int,
+    cash_by_row: tuple[Fraction, Fraction],
+) -> None:
+    """One reviewed cap spans both dated rows and leaves penalties intact."""
+    leave = schedule()
+    selected = choices(leave, second_quote="salary-new")
+    grouped = tuple(
+        row.model_copy(
+            update={
+                "loading_comparison": LeaveLoadingComparison(
+                    rate=Fraction(1, 5),
+                    forgone_penalties=Fraction(penalties),
+                    remaining_standard_cap=Fraction(cap),
+                    evidence="Synthetic cap and penalties for one leave period",
+                    comparison_id="capped-leave",
+                ),
+            },
+        )
+        for row, penalties in zip(selected, (0, 190), strict=True)
+    )
+    result = price_paid_leave(dated_prices(), selection(), leave, grouped)
+    assert_that(result.total == Fraction(73500, 73) + sum(cash_by_row))
+    assert_that(
+        tuple(row.total - row.pricing.pricing.total for row in result.rows)
+        == cash_by_row,
     )
 
 

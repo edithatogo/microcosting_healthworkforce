@@ -7,6 +7,8 @@ from itertools import pairwise
 from typing import Literal
 lazy from datetime import date
 
+from pydantic import Field
+
 from microcosting_healthworkforce.historical_hours import select_normal_hours
 from microcosting_healthworkforce.normal_pay import (
     HoursPricingRequest,
@@ -43,17 +45,20 @@ def select_leave_loading_alternative(
     forgone_penalties: Fraction | None,
     *,
     elected_days: Fraction | None = None,
+    remaining_standard_cap: Fraction | None = None,
 ) -> LeaveLoadingAlternative:
     """Compare reviewed amounts for the same leave exposure and currency.
 
     A supplied election must already be verified for the relevant entitlement
     period. Its days remain a quantity for downstream leave accounting.
+    A supplied cap limits the percentage amount before comparison with penalties.
     """
     if (
         base_leave_pay < 0
         or loading_rate < 0
         or (forgone_penalties is not None and forgone_penalties < 0)
         or (elected_days is not None and elected_days <= 0)
+        or (remaining_standard_cap is not None and remaining_standard_cap < 0)
     ):
         msg = "Leave loading amounts must be nonnegative and elected days positive"
         raise ValueError(msg)
@@ -62,8 +67,11 @@ def select_leave_loading_alternative(
     if forgone_penalties is None:
         msg = "Cash leave loading requires reviewed forgone penalties"
         raise ValueError(msg)
+    standard = base_leave_pay * loading_rate
+    if remaining_standard_cap is not None:
+        standard = min(standard, remaining_standard_cap)
     return LeaveLoadingAlternative(
-        max(base_leave_pay * loading_rate, forgone_penalties),
+        max(standard, forgone_penalties),
         Fraction(0),
     )
 
@@ -269,6 +277,10 @@ class LeaveLoadingComparison(QuoteModel):
     evidence: str
     comparison_id: str | None = None
     loading_basis_pay: NonnegativeQuantity | None = None
+    remaining_standard_cap: NonnegativeQuantity | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
 
     def standard_basis(self, base_pay: Fraction) -> Fraction:
         """Use a reviewed ordinary-rate basis when it differs from ledger pay."""
@@ -289,6 +301,9 @@ class LeaveLoadingComparison(QuoteModel):
             elected_days=None
             if self.elected_days is None
             else Fraction(self.elected_days),
+            remaining_standard_cap=None
+            if self.remaining_standard_cap is None
+            else Fraction(self.remaining_standard_cap),
         )
 
 
@@ -664,8 +679,10 @@ def _allocate_grouped_loading(
     group: list[tuple[int, LeaveLoadingComparison]],
 ) -> None:
     rate = group[0][1].rate
+    cap = group[0][1].remaining_standard_cap
     if any(
         comparison.rate != rate
+        or comparison.remaining_standard_cap != cap
         or comparison.elected_days is not None
         or comparison.forgone_penalties is None
         for _, comparison in group
@@ -673,13 +690,18 @@ def _allocate_grouped_loading(
         rows[left].exposure.ends_on != rows[right].exposure.starts_on
         for (left, _), (right, _) in pairwise(group)
     ):
-        msg = "Grouped loading requires contiguous cash rows, penalties and one rate"
+        msg = (
+            "Grouped loading requires contiguous cash rows, penalties, "
+            "one rate and one cap balance"
+        )
         raise ValueError(msg)
-    floors = [
+    floors = tuple(
         comparison.standard_basis(rows[index].pricing.pricing.rows[0].cost)
         * Fraction(rate)
         for index, comparison in group
-    ]
+    )
+    if cap is not None:
+        floors = _allocate_cap(floors, Fraction(cap))
     penalties = [Fraction(comparison.forgone_penalties or 0) for _, comparison in group]
     winning = floors if sum(floors) >= sum(penalties) else penalties
     for (index, _), cash in zip(group, winning, strict=True):
@@ -818,8 +840,12 @@ def victorian_medical_scientist_leave_loading(
     if min(ordinary_pay, premium_inclusive_pay, remaining_loading_cap) < 0:
         msg = "Victorian loading inputs must be nonnegative"
         raise ValueError(msg)
-    standard_loading = min(ordinary_pay * Fraction(7, 40), remaining_loading_cap)
-    return max(standard_loading, premium_inclusive_pay - ordinary_pay)
+    return select_leave_loading_alternative(
+        ordinary_pay,
+        Fraction(7, 40),
+        max(Fraction(0), premium_inclusive_pay - ordinary_pay),
+        remaining_standard_cap=remaining_loading_cap,
+    ).cash
 
 
 def victorian_hama_additional_leave_weeks(

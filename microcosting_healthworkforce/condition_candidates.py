@@ -5,6 +5,7 @@ import json
 from hashlib import sha256
 from typing import Annotated, Literal, Self
 lazy from datetime import date
+lazy from fractions import Fraction
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -47,20 +48,54 @@ class PublishedWageCandidate(BaseModel):
         return self
 
 
-class PublishedOrdinaryHours(BaseModel):
-    """One published weekly-hours basis shared by scoped wage rows."""
+class _PublishedWageCondition(BaseModel):
+    """Common source and scope for a condition shared by published wage rows."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     source_id: str = Field(pattern=r"\S")
     wage_candidate_ids: tuple[str, ...] = Field(min_length=1)
-    minutes_per_week: int = Field(gt=0)
-    basis: Literal["full_time_ordinary", "nes_reference"]
     citation: str = Field(pattern=r"\S")
     scope: str = Field(pattern=r"\S")
 
 
+class PublishedOrdinaryHours(_PublishedWageCondition):
+    """One published weekly-hours basis shared by scoped wage rows."""
+
+    minutes_per_week: int = Field(gt=0)
+    basis: Literal["full_time_ordinary", "nes_reference"]
+
+
+class PublishedLeaveLoading(_PublishedWageCondition):
+    """Keep a published loading basis, caps and comparison conditions distinct."""
+
+    rate: Fraction = Field(ge=0)
+    basis: Literal[
+        "salary_for_leave_accrued",
+        "ordinary_pay",
+        "minimum_rate",
+        "minimum_weekly_rate",
+    ]
+    day_worker_alternative: Literal["weekend_penalties"] | None = None
+    shiftworker_alternative: (
+        Literal[
+            "shift_penalties",
+            "shift_and_weekend_penalties",
+        ]
+        | None
+    ) = None
+    standard_weeks_cap: int | None = Field(default=None, gt=0)
+    day_worker_hours_cap: int | None = Field(default=None, gt=0)
+    earnings_cap_basis: (
+        Literal[
+            "abs_may_average_weekly_total_male_earnings",
+            "abs_preceding_may_weekly_male_earnings",
+        ]
+        | None
+    ) = None
+
+
 class PublishedWageCandidates(BaseModel):
-    """Exact amounts, pay-period triggers and any published ordinary-hours bases."""
+    """Exact published amounts, pay-period triggers and related conditions."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     schema_version: Literal[1] = 1
@@ -70,18 +105,26 @@ class PublishedWageCandidates(BaseModel):
         default=(),
         exclude_if=lambda hours: not hours,
     )
+    leave_loading: tuple[PublishedLeaveLoading, ...] = Field(
+        default=(),
+        exclude_if=lambda rules: not rules,
+    )
 
     @model_validator(mode="after")
-    def check_hours_links(self) -> Self:
-        """Keep each hours observation tied to wage rows from the same edition."""
+    def check_condition_links(self) -> Self:
+        """Keep each condition tied to distinct wage rows from the same edition."""
         row_sources = {item.candidate_id: item.source_id for item in self.records}
-        linked: set[str] = set()
-        for hours in self.ordinary_hours:
-            for wage_id in hours.wage_candidate_ids:
-                if wage_id in linked or row_sources.get(wage_id) != hours.source_id:
-                    msg = "Expected a distinct wage row with its own source"
-                    raise ValueError(msg)
-                linked.add(wage_id)
+        for rules in (self.ordinary_hours, self.leave_loading):
+            links = [
+                (wage_id, rule.source_id)
+                for rule in rules
+                for wage_id in rule.wage_candidate_ids
+            ]
+            if len({wage_id for wage_id, _ in links}) != len(links) or any(
+                row_sources.get(wage_id) != source_id for wage_id, source_id in links
+            ):
+                msg = "Expected a distinct wage row with its own source"
+                raise ValueError(msg)
         return self
 
     def check_sources(self, sources: SourceRegistry) -> None:
