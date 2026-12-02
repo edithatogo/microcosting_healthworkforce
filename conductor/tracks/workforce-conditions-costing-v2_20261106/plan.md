@@ -2921,3 +2921,19 @@ the base salary alone before payroll rounding. The roster, appointment
 and first full pay period are inputs to this example.
 [Fortnight basis, clause C3.3.1](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0011/2410121/ACT-Public-Sector-Ambulance-Service-Enterprise-Agreement-2023-2026.pdf#page=46)
 · [44-hour roster table](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0011/2410121/ACT-Public-Sector-Ambulance-Service-Enterprise-Agreement-2023-2026.pdf#page=199)
+
+### Tasmanian December 2026 allied-health salary replay — 3 December 2026
+
+The installed first-full-period selector applied the filed 1 December
+2026 trigger to a declared Hobart payroll calendar and chose the
+3 December boundary. The fictional full-time Schedule 1 day-worker
+case uses the AHPA final base salary of AUD 75,063 from the
+[shared wage candidates](../workforce-source-coverage_20261106/plan.md#tasmanian-nursing-and-allied-health-wages--3-december-2026).
+The 38-hour ordinary week in clause 18.1 and the declared nominal
+52-week year give 1,976 hours. The installed v2 CLI priced two hours
+both as a snapshot and as one dated activity at exactly AUD
+`75063/988`. The calculation is base salary exposure before
+rounding, with the appointment, eligible work and pay calendar
+supplied by the scenario.
+[Schedule 5 Table 1](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855133/Allied-Health-Professionals-Public-Sector-Union-Wages-Agreement-2025.pdf#page=100)
+· [Ordinary hours clause](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855133/Allied-Health-Professionals-Public-Sector-Union-Wages-Agreement-2025.pdf#page=12)

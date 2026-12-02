@@ -270,6 +270,15 @@ The January 2025 comparison column stays with the source evidence until the
 predecessor's original salary schedule is verified.
 [Tasmanian qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#tasmanian-medical-wage-schedules--3-december-2026)
 
+Select the reviewed Tasmanian nursing and allied-health schedules with
+`--wage-candidates conductor/reviews/workforce-tas-nursing-allied-wage-source-rates.json`.
+The nursing entries cover Grade 3 and Grade 4 December base salary columns
+from 2023 through 2025. The allied-health entries cover Schedule 5 Table 1's
+final salary columns for the three scheduled increases. Review the
+classification and qualifications, relevant agreement and first full pay
+period before accepting any of these entries.
+[Tasmanian nursing and allied-health qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#tasmanian-nursing-and-allied-health-wages--3-december-2026)
+
 Select the ACT nursing and midwifery schedules with
 `--wage-candidates conductor/reviews/workforce-act-nursing-wage-source-rates.json`.
 The file retains 61 salary rows across the three pay increases after the
