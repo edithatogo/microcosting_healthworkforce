@@ -13,11 +13,11 @@ such scopes. Review these scopes individually.
 | Public | 96 | 96 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 75 | Identify the appointing university, hospital or institute and the staff stream. |
+| Research and academic | 96 | 85 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 459 targets have at least one specific salary, condition or source-scope
+The 469 targets have at least one specific salary, condition or source-scope
 reference for a defined subset of employers or roles.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,7 +29,7 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 117 targets comprise 21 research appointment
+not an accepted price. The other 107 targets comprise 11 research appointment
 routes and 96 purchased-service exclusions. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -193,6 +193,38 @@ editions. Case-level instrument and payroll date selection remains open.
 [ACT role scopes](workforce-act-role-fine-scopes.json) ·
 [Academic sources](workforce-research-appointments-sources.json) ·
 [Academic scopes](workforce-research-appointments-fine-scopes.json)
+
+### Clinical education and hospital research sources — 2 December 2026
+
+Nine additional primary records and the existing ACT Pathology description
+support ten research and academic screening cells.
+
+| Jurisdiction | Scoped evidence | Open inputs for costing |
+| --- | --- | --- |
+| ACT | Canberra Hospital general medicine specialists with a potential unpaid ANU conjoint appointment. ACT Ambulance Service paramedic clinical educator. ACT Pathology HP3 genomics scientist with research duties. | Confirm the appointed grade, actual paid hospital activity, education or research allocation and operative pay dates. The pathology role shares its prior public-sector scope. |
+| VIC | Monash Health gastroenterology group with hospital and university clinical academic roles. | Select the employer and terms for each role and establish the research allocation. |
+| SA | Flinders University paramedicine teaching and research for registered paramedics. | Establish the academic appointment, grade, workload and dates. |
+| WA | UWA paediatric dentistry research leadership and EMHS hospital clinical trials pharmacy. | Determine the declared role's employment stream, grade, allocation and paid terms. |
+| TAS | Hospitals North West occupational therapy clinical education lead, AHP Level 4. Historical southern Tasmanian community pharmacy researcher. | Establish the chosen appointment, role, work pattern and operative terms separately. |
+| NT | Historical regional hospital clinical trials pharmacy staffing. | Establish the individual workplace, employer, assigned pay point and paid trial time. |
+
+The Tasmanian occupational therapy advertisement specifies permanent part-time
+day work up to 38 hours per fortnight. Its summary endpoints and qualification
+threshold match the December 2025 column of Schedule 5 Table 1. The prose
+states a different lower amount and truncates the upper amount. Use the held
+agreement and case-level payroll dates to determine the applicable rates.
+
+| Tasmanian pay point | First full pay period on or after 1 December 2025 | First full pay period on or after 1 December 2026 |
+| --- | ---: | ---: |
+| AHP4-3 | AUD 131,122 | AUD 135,571 |
+| AHP4-4 | AUD 135,445 | AUD 140,023 |
+| AHP4-4 Qual | AUD 138,984 | AUD 143,669 |
+
+[ACT scope register](workforce-act-role-fine-scopes.json) ·
+[Tasmanian sources](workforce-tas-role-sources.json) ·
+[Tasmanian scope register](workforce-tas-role-fine-scopes.json) ·
+[Other research sources](workforce-research-appointments-sources.json) ·
+[Other research scopes](workforce-research-appointments-fine-scopes.json)
 
 ### Public hospital, ambulance and research appointments — 2 December 2026
 

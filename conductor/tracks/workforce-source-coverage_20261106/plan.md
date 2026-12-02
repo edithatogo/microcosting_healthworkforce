@@ -951,6 +951,24 @@ Nine targeted tests passed under Python 3.15.2. The scope and source records
 reuse the current installed source coverage handoff.
 [Appointment evidence](../../reviews/workforce-costing-scope-20261130.md#clinical-research-and-dental-teaching-appointments--2-december-2026)
 
+### Clinical education and hospital research sources — 2 December 2026
+
+Nine newly held primary records and the existing ACT Pathology scope add ten
+conditional references. The clinical education, university research and
+hospital roles identify distinct costing cases. Some appointments require
+separate public and university terms. The ACT general medicine description
+states that its optional ANU conjoint appointment carries no university
+remuneration. The Tasmanian AHP4 vacancy retains its advertised part-time
+day work and links the existing agreement. The two dated wage columns and
+the qualification-dependent endpoint have distinct case requirements.
+
+The register contains 469 of 576 conditional references and 85 of 96
+research references. It reconciles 133 fine scopes, 145 links to 121 cells,
+131 source IDs and 123 held fingerprints. All 576 broad default prices
+remain excluded. Eleven research cells, both historical Victorian wage
+inputs and their individual applicability remain open.
+[Source review and wage comparison](../../reviews/workforce-costing-scope-20261130.md#clinical-education-and-hospital-research-sources--2-december-2026)
+
 ## Phase 5: Coverage release, documentation and terminal handoff
 
 - [~] Task: Produce a versioned coverage release and source-to-extraction handoff.
