@@ -639,6 +639,35 @@ entitlement evidence still govern admission to a costing release.
 [South Australian historical comparisons](sa-2022-workbook-source-reconciliation-20261106.md)
 · [Western Australian geographic comparison](../tracks/workforce-source-coverage_20261106/plan.md#wa-public-medical-geographic-references--1-december-2026)
 
+## National award scope links
+
+Eight held Fair Work Ombudsman editions supply 12 named classification
+references across the national-system portions of private, not-for-profit and
+on-hire employment. The portfolio reuses each jurisdiction-specific role
+across three explicit sector links. The higher-education roles also supply
+the remaining 22 research-sector links. The 96 new fine scopes and 310 links
+bring the portfolio to 284 fine scopes, 511 links, 480 linked broad cells and
+187 source records with 178 held fingerprints. All 576 screening decisions
+remain as recorded, including the 96 contracted-service exclusions.
+[National award sources](workforce-national-award-sources.json)
+· [National award scopes](workforce-national-award-fine-scopes.json)
+
+The health-professional, dental-assistant, pathology-collector and cleaner
+scopes use their own qualification and experience limits. The dental and
+pathology entries refer to the selected transition tables through December
+2026. The higher-education technical and administrative roles share the
+HEW Level 5.1 source and retain their distinct duties. Nurses, community
+pharmacists, ambulance officers, generalist health workers, resident medical
+practitioners and academic staff each retain their award's named limits.
+[On-hire clauses and source limits](../tracks/workforce-source-coverage_20261106/plan.md#conditional-national-on-hire-references--1-december-2026)
+
+Each candidate depends on the legal employer's national-system coverage,
+including in WA, and the applicable instrument, appointment and pay period.
+Agency eligibility also depends on the actual placement and any applicable
+protected-pay order. An agency's charges and a contracted-service price
+require their own evidence. Research cases still require the actual
+university, hospital or institute employer, appointment stream and duties.
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

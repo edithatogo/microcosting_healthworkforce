@@ -73,6 +73,10 @@
     "research-appointments": {
       "inventory": "conductor/reviews/workforce-research-appointments-fine-scopes.json",
       "registry": "conductor/reviews/workforce-research-appointments-sources.json"
+    },
+    "national-award-scopes": {
+      "inventory": "conductor/reviews/workforce-national-award-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-national-award-sources.json"
     }
   }
 }
