@@ -986,6 +986,24 @@ slightly from an independently projected total under finite precision.
 
 ## Phase 5: Effective-dated activity/roster dynamic costing
 
+### WA authorised senior-practitioner extension
+
+The [actual-time example](../../../docs/recall_windows.md#wa-senior-practitioner-actual-time-extension)
+states the fictional eligibility and authorisation conditions for the separate
+clause 33(2)(a)(ii) case. Clause 33(2)(e) pays the actual time. The existing
+dynamic API splits a 24-minute activity across 06:00 Perth time into two
+12-minute intervals. The time-specific rates are AUD 330 and AUD 247.50 per
+hour, for an exact total of 231/2 AUD. Each row retains the held source hash
+and its rate citation.
+
+Fifteen affected tests passed on Python 3.15.2, with one optional Dapane case
+skipped in the provider-only environment. The example rejects a changed source
+or a daytime rate outside the selected interval. An installed wheel returned
+the same total from outside the checkout against the hash-matching agreement.
+The default workplace guarantee replay matched the previous receipt byte for
+byte. Real-world eligibility, work records and other premiums require their
+own evidence.
+
 Capped daily overtime can now use an explicit payroll salary divisor when a
 separate review names the exact canonical condition-release hash and explains
 the basis. A changed release invalidates that review. The method reuses the
