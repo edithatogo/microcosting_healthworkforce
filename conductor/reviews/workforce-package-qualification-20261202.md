@@ -572,6 +572,44 @@ runtime and the archive contained the checked tests and dependency lock.
 | Explicit zero snapshot | `7262f45fb8a92664104c61aea7b37bb7944365c803feb18400263c2a618f7fc2` |
 | Installed qualification | `2f64f5d3d5f144435e931d3af69e65495a5d5dace122f15dff86dce508886513` |
 
+## ACT and NSW public salary scopes
+
+Thirteen held editions support 18 new named classification scopes across
+17 public-sector cells. The coverage handoff now records 171 fine scopes,
+183 links and 154 of 576 broad cells with a fine-scope link. Seventy-eight of
+96 public cells have a fine-scope link. There are 164 source records and 155
+distinct document fingerprints. All 576 broad decisions still exclude default
+pricing. The ACT and NSW inventories list the classifications and source IDs
+with their recorded editions and SHA-256 digests.
+[ACT inventory](workforce-act-role-fine-scopes.json) · [ACT source records](workforce-act-role-sources.json)
+· [NSW inventory](workforce-nsw-public-fine-scopes.json) · [NSW source records](workforce-nsw-public-sources.json)
+
+The eight ACT rows previously checked at the June and December 2025 amounts
+now have declared scopes. Health Professional points 1.1 and 2.1 use the same
+held agreement and its new-classification columns. Their respective annual
+amounts are AUD 79,070 and 89,134 in June, and AUD 80,861 and 91,026 in December.
+The registrar scope retains the November determination and retrospective
+variation. The ambulance scope carries the 44-hour pattern and its separate
+base, penalties and overtime.
+[ACT table and date review](act-public-sector-source-batch-20261106.md#selected-salary-table-candidates--30-november-2026)
+· [Health Professional Annex A, PDF page 179](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0006/2510448/ACTPS-Health-Professional-Enterprise-Agreement-2023-2026.pdf#page=179)
+
+The eight NSW cells use the interim Staff Specialist 1 table, the 2026
+Registered Nurse / Midwife, Occupational Therapist and Pharmacist columns,
+and the Aboriginal Health Worker, Hospital Scientist, Technical Assistant
+and Administration Officer tables. The Aboriginal Health Worker link carries
+the classification award and the separate salary award. The hospital scientist
+link uses the ordinary Scientific Officer stream. The two HSU attachment rows
+are under separate award headings. The staff-specialist and clinical-academic
+source records identify different tables in the same held bulletin.
+[Interim Staff Specialist table](https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/IB2026_006.pdf#page=2)
+· [Hospital Scientist salary table](https://www.health.nsw.gov.au/careers/conditions/Awards/health-professionals-salaries.pdf#page=12)
+· [HSU salary attachment](https://www.health.nsw.gov.au/careers/conditions/Documents/health-services-union-attachments/hsu-pay-rates-2026.pdf)
+
+The cited pay points identify reviewed rows. Each scope still requires the
+actual appointment, employment basis, applicable pay period and subsequent
+variation chain before admission to an accepted costing release.
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

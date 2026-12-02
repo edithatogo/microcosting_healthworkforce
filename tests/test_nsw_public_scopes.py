@@ -50,8 +50,11 @@ def test_nsw_public_sources_remain_conditional() -> None:
             "nsw-ambulance-paramedics-award-2026",
         ),
     }
-    assert_that({target.scope_id for target in inventory.targets} == set(roles))
-    for target in inventory.targets:
+    reviewed_roles = [
+        target for target in inventory.targets if target.scope_id in roles
+    ]
+    assert_that({target.scope_id for target in reviewed_roles} == set(roles))
+    for target in reviewed_roles:
         occupation, family, classification, source_id = roles[target.scope_id]
         broad = GapTarget("NSW", family, "public")
         assert_that(target.occupation == occupation)

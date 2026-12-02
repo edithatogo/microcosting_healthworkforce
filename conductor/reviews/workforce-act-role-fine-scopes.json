@@ -57,6 +57,129 @@
         "act-chs-research-pharmacist-p71082",
         "act-gazette-clinical-trials-pharmacist-02q3c"
       ]
+    },
+    {
+      "scope_id": "act-public-medical-registrar1",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "ACT public-sector employer covered by the instrument",
+      "occupation": "Medical Registrar",
+      "classification": "Registrar 1",
+      "instrument_family": "ACT Public Sector Medical Practitioners Determination 2023-2026",
+      "source_ids": [
+        "act-medical-practitioners-determination-2023-2026"
+      ]
+    },
+    {
+      "scope_id": "act-public-registered-nurse-level1",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "ACT public-sector employer covered by the instrument",
+      "occupation": "Registered Nurse",
+      "classification": "Registered Nurse Level 1",
+      "instrument_family": "ACT Public Sector Nursing and Midwifery Enterprise Agreement 2023-2026",
+      "source_ids": [
+        "act-nursing-and-midwifery-2023-2026"
+      ]
+    },
+    {
+      "scope_id": "act-public-health-professional-level1",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "ACT public-sector employer covered by the instrument",
+      "occupation": "Health Professional in an allied-health role",
+      "classification": "Health Professional Level 1",
+      "pay_point": "1.1",
+      "instrument_family": "ACT Public Sector Health Professional Enterprise Agreement 2023-2026",
+      "source_ids": [
+        "act-health-professional-2023-2026"
+      ]
+    },
+    {
+      "scope_id": "act-public-health-professional-level2",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "ACT public-sector employer covered by the instrument",
+      "occupation": "Health Professional in an allied-health role",
+      "classification": "Health Professional Level 2",
+      "pay_point": "2.1",
+      "instrument_family": "ACT Public Sector Health Professional Enterprise Agreement 2023-2026",
+      "source_ids": [
+        "act-health-professional-2023-2026"
+      ]
+    },
+    {
+      "scope_id": "act-public-dental-assistant-level1",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "ACT public-sector employer covered by the instrument",
+      "occupation": "Dental Assistant",
+      "classification": "Dental Assistant Level 1",
+      "instrument_family": "ACT Public Sector Support Services Enterprise Agreement 2023-2026",
+      "source_ids": [
+        "act-support-services-2023-2026"
+      ]
+    },
+    {
+      "scope_id": "act-public-ambulance-paramedic1-44hour",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "ACT Ambulance Service",
+      "occupation": "Ambulance Paramedic",
+      "classification": "Ambulance Paramedic 1",
+      "work_pattern": "44-hour shift pattern",
+      "instrument_family": "ACT Public Sector ACT Ambulance Service Enterprise Agreement 2023-2026",
+      "source_ids": [
+        "act-ambulance-service-2023-2026"
+      ]
+    },
+    {
+      "scope_id": "act-public-allied-health-assistant-level1",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "ACT public-sector employer covered by the instrument",
+      "occupation": "Allied Health Assistant",
+      "classification": "Allied Health Assistant Level 1",
+      "instrument_family": "ACT Public Sector Support Services Enterprise Agreement 2023-2026",
+      "source_ids": [
+        "act-support-services-2023-2026"
+      ]
+    },
+    {
+      "scope_id": "act-public-administrative-services-officer-class3",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "ACT public-sector employer covered by the instrument",
+      "occupation": "Administrative Services Officer",
+      "classification": "Administrative Services Officer Class 3",
+      "instrument_family": "ACT Public Sector Administrative and Related Classifications Enterprise Agreement 2023-2026",
+      "source_ids": [
+        "act-administrative-classifications-2023-2026"
+      ]
+    },
+    {
+      "scope_id": "act-public-health-service-officer-level2",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "ACT public-sector employer covered by the instrument",
+      "occupation": "Health Service Officer",
+      "classification": "Health Service Officer Level 2",
+      "instrument_family": "ACT Public Sector Support Services Enterprise Agreement 2023-2026",
+      "source_ids": [
+        "act-support-services-2023-2026"
+      ]
+    },
+    {
+      "scope_id": "act-public-research-officer-grade1",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "ACT public-sector employer covered by the instrument",
+      "occupation": "Research Officer",
+      "classification": "Research Officer Grade 1",
+      "instrument_family": "ACT Public Sector Administrative and Related Classifications Enterprise Agreement 2023-2026",
+      "source_ids": [
+        "act-administrative-classifications-2023-2026"
+      ]
     }
   ],
   "links": [
@@ -98,6 +221,86 @@
         "jurisdiction": "ACT",
         "profession_family": "health_science_pathology",
         "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "act-public-medical-registrar1",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "act-public-registered-nurse-level1",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "nursing_midwifery",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "act-public-health-professional-level1",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "allied_health",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "act-public-health-professional-level2",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "allied_health",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "act-public-dental-assistant-level1",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "dental",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "act-public-ambulance-paramedic1-44hour",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "act-public-allied-health-assistant-level1",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "act-public-administrative-services-officer-class3",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "administrative_managerial",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "act-public-health-service-officer-level2",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "operational_support",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "act-public-research-officer-grade1",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "research_academic",
+        "sector": "public"
       }
     }
   ]

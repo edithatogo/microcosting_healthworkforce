@@ -37,6 +37,111 @@
       "source_ids": [
         "nsw-ambulance-paramedics-award-2026"
       ]
+    },
+    {
+      "scope_id": "nsw-public-staff-specialist1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Staff Specialist",
+      "classification": "Staff Specialist",
+      "pay_point": "1",
+      "instrument_family": "Staff Specialists (State) Award",
+      "source_ids": [
+        "nsw-ib2026-006-staff-specialist-rates"
+      ]
+    },
+    {
+      "scope_id": "nsw-public-registered-nurse-midwife-year1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Registered Nurse or Registered Midwife",
+      "classification": "Registered Nurse / Midwife",
+      "pay_point": "1st Year",
+      "instrument_family": "Public Health System Nurses' and Midwives' (State) Award 2025",
+      "source_ids": [
+        "nsw-public-nurses-midwives-award-2025"
+      ]
+    },
+    {
+      "scope_id": "nsw-public-occupational-therapist-level1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Occupational Therapist",
+      "classification": "Level 1",
+      "pay_point": "Year 1",
+      "instrument_family": "NSW Health Service Health Professionals (State) Award 2025",
+      "source_ids": [
+        "nsw-health-professional-award-2025"
+      ]
+    },
+    {
+      "scope_id": "nsw-public-pharmacist-grade1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Pharmacist",
+      "classification": "Grade 1",
+      "pay_point": "1st Year",
+      "instrument_family": "Health Employees' Pharmacists (State) Award 2025",
+      "source_ids": [
+        "nsw-health-pharmacists-award-2025"
+      ]
+    },
+    {
+      "scope_id": "nsw-public-aboriginal-health-worker-year1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Aboriginal Health Worker",
+      "classification": "Aboriginal Health Worker",
+      "pay_point": "1st Year",
+      "instrument_family": "Aboriginal Health Workers' (State) Award 2025 and Health Professional Salaries (State) Award 2025",
+      "source_ids": [
+        "nsw-health-professional-salaries-award-2025",
+        "nsw-health-aboriginal-health-workers-award-2025"
+      ]
+    },
+    {
+      "scope_id": "nsw-public-hospital-scientist-scientific-officer-year1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Hospital Scientist",
+      "classification": "Hospital Scientist (Scientific Officer)",
+      "pay_point": "1st Year",
+      "instrument_family": "Health Professional Salaries (State) Award 2025",
+      "source_ids": [
+        "nsw-health-professional-salaries-award-2025"
+      ]
+    },
+    {
+      "scope_id": "nsw-public-technical-assistant-grade1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Technical Assistant",
+      "classification": "Technical Assistant Grade 1",
+      "pay_point": "1st Year",
+      "instrument_family": "Health Employees (State) Award",
+      "source_ids": [
+        "nsw-hsu-pay-attachment-2026"
+      ]
+    },
+    {
+      "scope_id": "nsw-public-administration-officer-level1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Administration Officer",
+      "classification": "Level 1",
+      "pay_point": "1st Year",
+      "instrument_family": "Health Employees Administrative Staff (State) Award",
+      "source_ids": [
+        "nsw-hsu-pay-attachment-2026"
+      ]
     }
   ],
   "links": [
@@ -61,6 +166,70 @@
       "broad": {
         "jurisdiction": "NSW",
         "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-public-staff-specialist1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-public-registered-nurse-midwife-year1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "nursing_midwifery",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-public-occupational-therapist-level1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "allied_health",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-public-pharmacist-grade1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-public-aboriginal-health-worker-year1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-public-hospital-scientist-scientific-officer-year1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-public-technical-assistant-grade1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-public-administration-officer-level1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "administrative_managerial",
         "sector": "public"
       }
     }
