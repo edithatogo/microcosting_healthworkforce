@@ -124,6 +124,31 @@ def test_selected_components_and_activity_splitting_preserve_exact_cost() -> Non
     expected = Fraction(156)
     assert_that(original.total == split.total == expected)
 
+    cutoff = start + timedelta(minutes=20)
+    first = whole.model_copy(update={"ends_at": cutoff})
+    remaining = whole.model_copy(
+        update={"activity_id": "remaining", "starts_at": cutoff},
+    )
+    resumed_session = session(start, Decimal(8)).model_copy(
+        update={"history_through": cutoff, "prior_hours": Fraction(25, 3)},
+    )
+    early = cost_session_overtime(
+        release(),
+        session(start, Decimal(8)),
+        selected,
+        (first,),
+        "UTC",
+    )
+    resumed = cost_session_overtime(
+        release(),
+        resumed_session,
+        selected,
+        (remaining,),
+        "UTC",
+    )
+    assert_that(early.total + resumed.total == expected)
+    assert_that(resumed.cumulative_hours == original.cumulative_hours)
+
 
 def test_missing_history_scope_or_price_components_fail() -> None:
     """A supplied session cannot hide incomplete history or different workers."""

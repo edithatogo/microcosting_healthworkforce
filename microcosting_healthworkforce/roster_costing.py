@@ -17,6 +17,7 @@ from microcosting_healthworkforce.conditions import (
     exact_hourly_components,
 )
 from microcosting_healthworkforce.costing import Activity
+lazy from microcosting_healthworkforce.unit_quotes import NonnegativeQuantity
 
 
 class PayPeriod(BaseModel):
@@ -25,7 +26,7 @@ class PayPeriod(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     starts_at: datetime
     ends_at: datetime
-    prior_hours: Decimal = Field(ge=0, allow_inf_nan=False)
+    prior_hours: NonnegativeQuantity
     history_through: datetime
     history_complete: bool
 
@@ -119,7 +120,7 @@ class RosterCostResult(BaseModel):
     total: Decimal
     ordinary_hours: Decimal
     overtime_hours: Decimal
-    prior_hours: Decimal
+    prior_hours: NonnegativeQuantity
     exact_total_numerator: int
     exact_total_denominator: int = Field(gt=0)
     exact_premium_numerator: int
@@ -245,7 +246,7 @@ def cost_overtime_period(
     boundaries are inferred.
     """
     release = ConditionRelease.model_validate(release.model_dump())
-    period = PayPeriod.model_validate(period.model_dump())
+    period = PayPeriod.model_validate(dict(period))
     rules = review_overtime_rules(rule)
     zone = ZoneInfo(local_timezone)
     ordered = sorted(

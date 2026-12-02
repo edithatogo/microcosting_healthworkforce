@@ -78,7 +78,9 @@ def cost_assignment_overtime(
     through each assignment change. Rates and rule sources are checked separately
     for every state and local date; no eligibility or other premium is inferred.
     """
-    request = AssignmentOvertimeRequest.model_validate(request.model_dump())
+    request = AssignmentOvertimeRequest.model_validate(
+        request.model_dump(exclude={"period"}) | {"period": dict(request.period)},
+    )
     rules = review_overtime_rules(request.rules)
     assignment = cost_assignment_activities(timeline, request.activities)
     ordered = list(assignment.activities)
@@ -176,7 +178,9 @@ def cost_assignment_tiered_overtime(
     request: AssignmentTieredOvertimeRequest,
 ) -> AssignmentTieredOvertimeCost:
     """Compose existing reviewed single-threshold costs without duplicating base."""
-    request = AssignmentTieredOvertimeRequest.model_validate(request.model_dump())
+    request = AssignmentTieredOvertimeRequest.model_validate(
+        request.model_dump(exclude={"period"}) | {"period": dict(request.period)},
+    )
     assignment: AssignmentCost | None = None
     tiers: list[AssignmentTierPremium] = []
     for tier, incremental, rule in incremental_tier_rules(request.rule):

@@ -77,10 +77,12 @@ def test_signed_adjustment_and_prior_history() -> None:
         rule("20"),
         activity(1),
         "UTC",
-        DailyHistory(prior_hours=Decimal(3), complete=True),
+        DailyHistory(prior_hours=Fraction(8, 3), complete=True),
     )
-    assert_that(result.adjustments[0].adjustment == Fraction(-10))
-    assert_that(result.total == Fraction(40))
+    assert_that(result.prior_overtime_hours == Fraction(8, 3))
+    expected_hours = [Fraction(1, 3), Fraction(2, 3)]
+    assert_that([row.hours for row in result.adjustments] == expected_hours)
+    assert_that(result.total == Fraction(110, 3))
     uncapped = cost_capped_daily_overtime(
         release(),
         rule("100"),

@@ -79,9 +79,10 @@ fields.
 
 - `period` supplies `starts_at`, `ends_at`, `history_through`, `prior_hours`
   and `history_complete`. Use timezone-aware instants and end the prior
-  history exactly at the first supplied activity. Prior eligible-work hours
-  cannot exceed elapsed time from the period start. Credited or guaranteed
-  hours require a separately qualified method.
+  history exactly at the first supplied activity. Use a decimal or an exact
+  fraction such as `"1/3"` for twenty minutes of prior eligible work. Prior
+  hours cannot exceed elapsed time from the period start. Credited or
+  guaranteed hours require a separately qualified method.
 - `rule` supplies the reviewed threshold, salary multiplier, source ID and
   SHA-256, citation and effective interval. Use the applicable rule for
   the worker and period. Supply one object or an array of successive rules

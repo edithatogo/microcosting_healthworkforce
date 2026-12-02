@@ -116,6 +116,8 @@ dated overtime rules and the actual activities. It must affirm that the eligible
 work history continues across the declared assignment changes and give a
 nonblank basis for that assertion. Each rule's source, hash, employer,
 classification and local date are checked in every applicable assignment.
+Use an exact fraction for `period.prior_hours` when resuming after partial
+hours. The history boundary is the start of the next supplied activity.
 
 For example, with nine prior eligible hours and a ten-hour threshold, a
 fictional one-hour assignment at $50 followed by one hour at $60 and a 1.5

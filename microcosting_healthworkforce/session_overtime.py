@@ -154,7 +154,7 @@ def cost_session_overtime(
     guarantee time and payroll payment timing are not inferred.
     """
     release = CostRelease.model_validate(release.model_dump())
-    session = WorkSession.model_validate(session.model_dump())
+    session = WorkSession.model_validate(dict(session))
     rule = SessionOvertimeRule.model_validate(rule.model_dump())
     timezone = ZoneInfo(local_timezone)
     base = cost_dynamic(release, _work(session, activities))
