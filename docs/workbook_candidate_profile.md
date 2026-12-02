@@ -235,9 +235,11 @@ contain 955 row associations and retain 6,555 populated output cells, including
 their unresolved disposition. Changed source fingerprints, invalid identities,
 incompatible links and unclassified sections fail instead of being inferred.
 
-This accounts for structural sections and original cells. The remaining unit,
-formula meaning, source applicability and scientific review tasks are separate;
-the crosswalk does not calculate formulas or certify historical results.
+The semantic verification traces the declared units and formula roles to
+the pinned workbook. It retains both unresolved cells with their evidence
+requirements. Condition admission and scientific PSA qualification use their
+own checks.
+[Workbook semantic verification](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#workbook-semantic-verification--2-december-2026)
 
 ## Compare historical enrolment literals
 
