@@ -197,3 +197,67 @@ def test_act_medical_wages_and_leave_have_separate_source_editions() -> None:
     assert_that(salaries["Medical Student Emergency Worker"] == "72326")
     assert_that(salaries["Registrar 1"] == "125473")
     assert_that(salaries["Senior Specialist"] == "274696")
+
+
+def test_act_registered_wages_preserve_scope_and_pay_period_trigger() -> None:
+    """Keep successor pay points and roster-specific bases in one candidate batch."""
+    reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
+    sources = SourceRegistry.model_validate_json(
+        (reviews / "workforce-act-role-sources.json").read_bytes(),
+    )
+    wages = PublishedWageCandidates.model_validate_json(
+        (reviews / "workforce-act-registered-wage-source-rates.json").read_bytes(),
+    )
+    wages.check_sources(sources)
+    expected_by_agreement = {
+        "health-professional": 78,
+        "support-services": 28,
+        "administrative-classifications": 60,
+        "ambulance-service": 16,
+        "technical-professional": 20,
+    }
+    assert_that(
+        Counter(row.source_id for row in wages.records)
+        == {
+            f"act-{name}-2023-2026": count
+            for name, count in expected_by_agreement.items()
+        },
+    )
+    schedules = {
+        date(2023, 12, 1): ("2023-12-07", 12),
+        date(2024, 6, 1): ("2024-06-06", 28),
+        date(2024, 12, 1): ("2024-12-05", 54),
+        date(2025, 6, 1): ("2025-06-05", 54),
+        date(2025, 12, 1): ("2025-12-04", 54),
+    }
+    assert_that(
+        Counter(row.trigger_on for row in wages.records)
+        == {trigger: count for trigger, (_, count) in schedules.items()},
+    )
+    assert_that(
+        all(
+            row.date_basis == "first_full_pay_period"
+            and row.amounts_aud.keys() == {"year"}
+            and f"Column printed from {schedules[row.trigger_on][0]}" in row.citation
+            for row in wages.records
+        ),
+    )
+    salaries = {
+        (row.classification, row.trigger_on): row.amounts_aud["year"]
+        for row in wages.records
+    }
+    assert_that(len(salaries) == len(wages.records))
+    december_2025 = date(2025, 12, 1)
+    expected = {
+        ("Health Professional Level 2, point 2.2", date(2024, 12, 1)): "92535",
+        ("Pharmacist Level 2/3, point 3.5 (personal upgrade)", december_2025): "135130",
+        (
+            "Health Service Officer Level 2, TCH-only retention point",
+            date(2024, 6, 1),
+        ): "59496",
+        (
+            "Ambulance Paramedic 1, 44-hour shift pattern, salary row 1",
+            december_2025,
+        ): "91571",
+    }
+    assert_that({key: salaries[key] for key in expected} == expected)

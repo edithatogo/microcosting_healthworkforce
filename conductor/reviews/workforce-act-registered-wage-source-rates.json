@@ -1,0 +1,2430 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "records": [
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-1-2024-12-01",
+      "classification": "Health Professional Level 1, point 1.1",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.1. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78287"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-1-2025-06-01",
+      "classification": "Health Professional Level 1, point 1.1",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.1. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "79070"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-1-2025-12-01",
+      "classification": "Health Professional Level 1, point 1.1",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.1. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "80861"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-2-2024-12-01",
+      "classification": "Health Professional Level 1, point 1.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.2. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "82996"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-2-2025-06-01",
+      "classification": "Health Professional Level 1, point 1.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.2. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "83826"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-2-2025-12-01",
+      "classification": "Health Professional Level 1, point 1.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.2. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "85664"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-3-2024-12-01",
+      "classification": "Health Professional Level 1, point 1.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.3. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "88252"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-3-2025-06-01",
+      "classification": "Health Professional Level 1, point 1.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.3. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "89134"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-3-2025-12-01",
+      "classification": "Health Professional Level 1, point 1.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.3. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "91026"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-4-2024-12-01",
+      "classification": "Health Professional Level 1, point 1.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.4. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "92548"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-4-2025-06-01",
+      "classification": "Health Professional Level 1, point 1.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.4. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "93473"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-4-2025-12-01",
+      "classification": "Health Professional Level 1, point 1.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.4. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "95408"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-5-2024-12-01",
+      "classification": "Health Professional Level 1, point 1.5",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.5. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "95022"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-5-2025-06-01",
+      "classification": "Health Professional Level 1, point 1.5",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.5. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "95973"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-1-point-1-5-2025-12-01",
+      "classification": "Health Professional Level 1, point 1.5",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 1 successor classification column, point 1.5. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "97932"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-1-2024-12-01",
+      "classification": "Health Professional Level 2, point 2.1",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.1. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "88252"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-1-2025-06-01",
+      "classification": "Health Professional Level 2, point 2.1",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.1. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "89134"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-1-2025-12-01",
+      "classification": "Health Professional Level 2, point 2.1",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.1. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "91026"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-2-2024-12-01",
+      "classification": "Health Professional Level 2, point 2.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.2. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "92535"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-2-2025-06-01",
+      "classification": "Health Professional Level 2, point 2.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.2. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "93461"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-2-2025-12-01",
+      "classification": "Health Professional Level 2, point 2.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.2. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "95395"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-3-2024-12-01",
+      "classification": "Health Professional Level 2, point 2.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.3. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "96861"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-3-2025-06-01",
+      "classification": "Health Professional Level 2, point 2.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.3. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "97830"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-3-2025-12-01",
+      "classification": "Health Professional Level 2, point 2.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.3. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "99808"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-4-2024-12-01",
+      "classification": "Health Professional Level 2, point 2.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.4. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "101188"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-4-2025-06-01",
+      "classification": "Health Professional Level 2, point 2.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.4. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "102200"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-4-2025-12-01",
+      "classification": "Health Professional Level 2, point 2.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.4. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "104222"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-5-2024-12-01",
+      "classification": "Health Professional Level 2, point 2.5",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.5. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "105569"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-5-2025-06-01",
+      "classification": "Health Professional Level 2, point 2.5",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.5. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "106625"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-2-point-2-5-2025-12-01",
+      "classification": "Health Professional Level 2, point 2.5",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 179, Health Professional Level 2 successor classification column, point 2.5. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "108691"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-1-2024-12-01",
+      "classification": "Health Professional Level 3, point 3.1",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.1. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "108459"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-1-2025-06-01",
+      "classification": "Health Professional Level 3, point 3.1",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.1. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "109543"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-1-2025-12-01",
+      "classification": "Health Professional Level 3, point 3.1",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.1. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "111639"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-2-2024-12-01",
+      "classification": "Health Professional Level 3, point 3.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.2. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "110929"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-2-2025-06-01",
+      "classification": "Health Professional Level 3, point 3.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.2. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "112038"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-2-2025-12-01",
+      "classification": "Health Professional Level 3, point 3.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.2. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "114159"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-3-2024-12-01",
+      "classification": "Health Professional Level 3, point 3.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.3. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "114009"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-3-2025-06-01",
+      "classification": "Health Professional Level 3, point 3.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.3. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "115150"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-3-2025-12-01",
+      "classification": "Health Professional Level 3, point 3.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.3. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "117301"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-4-2024-12-01",
+      "classification": "Health Professional Level 3, point 3.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.4. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "116711"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-4-2025-06-01",
+      "classification": "Health Professional Level 3, point 3.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.4. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "117878"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-4-2025-12-01",
+      "classification": "Health Professional Level 3, point 3.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.4. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "120057"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-5-personal-upgrade-2024-12-01",
+      "classification": "Health Professional Level 3, point 3.5 (personal upgrade)",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.5 (personal upgrade). Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "122546"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-5-personal-upgrade-2025-06-01",
+      "classification": "Health Professional Level 3, point 3.5 (personal upgrade)",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.5 (personal upgrade). Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "123772"
+      }
+    },
+    {
+      "candidate_id": "act-health-professional-level-3-point-3-5-personal-upgrade-2025-12-01",
+      "classification": "Health Professional Level 3, point 3.5 (personal upgrade)",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 180, Health Professional Level 3 successor classification column, point 3.5 (personal upgrade). Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "126060"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-1-2024-12-01",
+      "classification": "Pharmacist Level 2/3, point 2.1",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.1. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "96398"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-1-2025-06-01",
+      "classification": "Pharmacist Level 2/3, point 2.1",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.1. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "97362"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-1-2025-12-01",
+      "classification": "Pharmacist Level 2/3, point 2.1",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.1. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "99336"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-2-2024-12-01",
+      "classification": "Pharmacist Level 2/3, point 2.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.2. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "98987"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-2-2025-06-01",
+      "classification": "Pharmacist Level 2/3, point 2.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.2. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "99977"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-2-2025-12-01",
+      "classification": "Pharmacist Level 2/3, point 2.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.2. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "101976"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-3-2024-12-01",
+      "classification": "Pharmacist Level 2/3, point 2.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.3. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "101690"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-3-2025-06-01",
+      "classification": "Pharmacist Level 2/3, point 2.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.3. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "102707"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-3-2025-12-01",
+      "classification": "Pharmacist Level 2/3, point 2.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.3. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "104734"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-4-2024-12-01",
+      "classification": "Pharmacist Level 2/3, point 2.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.4. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "104226"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-4-2025-06-01",
+      "classification": "Pharmacist Level 2/3, point 2.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.4. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "105268"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-4-2025-12-01",
+      "classification": "Pharmacist Level 2/3, point 2.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.4. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "107321"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-5-2024-12-01",
+      "classification": "Pharmacist Level 2/3, point 2.5",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.5. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "106939"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-5-2025-06-01",
+      "classification": "Pharmacist Level 2/3, point 2.5",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.5. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "108008"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-5-2025-12-01",
+      "classification": "Pharmacist Level 2/3, point 2.5",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.5. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "110088"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-6-2024-12-01",
+      "classification": "Pharmacist Level 2/3, point 2.6",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.6. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "110014"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-6-2025-06-01",
+      "classification": "Pharmacist Level 2/3, point 2.6",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.6. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "111114"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-2-6-2025-12-01",
+      "classification": "Pharmacist Level 2/3, point 2.6",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 2.6. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "113225"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-1-competency-point-2024-12-01",
+      "classification": "Pharmacist Level 2/3, point 3.1 (competency point)",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.1 (competency point). Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "118169"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-1-competency-point-2025-06-01",
+      "classification": "Pharmacist Level 2/3, point 3.1 (competency point)",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.1 (competency point). Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "119350"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-1-competency-point-2025-12-01",
+      "classification": "Pharmacist Level 2/3, point 3.1 (competency point)",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.1 (competency point). Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "121544"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-2-2024-12-01",
+      "classification": "Pharmacist Level 2/3, point 3.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.2. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "120812"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-2-2025-06-01",
+      "classification": "Pharmacist Level 2/3, point 3.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.2. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "122020"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-2-2025-12-01",
+      "classification": "Pharmacist Level 2/3, point 3.2",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.2. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "124240"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-3-2024-12-01",
+      "classification": "Pharmacist Level 2/3, point 3.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.3. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "124253"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-3-2025-06-01",
+      "classification": "Pharmacist Level 2/3, point 3.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.3. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "125495"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-3-2025-12-01",
+      "classification": "Pharmacist Level 2/3, point 3.3",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.3. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "127750"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-4-2024-12-01",
+      "classification": "Pharmacist Level 2/3, point 3.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.4. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "125297"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-4-2025-06-01",
+      "classification": "Pharmacist Level 2/3, point 3.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.4. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "126550"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-4-2025-12-01",
+      "classification": "Pharmacist Level 2/3, point 3.4",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.4. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "128816"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-5-personal-upgrade-2024-12-01",
+      "classification": "Pharmacist Level 2/3, point 3.5 (personal upgrade)",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.5, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.5 (personal upgrade). Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "131487"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-5-personal-upgrade-2025-06-01",
+      "classification": "Pharmacist Level 2/3, point 3.5 (personal upgrade)",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.6, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.5 (personal upgrade). Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "132802"
+      }
+    },
+    {
+      "candidate_id": "act-pharmacist-level-2-3-point-3-5-personal-upgrade-2025-12-01",
+      "classification": "Pharmacist Level 2/3, point 3.5 (personal upgrade)",
+      "source_id": "act-health-professional-2023-2026",
+      "source_sha256": "f40633d0c73c4c9e134ff8e274c8740a91e82e5976a2eafa01111f02f7b25137",
+      "citation": "Clause C2.2.7, PDF p. 50 and Annex A, PDF p. 189, Pharmacist Level 2/3 successor classification column, point 3.5 (personal upgrade). Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "135130"
+      }
+    },
+    {
+      "candidate_id": "act-allied-health-assistant-level-1-2024-06-01",
+      "classification": "Allied Health Assistant Level 1",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.4, PDF p. 51 and Annex A, PDF p. 182, Allied Health Assistant Level 1, salary row 1. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "48885"
+      }
+    },
+    {
+      "candidate_id": "act-allied-health-assistant-level-1-2024-12-01",
+      "classification": "Allied Health Assistant Level 1",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.5, PDF p. 51 and Annex A, PDF p. 182, Allied Health Assistant Level 1, salary row 1. Column printed from 2024-12-05. Published full-time salary floor.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "62860"
+      }
+    },
+    {
+      "candidate_id": "act-allied-health-assistant-level-1-2025-06-01",
+      "classification": "Allied Health Assistant Level 1",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.6, PDF p. 51 and Annex A, PDF p. 182, Allied Health Assistant Level 1, salary row 1. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "63489"
+      }
+    },
+    {
+      "candidate_id": "act-allied-health-assistant-level-1-2025-12-01",
+      "classification": "Allied Health Assistant Level 1",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.7, PDF p. 51 and Annex A, PDF p. 182, Allied Health Assistant Level 1, salary row 1. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "65124"
+      }
+    },
+    {
+      "candidate_id": "act-dental-assistant-level-1-2024-06-01",
+      "classification": "Dental Assistant Level 1",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.4, PDF p. 51 and Annex A, PDF p. 185, Dental Assistant Level 1, salary row 1. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "55722"
+      }
+    },
+    {
+      "candidate_id": "act-dental-assistant-level-1-2024-12-01",
+      "classification": "Dental Assistant Level 1",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.5, PDF p. 51 and Annex A, PDF p. 185, Dental Assistant Level 1, salary row 1. Column printed from 2024-12-05. Published full-time salary floor.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "62860"
+      }
+    },
+    {
+      "candidate_id": "act-dental-assistant-level-1-2025-06-01",
+      "classification": "Dental Assistant Level 1",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.6, PDF p. 51 and Annex A, PDF p. 185, Dental Assistant Level 1, salary row 1. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "63489"
+      }
+    },
+    {
+      "candidate_id": "act-dental-assistant-level-1-2025-12-01",
+      "classification": "Dental Assistant Level 1",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.7, PDF p. 51 and Annex A, PDF p. 185, Dental Assistant Level 1, salary row 1. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "65124"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-1-2024-06-01",
+      "classification": "Health Service Officer Level 2, salary row 1",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.4, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 1. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "56697"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-1-2024-12-01",
+      "classification": "Health Service Officer Level 2, salary row 1",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.5, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 1. Column printed from 2024-12-05. Published full-time salary floor.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "62860"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-1-2025-06-01",
+      "classification": "Health Service Officer Level 2, salary row 1",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.6, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 1. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "63489"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-1-2025-12-01",
+      "classification": "Health Service Officer Level 2, salary row 1",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.7, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 1. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "65124"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-2-2024-06-01",
+      "classification": "Health Service Officer Level 2, salary row 2",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.4, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 2. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "57277"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-2-2024-12-01",
+      "classification": "Health Service Officer Level 2, salary row 2",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.5, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 2. Column printed from 2024-12-05. Published full-time salary floor.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "62860"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-2-2025-06-01",
+      "classification": "Health Service Officer Level 2, salary row 2",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.6, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 2. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "63489"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-2-2025-12-01",
+      "classification": "Health Service Officer Level 2, salary row 2",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.7, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 2. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "65124"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-3-2024-06-01",
+      "classification": "Health Service Officer Level 2, salary row 3",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.4, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 3. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "57889"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-3-2024-12-01",
+      "classification": "Health Service Officer Level 2, salary row 3",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.5, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 3. Column printed from 2024-12-05. Published full-time salary floor.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "62860"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-3-2025-06-01",
+      "classification": "Health Service Officer Level 2, salary row 3",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.6, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 3. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "63489"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-3-2025-12-01",
+      "classification": "Health Service Officer Level 2, salary row 3",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.7, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 3. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "65124"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-4-2024-06-01",
+      "classification": "Health Service Officer Level 2, salary row 4",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.4, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 4. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "58507"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-4-2024-12-01",
+      "classification": "Health Service Officer Level 2, salary row 4",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.5, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 4. Column printed from 2024-12-05. Published full-time salary floor.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "62860"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-4-2025-06-01",
+      "classification": "Health Service Officer Level 2, salary row 4",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.6, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 4. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "63489"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-salary-row-4-2025-12-01",
+      "classification": "Health Service Officer Level 2, salary row 4",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.7, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, salary row 4. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "65124"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-tch-only-retention-point-2024-06-01",
+      "classification": "Health Service Officer Level 2, TCH-only retention point",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.4, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, TCH-only retention point. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "59496"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-tch-only-retention-point-2024-12-01",
+      "classification": "Health Service Officer Level 2, TCH-only retention point",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.5, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, TCH-only retention point. Column printed from 2024-12-05. Published full-time salary floor.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "62860"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-tch-only-retention-point-2025-06-01",
+      "classification": "Health Service Officer Level 2, TCH-only retention point",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.6, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, TCH-only retention point. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "63489"
+      }
+    },
+    {
+      "candidate_id": "act-health-service-officer-level-2-tch-only-retention-point-2025-12-01",
+      "classification": "Health Service Officer Level 2, TCH-only retention point",
+      "source_id": "act-support-services-2023-2026",
+      "source_sha256": "b2d07e4ee2268db31353d82448f96953dc1d36940cec33dffe79cae502bbea6a",
+      "citation": "Clause C2.2.7, PDF p. 51 and Annex A, PDF p. 186, Health Service Officer Level 2, TCH-only retention point. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "65124"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-1-2023-12-01",
+      "classification": "Administrative Services Officer Class 3, salary row 1",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.3, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 1. Column printed from 2023-12-07.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "72889"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-1-2024-06-01",
+      "classification": "Administrative Services Officer Class 3, salary row 1",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 1. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "73983"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-1-2024-12-01",
+      "classification": "Administrative Services Officer Class 3, salary row 1",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 1. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "76223"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-1-2025-06-01",
+      "classification": "Administrative Services Officer Class 3, salary row 1",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 1. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "76985"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-1-2025-12-01",
+      "classification": "Administrative Services Officer Class 3, salary row 1",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 1. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78755"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-2-2023-12-01",
+      "classification": "Administrative Services Officer Class 3, salary row 2",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.3, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 2. Column printed from 2023-12-07.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "74625"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-2-2024-06-01",
+      "classification": "Administrative Services Officer Class 3, salary row 2",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 2. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "75744"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-2-2024-12-01",
+      "classification": "Administrative Services Officer Class 3, salary row 2",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 2. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78001"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-2-2025-06-01",
+      "classification": "Administrative Services Officer Class 3, salary row 2",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 2. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78781"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-2-2025-12-01",
+      "classification": "Administrative Services Officer Class 3, salary row 2",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 2. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "80569"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-3-2023-12-01",
+      "classification": "Administrative Services Officer Class 3, salary row 3",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.3, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 3. Column printed from 2023-12-07.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "76354"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-3-2024-06-01",
+      "classification": "Administrative Services Officer Class 3, salary row 3",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 3. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "77499"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-3-2024-12-01",
+      "classification": "Administrative Services Officer Class 3, salary row 3",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 3. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "79774"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-3-2025-06-01",
+      "classification": "Administrative Services Officer Class 3, salary row 3",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 3. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "80572"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-3-2025-12-01",
+      "classification": "Administrative Services Officer Class 3, salary row 3",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 3. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "82377"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-4-2023-12-01",
+      "classification": "Administrative Services Officer Class 3, salary row 4",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.3, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 4. Column printed from 2023-12-07.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78177"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-4-2024-06-01",
+      "classification": "Administrative Services Officer Class 3, salary row 4",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 4. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "79349"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-4-2024-12-01",
+      "classification": "Administrative Services Officer Class 3, salary row 4",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 4. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "81643"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-4-2025-06-01",
+      "classification": "Administrative Services Officer Class 3, salary row 4",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 4. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "82459"
+      }
+    },
+    {
+      "candidate_id": "act-administrative-services-officer-class-3-salary-row-4-2025-12-01",
+      "classification": "Administrative Services Officer Class 3, salary row 4",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 193, Administrative Services Officer Class 3, salary row 4. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "84284"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-1-2023-12-01",
+      "classification": "Research Officer Grade 1, salary row 1",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.3, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 1. Column printed from 2023-12-07.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "66356"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-1-2024-06-01",
+      "classification": "Research Officer Grade 1, salary row 1",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 1. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "67351"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-1-2024-12-01",
+      "classification": "Research Officer Grade 1, salary row 1",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 1. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "69525"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-1-2025-06-01",
+      "classification": "Research Officer Grade 1, salary row 1",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 1. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "70220"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-1-2025-12-01",
+      "classification": "Research Officer Grade 1, salary row 1",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 1. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "71922"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-2-2023-12-01",
+      "classification": "Research Officer Grade 1, salary row 2",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.3, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 2. Column printed from 2023-12-07.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "67936"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-2-2024-06-01",
+      "classification": "Research Officer Grade 1, salary row 2",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 2. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "68955"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-2-2024-12-01",
+      "classification": "Research Officer Grade 1, salary row 2",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 2. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "71145"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-2-2025-06-01",
+      "classification": "Research Officer Grade 1, salary row 2",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 2. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "71856"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-2-2025-12-01",
+      "classification": "Research Officer Grade 1, salary row 2",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 2. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "73575"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-3-2023-12-01",
+      "classification": "Research Officer Grade 1, salary row 3",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.3, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 3. Column printed from 2023-12-07.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "69538"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-3-2024-06-01",
+      "classification": "Research Officer Grade 1, salary row 3",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 3. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "70581"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-3-2024-12-01",
+      "classification": "Research Officer Grade 1, salary row 3",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 3. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "72787"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-3-2025-06-01",
+      "classification": "Research Officer Grade 1, salary row 3",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 3. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "73515"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-3-2025-12-01",
+      "classification": "Research Officer Grade 1, salary row 3",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 3. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "75250"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-4-2023-12-01",
+      "classification": "Research Officer Grade 1, salary row 4",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.3, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 4. Column printed from 2023-12-07.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "71126"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-4-2024-06-01",
+      "classification": "Research Officer Grade 1, salary row 4",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 4. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "72193"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-4-2024-12-01",
+      "classification": "Research Officer Grade 1, salary row 4",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 4. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "74415"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-4-2025-06-01",
+      "classification": "Research Officer Grade 1, salary row 4",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 4. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "75159"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-4-2025-12-01",
+      "classification": "Research Officer Grade 1, salary row 4",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 4. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "76910"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-5-2023-12-01",
+      "classification": "Research Officer Grade 1, salary row 5",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.3, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 5. Column printed from 2023-12-07.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "72889"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-5-2024-06-01",
+      "classification": "Research Officer Grade 1, salary row 5",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 5. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "73983"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-5-2024-12-01",
+      "classification": "Research Officer Grade 1, salary row 5",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 5. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "76223"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-5-2025-06-01",
+      "classification": "Research Officer Grade 1, salary row 5",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 5. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "76985"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-5-2025-12-01",
+      "classification": "Research Officer Grade 1, salary row 5",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 5. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78755"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-6-2023-12-01",
+      "classification": "Research Officer Grade 1, salary row 6",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.3, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 6. Column printed from 2023-12-07.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "74625"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-6-2024-06-01",
+      "classification": "Research Officer Grade 1, salary row 6",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 6. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "75744"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-6-2024-12-01",
+      "classification": "Research Officer Grade 1, salary row 6",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 6. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78001"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-6-2025-06-01",
+      "classification": "Research Officer Grade 1, salary row 6",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 6. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78781"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-6-2025-12-01",
+      "classification": "Research Officer Grade 1, salary row 6",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 6. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "80569"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-7-2023-12-01",
+      "classification": "Research Officer Grade 1, salary row 7",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.3, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 7. Column printed from 2023-12-07.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "76354"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-7-2024-06-01",
+      "classification": "Research Officer Grade 1, salary row 7",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 7. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "77499"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-7-2024-12-01",
+      "classification": "Research Officer Grade 1, salary row 7",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 7. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "79774"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-7-2025-06-01",
+      "classification": "Research Officer Grade 1, salary row 7",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 7. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "80572"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-7-2025-12-01",
+      "classification": "Research Officer Grade 1, salary row 7",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 7. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "82377"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-8-2023-12-01",
+      "classification": "Research Officer Grade 1, salary row 8",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.3, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 8. Column printed from 2023-12-07.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78177"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-8-2024-06-01",
+      "classification": "Research Officer Grade 1, salary row 8",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 8. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "79349"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-8-2024-12-01",
+      "classification": "Research Officer Grade 1, salary row 8",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 8. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "81643"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-8-2025-06-01",
+      "classification": "Research Officer Grade 1, salary row 8",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 8. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "82459"
+      }
+    },
+    {
+      "candidate_id": "act-research-officer-grade-1-salary-row-8-2025-12-01",
+      "classification": "Research Officer Grade 1, salary row 8",
+      "source_id": "act-administrative-classifications-2023-2026",
+      "source_sha256": "809a2508aac62481f8a4988e56a0515ebcd04cbab951e58753dba3bfacd5aaa2",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 199, Research Officer Grade 1, salary row 8. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "84284"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-1-2024-06-01",
+      "classification": "Professional Officer Class 2, salary row 1",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.4, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 1. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "97182"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-1-2024-12-01",
+      "classification": "Professional Officer Class 2, salary row 1",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.5, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 1. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "99654"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-1-2025-06-01",
+      "classification": "Professional Officer Class 2, salary row 1",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.6, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 1. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "100650"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-1-2025-12-01",
+      "classification": "Professional Officer Class 2, salary row 1",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.7, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 1. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "102657"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-2-2024-06-01",
+      "classification": "Professional Officer Class 2, salary row 2",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.4, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 2. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "99942"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-2-2024-12-01",
+      "classification": "Professional Officer Class 2, salary row 2",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.5, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 2. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "102441"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-2-2025-06-01",
+      "classification": "Professional Officer Class 2, salary row 2",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.6, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 2. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "103465"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-2-2025-12-01",
+      "classification": "Professional Officer Class 2, salary row 2",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.7, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 2. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "105500"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-3-2024-06-01",
+      "classification": "Professional Officer Class 2, salary row 3",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.4, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 3. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "102568"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-3-2024-12-01",
+      "classification": "Professional Officer Class 2, salary row 3",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.5, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 3. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "105094"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-3-2025-06-01",
+      "classification": "Professional Officer Class 2, salary row 3",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.6, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 3. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "106145"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-3-2025-12-01",
+      "classification": "Professional Officer Class 2, salary row 3",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.7, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 3. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "108206"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-4-2024-06-01",
+      "classification": "Professional Officer Class 2, salary row 4",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.4, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 4. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "106817"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-4-2024-12-01",
+      "classification": "Professional Officer Class 2, salary row 4",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.5, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 4. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "109385"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-4-2025-06-01",
+      "classification": "Professional Officer Class 2, salary row 4",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.6, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 4. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "110479"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-4-2025-12-01",
+      "classification": "Professional Officer Class 2, salary row 4",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.7, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 4. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "112584"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-5-2024-06-01",
+      "classification": "Professional Officer Class 2, salary row 5",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.4, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 5. Column printed from 2024-06-06.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "110708"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-5-2024-12-01",
+      "classification": "Professional Officer Class 2, salary row 5",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.5, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 5. Column printed from 2024-12-05.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "113315"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-5-2025-06-01",
+      "classification": "Professional Officer Class 2, salary row 5",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.6, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 5. Column printed from 2025-06-05.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "114448"
+      }
+    },
+    {
+      "candidate_id": "act-professional-officer-class-2-salary-row-5-2025-12-01",
+      "classification": "Professional Officer Class 2, salary row 5",
+      "source_id": "act-technical-professional-2023-2026",
+      "source_sha256": "ea992be2f364b7beb94f9e753432764a5b41d4ee8701f28f049865a4af89317c",
+      "citation": "Clause C2.2.7, PDF p. 49 and Annex A, PDF p. 197, Professional Officer Class 2, salary row 5. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "116592"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-1-2024-06-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 1",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 1. Column printed from 2024-06-06. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "86422"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-1-2024-12-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 1",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 1. Column printed from 2024-12-05. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "88786"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-1-2025-06-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 1",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 1. Column printed from 2025-06-05. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "89674"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-1-2025-12-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 1",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 1. Column printed from 2025-12-04. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "91571"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-2-2024-06-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 2",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 2. Column printed from 2024-06-06. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "90428"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-2-2024-12-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 2",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 2. Column printed from 2024-12-05. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "92832"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-2-2025-06-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 2",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 2. Column printed from 2025-06-05. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "93760"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-2-2025-12-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 2",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 2. Column printed from 2025-12-04. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "95698"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-3-2024-06-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 3",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 3. Column printed from 2024-06-06. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "93630"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-3-2024-12-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 3",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 3. Column printed from 2024-12-05. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "96066"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-3-2025-06-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 3",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 3. Column printed from 2025-06-05. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "97027"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-3-2025-12-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 3",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 3. Column printed from 2025-12-04. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "98997"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-4-2024-06-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 4",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.4, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 4. Column printed from 2024-06-06. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2024-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "96775"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-4-2024-12-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 4",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.5, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 4. Column printed from 2024-12-05. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "99243"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-4-2025-06-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 4",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.6, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 4. Column printed from 2025-06-05. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2025-06-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "100235"
+      }
+    },
+    {
+      "candidate_id": "act-ambulance-paramedic-1-44-hour-shift-pattern-salary-row-4-2025-12-01",
+      "classification": "Ambulance Paramedic 1, 44-hour shift pattern, salary row 4",
+      "source_id": "act-ambulance-service-2023-2026",
+      "source_sha256": "da30a331c15b3b9e581c492bbdc433ad38f348ca3cb9c12f2cee0ac7e7357818",
+      "citation": "Clause C2.2.7, PDF p. 46 and Annex A, PDF p. 199, Ambulance Paramedic 1, 44-hour shift pattern, salary row 4. Column printed from 2025-12-04. Base salary column. Verify the effective date of the 44-hour pattern for the case.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "102237"
+      }
+    }
+  ]
+}

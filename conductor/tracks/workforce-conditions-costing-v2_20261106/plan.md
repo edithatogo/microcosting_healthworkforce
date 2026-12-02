@@ -2903,3 +2903,21 @@ knowledge date. Eligibility, approval, stable full-time hours and prior
 paid leave are case inputs. This values salary exposure before payroll
 rounding.
 [Original salary and fortnight basis](https://www.fwc.gov.au/documents/agreements/approved/ag531082.pdf#page=36)
+
+### ACT registered role fortnightly salary — 3 December 2026
+
+The five [registered ACT role schedules](../workforce-source-coverage_20261106/plan.md#registered-act-role-wages--3-december-2026)
+use clause C3.3.1 to price an ordinary fortnight as `12/313` of the annual
+salary. Supply this exact quantity to the existing
+[unit quote CLI](../../../docs/unit_quote_cli.md) for the selected annual base.
+
+In a fictional reviewed Ambulance Paramedic 1 appointment on the 44-hour
+roster, the first December 2025 salary row is AUD 91,571 per year. For the
+declared 4–18 December fortnight, exclusive of 18 December, the installed
+snapshot and two dated weekly entries both gave AUD `1098852/313`. Each
+dated entry supplied `6/313` of the annual base. The cited table gives
+roster penalties and overtime as separate amounts. The result values
+the base salary alone before payroll rounding. The roster, appointment
+and first full pay period are inputs to this example.
+[Fortnight basis, clause C3.3.1](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0011/2410121/ACT-Public-Sector-Ambulance-Service-Enterprise-Agreement-2023-2026.pdf#page=46)
+· [44-hour roster table](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0011/2410121/ACT-Public-Sector-Ambulance-Service-Enterprise-Agreement-2023-2026.pdf#page=199)
