@@ -177,6 +177,14 @@ independent source values. The declared trigger identifies the first full
 pay period on or after the printed date. A last published day records the
 end of the cited transition table.
 
+The optional `ordinary_hours` section records exact minutes per week and
+links each cited basis to wage rows from the same source edition. Several
+rows can share one basis. Higher-education PACCT and other day workers
+retain their separate hours. The academic reference is explicitly for
+the National Employment Standards. Use reviewed appointment and roster
+evidence for paid hours. Productive capacity uses observed time or an
+explicitly declared modelling assumption.
+
 Resolve the actual legal employer, classification and pay calendar before
 reviewing a quote or condition for admission. Keep the candidate and the
 reviewed release as separate artifacts.

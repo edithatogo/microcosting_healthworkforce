@@ -58,6 +58,8 @@ def main(argv: list[str] | None = None) -> None:
             "input_sha256": sha256(raw_wages).hexdigest(),
         }
         changes.append("Bind published wage candidates and their pay-period triggers.")
+        if wage_candidates.ordinary_hours:
+            changes.append("Bind published ordinary-hours bases to their wage rows.")
     bundle = {
         "schema_version": 1,
         "status": "candidate",

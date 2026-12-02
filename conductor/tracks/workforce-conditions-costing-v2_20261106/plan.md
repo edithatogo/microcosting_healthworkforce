@@ -875,6 +875,13 @@ rows, separately printed units and first-full-pay-period triggers in the
 successor bundle. Appointment coverage, calendars and additional conditions
 remain open where the evidence is still needed.
 
+The [ordinary-hours and pay-period verification](../../reviews/workforce-package-qualification-20261202.md#ordinary-hours-and-pay-period-verification)
+links all 12 wage rows to nine cited ordinary-hours bases. It reuses the
+existing first-full-pay-period selector and exact unit pricing for
+fictional appointments. Employment fractions, actual rosters, recognised
+paid capacity and additional conditions retain their individual evidence
+requirements.
+
 ### WCHN ASO5 annual award comparison — 2 December 2026
 
 The installed unit-quote calculator compared two published annual rates at
