@@ -3,12 +3,14 @@
 
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
+from fractions import Fraction
 from itertools import pairwise
 from typing import Literal, Self
 from zoneinfo import ZoneInfo
 
 from pydantic import Field, field_validator, model_validator
 
+from microcosting_healthworkforce.recall_windows import uncovered_intervals
 from microcosting_healthworkforce.unit_quotes import (
     NonnegativeQuantity,
     QuoteModel,
@@ -114,6 +116,21 @@ class ExclusiveQuoteResult:
     prices: UnitQuoteResult
 
 
+@dataclass(frozen=True)
+class OnCallRecallResult:
+    """Keep the full eligible roster and the disjoint priced allocation."""
+
+    roster: ExclusiveQuoteAllocation
+    result: ExclusiveQuoteResult
+
+
+def _exposure(allocation: ExclusiveQuoteAllocation) -> QuoteExposureWindow:
+    """Read the window evidence independently of the selected quote."""
+    return QuoteExposureWindow.model_validate(
+        {key: value for key, value in dict(allocation).items() if key != "quote_id"},
+    )
+
+
 def validate_quote_exposures(
     rule: ExclusiveQuoteRule,
     release: UnitQuoteRelease,
@@ -187,12 +204,7 @@ def price_exclusive_quotes(
     allocations = tuple(
         ExclusiveQuoteAllocation.model_validate(dict(a)) for a in allocations
     )
-    exposures = tuple(
-        QuoteExposureWindow.model_validate(
-            {k: v for k, v in dict(a).items() if k != "quote_id"},
-        )
-        for a in allocations
-    )
+    exposures = tuple(_exposure(allocation) for allocation in allocations)
     validate_quote_exposures(rule, release, exposures)
     ordered = tuple(
         sorted(
@@ -239,6 +251,86 @@ def price_exclusive_quotes(
         or any(a.input_kind == "analyst_assumption" for a in ordered),
         price_units(release, tuple(quantities)),
     )
+
+
+def _elapsed_hours(starts_at: datetime, ends_at: datetime) -> Fraction:
+    """Convert a UTC interval's integral microseconds to exact hours."""
+    return Fraction((ends_at - starts_at) // timedelta.resolution, 3_600_000_000)
+
+
+def price_on_call_and_recall(
+    rule: ExclusiveQuoteRule,
+    release: UnitQuoteRelease,
+    roster: ExclusiveQuoteAllocation,
+    paid_recall: tuple[ExclusiveQuoteAllocation, ...],
+) -> OnCallRecallResult:
+    """Price one eligible on-call roster around expressly paid recall periods."""
+    roster = ExclusiveQuoteAllocation.model_validate(dict(roster))
+    recalls = tuple(
+        sorted(
+            (
+                ExclusiveQuoteAllocation.model_validate(dict(item))
+                for item in paid_recall
+            ),
+            key=lambda item: item.starts_at,
+        ),
+    )
+    validate_quote_exposures(rule, release, (_exposure(roster),))
+    quote = next((q for q in release.quotes if q.quote_id == roster.quote_id), None)
+    if (
+        rule.unit != "hour"
+        or "on_call" not in rule.components
+        or quote is None
+        or quote.unit != "hour"
+        or quote.component != "on_call"
+    ):
+        msg = "Roster requires an hourly on-call quote within the policy"
+        raise ValueError(msg)
+    if any(
+        item.resource_id != roster.resource_id for item in recalls
+    ) or roster.allocation_id in {item.allocation_id for item in recalls}:
+        msg = "Recall requires the same roster resource and distinct allocation IDs"
+        raise ValueError(msg)
+    if any(
+        item.quantity != _elapsed_hours(item.starts_at, item.ends_at)
+        for item in (roster, *recalls)
+    ):
+        msg = "On-call and paid recall quantities must equal exact elapsed hours"
+        raise ValueError(msg)
+    recall_ids = {
+        q.quote_id
+        for q in release.quotes
+        if q.component == "recall" and q.unit == "hour" and q.amount > 0
+    }
+    if any(item.quote_id not in recall_ids for item in recalls):
+        msg = "Paid recall requires a positive hourly recall quote"
+        raise ValueError(msg)
+    uncovered = tuple(
+        uncovered_intervals(
+            roster.starts_at,
+            roster.ends_at,
+            ((item.starts_at, item.ends_at) for item in recalls),
+        ),
+    )
+    zone = ZoneInfo(rule.local_timezone)
+    on_call = (
+        (roster,)
+        if uncovered == ((roster.starts_at, roster.ends_at),)
+        else tuple(
+            roster.model_copy(
+                update={
+                    "allocation_id": f"{roster.allocation_id}:on-call:{index}",
+                    "starts_at": start,
+                    "ends_at": end,
+                    "valued_on": start.astimezone(zone).date(),
+                    "quantity": _elapsed_hours(start, end),
+                },
+            )
+            for index, (start, end) in enumerate(uncovered, start=1)
+        )
+    )
+    result = price_exclusive_quotes(rule, release, (*on_call, *recalls))
+    return OnCallRecallResult(roster, result)
 
 
 def extend_exclusive_quotes(

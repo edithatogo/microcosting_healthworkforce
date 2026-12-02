@@ -88,3 +88,28 @@ Separate calls are checked only when their complete prior result is supplied
 to the extension above. Real classifications, travel, guarantee and
 rate-boundary interactions, other allowances, tax and on-costs require their
 own evidence.
+
+## Price an hourly roster around paid recall
+
+`price_on_call_and_recall(rule, release, roster, paid_recall)` accepts one
+reviewed on-call roster and the complete set of supplied paid recall periods
+for the same resource. Supply an `ExclusiveQuoteAllocation` for the roster
+and one for each paid recall period. Each uses an explicit hourly quote and
+exact elapsed hours. The case evidence determines which periods were paid
+or assumed paid, including any guarantee.
+
+The function subtracts those periods from the roster on the UTC timeline,
+then sends the remaining on-call intervals and the full recall periods to
+the existing exclusive quote ledger. This preserves any paid recall before
+or after the roster and prevents duplicate payment for overlapping time.
+The result retains the original roster and the final disjoint allocations.
+Use a quote that covers the remaining on-call intervals. Overlapping recall
+periods, a different resource or a quantity inconsistent with elapsed time
+cause an error.
+
+Using the WA weekday rates above, a fictional 17:30–21:30 roster and an
+explicitly paid 18:00–21:00 recall window leave two half-hour on-call
+intervals. The exact total is AUD `19213/25`. The supplied paid window is
+the reviewed scenario choice for the two original recalls. Clause
+33(1)(c)(iii), printed page 39, provides the on-call exclusion.
+[WA medical practitioners agreement](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf#page=41)

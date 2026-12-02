@@ -1062,7 +1062,7 @@ activity crossing it. Historical inputs remain unchanged; a reviewed successor
 must name the source calendar and use a new release ID. This does not qualify
 individual sources, wider rule composition or the complete dynamic phase.
 
-- [ ] Task: Write failing temporal/rule-state tests before implementation.
+- [~] Task: Write failing temporal/rule-state tests before implementation.
   - [ ] Cover wage/condition/classification/FTE transitions, uncovered/overlapping
     dates, pay-period boundaries, overnight shifts, explicit local calendars/timezones
     and duration/quantity units. Calendar/holiday inputs are versioned, not guessed.
@@ -2312,3 +2312,20 @@ the AUD 100 receipt after the correction is appended. Nineteen focused
 history, CLI and minimum-engagement checks passed on Python 3.15.2. The
 checks include rejection of altered edition content and invalid history
 options before an output file is created.
+
+### Hourly on-call and paid recall — 2 December 2026
+
+The [paired allocation](../../../docs/exclusive_quotes.md#price-an-hourly-roster-around-paid-recall)
+subtracts explicitly paid recall time from one reviewed hourly on-call
+roster. It reuses the existing interval subtraction from recall planning
+and sends the resulting disjoint windows to the exact quotation ledger.
+The result preserves the original roster and the submitted paid recall
+periods, including parts outside the roster.
+
+For the held WA clause 33(1)(c)(iii) example, a fictional four-hour roster
+around the supplied three-hour paid window leaves one hour of on-call pay.
+The exact total is AUD `19213/25`. Eligibility, complete history and the
+windows of paid recall come from the reviewed case. Sixty-seven focused
+tests passed on Python 3.15.2, with one optional installed Dapane test
+skipped in that environment. The checks cover complete exclusion, a
+boundary overlap, incorrect hours and overlapping recall entries.

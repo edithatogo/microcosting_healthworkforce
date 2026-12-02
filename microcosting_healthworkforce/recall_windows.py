@@ -4,6 +4,7 @@
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Literal
+lazy from collections.abc import Iterable, Iterator
 
 
 @dataclass(frozen=True)
@@ -176,43 +177,40 @@ def _rolling_decisions(
     return decisions, guarantees
 
 
+def uncovered_intervals(
+    starts_at: datetime,
+    ends_at: datetime,
+    covered: Iterable[tuple[datetime, datetime]],
+) -> Iterator[tuple[datetime, datetime]]:
+    """Subtract ordered half-open intervals on a common UTC timeline."""
+    cursor = starts_at
+    for first, last in covered:
+        if first >= ends_at:
+            break
+        if cursor < first:
+            yield cursor, first
+        cursor = max(cursor, last)
+        if cursor >= ends_at:
+            return
+    if cursor < ends_at:
+        yield cursor, ends_at
+
+
 def _actual_outside_minima(
     event: RecallEvent,
     guarantees: list[RecallPaidInterval],
     first_possible: int,
 ) -> list[RecallPaidInterval]:
     """Subtract guaranteed time from one original work interval."""
-    end = event.ends_at.astimezone(UTC)
-    cursor = event.starts_at.astimezone(UTC)
-    paid: list[RecallPaidInterval] = []
-    for index in range(first_possible, len(guarantees)):
-        guarantee = guarantees[index]
-        if guarantee.starts_at >= end:
-            break
-        if cursor < guarantee.starts_at:
-            paid.append(
-                RecallPaidInterval(
-                    "actual",
-                    event.event_id,
-                    event.allocation_id,
-                    cursor,
-                    min(end, guarantee.starts_at),
-                ),
-            )
-        cursor = max(cursor, guarantee.ends_at)
-        if cursor >= end:
-            break
-    if cursor < end:
-        paid.append(
-            RecallPaidInterval(
-                "actual",
-                event.event_id,
-                event.allocation_id,
-                cursor,
-                end,
-            ),
+    remaining = (guarantees[index] for index in range(first_possible, len(guarantees)))
+    return [
+        RecallPaidInterval("actual", event.event_id, event.allocation_id, start, end)
+        for start, end in uncovered_intervals(
+            event.starts_at.astimezone(UTC),
+            event.ends_at.astimezone(UTC),
+            ((item.starts_at, item.ends_at) for item in remaining),
         )
-    return paid
+    ]
 
 
 def _rolling_paid_intervals(
