@@ -1451,8 +1451,10 @@ qualify for 90-minute minima. The installed Python 3.15.2 wheel returns
 the fictional doubled rate. The previous work-start plan matches its
 retained installed output byte for byte. Forty-three affected tests
 passed. One optional Dapane comparison was skipped in this provider-only
-environment. Actual call eligibility, payment placement and allowance
-interactions require scoped evidence.
+environment and then passed with the qualified native wheel. The installed
+Dapane 0.1.0 evaluator also priced the three new paid intervals at the
+same exact total, using integer-minute quantities. Actual call eligibility,
+payment placement and allowance interactions require scoped evidence.
 
 ## Phase 6: API/CLI integration, scenarios and documentation
 

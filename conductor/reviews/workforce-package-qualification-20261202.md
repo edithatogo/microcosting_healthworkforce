@@ -808,6 +808,12 @@ The changed planner matched its source, source archive and wheel. The
 qualification uses an explicit contiguous payment placement and rate.
 [Call and work chronology](../../docs/recall_windows.md#previous-call-commencement)
 
+An independent installed Dapane 0.1.0 replay priced the three supplied
+intervals of 90, 20 and 90 minutes through the existing hourly quote
+binding of 60 minutes. The native line amounts were exactly AUD 150,
+`100/3` and 150, matching the Workforce total of AUD `1000/3`. The
+optional WA on-call consumer test also passed with the qualified wheel.
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |
