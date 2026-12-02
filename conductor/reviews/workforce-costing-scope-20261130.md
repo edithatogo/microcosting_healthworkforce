@@ -13,11 +13,11 @@ such scopes. Review these scopes individually.
 | Public | 96 | 96 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 42 | Identify the appointing university, hospital or institute and the staff stream. |
+| Research and academic | 96 | 45 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 426 targets have at least one specific salary, condition or source-scope
+The 429 targets have at least one specific salary, condition or source-scope
 reference for a defined subset of employers or roles.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,7 +29,7 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 150 targets have
+not an accepted price. The other 147 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -84,6 +84,27 @@ The university support and research laboratory entries each retain their own
 staff stream. For costing, select the governing conditions and exact period.
 The five originals are fingerprinted in the [source register](workforce-research-appointments-sources.json)
 and linked in the [appointment inventory](workforce-research-appointments-fine-scopes.json).
+
+### South Australian university appointment routes — 2 December 2026
+
+Three Flinders University references cover different pay streams.
+
+| Scope | Pay evidence and remaining inputs |
+| --- | --- |
+| Medical education | The continuing full-time Teaching Specialist at Academic Level B advertises AUD 115,871–137,122 annual base. The medical screen applies to an eligible medical practitioner in this university role. Confirm the appointment, step and any separate clinical loading. |
+| Casual allied-health teaching | The South Australian register identifies an employment route. An actual engagement and its activity code, preparation and delivery quantities determine which Schedule 5 rates apply. |
+| Medical-device research support | The full-time fixed-term FORGE role at Tonsley supports quality and regulatory operations. HEO6 advertises AUD 94,456–100,710 annual base. Confirm the appointed step and pay edition. |
+
+The annual endpoints match Schedules 1 and 4 of the employer-held agreement
+and the corresponding rows in the employer's salary table. The table is headed
+18 April 2026. Clause 21 schedules the increase for 2 July 2026. Applying the
+amounts before July requires evidence of the earlier payroll transition.
+The approval records commencement on 27 July 2023 and nominal expiry on 3 July
+2026. The employer's November update describes a proposed successor. Check its
+operative date before using the current amounts for a later appointment.
+[Agreement](https://staff.flinders.edu.au/content/dam/staff/pc/enterprise-agreement/enterprise-agreement-2023-2026/enterprise_agreement_2023-2026.pdf)
+· [Salary table](https://staff.flinders.edu.au/content/dam/staff/pc/salary-rates/prof_and_acad_staff_salary_rates.pdf)
+· [November bargaining update](https://news.flinders.edu.au/blog/2026/11/24/flinders-moves-to-reward-staff-sooner-with-18-per-cent-pay-rise-and-new-benefits/)
 
 ### Public hospital, ambulance and research appointments — 2 December 2026
 

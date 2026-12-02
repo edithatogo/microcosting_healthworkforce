@@ -252,6 +252,54 @@
       "source_ids": [
         "nsw-cancer-council-laboratory-manager"
       ]
+    },
+    {
+      "scope_id": "sa-flinders-medical-education-b",
+      "jurisdiction": "SA",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "Flinders University",
+      "occupation": "Lecturer in Medical Education, declared medical practitioner",
+      "classification": "Academic Level B, Teaching Specialist",
+      "employment_type": "Continuing",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "sa-flinders-medical-education-jr0000018149",
+        "sa-flinders-medical-education-position-20261120",
+        "sa-flinders-enterprise-agreement-ae520816",
+        "sa-flinders-professional-academic-salary-april-2026"
+      ]
+    },
+    {
+      "scope_id": "sa-flinders-allied-casual-academic",
+      "jurisdiction": "SA",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "Flinders University",
+      "occupation": "Casual teaching in allied health",
+      "classification": null,
+      "employment_type": "Casual",
+      "work_pattern": null,
+      "source_ids": [
+        "sa-flinders-allied-casual-register-jr0000000089",
+        "sa-flinders-enterprise-agreement-ae520816"
+      ]
+    },
+    {
+      "scope_id": "sa-flinders-forge-quality-regulatory-heo6",
+      "jurisdiction": "SA",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University professional appointment",
+      "employer": "Flinders University",
+      "occupation": "FORGE Quality and Regulatory Affairs Officer",
+      "classification": "HEO6",
+      "employment_type": "Fixed term",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "sa-flinders-forge-quality-regulatory-jr0000018146",
+        "sa-flinders-enterprise-agreement-ae520816",
+        "sa-flinders-professional-academic-salary-april-2026"
+      ]
     }
   ],
   "links": [
@@ -395,6 +443,30 @@
       "scope_id": "nsw-cancer-council-research-laboratory-operations",
       "broad": {
         "jurisdiction": "NSW",
+        "profession_family": "operational_support",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "sa-flinders-medical-education-b",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "medical",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "sa-flinders-allied-casual-academic",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "allied_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "sa-flinders-forge-quality-regulatory-heo6",
+      "broad": {
+        "jurisdiction": "SA",
         "profession_family": "operational_support",
         "sector": "research_academic"
       }
