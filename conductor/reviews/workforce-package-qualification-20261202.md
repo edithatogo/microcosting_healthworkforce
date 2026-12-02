@@ -189,11 +189,39 @@ receipt.
 · [Registered 2022 agreement](https://downloads.wairc.wa.gov.au/agreements/wah036.pdf)
 · [2024 replacement](https://www.wairc.wa.gov.au/resources/agreements?id=WAH043)
 
+## Victorian historical salary schedules
+
+The dated comparisons now account for both salary endpoints in all 25
+original workforce rows, using the same frozen workbook. Thirty of the
+50 endpoints exactly match the selected references. The matches comprise
+four in Victoria, seven in NSW, nine in Queensland and ten in WA. The
+South Australian comparisons yield zero exact amount matches. The
+workbook inputs and the selected scope, date and grade of every comparison
+are preserved in the private evidence.
+
+| Victorian workbook row | Dated schedule evidence |
+| --- | --- |
+| Laboratory technician, administration and bioinformatics | The July 2022 Schedule 3B Part 1 rates, annualised at 52 weeks, differ from all six entered bounds. Part 1 has specific employer and classification scope and excludes the Royal Women's and Royal Children's hospitals. [Health and Allied Services agreement](https://westernhealth.org.au/sites/default/files/2025-08/Health%20Allied-%20Managers%20and%20Admin%20Enterprise%20Agreement%202021-2025.pdf#page=247) |
+| Medical scientist | RX1 and RZ7 in the December 2022 schedule match both bounds. The study's lower label specifies RX4, which has a different amount. [Medical Scientists agreement](https://moynehealth.vic.gov.au/wp-content/uploads/2023/07/2021-2025-Medical-Scientists-Pharmacists-and-Psychologists-Victorian-Public-Sector-Single-Interest-Employers-Enterprise-Agr.pdf#page=146) |
+| Pathologist | Year 1 and Year 9 in Table 1.1 match both bounds for full-time specialists without additional private practice income. The workbook label specifies Year 9. The wage column starts on the first full pay period on or after 1 March 2022. The agreement operated from 3 November 2022. [Medical Specialists agreement](https://amavic.com.au/media/rppjzdei/amavic_medical-specialists-enterprise-agreement-2022-2026.pdf#page=126) |
+
+The installed static and dated costing APIs returned the same exact hourly
+amounts in nine declared eligible examples valued on 16 January 2023.
+The annual comparison uses a 38-hour ordinary week and 52 weeks. For the
+two specialist grades, the existing bundle check rejected four attempts
+to add availability that the agreement included in the salary. Recall work
+requires its own eligibility and payment evidence. [Medical Specialists agreement, clauses 25–28](https://amavic.com.au/media/rppjzdei/amavic_medical-specialists-enterprise-agreement-2022-2026.pdf#page=51)
+
+The single source candidate links the three held agreements to five study
+scopes. The portfolio now has 152 unique fine scopes, 164 links, 150 source
+IDs and 142 held fingerprints. The 480 conditional broad references and
+all 576 default-price exclusions are retained.
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |
 | --- | --- |
-| Historical Victorian laboratory technician | The original employer and grade tied to the costing date |
+| Historical Victorian laboratory technician | The original position description, employer and grade tied to the costing date |
 | Historical MCRI bioinformatics row | The dated salary schedule and the classification used in the workbook |
 | Employer-specific payment and recall rules | The applicable appointment and dated evidence for eligibility, pay periods and rule interactions. The rural medical repeat-recall interaction still requires the governing interpretation and a worked schedule. |
 | Annual published PSA and scientific acceptance | Original annual settings or saved fits and draws, and qualified evidence for productive time, distributions, dependence, weights and a scientific precision target |

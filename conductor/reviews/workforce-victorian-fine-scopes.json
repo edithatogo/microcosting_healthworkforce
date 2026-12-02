@@ -7,7 +7,8 @@
       "occupation": "study laboratory technician labour category",
       "source_ids": [
         "victorian-workforce-study-table-s2",
-        "vcgs-2022-technician-comparator"
+        "vcgs-2022-technician-comparator",
+        "vic-health-allied-admin-agreement-2021-2025"
       ]
     },
     {
@@ -17,7 +18,44 @@
       "source_ids": [
         "victorian-workforce-study-table-s2",
         "vcgs-2021-bioinformatics-comparator",
-        "mcri-athena-swan-2023"
+        "mcri-athena-swan-2023",
+        "vic-health-allied-admin-agreement-2021-2025"
+      ]
+    },
+    {
+      "scope_id": "victorian-study-administration",
+      "jurisdiction": "VIC",
+      "industrial_system": "Federal industrial relations system (Victorian public health)",
+      "employer_class": "Covered Victorian public health employer (workbook appointment unconfirmed)",
+      "occupation": "study administrative labour category",
+      "instrument_family": "Health and Allied Services, Managers and Administrative Workers (Victorian Public Sector) Enterprise Agreement 2021-2025",
+      "source_ids": [
+        "victorian-workforce-study-table-s2",
+        "vic-health-allied-admin-agreement-2021-2025"
+      ]
+    },
+    {
+      "scope_id": "victorian-study-medical-scientist",
+      "jurisdiction": "VIC",
+      "industrial_system": "Federal industrial relations system (Victorian public health)",
+      "employer_class": "Covered Victorian public health employer (workbook appointment unconfirmed)",
+      "occupation": "study medical scientist labour category",
+      "instrument_family": "Medical Scientists, Pharmacists and Psychologists Victorian Public Sector Enterprise Agreement 2021-2025",
+      "source_ids": [
+        "victorian-workforce-study-table-s2",
+        "vic-medical-scientists-agreement-2021-2025"
+      ]
+    },
+    {
+      "scope_id": "victorian-study-pathologist",
+      "jurisdiction": "VIC",
+      "industrial_system": "Federal industrial relations system (Victorian public health)",
+      "employer_class": "Covered Victorian public health employer (workbook appointment unconfirmed)",
+      "occupation": "study pathologist labour category",
+      "instrument_family": "Medical Specialists (Victorian Public Health Sector) (AMA Victoria/ASMOF) Enterprise Agreement 2022-2026",
+      "source_ids": [
+        "victorian-workforce-study-table-s2",
+        "vic-medical-specialists-agreement-2022-2026"
       ]
     }
   ],
@@ -52,6 +90,30 @@
         "jurisdiction": "VIC",
         "profession_family": "research_academic",
         "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "victorian-study-administration",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "administrative_managerial",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "victorian-study-medical-scientist",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "victorian-study-pathologist",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "medical",
+        "sector": "public"
       }
     }
   ]
