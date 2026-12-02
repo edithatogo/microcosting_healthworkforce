@@ -276,6 +276,16 @@ across the three existing paths and requires no new dependency.
 
 ## Phase 5: Tooling, documentation, packaging and hygiene
 
+### Workbook loader Ubuntu mirrors — 2 December 2026
+
+The hosted workbook-loader workflow uses the official Ubuntu archive over
+HTTPS for runner images configured with either Azure or regional EC2 mirrors.
+An earlier exact-head workflow stalled during the LibreOffice package download
+from the regional EC2 mirror. The replacement covers both runner mirror
+formats. A shell fixture checks the rewritten entries, mirror priorities,
+archive suites, signing keys and other repositories.
+[Earlier GitHub Actions attempt](https://github.com/edithatogo/microcosting_healthworkforce/actions/runs/46791694485/attempts/1)
+
 ### Privacy scanner runtime — 1 December 2026
 
 The shared privacy action is updated to its qualified Python 3.15.2 pin. Its
