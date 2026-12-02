@@ -79,10 +79,10 @@ the recall intervals or enforce this grouping convention.
 
 The source is checked by hash in the replay. The appointment, complete
 history, qualifying recalls, contiguous minimum allocation and rate are
-synthetic assumptions. A source-specific interpretation for longer chains,
-the exact boundary, normal duty, travel and interaction with on-call pay remain
-unqualified. The result is a comparison scenario, not an entitlement or a
-complete payroll cost.
+synthetic assumptions. The [combined on-call example](exclusive_quotes.md#price-a-rolling-recall-plan-with-an-on-call-roster)
+applies the same paid intervals to an eligible fictional roster.
+A source-specific interpretation for longer chains, exact boundary cases,
+normal duty and travel still requires evidence.
 
 ## WA workplace repeat-recall example
 

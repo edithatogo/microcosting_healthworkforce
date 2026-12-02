@@ -10,7 +10,11 @@ from zoneinfo import ZoneInfo
 
 from pydantic import Field, field_validator, model_validator
 
-from microcosting_healthworkforce.recall_windows import uncovered_intervals
+from microcosting_healthworkforce.recall_windows import (
+    RollingRecallPlan,
+    uncovered_intervals,
+    validate_rolling_recall_plan,
+)
 from microcosting_healthworkforce.unit_quotes import (
     NonnegativeQuantity,
     QuoteModel,
@@ -122,6 +126,14 @@ class OnCallRecallResult:
 
     roster: ExclusiveQuoteAllocation
     result: ExclusiveQuoteResult
+
+
+@dataclass(frozen=True)
+class OnCallRollingRecallResult:
+    """Retain original recall events, payment decisions and the shared ledger."""
+
+    plan: RollingRecallPlan
+    ledger: OnCallRecallResult
 
 
 def _exposure(allocation: ExclusiveQuoteAllocation) -> QuoteExposureWindow:
@@ -331,6 +343,46 @@ def price_on_call_and_recall(
     )
     result = price_exclusive_quotes(rule, release, (*on_call, *recalls))
     return OnCallRecallResult(roster, result)
+
+
+def price_on_call_and_rolling_recall(
+    rule: ExclusiveQuoteRule,
+    release: UnitQuoteRelease,
+    roster: ExclusiveQuoteAllocation,
+    plan: RollingRecallPlan,
+    recall_quote_id: str,
+) -> OnCallRollingRecallResult:
+    """Settle one worker's qualified recall plan and on-call roster.
+
+    The shared case evidence must cover the roster, all qualifying recalls and
+    the selected recall quote. The caller qualifies that quote for every paid
+    interval and uses the same opaque worker identity in the events and roster.
+    """
+    validate_rolling_recall_plan(plan)
+    if any(
+        decision.event.allocation_id != roster.resource_id
+        for decision in plan.decisions
+    ):
+        msg = "Recall events and the on-call roster require the same worker identity"
+        raise ValueError(msg)
+    zone = ZoneInfo(rule.local_timezone)
+    paid = tuple(
+        roster.model_copy(
+            update={
+                "allocation_id": f"{roster.allocation_id}:recall:{index}",
+                "quote_id": recall_quote_id,
+                "starts_at": interval.starts_at,
+                "ends_at": interval.ends_at,
+                "valued_on": interval.starts_at.astimezone(zone).date(),
+                "quantity": _elapsed_hours(interval.starts_at, interval.ends_at),
+            },
+        )
+        for index, interval in enumerate(plan.paid_intervals, start=1)
+    )
+    return OnCallRollingRecallResult(
+        plan,
+        price_on_call_and_recall(rule, release, roster, paid),
+    )
 
 
 def extend_exclusive_quotes(

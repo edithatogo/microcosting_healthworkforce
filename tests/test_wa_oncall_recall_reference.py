@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 from fractions import Fraction
@@ -12,6 +13,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from microcosting_healthworkforce import exclusive_quotes
 from microcosting_healthworkforce.dapane_adapter import (
     DapaneQuoteBinding,
     evaluate_dapane,
@@ -185,6 +187,58 @@ def test_three_call_previous_start_replay_preserves_actual_work(
     scenario[1].write_bytes(b"different agreement")
     with pytest.raises(ValueError, match="Source bytes"):
         repeat_reference.replay_rolling(*scenario)
+
+
+def test_rolling_recall_and_on_call_price_disjoint_intervals(
+    scenario: tuple[Path, Path],
+) -> None:
+    """Keep the 25 work minutes and settle both resulting payment streams."""
+    combined = repeat_reference.replay_rolling_with_on_call(*scenario)
+    assert_that(combined.plan.worked_microseconds == 25 * 60_000_000)
+    assert_that(combined.plan.payable_microseconds == 190 * 60_000_000)
+    rows = combined.ledger.result.prices.rows
+    assert_that(
+        [(row.quote.component, row.quantity.quantity) for row in rows]
+        == [
+            ("recall", Fraction(3)),
+            ("on_call", Fraction(1)),
+            ("recall", Fraction(1, 6)),
+            ("on_call", Fraction(1)),
+        ],
+    )
+    assert_that(combined.ledger.result.prices.total == Fraction(83579, 100))
+    assert_that(combined.ledger.result.scenario)
+
+
+def test_on_call_requires_the_same_worker_and_original_recall_plan(
+    scenario: tuple[Path, Path],
+) -> None:
+    """Reject another worker's roster and changed paid interval evidence."""
+    combined = repeat_reference.replay_rolling_with_on_call(*scenario)
+    release = UnitQuoteRelease.model_validate_json(
+        json.dumps(json.loads(scenario[0].read_bytes())["release"]),
+    )
+    rule = combined.ledger.result.rule
+    roster = combined.ledger.roster
+    quote_id = "wa-consultant-recall-day"
+    different = roster.model_copy(update={"resource_id": "other-worker"})
+    with pytest.raises(ValueError, match="same worker"):
+        exclusive_quotes.price_on_call_and_rolling_recall(
+            rule,
+            release,
+            different,
+            combined.plan,
+            quote_id,
+        )
+    changed = replace(combined.plan, paid_intervals=())
+    with pytest.raises(ValueError, match="does not match its original events"):
+        exclusive_quotes.price_on_call_and_rolling_recall(
+            rule,
+            release,
+            roster,
+            changed,
+            quote_id,
+        )
 
 
 def test_actual_senior_extension_splits_at_six_am(

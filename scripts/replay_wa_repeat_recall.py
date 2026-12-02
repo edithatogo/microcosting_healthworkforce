@@ -5,8 +5,12 @@ import argparse
 import json
 from datetime import datetime, time, timedelta
 from decimal import Decimal
+from fractions import Fraction
+from hashlib import sha256
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+from pydantic import TypeAdapter
 
 from microcosting_healthworkforce.costing import (
     Activity,
@@ -16,6 +20,10 @@ from microcosting_healthworkforce.costing import (
     cost_dynamic,
 )
 from microcosting_healthworkforce.dapane_adapter import strict_json_object
+from microcosting_healthworkforce.exclusive_quotes import (
+    OnCallRollingRecallResult,
+    price_on_call_and_rolling_recall,
+)
 from microcosting_healthworkforce.recall_costing import (
     RecallCost,
     RollingRecallCost,
@@ -24,10 +32,11 @@ from microcosting_healthworkforce.recall_costing import (
 )
 from microcosting_healthworkforce.recall_windows import (
     RecallEvent,
+    RollingRecallPlan,
     plan_rolling_recall_payments,
 )
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
-from scripts.replay_wa_oncall_recall import SCENARIO
+from scripts.replay_wa_oncall_recall import SCENARIO, load_synthetic_case
 
 
 def _prices(
@@ -105,9 +114,8 @@ def replay(scenario: Path, agreement: Path) -> RecallCost:
     )
 
 
-def replay_rolling(scenario: Path, agreement: Path) -> RollingRecallCost:
-    """Compare three fictional calls using an explicit previous-start convention."""
-    prices = _prices(scenario, agreement)
+def _rolling_plan() -> RollingRecallPlan:
+    """Plan the three calls used by the selected WA examples."""
     start = datetime(2026, 11, 30, 18, tzinfo=ZoneInfo("Australia/Perth"))
     events = (
         RecallEvent("first", "fictional-worker", start, start + timedelta(minutes=5)),
@@ -124,13 +132,57 @@ def replay_rolling(scenario: Path, agreement: Path) -> RollingRecallCost:
             start + timedelta(hours=4, minutes=10),
         ),
     )
-    plan = plan_rolling_recall_payments(
+    return plan_rolling_recall_payments(
         events,
         timedelta(hours=3),
         "previous_start_half_open_v1",
         complete_history=True,
     )
-    return cost_rolling_recall_payments(prices, "hypothetical-consultant", plan)
+
+
+def replay_rolling(scenario: Path, agreement: Path) -> RollingRecallCost:
+    """Compare three fictional calls using an explicit previous-start convention."""
+    prices = _prices(scenario, agreement)
+    return cost_rolling_recall_payments(
+        prices,
+        "hypothetical-consultant",
+        _rolling_plan(),
+    )
+
+
+def replay_rolling_with_on_call(
+    scenario: Path,
+    agreement: Path,
+) -> OnCallRollingRecallResult:
+    """Settle the selected recall plan within one fictional WA on-call roster."""
+    rule, release, (recall, on_call) = load_synthetic_case(scenario, agreement)
+    plan = _rolling_plan()
+    first = plan.decisions[0].event
+    evidence = (
+        "Fictional consultant roster 18:00 to 23:10 Perth on 30 November 2026. "
+        "All qualifying recall starts are 18:00, 20:00 and 22:00 for 5, 10 and "
+        "10 minutes, with the previous-start three-hour minimum and contiguous "
+        "paid minimum placement. Both wage quotes apply for the whole case."
+    )
+    roster = on_call.model_copy(
+        update={
+            "allocation_id": "synthetic-rolling-roster",
+            "resource_id": first.allocation_id,
+            "starts_at": first.starts_at,
+            "ends_at": first.starts_at + timedelta(hours=5, minutes=10),
+            "quantity": Fraction(31, 6),
+            "selection_basis": evidence,
+            "evidence_id": "wa-rolling-on-call-scenario",
+            "evidence_sha256": sha256(evidence.encode()).hexdigest(),
+        },
+    )
+    return price_on_call_and_rolling_recall(
+        rule,
+        release,
+        roster,
+        plan,
+        recall.quote_id,
+    )
 
 
 def replay_senior_extension(scenario: Path, agreement: Path) -> CostResult:
@@ -201,17 +253,29 @@ def main() -> None:
     parser.add_argument("--agreement", type=Path, required=True)
     parser.add_argument("--scenario", type=Path, default=SCENARIO)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument(
+    method = parser.add_mutually_exclusive_group()
+    method.add_argument(
         "--senior-extension",
         action="store_true",
         help="Replay the authorised actual-time case across the 06:00 rate change",
     )
-    args = parser.parse_args()
-    receipt = (
-        replay_senior_extension(args.scenario, args.agreement).model_dump(mode="json")
-        if args.senior_extension
-        else _repeat_receipt(replay(args.scenario, args.agreement))
+    method.add_argument(
+        "--rolling-on-call",
+        action="store_true",
+        help="Price the previous-start recall plan and its on-call roster",
     )
+    args = parser.parse_args()
+    if args.rolling_on_call:
+        receipt = TypeAdapter(OnCallRollingRecallResult).dump_python(
+            replay_rolling_with_on_call(args.scenario, args.agreement),
+            mode="json",
+        )
+    elif args.senior_extension:
+        receipt = replay_senior_extension(args.scenario, args.agreement).model_dump(
+            mode="json",
+        )
+    else:
+        receipt = _repeat_receipt(replay(args.scenario, args.agreement))
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(receipt, stream, indent=2, allow_nan=False)
         stream.write("\n")

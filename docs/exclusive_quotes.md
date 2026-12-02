@@ -113,3 +113,36 @@ intervals. The exact total is AUD `19213/25`. The supplied paid window is
 the reviewed scenario choice for the two original recalls. Clause
 33(1)(c)(iii), printed page 39, provides the on-call exclusion.
 [WA medical practitioners agreement](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf#page=41)
+
+## Price a rolling recall plan with an on-call roster
+
+Pass an existing `RollingRecallPlan` to `price_on_call_and_rolling_recall`
+with the eligible roster and selected hourly recall quote. The roster's
+case evidence covers the complete qualifying recall history, the paid
+interval placement and both quote selections. Use the same opaque worker
+identity in the roster's `resource_id` and the recall events'
+`allocation_id`. The function rederives the plan from its original events,
+sends its paid intervals to the shared on-call ledger and retains the plan
+alongside the itemised result. Select a recall quote that covers every paid
+interval.
+
+The WA example combines the three workplace recalls at 18:00, 20:00 and
+22:00 with an 18:00 to 23:10 Perth roster on 30 November 2026. It supplies
+one three-hour minimum paid continuously from 18:00 and prices the third
+call's ten minutes separately. Actual work totals 25 minutes. The paid
+intervals leave on-call time from 21:00 to 22:00 and 22:10 to 23:10. The
+existing hourly quotes produce AUD 783.75 for recall and AUD 52.04 for
+on-call, exactly AUD 835.79. The fictional worker's eligibility, complete
+history, previous-start interpretation and placement are supplied scenario
+evidence. [Workplace recall and on-call exclusion](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf#page=41)
+
+```sh
+.venv/bin/python -m scripts.replay_wa_repeat_recall \
+  --rolling-on-call \
+  --agreement /private/path/to/medical-agreement.pdf \
+  --output /private/path/to/new-receipt.json
+```
+
+A real case needs its dates, worked times, roster, applicable rates and
+rule interpretation verified. Use the explicit paid-window interface when
+different quotes apply to the paid intervals.

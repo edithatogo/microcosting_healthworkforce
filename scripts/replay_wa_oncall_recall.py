@@ -25,8 +25,11 @@ SCENARIO = (
 )
 
 
-def replay(scenario: Path, agreement: Path) -> ExclusiveQuoteResult:
-    """Verify the held edition and price explicit, non-overlapping allocations."""
+def load_synthetic_case(
+    scenario: Path,
+    agreement: Path,
+) -> tuple[ExclusiveQuoteRule, UnitQuoteRelease, tuple[ExclusiveQuoteAllocation, ...]]:
+    """Read and verify the shared source, quote release and scenario inputs."""
     data = strict_json_object(scenario.read_text(encoding="utf-8"))
     release = UnitQuoteRelease.model_validate_json(json.dumps(data["release"]))
     rule = ExclusiveQuoteRule.model_validate_json(json.dumps(data["rule"]))
@@ -51,7 +54,12 @@ def replay(scenario: Path, agreement: Path) -> ExclusiveQuoteResult:
         msg = "This example only accepts synthetic scenario inputs"
         raise ValueError(msg)
     source.verify_bytes(agreement)
-    return price_exclusive_quotes(rule, release, allocations)
+    return rule, release, allocations
+
+
+def replay(scenario: Path, agreement: Path) -> ExclusiveQuoteResult:
+    """Price the explicitly selected, non-overlapping allocations."""
+    return price_exclusive_quotes(*load_synthetic_case(scenario, agreement))
 
 
 def main() -> None:
