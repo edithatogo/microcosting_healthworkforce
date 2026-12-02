@@ -90,6 +90,10 @@ the scoped ATO rates source in that release and substantiate component
 classification from the dated earnings rules.
 [ATO qualifying earnings guidance](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/what-payments-are-qualifying-earnings)
 
+A posting can carry an earned interval before 1 July and a payment date
+on or after 1 July. Retain the earned interval in the ledger and select
+the statutory basis and cap history using the local payment period.
+
 The eight linked award clauses retain separately stated paid-leave,
 work-related absence and legacy tertiary-scheme provisions. Apply those
 provisions using the actual appointment and arrangement evidence. The
