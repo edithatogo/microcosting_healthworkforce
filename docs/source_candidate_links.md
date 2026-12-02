@@ -148,8 +148,8 @@ finer targets; a linked cell may still contain unexamined roles.
 
 The [coverage manifest](../conductor/reviews/workforce-coverage-source-batches.json)
 lists the reviewed screening decisions and the 16 declared source batches.
-Run the installed Python 3.15.2 package against a checkout or extracted source
-archive to generate a candidate handoff.
+For metadata-only changes, point the installed Python 3.15.2 package at the
+checkout. The required Actions job qualifies the extracted source archive.
 
 ```sh
 python -m microcosting_healthworkforce.source_coverage_handoff \
@@ -164,11 +164,10 @@ supersession edges, and missing dimensions. The scope report and portfolio
 use their existing validation. The output is deterministic and requires a
 new file. Keep the resulting receipt with the private extraction evidence.
 
-The current inventory covers 576 screening decisions. It records narrow
-references for 469, including 85 of 96 research cells. The 107 decisions
-without a narrow reference include 96 employee-costing exclusions for
-genuine service contracts and 11 research routes with outstanding evidence.
-All 576 default prices remain excluded.
+Read `summary.total` and `summary.by_sector` in the handoff for the current
+coverage totals and default-price exclusions. The maintained scope review
+records the source details and pending cases.
+[Current coverage review](../conductor/reviews/workforce-costing-scope-20261130.md)
 
 ## Queensland nursing vehicle costs
 

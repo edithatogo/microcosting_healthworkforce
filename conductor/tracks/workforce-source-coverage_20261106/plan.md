@@ -969,6 +969,24 @@ remain excluded. Eleven research cells, both historical Victorian wage
 inputs and their individual applicability remain open.
 [Source review and wage comparison](../../reviews/workforce-costing-scope-20261130.md#clinical-education-and-hospital-research-sources--2-december-2026)
 
+### Dental education and pathology research sources — 2 December 2026
+
+Eight held records support six further research and academic references.
+Two ACT dental records retain separate scopes for the Level 2 position
+description and the 2024 Level 1–2 vacancy. The Tasmanian Medical Scientist
+role links its advertised 60.8-hour fortnight to the existing agreement.
+The historical dental placement fee remains separate from employee pay.
+Launceston and PathWest role evidence identifies research activities with
+case-specific terms. The Menzies report and journal article corroborate
+the NT historical dental study scope.
+
+The register contains 475 of 576 conditional references, including 91 of
+96 research references. The existing handoff reconciles 140 fine scopes,
+152 links to 127 cells, 139 source IDs and 131 held fingerprints. All 576
+broad defaults remain excluded. Five research cells and the two original
+Victorian wage inputs remain open.
+[Source review](../../reviews/workforce-costing-scope-20261130.md#dental-education-and-pathology-research-sources--2-december-2026)
+
 ## Phase 5: Coverage release, documentation and terminal handoff
 
 - [~] Task: Produce a versioned coverage release and source-to-extraction handoff.

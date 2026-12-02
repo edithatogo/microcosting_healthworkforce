@@ -114,6 +114,20 @@
       "sha256": "e80032e05e1f72dc0609ef1206e5f5e358261c1e7ca9217dd4cf26d00d239e11",
       "retrieved_at": "2026-12-02T05:43:46Z",
       "reason": "Hospitals North West advertises Allied Health Professional Level 4, permanent part-time day work up to 38 hours per fortnight. The headline AUD 131,122–138,984 matches the December 2025 AHP4-3 and AHP4-4 Qual entries. The prose gives a different lower figure and a truncated upper figure. The held agreement gives dated ordinary and qualification-dependent steps. Select actual work pattern, pay point, qualifications and first full pay period."
+    },
+    {
+      "source_id": "tas-doh-launceston-medical-scientist-529141",
+      "title": "Tasmanian Department of Health Medical Scientist 529141, Launceston",
+      "uri": "https://careers.jobs.tas.gov.au/jobs/medical-scientist-529141-north-tas-australia-60aced8b-751a-43eb-bb7b-c52fdd8b0f2d",
+      "edition": "Employer advertisement 529141 captured 2 December 2026. Advertised closing date 6 December 2026.",
+      "jurisdiction": "TAS",
+      "kind": "public hospital medical scientist recruitment notice",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "261c17f4a99c572dfd2d401d7b941101337066bdb07b867e1f76d5def8f647c9",
+      "retrieved_at": "2026-12-02T06:09:15Z",
+      "reason": "Launceston General Hospital Pathology advertises an Allied Health Professional Level 1–2 Medical Scientist who supports research and education. The role is permanent part-time shift work at 60.8 hours per fortnight. Confirm the actual pay step, qualification, shift allocation, employer and payroll dates."
     }
   ]
 }

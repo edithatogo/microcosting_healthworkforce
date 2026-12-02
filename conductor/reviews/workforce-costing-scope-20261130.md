@@ -13,11 +13,11 @@ such scopes. Review these scopes individually.
 | Public | 96 | 96 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 85 | Identify the appointing university, hospital or institute and the staff stream. |
+| Research and academic | 96 | 91 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 469 targets have at least one specific salary, condition or source-scope
+The 475 targets have at least one specific salary, condition or source-scope
 reference for a defined subset of employers or roles.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,7 +29,7 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 107 targets comprise 11 research appointment
+not an accepted price. The other 101 targets comprise five research appointment
 routes and 96 purchased-service exclusions. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -225,6 +225,30 @@ agreement and case-level payroll dates to determine the applicable rates.
 [Tasmanian scope register](workforce-tas-role-fine-scopes.json) ·
 [Other research sources](workforce-research-appointments-sources.json) ·
 [Other research scopes](workforce-research-appointments-fine-scopes.json)
+
+### Dental education and pathology research sources — 2 December 2026
+
+Eight held records support six further research and clinical education
+cells. Two separate ACT dental scopes share one broad cell. The Tasmanian
+pathology appointment reuses the held allied health agreement.
+
+| Jurisdiction | Scoped evidence | Inputs still needed for costing |
+| --- | --- | --- |
+| ACT | Level 2 dentist position description with clinical supervision duties and a separate 2024 Gazette Level 1–2 vacancy, position 25853. | Confirm the role identity, appointed grade, agreement, work allocation and payroll period. The Gazette figures belong to the historical recruitment edition. |
+| VIC | Royal Children's Hospital fractional fixed-term Junior Consultant Paediatric Dentist, with teaching and research duties. | Confirm the appointment fraction, classification, agreement edition and research allocation. |
+| WA | PathWest QEII haematology staff presenting a clinical research collaboration with WA Country Health Service. | Confirm the participant's actual employer, classification, study duties and paid time. |
+| TAS | Launceston General Hospital AHP Level 1–2 Medical Scientist research and education duties. Commonwealth report of supervised final-year dental placements in Hobart, Launceston and Devonport. | Select the science appointment's pay step and shift allocation. Establish the dental supervisor's occupation, appointment and paid duties independently of the placement fee. |
+| NT | Menzies 2004 annual report and the published 2008 methods for Wave III of the Aboriginal Birth Cohort dental study. | Establish the historical joint appointment and paid research time. |
+
+The Tasmanian science vacancy specifies permanent part-time shift work at
+60.8 hours per fortnight. The dental placement report describes a bundled
+historical institutional fee. Its supervision, assistant and supply costs
+require independent employee rates and quantities before microcosting.
+
+[Research sources](workforce-research-appointments-sources.json) ·
+[Research scopes](workforce-research-appointments-fine-scopes.json) ·
+[Tasmanian sources](workforce-tas-role-sources.json) ·
+[Tasmanian scopes](workforce-tas-role-fine-scopes.json)
 
 ### Public hospital, ambulance and research appointments — 2 December 2026
 

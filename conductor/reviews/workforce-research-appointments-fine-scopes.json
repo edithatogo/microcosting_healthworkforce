@@ -826,6 +826,92 @@
       "source_ids": [
         "nt-health-clinical-trials-pharmacy-service-presentation"
       ]
+    },
+    {
+      "scope_id": "vic-rch-paediatric-dentist-research-teaching",
+      "jurisdiction": "VIC",
+      "industrial_system": "Victorian public health employment",
+      "employer_class": "Public paediatric dental consultant",
+      "employer": "The Royal Children's Hospital",
+      "occupation": "Junior Consultant Paediatric Dentist with teaching and research duties",
+      "classification": null,
+      "employment_type": "Fixed term",
+      "work_pattern": "Fractional",
+      "source_ids": [
+        "vic-rch-paediatric-dentist-position-description"
+      ],
+      "instrument_family": "Victorian Medical Specialists Enterprise Agreement"
+    },
+    {
+      "scope_id": "act-chs-dentist-2-clinical-supervision",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "Public community dental clinical education",
+      "employer": null,
+      "occupation": "Dentist supervising clinical placements",
+      "classification": "Dentist Level 2",
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "act-chs-dentist-2-clinical-supervision-description"
+      ]
+    },
+    {
+      "scope_id": "act-gazette-dentist-25853-clinical-supervision",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "Historical public community dental clinical education",
+      "employer": null,
+      "occupation": "Dentist supervising clinical placements",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "act-gazette-dentist-25853-20240509"
+      ]
+    },
+    {
+      "scope_id": "tas-public-dental-student-placement-supervision",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian state public sector",
+      "employer_class": "Public dental clinical education partnership",
+      "employer": null,
+      "occupation": "Clinical supervisor for final-year dental placements",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "tas-rural-dental-placement-feasibility-report-2022"
+      ]
+    },
+    {
+      "scope_id": "wa-pathwest-qeii-haematology-scientist-research",
+      "jurisdiction": "WA",
+      "industrial_system": "WA public health employment",
+      "employer_class": "Public pathology research collaboration",
+      "employer": "PathWest Laboratory Medicine WA",
+      "occupation": "Medical scientist contributing to a declared haematology research activity",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "wa-pathwest-qeii-haematology-research-20260511"
+      ]
+    },
+    {
+      "scope_id": "nt-abc-wave-iii-dental-research-collaboration",
+      "jurisdiction": "NT",
+      "industrial_system": null,
+      "employer_class": "Historical joint clinical dental research study",
+      "employer": null,
+      "occupation": "Dentist contributing to the Wave III dental study",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "nt-menzies-2004-birth-cohort-dental-research",
+        "nt-abc-wave-iii-dental-methods-2008"
+      ]
     }
   ],
   "links": [
@@ -1298,6 +1384,54 @@
       "broad": {
         "jurisdiction": "NT",
         "profession_family": "pharmacy",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-rch-paediatric-dentist-research-teaching",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "dental",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "act-chs-dentist-2-clinical-supervision",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "dental",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "act-gazette-dentist-25853-clinical-supervision",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "dental",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "tas-public-dental-student-placement-supervision",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "dental",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "wa-pathwest-qeii-haematology-scientist-research",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "health_science_pathology",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-abc-wave-iii-dental-research-collaboration",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "dental",
         "sector": "research_academic"
       }
     }
