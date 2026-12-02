@@ -1253,8 +1253,8 @@ activity crossing it. Historical inputs remain unchanged; a reviewed successor
 must name the source calendar and use a new release ID. This does not qualify
 individual sources, wider rule composition or the complete dynamic phase.
 
-- [~] Task: Write failing temporal/rule-state tests before implementation.
-  - [ ] Cover wage/condition/classification/FTE transitions, uncovered/overlapping
+- [x] Task: Write failing temporal/rule-state tests before implementation.
+  - [x] Cover wage/condition/classification/FTE transitions, uncovered/overlapping
     dates, pay-period boundaries, overnight shifts, explicit local calendars/timezones
     and duration/quantity units. Calendar/holiday inputs are versioned, not guessed.
   - [x] Cover ordering, cumulative overtime/eligibility history, exclusive/stacked
@@ -1275,16 +1275,20 @@ individual sources, wider rule composition or the complete dynamic phase.
   - [x] Demonstrate simple hand-calculated dated activities and nontrivial rule
     boundaries; report unsupported rules as capability gaps rather than approximating
     them with an undocumented average multiplier.
-- [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
-  - [ ] Review temporal splits, state transitions, totals and provenance; retain
+- [x] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
+  - [x] Review temporal splits, state transitions, totals and provenance; retain
     failing boundary cases and verify no hidden quantity/cash-saving assumptions.
 
 The [installed overtime replay](../../reviews/workforce-package-qualification-20261202.md#exact-overtime-work-history)
 verified exact carry-over across a 40-minute batch boundary, both an
 assignment and a tier change, and a Brisbane midnight salary and rule
 transition. The existing exclusive, minimum and recall checks cover the
-reviewed interactions. Versioned calendar inputs and holiday precedence
-remain open at the temporal checkpoint.
+reviewed interactions. The [versioned holiday replay](../../reviews/workforce-package-qualification-20261202.md#versioned-public-holiday-roster)
+closes the full-day calendar and cash-precedence checkpoint. The supported
+single-threshold roster carries work through local midnight and checks
+the calendar and rule sources. Part-day holidays, statutory substitution
+agreements and employer-specific stacking, minimums or time credits retain
+their own evidence and implementation needs.
 
 ### Rolling recall and paid on-call time — 2 December 2026
 

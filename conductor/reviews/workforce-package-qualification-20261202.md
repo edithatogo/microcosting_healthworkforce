@@ -333,8 +333,37 @@ The wheel SHA-256 is
 Only the four overtime modules and the wheel record changed from the
 prior wheel. The installed check receipt is
 `9fc0fd1e500faa3f141fef85a0f55a0052e5515ea7dbb07483c68f5461a9025b`.
-An explicit versioned holiday calendar and public-holiday precedence
-remain a separate capability gap.
+
+## Versioned public-holiday roster
+
+One local calendar and a reviewed full-day cash rule now use the existing
+roster date splits, exact salary premium and worked-hour counter. Five
+focused holiday cases exercise precedence, the midnight boundary,
+and rejection of incomplete, expired or mismatched calendars. The
+synthetic overnight roster cost exactly AUD 325/2. Its half-hour holiday
+portion credited actual work and added AUD 75/2 in holiday premium once.
+Forty-seven focused CLI, roster and assignment tests passed on Python 3.15.2.
+[Calendar and rule inputs](../../docs/condition_snapshot_cli.md#full-day-public-holiday-pay)
+
+The Queensland 2025 show holiday table identifies 7 July for the City of
+Townsville. For a hypothetical permanent Level 1 support-services worker,
+the held 2025 determination lists AUD 25.74 ordinary and AUD 64.35 on a
+public holiday. The selected full-time rules in MA000027 clauses
+25.2(a)(iii) and 33.2 support the holiday rate for both hours in the
+declared case. The installed CLI priced two hours at exactly AUD 128.70,
+with one hour on each side of the 76-hour threshold and AUD 77.22 of
+holiday premium. The scenario assumes the declared instrument, location,
+pay period and eligibility. [Queensland calendar](https://www.qld.gov.au/recreation/travel/holidays/show#dates2025)
+· [Award](https://awards.fairwork.gov.au/MA000027.html)
+· [2025 determination](https://www.fwc.gov.au/documents/awardsandorders/pdf/pr786565.pdf)
+
+The prior CLI rejected the new rule object. Plain and tiered roster results
+retained byte parity on the previous cases. The installed wheel SHA-256 is
+`dc9b46189be7a4d26f3c2bfb730faf4183ef821a108487ba27ad743bc084a887`.
+The installed receipt is
+`d0ba7d82458d94bf0f82b8d0093c29532361ff38ae0dfc733479667bbddbd102`.
+It binds the calendar and award captures, the verified determination bytes,
+the requests and the result.
 
 ## Remaining evidence
 

@@ -60,6 +60,7 @@ from microcosting_healthworkforce.minimum_engagement import (
 from microcosting_healthworkforce.roster_costing import (
     OvertimeRule,
     PayPeriod,
+    RosterHolidayPolicy,
     cost_overtime_period,
 )
 from microcosting_healthworkforce.rule_interaction import (
@@ -87,7 +88,12 @@ class RosterRequest(QuoteModel):
     """Explicit roster history and overtime rule for a single worker."""
 
     period: PayPeriod
-    rule: OvertimeRule | tuple[OvertimeRule, ...] | TieredOvertimeRule
+    rule: (
+        OvertimeRule
+        | tuple[OvertimeRule, ...]
+        | TieredOvertimeRule
+        | RosterHolidayPolicy
+    )
     activities: tuple[Activity, ...]
     timezone: str
 
