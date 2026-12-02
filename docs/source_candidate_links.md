@@ -170,6 +170,16 @@ supersession edges, and missing dimensions. The scope report and portfolio
 use their existing validation. The output is deterministic and requires a
 new file. Keep the resulting receipt with the private extraction evidence.
 
+Recover the exact screened edition with the source archive and the
+candidate fingerprint in the
+[shared qualification](../conductor/reviews/workforce-package-qualification-20261202.md#shared-release-candidate-and-static-dispositions).
+The screen covers 576 jurisdiction, profession and sector cells. The
+conditional reference count measures the presence of a narrower lead.
+Multiple fine scopes can share one held edition, and employer, grade,
+employment basis and applicable date still govern an individual costing.
+Retain conflicting editions and source retrieval receipts with the
+individual review before admitting a condition.
+
 Read `summary.total` and `summary.by_sector` in the handoff for the current
 coverage totals and default-price exclusions. The maintained scope review
 records the source details and pending cases.
