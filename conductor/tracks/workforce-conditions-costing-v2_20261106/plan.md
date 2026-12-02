@@ -1161,6 +1161,27 @@ previous standalone recall and senior-extension receipts matched byte for
 byte. Travel, normal-duty boundaries and wider source-specific interactions
 remain separate qualification items.
 
+### WA workplace travel and normal duty — 2 December 2026
+
+The [workplace travel replay](../../../docs/recall_windows.md#wa-workplace-travel-and-normal-duty)
+tests an earlier eligible journey and a later journey inside the two-hour
+normal-duty window. The previous-start decision reads the original work
+start. The first call has a selected three-hour contiguous paid minimum
+from 17:00 Perth time. The second pays 30 minutes from 20:15 to 20:45.
+The plan records 55 observed work minutes and 210 paid recall minutes.
+The source-bound example totals 3465/4 AUD. The exact two-hour rule takes
+an explicit reviewed travel choice. The planner rejects overlapping
+minimum placements and the cost API revalidates the retained source clocks.
+
+Thirty-six affected Python 3.15.2 tests passed and one optional Dapane case
+skipped in the provider-only environment. The installed wheel reproduced the
+new result outside the checkout and matched the previous repeat, senior
+extension and rolling on-call receipts byte for byte. The installed Dapane
+evaluator agreed on the exact supplied interval costs. The package archives
+contain the modified runtime and licence. Longer-chain source interpretation,
+concurrent normal-duty payments and applicable rate changes stay subject to
+their own qualification.
+
 ## Phase 6: API/CLI integration, scenarios and documentation
 
 - [~] Task: Write failing public-interface integration tests first.

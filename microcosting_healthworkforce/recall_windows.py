@@ -3,6 +3,7 @@
 
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from itertools import pairwise
 from typing import Literal
 lazy from collections.abc import Iterable, Iterator
 
@@ -61,6 +62,32 @@ class RollingRecallPlan:
     decisions: tuple[RollingRecallDecision, ...]
     paid_intervals: tuple[RecallPaidInterval, ...]
     worked_microseconds: int
+    payable_microseconds: int
+
+
+@dataclass(frozen=True)
+class WaWorkplaceRecall:
+    """Original work, direction, outbound journey and next normal duty."""
+
+    event: RecallEvent
+    recalled_at: datetime
+    on_call: bool
+    journey_starts_at: datetime | None
+    normal_duty_starts_at: datetime | None
+
+
+@dataclass(frozen=True)
+class WaWorkplaceRecallPlan:
+    """Keep work-start decisions and the separately derived paid intervals."""
+
+    method: Literal["wa_previous_start_contiguous_v1"]
+    complete_history: bool
+    travel_at_two_hours: Literal["include", "exclude"] | None
+    recalls: tuple[WaWorkplaceRecall, ...]
+    decisions: tuple[RollingRecallDecision, ...]
+    eligible_intervals: tuple[RecallPaidInterval, ...]
+    paid_intervals: tuple[RecallPaidInterval, ...]
+    observed_work_microseconds: int
     payable_microseconds: int
 
 
@@ -149,10 +176,9 @@ def plan_recall_windows(
 def _rolling_decisions(
     ordered: list[RecallEvent],
     minimum: timedelta,
-) -> tuple[list[RollingRecallDecision], list[RecallPaidInterval]]:
-    """Choose minima from the preceding qualifying start."""
+) -> list[RollingRecallDecision]:
+    """Choose minima from the preceding qualifying work start."""
     decisions: list[RollingRecallDecision] = []
-    guarantees: list[RecallPaidInterval] = []
     prior: RecallEvent | None = None
     for event in ordered:
         start = event.starts_at.astimezone(UTC)
@@ -163,18 +189,27 @@ def _rolling_decisions(
         decisions.append(
             RollingRecallDecision(event, prior.event_id if prior else None, applies),
         )
-        if applies:
-            guarantees.append(
-                RecallPaidInterval(
-                    "minimum",
-                    event.event_id,
-                    event.allocation_id,
-                    start,
-                    start + minimum,
-                ),
-            )
         prior = event
-    return decisions, guarantees
+    return decisions
+
+
+def _minimum_intervals(
+    decisions: list[RollingRecallDecision],
+    eligible: list[RecallEvent],
+    minimum: timedelta,
+) -> list[RecallPaidInterval]:
+    """Place chosen minima from the corresponding eligible payment starts."""
+    return [
+        RecallPaidInterval(
+            "minimum",
+            event.event_id,
+            event.allocation_id,
+            event.starts_at.astimezone(UTC),
+            event.starts_at.astimezone(UTC) + minimum,
+        )
+        for decision, event in zip(decisions, eligible, strict=True)
+        if decision.minimum_applies
+    ]
 
 
 def uncovered_intervals(
@@ -255,8 +290,11 @@ def plan_rolling_recall_payments(
         msg = "Rolling recall planning requires complete qualifying history"
         raise ValueError(msg)
     ordered = _ordered_events(events)
-    decisions, guarantees = _rolling_decisions(ordered, minimum)
-    paid = _rolling_paid_intervals(ordered, guarantees)
+    decisions = _rolling_decisions(ordered, minimum)
+    paid = _rolling_paid_intervals(
+        ordered,
+        _minimum_intervals(decisions, ordered, minimum),
+    )
     return RollingRecallPlan(
         method,
         minimum,
@@ -282,3 +320,120 @@ def validate_rolling_recall_plan(plan: RollingRecallPlan) -> None:
     if checked != plan:
         msg = "Recall payment plan does not match its original events"
         raise ValueError(msg)
+
+
+def _wa_eligible_interval(
+    recall: WaWorkplaceRecall,
+    travel_at_two_hours: Literal["include", "exclude"] | None,
+) -> RecallEvent:
+    """Use qualified WA payment boundaries and retain the original work clock."""
+    if type(recall.on_call) is not bool:
+        msg = "WA recall requires an explicit on-call status"
+        raise ValueError(msg)
+    for instant in (
+        recall.recalled_at,
+        recall.journey_starts_at,
+        recall.normal_duty_starts_at,
+    ):
+        if instant is not None and instant.utcoffset() is None:
+            msg = "WA recall boundary timestamps must be timezone aware"
+            raise ValueError(msg)
+    work = recall.event
+    work_start = work.starts_at.astimezone(UTC)
+    called = recall.recalled_at.astimezone(UTC)
+    journey = recall.journey_starts_at
+    departure = journey.astimezone(UTC) if journey is not None else work_start
+    if not called <= departure <= work_start:
+        msg = "WA recall needs ordered direction, journey and work evidence"
+        raise ValueError(msg)
+    work_end = work.ends_at.astimezone(UTC)
+    duty = (
+        recall.normal_duty_starts_at.astimezone(UTC)
+        if recall.normal_duty_starts_at is not None
+        else None
+    )
+    ends_at = min(work_end, duty) if duty is not None else work_end
+    if ends_at <= work_start:
+        msg = "WA recall needs a positive work interval before normal duty"
+        raise ValueError(msg)
+    travel_possible = not recall.on_call and departure < work_start
+    lead = duty - called if duty is not None else None
+    threshold = timedelta(hours=2)
+    if travel_possible and lead == threshold and travel_at_two_hours is None:
+        msg = "Select a reviewed travel treatment at the exact two-hour boundary"
+        raise ValueError(msg)
+    pay_travel = travel_possible and (
+        lead is None
+        or lead > threshold
+        or (lead == threshold and travel_at_two_hours == "include")
+    )
+    starts_at = departure if pay_travel else work_start
+    return RecallEvent(work.event_id, work.allocation_id, starts_at, ends_at)
+
+
+def plan_wa_workplace_recall_payments(
+    recalls: tuple[WaWorkplaceRecall, ...],
+    method: Literal["wa_previous_start_contiguous_v1"],
+    *,
+    complete_history: bool,
+    travel_at_two_hours: Literal["include", "exclude"] | None = None,
+) -> WaWorkplaceRecallPlan:
+    """Apply a reviewed WA previous-work-start and contiguous minimum choice.
+
+    Supply complete qualifying clause 33(2)(a)(i) history. Travel can affect
+    payment start. Minimum eligibility uses original work starts. Choose and
+    substantiate the supplied placement before using this method for payroll.
+    """
+    if method != "wa_previous_start_contiguous_v1" or travel_at_two_hours not in (
+        None,
+        "include",
+        "exclude",
+    ):
+        msg = "Select the WA workplace recall and supported travel conventions"
+        raise ValueError(msg)
+    if complete_history is not True:
+        msg = "WA recall planning requires complete qualifying history"
+        raise ValueError(msg)
+    ordered = _ordered_events(tuple(recall.event for recall in recalls))
+    minimum = timedelta(hours=3)
+    decisions = _rolling_decisions(ordered, minimum)
+    by_event = {recall.event.event_id: recall for recall in recalls}
+    ordered_recalls = tuple(by_event[event.event_id] for event in ordered)
+    eligible = [
+        _wa_eligible_interval(item, travel_at_two_hours) for item in ordered_recalls
+    ]
+    if any(
+        (following.journey_starts_at or following.event.starts_at).astimezone(UTC)
+        < prior.event.ends_at.astimezone(UTC)
+        for prior, following in pairwise(ordered_recalls)
+    ):
+        msg = "WA recall work and journey evidence overlap"
+        raise ValueError(msg)
+    guarantees = _minimum_intervals(decisions, eligible, minimum)
+    if any(b.starts_at < a.ends_at for a, b in pairwise(guarantees)):
+        msg = "Overlapping WA minimum placements require a reviewed allocation"
+        raise ValueError(msg)
+    paid = _rolling_paid_intervals(eligible, guarantees)
+    return WaWorkplaceRecallPlan(
+        method,
+        complete_history,
+        travel_at_two_hours,
+        ordered_recalls,
+        tuple(decisions),
+        tuple(
+            RecallPaidInterval(
+                "actual",
+                e.event_id,
+                e.allocation_id,
+                e.starts_at,
+                e.ends_at,
+            )
+            for e in eligible
+        ),
+        tuple(paid),
+        sum(
+            _micros(e.ends_at.astimezone(UTC) - e.starts_at.astimezone(UTC))
+            for e in ordered
+        ),
+        sum(_micros(item.ends_at - item.starts_at) for item in paid),
+    )

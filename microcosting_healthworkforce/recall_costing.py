@@ -14,9 +14,12 @@ from microcosting_healthworkforce.costing import (
 )
 from microcosting_healthworkforce.recall_windows import (
     RecallEvent,
+    RecallPaidInterval,
     RecallWindow,
     RollingRecallPlan,
+    WaWorkplaceRecallPlan,
     plan_recall_windows,
+    plan_wa_workplace_recall_payments,
     validate_rolling_recall_plan,
 )
 
@@ -36,6 +39,14 @@ class RollingRecallCost:
 
     method_id: str
     plan: RollingRecallPlan
+    ledger: CostResult
+
+
+@dataclass(frozen=True)
+class WaWorkplaceRecallCost:
+    """Retain the WA planning evidence with its precomputed-rate ledger."""
+
+    plan: WaWorkplaceRecallPlan
     ledger: CostResult
 
 
@@ -85,6 +96,18 @@ def cost_rolling_recall_payments(
         msg = "Recall pricing requires a resource identity"
         raise ValueError(msg)
     validate_rolling_recall_plan(plan)
+    return RollingRecallCost(
+        "previous_start_flat_rate_v1",
+        plan,
+        _price_paid_intervals(release, resource_id, plan.paid_intervals),
+    )
+
+
+def _price_paid_intervals(
+    release: CostRelease,
+    resource_id: str,
+    intervals: tuple[RecallPaidInterval, ...],
+) -> CostResult:
     activities = tuple(
         Activity(
             activity_id=f"recall-payment:{index}",
@@ -94,10 +117,30 @@ def cost_rolling_recall_payments(
             ends_at=interval.ends_at,
             resources=Decimal(1),
         )
-        for index, interval in enumerate(plan.paid_intervals)
+        for index, interval in enumerate(intervals)
     )
-    return RollingRecallCost(
-        "previous_start_flat_rate_v1",
+    return cost_dynamic(release, activities)
+
+
+def cost_wa_workplace_recall_payments(
+    release: CostRelease,
+    resource_id: str,
+    plan: WaWorkplaceRecallPlan,
+) -> WaWorkplaceRecallCost:
+    """Price a checked WA payment plan using explicit, reviewed interval rates."""
+    if not resource_id.strip():
+        msg = "Recall pricing requires a resource identity"
+        raise ValueError(msg)
+    checked = plan_wa_workplace_recall_payments(
+        plan.recalls,
+        plan.method,
+        complete_history=plan.complete_history,
+        travel_at_two_hours=plan.travel_at_two_hours,
+    )
+    if checked != plan:
+        msg = "WA recall payment plan does not match its original evidence"
+        raise ValueError(msg)
+    return WaWorkplaceRecallCost(
         plan,
-        cost_dynamic(release, activities),
+        _price_paid_intervals(release, resource_id, plan.paid_intervals),
     )
