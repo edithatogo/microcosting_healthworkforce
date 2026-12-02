@@ -746,7 +746,10 @@ The installed Python 3.15.2 package reconciled all 20 sheets, 94 physical
 regions, 273 sections and 27,929 populated cells in the pinned workbook.
 The 99 files in the main package matched the source and installed copies. The row
 crosswalk assigned 129 indexed sections, 137 linked output sections and
-seven explicit context, header, formula or unresolved sections. It retained
+seven explicit context, header, formula or unresolved sections. Indexing the
+five Assumptions rows moved `WS19-R01` from the earlier context group into the
+indexed group. This accounts for the change from 128 indexed and eight other
+sections at the structural checkpoint. The verification retained
 all 9,299 absent formula caches and the empty `Labour - BY (%)` sheet.
 [Candidate profile and row crosswalk](../../../docs/workbook_candidate_profile.md#reconcile-the-candidate-row-crosswalk)
 
