@@ -1,8 +1,12 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Keep Tasmanian employment-register roles and salary columns conditional."""
 
+from collections import Counter
+from datetime import date
 from pathlib import Path
 
+from microcosting_healthworkforce.condition_candidates import PublishedWageCandidates
+from microcosting_healthworkforce.source_coverage_handoff import load_coverage_handoff
 from microcosting_healthworkforce.source_fine_scopes import (
     FineScopeInventory,
     review_fine_scopes,
@@ -87,6 +91,18 @@ def test_tas_register_links_roles_without_assuming_a_worker_or_pay_point() -> No
             "Rural Medical Practitioner",
             "tas-rural-medical-2025",
         ),
+        "tas-rural-medical-2022-employer-approved-recall": (
+            "Rural Medical Practitioner",
+            "medical",
+            "Rural Medical Practitioner",
+            "tas-rural-medical-2022",
+        ),
+        "tas-medical-2025-schedule-1": (
+            "Medical Practitioner",
+            "medical",
+            "Schedule 1 medical classifications",
+            "tas-medical-2025",
+        ),
     }
     research_work_patterns = {
         "tas-doh-occupational-therapy-education-lead-ahp4": (
@@ -134,12 +150,73 @@ def test_tas_register_links_roles_without_assuming_a_worker_or_pay_point() -> No
     )
     assert_that(oral.instrument_family is None)
     assert_that(oral.source_ids == ("tas-doh-oral-health-register-2026",))
+    assert_that(all(record.applicability == "unresolved" for record in sources.records))
     assert_that(
-        all(
-            record.holding == "held" and record.applicability == "unresolved"
+        {
+            record.source_id: record.holding
             for record in sources.records
-        ),
+            if record.holding != "held"
+        }
+        == {"tas-rural-medical-2022-decision": "referenced_only"},
     )
     assert_that(
         all(decision.default_costing == "excluded" for decision in decisions.values()),
+    )
+
+
+def test_tas_medical_wages_preserve_distinct_schedules_and_triggers() -> None:
+    """Retain rates and the missing earlier Level 4A cell as published."""
+    root = Path(__file__).resolve().parents[1]
+    reviews = root / "conductor" / "reviews"
+    portfolio = load_coverage_handoff(root).portfolio
+    expected_chains = {
+        "tas-rural-medical-2022-employer-approved-recall": (
+            "tas-rural-medical-2022",
+            "tas-rural-medical-2022-decision",
+        ),
+        "tas-rural-medical-2025-employer-approved-recall": (
+            "tas-rural-medical-2022",
+            "tas-rural-medical-2025",
+            "tas-rural-medical-2025-decision",
+        ),
+        "tas-medical-2025-schedule-1": (
+            "tas-medical-2025",
+            "tas-medical-2025-decision",
+        ),
+    }
+    for scope, chain in expected_chains.items():
+        assert_that(portfolio.related_source_chain(scope) == chain)
+    wages = PublishedWageCandidates.model_validate_json(
+        (reviews / "workforce-tas-medical-wage-source-rates.json").read_bytes(),
+    )
+    wages.check_sources(portfolio.sources)
+    assert_that(all(row.date_basis == "first_full_pay_period" for row in wages.records))
+    assert_that(
+        [
+            (row.source_id, row.trigger_on, row.amounts_aud)
+            for row in wages.records
+            if row.classification == "Rural Medical Practitioner"
+        ]
+        == [
+            ("tas-rural-medical-2022", date(2023, 9, 1), {"hour": "191.64"}),
+            ("tas-rural-medical-2022", date(2024, 4, 1), {"hour": "197.39"}),
+            ("tas-rural-medical-2025", date(2025, 4, 1), {"hour": "203.31"}),
+            ("tas-rural-medical-2025", date(2026, 4, 1), {"hour": "209.41"}),
+        ],
+    )
+    annual = tuple(row for row in wages.records if row.source_id == "tas-medical-2025")
+    assert_that(len(annual) + 4 == len(wages.records))
+    assert_that(all(row.amounts_aud.keys() == {"year"} for row in annual))
+    assert_that(
+        Counter(row.trigger_on for row in annual)
+        == {date(2025, 1, 1): 35, date(2026, 1, 1): 36},
+    )
+    by_id = {row.candidate_id: row for row in annual}
+    assert_that("tas-medical-mp-l4a-2025-01-01" not in by_id)
+    assert_that(
+        by_id["tas-medical-mp-l4a-2026-01-01"].amounts_aud == {"year": "121540"},
+    )
+    assert_that(by_id["tas-medical-mp-l3-2026-01-01"].amounts_aud == {"year": "105029"})
+    assert_that(
+        by_id["tas-medical-ssmp-l3-2026-01-01"].amounts_aud == {"year": "319701"},
     )

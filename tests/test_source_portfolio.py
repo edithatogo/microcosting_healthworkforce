@@ -33,9 +33,9 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 304
-_SOURCE_RECORD_COUNT = 201
-_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 533, 480, _SOURCE_RECORD_COUNT, 192)
+_FINE_SCOPE_COUNT = 306
+_SOURCE_RECORD_COUNT = 205
+_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 535, 480, _SOURCE_RECORD_COUNT, 195)
 
 
 def test_historical_wages_bind_held_primary_editions() -> None:
@@ -235,16 +235,6 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
             and award.authority == "primary"
             and award.applicability == "unresolved"
             for award in national_awards
-        ),
-    )
-    rural_sources = ("tas-rural-medical-2025", "tas-rural-medical-2025-decision")
-    rural_scope = "tas-rural-medical-2025-employer-approved-recall"
-    assert_that(portfolio.related_source_chain(rural_scope) == rural_sources)
-    assert_that(
-        all(
-            sources[source_id].holding == "held"
-            and sources[source_id].applicability == "unresolved"
-            for source_id in rural_sources
         ),
     )
     previous = sources["wa-pacts-2020-agreement"]

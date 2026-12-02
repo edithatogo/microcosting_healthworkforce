@@ -2118,3 +2118,52 @@ Eight focused register and example cases passed on Python 3.15.2. A reused
 installed wheel outside the checkout verified all three held source hashes,
 loaded the revised register and reproduced both exact amounts through Workforce
 and Dapane. Its 90 installed Python modules matched the current source bytes.
+
+## Tasmanian medical wage schedules — 3 December 2026
+
+The filed 2022 rural agreement states operation from 1 July 2022 through
+30 December 2024. The Commission approved it on 31 July 2024. The 2025 rural
+agreement cancels that edition, with a stated term of 1 January 2025 through
+30 December 2026. The register retains the stated dates and links the two
+agreements through supersession. The 2022 filing reasons are an indexed reference.
+Its source file and decision have separate holding states.
+[2022 agreement, clauses 4 and 8](https://www.tic.tas.gov.au/__data/assets/pdf_file/0009/771489/Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf#page=4)
+· [2022 approval, paragraph 7](https://www.tic.tas.gov.au/__data/assets/pdf_file/0003/771438/2024-TASIC-15-T15145-of-2024-Filing-of-the-Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf#page=4)
+· [2025 approval, paragraphs 8–9](https://www.tic.tas.gov.au/__data/assets/pdf_file/0009/855081/2026-TASIC-24-T15338-of-2026-Filing-of-Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=3)
+
+The [wage candidate file](../../reviews/workforce-tas-medical-wage-source-rates.json)
+retains four rural hourly amounts of AUD 191.64, 197.39, 203.31 and 209.41, with
+first-full-pay-period triggers on 1 September 2023 and 1 April 2024, 2025 and
+2026 respectively. The two undated comparison amounts remain in the source
+tables. Clause 8.3 includes specified leave compensation in the hourly amounts.
+Each edition's clause 11.2 describes the separate one-hour exclusion, capped
+travel, quarter-hour rounding and two-hour minimum. Governing payroll evidence
+is still needed to select the reference call in a longer repeat chain and to
+combine a partial exclusion with travel caps, rounding and the minimum.
+[2022 recall, PDF pages 6–7](https://www.tic.tas.gov.au/__data/assets/pdf_file/0009/771489/Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf#page=6)
+· [2025 rural wages, PDF page 5](https://www.tic.tas.gov.au/__data/assets/pdf_file/0006/855339/Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=5)
+· [2025 recall, PDF pages 8–9](https://www.tic.tas.gov.au/__data/assets/pdf_file/0006/855339/Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=8)
+
+The separate general Medical Practitioners Agreement was approved on 13 May
+2026 with a stated term of 2 August 2025 through 1 August 2026. Schedule 1
+provides 35 January 2025 comparison amounts and 36 January 2026 amounts across
+medical practitioners, career medical officers and specialists. The 2025
+column predates the agreement's stated operative date. Use the predecessor to
+qualify wages for that period. The Level 4A comparison cell is blank. Clause
+9 applies that classification to appointments after registration. Clause 7.2
+limits eligibility for the 2026 increase to employees covered at registration.
+Verify the appointment, registration, actual pay period and any later
+instrument before costing.
+[General agreement, Schedule 1](https://www.tic.tas.gov.au/__data/assets/pdf_file/0008/855341/Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=17)
+· [General agreement decision, paragraphs 9–11](https://www.tic.tas.gov.au/__data/assets/pdf_file/0008/855080/2026-TASIC-23-T15338-of-2026-Filing-of-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=4)
+
+The two additional scope links are both for the existing Tasmanian public
+medical target. Each wage row binds to the held agreement's SHA-256 and uses
+the existing successor bundle interface. All 576 broad targets remain excluded
+from default costing.
+
+Twelve focused source tests passed on Python 3.15.2. The existing installed
+exporter ran outside the checkout against the built source distribution and
+exported all 75 candidates. Its 102 installed Python modules matched the
+distribution. Five held PDF hashes matched the registry. The wage input
+SHA-256 is `ba5b00f9fdfe29a85671dd1168a0f1cbe9142e4e3e024ff67e8d5afff8a19e33`.

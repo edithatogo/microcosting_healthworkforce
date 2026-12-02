@@ -1,0 +1,906 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "records": [
+    {
+      "candidate_id": "tas-rmp-2023-09-01",
+      "classification": "Rural Medical Practitioner",
+      "source_id": "tas-rural-medical-2022",
+      "source_sha256": "64c428f62a1cb16fe464abe237a5c916060f41a14c72469dd209b823e3091ebf",
+      "citation": "Clauses 8.1–8.3, PDF p. 4. Hourly rate includes the stated leave allowance.",
+      "trigger_on": "2023-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "hour": "191.64"
+      }
+    },
+    {
+      "candidate_id": "tas-rmp-2024-04-01",
+      "classification": "Rural Medical Practitioner",
+      "source_id": "tas-rural-medical-2022",
+      "source_sha256": "64c428f62a1cb16fe464abe237a5c916060f41a14c72469dd209b823e3091ebf",
+      "citation": "Clauses 8.1–8.3, PDF p. 4. Hourly rate includes the stated leave allowance.",
+      "trigger_on": "2024-04-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "hour": "197.39"
+      }
+    },
+    {
+      "candidate_id": "tas-rmp-2025-04-01",
+      "classification": "Rural Medical Practitioner",
+      "source_id": "tas-rural-medical-2025",
+      "source_sha256": "06cfa9a08f7c3a9558234d10cfc1603b2347aa178ea1bb3b767d1dd634e8a7a3",
+      "citation": "Clauses 8.1–8.3, PDF p. 5. Hourly rate includes the stated leave allowance.",
+      "trigger_on": "2025-04-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "hour": "203.31"
+      }
+    },
+    {
+      "candidate_id": "tas-rmp-2026-04-01",
+      "classification": "Rural Medical Practitioner",
+      "source_id": "tas-rural-medical-2025",
+      "source_sha256": "06cfa9a08f7c3a9558234d10cfc1603b2347aa178ea1bb3b767d1dd634e8a7a3",
+      "citation": "Clauses 8.1–8.3, PDF p. 5. Hourly rate includes the stated leave allowance.",
+      "trigger_on": "2026-04-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "hour": "209.41"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l1-2025-01-01",
+      "classification": "MP Level 1 (Intern)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "89610"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l1-2026-01-01",
+      "classification": "MP Level 1 (Intern)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "92298"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l2-2025-01-01",
+      "classification": "MP Level 2 (Resident year 1)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "95275"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l2-2026-01-01",
+      "classification": "MP Level 2 (Resident year 1)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "98133"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l3-2025-01-01",
+      "classification": "MP Level 3 (Resident year 2)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "101970"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l3-2026-01-01",
+      "classification": "MP Level 3 (Resident year 2)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "105029"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l4-2025-01-01",
+      "classification": "MP Level 4 (Resident year 3)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "108150"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l4-2026-01-01",
+      "classification": "MP Level 4 (Resident year 3)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "111395"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l4a-2026-01-01",
+      "classification": "MP Level 4A (Senior Resident Medical Officer)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 9 applies the new level to appointments after registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "121540"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l5-2025-01-01",
+      "classification": "MP Level 5 (Registrar)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "134930"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l5-2026-01-01",
+      "classification": "MP Level 5 (Registrar)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "138978"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l6-2025-01-01",
+      "classification": "MP Level 6 (Registrar)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "142140"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l6-2026-01-01",
+      "classification": "MP Level 6 (Registrar)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "146404"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l7-2025-01-01",
+      "classification": "MP Level 7 (Registrar)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "148320"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l7-2026-01-01",
+      "classification": "MP Level 7 (Registrar)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "152770"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l8-2025-01-01",
+      "classification": "MP Level 8 (Registrar)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "154500"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l8-2026-01-01",
+      "classification": "MP Level 8 (Registrar)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "159135"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l9-2025-01-01",
+      "classification": "MP Level 9 (Registrar)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "175615"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l9-2026-01-01",
+      "classification": "MP Level 9 (Registrar)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "180883"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l10-2025-01-01",
+      "classification": "MP Level 10 (Registrar)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "183855"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l10-2026-01-01",
+      "classification": "MP Level 10 (Registrar)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "189371"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l11-2025-01-01",
+      "classification": "MP Level 11 (Senior Registrar)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "189005"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-mp-l11-2026-01-01",
+      "classification": "MP Level 11 (Senior Registrar)",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "194675"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-cmo-l1-2025-01-01",
+      "classification": "CMO Level 1",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "128750"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-cmo-l1-2026-01-01",
+      "classification": "CMO Level 1",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "132613"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-cmo-l2-2025-01-01",
+      "classification": "CMO Level 2",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "135960"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-cmo-l2-2026-01-01",
+      "classification": "CMO Level 2",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "140039"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-cmo-l3-2025-01-01",
+      "classification": "CMO Level 3",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "142140"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-cmo-l3-2026-01-01",
+      "classification": "CMO Level 3",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "146404"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-cmo-l4-2025-01-01",
+      "classification": "CMO Level 4",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "152440"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-cmo-l4-2026-01-01",
+      "classification": "CMO Level 4",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "157013"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-cmo-l5-2025-01-01",
+      "classification": "CMO Level 5",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "162740"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-cmo-l5-2026-01-01",
+      "classification": "CMO Level 5",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "167622"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-cmo-l6-2025-01-01",
+      "classification": "CMO Level 6",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "173040"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-cmo-l6-2026-01-01",
+      "classification": "CMO Level 6",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "178231"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-cmo-l7-2025-01-01",
+      "classification": "CMO Level 7",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "183340"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-cmo-l7-2026-01-01",
+      "classification": "CMO Level 7",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "188840"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-scmo-l1-2025-01-01",
+      "classification": "SCMO Level 1",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "187460"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-scmo-l1-2026-01-01",
+      "classification": "SCMO Level 1",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "193083"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-scmo-l2-2025-01-01",
+      "classification": "SCMO Level 2",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "196730"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-scmo-l2-2026-01-01",
+      "classification": "SCMO Level 2",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "202632"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-scmo-l3-2025-01-01",
+      "classification": "SCMO Level 3",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "206000"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-scmo-l3-2026-01-01",
+      "classification": "SCMO Level 3",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 17. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "212180"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l1-2025-01-01",
+      "classification": "Specialist Medical Practitioner Level 1",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "216300"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l1-2026-01-01",
+      "classification": "Specialist Medical Practitioner Level 1",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "222789"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l2-2025-01-01",
+      "classification": "Specialist Medical Practitioner Level 2",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "224336"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l2-2026-01-01",
+      "classification": "Specialist Medical Practitioner Level 2",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "231066"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l3-2025-01-01",
+      "classification": "Specialist Medical Practitioner Level 3",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "232372"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l3-2026-01-01",
+      "classification": "Specialist Medical Practitioner Level 3",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "239343"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l4-2025-01-01",
+      "classification": "Specialist Medical Practitioner Level 4",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "240408"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l4-2026-01-01",
+      "classification": "Specialist Medical Practitioner Level 4",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "247620"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l5-2025-01-01",
+      "classification": "Specialist Medical Practitioner Level 5",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "248444"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l5-2026-01-01",
+      "classification": "Specialist Medical Practitioner Level 5",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "255897"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l6-2025-01-01",
+      "classification": "Specialist Medical Practitioner Level 6",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "256480"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l6-2026-01-01",
+      "classification": "Specialist Medical Practitioner Level 6",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "264174"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l7-2025-01-01",
+      "classification": "Specialist Medical Practitioner Level 7",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "264516"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l7-2026-01-01",
+      "classification": "Specialist Medical Practitioner Level 7",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "272451"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l8-2025-01-01",
+      "classification": "Specialist Medical Practitioner Level 8",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "272552"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l8-2026-01-01",
+      "classification": "Specialist Medical Practitioner Level 8",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "280728"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l9-2025-01-01",
+      "classification": "Specialist Medical Practitioner Level 9",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "280588"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l9-2026-01-01",
+      "classification": "Specialist Medical Practitioner Level 9",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "289006"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l10-2025-01-01",
+      "classification": "Specialist Medical Practitioner Level 10",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "288625"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l10-2026-01-01",
+      "classification": "Specialist Medical Practitioner Level 10",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "297284"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l11-2025-01-01",
+      "classification": "Specialist Medical Practitioner Level 11",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "296640"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-smp-l11-2026-01-01",
+      "classification": "Specialist Medical Practitioner Level 11",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "305539"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-ssmp-l1-2025-01-01",
+      "classification": "Senior Specialist Medical Practitioner Level 1",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "300216"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-ssmp-l1-2026-01-01",
+      "classification": "Senior Specialist Medical Practitioner Level 1",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "309222"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-ssmp-l2-2025-01-01",
+      "classification": "Senior Specialist Medical Practitioner Level 2",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "305302"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-ssmp-l2-2026-01-01",
+      "classification": "Senior Specialist Medical Practitioner Level 2",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "314461"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-ssmp-l3-2025-01-01",
+      "classification": "Senior Specialist Medical Practitioner Level 3",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "310389"
+      }
+    },
+    {
+      "candidate_id": "tas-medical-ssmp-l3-2026-01-01",
+      "classification": "Senior Specialist Medical Practitioner Level 3",
+      "source_id": "tas-medical-2025",
+      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "citation": "Schedule 1, PDF p. 18. Clause 7.2 limits the increase to covered employees at registration.",
+      "trigger_on": "2026-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "319701"
+      }
+    }
+  ]
+}
