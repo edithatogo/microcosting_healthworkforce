@@ -1030,14 +1030,14 @@ still need the specific appointment, classification and dated instruments.
 
 ## Phase 5: Coverage release, documentation and terminal handoff
 
-- [~] Task: Produce a versioned coverage release and source-to-extraction handoff.
+- [x] Task: Produce a versioned coverage release and source-to-extraction handoff.
   - [x] Generate a candidate handoff for the current screened decisions and
     declared source batches, with exact metadata input fingerprints.
   - [x] Freeze register/schema/manifest versions, applicability decisions, source
     hashes, duplicate/supersession edges and all unresolved-target dispositions.
   - [x] Publish only approved source-code/metadata documentation; source PDFs,
     restricted contracts, values and private evidence remain outside public packets.
-  - [ ] Update workbook/source documentation, matrix definitions and reproducible
+  - [x] Update workbook/source documentation, matrix definitions and reproducible
     acquisition/recovery instructions; no automatic recurring acquisition job.
 - [~] Task: Run applicable final qualification and source integration.
   - [x] Validate register/link/hash consistency and focused/full code gates, inspect
@@ -1046,9 +1046,15 @@ still need the specific appointment, classification and dated instruments.
     Actions before any authorised merge; verify receiving main before pruning.
   - [ ] Record the next owner/action for every unresolved source or applicability
     gap; track completion requires the approved target scope actually be resolved.
-- [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
-  - [ ] Supply one terminal evidence handoff with exact revision, covered denominator,
+- [x] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
+  - [x] Supply one terminal evidence handoff with exact revision, covered denominator,
     source batches, tests, remaining blockers and private artifact locations.
+
+The [shared technical candidate](../../reviews/workforce-package-qualification-20261202.md#shared-release-candidate-and-static-dispositions)
+reproduces the reviewed source handoff from the inspected archive. The
+source custodian retains the exact private artifacts and approval
+conditions. The first four phases retain their individual scope and
+appointment evidence requirements.
 
 The [frozen successor candidate](../workforce-conditions-costing-v2_20261106/plan.md#frozen-successor-candidate--2-december-2026)
 includes the existing coverage handoff with the same payload fingerprint.

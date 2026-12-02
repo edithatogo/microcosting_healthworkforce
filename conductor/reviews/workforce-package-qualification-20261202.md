@@ -365,6 +365,71 @@ The installed receipt is
 It binds the calendar and award captures, the verified determination bytes,
 the requests and the result.
 
+## Shared release candidate and static dispositions
+
+The installed Python 3.15.2 wheel for Workforce 0.0.1 and a fresh source
+archive both match all 101 runtime files at
+`ce149306a5d0b69a132057b29820ea4f8cc10c9a`. The archive contains 345 files,
+including the exact licence and dependency lock. It passed the offline
+lock check and the inspection for raw workbook and source-document
+payloads. Hosted CI at that revision ran 1,468 tests, with 19 skips,
+90.09% coverage and 37 tests from the extracted archive.
+[Runtime CI](https://github.com/edithatogo/microcosting_healthworkforce/actions/runs/46872567531)
+
+| Frozen artifact | SHA-256 |
+| --- | --- |
+| Source archive | `6fdfada351d3a5eb88c3799fdb20fdc09f8d0068c01d0a37039b71fb696c6899` |
+| Wheel | `dc9b46189be7a4d26f3c2bfb730faf4183ef821a108487ba27ad743bc084a887` |
+| Dependency lock | `519bb5d7bed111060f61670ec14de974988e55032c6772b41089bb859ba4635c` |
+| Candidate JSON | `ffec317002432eab2aa0a9c631df054d9c3e814f838a1a187c309722cfe73df6` |
+| Candidate data fingerprint | `b5d34d1d92fd0b2dfaa0cf760f64921c76358512ede4a694d2a9750aba6ba6cf` |
+
+The installed bundle command regenerated the latest candidate byte for
+byte from the extracted archive and the separately supplied workbook and
+three configuration inputs. It binds 2,516 workbook addresses, 69
+configuration pointers and 38 hashed metadata inputs. All 576 broad
+decisions exclude a default price. Of those, 480 have a conditional
+reference and 96 document contracted-service exclusions. The portfolio
+retains 153 fine scopes, 165 links, 151 source identities and 144 held
+fingerprints. Each reference still needs its appointment-specific scope.
+[Source matrix and reproduction](../../docs/source_candidate_links.md#freeze-the-source-coverage-handoff)
+· [Candidate reproduction](../../docs/condition_release_history.md#freeze-the-successor-candidate)
+
+The static audit recomputed all 75 Year 0 bridges using exact fractions.
+It recorded the formula change for the salary inside the leave proxy, the
+declared exclusion of remaining leave and on-costs from the salary-only
+case, and the nominal-hours unit conversion. The unit conversion is zero
+for all retained workbook cases. Original configuration and legacy result
+hashes match the qualified calculation. The changes since that legacy
+qualification are confined to v2 costing paths.
+
+The same audit verified the signed differences and dispositions for both
+salary endpoints in each of the 25 historical rows. These are comparisons
+to named source editions and grades.
+
+| Salary comparison disposition | Endpoints |
+| --- | ---: |
+| Exact amount with conditional appointment scope | 30 |
+| Earlier effective pay-period column | 2 |
+| Different selected classification | 2 |
+| Classification sensitivity with an unmatched amount | 2 |
+| Source basis or appointment unresolved | 12 |
+| Salary scheme unresolved | 2 |
+
+The installed API validated the 28 scoped release examples in the archive.
+A separate synthetic test built two reviewed candidate subsets and
+rejected an attempt to admit their unresolved allowance. The installed
+CLI priced two hours at AUD 100 under the first edition and AUD 110 under
+the correction. After appending the correction, the earlier pin recovered
+the original AUD 100 calculation and identical receipt payload.
+[Review and rollback procedure](../../docs/condition_release_history.md#select-or-replay-an-edition-from-the-cli)
+
+The shared technical receipt is
+`8f647fe5056503916b9545eec03c28948bea6e6a5766d1088fe047d194c2eac5`.
+It binds the archive, wheel, candidate, static dispositions and legacy
+evidence. The retained source comparisons and appointment records keep
+their existing visibility and applicability decisions.
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

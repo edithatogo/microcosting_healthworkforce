@@ -1089,17 +1089,19 @@ slightly from an independently projected total under finite precision.
   - [x] Reuse the existing legacy calculation through an explicit compatibility
     adapter; introduce no silent change to its defaults, direct outputs or priors.
   - [x] Reject unresolved v2 inputs rather than applying legacy zero/neutral fallbacks.
-- [~] Task: Qualify the static interface with source-backed and synthetic cases.
-  - [~] Classify every successor difference as extraction, unit, effective-date,
+- [x] Task: Qualify the static interface with source-backed and synthetic cases.
+  - [x] Classify every successor difference as extraction, unit, effective-date,
     formula or declared method change. Do not tune parameters to recover old costs.
-- [~] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
-  - [~] Inspect component-ledger arithmetic and source traces, targeted properties
+- [x] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
+  - [x] Inspect component-ledger arithmetic and source traces, targeted properties
     and applicable full checks; retain any unresolved method/coverage blockers.
 
 The [exact-hour static evidence](../../reviews/workforce-package-qualification-20261202.md#exact-hour-static-costing)
 qualifies the proportional and zero-hour contracts, the paired capacity
-example and the compatibility basis for the retained workbook. Wider
-successor differences still require source and appointment evidence.
+example and the compatibility basis for the retained workbook. The
+[shared static audit](../../reviews/workforce-package-qualification-20261202.md#shared-release-candidate-and-static-dispositions)
+classifies all 75 model-basis bridges and 50 historical salary comparisons.
+Unresolved comparisons retain their source and appointment gaps in Phase 3.
 
 The [deterministic pricing qualification](../../reviews/workforce-package-qualification-20261202.md#shared-exact-condition-pricing)
 records the installed static and dated output comparisons. Source-specific
@@ -1410,20 +1412,21 @@ release and handoff have their own open checks.
   - [x] Exercise installed static/dynamic/legacy APIs and CLI outside the checkout.
     Arrange owner-run original-workbook parity only for changed numerical paths;
     otherwise reuse exact unchanged source/runtime/native evidence with attribution.
-- [ ] Task: Freeze candidate/accepted releases and source-integration packet.
-  - [ ] Record release/source/configuration/runtime identities, changed scope,
+- [x] Task: Freeze candidate/accepted releases and source-integration packet.
+  - [x] Record release/source/configuration/runtime identities, changed scope,
     acceptance evidence, rollback/re-selection and all unresolved source/scientific
     conditions. Technical completion does not imply a nationally complete dataset.
-  - [ ] Run source-integration preflight and full outgoing-range privacy review;
+  - [x] Run source-integration preflight and full outgoing-range privacy review;
     merge only after exact-head Actions, then verify receiving main before pruning.
-- [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
-  - [ ] Deliver one terminal handoff, update both tracks and the modernization
+- [x] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
+  - [x] Deliver one terminal handoff, update both tracks and the modernization
     dependency map, and retain blocked source/method tasks instead of false completion.
 
-The [shared package qualification](../../reviews/workforce-package-qualification-20261202.md)
-binds the inspected archives, installed static and dated ledger replays, and
-the original-workbook evidence to the qualified source. The open source and
-method decisions remain part of the release and handoff requirements.
+The [shared candidate qualification](../../reviews/workforce-package-qualification-20261202.md#shared-release-candidate-and-static-dispositions)
+binds the inspected source archive, installed wheel, static differences,
+approved-example inputs and pinned rollback to one technical candidate.
+The unchanged workbook and exploratory PSA use the retained exact evidence.
+The source and scientific outcomes remain open in their respective plans.
 
 ## Dependencies, safe parallel progress and stop conditions
 

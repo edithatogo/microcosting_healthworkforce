@@ -374,6 +374,13 @@ badge route if applied. Metadata application is a separate repository task.
   - [x] Require exact-head hosted checks and receiving-main readback if later authorized.
 - [ ] Task: Phase verification and final track disposition under canonical workflow.
 
+The [shared Workforce candidate](../../reviews/workforce-package-qualification-20261202.md#shared-release-candidate-and-static-dispositions)
+binds the installed runtime to the verified legacy results and declared
+static and dated inputs. It reuses the original workbook and exploratory
+PSA evidence at their verified fingerprints. Final track disposition
+still depends on the annual publication replay and Phase 2 scientific
+acceptance.
+
 ### Optional tooling decisions — 30 November 2026
 
 | Option | Decision | Basis and trigger for reconsideration |
