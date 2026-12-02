@@ -195,6 +195,40 @@ def test_assignment_comparison_cli_emits_exact_difference(tmp_path: Path) -> Non
     assert_that(Fraction(data["alternative"]["total"]) == Fraction(180))
 
 
+@pytest.mark.parametrize("reused_id", [None, "timeline", "release"])
+def test_dated_assignment_comparison_validates_both_timelines(
+    tmp_path: Path,
+    reused_id: str | None,
+) -> None:
+    """A price change needs distinct identities while shared editions stay pinned."""
+    args, output = files(tmp_path, "activities")
+    alternative = json.loads(Path(args[1]).read_bytes())
+    if reused_id != "timeline":
+        alternative["timeline_id"] = "synthetic-path-repriced"
+    first_release = alternative["states"][0]["release"]
+    if reused_id != "release":
+        first_release["release_id"] = "step-one-repriced"
+    first_release["conditions"][0]["value"] = "110000"
+    path = tmp_path / "alternative-timeline.json"
+    path.write_text(json.dumps(alternative))
+    args += [
+        "--compare-assignment-request",
+        args[3],
+        "--alternative-timeline",
+        str(path),
+    ]
+    if reused_id is None:
+        assert_that(main(args) == 0)
+        data = json.loads(output.read_bytes())
+        assert_that(Fraction(data["baseline"]["total"]) == Fraction(110))
+        assert_that(Fraction(data["alternative"]["total"]) == Fraction(115))
+        assert_that(Fraction(data["difference"]) == Fraction(5))
+    else:
+        with pytest.raises(ValueError, match=f"{reused_id.title()} identity reused"):
+            main(args)
+        assert_that(not output.exists())
+
+
 @pytest.mark.parametrize("approved_expenses", [True, False])
 def test_assignment_and_reviewed_expenses_keep_separate_ledgers(
     tmp_path: Path,

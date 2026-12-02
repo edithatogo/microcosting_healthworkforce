@@ -251,6 +251,36 @@ its own first-recall and day-or-night wording.
 [Agreement clause 11.2(v)–(vi)](https://www.tic.tas.gov.au/__data/assets/pdf_file/0006/855339/Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=9)
 · [S099 call-back clause](https://www.tic.tas.gov.au/__data/assets/pdf_file/0013/206131/Medical_Practitioners_Public_Sector_-_S099.pdf#page=67)
 
+## Installed public-interface checkpoint
+
+The comparison validates both pinned assignment paths. Its shared release
+identity check rejects changed content under the same release ID. A
+changed timeline also needs a new ID. The two new regression checks
+exposed both conflicts in the prior CLI. Fifty-nine affected assignment
+and history tests passed after the fix. [Scenario comparison](../../docs/assignment_costing.md#compare-two-assignment-scenarios)
+
+The Python 3.15.2 wheel `b1eeb121e00d3d4241d4a0270a6c2d86a67bf4ddcad34979cc02d3be21d4a018` ran
+outside the checkout. It matched the installed Python API and CLI for a
+dated price comparison. One hour in each state costs AUD 110 in the baseline
+and AUD 115 with the first state's revised release. A static comparison
+on the same timeline costs AUD 120 and AUD 180 for two and three hours.
+
+The direct snapshot and activity receipts each returned AUD 100 and
+retained exact request and release fingerprints. The newer history edition
+returned AUD 110 for the same work. Replay with the earlier pin reproduced
+the original result. Six invalid CLI attempts created no result, covering
+both ID conflicts, a candidate condition, a missing timezone, conflicting
+modes and a changed pin. The private receipt is `8a4b63af8efed549e3ea167d67219e0a8b5713850322e51deee8f5b9d3fa21d4`.
+[History and pin selection](../../docs/condition_release_history.md#select-or-replay-an-edition-from-the-cli)
+
+The installed profile reconciled all 20 sheets, 94 physical regions and
+273 sections. It retains the empty percentage sheet, both unresolved
+cells and the distinction between archived values and accepted inputs.
+The legacy entry point, calculation modules, lock and supplied inputs
+matched the earlier wheel and replay. The original DSA and seeded
+exploratory PSA outputs were verified by their retained hashes.
+[Workbook dispositions](../../docs/workbook_candidate_profile.md#reconcile-the-candidate-row-crosswalk)
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

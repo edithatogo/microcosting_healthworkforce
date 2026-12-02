@@ -75,6 +75,17 @@ def release_sha256(release: ConditionRelease) -> str:
     return sha256(encoded).hexdigest()
 
 
+def bind_release_identity(
+    identities: dict[str, str],
+    release: ConditionRelease,
+) -> None:
+    """Pin one release ID to its canonical content within the supplied scope."""
+    fingerprint = release_sha256(release)
+    if identities.setdefault(release.release_id, fingerprint) != fingerprint:
+        msg = "Release identity reused with different content"
+        raise ValueError(msg)
+
+
 class ConditionHistory(BaseModel):
     """A linear, scoped history; no unreviewed source is made applicable."""
 

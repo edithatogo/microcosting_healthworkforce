@@ -16,6 +16,7 @@ from microcosting_healthworkforce.assignment_costing import (
     cost_assignment_activities,
     cost_assignment_snapshot,
 )
+from microcosting_healthworkforce.condition_history import bind_release_identity
 from microcosting_healthworkforce.reimbursement import (
     ReimbursementLedger,
     ReimbursementPeriod,
@@ -93,10 +94,18 @@ def compare_assignment_requests(
     ):
         msg = "Assignment comparison requires one subject and one costing mode"
         raise ValueError(msg)
-    return AssignmentScenarioComparison(
-        run_assignment_request(baseline_timeline, baseline_request),
-        run_assignment_request(alternative_timeline, alternative_request),
-    )
+    baseline = run_assignment_request(baseline_timeline, baseline_request)
+    alternative = run_assignment_request(alternative_timeline, alternative_request)
+    if (
+        baseline.timeline.timeline_id == alternative.timeline.timeline_id
+        and baseline.timeline_sha256 != alternative.timeline_sha256
+    ):
+        msg = "Timeline identity reused with different content"
+        raise ValueError(msg)
+    releases: dict[str, str] = {}
+    for state in baseline.timeline.states + alternative.timeline.states:
+        bind_release_identity(releases, state.release)
+    return AssignmentScenarioComparison(baseline, alternative)
 
 
 @dataclass(frozen=True)

@@ -215,3 +215,23 @@ For scenario calls, validate with
 The adapter revalidates unchecked copies and delegates directly to the same
 snapshot/activity functions used by the CLI. It introduces no default prices,
 probabilities, promotion decisions, worker eligibility or uncertainty model.
+
+## Compare two assignment scenarios
+
+Supply a second request to price both scenarios through the same snapshot or
+dated-activity function. The subject and selected mode must agree. Share the
+timeline to compare quantities, or supply `--alternative-timeline` to compare
+two declared assignment paths. To isolate a price change, pass the same request
+file for both scenarios.
+
+```sh
+microcosting-healthworkforce-v2 --timeline timeline.json \
+  --assignment-request request.json --compare-assignment-request request.json \
+  --alternative-timeline alternative-timeline.json --output comparison.json
+```
+
+The result retains the two pinned ledgers and the exact alternative-minus-baseline
+difference. Give a changed timeline or condition release a new ID. Both scenarios
+may refer to the same ID when its content agrees. A conflicting ID fails before
+the CLI writes a comparison. Call `compare_assignment_requests` for the same
+validation and calculation in Python.
