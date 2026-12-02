@@ -2199,3 +2199,25 @@ Verify the covered appointment, payroll calendar and later variations before
 selecting a rate for an individual case. The ACT employment portal still
 lists this edition and notes ongoing negotiations.
 [ACTPS Employment Portal](https://www.cmtedd.act.gov.au/employment-framework/for-employees/agreements)
+
+## ACT medical practitioners wages — 3 December 2026
+
+The original determination commenced on 12 November 2025. The correction
+approved on 12 February 2026 operates from that same date and changes
+clause 95.18. The two held editions have identical Annex A tables.
+Register both editions and retain one [wage file](../../reviews/workforce-act-medical-wage-source-rates.json)
+bound to the original. Its 32 annual entries use the 1 December 2025
+first-full-pay-period trigger in clause 28.2.7 and cite the printed
+4 December date. Earlier printed columns precede commencement and remain
+historical source evidence. Case-level appointment, pay period and
+applicability remain open.
+[Original, clause 28 and Annex A](https://www.fwc.gov.au/documents/agreements/approved/ag531082.pdf#page=36)
+· [Variation, paragraphs 3–8](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0006/2979537/ACT-Public-Sector-Medical-Practitioners-Determination-2023-2026-Variation.pdf#page=1)
+
+The raw and layout extracts agreed on the classification and all eight amounts
+for each of 32 rows. The installed successor exporter read the 32 candidates
+from the source distribution outside the checkout, using Python 3.15.2.
+All 102 installed Python modules matched the distribution. The two PDF
+hashes matched the registry. The wage input SHA-256 is
+`01f6e99360296cc8c6a30c4d712a4573062db7acb0344a2770d6b4329719cbad`.
+Thirteen focused source tests passed.

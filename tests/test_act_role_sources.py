@@ -142,3 +142,58 @@ def test_act_nursing_wages_retain_three_scheduled_columns() -> None:
             "Enrolled Nurse Level 2": "81806",
         },
     )
+
+
+def test_act_medical_wages_and_leave_have_separate_source_editions() -> None:
+    """Keep the unchanged wages tied to the original and date the correction."""
+    reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
+    sources = SourceRegistry.model_validate_json(
+        (reviews / "workforce-act-role-sources.json").read_bytes(),
+    )
+    wages = PublishedWageCandidates.model_validate_json(
+        (reviews / "workforce-act-medical-wage-source-rates.json").read_bytes(),
+    )
+    wages.check_sources(sources)
+    original_id = "act-medical-practitioners-determination-2025-original"
+    correction_id = "act-medical-practitioners-determination-2023-2026"
+    editions = {record.source_id: record for record in sources.records}
+    original, correction = editions[original_id], editions[correction_id]
+    commencement = date(2025, 11, 12)
+    assert_that(original.effective_from == correction.effective_from == commencement)
+    assert_that(original.approved_on == commencement)
+    assert_that(correction.approved_on == date(2026, 2, 12))
+    assert_that(correction.supersedes == (original_id,))
+    assert_that(original.sha256 != correction.sha256)
+    annex_row_count = 32
+    assert_that(len(wages.records) == annex_row_count)
+    assert_that(
+        all(
+            row.source_id == original_id
+            and row.trigger_on == date(2025, 12, 1)
+            and row.date_basis == "first_full_pay_period"
+            and row.amounts_aud.keys() == {"year"}
+            and "Column printed from 2025-12-04" in row.citation
+            for row in wages.records
+        ),
+    )
+    salaries = {row.classification: row.amounts_aud["year"] for row in wages.records}
+    assert_that(len(salaries) == len(wages.records))
+    assert_that(
+        {name: amount for name, amount in salaries.items() if ", salary row " in name}
+        == {
+            "CMO 1, salary row 1": "154722",
+            "CMO 1, salary row 2": "166190",
+            "CMO 1, salary row 3": "173196",
+            "CMO 1, salary row 4": "178830",
+            "CMO 1, salary row 5": "185648",
+            "CMO 2, salary row 1": "192551",
+            "CMO 2, salary row 2": "198346",
+            "CMO 2, salary row 3": "209607",
+            "CMO 2, salary row 4": "227502",
+            "Senior CMO, salary row 1": "244484",
+            "Senior CMO, salary row 2": "261936",
+        },
+    )
+    assert_that(salaries["Medical Student Emergency Worker"] == "72326")
+    assert_that(salaries["Registrar 1"] == "125473")
+    assert_that(salaries["Senior Specialist"] == "274696")

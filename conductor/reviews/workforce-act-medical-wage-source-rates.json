@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "records": [
+    {
+      "candidate_id": "act-medical-medical-student-emergency-worker-2025-12-01",
+      "classification": "Medical Student Emergency Worker",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 180, salary row 1. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "72326"
+      }
+    },
+    {
+      "candidate_id": "act-medical-intern-2025-12-01",
+      "classification": "Intern",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 180, salary row 2. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "88485"
+      }
+    },
+    {
+      "candidate_id": "act-medical-rmo-1-2025-12-01",
+      "classification": "RMO 1",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 180, salary row 3. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "102486"
+      }
+    },
+    {
+      "candidate_id": "act-medical-srmo-1-junior-registrar-2025-12-01",
+      "classification": "SRMO 1 / Junior Registrar",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 180, salary row 4. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "111826"
+      }
+    },
+    {
+      "candidate_id": "act-medical-srmo-2-2025-12-01",
+      "classification": "SRMO 2",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 180, salary row 5. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "125473"
+      }
+    },
+    {
+      "candidate_id": "act-medical-srmo-3-2025-12-01",
+      "classification": "SRMO 3",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 180, salary row 6. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "135446"
+      }
+    },
+    {
+      "candidate_id": "act-medical-registrar-1-2025-12-01",
+      "classification": "Registrar 1",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 180, salary row 7. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "125473"
+      }
+    },
+    {
+      "candidate_id": "act-medical-registrar-2-2025-12-01",
+      "classification": "Registrar 2",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 180, salary row 8. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "135446"
+      }
+    },
+    {
+      "candidate_id": "act-medical-registrar-3-2025-12-01",
+      "classification": "Registrar 3",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 180, salary row 9. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "145460"
+      }
+    },
+    {
+      "candidate_id": "act-medical-registrar-4-2025-12-01",
+      "classification": "Registrar 4",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 180, salary row 10. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "155223"
+      }
+    },
+    {
+      "candidate_id": "act-medical-senior-registrar-2025-12-01",
+      "classification": "Senior Registrar",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 180, salary row 11. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "173760"
+      }
+    },
+    {
+      "candidate_id": "act-medical-cmo-1-salary-row-1-2025-12-01",
+      "classification": "CMO 1, salary row 1",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 1. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "154722"
+      }
+    },
+    {
+      "candidate_id": "act-medical-cmo-1-salary-row-2-2025-12-01",
+      "classification": "CMO 1, salary row 2",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 2. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "166190"
+      }
+    },
+    {
+      "candidate_id": "act-medical-cmo-1-salary-row-3-2025-12-01",
+      "classification": "CMO 1, salary row 3",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 3. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "173196"
+      }
+    },
+    {
+      "candidate_id": "act-medical-cmo-1-salary-row-4-2025-12-01",
+      "classification": "CMO 1, salary row 4",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 4. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "178830"
+      }
+    },
+    {
+      "candidate_id": "act-medical-cmo-1-salary-row-5-2025-12-01",
+      "classification": "CMO 1, salary row 5",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 5. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "185648"
+      }
+    },
+    {
+      "candidate_id": "act-medical-cmo-2-salary-row-1-2025-12-01",
+      "classification": "CMO 2, salary row 1",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 6. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "192551"
+      }
+    },
+    {
+      "candidate_id": "act-medical-cmo-2-salary-row-2-2025-12-01",
+      "classification": "CMO 2, salary row 2",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 7. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "198346"
+      }
+    },
+    {
+      "candidate_id": "act-medical-cmo-2-salary-row-3-2025-12-01",
+      "classification": "CMO 2, salary row 3",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 8. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "209607"
+      }
+    },
+    {
+      "candidate_id": "act-medical-cmo-2-salary-row-4-2025-12-01",
+      "classification": "CMO 2, salary row 4",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 9. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "227502"
+      }
+    },
+    {
+      "candidate_id": "act-medical-senior-cmo-salary-row-1-2025-12-01",
+      "classification": "Senior CMO, salary row 1",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 10. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "244484"
+      }
+    },
+    {
+      "candidate_id": "act-medical-senior-cmo-salary-row-2-2025-12-01",
+      "classification": "Senior CMO, salary row 2",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 11. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "261936"
+      }
+    },
+    {
+      "candidate_id": "act-medical-transitional-cmo-1-2025-12-01",
+      "classification": "Transitional CMO 1",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 12. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "209607"
+      }
+    },
+    {
+      "candidate_id": "act-medical-transitional-cmo-2-2025-12-01",
+      "classification": "Transitional CMO 2",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 13. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "227502"
+      }
+    },
+    {
+      "candidate_id": "act-medical-transitional-cmo-3-2025-12-01",
+      "classification": "Transitional CMO 3",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 14. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "244484"
+      }
+    },
+    {
+      "candidate_id": "act-medical-specialist-band-1-2025-12-01",
+      "classification": "Specialist Band 1",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 15. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "204936"
+      }
+    },
+    {
+      "candidate_id": "act-medical-specialist-band-2-2025-12-01",
+      "classification": "Specialist Band 2",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 16. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "216558"
+      }
+    },
+    {
+      "candidate_id": "act-medical-specialist-band-3-2025-12-01",
+      "classification": "Specialist Band 3",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 17. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "228168"
+      }
+    },
+    {
+      "candidate_id": "act-medical-specialist-band-4-2025-12-01",
+      "classification": "Specialist Band 4",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 181, salary row 18. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "239815"
+      }
+    },
+    {
+      "candidate_id": "act-medical-specialist-band-5-2025-12-01",
+      "classification": "Specialist Band 5",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 182, salary row 1. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "251445"
+      }
+    },
+    {
+      "candidate_id": "act-medical-senior-specialist-2025-12-01",
+      "classification": "Senior Specialist",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 182, salary row 2. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "274696"
+      }
+    },
+    {
+      "candidate_id": "act-medical-post-graduate-fellow-2025-12-01",
+      "classification": "Post Graduate Fellow",
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "source_sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "citation": "Clause 28.2.7, PDF p. 36 and Annex A, PDF p. 182, salary row 3. Column printed from 2025-12-04.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "237047"
+      }
+    }
+  ]
+}

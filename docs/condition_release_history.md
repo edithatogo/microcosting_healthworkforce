@@ -279,6 +279,14 @@ in Schedule 1. Where the schedule leaves individual salary rows unlabelled,
 the row number describes their order under the classification.
 [ACT qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#act-nursing-and-midwifery-wages--3-december-2026)
 
+Select the ACT medical salary schedule with
+`--wage-candidates conductor/reviews/workforce-act-medical-wage-source-rates.json`.
+The 32 entries come from Annex A of the original determination. The
+caregiver leave variation preserves the salary table. For an individual
+case, confirm the appointment and the actual first full pay period on or
+after 1 December 2025.
+[ACT medical qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#act-medical-practitioners-wages--3-december-2026)
+
 The candidate records its schema version, condition method and data release
 fingerprint. The fingerprint covers the UTF-8 JSON in `data` with sorted keys,
 compact separators and non-ASCII characters retained. The workbook crosswalk

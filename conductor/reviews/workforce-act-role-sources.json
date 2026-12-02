@@ -118,15 +118,36 @@
       "reason": "Position 71082 at The Canberra Hospital advertises AUD 99,336–128,816 annually for Pharmacist Level 2/3. The possible personal upgrade to AUD 135,130 is separately identified. The advertised figures match specific historical schedule entries and require case-level pay-step and payroll-date confirmation."
     },
     {
+      "source_id": "act-medical-practitioners-determination-2025-original",
+      "title": "ACT Public Sector Medical Practitioners Determination 2023-2026",
+      "uri": "https://www.fwc.gov.au/documents/agreements/approved/ag531082.pdf",
+      "edition": "[2025] FWCFB 261, AG531082 PR793645. Original determination and Annex A, PDF pages 180–182.",
+      "kind": "original workplace determination",
+      "approved_on": "2025-11-12",
+      "effective_from": "2025-11-12",
+      "nominal_expiry": "2026-03-31",
+      "reason": "Original salary schedule. Clause 95.18 contained an inconsistent combined leave cap and was corrected from commencement by [2026] FWCA 348.",
+      "jurisdiction": "ACT",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "89b62d33a6f1225763fe6b1db8f70584451a94b8ea8679cb69835be90ba084a6",
+      "retrieved_at": "2026-12-02T23:14:05Z"
+    },
+    {
       "source_id": "act-medical-practitioners-determination-2023-2026",
       "title": "ACT Public Sector Medical Practitioners Determination 2023-2026",
       "uri": "https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0006/2979537/ACT-Public-Sector-Medical-Practitioners-Determination-2023-2026-Variation.pdf",
       "sha256": "73fda833d24542a66d09cbed1ffda7f654f87feee58bf4645e2ce6a9ba4737b3",
-      "edition": "Determination made 12 November 2025. The February 2026 variation operates from commencement. Annex A, PDF page 182.",
+      "edition": "[2026] FWCA 348, AG531082 PR796684. Consolidated determination and Annex A, PDF pages 182–184.",
       "kind": "industrial determination and variation",
+      "approved_on": "2026-02-12",
       "effective_from": "2025-11-12",
       "nominal_expiry": "2026-03-31",
-      "reason": "Apply the determination and its variation by their own commencement and knowledge dates. Confirm worker coverage and the actual pay period.",
+      "supersedes": [
+        "act-medical-practitioners-determination-2025-original"
+      ],
+      "reason": "The variation corrects clause 95.18 from commencement. Annex A is unchanged. Confirm the covered appointment, payroll dates and eligibility for the selected case.",
       "jurisdiction": "ACT",
       "holding": "held",
       "authority": "primary",
