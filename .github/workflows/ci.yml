@@ -132,7 +132,7 @@ jobs:
               names = source.getnames()
               (root,) = {name.split("/")[0] for name in names}
               required = (
-                  "LICENSE", "tests/__init__.py", "tests/checks.py",
+                  "LICENSE", "uv.lock", "tests/__init__.py", "tests/checks.py",
                   "tests/test_anu_psychology_source.py", "tests/test_source_portfolio.py",
                   "tests/test_sa_aha_floor.py", "tests/test_workbook_all_projection.py",
                   "tests/test_assignment_tiered_overtime.py",
@@ -140,6 +140,9 @@ jobs:
                   "tests/test_minimum_tiered_interaction.py", "tests/test_minimum_tiered_cli.py",
                   "tests/test_workbook_component_shares.py",
                   "tests/test_workbook_component_amounts.py",
+                  "examples/unit_quotes/release.json",
+                  "examples/unit_quotes/snapshot.json",
+                  "examples/unit_quotes/events.json",
                   "examples/dapane/minimum-tiered-synthetic-request.json",
                   "examples/dapane/tiered-roster-synthetic-release.json",
                   "examples/dapane/tiered-roster-synthetic-request.json",
@@ -159,7 +162,8 @@ jobs:
               )
               assert all(f"{root}/{name}" in names for name in required)
               assert not any(name.lower().endswith((".xls", ".xlsx", ".xlsm", ".xlsb", ".pdf", ".docx")) for name in names)
-              assert source.extractfile(f"{root}/LICENSE").read() == (Path(os.environ["GITHUB_WORKSPACE"]) / "LICENSE").read_bytes()
+              for path in ("LICENSE", "uv.lock"):
+                  assert source.extractfile(f"{root}/{path}").read() == (Path(os.environ["GITHUB_WORKSPACE"]) / path).read_bytes()
               source.extractall(path=temporary / "workforce-extracted", filter="data")
           PY
           cd "$RUNNER_TEMP/workforce-extracted"/*/

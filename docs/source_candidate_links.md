@@ -151,6 +151,12 @@ lists the reviewed screening decisions and the 16 declared source batches.
 For metadata-only changes, point the installed Python 3.15.2 package at the
 checkout. The required Actions job qualifies the extracted source archive.
 
+The source distribution includes the declared metadata and dependency lock.
+From the extracted archive, check the lock with
+`uv lock --check --offline --python 3.15.2`. Supply the original workbook
+and its three configuration files separately when regenerating the successor
+candidate. The metadata-only handoff uses the archive directly.
+
 ```sh
 python -m microcosting_healthworkforce.source_coverage_handoff \
   --root "/path/to/extracted-source" \
