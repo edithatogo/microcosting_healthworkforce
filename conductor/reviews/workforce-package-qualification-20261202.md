@@ -222,9 +222,10 @@ all 576 default-price exclusions are retained.
 The held 2025 agreement and registration decision now share a scope in the
 source candidate. These three fictional cases assume a covered Rural Medical
 Practitioner appointment, employer approval and the wage column from the first
-full pay period on or after 1 April 2026. The weekday evening cases use
-AUD 209.41 per hour plus 50% under clauses 8.2 and 11.2(i)(d). The overnight
-phone case assumes the medical matter required no facility attendance.
+full pay period on or after 1 April 2026. The weekday evening cases assume
+employer-requested inpatient work outside rostered hours and use AUD 209.41
+per hour plus 50% under clauses 8.2 and 11.2(i)(d). The overnight phone case
+assumes the medical matter required no facility attendance.
 [Agreement clauses 8 and 11.2](https://www.tic.tas.gov.au/__data/assets/pdf_file/0006/855339/Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf)
 · [Registration decision, paragraph 9](https://www.tic.tas.gov.au/__data/assets/pdf_file/0009/855081/2026-TASIC-24-T15338-of-2026-Filing-of-Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=3)
 

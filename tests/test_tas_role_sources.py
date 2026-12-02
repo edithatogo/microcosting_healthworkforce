@@ -81,6 +81,12 @@ def test_tas_register_links_roles_without_assuming_a_worker_or_pay_point() -> No
             "Allied Health Professional Level 1-2",
             "tas-doh-launceston-medical-scientist-529141",
         ),
+        "tas-rural-medical-2025-employer-approved-recall": (
+            "Rural Medical Practitioner",
+            "medical",
+            "Rural Medical Practitioner",
+            "tas-rural-medical-2025",
+        ),
     }
     research_work_patterns = {
         "tas-doh-occupational-therapy-education-lead-ahp4": (
