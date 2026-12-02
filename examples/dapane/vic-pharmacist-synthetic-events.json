@@ -1,0 +1,23 @@
+{
+  "mode": "events",
+  "quantities": [
+    {
+      "quantity_id": "first-quarter-week",
+      "quote_id": "ma000157-pharmacist-grade1-year1-week",
+      "unit": "week",
+      "quantity": "0.25",
+      "valued_on": "2026-12-01",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Explicit fictional exposure in weekly-equivalent units."
+    },
+    {
+      "quantity_id": "second-quarter-week",
+      "quote_id": "ma000157-pharmacist-grade1-year1-week",
+      "unit": "week",
+      "quantity": "0.25",
+      "valued_on": "2026-12-02",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Explicit fictional exposure in weekly-equivalent units."
+    }
+  ]
+}

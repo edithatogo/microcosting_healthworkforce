@@ -30,6 +30,40 @@
       "source_ids": [
         "vic-alfred-trainee-76305-2025"
       ]
+    },
+    {
+      "scope_id": "vic-awh-wodonga-dental-assistant-grade2",
+      "jurisdiction": "VIC",
+      "employer_class": "Albury Wodonga Health Wodonga Dental Services position description",
+      "occupation": "Dental Assistant",
+      "classification": "Dental Assistant Grade 2",
+      "instrument_family": "Victorian public health sector Health and Allied Services, Managers and Administrative Workers Single Interest Enterprise Agreement",
+      "source_ids": [
+        "vic-awh-dental-assistant-pd0491"
+      ]
+    },
+    {
+      "scope_id": "vic-bendigo-hospital-pharmacist",
+      "jurisdiction": "VIC",
+      "employer_class": "Bendigo Health advertised role",
+      "occupation": "Hospital Pharmacist",
+      "classification": "Pharmacist Grade 1 or Grade 2 (SW5 to SX5 range)",
+      "source_ids": [
+        "vic-bendigo-pharmacy-4890-2026"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade1",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist Grade I",
+      "pay_point": "First year of experience after registration",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261202"
+      ]
     }
   ],
   "links": [
@@ -54,6 +88,30 @@
       "broad": {
         "jurisdiction": "VIC",
         "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-awh-wodonga-dental-assistant-grade2",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "dental",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-bendigo-hospital-pharmacist",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade1",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
         "sector": "public"
       }
     }

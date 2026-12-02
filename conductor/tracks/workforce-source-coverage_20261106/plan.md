@@ -610,6 +610,21 @@ The advertisements do not establish appointments, individual pay points or
 complete instrument chains. The historical trainee's current employer and
 instrument remain unconfirmed. All broad default prices remain excluded.
 
+### Victorian dental and pharmacy references — 2 December 2026
+
+The [Victorian source batch](../../reviews/workforce-vic-public-role-sources.json)
+adds three held editions for Wodonga dental assisting, Bendigo hospital
+pharmacy and MA000157. The Wodonga description identifies Grade 2 and an
+agreement family with no confirmed operative edition. Bendigo's advertisement
+gives its own SW5–SX5 range. The separate MA000157 fine scope requires
+state-reference public-sector employer status and an applicable classification
+under clauses 3 and 4. No industrial instrument is assigned to the Bendigo
+scope on that basis. All broad default prices remain excluded.
+
+The screen now has 390 of 576 broad cells with a conditional reference and
+186 with a route or exclusion. The thirteen batches contain 51 fine scopes,
+57 links to 42 broad cells, 50 source IDs and 43 held fingerprints.
+
 ## Victorian scientist reconciliation — 6 November 2026
 
 The [source reconciliation](../../reviews/victorian-scientist-source-reconciliation-20261106.md)
@@ -726,7 +741,7 @@ its own evidence before admission into an accepted costing release.
     streams, with employer and classification mappings.
   - [ ] Distinguish agreement approval, conditions commencement, wage-effective
     and first-full-pay-period dates, including retrospective pay/backpay evidence.
-- [ ] Task: Fill profession and employment-basis gaps across all eight jurisdictions.
+- [~] Task: Fill profession and employment-basis gaps across all eight jurisdictions.
   - [ ] Cover nursing/midwifery, allied health, dental/pharmacy, ambulance/paramedic,
     Aboriginal and Torres Strait Islander health, science/technical/assistant,
     administrative/managerial, operational/support and research-related roles.
