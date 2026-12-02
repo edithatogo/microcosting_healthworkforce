@@ -31,9 +31,9 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 285
-_SOURCE_RECORD_COUNT = 191
-_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 512, 480, _SOURCE_RECORD_COUNT, 182)
+_FINE_SCOPE_COUNT = 287
+_SOURCE_RECORD_COUNT = 192
+_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 514, 480, _SOURCE_RECORD_COUNT, 183)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -300,6 +300,39 @@ def test_held_act_and_nsw_pay_tables_extend_conditional_public_scopes() -> None:
                 for source_id in target.source_ids
             ),
         )
+
+
+def test_sa_casual_consultant_keeps_salary_schemes_separate() -> None:
+    """Preserve the two rule-specific salary references and their source scope."""
+    handoff = load_coverage_handoff(Path(__file__).resolve().parents[1])
+    portfolio = handoff.portfolio
+    scopes = [
+        scope
+        for scope in portfolio.targets_for(GapTarget("SA", "medical", "public"))
+        if scope.classification == "Casual Consultant"
+    ]
+    assert_that(
+        {scope.scope_id for scope in scopes}
+        == {
+            "sa-public-casual-consultant-schedule1-step2",
+            "sa-public-casual-consultant-schedule2-step2",
+        },
+    )
+    agreement = "sa-health-salaried-medical-officers-agreement-2022"
+    award = "sa-medical-officers-award-2026-consolidation"
+    assert_that(
+        all(
+            scope.pay_point == "Step 2 hourly rate reference under clause 7.3"
+            and scope.source_ids == (agreement, award)
+            and scope.employer is None
+            and scope.employment_type == "casual"
+            for scope in scopes
+        ),
+    )
+    sources = {record.source_id: record for record in portfolio.sources.records}
+    assert_that(sources[agreement].effective_from == date(2022, 2, 2))
+    assert_that(sources[agreement].nominal_expiry == date(2025, 2, 2))
+    assert_that(sources[award].applicability == "unresolved")
 
 
 def test_source_follow_up_preserves_scope_and_historical_identity(

@@ -789,8 +789,11 @@ its own evidence before admission into an accepted costing release.
 - [~] Task: Recover the original instrument editions and supporting schedules.
   - [~] Resolve VIC HPA/MSEBA, grade/reference conflicts and employer-specific
     MCRI bioinformatics applicability; preserve historical/current editions.
-  - [ ] Resolve SA technical/ASO/PO/scientist/medical sources without treating an
-    email or costing workbook as a legal pay instrument.
+  - [~] Resolve SA technical/ASO/PO/scientist/medical sources. The signed
+    2022 medical agreement, award clauses and two conditional casual salary
+    schedules are linked to a dated replay. The original workbook
+    calculation and other source and appointment evidence remain open.
+    [SA medical comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#casual-consultant-costing-and-the-workbook-salary-comparison)
   - [ ] Resolve NSW administration's blank award and the technician/scientist/
     specialist classification and determination chains.
   - [ ] Resolve QLD HP versus general-employees attribution, pay streams and

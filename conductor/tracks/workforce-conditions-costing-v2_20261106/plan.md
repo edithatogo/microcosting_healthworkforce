@@ -207,6 +207,13 @@ medical-scientist award minimum. Workbook endpoints are close but not identical;
 two upper labels differ from the selected close classifications. Applicability,
 source intent and individual applicability remain unresolved. The dated 2022 medical-officer schedules were visually compared; their salary-sacrifice schemes differ and neither matches the workbook endpoints exactly. A 2022-named AGD URL delivered a 2025-labelled document and is not used as 2022 evidence.
 
+The [SA casual consultant replay](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#casual-consultant-costing-and-the-workbook-salary-comparison)
+uses the same minimum-engagement calculator for both Step 2 salary
+schedules. The two reviewed fictional cases price two hours of ordinary
+work with three payable hours and a 25% loading. The signed schedules,
+historical workbook comparisons and scenario assumptions support separate
+inputs to costing.
+
 ## Queensland EB11 salary reconciliation — 6 November 2026
 
 The [EB11 source trace](../../reviews/qld-eb11-workbook-reconciliation-20261106.md)
