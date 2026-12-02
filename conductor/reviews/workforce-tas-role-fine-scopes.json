@@ -130,6 +130,32 @@
         "tas-rural-medical-2025",
         "tas-rural-medical-2025-decision"
       ]
+    },
+    {
+      "scope_id": "tas-rural-medical-2022-employer-approved-recall",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian state public sector",
+      "employer_class": "Minister administering the State Service Act 2000 for a covered appointment",
+      "occupation": "Rural Medical Practitioner",
+      "classification": "Rural Medical Practitioner",
+      "instrument_family": "Rural Medical Practitioners (Tasmanian State Service) Agreement 2022",
+      "source_ids": [
+        "tas-rural-medical-2022",
+        "tas-rural-medical-2022-decision"
+      ]
+    },
+    {
+      "scope_id": "tas-medical-2025-schedule-1",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian state public sector",
+      "employer_class": "Minister administering the State Service Act 2000 for a covered appointment",
+      "occupation": "Medical Practitioner",
+      "classification": "Schedule 1 medical classifications",
+      "instrument_family": "Medical Practitioners (Tasmanian State Service) Agreement 2025",
+      "source_ids": [
+        "tas-medical-2025",
+        "tas-medical-2025-decision"
+      ]
     }
   ],
   "links": [
@@ -218,6 +244,22 @@
       "broad": {
         "jurisdiction": "TAS",
         "profession_family": "allied_health",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "tas-rural-medical-2022-employer-approved-recall",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "tas-medical-2025-schedule-1",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "medical",
         "sector": "public"
       }
     }

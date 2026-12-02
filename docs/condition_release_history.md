@@ -260,6 +260,16 @@ file, retain the national condition sections and select the resulting JSON withi
 `--root`. Keep the reviewed input and source editions so its exact fingerprint can
 be reproduced. [Historical qualification](../conductor/reviews/workforce-package-qualification-20261202.md#five-state-historical-salary-references)
 
+Select the Tasmanian medical schedules with
+`--wage-candidates conductor/reviews/workforce-tas-medical-wage-source-rates.json`.
+The file includes four dated rural hourly amounts and 36 annual entries from
+the general medical agreement. The rural rates include the specified leave
+allowance. For the general agreement, check the covered appointment and clause
+7.2 at registration. Level 4A applies to new appointments after registration.
+The January 2025 comparison column stays with the source evidence until the
+predecessor's original salary schedule is verified.
+[Tasmanian qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#tasmanian-medical-wage-schedules--3-december-2026)
+
 The candidate records its schema version, condition method and data release
 fingerprint. The fingerprint covers the UTF-8 JSON in `data` with sorted keys,
 compact separators and non-ASCII characters retained. The workbook crosswalk

@@ -143,6 +143,10 @@
       "retrieved_at": "2026-11-06T13:47:00.929518Z",
       "effective_from": "2025-01-01",
       "nominal_expiry": "2026-12-30",
+      "approved_on": "2026-05-13",
+      "supersedes": [
+        "tas-rural-medical-2022"
+      ],
       "reason": "Clauses 8.2 and 11.2 support declared recall comparisons. Verify the covered appointment, employer approval, pay-period trigger, and repeat-recall interactions before admitting a worker's condition."
     },
     {
@@ -159,7 +163,91 @@
       "retrieved_at": "2026-11-06T13:47:01.769230Z",
       "effective_from": "2025-01-01",
       "nominal_expiry": "2026-12-30",
+      "approved_on": "2026-05-13",
       "reason": "Paragraph 9 records the operative term. The signed decision identifies T15339. The filename contains T15338, the separate medical practitioner case number."
+    },
+    {
+      "source_id": "tas-rural-medical-2022",
+      "title": "Rural Medical Practitioners (Tasmanian State Service) Agreement 2022",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0009/771489/Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf",
+      "edition": "[2024] TASIC 15, T15145",
+      "jurisdiction": "TAS",
+      "kind": "filed agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "64c428f62a1cb16fe464abe237a5c916060f41a14c72469dd209b823e3091ebf",
+      "retrieved_at": "2026-12-02T22:18:49Z",
+      "approved_on": "2024-07-31",
+      "effective_from": "2022-07-01",
+      "nominal_expiry": "2024-12-30",
+      "reason": "Clauses 4, 8 and 11 establish the stated term, published pay-period wage triggers and historical recall conditions. T15339 records cancellation. Confirm the actual pay period and appointment before pricing."
+    },
+    {
+      "source_id": "tas-rural-medical-2022-decision",
+      "title": "Filing of the Rural Medical Practitioners (Tasmanian State Service) Agreement 2022",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0003/771438/2024-TASIC-15-T15145-of-2024-Filing-of-the-Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf",
+      "edition": "[2024] TASIC 15, T15145",
+      "jurisdiction": "TAS",
+      "kind": "commission registration decision",
+      "holding": "referenced_only",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "approved_on": "2024-07-31",
+      "effective_from": "2022-07-01",
+      "nominal_expiry": "2024-12-30",
+      "reason": "The indexed reasons record the wage increases, the change to listed communities and the filing outcome. The decision reference was inspected through the index. Its original bytes are pending capture."
+    },
+    {
+      "source_id": "tas-medical-2025",
+      "title": "Medical Practitioners (Tasmanian State Service) Agreement 2025",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0008/855341/Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf",
+      "edition": "[2026] TASIC 23, T15338",
+      "jurisdiction": "TAS",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "approved_on": "2026-05-13",
+      "effective_from": "2025-08-02",
+      "nominal_expiry": "2026-08-01",
+      "kind": "filed agreement",
+      "sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
+      "retrieved_at": "2026-11-06T13:47:00.410413Z",
+      "supersedes": [
+        "tas-medical-2022"
+      ],
+      "reason": "The agreement applies to covered Medical Practitioners Award employees. Clause 7 and Schedule 1 retain pay-period triggers and covered employees at registration. Clause 9 limits the new level 4A to new appointments after registration."
+    },
+    {
+      "source_id": "tas-medical-2025-decision",
+      "title": "Filing of the Medical Practitioners (Tasmanian State Service) Agreement 2025",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0008/855080/2026-TASIC-23-T15338-of-2026-Filing-of-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf",
+      "edition": "[2026] TASIC 23, T15338",
+      "jurisdiction": "TAS",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "approved_on": "2026-05-13",
+      "effective_from": "2025-08-02",
+      "nominal_expiry": "2026-08-01",
+      "kind": "commission registration decision",
+      "sha256": "01e5a885d9e545595b86f199989dbcc52df2d523339a5f558c193f8085b0e88c",
+      "retrieved_at": "2026-11-06T13:47:01.409090Z",
+      "reason": "Paragraphs 9–11 record cancellation of the prior general medical agreement, the separately stated operative term and referral to the Registrar."
+    },
+    {
+      "source_id": "tas-medical-2022",
+      "title": "Medical Practitioners (Tasmanian State Service) Agreement 2022",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/738865/Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf",
+      "edition": "[2023] TASICFB 3",
+      "jurisdiction": "TAS",
+      "kind": "filed agreement",
+      "holding": "referenced_only",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "effective_from": "2022-08-01",
+      "nominal_expiry": "2025-08-01",
+      "reason": "T15338 records that this is the predecessor. The earlier reasons identify the January 2025 wage trigger. Capture the filed Schedule 1 and compare the individual rows before making them available for costing review."
     }
   ]
 }
