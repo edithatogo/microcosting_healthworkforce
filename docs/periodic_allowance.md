@@ -7,6 +7,10 @@ accrual and payment factors. The output preserves each portion, source-linked
 condition, and exact rational accrual and payment totals; callers choose any
 rounding and presentation.
 
+Use a positive `Decimal` or `Fraction` for `periods_per_year`. JSON accepts
+a decimal string such as `"26"` or an exact fraction such as `"313/12"`.
+Parent periods and their segments must use the same divisor.
+
 For example, an accepted full-time annual allowance of $1,975, 30.4 ordinary
 hours, 76 full-time hours and 26 periods yields exactly $395/13 per period,
 which displays as $30.38 when rounded to cents. The caller must select and
@@ -77,6 +81,26 @@ a reviewed one-third annual share at half time prices one-sixth of
 that category's annual quote. The assessment evidence should identify
 the qualifying engagements and prior payments. Use distinct payment
 IDs for distinct instalments so the resulting rows can be reconciled.
+
+## SA Consultant regular remote-call allowance
+
+For a regular one-in-four roster, clauses 34.3 and 34.3.1 of the signed
+2022 agreement set the annual allowance at 9.5% of the sum of the scheduled
+annual salary and any eligible managerial allowance. The fortnightly amount
+uses the factor `12/313` and excludes
+periods on leave. Use `periods_per_year=Fraction(313, 12)` on the accepted
+annual condition and supply the eligible and leave portions. [Signed agreement, clauses 34.3–34.3.1](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=25)
+
+In the declared full-time example, Schedule 1.1 Consultant Step 1 is
+AUD 220,914 per year and the small-unit managerial allowance is AUD 9,385.
+The resulting annual remote-call condition is AUD 21,878.405. One fully
+eligible fortnight costs exactly `13127043/15650` AUD. A period with half
+its declared hours eligible and the other half on leave costs
+`13127043/31300` AUD. The example gives the leave portion zero accrual and
+payment factors. Comparing a fictional AUD 419.39 posting with that exact
+payable amount gives a signed difference of `-34/7825` AUD. Individual eligibility,
+roster frequency, applicable salary schedule, eligible managerial role
+and the period allocation are required inputs. [Schedule 1.1](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=44) · [Schedule 3.1](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=50)
 
 ## Transfers across releases
 
