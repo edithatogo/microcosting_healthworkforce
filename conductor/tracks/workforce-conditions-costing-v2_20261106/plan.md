@@ -1211,6 +1211,27 @@ their own qualification.
 
 ## Phase 6: API/CLI integration, scenarios and documentation
 
+### Flinders casual academic teaching — 2 December 2026
+
+Three dated teaching quantities exercise the existing unit quote interface.
+The reviewed hypothetical assignment has one scripted tutorial, one
+substantially identical tutorial four days later and a separate half-hour
+marking assignment. Schedule 5 sets the initial TUT02 amount and values
+the repeat's delivery and half-hour consultation at TA1. The marking uses
+MRK02. The exact gross cash ledger retains the two half-cent lines and
+totals AUD 216.75. The initial quote keeps the published cents, and
+in-session marking is already included in the tutorial payment.
+
+The provider preserves the supplied duty classification, dates and reviewed
+quantities. A real engagement needs its own duty evidence and operative
+instrument. This scenario values the three gross wage quantities.
+
+Fifty unit-quote and CLI tests passed on Python 3.15.2. The two archived JSON
+inputs matched the tracked source bytes. An installed Workforce 0.0.1 wheel
+and Dapane 0.1.0 wheel reproduced all three exact values independently
+outside the checkout. The Dapane quote snapshots retain synthetic provenance.
+[Flinders example](../../../docs/unit_quote_cli.md#flinders-casual-academic-teaching-example)
+
 - [~] Task: Write failing public-interface integration tests first.
   - [ ] Cover explicit static/dynamic selection, input/release/method paths, invalid
     requests, output lineage and unchanged default legacy CLI behaviour.

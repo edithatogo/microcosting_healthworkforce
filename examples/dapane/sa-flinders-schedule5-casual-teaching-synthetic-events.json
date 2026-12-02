@@ -1,0 +1,32 @@
+{
+  "mode": "events",
+  "quantities": [
+    {
+      "quantity_id": "first-scripted-tutorial",
+      "quote_id": "tut02",
+      "unit": "delivered_hour",
+      "quantity": "1",
+      "valued_on": "2025-08-04",
+      "quantity_kind": "analyst_assumption",
+      "basis": "One scheduled hour of scripted tutorial under close coordinator direction. Its published rate includes associated preparation and consultation."
+    },
+    {
+      "quantity_id": "repeat-scripted-tutorial",
+      "quote_id": "ta1-repeat",
+      "unit": "paid_hour",
+      "quantity": "1.5",
+      "valued_on": "2025-08-08",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Substantially the same one-hour tutorial four days later. The repeat quantity combines the one delivery hour with thirty minutes of consultation."
+    },
+    {
+      "quantity_id": "assigned-outside-marking",
+      "quote_id": "mrk02",
+      "unit": "paid_hour",
+      "quantity": "0.5",
+      "valued_on": "2025-08-12",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Half an hour of separately assigned short-answer marking outside the tutorial. In-class marking has no separate paid quantity."
+    }
+  ]
+}

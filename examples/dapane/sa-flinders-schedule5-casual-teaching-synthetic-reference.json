@@ -1,0 +1,78 @@
+{
+  "release_id": "sa-flinders-schedule5-casual-teaching-synthetic-v1",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-02",
+  "jurisdiction": "SA",
+  "employer": "Flinders University",
+  "classification": "Casual academic with reviewed tutorial and marking assignments",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "sa-flinders-schedule5-fictional-casual-teaching-ae520816",
+        "title": "Flinders University Enterprise Agreement 2023 to 2026",
+        "uri": "https://staff.flinders.edu.au/content/dam/staff/pc/enterprise-agreement/enterprise-agreement-2023-2026/enterprise_agreement_2023-2026.pdf",
+        "edition": "AE520816, approval PR764376 and variation order PR764378 in [2023] FWCA 2233.",
+        "jurisdiction": "SA",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "5bde998748d1a55826300945786c105c3cf76e6221f9255e771ea53187c38e5f",
+        "retrieved_at": "2026-12-02T03:46:27Z",
+        "reason": "For the fictional SA casual academic case, clause 21 and Schedule 5 identify TUT02, TA1 and MRK02 gross cash amounts in the 2 July 2025 column. The example uses a bounded August 2025 valuation window. Establish assignment and matching duty codes for any actual costing.",
+        "published_on": "2023-07-20",
+        "effective_from": "2023-07-27",
+        "verified_through": "2025-09-01",
+        "employers": [
+          "Flinders University"
+        ],
+        "classifications": [
+          "Casual academic with reviewed tutorial and marking assignments"
+        ]
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "tut02",
+      "component": "initial_tutorial_cash",
+      "unit": "delivered_hour",
+      "amount": "106.99",
+      "starts_on": "2025-08-01",
+      "ends_on": "2025-09-01",
+      "known_from": "2025-07-02",
+      "source_id": "sa-flinders-schedule5-fictional-casual-teaching-ae520816",
+      "source_sha256": "5bde998748d1a55826300945786c105c3cf76e6221f9255e771ea53187c38e5f",
+      "citation": "Schedule 5.2 Tutoring and Schedule 5.3 Hourly Rates (1), printed pages 69 and 72, TUT02 column for 2 July 2025.",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "ta1-repeat",
+      "component": "repeat_tutorial_cash",
+      "unit": "paid_hour",
+      "amount": "53.49",
+      "starts_on": "2025-08-01",
+      "ends_on": "2025-09-01",
+      "known_from": "2025-07-02",
+      "source_id": "sa-flinders-schedule5-fictional-casual-teaching-ae520816",
+      "source_sha256": "5bde998748d1a55826300945786c105c3cf76e6221f9255e771ea53187c38e5f",
+      "citation": "Schedule 5.2 TUT02 repeat rule and Schedule 5.3 Hourly Rates (2), printed pages 69 and 73, TA1 column for 2 July 2025.",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "mrk02",
+      "component": "separate_marking_cash",
+      "unit": "paid_hour",
+      "amount": "59.05",
+      "starts_on": "2025-08-01",
+      "ends_on": "2025-09-01",
+      "known_from": "2025-07-02",
+      "source_id": "sa-flinders-schedule5-fictional-casual-teaching-ae520816",
+      "source_sha256": "5bde998748d1a55826300945786c105c3cf76e6221f9255e771ea53187c38e5f",
+      "citation": "Schedule 5.2 Marking and Schedule 5.3 Hourly Rates (1), printed pages 70 and 73, MRK02 column for 2 July 2025.",
+      "status": "accepted"
+    }
+  ]
+}
