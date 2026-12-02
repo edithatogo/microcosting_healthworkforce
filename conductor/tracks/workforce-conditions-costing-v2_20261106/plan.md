@@ -2877,3 +2877,29 @@ one hour worked, four hours of paid recall and three hours of standby.
 The static and dynamic condition calculations agreed exactly for both
 the on-call and close-call scenarios. The result applies to the declared
 appointment and complete event history in the worked example.
+
+### ACT medical caregiver leave — 3 December 2026
+
+The February 2026 variation applies the corrected 18-week combined cap
+from 12 November 2025. In the fictional approved Registrar 1 case, two
+full-pay-equivalent weeks of earlier paid bonding and personal leave
+leave 16 available. Supply 16 as the reviewed balance for both
+`full_pay_weeks` and `entitlement_budget_weeks` to `build_paid_leave`.
+Use the full-pay-equivalent debit basis and the half-pay mode with a
+32-week paid absence limit for this case. Leave accrual unquantified.
+[Variation, paragraphs 3–8 and clauses 95.18, 95.25 and 96.3](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0006/2979537/ACT-Public-Sector-Medical-Practitioners-Determination-2023-2026-Variation.pdf#page=1)
+
+The assessed absence covers 29 January to 26 February 2026, exclusive,
+as known on 3 December 2026. The original salary candidate is AUD 125,473
+per year, using 4 December 2025 as the reviewed first full pay period in
+this example. Four paid weeks at half pay consume two weeks of normal-pay
+exposure and leave 14 weeks available. For each schedule row, submit the
+full-pay-equivalent weeks times `6/313` as the annual quantity to the
+[unit quote CLI](../../../docs/unit_quote_cli.md). Clause 29.4.1 gives
+`12/313` for one normal-pay fortnight. The installed static snapshot and
+the dated rows split on 12 February both cost exactly AUD `1505676/313`.
+The correction fails the source approval check at the earlier 29 January
+knowledge date. Eligibility, approval, stable full-time hours and prior
+paid leave are case inputs. This values salary exposure before payroll
+rounding.
+[Original salary and fortnight basis](https://www.fwc.gov.au/documents/agreements/approved/ag531082.pdf#page=36)
