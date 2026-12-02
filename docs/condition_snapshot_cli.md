@@ -6,10 +6,12 @@ JSON contains `{"as_of":"2026-06-01","hours":"2"}`. The supplied release must
 pass the same source and condition validation as the static library API.
 
 The result retains release, method, classification, date, component amounts,
-exact total and source condition details. Output creation refuses an existing
-file. Activity costing uses `--activity activity.json --timezone UTC` instead;
-the two input modes are mutually exclusive. Snapshot hours represent nominal
-paid hours; capacity, overtime and leave cover need their explicit methods.
+exact total and source condition details. Both nominal-hour modes include the
+release's [declared employment basis](condition_release_history.md#review-candidate-conditions)
+when supplied. Output creation refuses an existing file. Activity costing
+uses `--activity activity.json --timezone UTC`. Choose one input mode per
+request. Snapshot hours represent nominal paid hours. Select the relevant
+method for capacity, overtime or leave cover.
 
 ## Reproducible calculation receipts
 

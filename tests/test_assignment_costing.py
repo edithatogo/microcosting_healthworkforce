@@ -1,6 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Independent arithmetic for explicit assignment changes and decision knowledge."""
 
+import json
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal, localcontext
 from fractions import Fraction
@@ -116,6 +117,81 @@ def test_assignment_change_prices_each_class_with_its_own_lineage() -> None:
         ],
     )
     assert_that(all(r.release_sha256 for r in result.rows))
+
+
+def test_declared_fte_transition_prices_each_appointment() -> None:
+    """Apply each reviewed appointment's supplied annual amounts to its hours."""
+    original = timeline()
+    first, second = original.states
+    salary, hours = first.release.conditions
+    allowance = condition("allowance", "fixed_annual", "4000", "AUD/year")
+    base = first.release.model_dump(mode="json")
+    part_time = ConditionRelease.model_validate_json(
+        json.dumps(
+            base
+            | {
+                "release_id": "synthetic-part-time",
+                "employment_basis": {"kind": "part_time", "fte": "1/2"},
+                "conditions": [
+                    salary.model_dump(mode="json") | {"value": "50000"},
+                    hours.model_dump(mode="json") | {"value": "1000"},
+                    allowance.model_dump(mode="json"),
+                ],
+            },
+        ),
+    )
+    full_time = ConditionRelease.model_validate_json(
+        json.dumps(
+            base
+            | {
+                "employment_basis": {"kind": "full_time", "fte": "1"},
+                "conditions": [
+                    item.model_dump(mode="json")
+                    for item in (
+                        salary,
+                        hours,
+                        allowance,
+                    )
+                ],
+            },
+        ),
+    )
+    appointments = original.model_copy(
+        update={
+            "states": (
+                first.model_copy(update={"release": part_time}),
+                second.model_copy(update={"release": full_time}),
+            ),
+        },
+    )
+    crossing = cost_assignment_activities(appointments, (activity(),))
+    before = cost_assignment_snapshot(
+        appointments,
+        CHANGE - timedelta(microseconds=1),
+        Decimal(1),
+    )
+    after = cost_assignment_snapshot(appointments, CHANGE, Decimal(1))
+    assert_that(before.total == Fraction(54) and after.total == Fraction(52))
+    assert_that(crossing.total == Fraction(106))
+    expected = {"salary": Fraction(100), "allowance": Fraction(6)}
+    assert_that(crossing.components == expected)
+    hours_per_state = [row.exact_hours for row in crossing.rows]
+    assert_that(hours_per_state == [Fraction(1), Fraction(1)])
+    for row, state in zip(crossing.rows, crossing.timeline.states, strict=True):
+        assert_that(row.state_id == state.state_id)
+        assert_that(row.release_sha256 == release_sha256(state.release))
+
+    with pytest.raises(ValueError, match="scope and method"):
+        ConditionHistory(
+            editions=(
+                ReleaseEdition(release=part_time, known_from=date(2026, 6, 1)),
+                ReleaseEdition(
+                    release=full_time,
+                    known_from=date(2026, 6, 2),
+                    supersedes=part_time.release_id,
+                ),
+            ),
+        )
 
 
 def test_snapshot_uses_the_same_exclusive_state_boundary() -> None:

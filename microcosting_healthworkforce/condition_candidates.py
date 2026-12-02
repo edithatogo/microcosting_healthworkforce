@@ -12,6 +12,7 @@ from microcosting_healthworkforce.condition_history import ReleasePin, release_s
 from microcosting_healthworkforce.conditions import (
     Condition,
     ConditionRelease,
+    EmploymentBasis,
     WorkbookConditionOrigin,
 )
 lazy from microcosting_healthworkforce.source_registry import SourceRegistry
@@ -41,6 +42,10 @@ class ConditionCandidateSet(BaseModel):
     sources: SourceRegistry
     conditions: tuple[Condition, ...]
     gaps: tuple[CandidateGap, ...] = ()
+    employment_basis: EmploymentBasis | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
 
     @model_validator(mode="after")
     def validate_intake(self) -> Self:
@@ -130,6 +135,7 @@ def build_condition_subset(
         as_known_at=review.knowledge_date,
         sources=candidates.sources,
         conditions=conditions,
+        employment_basis=candidates.employment_basis,
     )
     return release, ReleasePin(
         release_id=release.release_id,

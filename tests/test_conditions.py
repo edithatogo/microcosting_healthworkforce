@@ -11,6 +11,7 @@ from microcosting_healthworkforce.condition_history import release_sha256
 from microcosting_healthworkforce.conditions import (
     Condition,
     ConditionRelease,
+    EmploymentBasis,
     WorkbookConditionOrigin,
     cost_condition_activity,
     cost_condition_snapshot,
@@ -21,6 +22,18 @@ from microcosting_healthworkforce.costing import Activity
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from tests.checks import assert_that
 from tests.test_source_registry import source
+
+
+def test_employment_basis_preserves_exact_fte_and_checks_work_pattern() -> None:
+    """Use exact ordinary-hours fractions and keep an unstated casual FTE unknown."""
+    part_time = EmploymentBasis.model_validate_json('{"kind":"part_time","fte":"5/19"}')
+    assert_that(part_time.fte == Fraction(5, 19))
+    assert_that(EmploymentBasis.model_validate(part_time.model_dump()) == part_time)
+    assert_that(EmploymentBasis(kind="casual").fte is None)
+    with pytest.raises(ValueError, match="Full-time"):
+        EmploymentBasis(kind="full_time", fte=Fraction(1, 2))
+    with pytest.raises(ValueError, match="Part-time"):
+        EmploymentBasis(kind="part_time")
 
 
 def condition(identity: str, kind: str, value: str, unit: str) -> Condition:

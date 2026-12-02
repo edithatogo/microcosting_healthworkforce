@@ -90,6 +90,7 @@ class ConditionHistory(BaseModel):
             first.jurisdiction,
             first.employer,
             first.classification,
+            first.employment_basis,
             first.method_id,
         )
         previous: ReleaseEdition | None = None
@@ -112,6 +113,7 @@ class ConditionHistory(BaseModel):
                 release.jurisdiction,
                 release.employer,
                 release.classification,
+                release.employment_basis,
                 release.method_id,
             ) != scope:
                 msg = "Release history requires one scope and method"
