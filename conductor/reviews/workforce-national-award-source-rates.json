@@ -500,5 +500,163 @@
         }
       ]
     }
+  },
+  "overtime": {
+    "profiles": {
+      "first-two-hours": [
+        {
+          "threshold_hours": "0",
+          "multiplier": "1.5"
+        },
+        {
+          "threshold_hours": "2",
+          "multiplier": "2"
+        }
+      ],
+      "first-three-hours": [
+        {
+          "threshold_hours": "0",
+          "multiplier": "1.5"
+        },
+        {
+          "threshold_hours": "3",
+          "multiplier": "2"
+        }
+      ],
+      "double-time": [
+        {
+          "threshold_hours": "0",
+          "multiplier": "2"
+        }
+      ],
+      "double-and-a-half-time": [
+        {
+          "threshold_hours": "0",
+          "multiplier": "2.5"
+        }
+      ]
+    },
+    "awards": [
+      {
+        "source_id": "ma000007-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000007-hew-5-1-other-20260701"
+        ],
+        "basis": "minimum_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-two-hours",
+          "saturday": "first-two-hours",
+          "sunday": "double-time",
+          "public_holiday": "double-and-a-half-time"
+        },
+        "citation": "Clause 22.1, read with clause 15.",
+        "scope": "Approved full-time overtime outside or beyond ordinary or rostered hours for non-PACCT staff. Recall and rest-break provisions have separate conditions."
+      },
+      {
+        "source_id": "ma000007-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000007-hew-5-1-pacct-20260701"
+        ],
+        "basis": "minimum_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-three-hours",
+          "saturday": "first-three-hours",
+          "sunday": "double-time",
+          "public_holiday": "double-and-a-half-time"
+        },
+        "citation": "Clause 22.1, read with clause 15, including the PACCT exception.",
+        "scope": "Approved full-time overtime outside or beyond ordinary or rostered hours for PACCT staff. The three-hour first tier applies Monday to Saturday. Recall and rest-break provisions have separate conditions."
+      },
+      {
+        "source_id": "ma000012-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000012-community-pharmacist-20260701"
+        ],
+        "basis": "minimum_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-two-hours",
+          "saturday": "first-two-hours",
+          "sunday": "double-time",
+          "public_holiday": "double-and-a-half-time"
+        },
+        "citation": "Clauses 21.2 and 21.4, Table 5.",
+        "scope": "Full-time overtime at the applicable classification minimum when the appointment meets a clause 21.2 trigger. Review hours, shift and roster records."
+      },
+      {
+        "source_id": "ma000027-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000027-physiotherapist-aqf7-year1-20260701",
+          "ma000027-dental-assistant-level3-20260701",
+          "ma000027-pathology-collector-level5-20260701",
+          "ma000027-health-industry-cleaner-level1-20260701"
+        ],
+        "basis": "minimum_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-two-hours",
+          "saturday": "first-two-hours",
+          "sunday": "double-time",
+          "public_holiday": "double-and-a-half-time"
+        },
+        "citation": "Clauses 25.1(a) and 25.2.",
+        "scope": "Full-time eligible overtime for the linked pay points. The clause 25.2 rate substitutes for the clause 26 penalties and loadings. Review overtime triggers and rest periods separately."
+      },
+      {
+        "source_id": "ma000031-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000031-resident-medical-practitioner-1-20260701"
+        ],
+        "basis": "ordinary_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-two-hours",
+          "saturday": "first-two-hours",
+          "sunday": "double-time",
+          "public_holiday": "double-and-a-half-time"
+        },
+        "citation": "Clauses 20.1 and 20.2, full-time column.",
+        "scope": "Eligible full-time resident medical practitioner overtime using the ordinary hourly rate. The published scope excludes senior doctors. Review the actual hours and any specific roster provisions."
+      },
+      {
+        "source_id": "ma000034-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000034-non-aged-care-nurse-level1-point1-20260701"
+        ],
+        "basis": "minimum_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-two-hours",
+          "saturday": "first-two-hours",
+          "sunday": "double-time",
+          "public_holiday": "double-and-a-half-time"
+        },
+        "citation": "Clause 19.1(a)–(c), read with clause 13.",
+        "scope": "Eligible full-time overtime for the named non-aged-care level and pay point. The rate substitutes for shift and weekend loadings. Registered nurse levels 4 and 5 are outside the general provision."
+      },
+      {
+        "source_id": "ma000098-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000098-ambulance-officer-year1-20260701"
+        ],
+        "basis": "ordinary_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-two-hours",
+          "saturday": "double-time",
+          "sunday": "double-time",
+          "public_holiday": "double-and-a-half-time"
+        },
+        "citation": "Clauses 20.1 and 20.2, excess-hours and public-holiday rows.",
+        "scope": "Eligible full-time work above fixed hours, with each day calculated separately. For public holidays use excess over rostered hours. Review the separate rules for spread of hours, rest and on-call work."
+      },
+      {
+        "source_id": "ma000115-official-award-source-20261201",
+        "wage_candidate_ids": [
+          "ma000115-generalist-grade3-level1-20260701"
+        ],
+        "basis": "minimum_hourly_rate",
+        "day_profiles": {
+          "weekday": "first-two-hours"
+        },
+        "citation": "Clause 20.1(a), read with clause 13.3(a).",
+        "scope": "Full-time weekday overtime exceeding fixed hours or outside the ordinary span. Public holidays, weekend interactions and the broken-shift spread in clause 20.1(b) require separate review."
+      }
+    ]
   }
 }

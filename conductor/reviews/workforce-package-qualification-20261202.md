@@ -772,6 +772,30 @@ byte for byte. The new candidate adds the superannuation section and
 preserves the workbook, wage, ordinary-hours and leave-loading records.
 The 41 affected test cases passed across the focused runs.
 
+### National award overtime profiles
+
+Seven held award editions link 11 named wage rows to four shared tier
+profiles. Across 41 supported wage and day combinations, the source
+links retain the minimum or ordinary hourly basis and the cited clause.
+The higher-education PACCT row uses the three-hour first tier on
+weekdays and Saturdays. The named ambulance row uses double time on
+Saturday. The linked health worker scope currently covers weekday
+overtime. The held academic edition requires separate appointment
+evidence for overtime.
+[Award data](workforce-national-award-source-rates.json)
+
+One installed Python 3.15.2 candidate replay matched the prior workbook,
+source coverage, wage, ordinary-hours, leave-loading and superannuation
+values. It checked the hashes of the eight held award editions and matched
+the installed, packaged and source bytes for all 102 library files.
+The existing roster CLI priced four fictional eligible hours at AUD 50
+per hour. It returned exact totals of AUD 350 for the two-hour first tier,
+AUD 325 for the three-hour first tier, AUD 400 at double time and AUD 500
+at two and a half times pay. The 31 focused cases passed across the
+targeted runs. Appointment eligibility, the local calendar and interactions
+with recall, rest breaks and other payments require dated evidence.
+[Usage](../../docs/condition_release_history.md#published-wage-candidates)
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

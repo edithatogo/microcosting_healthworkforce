@@ -21,6 +21,7 @@ lazy from microcosting_healthworkforce.source_registry import SourceRegistry
 lazy from microcosting_healthworkforce.superannuation import (
     GeneralSuperannuationSchedule,
 )
+lazy from microcosting_healthworkforce.tiered_overtime import OvertimeTiers
 
 
 class PublishedWageCandidate(BaseModel):
@@ -118,6 +119,40 @@ class PublishedSuperannuation(BaseModel):
     commonwealth: GeneralSuperannuationSchedule
 
 
+class PublishedAwardOvertime(_PublishedWageCondition):
+    """The published hourly basis and rates for reviewed full-time overtime."""
+
+    basis: Literal["minimum_hourly_rate", "ordinary_hourly_rate"]
+    day_profiles: dict[
+        Literal["weekday", "saturday", "sunday", "public_holiday"],
+        str,
+    ] = Field(min_length=1)
+
+
+class PublishedOvertimeSchedule(BaseModel):
+    """Share rate tiers while retaining each award's coverage and citation."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    profiles: dict[Annotated[str, Field(pattern=r"\S")], OvertimeTiers] = Field(
+        min_length=1,
+    )
+    awards: tuple[PublishedAwardOvertime, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def check_profiles(self) -> Self:
+        """Require every linked profile to cover already eligible overtime."""
+        used = {
+            profile for award in self.awards for profile in award.day_profiles.values()
+        }
+        if used != self.profiles.keys():
+            msg = "Every defined overtime profile must match the published award links"
+            raise ValueError(msg)
+        if any(tiers[0].threshold_hours != 0 for tiers in self.profiles.values()):
+            msg = "Published overtime profiles must start at zero eligible hours"
+            raise ValueError(msg)
+        return self
+
+
 class PublishedWageCandidates(BaseModel):
     """Exact published amounts, pay-period triggers and related conditions."""
 
@@ -137,13 +172,23 @@ class PublishedWageCandidates(BaseModel):
         default=None,
         exclude_if=lambda value: value is None,
     )
+    overtime: PublishedOvertimeSchedule | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
 
     @model_validator(mode="after")
     def check_condition_links(self) -> Self:
         """Keep each condition tied to distinct wage rows from the same edition."""
         row_sources = {item.candidate_id: item.source_id for item in self.records}
-        awards = () if self.superannuation is None else self.superannuation.awards
-        for rules in (self.ordinary_hours, self.leave_loading, awards):
+        super_awards = () if self.superannuation is None else self.superannuation.awards
+        overtime_awards = () if self.overtime is None else self.overtime.awards
+        for rules in (
+            self.ordinary_hours,
+            self.leave_loading,
+            super_awards,
+            overtime_awards,
+        ):
             links = [
                 (wage_id, rule.source_id)
                 for rule in rules

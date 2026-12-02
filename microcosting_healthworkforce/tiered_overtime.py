@@ -3,10 +3,11 @@
 
 from decimal import MAX_EMAX, MIN_EMIN, Decimal, localcontext
 from fractions import Fraction
-from typing import Self
+from itertools import pairwise
+from typing import Annotated
 lazy from datetime import date
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 
 from microcosting_healthworkforce.numeric import fraction_to_decimal
 from microcosting_healthworkforce.roster_costing import (
@@ -27,30 +28,36 @@ class OvertimeTier(BaseModel):
     multiplier: Decimal = Field(ge=1, allow_inf_nan=False)
 
 
+def _ordered_tiers(tiers: tuple[OvertimeTier, ...]) -> tuple[OvertimeTier, ...]:
+    for previous, current in pairwise(tiers):
+        if (
+            current.threshold_hours <= previous.threshold_hours
+            or current.multiplier < previous.multiplier
+        ):
+            msg = "Overtime tiers must increase without lowering rates"
+            raise ValueError(msg)
+    return tiers
+
+
+OvertimeTiers = Annotated[
+    tuple[OvertimeTier, ...],
+    Field(min_length=1),
+    AfterValidator(_ordered_tiers),
+]
+
+
 class TieredOvertimeRule(BaseModel):
     """A dated, reviewed and source-linked series of cumulative thresholds."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     rule_id: str = Field(min_length=1)
-    tiers: tuple[OvertimeTier, ...] = Field(min_length=1)
+    tiers: OvertimeTiers
     source_id: str = Field(min_length=1)
     source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     citation: str = Field(min_length=1)
     effective_from: date
     effective_to: date
     reviewed: bool
-
-    @model_validator(mode="after")
-    def valid_tiers(self) -> Self:
-        """Reject decreasing or duplicate thresholds and decreasing multipliers."""
-        for previous, current in zip(self.tiers, self.tiers[1:], strict=False):
-            if (
-                current.threshold_hours <= previous.threshold_hours
-                or current.multiplier < previous.multiplier
-            ):
-                msg = "Overtime tiers must increase without lowering rates"
-                raise ValueError(msg)
-        return self
 
 
 class TierPremium(BaseModel):

@@ -896,6 +896,15 @@ clauses and five ATO rows. Actual eligibility and payroll component
 bases, any award continuation or scheme and additional contributions
 still require appointment-specific evidence.
 
+The [national award overtime qualification](../../reviews/workforce-package-qualification-20261202.md#national-award-overtime-profiles)
+links 11 wage rows across seven held award editions to four shared
+profiles. All 41 supported wage and day combinations preserve their
+source clause and hourly basis. The existing tiered roster interface
+prices the four profiles. Review actual overtime triggers, day
+classification, roster history and overlapping entitlements before
+admitting any payroll rule. The academic row and unsupported health
+worker day types retain their source review requirements.
+
 ### WCHN ASO5 annual award comparison — 2 December 2026
 
 The installed unit-quote calculator compared two published annual rates at

@@ -198,6 +198,23 @@ earnings bases and cap windows, alongside any separately stated leave,
 absence and legacy tertiary contribution provisions.
 [General super guarantee pricing](period_contributions.md#price-the-australian-general-super-guarantee)
 
+The optional `overtime` section maps wage rows and local day types to four
+reusable rate profiles. Each link preserves the award clause and its minimum
+or ordinary hourly pay basis. For example, PACCT uses the three-hour first
+tier on weekdays and Saturdays. The named ambulance classification uses the
+two-hour weekday tier and a flat Saturday rate.
+
+For a reviewed full-time case, confirm the relevant clause, the local day
+type, the hourly basis and the complete eligible overtime history. Use the
+profile's tiers as an input to `TieredOvertimeRule` and the existing roster
+pricing interface. The first threshold is zero because the profile prices
+hours that already qualify. Apply the profile only to its reviewed local
+interval with the appropriate prior eligible hours. Missing day entries
+require source and applicability review. The award map does not determine
+public holidays, ordinary-hour thresholds or interactions with recall,
+breaks, allowances and other penalties.
+[Tiered roster pricing](condition_snapshot_cli.md#roster-overtime)
+
 Resolve the actual legal employer, classification and pay calendar before
 reviewing a quote or condition for admission. Keep the candidate and the
 reviewed release as separate artifacts.
