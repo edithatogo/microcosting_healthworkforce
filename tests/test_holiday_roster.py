@@ -21,7 +21,9 @@ from tests.test_source_registry import source
 
 def _request(
     tmp_path: Path,
-    **calendar_changes: object,
+    calendar_changes: dict[str, object] | None = None,
+    *,
+    substitutions: tuple[dict[str, object], ...] = (),
 ) -> tuple[list[str], Path]:
     base = release()
     calendar_source = source(
@@ -31,9 +33,19 @@ def _request(
         kind="holiday_calendar",
         sha256="c" * 64,
     )
+    sources = (*base.sources.records, calendar_source)
+    if substitutions:
+        sources += (
+            source(
+                source_id="synthetic-mutual-holiday-agreement",
+                kind="substitution_agreement",
+                sha256="d" * 64,
+            ),
+        )
     base = base.model_copy(
         update={
-            "sources": SourceRegistry(records=(*base.sources.records, calendar_source)),
+            "sources": SourceRegistry(records=sources),
+            "as_known_at": date(2026, 6, 1) if substitutions else None,
         },
     )
     zone = ZoneInfo("Australia/Brisbane")
@@ -73,18 +85,21 @@ def _request(
         "citation": "Synthetic dates for the entire declared coverage window",
         "complete": True,
     }
+    policy: dict[str, object] = {
+        "calendar": calendar | (calendar_changes or {}),
+        "overtime": rule().model_dump(mode="json"),
+        "holiday": holiday.model_dump(mode="json"),
+        "precedence": "holiday_replaces_overtime",
+    }
+    if substitutions:
+        policy["substitutions"] = substitutions
     request = {
         "period": history.model_dump(mode="json"),
         "activities": [
             activity.model_dump(mode="json") for activity in (overnight, later)
         ],
         "timezone": zone.key,
-        "rule": {
-            "calendar": calendar | calendar_changes,
-            "overtime": rule().model_dump(mode="json"),
-            "holiday": holiday.model_dump(mode="json"),
-            "precedence": "holiday_replaces_overtime",
-        },
+        "rule": policy,
     }
     release_path, request_path, output = (
         tmp_path / name for name in ("release.json", "roster.json", "result.json")
@@ -133,16 +148,18 @@ def test_timed_holidays_split_both_boundaries_and_keep_threshold(
     """Price adjacent timed/full-day holidays and resume overtime inside a day."""
     args, output = _request(
         tmp_path,
-        part_day_holidays=[
-            {
-                "starts_at": "2026-06-02T23:45:00+10:00",
-                "ends_at": "2026-06-03T00:00:00+10:00",
-            },
-            {
-                "starts_at": "2026-06-04T09:15:00+10:00",
-                "ends_at": "2026-06-04T09:45:00+10:00",
-            },
-        ],
+        {
+            "part_day_holidays": [
+                {
+                    "starts_at": "2026-06-02T23:45:00+10:00",
+                    "ends_at": "2026-06-03T00:00:00+10:00",
+                },
+                {
+                    "starts_at": "2026-06-04T09:15:00+10:00",
+                    "ends_at": "2026-06-04T09:45:00+10:00",
+                },
+            ],
+        },
     )
     assert_that(main(args) == 0)
     result = RosterCostResult.model_validate_json(output.read_bytes())
@@ -183,7 +200,7 @@ def test_unqualified_calendars_fail_before_output(
     message: str,
 ) -> None:
     """A calendar must cover the exact local scope and have held evidence."""
-    args, output = _request(tmp_path, **change)
+    args, output = _request(tmp_path, change)
     with pytest.raises(ValueError, match=message):
         main(args)
     assert_that(not output.exists())
@@ -219,9 +236,130 @@ def test_invalid_part_day_intervals_fail_before_output(
     """Reject ambiguous or overlapping intervals before any ledger is written."""
     args, output = _request(
         tmp_path,
-        part_day_holidays=[
-            {"starts_at": start, "ends_at": end} for start, end in windows
-        ],
+        {
+            "part_day_holidays": [
+                {"starts_at": start, "ends_at": end} for start, end in windows
+            ],
+        },
+    )
+    with pytest.raises(ValueError, match=message):
+        main(args)
+    assert_that(not output.exists())
+
+
+def _substitution(
+    original: object = "2026-06-03",
+    replacement: object = "2026-06-04",
+    **changes: object,
+) -> dict[str, object]:
+    return {
+        "original": original,
+        "replacement": replacement,
+        "resource_id": "fictional-worker",
+        "agreed_on": "2026-06-01",
+        "mutually_agreed": True,
+        "authority": {
+            "source_id": "synthetic-award-1",
+            "source_sha256": "a" * 64,
+            "citation": "Fictional award substitution clause",
+        },
+        "agreement": {
+            "source_id": "synthetic-mutual-holiday-agreement",
+            "source_sha256": "d" * 64,
+            "citation": "Fictional signed schedule",
+        },
+    } | changes
+
+
+def test_reviewed_full_and_part_day_substitutions(tmp_path: Path) -> None:
+    """Only the two replacement holiday occurrences earn the holiday premium."""
+    original = {
+        "starts_at": "2026-06-02T23:40:00+10:00",
+        "ends_at": "2026-06-02T23:50:00+10:00",
+    }
+    replacement = {
+        "starts_at": "2026-06-02T23:50:00+10:00",
+        "ends_at": "2026-06-03T00:00:00+10:00",
+    }
+    args, output = _request(
+        tmp_path,
+        {"part_day_holidays": [original]},
+        substitutions=(_substitution(), _substitution(original, replacement)),
+    )
+    assert_that(main(args) == 0)
+    result = RosterCostResult.model_validate_json(output.read_bytes())
+    assert_that(result.method_id == "cumulative_salary_overtime_with_holiday_v3")
+    assert_that(
+        Fraction(result.exact_total_numerator, result.exact_total_denominator)
+        == Fraction(775, 4),
+    )
+    assert_that(result.ordinary_hours == Decimal("0.75"))
+    assert_that(result.overtime_hours == Decimal("1.25"))
+    zone = ZoneInfo("Australia/Brisbane")
+    assert_that(
+        [row.starts_at.astimezone(zone).strftime("%d %H:%M") for row in result.rows]
+        == ["02 23:30", "02 23:50", "03 00:00", "04 09:00"],
+    )
+    assert_that(
+        [row.holiday_increment for row in result.rows]
+        == [None, Fraction(25, 2), None, Fraction(75)],
+    )
+    assert_that(
+        [row.overtime_increment for row in result.rows] == [0, 0, Decimal("6.25"), 0],
+    )
+    policy = result.holiday_policy
+    if policy is None:
+        msg = "Missing original calendar and substitution receipt"
+        raise AssertionError(msg)
+    assert_that(policy.calendar.holidays == (date(2026, 6, 3),))
+    assert_that(len(policy.calendar.part_day_holidays) == 1)
+    first, second = policy.substitutions
+    assert_that(first.original == date(2026, 6, 3))
+    assert_that(first.replacement == date(2026, 6, 4))
+    assert_that(second.original == policy.calendar.part_day_holidays[0])
+    assert_that(first.agreement.source_sha256 == "d" * 64)
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ({"resource_id": "another-worker"}, "agreed roster resource"),
+        ({"agreed_on": "2026-06-02"}, "after the release knowledge date"),
+        ({"mutually_agreed": False}, "Input should be True"),
+        ({"original": "2026-06-01"}, "distinct original calendar occurrences"),
+        ({"replacement": "2026-06-02"}, "Holiday calendar dates must be unique"),
+        ({"replacement": "2026-06-05"}, "within a nonempty calendar interval"),
+        (
+            {
+                "replacement": {
+                    "starts_at": "2026-06-04T09:15:00+10:00",
+                    "ends_at": "2026-06-04T09:45:00+10:00",
+                },
+            },
+            "same kind of occurrence",
+        ),
+        (
+            {
+                "agreement": {
+                    "source_id": "synthetic-mutual-holiday-agreement",
+                    "source_sha256": "e" * 64,
+                    "citation": "Mismatched synthetic schedule",
+                },
+            },
+            "Holiday substitution agreement source hash mismatch",
+        ),
+    ],
+)
+def test_unqualified_substitutions_fail_before_output(
+    tmp_path: Path,
+    change: dict[str, object],
+    message: str,
+) -> None:
+    """Only scoped evidence may move a real calendar occurrence."""
+    args, output = _request(
+        tmp_path,
+        {"holidays": ["2026-06-02", "2026-06-03"]},
+        substitutions=(_substitution(**change),),
     )
     with pytest.raises(ValueError, match=message):
         main(args)

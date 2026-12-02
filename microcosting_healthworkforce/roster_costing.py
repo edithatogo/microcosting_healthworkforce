@@ -99,6 +99,27 @@ class OvertimeRule(BaseModel):
         return self
 
 
+def _require_roster_source(
+    release: ConditionRelease,
+    source_id: str,
+    source_sha256: str,
+    days: tuple[date, date],
+    label: str,
+) -> None:
+    for day in days:
+        source = release.sources.require_applicable(
+            source_id,
+            day,
+            release.jurisdiction,
+            release.employer,
+            release.classification,
+        ).require_published_by(release.as_known_at)
+        source.require_retrieved_by(release.as_known_at)
+        if source.sha256 != source_sha256:
+            msg = f"{label} source hash mismatch"
+            raise ValueError(msg)
+
+
 class PartDayHoliday(QuoteModel):
     """A half-open holiday interval with explicitly supplied aware instants."""
 
@@ -182,18 +203,82 @@ class HolidayCalendar(QuoteModel):
         if self.jurisdiction != release.jurisdiction or self.timezone != timezone:
             msg = "Holiday calendar jurisdiction and timezone must match the roster"
             raise ValueError(msg)
-        for day in (self.effective_from, self.effective_to - timedelta(days=1)):
-            source = release.sources.require_applicable(
-                self.source_id,
-                day,
-                release.jurisdiction,
-                release.employer,
-                release.classification,
-            ).require_published_by(release.as_known_at)
-            source.require_retrieved_by(release.as_known_at)
-            if source.sha256 != self.source_sha256:
-                msg = "Holiday calendar source hash mismatch"
-                raise ValueError(msg)
+        _require_roster_source(
+            release,
+            self.source_id,
+            self.source_sha256,
+            (self.effective_from, self.effective_to - timedelta(days=1)),
+            "Holiday calendar",
+        )
+
+
+type HolidayOccurrence = date | PartDayHoliday
+
+
+class HolidaySubstitutionSource(QuoteModel):
+    """A held authority or agreement reference for a substitution."""
+
+    source_id: str
+    source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    citation: str
+
+
+def _holiday_date(occurrence: HolidayOccurrence, zone: ZoneInfo) -> date:
+    if isinstance(occurrence, PartDayHoliday):
+        return occurrence.starts_at.astimezone(zone).date()
+    return occurrence
+
+
+class HolidaySubstitution(QuoteModel):
+    """A declared mutual agreement to move one holiday of the same kind."""
+
+    original: HolidayOccurrence
+    replacement: HolidayOccurrence
+    resource_id: str
+    agreed_on: date
+    mutually_agreed: Literal[True]
+    authority: HolidaySubstitutionSource
+    agreement: HolidaySubstitutionSource
+
+    @model_validator(mode="after")
+    def validate_replacement(self) -> Self:
+        """Require distinct occurrences of the same holiday kind."""
+        if isinstance(self.original, date) != isinstance(self.replacement, date):
+            msg = "Holiday substitution requires the same kind of occurrence"
+            raise ValueError(msg)
+        if self.original == self.replacement:
+            msg = "Holiday substitution requires a different occurrence"
+            raise ValueError(msg)
+        return self
+
+    def check_scope(
+        self,
+        release: ConditionRelease,
+        resource_id: str,
+        zone: ZoneInfo,
+    ) -> None:
+        """Match the declaration to this worker, knowledge date and held sources."""
+        if self.resource_id != resource_id:
+            msg = "Holiday substitution requires the agreed roster resource"
+            raise ValueError(msg)
+        if release.as_known_at is not None and self.agreed_on > release.as_known_at:
+            msg = "Holiday substitution agreement is after the release knowledge date"
+            raise ValueError(msg)
+        days = (
+            _holiday_date(self.original, zone),
+            _holiday_date(self.replacement, zone),
+        )
+        for evidence, label in (
+            (self.authority, "Holiday substitution authority"),
+            (self.agreement, "Holiday substitution agreement"),
+        ):
+            _require_roster_source(
+                release,
+                evidence.source_id,
+                evidence.source_sha256,
+                days,
+                label,
+            )
 
 
 class RosterHolidayPolicy(QuoteModel):
@@ -203,6 +288,10 @@ class RosterHolidayPolicy(QuoteModel):
     overtime: OvertimeRule | tuple[OvertimeRule, ...]
     holiday: OvertimeRule
     precedence: Literal["holiday_replaces_overtime"]
+    substitutions: tuple[HolidaySubstitution, ...] = Field(
+        default=(),
+        exclude_if=lambda value: not value,
+    )
 
     @model_validator(mode="after")
     def validate_holiday_rule(self) -> Self:
@@ -211,6 +300,49 @@ class RosterHolidayPolicy(QuoteModel):
             msg = "A holiday rule requires a zero threshold"
             raise ValueError(msg)
         return self
+
+    def calendar_for_worker(
+        self,
+        release: ConditionRelease,
+        resource_id: str,
+        timezone: str,
+    ) -> HolidayCalendar:
+        """Apply all reviewed substitutions once to the original calendar."""
+        calendar = self.calendar
+        calendar.check_scope(release, timezone)
+        if not self.substitutions:
+            return calendar
+        originals = tuple(item.original for item in self.substitutions)
+        declared: tuple[HolidayOccurrence, ...] = (
+            *calendar.holidays,
+            *calendar.part_day_holidays,
+        )
+        if any(
+            item not in declared or originals.count(item) != 1 for item in originals
+        ):
+            msg = "Substitutions must name distinct original calendar occurrences"
+            raise ValueError(msg)
+        adjusted = tuple(item for item in declared if item not in originals) + tuple(
+            item.replacement for item in self.substitutions
+        )
+        effective = HolidayCalendar.model_validate(
+            calendar.model_dump()
+            | {
+                "holidays": tuple(
+                    sorted(item for item in adjusted if isinstance(item, date)),
+                ),
+                "part_day_holidays": tuple(
+                    sorted(
+                        (item for item in adjusted if isinstance(item, PartDayHoliday)),
+                        key=lambda item: item.starts_at,
+                    ),
+                ),
+            },
+        )
+        zone = ZoneInfo(timezone)
+        for item in self.substitutions:
+            item.check_scope(release, resource_id, zone)
+        return effective
 
 
 class RosterCostRow(BaseModel):
@@ -270,18 +402,13 @@ def require_overtime_rule_source(
     final_day: date,
 ) -> None:
     """Check the reviewed overtime source against a release and date range."""
-    for check_day in (day, final_day):
-        source = release.sources.require_applicable(
-            rule.source_id,
-            check_day,
-            release.jurisdiction,
-            release.employer,
-            release.classification,
-        ).require_published_by(release.as_known_at)
-        source.require_retrieved_by(release.as_known_at)
-        if source.sha256 != rule.source_sha256:
-            msg = "Overtime rule source hash mismatch"
-            raise ValueError(msg)
+    _require_roster_source(
+        release,
+        rule.source_id,
+        rule.source_sha256,
+        (day, final_day),
+        "Overtime rule",
+    )
 
 
 def _ordinary_hours(
@@ -454,23 +581,29 @@ def cost_overtime_period(
     release = ConditionRelease.model_validate(release.model_dump())
     period = PayPeriod.model_validate(dict(period))
     zone = ZoneInfo(local_timezone)
+    ordered = _validate_roster_work(period, activities)
     holiday_policy = None
+    pricing_policy = None
     boundaries: tuple[datetime, ...] = ()
     if isinstance(rule, RosterHolidayPolicy):
         holiday_policy = RosterHolidayPolicy.model_validate(rule.model_dump())
-        holiday_policy.calendar.check_scope(release, local_timezone)
+        calendar = holiday_policy.calendar_for_worker(
+            release,
+            ordered[0].resource_id,
+            local_timezone,
+        )
+        pricing_policy = holiday_policy.model_copy(update={"calendar": calendar})
         boundaries = tuple(
             sorted(
                 {
                     point
-                    for interval in holiday_policy.calendar.part_day_holidays
+                    for interval in calendar.part_day_holidays
                     for point in (interval.starts_at, interval.ends_at)
                 },
             ),
         )
         rule = holiday_policy.overtime
     rules = review_overtime_rules(rule)
-    ordered = _validate_roster_work(period, activities)
     exact_cumulative = Fraction(period.prior_hours)
     exact_ordinary_total = Fraction(0)
     exact_overtime_total = Fraction(0)
@@ -492,7 +625,7 @@ def cost_overtime_period(
             require_overtime_rule_source(release, rule, day, final_day)
             holiday_rule = _holiday_rule_at(
                 release,
-                holiday_policy,
+                pricing_policy,
                 segment.starts_at,
                 day,
                 final_day,
@@ -546,7 +679,9 @@ def cost_overtime_period(
         if any(c.payroll_salary_divisor is not None for c in release.conditions)
         else "cumulative_salary_overtime_v1"
     )
-    if holiday_policy is not None:
+    if holiday_policy is not None and holiday_policy.substitutions:
+        method = "cumulative_salary_overtime_with_holiday_v3"
+    elif holiday_policy is not None:
         method = (
             "cumulative_salary_overtime_with_holiday_v2"
             if holiday_policy.calendar.part_day_holidays

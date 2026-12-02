@@ -1318,6 +1318,23 @@ roster and assignment tests passed. Statutory substitutions and employer-
 specific interactions retain their separate evidence needs.
 [Calendar and replay](../../../docs/condition_snapshot_cli.md#part-day-public-holiday-pay)
 
+### Agreed full-day and part-day substitutions — 2 December 2026
+
+The roster applies explicitly declared substitutions for the scoped worker
+before its existing holiday split. Each original occurrence and proposed
+replacement retains the authority and worker-agreement fingerprints.
+The installed Brisbane example moves Christmas Day to 22 December and the
+Christmas Eve part-day to 23 December. The fictional agreement cites
+MA000027 clauses 33.3(a) and (b) for the respective replacements.
+
+Both comparisons use the same three hours of work and the same overtime
+history. Under the agreed replacements, one holiday hour at AUD 84.45
+and two weekday overtime hours at AUD 50.67 yield exactly AUD 185.79.
+The published calendar comparison yields AUD 181.5675. The previously
+qualified full-day case and both part-day replays matched byte for byte.
+All 35 focused holiday, overtime and CLI tests passed on Python 3.15.2.
+[Roster input contract](../../../docs/condition_snapshot_cli.md#reviewed-holiday-substitutions)
+
 ### Rolling recall and paid on-call time — 2 December 2026
 
 The [combined WA replay](../../../docs/exclusive_quotes.md#price-a-rolling-recall-plan-with-an-on-call-roster)

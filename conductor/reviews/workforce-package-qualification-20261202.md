@@ -507,6 +507,30 @@ declared appointment and payroll assumptions and exact unrounded amounts.
 | Prior full-day result replay | `a7c9f58d7a0c0ccedf7f9ec1253d11e68dad1d176ce2758d0791ba1b2007b2ae` |
 | Installed qualification | `ae5183d7a724704d3308c95b79fc9ddf70b81827dddd3c1530efd02e638f99e3` |
 
+## Reviewed holiday substitution roster
+
+The installed wheel used one declared worker, the held Queensland calendar,
+the held MA000027 consolidation and a fictional dated agreement. It priced
+the same three hours at `72627/400` AUD under the published calendar and
+`18579/100` AUD under the agreed replacements. Holiday premiums appeared
+only at the replacement full-day and timed occurrences in the second case.
+The ledger retained the original calendar, both source references and the
+same cumulative hours.
+[Source basis and example](../../docs/condition_snapshot_cli.md#reviewed-holiday-substitutions)
+
+Thirty-five focused tests passed on Python 3.15.2. The agreement and authority
+references, worker binding, date cutoff, replacement kind and
+calendar overlap are checked before writing output. The installed result
+was produced outside the checkout. The full-day Townsville result and
+both Christmas Eve results reproduced their prior serialized bytes.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Source distribution | `391446e5d5b85b8d7378ca6b0f938b150c777758e8ca11f4e7a53111ec652b79` |
+| Installed wheel | `59f462315aea3b0502ca3cf04bb8de88b2e45a81d2e1fb32b1105ba5f23e9a67` |
+| Installed result | `0bb897f067111cda04a8d8113b56bd9fcf5b7eff4150af27fa5df4546f7c8f6e` |
+| Installed qualification | `b6267c3fbb2fcf94d435d0e6602daaabc2807c1c29885a7fbc0db5eb943eb872` |
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |
