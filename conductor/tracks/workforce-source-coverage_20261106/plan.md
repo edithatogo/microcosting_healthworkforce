@@ -884,7 +884,7 @@ eligibility and actual pay periods still require evidence for the individual row
 
 ## Phase 3: Missing jurisdictions and broader public-sector workforce
 
-- [ ] Task: Acquire ACT, NT and TAS public-sector instrument chains.
+- [~] Task: Acquire ACT, NT and TAS public-sector instrument chains.
   - NT nursing and midwifery: the [OCPE copy of FWC approval 2023 FWCA 2406](https://ocpe.nt.gov.au/__data/assets/pdf_file/0003/1262595/ntps-nurses-and-midwives-2022-2026-enterprise-agreement.PDF)
     identifies AG2023/2310, operation from 9 August 2023, nominal expiry on
     9 August 2026 and an attached employer undertaking that forms part of the
@@ -2221,3 +2221,39 @@ All 102 installed Python modules matched the distribution. The two PDF
 hashes matched the registry. The wage input SHA-256 is
 `01f6e99360296cc8c6a30c4d712a4573062db7acb0344a2770d6b4329719cbad`.
 Thirteen focused source tests passed.
+
+## Registered ACT role wages — 3 December 2026
+
+The [shared wage candidate file](../../reviews/workforce-act-registered-wage-source-rates.json)
+contains 202 annual base figures for 54 salary points across the five held
+2023–2026 agreements below. The points cover 12 existing conditional role
+scopes. The nursing and medical tables cover the other two registered ACT
+role scopes. The two pharmacist roles share one PH2/3 schedule.
+
+| Agreement | Pay points | Candidate records | Annex A PDF pages |
+| --- | ---: | ---: | --- |
+| Health Professional | 26 | 78 | [179–180 and 189](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0006/2510448/ACTPS-Health-Professional-Enterprise-Agreement-2023-2026.pdf#page=179) |
+| Technical and Other Professionals | 5 | 20 | [197](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0019/2382220/ACTPS-Technical-and-Other-Professionals-EA-2023-2026.pdf#page=197) |
+| Support Services | 7 | 28 | [182, 185–186](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0011/2519948/ACTPS-Support-Services-EA-2023-2026.pdf#page=182) |
+| Administrative and Related Classifications | 12 | 60 | [193 and 199](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0004/2287633/ACT-Public-Sector-Administrative-and-Related-Classifications-Enterprise-Agreement-2023-2026.pdf#page=193) |
+| Ambulance Service, 44-hour pattern | 4 | 16 | [199](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0011/2410121/ACT-Public-Sector-Ambulance-Service-Enterprise-Agreement-2023-2026.pdf#page=199) |
+
+Each row uses the clause C2.2 first-full-pay-period trigger and cites the
+printed calendar date. The file includes only triggers after each
+agreement commenced. The health professional and pharmacist entries
+use the consolidated successor pay points, including corrected HP2
+figures, and label the personal-upgrade points. The support entries
+retain the published full-time salary floor and the TCH-only retention
+point. The ambulance entries use the base column within the 44-hour
+roster table. The covered appointment, actual payroll dates, roster
+commencement and subsequent edition history still need review for a
+worker-specific release.
+[HP2 correction, [2024] FWCA 3976](https://www.fwc.gov.au/documents/decisionssigned/pdf/2024fwca3976.pdf#page=3)
+
+All five held PDF hashes matched the registry, and raw and layout
+extractions agreed on the selected pay points and printed values. The
+installed successor exporter read the 202 candidates from the source
+distribution outside the checkout. All 102 installed Python modules
+matched the distribution. Four focused tests passed on Python 3.15.2.
+Wage input SHA-256
+`29ec1c8e16b92d6fe0155fd0f09ec41d250c4aaf902897320ff71514a528e96e`.

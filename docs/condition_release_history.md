@@ -287,6 +287,13 @@ case, confirm the appointment and the actual first full pay period on or
 after 1 December 2025.
 [ACT medical qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#act-medical-practitioners-wages--3-december-2026)
 
+Select the other registered ACT wage schedules together with
+`--wage-candidates conductor/reviews/workforce-act-registered-wage-source-rates.json`.
+It contains 202 annual figures across 54 pay points in five agreements.
+Use the cited post-commencement classification, first full pay period and any
+stated upgrade, retention or 44-hour roster restriction to review a case.
+[Registered ACT role qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#registered-act-role-wages--3-december-2026)
+
 The candidate records its schema version, condition method and data release
 fingerprint. The fingerprint covers the UTF-8 JSON in `data` with sorted keys,
 compact separators and non-ASCII characters retained. The workbook crosswalk
