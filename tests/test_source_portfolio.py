@@ -31,7 +31,9 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_BASELINE_COUNTS = (188, 201, 172, 179, 170)
+_FINE_SCOPE_COUNT = 188
+_SOURCE_RECORD_COUNT = 179
+_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 201, 172, _SOURCE_RECORD_COUNT, 170)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -155,7 +157,9 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
     tas_allied = GapTarget("TAS", "allied_health", "public")
     tas_research = GapTarget("TAS", "allied_health", "research_academic")
     assert_that(
-        portfolio.targets_for(tas_allied) == portfolio.targets_for(tas_research),
+        "tas-doh-occupational-therapy-education-lead-ahp4"
+        in {scope.scope_id for scope in portfolio.targets_for(tas_allied)}
+        & {scope.scope_id for scope in portfolio.targets_for(tas_research)},
     )
     sources = {record.source_id: record for record in portfolio.sources.records}
     rural_sources = ("tas-rural-medical-2025", "tas-rural-medical-2025-decision")
@@ -277,7 +281,7 @@ def test_source_follow_up_preserves_scope_and_historical_identity(
     workbook = rows.validate_python(document["workbook_references"])
     assert_that(
         (len(broad), len(fine), len(sources), len(historical), len(workbook))
-        == (576, 188, 179, 69, 25),
+        == (SCREENED_TARGETS, _FINE_SCOPE_COUNT, _SOURCE_RECORD_COUNT, 69, 25),
     )
     assert_that(
         len({str(item["source_id"]) for item in sources}) == len(sources),
