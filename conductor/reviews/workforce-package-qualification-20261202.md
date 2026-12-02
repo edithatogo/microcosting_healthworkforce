@@ -610,6 +610,35 @@ The cited pay points identify reviewed rows. Each scope still requires the
 actual appointment, employment basis, applicable pay period and subsequent
 variation chain before admission to an accepted costing release.
 
+## Remaining public salary scopes
+
+The remaining 18 public cells now link to 17 new classification scopes and the
+existing Tasmanian Department of Health occupational therapy lead scope. The
+Tasmanian lead continues to serve its linked research scope. The handoff records
+188 fine scopes, 201 links, 172 linked broad cells and 179 source records with
+170 distinct fingerprints. All 96 public cells have a finer link. All 576
+broad default-costing decisions reproduce the previous result.
+[Public role inventory](workforce-public-sector-fine-scopes.json)
+· [Held public sources](workforce-public-sector-sources.json)
+· [Tasmanian role inventory](workforce-tas-role-fine-scopes.json)
+
+The batch uses 17 SHA-256-checked editions. The NT nursing entry retains the
+different agreement and undertaking column dates. Queensland's historical
+administrative and medical rows retain their own agreement or award reference,
+and the Grade 5 nursing award amount retains its minimum-rate basis. The shared
+Queensland practitioner and dental agreement links two distinct wage schedules.
+[NT nursing source comparison](../tracks/workforce-source-coverage_20261106/plan.md#nt-nursing-pay-date-discrepancy)
+· [Queensland workbook comparison](qld-eb11-workbook-reconciliation-20261106.md)
+
+The South Australian medical link specifies the general salary-sacrifice
+schedule. The Western Australian medical link records the general and northern
+schedules as distinct references. The Western Health technician classification
+documents a covered technical role and leaves the original Victorian workbook
+appointment open. Individual employer, pay point, applicable period and
+entitlement evidence still govern admission to a costing release.
+[South Australian historical comparisons](sa-2022-workbook-source-reconciliation-20261106.md)
+· [Western Australian geographic comparison](../tracks/workforce-source-coverage_20261106/plan.md#wa-public-medical-geographic-references--1-december-2026)
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

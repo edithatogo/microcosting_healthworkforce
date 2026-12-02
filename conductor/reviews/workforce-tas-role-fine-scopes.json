@@ -212,6 +212,14 @@
         "profession_family": "medical",
         "sector": "public"
       }
+    },
+    {
+      "scope_id": "tas-doh-occupational-therapy-education-lead-ahp4",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "allied_health",
+        "sector": "public"
+      }
     }
   ]
 }
