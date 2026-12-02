@@ -58,3 +58,47 @@ source, classification, employer, pay period and any other remuneration terms
 remain to be established; no correction or employee entitlement is inferred.
 The private `sa-smo-2022-workbook-review.json` records both document hashes,
 workbook coordinates and selected source-page comparisons.
+
+## Casual consultant costing and the workbook salary comparison
+
+The signed order approved the agreement and put it in force on 2 February
+2022. Clause 1.3 gives a nominal three-year term, ending 2 February 2025.
+Clause 6.1 places the April 2022 schedule at the first full pay period
+commencing on or after 14 April 2022. The source register records the
+approval and term separately from the assumed pay-period date in the
+example. [Approval order](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=1)
+· [Term](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=6)
+· [Salary and casual clauses](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=8)
+
+Clause 7.3 uses Consultant Step 2 for this casual hourly rate. Clause
+7.4 limits use of the step to that calculation. Clause 7.2.2 gives the
+three-hour minimum and 25% casual loading. The two examples declare
+ordinary work on 15 August 2022 and apply the loading to the three-hour
+guarantee. Each uses the award's 38-hour weekly basis and an explicitly
+declared 52 model weeks. The second example declares continuing eligibility
+for the medical officer-specific scheme. [Casual clauses](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=8)
+· [Salary-sacrifice scheme clauses](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=9)
+· [Award hourly definition](https://www.saet.sa.gov.au/app/uploads/2026/10/0394p.pdf#page=4)
+
+| Selected scheme | April 2022 Step 2 (AUD/year) | Exact nominal cost for three payable hours (AUD) |
+| --- | ---: | ---: |
+| General public-sector | 229,578 | `1721835/3952` |
+| Medical officer-specific | 192,401 | `2886015/7904` |
+
+The installed static and dated pricing paths reproduced these totals.
+The dated ordinary result prices two worked hours. The existing
+minimum-engagement calculator adds the third paid hour from the selected
+components. An actual costing still needs the applicable appointment,
+scheme, payroll divisor, pay period and any penalty interactions.
+[Schedule 1](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=44) · [Schedule 2](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=47)
+
+In the original workbook, `Labour - Prices!V14` and `X14` store
+AUD 221,622 and AUD 292,019 as literals. Multiplying the signed
+Schedule 1 Step 1 and Step 9 amounts by `313/312` and rounding to the
+nearest dollar reproduces both values. The award uses the different
+factor `12/313` within its fortnightly continuous duty allowance
+formula. The exact calculation used to create the workbook’s salary
+literals remains unresolved. The eight salaried-agreement comparisons
+above have no common scaling factor that reproduces every workbook
+amount under nearest-dollar rounding. [Signed Schedule 1](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=44)
+· [Award clause 4.3.3.2](https://www.saet.sa.gov.au/app/uploads/2026/10/0394p.pdf#page=12)

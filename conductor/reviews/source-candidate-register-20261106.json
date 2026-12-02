@@ -495,11 +495,13 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "SA Health Salaried Medical Officers Enterprise Agreement 2022",
+      "official_identifier_source": "https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf",
+      "industrial_system_if_identifier_verified": "South Australian public sector",
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "SAET publishes the signed 2022 counterpart. The original archived file and the workbook calculation behind its salary literals remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {

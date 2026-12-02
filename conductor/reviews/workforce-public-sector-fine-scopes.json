@@ -385,6 +385,38 @@
       "pay_point": "1"
     },
     {
+      "scope_id": "sa-public-casual-consultant-schedule1-step2",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian public health system",
+      "employer_class": "Employer covered by the South Australian public health system instrument",
+      "occupation": "Salaried Medical Officer",
+      "classification": "Casual Consultant",
+      "pay_point": "Step 2 hourly rate reference under clause 7.3",
+      "employment_type": "casual",
+      "instrument_family": "SA Health Salaried Medical Officers Enterprise Agreement 2022, Schedule 1 general public-sector salary-sacrifice basis",
+      "effective_from": "2022-02-02",
+      "source_ids": [
+        "sa-health-salaried-medical-officers-agreement-2022",
+        "sa-medical-officers-award-2026-consolidation"
+      ]
+    },
+    {
+      "scope_id": "sa-public-casual-consultant-schedule2-step2",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian public health system",
+      "employer_class": "Employer covered by the South Australian public health system instrument",
+      "occupation": "Salaried Medical Officer",
+      "classification": "Casual Consultant",
+      "pay_point": "Step 2 hourly rate reference under clause 7.3",
+      "employment_type": "casual",
+      "instrument_family": "SA Health Salaried Medical Officers Enterprise Agreement 2022, Schedule 2 medical officer-specific salary-sacrifice basis",
+      "effective_from": "2022-02-02",
+      "source_ids": [
+        "sa-health-salaried-medical-officers-agreement-2022",
+        "sa-medical-officers-award-2026-consolidation"
+      ]
+    },
+    {
       "scope_id": "sa-public-registered-nurse-midwife-level1",
       "jurisdiction": "SA",
       "industrial_system": "South Australian public health system",
@@ -754,6 +786,22 @@
     },
     {
       "scope_id": "sa-public-medical-consultant-schedule1-step1",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "sa-public-casual-consultant-schedule1-step2",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "sa-public-casual-consultant-schedule2-step2",
       "broad": {
         "jurisdiction": "SA",
         "profession_family": "medical",

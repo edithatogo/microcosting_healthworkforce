@@ -411,7 +411,7 @@
       "source_id": "sa-health-salaried-medical-officers-agreement-2022",
       "title": "SA Health Salaried Medical Officers Enterprise Agreement 2022",
       "uri": "https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf",
-      "edition": "ET-22-00216 signed 2022 edition. Schedule 1 general salary-sacrifice salary table, PDF page 44.",
+      "edition": "ET-22-00216 signed 2022 edition. Approval on PDF page 1, clauses 1 and 2 on page 6, clauses 6 and 7 on page 8 and consultant schedules on pages 44 and 47.",
       "jurisdiction": "SA",
       "kind": "approved agreement",
       "holding": "held",
@@ -419,7 +419,24 @@
       "applicability": "unresolved",
       "sha256": "13912dc0b0198c72e8a91420ca058abac4dd547a608b220b0417ecea65b8c530",
       "retrieved_at": "2026-12-02T14:17:10Z",
-      "reason": "Confirm access to the general salary-sacrifice scheme, exact appointment and pay period. Schedule 2 uses a separate salary basis."
+      "reason": "The agreement's approval, nominal term and actual first-full-pay-period dates serve separate purposes. Confirm the appointment, applicable salary-sacrifice scheme and paid period. Clause 7.3 uses Consultant Step 2 for the casual hourly rate.",
+      "approved_on": "2022-02-02",
+      "effective_from": "2022-02-02",
+      "nominal_expiry": "2025-02-02"
+    },
+    {
+      "source_id": "sa-medical-officers-award-2026-consolidation",
+      "title": "South Australian Medical Officers Award",
+      "uri": "https://www.saet.sa.gov.au/app/uploads/2026/10/0394p.pdf",
+      "edition": "October 2026 consolidation. Clause 1.6 (1 October 2019 operative date) on PDF page 4, clause 4.3.3.2 on page 12 and the variation history on page 44.",
+      "jurisdiction": "SA",
+      "kind": "award consolidation",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "098241eadee2fc62b660d2e3a2694348ccccc8870037c02ae9c289a5f199e667",
+      "retrieved_at": "2026-12-02T19:42:40Z",
+      "reason": "The 2022 agreement refers to this award. Use the applicable historical clause text and employer evidence. The 12/313 factor in clause 4.3.3.2 belongs to the continuous duty allowance."
     },
     {
       "source_id": "sa-nursing-midwifery-agreement-2022",
