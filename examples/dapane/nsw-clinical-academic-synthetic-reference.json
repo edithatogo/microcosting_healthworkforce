@@ -1,0 +1,88 @@
+{
+  "release_id": "nsw-clinical-academic-lecturer-y1-hypothetical-20261202",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-02",
+  "jurisdiction": "NSW",
+  "employer": "Hypothetical NSW Health secondary clinical-academic employer",
+  "classification": "Hypothetical Clinical Academic Lecturer, Year 1",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "nsw-pd2019-055-clinical-academics-synthetic",
+        "title": "Clinical Academics Employed in the NSW Health Service",
+        "uri": "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2019_055.pdf",
+        "edition": "PD2019_055, section 5.1, printed page 3 and PDF page 7.",
+        "jurisdiction": "NSW",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "sha256": "42f9610384260ead8f8346d2942da7ad8c279a6bc7076d2c3de0ca9846e904e7",
+        "retrieved_at": "2026-12-02T01:18:06Z",
+        "reason": "The fictional covered secondary appointment uses the published clinical academic base. The 40% appointment basis is already in that annual salary column.",
+        "applicability": "verified",
+        "published_on": "2019-11-20",
+        "effective_from": "2025-07-13",
+        "verified_through": "2025-07-15",
+        "employers": [
+          "Hypothetical NSW Health secondary clinical-academic employer"
+        ],
+        "classifications": [
+          "Hypothetical Clinical Academic Lecturer, Year 1"
+        ]
+      },
+      {
+        "source_id": "nsw-ib2026-006-clinical-academic-rates-synthetic",
+        "title": "Staff Specialists Interim Salary Increases 2024 and 2025",
+        "uri": "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/IB2026_006.pdf",
+        "edition": "IB2026_006, Clinical Academics, Lecturer Year 1, printed page 3 and PDF page 4.",
+        "jurisdiction": "NSW",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "sha256": "0074dcd61f15e0738732ce3426da27ed2eebe2304a73f009eadb62164f94e8f3",
+        "retrieved_at": "2026-12-02T01:18:05Z",
+        "reason": "The two selected interim base amounts apply to the fictional NSW Health appointment. The assumed pay boundary and two valuation days belong to the scenario.",
+        "applicability": "verified",
+        "published_on": "2026-01-20",
+        "effective_from": "2025-07-13",
+        "verified_through": "2025-07-15",
+        "employers": [
+          "Hypothetical NSW Health secondary clinical-academic employer"
+        ],
+        "classifications": [
+          "Hypothetical Clinical Academic Lecturer, Year 1"
+        ]
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "nsw-clinical-academic-lecturer-y1-2024-annual-base",
+      "component": "base_salary",
+      "unit": "annum",
+      "amount": "76731",
+      "starts_on": "2025-07-13",
+      "ends_on": "2025-07-14",
+      "known_from": "2026-12-02",
+      "source_id": "nsw-ib2026-006-clinical-academic-rates-synthetic",
+      "source_sha256": "0074dcd61f15e0738732ce3426da27ed2eebe2304a73f009eadb62164f94e8f3",
+      "citation": "IB2026_006 Clinical Academics, Lecturer Year 1, 1 July 2024 column, printed page 3 (PDF page 4). Appointment basis in PD2019_055 section 5.1.",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "nsw-clinical-academic-lecturer-y1-2025-annual-base",
+      "component": "base_salary",
+      "unit": "annum",
+      "amount": "79033",
+      "starts_on": "2025-07-14",
+      "ends_on": "2025-07-15",
+      "known_from": "2026-12-02",
+      "source_id": "nsw-ib2026-006-clinical-academic-rates-synthetic",
+      "source_sha256": "0074dcd61f15e0738732ce3426da27ed2eebe2304a73f009eadb62164f94e8f3",
+      "citation": "IB2026_006 Clinical Academics, Lecturer Year 1, 1 July 2025 column, printed page 3 (PDF page 4). Appointment basis in PD2019_055 section 5.1.",
+      "status": "accepted"
+    }
+  ]
+}

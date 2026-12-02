@@ -118,6 +118,31 @@ microcosting-healthworkforce-units \
 
 Use `wa-rph-transport-synthetic-request.json` and a fresh output path to run the snapshot.
 
+### NSW clinical academic example
+
+The NSW Health policy sets a secondary clinical academic salary at 40% of the
+mapped Staff Specialist salary, with a separate special allowance. The bulletin's
+Lecturer Year 1 annual base amounts already reflect that appointment basis.
+They are AUD 76,731 in the 1 July 2024 column and AUD 79,033 in the 1 July 2025
+column. Use the published whole-dollar amounts as quotes. [Policy, section 5.1](https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2019_055.pdf#page=7) ·
+[Bulletin, clinical academic table](https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/IB2026_006.pdf#page=4)
+
+The fictional payroll calendar uses 14 July 2025 as the transition. A
+quarter-year-equivalent snapshot on that date produces AUD 19,758.25. The
+event request values one eighth-year equivalent at each of the 13 and 14 July
+rates and produces AUD 19,470.50. Both results cover the NSW Health base salary.
+The quantities and dates are supplied assumptions. University pay and the
+special allowance have their own evidence and costing bases.
+
+```sh
+microcosting-healthworkforce-units \
+  --release examples/dapane/nsw-clinical-academic-synthetic-reference.json \
+  --request examples/dapane/nsw-clinical-academic-synthetic-events.json \
+  --output /tmp/nsw-clinical-academic-events.json
+```
+
+Use the matching snapshot request with a fresh output path for the later column.
+
 ## Output and exact arithmetic
 
 The output envelope carries `schema_version: 1`, explicit `mode`, snapshot

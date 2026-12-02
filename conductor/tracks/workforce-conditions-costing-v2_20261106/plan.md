@@ -774,6 +774,18 @@ The caller supplies each exposure and its dated quote. The examples cover
 weekly base salary. Confirm an individual appointment and any additional
 conditions separately. [Reproduction](../../../docs/unit_quote_cli.md#royal-perth-transport-example)
 
+### NSW clinical academic appointment base — 2 December 2026
+
+The [NSW clinical academic example](../../../docs/unit_quote_cli.md#nsw-clinical-academic-example)
+reuses the published Lecturer Year 1 base salary for a fictional eligible
+secondary NSW Health appointment. PD2019_055 section 5.1 establishes that base
+at 40% of the mapped Staff Specialist salary. The exact interim bulletin
+columns already incorporate this basis. One quarter-year-equivalent costs
+AUD 19,758.25 in the later column. Two equal eighth-year exposures across
+the declared fictional transition price at AUD 19,470.50. The unit-quote
+ledger retains both dated prices and the source edition. An actual appointment
+calendar, university pay and separate allowances require their own evidence.
+
 ### Candidate and review checkpoint — 30 November 2026
 
 A frozen candidate set binds each proposed condition to held source hashes and
