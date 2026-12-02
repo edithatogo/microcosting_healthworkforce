@@ -184,6 +184,61 @@
       "source_ids": [
         "nt-health-nurse-research-362395"
       ]
+    },
+    {
+      "scope_id": "nt-health-employed-paramedic",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "NT Health paramedic appointment",
+      "occupation": "Paramedic employed by NT Health",
+      "source_ids": [
+        "nt-health-paramedic-incentives-guide"
+      ]
+    },
+    {
+      "scope_id": "nt-territory-pathology-casual-p1",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "NT Department of Health Territory Pathology historical advertised appointment",
+      "occupation": "Medical Laboratory Scientist, Territory Pathology",
+      "classification": "Professional 1",
+      "employment_type": "Casual",
+      "source_ids": [
+        "nt-health-territory-pathology-professional1-322861"
+      ]
+    },
+    {
+      "scope_id": "nt-health-technical-stream-pharmacy-technician",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "NT Department of Health technical-stream appointment",
+      "occupation": "Pharmacy Technician",
+      "instrument_family": "Amended Determination 1020 of 2026 and NTPS 2025–2029 Enterprise Agreement",
+      "source_ids": [
+        "nt-ocpe-determination-1020-2026-amendment"
+      ]
+    },
+    {
+      "scope_id": "nt-public-health-physical-level2-support",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "Schedule 3 covered NT Health appointment, United Workers Union membership or eligibility",
+      "occupation": "Health (Services) Employee, hospital support",
+      "classification": "Physical 2",
+      "instrument_family": "NTPS 2025–2029 Enterprise Agreement, Schedule 3",
+      "source_ids": [
+        "nt-general-2025-2029-schedule-3-health"
+      ]
+    },
+    {
+      "scope_id": "tas-public-health-project-research-nurse",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian public sector",
+      "employer_class": "Tasmanian Department of Health re-entry program",
+      "occupation": "Project/Research Nurse",
+      "source_ids": [
+        "tas-doh-reentry-project-research-nurse"
+      ]
     }
   ],
   "links": [
@@ -303,6 +358,46 @@
       "scope_id": "nt-health-nurse-research-specialist",
       "broad": {
         "jurisdiction": "NT",
+        "profession_family": "research_academic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nt-health-employed-paramedic",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nt-territory-pathology-casual-p1",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nt-health-technical-stream-pharmacy-technician",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nt-public-health-physical-level2-support",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "operational_support",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "tas-public-health-project-research-nurse",
+      "broad": {
+        "jurisdiction": "TAS",
         "profession_family": "research_academic",
         "sector": "public"
       }
