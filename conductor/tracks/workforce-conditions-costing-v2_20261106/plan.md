@@ -800,12 +800,12 @@ between a parameter and its reviewed source column.
 
 ## Phase 3: Source-backed condition registry and immutable successor bundle
 
-- [~] Task: Write failing condition/release contract tests before implementation.
-  - [ ] Cover source/hash/citation identity, employer/classification applicability,
+- [x] Task: Write failing condition/release contract tests before implementation.
+  - [x] Cover source/hash/citation identity, employer/classification applicability,
     currency and units, genuine zero versus missing, overlap/gap and conflict rejection.
-  - [ ] Cover separate approval/commencement/pay-effective/knowledge dates,
+  - [x] Cover separate approval/commencement/pay-effective/knowledge dates,
     pay-period qualifications, retrospective changes and nominal expiry handling.
-  - [ ] Cover declarative rule interactions, caps, exclusions and unsupported rules;
+  - [x] Cover declarative rule interactions, caps, exclusions and unsupported rules;
     no arbitrary code/eval from documents or uploaded configuration.
 - [~] Task: Re-extract relevant verified source batches from the acquisition track.
   - [ ] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
@@ -828,6 +828,28 @@ between a parameter and its reviewed source column.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Independently inspect sampled and material numeric/rule citations and full
     release diffs; report source verification separately from model-method acceptance.
+
+### Condition and release contract tests — 2 December 2026
+
+Seven regressions exposed unnamed or padded cost keys, an unnamed release,
+and the missing approval date. Accepted condition and release identities now
+require nonblank, unpadded names. The optional `approved_on` source field
+retains the approval separately from publication and operation. An explicit
+knowledge cutoff rejects approval later than the cutoff.
+
+The tests exercise held source identity and scope, AUD units, explicit zero
+versus missing allowance, refused rule and expression inputs, effective-date
+gaps, overlaps, retrospective authority, actual first full pay-period
+selection, nominal expiry, capped pay and recall exclusions. The reviewed
+fixture separates commencement, publication, approval, pay effect and the
+review cutoff. All 72 focused cases passed on Python 3.15.2.
+
+The installed CLI rejected the early approval and unnamed input, preserved
+the zero line at an exact total of AUD 67.56, and matched the retained source
+coverage and substituted roster outputs byte for byte. The source extraction
+and independent inspection tasks below retain their own scope.
+[Snapshot contract](../../../docs/condition_snapshot_cli.md) ·
+[Package evidence](../../reviews/workforce-package-qualification-20261202.md#condition-and-release-contract-checkpoint)
 
 ### Frozen successor candidate — 2 December 2026
 

@@ -38,6 +38,11 @@ class SourceRecord(BaseModel):
         default=None,
         description="Document publication date, independent of the operative interval",
     )
+    approved_on: date | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+        description="Approval date recorded separately from publication and operation",
+    )
     effective_from: date | None = None
     effective_to: date | None = None
     verified_through: date | None = None
@@ -115,13 +120,20 @@ class SourceRecord(BaseModel):
         return self
 
     def require_published_by(self, knowledge_date: date | None) -> Self:
-        """Reject a known publication after an explicitly supplied cutoff."""
+        """Reject recorded publication or approval after an explicit cutoff."""
         if (
             knowledge_date is not None
             and self.published_on is not None
             and self.published_on > knowledge_date
         ):
             message = "Source publication postdates the release knowledge date"
+            raise ValueError(message)
+        if (
+            knowledge_date is not None
+            and self.approved_on is not None
+            and self.approved_on > knowledge_date
+        ):
+            message = "Source approval postdates the release knowledge date"
             raise ValueError(message)
         return self
 

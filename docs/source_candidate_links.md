@@ -11,6 +11,13 @@ jurisdictions, source kinds and any supplied employer or classification names
 require nonblank text and retain the supplied spelling. Separate scopes can keep
 distinct IDs for the same held bytes.
 
+Record an available approval date in `approved_on`. Keep it distinct from
+`published_on`, the source's operative interval and the condition's
+pay-effective date. For a release with a knowledge cutoff, a recorded
+approval or publication after that cutoff rejects use of the source.
+Use the reviewed payroll trigger and calendar to resolve the first full
+period. [Pay-period rules](pay_period_effective.md)
+
 These associations do not establish occupation, sector or employer coverage,
 worker eligibility, operative dates or industrial precedence. Every linked gap
 remains `applicability_unassessed`; source bytes and their hashes must be

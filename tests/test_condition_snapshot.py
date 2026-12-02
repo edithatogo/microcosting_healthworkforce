@@ -9,6 +9,7 @@ import pytest
 from pydantic import ValidationError
 
 from microcosting_healthworkforce.conditions import (
+    ConditionRelease,
     PayrollSalaryDivisor,
     cost_condition_activity,
     cost_condition_snapshot,
@@ -47,6 +48,76 @@ def test_snapshot_and_constant_activity_agree_with_component_lineage() -> None:
     assert_that(
         all(c.source_sha256 == "a" * 64 and c.citation for c in snapshot.conditions),
     )
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"condition_id": "   "},
+        {"condition_id": " salary "},
+        {"component": "   "},
+        {"component": " salary "},
+        {"included_components": (" allowance ",)},
+    ],
+)
+def test_snapshot_refuses_unnamed_or_padded_conditions(
+    changes: dict[str, object],
+) -> None:
+    """A malformed name cannot become a ledger key or hide a duplicate charge."""
+    release = example_release()
+    salary, *other = release.conditions
+    changed = release.model_copy(
+        update={"conditions": (salary.model_copy(update=changes), *other)},
+    )
+    with pytest.raises(ValidationError, match=r"unpadded|named salary inclusions"):
+        cost_condition_snapshot(changed, date(2026, 6, 2), Decimal(1))
+
+
+def test_snapshot_refuses_a_blank_release_id() -> None:
+    """Each priced release needs an identity for its result and replay."""
+    release = example_release().model_copy(update={"release_id": "   "})
+    with pytest.raises(ValidationError, match="Release ID"):
+        cost_condition_snapshot(release, date(2026, 6, 2), Decimal(1))
+
+
+def test_snapshot_distinguishes_explicit_zero_from_a_missing_allowance() -> None:
+    """Keep reviewed zero amounts and their lineage in the priced ledger."""
+    release = example_release()
+    salary, hours, allowance = release.conditions
+    zero = allowance.model_copy(update={"value": Decimal(0)})
+    explicit = release.model_copy(update={"conditions": (salary, hours, zero)})
+    missing = release.model_copy(update={"conditions": (salary, hours)})
+    day = date(2026, 6, 2)
+    present = cost_condition_snapshot(explicit, day, Decimal(2))
+    absent = cost_condition_snapshot(missing, day, Decimal(2))
+    assert_that(present.total == absent.total == Decimal(100))
+    assert_that(present.components == {"salary": Decimal(100), "allowance": Decimal(0)})
+    assert_that(absent.components == {"salary": Decimal(100)})
+    assert_that(present.conditions[-1] == zero)
+
+
+@pytest.mark.parametrize(
+    ("changes", "diagnostic"),
+    [
+        ({"unit": "USD/year"}, "unit"),
+        ({"kind": "unreviewed_formula"}, "kind"),
+        ({"expression": "unqualified"}, "expression"),
+        ({"source_sha256": "c" * 64}, "hash"),
+        ({"citation": "   "}, "citation"),
+    ],
+)
+def test_snapshot_refuses_unsupported_rules_or_bad_evidence(
+    changes: dict[str, object],
+    diagnostic: str,
+) -> None:
+    """Price declared AUD condition types using the exact reviewed evidence."""
+    release = example_release()
+    salary, *other = release.conditions
+    payload = release.model_dump() | {
+        "conditions": (salary.model_dump() | changes, *other),
+    }
+    with pytest.raises(ValidationError, match=diagnostic):
+        ConditionRelease.model_validate(payload)
 
 
 def test_snapshot_rejects_invalid_quantities_and_uncovered_dates() -> None:
