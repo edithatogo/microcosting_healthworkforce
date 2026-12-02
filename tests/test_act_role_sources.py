@@ -52,8 +52,9 @@ def test_act_roles_keep_appointments_and_pay_periods_unresolved() -> None:
             "act-health-professional-2023-2026",
         ),
     }
-    assert_that({item.scope_id for item in inventory.targets} == set(expected))
-    for item in inventory.targets:
+    described_roles = [item for item in inventory.targets if item.scope_id in expected]
+    assert_that({item.scope_id for item in described_roles} == set(expected))
+    for item in described_roles:
         classification, family, sector, agreement = expected[item.scope_id]
         broad = GapTarget("ACT", family, sector)
         assert_that(item.classification == classification)

@@ -863,6 +863,12 @@ including the MCRI schedule and classification.
   - [ ] Review each jurisdiction/family scope and frozen extraction handoff;
     report source availability separately from costing-model acceptance.
 
+The [ACT and NSW salary scope batch](../../reviews/workforce-package-qualification-20261202.md#act-and-nsw-public-salary-scopes)
+adds 18 classification links across 17 public-sector cells. Seventy-eight of
+96 public cells now have a declared fine scope, including all 24 ACT and NSW
+cells. The source register retains unresolved appointment, pay-period and
+instrument-chain evidence for these salary references.
+
 ## Phase 4: Private, not-for-profit, research, agency and contracted services
 
 - [~] Task: Enumerate employer/industry-specific coverage and source routes.

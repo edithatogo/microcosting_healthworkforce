@@ -31,7 +31,7 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_BASELINE_COUNTS = (153, 165, 137, 153, 145)
+_BASELINE_COUNTS = (171, 183, 154, 164, 155)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -196,6 +196,50 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
     )
 
 
+def test_held_act_and_nsw_pay_tables_extend_conditional_public_scopes() -> None:
+    """Share held editions across named classes and preserve unresolved appointments."""
+    root = Path(__file__).resolve().parents[1]
+    handoff = load_coverage_handoff(root)
+    portfolio = handoff.portfolio
+    public_cells = {
+        target
+        for target in handoff.decisions
+        if target.jurisdiction in {"ACT", "NSW"} and target.sector == "public"
+    }
+    assert_that(public_cells <= {link.broad for link in portfolio.inventory.links})
+    levels = portfolio.targets_for(GapTarget("ACT", "allied_health", "public"))
+    assert_that({target.pay_point for target in levels} == {"1.1", "2.1"})
+    assert_that(
+        {target.source_ids for target in levels}
+        == {("act-health-professional-2023-2026",)},
+    )
+    (ambulance,) = portfolio.targets_for(
+        GapTarget("ACT", "ambulance_paramedic", "public"),
+    )
+    assert_that(ambulance.work_pattern == "44-hour shift pattern")
+    (aboriginal,) = portfolio.targets_for(
+        GapTarget("NSW", "aboriginal_torres_strait_islander_health", "public"),
+    )
+    assert_that(
+        set(aboriginal.source_ids)
+        == {
+            "nsw-health-aboriginal-health-workers-award-2025",
+            "nsw-health-professional-salaries-award-2025",
+        },
+    )
+    sources = {record.source_id: record for record in portfolio.sources.records}
+    for target in (*levels, ambulance, aboriginal):
+        assert_that(target.employer is None and target.effective_from is None)
+        assert_that(
+            all(
+                sources[source_id].holding == "held"
+                and sources[source_id].authority == "primary"
+                and sources[source_id].applicability == "unresolved"
+                for source_id in target.source_ids
+            ),
+        )
+
+
 def test_source_follow_up_preserves_scope_and_historical_identity(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -225,7 +269,7 @@ def test_source_follow_up_preserves_scope_and_historical_identity(
     workbook = rows.validate_python(document["workbook_references"])
     assert_that(
         (len(broad), len(fine), len(sources), len(historical), len(workbook))
-        == (576, 153, 153, 69, 25),
+        == (576, 171, 164, 69, 25),
     )
     assert_that(
         len({str(item["source_id"]) for item in sources}) == len(sources),
