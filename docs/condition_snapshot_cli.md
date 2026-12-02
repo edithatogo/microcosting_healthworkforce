@@ -174,3 +174,58 @@ AUD 147.7875. The exact ledger leaves payroll rounding and actual eligibility
 to a separate review.
 [Award clauses 16.2(a), 25 and 33](https://awards.fairwork.gov.au/MA000027.html) ·
 [Installed qualification](../conductor/reviews/workforce-package-qualification-20261202.md#part-day-public-holiday-roster)
+
+### Reviewed holiday substitutions
+
+Supply `substitutions` on the existing `rule` object for a holiday schedule
+agreed for the roster's worker. Each `original` must match an occurrence in
+the original calendar exactly. Use ISO dates for full days and the same
+offset-bearing interval objects as `part_day_holidays` for partial days.
+Use the same kind of occurrence for each `replacement`. The adjusted
+calendar must stay complete for the covered dates and contain disjoint holidays.
+
+Each declaration supplies `resource_id`, `agreed_on` and `mutually_agreed`,
+plus separate `authority` and `agreement` references. Each reference contains
+`source_id`, `source_sha256` and `citation`. Both records cover the worker's
+employer, classification, jurisdiction and both selected dates. The roster
+checks the worker ID and the release's knowledge date. For a real worker,
+retain the mutual agreement as evidence and use an opaque worker identifier.
+[Fair Work Ombudsman guidance](https://www.fairwork.gov.au/employment-conditions/public-holidays) ·
+[MA000027 clauses 33.3(a) and (b)](https://awards.fairwork.gov.au/MA000027.html)
+
+For example, these are the declared full-day substitution fields from the
+hypothetical Brisbane scenario.
+
+```json
+{
+  "original": "2026-12-25",
+  "replacement": "2026-12-22",
+  "resource_id": "example-worker",
+  "agreed_on": "2026-12-01",
+  "mutually_agreed": true,
+  "authority": {
+    "source_id": "ma000027-consolidation-20261202",
+    "source_sha256": "6661685608fdb2f0a4c4655c0576157e58bf9cf33ed2bb56ac595a873ac1f250",
+    "citation": "MA000027 clause 33.3(a)"
+  },
+  "agreement": {
+    "source_id": "synthetic-worker-christmas-substitutions",
+    "source_sha256": "acf945b1a1e391972646d45aaf34641ac0c06eef33acecf1414bb4c1188a4ca7",
+    "citation": "Fictional matched schedule"
+  }
+}
+```
+
+The same request can move the part-day from 18:00 on 24 December to 18:00 on
+23 December, with the same midnight end convention. The hypothetical
+Level 8 pay point 1 roster includes half an hour on 22 December, one hour
+straddling 18:00 on each of 23 and 24 December and half an hour on
+25 December. With 75.75 prior hours, the substituted roster costs exact
+AUD 185.79. The same activities against the published calendar cost
+AUD 181.5675 before payroll rounding.
+
+Requests with substitutions report `cumulative_salary_overtime_with_holiday_v3`.
+The result retains the original official calendar and both source references
+per substitution. The calculation uses the adjusted schedule and the same
+salary, overtime and holiday premium rules.
+[Installed qualification](../conductor/reviews/workforce-package-qualification-20261202.md#reviewed-holiday-substitution-roster)
