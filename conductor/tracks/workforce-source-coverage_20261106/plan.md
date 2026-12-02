@@ -856,8 +856,8 @@ including the MCRI schedule and classification.
     identify separate awards, agreements, policies and wage schedules as needed.
   - [ ] Record permanent/part-time/casual, trainee, executive, on-call/visiting and
     other relevant employment bases; do not imply every cell is applicable.
-- [ ] Task: Deliver verified public-sector batches with remaining-gap receipts.
-  - [ ] Reconcile all declared public targets to verified coverage, reasoned
+- [x] Task: Deliver verified public-sector batches with remaining-gap receipts.
+  - [x] Reconcile all declared public targets to verified coverage, reasoned
     exclusion or a genuine unresolved gap; keep unresolved tasks open.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Review each jurisdiction/family scope and frozen extraction handoff;
@@ -868,6 +868,14 @@ adds 18 classification links across 17 public-sector cells. Seventy-eight of
 96 public cells now have a declared fine scope, including all 24 ACT and NSW
 cells. The source register retains unresolved appointment, pay-period and
 instrument-chain evidence for these salary references.
+
+The [remaining public salary scopes](../../reviews/workforce-package-qualification-20261202.md#remaining-public-salary-scopes)
+link the other 18 cells across the NT, Queensland, South Australia, Tasmania,
+Victoria and Western Australia. All 96 public cells now have at least one
+declared fine scope. The linked documents and the follow-up report give each
+target a traceable source and a concrete disposition. Appointment evidence,
+later instruments, employment bases and rule extraction remain open where
+the references do not establish them.
 
 ## Phase 4: Private, not-for-profit, research, agency and contracted services
 

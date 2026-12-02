@@ -239,6 +239,226 @@
       "source_ids": [
         "tas-doh-reentry-project-research-nurse"
       ]
+    },
+    {
+      "scope_id": "nt-public-aboriginal-health-practitioner-ahp2-4",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "NT Department of Health appointment within the applicable instrument",
+      "occupation": "Aboriginal Health Practitioner",
+      "classification": "AHP2",
+      "instrument_family": "Northern Territory Public Sector Aboriginal Health Practitioner 2025–2029 Enterprise Agreement",
+      "source_ids": [
+        "nt-ahp-2025-2029-approved-agreement"
+      ],
+      "pay_point": "4th salary point"
+    },
+    {
+      "scope_id": "nt-public-diagnostic-radiographer-professional2",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "NT Department of Health appointment within the applicable instrument",
+      "occupation": "Diagnostic Radiographer",
+      "classification": "Professional 2",
+      "instrument_family": "Northern Territory Public Sector 2025–2029 Enterprise Agreement",
+      "source_ids": [
+        "nt-health-diagnostic-radiographer-professional2-901885",
+        "nt-general-2025-2029-schedule-3-health"
+      ]
+    },
+    {
+      "scope_id": "nt-public-registered-nurse-midwife-nurse2-2",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "NT Department of Health appointment within the applicable instrument",
+      "occupation": "Registered Nurse or Registered Midwife",
+      "classification": "Nurse 2",
+      "instrument_family": "Northern Territory Public Sector Nurses and Midwives 2022–2026 Enterprise Agreement",
+      "source_ids": [
+        "nt-nurses-midwives-agreement-2022-2026"
+      ],
+      "pay_point": "2.2"
+    },
+    {
+      "scope_id": "qld-public-eb11-administrative-l1-1",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Administrative employee",
+      "classification": "Administrative Stream L1",
+      "instrument_family": "Queensland Public Health Sector Certified Agreement (No. 11) 2022",
+      "source_ids": [
+        "qld-health-eb11-administrative-2022"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "qld-public-physiotherapist-hp3-1",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Physiotherapist",
+      "classification": "HP3",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Certified Agreement (No. 4) 2022",
+      "source_ids": [
+        "qld-health-hpdo-agreement-4-2022"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "qld-public-dental-officer-do1-1",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Dental Officer",
+      "classification": "DO1",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Certified Agreement (No. 4) 2022",
+      "source_ids": [
+        "qld-health-hpdo-agreement-4-2022"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "qld-public-medical-officer-l18-mo1-1",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Medical Officer",
+      "classification": "L18",
+      "instrument_family": "Medical Officers (Queensland Health) Award – State 2015",
+      "source_ids": [
+        "qld-medical-officers-award-20230301"
+      ],
+      "pay_point": "MO1-1"
+    },
+    {
+      "scope_id": "qld-public-registered-nurse-grade5",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Registered Nurse or Registered Midwife",
+      "classification": "Nurse Grade 5",
+      "instrument_family": "Nurses and Midwives (Queensland Health) Award – State 2015",
+      "source_ids": [
+        "qld-nurses-midwives-award-20260901"
+      ]
+    },
+    {
+      "scope_id": "sa-public-salaried-aso2-1",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian public health system",
+      "employer_class": "Employer covered by the South Australian public health system instrument",
+      "occupation": "Administrative Services Officer",
+      "classification": "ASO-2",
+      "instrument_family": "South Australian Public Sector Enterprise Agreement: Salaried 2021",
+      "source_ids": [
+        "sa-public-salaried-agreement-2021"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "sa-public-medical-scientist-mes1",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian public health system",
+      "employer_class": "Employer covered by the South Australian public health system instrument",
+      "occupation": "Medical Scientist",
+      "classification": "MeS1",
+      "instrument_family": "South Australian Public Sector Enterprise Agreement: Salaried 2021",
+      "source_ids": [
+        "sa-public-salaried-agreement-2021"
+      ],
+      "pay_point": "3 year degree"
+    },
+    {
+      "scope_id": "sa-public-medical-consultant-schedule1-step1",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian public health system",
+      "employer_class": "Employer covered by the South Australian public health system instrument",
+      "occupation": "Salaried Medical Officer",
+      "classification": "Consultant",
+      "instrument_family": "SA Health Salaried Medical Officers Enterprise Agreement 2022, Schedule 1 general public-sector salary-sacrifice basis",
+      "source_ids": [
+        "sa-health-salaried-medical-officers-agreement-2022"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "sa-public-registered-nurse-midwife-level1",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian public health system",
+      "employer_class": "Employer covered by the South Australian public health system instrument",
+      "occupation": "Registered Nurse or Registered Midwife",
+      "classification": "Registered Nurse/Midwife (Level 1)",
+      "instrument_family": "Nursing/Midwifery (South Australian Public Sector) Enterprise Agreement 2022",
+      "source_ids": [
+        "sa-nursing-midwifery-agreement-2022"
+      ],
+      "pay_point": "1st increment"
+    },
+    {
+      "scope_id": "tas-public-registered-nurse-midwife-grade3",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian state public sector",
+      "employer_class": "Employer covered by the Tasmanian state public sector instrument",
+      "occupation": "Registered Nurse or Registered Midwife",
+      "classification": "Grade 3",
+      "instrument_family": "Nurses and Midwives (Tasmanian State Service) Agreement 2023",
+      "source_ids": [
+        "tas-nurses-midwives-agreement-2023"
+      ],
+      "pay_point": "Year 1"
+    },
+    {
+      "scope_id": "vic-public-registered-nurse-grade2-yp2",
+      "jurisdiction": "VIC",
+      "industrial_system": "Victorian public health system",
+      "employer_class": "Employer covered by the Victorian public health system instrument",
+      "occupation": "Registered Nurse",
+      "classification": "RN Grade 2",
+      "instrument_family": "Nurses and Midwives (Victorian Public Sector) (Single Interest Employers) Enterprise Agreement 2024–2028",
+      "source_ids": [
+        "vic-public-nurses-midwives-agreement-2024-2028"
+      ],
+      "pay_point": "Year 1 (Graduate Year, YP2)"
+    },
+    {
+      "scope_id": "vic-public-qualified-medical-laboratory-technician-grade1",
+      "jurisdiction": "VIC",
+      "industrial_system": "Victorian public health system",
+      "employer_class": "Western Health or another named and eligible employer",
+      "occupation": "Qualified Medical Laboratory Technician",
+      "classification": "Grade 1",
+      "instrument_family": "Allied Health Professionals (Victorian Public Sector) (Single Interest Employers) Enterprise Agreement 2021–2026",
+      "source_ids": [
+        "vic-allied-health-agreement-ae518146"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "wa-public-resident-medical-officer-year1",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian public health system",
+      "employer_class": "Employer covered by the Western Australian public health system instrument",
+      "occupation": "Resident Medical Officer",
+      "classification": "Resident Medical Officer",
+      "instrument_family": "WA Health System – Medical Practitioners – AMA Industrial Agreement 2024",
+      "source_ids": [
+        "wa-health-ama-medical-practitioners-agreement-2024"
+      ],
+      "pay_point": "Year 1"
+    },
+    {
+      "scope_id": "wa-public-nurse-midwife-level1-1",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian public health system",
+      "employer_class": "Employer covered by the Western Australian public health system instrument",
+      "occupation": "Registered Nurse or Registered Midwife",
+      "classification": "Level 1",
+      "instrument_family": "WA Health System – Australian Nursing Federation – Registered Nurses, Midwives, Enrolled (Mental Health) and Enrolled (Mothercraft) Nurses – Industrial Agreement 2024",
+      "source_ids": [
+        "wa-health-anf-agreement-2024"
+      ],
+      "pay_point": "1"
     }
   ],
   "links": [
@@ -432,6 +652,142 @@
         "jurisdiction": "TAS",
         "profession_family": "nursing_midwifery",
         "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-public-aboriginal-health-practitioner-ahp2-4",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nt-public-diagnostic-radiographer-professional2",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "allied_health",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nt-public-registered-nurse-midwife-nurse2-2",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "nursing_midwifery",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-public-eb11-administrative-l1-1",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "administrative_managerial",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-public-physiotherapist-hp3-1",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "allied_health",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-public-dental-officer-do1-1",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "dental",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-public-medical-officer-l18-mo1-1",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-public-registered-nurse-grade5",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "nursing_midwifery",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "sa-public-salaried-aso2-1",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "administrative_managerial",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "sa-public-medical-scientist-mes1",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "sa-public-medical-consultant-schedule1-step1",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "sa-public-registered-nurse-midwife-level1",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "nursing_midwifery",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "tas-public-registered-nurse-midwife-grade3",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "nursing_midwifery",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-public-registered-nurse-grade2-yp2",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "nursing_midwifery",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-public-qualified-medical-laboratory-technician-grade1",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-public-resident-medical-officer-year1",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-public-nurse-midwife-level1-1",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "nursing_midwifery",
+        "sector": "public"
       }
     }
   ]
