@@ -34,6 +34,7 @@ def main(argv: list[str] | None = None) -> None:
         read_workbook_catalog(args.workbook),
         args.root / "data",
     )
+    # Reject ambiguous cell addresses before freezing the crosswalk.
     lineage.cells_by_address()
     data = {
         "v1_to_v2": asdict(lineage),

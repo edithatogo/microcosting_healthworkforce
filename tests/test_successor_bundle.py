@@ -55,4 +55,4 @@ def test_successor_bundle_binds_reviewed_data_and_preserves_existing_file(
     with pytest.raises(FileExistsError):
         main(args)
     assert_that(output.read_bytes() == original)
-    assert_that(tuple(tmp_path.iterdir()) == (output,))
+    assert_that(set(tmp_path.iterdir()) == {output})
