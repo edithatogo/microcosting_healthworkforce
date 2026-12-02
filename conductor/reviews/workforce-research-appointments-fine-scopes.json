@@ -912,6 +912,77 @@
         "nt-menzies-2004-birth-cohort-dental-research",
         "nt-abc-wave-iii-dental-methods-2008"
       ]
+    },
+    {
+      "scope_id": "vic-wehi-safety-advisor-research-facilities",
+      "jurisdiction": "VIC",
+      "industrial_system": "National system, research institute employment",
+      "employer_class": "Medical research institute professional services",
+      "employer": "The Walter and Eliza Hall Institute of Medical Research",
+      "occupation": "Safety Advisor supporting research institute facilities",
+      "classification": "Professional Services Employee Level 6",
+      "employment_type": "Ongoing",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "vic-wehi-safety-advisor-20240228"
+      ]
+    },
+    {
+      "scope_id": "wa-precru-paramedic-doctoral-research",
+      "jurisdiction": "WA",
+      "industrial_system": null,
+      "employer_class": "Ambulance employee undertaking university research",
+      "employer": null,
+      "occupation": "Practising paramedic undertaking prehospital research",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "wa-curtin-precru-stjohn-paramedic-research"
+      ]
+    },
+    {
+      "scope_id": "tas-utas-aboriginal-health-research-fellow",
+      "jurisdiction": "TAS",
+      "industrial_system": "University research appointment",
+      "employer_class": "University Indigenous health research role",
+      "employer": "University of Tasmania",
+      "occupation": "Aboriginal Research Fellow in the College of Health and Medicine",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "tas-tchi-aboriginal-health-research-fellow"
+      ]
+    },
+    {
+      "scope_id": "tas-utas-hobart-medical-laboratory-technical-support",
+      "jurisdiction": "TAS",
+      "industrial_system": "University employment",
+      "employer_class": "University medical research laboratory support",
+      "employer": "University of Tasmania",
+      "occupation": "Technical Officer managing a medical research laboratory",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "tas-utas-medical-neuroscience-technical-officer"
+      ]
+    },
+    {
+      "scope_id": "nt-menzies-laboratory-assistant-research-support",
+      "jurisdiction": "NT",
+      "industrial_system": null,
+      "employer_class": "Medical research institute laboratory operations",
+      "employer": "Menzies School of Health Research",
+      "occupation": "Laboratory Assistant providing operational support",
+      "classification": "GSL 3",
+      "employment_type": null,
+      "work_pattern": "1.0 FTE",
+      "source_ids": [
+        "nt-menzies-laboratory-assistant-201407",
+        "nt-menzies-darwin-laboratory-support-team"
+      ]
     }
   ],
   "links": [
@@ -1432,6 +1503,46 @@
       "broad": {
         "jurisdiction": "NT",
         "profession_family": "dental",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-wehi-safety-advisor-research-facilities",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "operational_support",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "wa-precru-paramedic-doctoral-research",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "ambulance_paramedic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "tas-utas-aboriginal-health-research-fellow",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "tas-utas-hobart-medical-laboratory-technical-support",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "operational_support",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-menzies-laboratory-assistant-research-support",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "operational_support",
         "sector": "research_academic"
       }
     }
