@@ -262,12 +262,12 @@ be reproduced. [Historical qualification](../conductor/reviews/workforce-package
 
 Select the Tasmanian medical schedules with
 `--wage-candidates conductor/reviews/workforce-tas-medical-wage-source-rates.json`.
-The file includes four dated rural hourly amounts and 71 annual entries from
+The file includes four dated rural hourly amounts and 36 annual entries from
 the general medical agreement. The rural rates include the specified leave
 allowance. For the general agreement, check the covered appointment and clause
 7.2 at registration. Level 4A applies to new appointments after registration.
-The January 2025 comparison column precedes this agreement's stated operative
-date. Check the predecessor when costing that period.
+The January 2025 comparison column stays with the source evidence until the
+predecessor's original salary schedule is verified.
 [Tasmanian qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#tasmanian-medical-wage-schedules--3-december-2026)
 
 The candidate records its schema version, condition method and data release

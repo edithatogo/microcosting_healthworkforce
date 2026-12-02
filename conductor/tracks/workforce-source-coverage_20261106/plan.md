@@ -2145,17 +2145,23 @@ combine a partial exclusion with travel caps, rounding and the minimum.
 · [2025 recall, PDF pages 8–9](https://www.tic.tas.gov.au/__data/assets/pdf_file/0006/855339/Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=8)
 
 The separate general Medical Practitioners Agreement was approved on 13 May
-2026 with a stated term of 2 August 2025 through 1 August 2026. Schedule 1
-provides 35 January 2025 comparison amounts and 36 January 2026 amounts across
-medical practitioners, career medical officers and specialists. The 2025
-column predates the agreement's stated operative date. Use the predecessor to
-qualify wages for that period. The Level 4A comparison cell is blank. Clause
-9 applies that classification to appointments after registration. Clause 7.2
-limits eligibility for the 2026 increase to employees covered at registration.
-Verify the appointment, registration, actual pay period and any later
-instrument before costing.
+2026 with a stated term of 2 August 2025 through 1 August 2026. The export
+includes 36 January 2026 amounts for medical practitioners, career medical
+officers and specialists. Clause 9 applies the new Level 4A to appointments
+after registration. Clause 7.2 limits eligibility for the 2026 increase to
+employees covered at registration. Verify the appointment, registration,
+actual pay period and any later instrument before costing.
 [General agreement, Schedule 1](https://www.tic.tas.gov.au/__data/assets/pdf_file/0008/855341/Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=17)
 · [General agreement decision, paragraphs 9–11](https://www.tic.tas.gov.au/__data/assets/pdf_file/0008/855080/2026-TASIC-23-T15338-of-2026-Filing-of-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=4)
+
+Schedule 1 also reprints 35 January 2025 amounts from before the agreement's
+operative date. The earlier reasons confirm a first-full-pay-period trigger
+on or after 1 January 2025 under the predecessor. The 35 comparison figures
+stay in source review pending capture and row-by-row verification of the
+predecessor schedule. The original agreement link returned HTTP 403 through
+the CLI and the internal browser did not return a file.
+[2022 general agreement](https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/738865/Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf)
+· [Filing reasons, PDF page 4](https://www.tic.tas.gov.au/__data/assets/pdf_file/0008/739115/2023-TASICFB3-T115094-of-2023-s552-Decision-Filing-of-the-Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf#page=4)
 
 The two additional scope links are both for the existing Tasmanian public
 medical target. Each wage row binds to the held agreement's SHA-256 and uses
@@ -2164,6 +2170,6 @@ from default costing.
 
 Twelve focused source tests passed on Python 3.15.2. The existing installed
 exporter ran outside the checkout against the built source distribution and
-exported all 75 candidates. Its 102 installed Python modules matched the
+exported the 40 wage candidates. Its 102 installed Python modules matched the
 distribution. Five held PDF hashes matched the registry. The wage input
-SHA-256 is `ba5b00f9fdfe29a85671dd1168a0f1cbe9142e4e3e024ff67e8d5afff8a19e33`.
+SHA-256 is `bc90fe2e2cc74bc54f4cc6e74a056ff968d5f44094ff99d1a8c3501c708ebd99`.

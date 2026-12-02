@@ -1,7 +1,6 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Keep Tasmanian employment-register roles and salary columns conditional."""
 
-from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -157,7 +156,10 @@ def test_tas_register_links_roles_without_assuming_a_worker_or_pay_point() -> No
             for record in sources.records
             if record.holding != "held"
         }
-        == {"tas-rural-medical-2022-decision": "referenced_only"},
+        == {
+            "tas-medical-2022": "referenced_only",
+            "tas-rural-medical-2022-decision": "referenced_only",
+        },
     )
     assert_that(
         all(decision.default_costing == "excluded" for decision in decisions.values()),
@@ -165,7 +167,7 @@ def test_tas_register_links_roles_without_assuming_a_worker_or_pay_point() -> No
 
 
 def test_tas_medical_wages_preserve_distinct_schedules_and_triggers() -> None:
-    """Retain rates and the missing earlier Level 4A cell as published."""
+    """Retain the published rows and keep predecessor comparisons out of export."""
     root = Path(__file__).resolve().parents[1]
     reviews = root / "conductor" / "reviews"
     portfolio = load_coverage_handoff(root).portfolio
@@ -180,6 +182,7 @@ def test_tas_medical_wages_preserve_distinct_schedules_and_triggers() -> None:
             "tas-rural-medical-2025-decision",
         ),
         "tas-medical-2025-schedule-1": (
+            "tas-medical-2022",
             "tas-medical-2025",
             "tas-medical-2025-decision",
         ),
@@ -207,12 +210,14 @@ def test_tas_medical_wages_preserve_distinct_schedules_and_triggers() -> None:
     annual = tuple(row for row in wages.records if row.source_id == "tas-medical-2025")
     assert_that(len(annual) + 4 == len(wages.records))
     assert_that(all(row.amounts_aud.keys() == {"year"} for row in annual))
+    assert_that(all(row.trigger_on == date(2026, 1, 1) for row in annual))
+    classification_count = 36
     assert_that(
-        Counter(row.trigger_on for row in annual)
-        == {date(2025, 1, 1): 35, date(2026, 1, 1): 36},
+        len(annual)
+        == len({row.classification for row in annual})
+        == classification_count,
     )
     by_id = {row.candidate_id: row for row in annual}
-    assert_that("tas-medical-mp-l4a-2025-01-01" not in by_id)
     assert_that(
         by_id["tas-medical-mp-l4a-2026-01-01"].amounts_aud == {"year": "121540"},
     )

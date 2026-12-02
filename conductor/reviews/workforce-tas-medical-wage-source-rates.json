@@ -51,18 +51,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-mp-l1-2025-01-01",
-      "classification": "MP Level 1 (Intern)",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "89610"
-      }
-    },
-    {
       "candidate_id": "tas-medical-mp-l1-2026-01-01",
       "classification": "MP Level 1 (Intern)",
       "source_id": "tas-medical-2025",
@@ -72,18 +60,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "92298"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-mp-l2-2025-01-01",
-      "classification": "MP Level 2 (Resident year 1)",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "95275"
       }
     },
     {
@@ -99,18 +75,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-mp-l3-2025-01-01",
-      "classification": "MP Level 3 (Resident year 2)",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "101970"
-      }
-    },
-    {
       "candidate_id": "tas-medical-mp-l3-2026-01-01",
       "classification": "MP Level 3 (Resident year 2)",
       "source_id": "tas-medical-2025",
@@ -120,18 +84,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "105029"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-mp-l4-2025-01-01",
-      "classification": "MP Level 4 (Resident year 3)",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "108150"
       }
     },
     {
@@ -159,18 +111,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-mp-l5-2025-01-01",
-      "classification": "MP Level 5 (Registrar)",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "134930"
-      }
-    },
-    {
       "candidate_id": "tas-medical-mp-l5-2026-01-01",
       "classification": "MP Level 5 (Registrar)",
       "source_id": "tas-medical-2025",
@@ -180,18 +120,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "138978"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-mp-l6-2025-01-01",
-      "classification": "MP Level 6 (Registrar)",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "142140"
       }
     },
     {
@@ -207,18 +135,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-mp-l7-2025-01-01",
-      "classification": "MP Level 7 (Registrar)",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "148320"
-      }
-    },
-    {
       "candidate_id": "tas-medical-mp-l7-2026-01-01",
       "classification": "MP Level 7 (Registrar)",
       "source_id": "tas-medical-2025",
@@ -228,18 +144,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "152770"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-mp-l8-2025-01-01",
-      "classification": "MP Level 8 (Registrar)",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "154500"
       }
     },
     {
@@ -255,18 +159,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-mp-l9-2025-01-01",
-      "classification": "MP Level 9 (Registrar)",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "175615"
-      }
-    },
-    {
       "candidate_id": "tas-medical-mp-l9-2026-01-01",
       "classification": "MP Level 9 (Registrar)",
       "source_id": "tas-medical-2025",
@@ -276,18 +168,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "180883"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-mp-l10-2025-01-01",
-      "classification": "MP Level 10 (Registrar)",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "183855"
       }
     },
     {
@@ -303,18 +183,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-mp-l11-2025-01-01",
-      "classification": "MP Level 11 (Senior Registrar)",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "189005"
-      }
-    },
-    {
       "candidate_id": "tas-medical-mp-l11-2026-01-01",
       "classification": "MP Level 11 (Senior Registrar)",
       "source_id": "tas-medical-2025",
@@ -324,18 +192,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "194675"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-cmo-l1-2025-01-01",
-      "classification": "CMO Level 1",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "128750"
       }
     },
     {
@@ -351,18 +207,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-cmo-l2-2025-01-01",
-      "classification": "CMO Level 2",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "135960"
-      }
-    },
-    {
       "candidate_id": "tas-medical-cmo-l2-2026-01-01",
       "classification": "CMO Level 2",
       "source_id": "tas-medical-2025",
@@ -372,18 +216,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "140039"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-cmo-l3-2025-01-01",
-      "classification": "CMO Level 3",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "142140"
       }
     },
     {
@@ -399,18 +231,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-cmo-l4-2025-01-01",
-      "classification": "CMO Level 4",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "152440"
-      }
-    },
-    {
       "candidate_id": "tas-medical-cmo-l4-2026-01-01",
       "classification": "CMO Level 4",
       "source_id": "tas-medical-2025",
@@ -420,18 +240,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "157013"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-cmo-l5-2025-01-01",
-      "classification": "CMO Level 5",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "162740"
       }
     },
     {
@@ -447,18 +255,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-cmo-l6-2025-01-01",
-      "classification": "CMO Level 6",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "173040"
-      }
-    },
-    {
       "candidate_id": "tas-medical-cmo-l6-2026-01-01",
       "classification": "CMO Level 6",
       "source_id": "tas-medical-2025",
@@ -468,18 +264,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "178231"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-cmo-l7-2025-01-01",
-      "classification": "CMO Level 7",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "183340"
       }
     },
     {
@@ -495,18 +279,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-scmo-l1-2025-01-01",
-      "classification": "SCMO Level 1",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "187460"
-      }
-    },
-    {
       "candidate_id": "tas-medical-scmo-l1-2026-01-01",
       "classification": "SCMO Level 1",
       "source_id": "tas-medical-2025",
@@ -516,18 +288,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "193083"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-scmo-l2-2025-01-01",
-      "classification": "SCMO Level 2",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "196730"
       }
     },
     {
@@ -543,18 +303,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-scmo-l3-2025-01-01",
-      "classification": "SCMO Level 3",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 17. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "206000"
-      }
-    },
-    {
       "candidate_id": "tas-medical-scmo-l3-2026-01-01",
       "classification": "SCMO Level 3",
       "source_id": "tas-medical-2025",
@@ -564,18 +312,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "212180"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-smp-l1-2025-01-01",
-      "classification": "Specialist Medical Practitioner Level 1",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "216300"
       }
     },
     {
@@ -591,18 +327,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-smp-l2-2025-01-01",
-      "classification": "Specialist Medical Practitioner Level 2",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "224336"
-      }
-    },
-    {
       "candidate_id": "tas-medical-smp-l2-2026-01-01",
       "classification": "Specialist Medical Practitioner Level 2",
       "source_id": "tas-medical-2025",
@@ -612,18 +336,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "231066"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-smp-l3-2025-01-01",
-      "classification": "Specialist Medical Practitioner Level 3",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "232372"
       }
     },
     {
@@ -639,18 +351,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-smp-l4-2025-01-01",
-      "classification": "Specialist Medical Practitioner Level 4",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "240408"
-      }
-    },
-    {
       "candidate_id": "tas-medical-smp-l4-2026-01-01",
       "classification": "Specialist Medical Practitioner Level 4",
       "source_id": "tas-medical-2025",
@@ -660,18 +360,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "247620"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-smp-l5-2025-01-01",
-      "classification": "Specialist Medical Practitioner Level 5",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "248444"
       }
     },
     {
@@ -687,18 +375,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-smp-l6-2025-01-01",
-      "classification": "Specialist Medical Practitioner Level 6",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "256480"
-      }
-    },
-    {
       "candidate_id": "tas-medical-smp-l6-2026-01-01",
       "classification": "Specialist Medical Practitioner Level 6",
       "source_id": "tas-medical-2025",
@@ -708,18 +384,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "264174"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-smp-l7-2025-01-01",
-      "classification": "Specialist Medical Practitioner Level 7",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "264516"
       }
     },
     {
@@ -735,18 +399,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-smp-l8-2025-01-01",
-      "classification": "Specialist Medical Practitioner Level 8",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "272552"
-      }
-    },
-    {
       "candidate_id": "tas-medical-smp-l8-2026-01-01",
       "classification": "Specialist Medical Practitioner Level 8",
       "source_id": "tas-medical-2025",
@@ -756,18 +408,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "280728"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-smp-l9-2025-01-01",
-      "classification": "Specialist Medical Practitioner Level 9",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "280588"
       }
     },
     {
@@ -783,18 +423,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-smp-l10-2025-01-01",
-      "classification": "Specialist Medical Practitioner Level 10",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "288625"
-      }
-    },
-    {
       "candidate_id": "tas-medical-smp-l10-2026-01-01",
       "classification": "Specialist Medical Practitioner Level 10",
       "source_id": "tas-medical-2025",
@@ -804,18 +432,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "297284"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-smp-l11-2025-01-01",
-      "classification": "Specialist Medical Practitioner Level 11",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "296640"
       }
     },
     {
@@ -831,18 +447,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-ssmp-l1-2025-01-01",
-      "classification": "Senior Specialist Medical Practitioner Level 1",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "300216"
-      }
-    },
-    {
       "candidate_id": "tas-medical-ssmp-l1-2026-01-01",
       "classification": "Senior Specialist Medical Practitioner Level 1",
       "source_id": "tas-medical-2025",
@@ -855,18 +459,6 @@
       }
     },
     {
-      "candidate_id": "tas-medical-ssmp-l2-2025-01-01",
-      "classification": "Senior Specialist Medical Practitioner Level 2",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "305302"
-      }
-    },
-    {
       "candidate_id": "tas-medical-ssmp-l2-2026-01-01",
       "classification": "Senior Specialist Medical Practitioner Level 2",
       "source_id": "tas-medical-2025",
@@ -876,18 +468,6 @@
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
         "year": "314461"
-      }
-    },
-    {
-      "candidate_id": "tas-medical-ssmp-l3-2025-01-01",
-      "classification": "Senior Specialist Medical Practitioner Level 3",
-      "source_id": "tas-medical-2025",
-      "source_sha256": "2c692792f1c283a4eaec299f4e87db277a09111f4d5a333d018345c912d6e8cb",
-      "citation": "Schedule 1, PDF p. 18. Earlier salary column for reference.",
-      "trigger_on": "2025-01-01",
-      "date_basis": "first_full_pay_period",
-      "amounts_aud": {
-        "year": "310389"
       }
     },
     {
