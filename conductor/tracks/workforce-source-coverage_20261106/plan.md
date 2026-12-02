@@ -850,6 +850,26 @@ An installed wheel reproduced the scope totals using the registers from the
 source distribution. The 2022 Victorian wage gaps remain open.
 [Role and salary evidence](../../reviews/workforce-costing-scope-20261130.md#research-laboratories-and-health-education-support--2-december-2026)
 
+### South Australian university appointment routes — 2 December 2026
+
+Six held primary editions add three fine scopes for Flinders University.
+The medical education and FORGE support advertisements match the Academic
+Level B and HEO6 annual salary endpoints in the agreement and employer salary
+table. The allied-health casual register points to activity-based Schedule 5
+rates. Admission to that costing route needs an actual engagement and its
+assigned duty code. The April table heading and July scheduled wage date
+remain separate evidence, and the proposed successor's operative date still
+needs verification for later appointments.
+
+The screen now records 45 of 96 research references and 429 of 576 overall.
+Fifty-one research routes and both historical Victorian wage inputs remain
+open. All 576 default prices are excluded. The portfolio has 94 fine scopes and
+104 links to 81 broad cells, with 91 source identities and 83 held fingerprints.
+Forty-seven focused tests passed on Python 3.15.2. The installed scope report
+reproduced the counts outside the checkout using the register files from the
+source archive. All runtime files matched the previously qualified wheel.
+[Appointment evidence](../../reviews/workforce-costing-scope-20261130.md#south-australian-university-appointment-routes--2-december-2026)
+
 ## Phase 5: Coverage release, documentation and terminal handoff
 
 - [ ] Task: Produce a versioned coverage release and source-to-extraction handoff.
