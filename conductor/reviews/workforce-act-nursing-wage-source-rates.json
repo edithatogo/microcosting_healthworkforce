@@ -7,7 +7,7 @@
       "classification": "Assistant in Nursing, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, salary row 1. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, table row 1. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -19,7 +19,7 @@
       "classification": "Assistant in Nursing, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, salary row 1. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, table row 1. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -31,7 +31,7 @@
       "classification": "Assistant in Nursing, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, salary row 1. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, table row 1. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -43,7 +43,7 @@
       "classification": "Assistant in Nursing, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, salary row 2. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, table row 2. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -55,7 +55,7 @@
       "classification": "Assistant in Nursing, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, salary row 2. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, table row 2. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -67,7 +67,7 @@
       "classification": "Assistant in Nursing, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, salary row 2. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, table row 2. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -75,11 +75,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-3-2024-12-01",
-      "classification": "Assistant in Nursing, salary row 3",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-1-2024-12-01",
+      "classification": "Enrolled Nurse Level 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, salary row 3. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, table row 3. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -87,11 +87,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-3-2025-06-01",
-      "classification": "Assistant in Nursing, salary row 3",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-1-2025-06-01",
+      "classification": "Enrolled Nurse Level 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, salary row 3. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, table row 3. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -99,11 +99,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-3-2025-12-01",
-      "classification": "Assistant in Nursing, salary row 3",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-1-2025-12-01",
+      "classification": "Enrolled Nurse Level 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, salary row 3. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, table row 3. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -111,11 +111,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-4-2024-12-01",
-      "classification": "Assistant in Nursing, salary row 4",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-2-2024-12-01",
+      "classification": "Enrolled Nurse Level 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, salary row 4. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, table row 4. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -123,11 +123,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-4-2025-06-01",
-      "classification": "Assistant in Nursing, salary row 4",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-2-2025-06-01",
+      "classification": "Enrolled Nurse Level 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, salary row 4. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, table row 4. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -135,11 +135,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-4-2025-12-01",
-      "classification": "Assistant in Nursing, salary row 4",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-2-2025-12-01",
+      "classification": "Enrolled Nurse Level 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, salary row 4. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, table row 4. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -147,11 +147,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-5-2024-12-01",
-      "classification": "Assistant in Nursing, salary row 5",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-3-2024-12-01",
+      "classification": "Enrolled Nurse Level 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, salary row 5. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, table row 5. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -159,11 +159,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-5-2025-06-01",
-      "classification": "Assistant in Nursing, salary row 5",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-3-2025-06-01",
+      "classification": "Enrolled Nurse Level 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, salary row 5. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, table row 5. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -171,11 +171,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-5-2025-12-01",
-      "classification": "Assistant in Nursing, salary row 5",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-3-2025-12-01",
+      "classification": "Enrolled Nurse Level 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, salary row 5. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, table row 5. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -183,11 +183,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-6-2024-12-01",
-      "classification": "Assistant in Nursing, salary row 6",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-4-2024-12-01",
+      "classification": "Enrolled Nurse Level 1, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, salary row 6. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, table row 6. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -195,11 +195,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-6-2025-06-01",
-      "classification": "Assistant in Nursing, salary row 6",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-4-2025-06-01",
+      "classification": "Enrolled Nurse Level 1, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, salary row 6. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, table row 6. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -207,11 +207,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-6-2025-12-01",
-      "classification": "Assistant in Nursing, salary row 6",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-4-2025-12-01",
+      "classification": "Enrolled Nurse Level 1, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, salary row 6. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, table row 6. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -219,11 +219,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-7-2024-12-01",
-      "classification": "Assistant in Nursing, salary row 7",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-5-2024-12-01",
+      "classification": "Enrolled Nurse Level 1, salary row 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, salary row 7. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, table row 7. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -231,11 +231,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-7-2025-06-01",
-      "classification": "Assistant in Nursing, salary row 7",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-5-2025-06-01",
+      "classification": "Enrolled Nurse Level 1, salary row 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, salary row 7. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, table row 7. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -243,11 +243,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-7-2025-12-01",
-      "classification": "Assistant in Nursing, salary row 7",
+      "candidate_id": "act-nursing-enrolled-nurse-level-1-salary-row-5-2025-12-01",
+      "classification": "Enrolled Nurse Level 1, salary row 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, salary row 7. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, table row 7. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -255,11 +255,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-8-2024-12-01",
-      "classification": "Assistant in Nursing, salary row 8",
+      "candidate_id": "act-nursing-enrolled-nurse-level-2-2024-12-01",
+      "classification": "Enrolled Nurse Level 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, salary row 8. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 182, table row 8. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -267,11 +267,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-8-2025-06-01",
-      "classification": "Assistant in Nursing, salary row 8",
+      "candidate_id": "act-nursing-enrolled-nurse-level-2-2025-06-01",
+      "classification": "Enrolled Nurse Level 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, salary row 8. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 182, table row 8. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -279,11 +279,11 @@
       }
     },
     {
-      "candidate_id": "act-nursing-assistant-in-nursing-salary-row-8-2025-12-01",
-      "classification": "Assistant in Nursing, salary row 8",
+      "candidate_id": "act-nursing-enrolled-nurse-level-2-2025-12-01",
+      "classification": "Enrolled Nurse Level 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, salary row 8. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 182, table row 8. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -295,7 +295,7 @@
       "classification": "Undergraduate Student Nurse",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 1. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 1. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -307,7 +307,7 @@
       "classification": "Undergraduate Student Nurse",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 1. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 1. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -319,7 +319,7 @@
       "classification": "Undergraduate Student Nurse",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 1. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 1. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -331,7 +331,7 @@
       "classification": "Registered Nurse Level 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 2. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 2. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -343,7 +343,7 @@
       "classification": "Registered Nurse Level 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 2. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 2. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -355,7 +355,7 @@
       "classification": "Registered Nurse Level 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 2. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 2. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -367,7 +367,7 @@
       "classification": "Registered Nurse Level 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 3. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 3. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -379,7 +379,7 @@
       "classification": "Registered Nurse Level 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 3. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 3. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -391,7 +391,7 @@
       "classification": "Registered Nurse Level 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 3. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 3. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -403,7 +403,7 @@
       "classification": "Registered Nurse Level 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 4. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 4. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -415,7 +415,7 @@
       "classification": "Registered Nurse Level 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 4. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 4. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -427,7 +427,7 @@
       "classification": "Registered Nurse Level 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 4. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 4. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -439,7 +439,7 @@
       "classification": "Registered Nurse Level 1, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 5. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 5. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -451,7 +451,7 @@
       "classification": "Registered Nurse Level 1, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 5. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 5. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -463,7 +463,7 @@
       "classification": "Registered Nurse Level 1, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 5. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 5. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -475,7 +475,7 @@
       "classification": "Registered Nurse Level 1, salary row 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 6. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 6. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -487,7 +487,7 @@
       "classification": "Registered Nurse Level 1, salary row 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 6. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 6. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -499,7 +499,7 @@
       "classification": "Registered Nurse Level 1, salary row 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 6. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 6. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -511,7 +511,7 @@
       "classification": "Registered Nurse Level 1, salary row 6",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 7. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 7. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -523,7 +523,7 @@
       "classification": "Registered Nurse Level 1, salary row 6",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 7. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 7. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -535,7 +535,7 @@
       "classification": "Registered Nurse Level 1, salary row 6",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 7. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 7. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -547,7 +547,7 @@
       "classification": "Registered Nurse Level 1, salary row 7",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 8. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 8. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -559,7 +559,7 @@
       "classification": "Registered Nurse Level 1, salary row 7",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 8. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 8. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -571,7 +571,7 @@
       "classification": "Registered Nurse Level 1, salary row 7",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 8. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 8. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -583,7 +583,7 @@
       "classification": "Registered Nurse Level 1, salary row 8",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 9. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 9. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -595,7 +595,7 @@
       "classification": "Registered Nurse Level 1, salary row 8",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 9. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 9. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -607,7 +607,7 @@
       "classification": "Registered Nurse Level 1, salary row 8",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 9. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 9. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -619,7 +619,7 @@
       "classification": "Registered Nurse Level 2, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 10. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 10. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -631,7 +631,7 @@
       "classification": "Registered Nurse Level 2, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 10. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 10. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -643,7 +643,7 @@
       "classification": "Registered Nurse Level 2, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 10. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 10. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -655,7 +655,7 @@
       "classification": "Registered Nurse Level 2, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 11. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 11. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -667,7 +667,7 @@
       "classification": "Registered Nurse Level 2, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 11. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 11. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -679,7 +679,7 @@
       "classification": "Registered Nurse Level 2, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 11. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 11. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -691,7 +691,7 @@
       "classification": "Registered Nurse Level 2, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 12. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 12. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -703,7 +703,7 @@
       "classification": "Registered Nurse Level 2, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 12. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 12. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -715,7 +715,7 @@
       "classification": "Registered Nurse Level 2, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 12. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 12. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -727,7 +727,7 @@
       "classification": "Registered Nurse Level 2, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 13. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 13. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -739,7 +739,7 @@
       "classification": "Registered Nurse Level 2, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 13. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 13. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -751,7 +751,7 @@
       "classification": "Registered Nurse Level 2, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 13. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 13. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -763,7 +763,7 @@
       "classification": "Registered Nurse Level 3 Grade 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 14. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 14. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -775,7 +775,7 @@
       "classification": "Registered Nurse Level 3 Grade 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 14. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 14. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -787,7 +787,7 @@
       "classification": "Registered Nurse Level 3 Grade 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 14. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 14. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -799,7 +799,7 @@
       "classification": "Registered Nurse Level 3 Grade 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 15. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 15. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -811,7 +811,7 @@
       "classification": "Registered Nurse Level 3 Grade 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 15. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 15. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -823,7 +823,7 @@
       "classification": "Registered Nurse Level 3 Grade 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 15. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 15. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -835,7 +835,7 @@
       "classification": "Registered Nurse Level 3 Grade 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, salary row 16. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 183, table row 16. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -847,7 +847,7 @@
       "classification": "Registered Nurse Level 3 Grade 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, salary row 16. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 183, table row 16. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -859,7 +859,7 @@
       "classification": "Registered Nurse Level 3 Grade 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, salary row 16. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 183, table row 16. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -871,7 +871,7 @@
       "classification": "Registered Nurse Level 3 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, salary row 1. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, table row 1. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -883,7 +883,7 @@
       "classification": "Registered Nurse Level 3 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, salary row 1. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, table row 1. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -895,7 +895,7 @@
       "classification": "Registered Nurse Level 3 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, salary row 1. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, table row 1. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -907,7 +907,7 @@
       "classification": "Nurse Practitioner",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, salary row 2. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, table row 2. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -919,7 +919,7 @@
       "classification": "Nurse Practitioner",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, salary row 2. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, table row 2. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -931,7 +931,7 @@
       "classification": "Nurse Practitioner",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, salary row 2. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, table row 2. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -943,7 +943,7 @@
       "classification": "Registered Nurse Level 4 Grade 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, salary row 3. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, table row 3. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -955,7 +955,7 @@
       "classification": "Registered Nurse Level 4 Grade 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, salary row 3. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, table row 3. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -967,7 +967,7 @@
       "classification": "Registered Nurse Level 4 Grade 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, salary row 3. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, table row 3. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -979,7 +979,7 @@
       "classification": "Registered Nurse Level 4 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, salary row 4. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, table row 4. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -991,7 +991,7 @@
       "classification": "Registered Nurse Level 4 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, salary row 4. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, table row 4. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1003,7 +1003,7 @@
       "classification": "Registered Nurse Level 4 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, salary row 4. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, table row 4. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1015,7 +1015,7 @@
       "classification": "Registered Nurse Level 4 Grade 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, salary row 5. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, table row 5. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1027,7 +1027,7 @@
       "classification": "Registered Nurse Level 4 Grade 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, salary row 5. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, table row 5. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1039,7 +1039,7 @@
       "classification": "Registered Nurse Level 4 Grade 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, salary row 5. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, table row 5. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1051,7 +1051,7 @@
       "classification": "Registered Nurse Level 5 Grade 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, salary row 6. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, table row 6. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1063,7 +1063,7 @@
       "classification": "Registered Nurse Level 5 Grade 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, salary row 6. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, table row 6. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1075,7 +1075,7 @@
       "classification": "Registered Nurse Level 5 Grade 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, salary row 6. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, table row 6. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1087,7 +1087,7 @@
       "classification": "Registered Nurse Level 5 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, salary row 7. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, table row 7. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1099,7 +1099,7 @@
       "classification": "Registered Nurse Level 5 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, salary row 7. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, table row 7. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1111,7 +1111,7 @@
       "classification": "Registered Nurse Level 5 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, salary row 7. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, table row 7. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1123,7 +1123,7 @@
       "classification": "Registered Nurse Level 5 Grade 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, salary row 8. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 184, table row 8. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1135,7 +1135,7 @@
       "classification": "Registered Nurse Level 5 Grade 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, salary row 8. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 184, table row 8. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1147,7 +1147,7 @@
       "classification": "Registered Nurse Level 5 Grade 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, salary row 8. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 184, table row 8. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1159,7 +1159,7 @@
       "classification": "Registered Nurse Level 5 Grade 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, salary row 1. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, table row 1. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1171,7 +1171,7 @@
       "classification": "Registered Nurse Level 5 Grade 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, salary row 1. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, table row 1. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1183,7 +1183,7 @@
       "classification": "Registered Nurse Level 5 Grade 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, salary row 1. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, table row 1. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1195,7 +1195,7 @@
       "classification": "Registered Nurse Level 5 Grade 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, salary row 2. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, table row 2. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1207,7 +1207,7 @@
       "classification": "Registered Nurse Level 5 Grade 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, salary row 2. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, table row 2. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1219,7 +1219,7 @@
       "classification": "Registered Nurse Level 5 Grade 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, salary row 2. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, table row 2. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1231,7 +1231,7 @@
       "classification": "Registered Nurse Level 5 Grade 6",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, salary row 3. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, table row 3. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1243,7 +1243,7 @@
       "classification": "Registered Nurse Level 5 Grade 6",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, salary row 3. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, table row 3. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1255,7 +1255,7 @@
       "classification": "Registered Nurse Level 5 Grade 6",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, salary row 3. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, table row 3. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1267,7 +1267,7 @@
       "classification": "Undergraduate Student Midwife",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, salary row 4. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, table row 4. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1279,7 +1279,7 @@
       "classification": "Undergraduate Student Midwife",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, salary row 4. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, table row 4. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1291,7 +1291,7 @@
       "classification": "Undergraduate Student Midwife",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, salary row 4. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, table row 4. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1303,7 +1303,7 @@
       "classification": "Midwife (RM) Level 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, salary row 5. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, table row 5. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1315,7 +1315,7 @@
       "classification": "Midwife (RM) Level 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, salary row 5. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, table row 5. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1327,7 +1327,7 @@
       "classification": "Midwife (RM) Level 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, salary row 5. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, table row 5. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1339,7 +1339,7 @@
       "classification": "Midwife (RM) Level 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, salary row 6. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, table row 6. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1351,7 +1351,7 @@
       "classification": "Midwife (RM) Level 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, salary row 6. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, table row 6. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1363,7 +1363,7 @@
       "classification": "Midwife (RM) Level 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, salary row 6. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, table row 6. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1375,7 +1375,7 @@
       "classification": "Midwife (RM) Level 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, salary row 7. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, table row 7. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1387,7 +1387,7 @@
       "classification": "Midwife (RM) Level 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, salary row 7. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, table row 7. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1399,7 +1399,7 @@
       "classification": "Midwife (RM) Level 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, salary row 7. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, table row 7. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1411,7 +1411,7 @@
       "classification": "Midwife (RM) Level 1, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, salary row 8. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, table row 8. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1423,7 +1423,7 @@
       "classification": "Midwife (RM) Level 1, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, salary row 8. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, table row 8. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1435,7 +1435,7 @@
       "classification": "Midwife (RM) Level 1, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, salary row 8. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, table row 8. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1447,7 +1447,7 @@
       "classification": "Midwife (RM) Level 1, salary row 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, salary row 9. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, table row 9. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1459,7 +1459,7 @@
       "classification": "Midwife (RM) Level 1, salary row 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, salary row 9. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, table row 9. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1471,7 +1471,7 @@
       "classification": "Midwife (RM) Level 1, salary row 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, salary row 9. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, table row 9. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1483,7 +1483,7 @@
       "classification": "Midwife (RM) Level 1, salary row 6",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, salary row 10. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, table row 10. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1495,7 +1495,7 @@
       "classification": "Midwife (RM) Level 1, salary row 6",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, salary row 10. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, table row 10. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1507,7 +1507,7 @@
       "classification": "Midwife (RM) Level 1, salary row 6",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, salary row 10. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, table row 10. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1519,7 +1519,7 @@
       "classification": "Midwife (RM) Level 1, salary row 7",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, salary row 11. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, table row 11. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1531,7 +1531,7 @@
       "classification": "Midwife (RM) Level 1, salary row 7",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, salary row 11. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, table row 11. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1543,7 +1543,7 @@
       "classification": "Midwife (RM) Level 1, salary row 7",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, salary row 11. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, table row 11. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1555,7 +1555,7 @@
       "classification": "Midwife (RM) Level 1, salary row 8",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, salary row 12. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, table row 12. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1567,7 +1567,7 @@
       "classification": "Midwife (RM) Level 1, salary row 8",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, salary row 12. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, table row 12. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1579,7 +1579,7 @@
       "classification": "Midwife (RM) Level 1, salary row 8",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, salary row 12. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, table row 12. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1591,7 +1591,7 @@
       "classification": "Midwife (RM) Level 2, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, salary row 13. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 185, table row 13. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1603,7 +1603,7 @@
       "classification": "Midwife (RM) Level 2, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, salary row 13. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 185, table row 13. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1615,7 +1615,7 @@
       "classification": "Midwife (RM) Level 2, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, salary row 13. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 185, table row 13. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1627,7 +1627,7 @@
       "classification": "Midwife (RM) Level 2, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, salary row 1. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, table row 1. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1639,7 +1639,7 @@
       "classification": "Midwife (RM) Level 2, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, salary row 1. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, table row 1. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1651,7 +1651,7 @@
       "classification": "Midwife (RM) Level 2, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, salary row 1. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, table row 1. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1663,7 +1663,7 @@
       "classification": "Midwife (RM) Level 2, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, salary row 2. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, table row 2. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1675,7 +1675,7 @@
       "classification": "Midwife (RM) Level 2, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, salary row 2. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, table row 2. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1687,7 +1687,7 @@
       "classification": "Midwife (RM) Level 2, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, salary row 2. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, table row 2. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1699,7 +1699,7 @@
       "classification": "Midwife (RM) Level 2, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, salary row 3. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, table row 3. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1711,7 +1711,7 @@
       "classification": "Midwife (RM) Level 2, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, salary row 3. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, table row 3. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1723,7 +1723,7 @@
       "classification": "Midwife (RM) Level 2, salary row 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, salary row 3. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, table row 3. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1735,7 +1735,7 @@
       "classification": "Midwife (RM) Level 3 Grade 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, salary row 4. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, table row 4. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1747,7 +1747,7 @@
       "classification": "Midwife (RM) Level 3 Grade 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, salary row 4. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, table row 4. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1759,7 +1759,7 @@
       "classification": "Midwife (RM) Level 3 Grade 1, salary row 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, salary row 4. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, table row 4. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1771,7 +1771,7 @@
       "classification": "Midwife (RM) Level 3 Grade 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, salary row 5. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, table row 5. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1783,7 +1783,7 @@
       "classification": "Midwife (RM) Level 3 Grade 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, salary row 5. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, table row 5. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1795,7 +1795,7 @@
       "classification": "Midwife (RM) Level 3 Grade 1, salary row 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, salary row 5. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, table row 5. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1807,7 +1807,7 @@
       "classification": "Midwife (RM) Level 3 Grade 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, salary row 6. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, table row 6. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1819,7 +1819,7 @@
       "classification": "Midwife (RM) Level 3 Grade 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, salary row 6. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, table row 6. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1831,7 +1831,7 @@
       "classification": "Midwife (RM) Level 3 Grade 1, salary row 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, salary row 6. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, table row 6. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1843,7 +1843,7 @@
       "classification": "Midwife (RM) Level 3 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, salary row 7. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, table row 7. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1855,7 +1855,7 @@
       "classification": "Midwife (RM) Level 3 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, salary row 7. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, table row 7. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1867,7 +1867,7 @@
       "classification": "Midwife (RM) Level 3 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, salary row 7. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, table row 7. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1879,7 +1879,7 @@
       "classification": "Midwife (RM) Level 4 Grade 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, salary row 8. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, table row 8. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1891,7 +1891,7 @@
       "classification": "Midwife (RM) Level 4 Grade 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, salary row 8. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, table row 8. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1903,7 +1903,7 @@
       "classification": "Midwife (RM) Level 4 Grade 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, salary row 8. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, table row 8. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1915,7 +1915,7 @@
       "classification": "Midwife (RM) Level 4 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, salary row 9. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, table row 9. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1927,7 +1927,7 @@
       "classification": "Midwife (RM) Level 4 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, salary row 9. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, table row 9. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1939,7 +1939,7 @@
       "classification": "Midwife (RM) Level 4 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, salary row 9. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, table row 9. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1951,7 +1951,7 @@
       "classification": "Midwife (RM) Level 4 Grade 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, salary row 10. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, table row 10. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1963,7 +1963,7 @@
       "classification": "Midwife (RM) Level 4 Grade 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, salary row 10. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, table row 10. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1975,7 +1975,7 @@
       "classification": "Midwife (RM) Level 4 Grade 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, salary row 10. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, table row 10. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1987,7 +1987,7 @@
       "classification": "Midwife (RM) Level 5 Grade 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, salary row 11. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, table row 11. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -1999,7 +1999,7 @@
       "classification": "Midwife (RM) Level 5 Grade 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, salary row 11. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, table row 11. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2011,7 +2011,7 @@
       "classification": "Midwife (RM) Level 5 Grade 1",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, salary row 11. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, table row 11. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2023,7 +2023,7 @@
       "classification": "Midwife (RM) Level 5 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, salary row 12. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, table row 12. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2035,7 +2035,7 @@
       "classification": "Midwife (RM) Level 5 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, salary row 12. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, table row 12. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2047,7 +2047,7 @@
       "classification": "Midwife (RM) Level 5 Grade 2",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, salary row 12. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, table row 12. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2059,7 +2059,7 @@
       "classification": "Midwife (RM) Level 5 Grade 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, salary row 13. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 186, table row 13. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2071,7 +2071,7 @@
       "classification": "Midwife (RM) Level 5 Grade 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, salary row 13. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 186, table row 13. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2083,7 +2083,7 @@
       "classification": "Midwife (RM) Level 5 Grade 3",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, salary row 13. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 186, table row 13. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2095,7 +2095,7 @@
       "classification": "Midwife (RM) Level 5 Grade 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 187, salary row 1. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 187, table row 1. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2107,7 +2107,7 @@
       "classification": "Midwife (RM) Level 5 Grade 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 187, salary row 1. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 187, table row 1. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2119,7 +2119,7 @@
       "classification": "Midwife (RM) Level 5 Grade 4",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 187, salary row 1. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 187, table row 1. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2131,7 +2131,7 @@
       "classification": "Midwife (RM) Level 5 Grade 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 187, salary row 2. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 187, table row 2. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2143,7 +2143,7 @@
       "classification": "Midwife (RM) Level 5 Grade 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 187, salary row 2. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 187, table row 2. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2155,7 +2155,7 @@
       "classification": "Midwife (RM) Level 5 Grade 5",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 187, salary row 2. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 187, table row 2. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2167,7 +2167,7 @@
       "classification": "Midwife (RM) Level 5 Grade 6",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 187, salary row 3. Column printed from 2024-12-05.",
+      "citation": "Clause 11.2.5, PDF p. 19 and Schedule 1, PDF p. 187, table row 3. Column printed from 2024-12-05.",
       "trigger_on": "2024-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2179,7 +2179,7 @@
       "classification": "Midwife (RM) Level 5 Grade 6",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 187, salary row 3. Column printed from 2025-06-05.",
+      "citation": "Clause 11.2.6, PDF p. 19 and Schedule 1, PDF p. 187, table row 3. Column printed from 2025-06-05.",
       "trigger_on": "2025-06-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
@@ -2191,7 +2191,7 @@
       "classification": "Midwife (RM) Level 5 Grade 6",
       "source_id": "act-nursing-and-midwifery-2023-2026",
       "source_sha256": "4da4c4943db2f61e25468af33d0f991c4ac8d835d9fe889fec82f605e2817b79",
-      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 187, salary row 3. Column printed from 2025-12-04.",
+      "citation": "Clause 11.2.7, PDF p. 19 and Schedule 1, PDF p. 187, table row 3. Column printed from 2025-12-04.",
       "trigger_on": "2025-12-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {

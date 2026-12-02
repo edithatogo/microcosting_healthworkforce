@@ -125,3 +125,20 @@ def test_act_nursing_wages_retain_three_scheduled_columns() -> None:
         salaries["Midwife (RM) Level 2, salary row 4"].amounts_aud
         == {"year": "119223"},
     )
+    assert_that(
+        {
+            name: row.amounts_aud["year"]
+            for name, row in salaries.items()
+            if name.startswith(("Assistant in Nursing", "Enrolled Nurse"))
+        }
+        == {
+            "Assistant in Nursing, salary row 1": "65279",
+            "Assistant in Nursing, salary row 2": "67279",
+            "Enrolled Nurse Level 1, salary row 1": "75849",
+            "Enrolled Nurse Level 1, salary row 2": "77041",
+            "Enrolled Nurse Level 1, salary row 3": "78230",
+            "Enrolled Nurse Level 1, salary row 4": "79421",
+            "Enrolled Nurse Level 1, salary row 5": "80611",
+            "Enrolled Nurse Level 2": "81806",
+        },
+    )

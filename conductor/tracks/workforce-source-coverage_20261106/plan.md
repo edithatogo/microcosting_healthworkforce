@@ -2188,11 +2188,13 @@ for a separately qualified historical or retrospective case.
 · [Schedule 1, PDF pages 182–187](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0007/2548897/ACTPS-Nursing-and-Midwifery-EA-2023-2026.pdf#page=182)
 
 The [wage candidate file](../../reviews/workforce-act-nursing-wage-source-rates.json)
-binds all amounts to the existing held source. Layout and raw PDF text yielded
-the same 488 schedule figures. The installed successor exporter read all 183
-selected entries from the source distribution outside the checkout. Its
-wage input SHA-256 is
-`65212bd14b9d0a2f455eae4d24516343188f02b2e098b3df679297e2b5cf0bd5`.
+binds all amounts to the existing held source. The layout and raw PDF
+extractions agree on 488 figures and the classification of all 61 rows.
+The table places the Enrolled Nurse Level 1 and Level 2 labels on lines
+separate from their amounts. They cover five rows and one row respectively.
+The installed successor exporter read all 183 selected entries from the
+source distribution outside the checkout. Its wage input SHA-256 is
+`9f0e1d55dfdec1279f6a10ed939f748c263680074b07d87a25ffbfd674c04857`.
 Verify the covered appointment, payroll calendar and later variations before
 selecting a rate for an individual case. The ACT employment portal still
 lists this edition and notes ongoing negotiations.
