@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 from fractions import Fraction
@@ -12,12 +13,14 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from microcosting_healthworkforce import exclusive_quotes
 from microcosting_healthworkforce.dapane_adapter import (
     DapaneQuoteBinding,
     evaluate_dapane,
     export_dapane_quotes,
 )
 from microcosting_healthworkforce.exclusive_quotes import price_on_call_and_recall
+from microcosting_healthworkforce.recall_windows import plan_rolling_recall_payments
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from scripts import replay_wa_oncall_recall as reference
 from scripts import replay_wa_repeat_recall as repeat_reference
@@ -185,6 +188,86 @@ def test_three_call_previous_start_replay_preserves_actual_work(
     scenario[1].write_bytes(b"different agreement")
     with pytest.raises(ValueError, match="Source bytes"):
         repeat_reference.replay_rolling(*scenario)
+
+
+def test_rolling_recall_and_on_call_price_disjoint_intervals(
+    scenario: tuple[Path, Path],
+) -> None:
+    """Keep the 25 work minutes and settle both resulting payment streams."""
+    combined = repeat_reference.replay_rolling_with_on_call(*scenario)
+    assert_that(combined.plan.worked_microseconds == 25 * 60_000_000)
+    assert_that(combined.plan.payable_microseconds == 190 * 60_000_000)
+    rows = combined.ledger.result.prices.rows
+    assert_that(
+        [(row.quote.component, row.quantity.quantity) for row in rows]
+        == [
+            ("recall", Fraction(3)),
+            ("on_call", Fraction(1)),
+            ("recall", Fraction(1, 6)),
+            ("on_call", Fraction(1)),
+        ],
+    )
+    assert_that(combined.ledger.result.prices.total == Fraction(83579, 100))
+    assert_that(combined.ledger.result.scenario)
+
+
+def test_on_call_requires_the_same_worker_and_original_recall_plan(
+    scenario: tuple[Path, Path],
+) -> None:
+    """Reject another worker's roster and changed paid interval evidence."""
+    combined = repeat_reference.replay_rolling_with_on_call(*scenario)
+    rule, release, _ = reference.load_synthetic_case(*scenario)
+    roster = combined.ledger.roster
+    quote_id = "wa-consultant-recall-day"
+    different = roster.model_copy(update={"resource_id": "other-worker"})
+    with pytest.raises(ValueError, match="same worker"):
+        exclusive_quotes.price_on_call_and_rolling_recall(
+            rule,
+            release,
+            different,
+            combined.plan,
+            quote_id,
+        )
+    changed = replace(combined.plan, paid_intervals=())
+    with pytest.raises(ValueError, match="does not match its original events"):
+        exclusive_quotes.price_on_call_and_rolling_recall(
+            rule,
+            release,
+            roster,
+            changed,
+            quote_id,
+        )
+
+
+def test_complete_zero_recall_history_prices_the_roster(
+    scenario: tuple[Path, Path],
+) -> None:
+    """An explicit empty history is a valid on-call-only case."""
+    rule, release, (recall, roster) = reference.load_synthetic_case(*scenario)
+    plan = plan_rolling_recall_payments(
+        (),
+        timedelta(hours=3),
+        "previous_start_half_open_v1",
+        complete_history=True,
+    )
+    combined = exclusive_quotes.price_on_call_and_rolling_recall(
+        rule,
+        release,
+        roster,
+        plan,
+        recall.quote_id,
+    )
+    assert_that(combined.plan == plan)
+    assert_that(combined.ledger.result.allocations == (roster,))
+    assert_that(combined.ledger.result.prices.total == Fraction(1301, 50))
+    with pytest.raises(ValueError, match="complete qualifying history"):
+        exclusive_quotes.price_on_call_and_rolling_recall(
+            rule,
+            release,
+            roster,
+            replace(plan, complete_history=False),
+            recall.quote_id,
+        )
 
 
 def test_actual_senior_extension_splits_at_six_am(

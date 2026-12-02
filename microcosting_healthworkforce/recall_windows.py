@@ -269,3 +269,16 @@ def plan_rolling_recall_payments(
         ),
         sum(_micros(item.ends_at - item.starts_at) for item in paid),
     )
+
+
+def validate_rolling_recall_plan(plan: RollingRecallPlan) -> None:
+    """Require a plan that can be rederived exactly from its original events."""
+    checked = plan_rolling_recall_payments(
+        tuple(decision.event for decision in plan.decisions),
+        plan.minimum,
+        plan.method,
+        complete_history=plan.complete_history,
+    )
+    if checked != plan:
+        msg = "Recall payment plan does not match its original events"
+        raise ValueError(msg)

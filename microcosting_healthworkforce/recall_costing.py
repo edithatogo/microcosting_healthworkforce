@@ -17,7 +17,7 @@ from microcosting_healthworkforce.recall_windows import (
     RecallWindow,
     RollingRecallPlan,
     plan_recall_windows,
-    plan_rolling_recall_payments,
+    validate_rolling_recall_plan,
 )
 
 
@@ -84,15 +84,7 @@ def cost_rolling_recall_payments(
     if not resource_id.strip():
         msg = "Recall pricing requires a resource identity"
         raise ValueError(msg)
-    checked = plan_rolling_recall_payments(
-        tuple(decision.event for decision in plan.decisions),
-        plan.minimum,
-        plan.method,
-        complete_history=plan.complete_history,
-    )
-    if checked != plan:
-        msg = "Recall payment plan does not match its original events"
-        raise ValueError(msg)
+    validate_rolling_recall_plan(plan)
     activities = tuple(
         Activity(
             activity_id=f"recall-payment:{index}",

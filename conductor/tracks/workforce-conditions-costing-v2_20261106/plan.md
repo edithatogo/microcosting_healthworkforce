@@ -1139,6 +1139,28 @@ individual sources, wider rule composition or the complete dynamic phase.
   - [ ] Review temporal splits, state transitions, totals and provenance; retain
     failing boundary cases and verify no hidden quantity/cash-saving assumptions.
 
+### Rolling recall and paid on-call time — 2 December 2026
+
+The [combined WA replay](../../../docs/exclusive_quotes.md#price-a-rolling-recall-plan-with-an-on-call-roster)
+uses a single worker and source-reviewed hourly quote pair. The API checks the
+derived plan against its original events and passes its paid intervals to the
+existing on-call ledger. The result retains 25 actual work minutes, 190 paid
+recall minutes and two disjoint hours of paid on-call time. The exact total is
+83579/100 AUD. A different worker identity or an altered plan is rejected.
+A focused review replay priced the eligible roster with a complete empty
+recall history and rejected an incomplete history.
+The roster, eligibility, complete history, paid placement and rate selection
+are scenario evidence.
+
+Thirty-two focused tests passed on Python 3.15.2, with one optional Dapane
+test skipped in the provider-only run. Offline-built archives included the
+three modified runtime modules and the licence. The wheel replay outside
+the checkout used the held agreement, and the installed Dapane evaluator
+returned the same exact total for the selected quote quantities. The
+previous standalone recall and senior-extension receipts matched byte for
+byte. Travel, normal-duty boundaries and wider source-specific interactions
+remain separate qualification items.
+
 ## Phase 6: API/CLI integration, scenarios and documentation
 
 - [~] Task: Write failing public-interface integration tests first.
