@@ -346,3 +346,27 @@ def test_nsw_clinical_academic_uses_published_appointment_base(
                 for row in result.rows
             ),
         )
+
+
+def test_anu_casual_support_prices_the_loaded_cash_rate(tmp_path: Path) -> None:
+    """The advertised rate already includes the cash loading."""
+    prefix = "act-anu-casual-support-synthetic"
+    output = tmp_path / "anu-casual.json"
+    assert_that(
+        main(
+            [
+                "--release",
+                str(_EXAMPLES / f"{prefix}-reference.json"),
+                "--request",
+                str(_EXAMPLES / f"{prefix}-request.json"),
+                "--output",
+                str(output),
+            ],
+        )
+        == 0,
+    )
+    result = TypeAdapter(UnitQuoteRun).validate_json(output.read_bytes()).result
+    assert_that(result.total == Fraction(946, 5))
+    (row,) = result.rows
+    assert_that(row.quote.component == "gross_cash_wage")
+    assert_that(row.quote.amount == Decimal("75.68"))

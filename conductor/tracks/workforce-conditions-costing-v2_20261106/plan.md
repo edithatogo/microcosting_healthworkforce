@@ -920,6 +920,17 @@ requirements. [Hourly availability method](../../../docs/costing_v2_foundation.m
 
 ## Phase 4: Static snapshot and quantity-based microcosting
 
+### ANU casual clinical support — 2 December 2026
+
+An ANU Officer 7 recruitment notice quotes AUD 75.68 to 79.47 an hour
+inclusive of 25% casual loading. The supplied synthetic appointment chooses
+the lower gross cash quote and 2.5 hours. The installed unit-quote CLI
+returned exactly 946/5 AUD using the source archive's example inputs.
+The example records the 2 December 2026 valuation and source fingerprint.
+The appointment, actual rate step and superannuation basis need separate
+evidence. [Exact snapshot example](../../../docs/unit_quote_cli.md#anu-casual-clinical-skills-support-example)
+
+
 A [Victorian pharmacist scenario](../../../docs/unit_quote_cli.md#runnable-synthetic-examples)
 uses the existing weekly quote method to price explicit exposure at one date
 and across two dated events. Both give exactly `11879/20` AUD using the

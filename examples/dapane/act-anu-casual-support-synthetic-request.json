@@ -1,0 +1,15 @@
+{
+  "mode": "snapshot",
+  "as_of": "2026-12-02",
+  "quantities": [
+    {
+      "quantity_id": "fictional-teaching-technical-support",
+      "quote_id": "act-anu-564034-loaded-cash-hour",
+      "unit": "hour",
+      "quantity": "2.5",
+      "valued_on": "2026-12-02",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Fictional clinical education support allocated 2.5 paid hours."
+    }
+  ]
+}

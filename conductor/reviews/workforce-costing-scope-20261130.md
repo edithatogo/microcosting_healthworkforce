@@ -13,11 +13,11 @@ such scopes. Review these scopes individually.
 | Public | 96 | 96 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 37 | Identify the appointing university, hospital or institute and the staff stream. |
+| Research and academic | 96 | 42 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 421 targets have at least one specific salary, condition or source-scope
+The 426 targets have at least one specific salary, condition or source-scope
 reference for a defined subset of employers or roles.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,7 +29,7 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 155 targets have
+not an accepted price. The other 150 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -65,6 +65,25 @@ employment basis for each cost release. All broad default prices are excluded.
 [Deakin academic salary table](https://www.deakin.edu.au/__data/assets/pdf_file/0013/114502/2026-deakin-academic-salary-rates.pdf) ·
 [Held source metadata](workforce-research-appointments-sources.json) ·
 [Appointment scopes](workforce-research-appointments-fine-scopes.json)
+
+### Research laboratories and health education support — 2 December 2026
+
+Five employer notices add six scopes across five open research cells. The
+Menzies notice offers Academic Levels D and E as separate alternatives.
+The other scopes cover scientific work and laboratory or teaching support.
+
+| Jurisdiction | Scope | Salary or classification evidence |
+| --- | --- | --- |
+| ACT | ANU clinical skills teaching support | ANU Officer 7, casual. The published hourly cash range of AUD 75.68–79.47 includes 25% casual loading. The university appointment is based at the Canberra Hospital campus. |
+| NSW | Cancer Council NSW research laboratory operations | The June 2026 full-time laboratory manager vacancy identifies the employer and work. Its grade and salary table remain open. |
+| NT | Menzies laboratory science research leadership | Advertised Academic Level D base AUD 162,446–178,015 and Level E base AUD 206,568, pro rata. Confirm the appointed level, step and fraction. |
+| QLD | Griffith University nursing and midwifery simulation support | Continuing full-time HEW Level 4 in Logan. Advertised annual FTE base AUD 76,126–80,321. |
+| VIC | Peter MacCallum clinical-trial testing project officer | Ongoing Medical Scientist Grade 3, RY9–RZ3, 80 hours per fortnight. Advertised annual base AUD 108,820–123,906. |
+
+The university support and research laboratory entries each retain their own
+staff stream. For costing, select the governing conditions and exact period.
+The five originals are fingerprinted in the [source register](workforce-research-appointments-sources.json)
+and linked in the [appointment inventory](workforce-research-appointments-fine-scopes.json).
 
 ### Public hospital, ambulance and research appointments — 2 December 2026
 

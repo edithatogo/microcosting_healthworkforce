@@ -831,6 +831,25 @@ broad cells, with 80 source identities and 72 held fingerprints. Individual
 appointments, wage-effective dates and the applicable pay editions remain open
 for costing. [Research appointment review](../../reviews/workforce-costing-scope-20261130.md#research-and-university-appointments--2-december-2026)
 
+### Research laboratory and technical support evidence — 2 December 2026
+
+Five directly captured employer notices supply six appointment scopes, one
+reference for each of five previously open research cells. The review now
+counts 42 of 96 research cells and 426 of 576 overall with a narrow reference.
+Fifty-four research cells require role-specific sources. All 96 purchased
+service routes and all 576 default exclusions retain their prior decisions.
+The portfolio has 91 fine scopes, 101 links to 78 broad cells, 85 source
+identities and 77 held fingerprints.
+
+The notices cover ACT and Queensland clinical teaching support, NSW cancer
+research laboratory operations, NT laboratory research leadership and the
+Victorian medical scientist clinical trials stream. The Menzies D and E
+alternatives share one capture. Each source retains its own employer, stream
+and scope limitations. Thirty-six focused tests passed on Python 3.15.2.
+An installed wheel reproduced the scope totals using the registers from the
+source distribution. The 2022 Victorian wage gaps remain open.
+[Role and salary evidence](../../reviews/workforce-costing-scope-20261130.md#research-laboratories-and-health-education-support--2-december-2026)
+
 ## Phase 5: Coverage release, documentation and terminal handoff
 
 - [ ] Task: Produce a versioned coverage release and source-to-extraction handoff.
