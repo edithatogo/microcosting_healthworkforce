@@ -124,7 +124,8 @@ identity in the roster's `resource_id` and the recall events'
 `allocation_id`. The function rederives the plan from its original events,
 sends its paid intervals to the shared on-call ledger and retains the plan
 alongside the itemised result. Select a recall quote that covers every paid
-interval.
+interval. A complete history with zero recalls prices the full eligible
+on-call roster. Incomplete history fails validation.
 
 The WA example combines the three workplace recalls at 18:00, 20:00 and
 22:00 with an 18:00 to 23:10 Perth roster on 30 November 2026. It supplies

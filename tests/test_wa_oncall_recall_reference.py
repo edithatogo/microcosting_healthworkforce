@@ -20,6 +20,7 @@ from microcosting_healthworkforce.dapane_adapter import (
     export_dapane_quotes,
 )
 from microcosting_healthworkforce.exclusive_quotes import price_on_call_and_recall
+from microcosting_healthworkforce.recall_windows import plan_rolling_recall_payments
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from scripts import replay_wa_oncall_recall as reference
 from scripts import replay_wa_repeat_recall as repeat_reference
@@ -215,10 +216,7 @@ def test_on_call_requires_the_same_worker_and_original_recall_plan(
 ) -> None:
     """Reject another worker's roster and changed paid interval evidence."""
     combined = repeat_reference.replay_rolling_with_on_call(*scenario)
-    release = UnitQuoteRelease.model_validate_json(
-        json.dumps(json.loads(scenario[0].read_bytes())["release"]),
-    )
-    rule = combined.ledger.result.rule
+    rule, release, _ = reference.load_synthetic_case(*scenario)
     roster = combined.ledger.roster
     quote_id = "wa-consultant-recall-day"
     different = roster.model_copy(update={"resource_id": "other-worker"})
@@ -238,6 +236,37 @@ def test_on_call_requires_the_same_worker_and_original_recall_plan(
             roster,
             changed,
             quote_id,
+        )
+
+
+def test_complete_zero_recall_history_prices_the_roster(
+    scenario: tuple[Path, Path],
+) -> None:
+    """An explicit empty history is a valid on-call-only case."""
+    rule, release, (recall, roster) = reference.load_synthetic_case(*scenario)
+    plan = plan_rolling_recall_payments(
+        (),
+        timedelta(hours=3),
+        "previous_start_half_open_v1",
+        complete_history=True,
+    )
+    combined = exclusive_quotes.price_on_call_and_rolling_recall(
+        rule,
+        release,
+        roster,
+        plan,
+        recall.quote_id,
+    )
+    assert_that(combined.plan == plan)
+    assert_that(combined.ledger.result.allocations == (roster,))
+    assert_that(combined.ledger.result.prices.total == Fraction(1301, 50))
+    with pytest.raises(ValueError, match="complete qualifying history"):
+        exclusive_quotes.price_on_call_and_rolling_recall(
+            rule,
+            release,
+            roster,
+            replace(plan, complete_history=False),
+            recall.quote_id,
         )
 
 

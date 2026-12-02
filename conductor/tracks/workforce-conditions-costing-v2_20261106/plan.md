@@ -1147,6 +1147,8 @@ derived plan against its original events and passes its paid intervals to the
 existing on-call ledger. The result retains 25 actual work minutes, 190 paid
 recall minutes and two disjoint hours of paid on-call time. The exact total is
 83579/100 AUD. A different worker identity or an altered plan is rejected.
+A focused review replay priced the eligible roster with a complete empty
+recall history and rejected an incomplete history.
 The roster, eligibility, complete history, paid placement and rate selection
 are scenario evidence.
 
