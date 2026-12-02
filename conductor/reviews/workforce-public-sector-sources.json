@@ -465,7 +465,7 @@
       "source_id": "tas-nurses-midwives-agreement-2023",
       "title": "Nurses and Midwives (Tasmanian State Service) Agreement 2023",
       "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0011/738866/Nurses-and-Midwives-Tasmanian-State-Service-Agreement-2023.pdf",
-      "edition": "T15086 filed agreement. Grade 3 first-full-pay-period base salary column, Schedule 1, PDF page 22.",
+      "edition": "[2023] TASIC 66, T15086. Schedule 1 Grade 3–4 base salary columns, PDF pages 22–24.",
       "jurisdiction": "TAS",
       "kind": "filed agreement",
       "holding": "held",
@@ -474,7 +474,9 @@
       "sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
       "retrieved_at": "2026-11-06T13:45:17Z",
       "reason": "The 2025 schedule uses the first full pay period on or after 1 December. Confirm the individual appointment, period and later agreements. The one-off payments have separate coverage.",
-      "effective_from": "2023-07-01"
+      "approved_on": "2023-11-30",
+      "effective_from": "2023-07-01",
+      "nominal_expiry": "2026-06-30"
     },
     {
       "source_id": "vic-public-nurses-midwives-agreement-2024-2028",

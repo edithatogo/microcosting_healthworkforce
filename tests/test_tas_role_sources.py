@@ -1,6 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Keep Tasmanian employment-register roles and salary columns conditional."""
 
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -225,3 +226,57 @@ def test_tas_medical_wages_preserve_distinct_schedules_and_triggers() -> None:
     assert_that(
         by_id["tas-medical-ssmp-l3-2026-01-01"].amounts_aud == {"year": "319701"},
     )
+
+
+def test_tas_nursing_and_allied_wages_retain_approved_base_columns() -> None:
+    """Keep the two sources' distinct increments, pay points and approval dates."""
+    root = Path(__file__).resolve().parents[1]
+    sources = load_coverage_handoff(root).portfolio.sources
+    wages = PublishedWageCandidates.model_validate_json(
+        (
+            root
+            / "conductor"
+            / "reviews"
+            / "workforce-tas-nursing-allied-wage-source-rates.json"
+        ).read_bytes(),
+    )
+    wages.check_sources(sources)
+    nursing = "tas-nurses-midwives-agreement-2023"
+    allied = "tas-allied-health-agreement-2025"
+    source_by_id = {record.source_id: record for record in sources.records}
+    assert_that(source_by_id[nursing].approved_on == date(2023, 11, 30))
+    assert_that(source_by_id[nursing].effective_from == date(2023, 7, 1))
+    assert_that(source_by_id[allied].approved_on == date(2026, 5, 7))
+    assert_that(source_by_id[allied].effective_from == date(2025, 7, 1))
+    counts = {
+        (nursing, date(2023, 12, 1)): 14,
+        (nursing, date(2024, 12, 1)): 14,
+        (nursing, date(2025, 12, 1)): 14,
+        (allied, date(2025, 12, 1)): 54,
+        (allied, date(2026, 12, 1)): 54,
+        (allied, date(2027, 9, 1)): 54,
+    }
+    assert_that(
+        Counter((row.source_id, row.trigger_on) for row in wages.records) == counts,
+    )
+    assert_that(
+        all(
+            row.date_basis == "first_full_pay_period"
+            and row.amounts_aud.keys() == {"year"}
+            for row in wages.records
+        ),
+    )
+    salary = {
+        (row.source_id, row.classification, row.trigger_on): row.amounts_aud["year"]
+        for row in wages.records
+    }
+    assert_that(len(salary) == len(wages.records))
+    expected = {
+        (nursing, "Grade 3, Year 1", date(2025, 12, 1)): "80524",
+        (nursing, "Grade 3, Year 4", date(2025, 12, 1)): "90081",
+        (nursing, "Grade 4, Year 5", date(2025, 12, 1)): "109175",
+        (allied, "AHPA", date(2025, 12, 1)): "72076",
+        (allied, "AHPA", date(2026, 12, 1)): "75063",
+        (allied, "AHP6-G3-Y2", date(2027, 9, 1)): "214150",
+    }
+    assert_that({key: salary[key] for key in expected} == expected)

@@ -2257,3 +2257,38 @@ distribution outside the checkout. All 102 installed Python modules
 matched the distribution. Four focused tests passed on Python 3.15.2.
 Wage input SHA-256
 `29ec1c8e16b92d6fe0155fd0f09ec41d250c4aaf902897320ff71514a528e96e`.
+
+## Tasmanian nursing and allied-health wages — 3 December 2026
+
+The [combined wage candidate file](../../reviews/workforce-tas-nursing-allied-wage-source-rates.json)
+contains 204 dated annual base salaries. The nursing agreement contributes
+42 figures for 14 Grade 3 and Grade 4 pay points across the December 2023,
+2024 and 2025 first-full-pay-period columns. The one-off low-income payments
+and October 2023 adjustments have separate eligibility and date rules.
+The Commission approved the agreement on 30 November 2023 with effect
+from 1 July 2023. Its index still lists the 2023 agreement. The government
+describes the December 2026 nursing increase as a proposed offer.
+[Nursing agreement and salary pages](https://www.tic.tas.gov.au/__data/assets/pdf_file/0011/738866/Nurses-and-Midwives-Tasmanian-State-Service-Agreement-2023.pdf#page=22)
+· [Filing decision](https://www.tic.tas.gov.au/__data/assets/pdf_file/0012/738867/2023-TASIC-66-T15086-of-2023-Filing-of-the-Nurses-and-Midwives-Tasmanian-State-Service-Agreement-2023.pdf#page=2)
+· [November 2026 offer](https://www.premier.tas.gov.au/latest-news/2026/november/second-wage-offer-put-to-tasmanian-nurses-and-midwives)
+
+The allied-health agreement contributes 162 figures for 54 points in
+Schedule 5 Table 1, which covers Schedule 1 classifications except
+Radiation Oncology Medical Physicists. The file uses the final salary
+columns effective from the first full pay period on or after 1 December
+2025, 1 December 2026 and 1 September 2027. The published final amounts
+already reflect the structural adjustments and percentage increases.
+The Commission approved the agreement on 7 May 2026 with effect from
+1 July 2025. Actual appointments, qualifications, progression and
+payroll boundaries remain scoped review inputs.
+[Allied-health salary table](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855133/Allied-Health-Professionals-Public-Sector-Union-Wages-Agreement-2025.pdf#page=100)
+· [Filing decision](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855043/2026-TASIC-18-T15332-of-2026-Filing-of-Allied-Health-Professionals-Agreement-2025.pdf)
+
+The two agreement fingerprints match the source registry. The signed scans
+resolve OCR ambiguities in the nursing and later allied-health columns.
+The prior 54 visually reviewed December 2025 allied-health amounts match
+the same held agreement and are reused. The installed exporter read the
+204 figures outside the checkout from the built source distribution.
+All 102 installed module files matched the distribution. Thirteen
+focused tests passed on Python 3.15.2. The wage input SHA-256 is
+`8b7ada6aa722a765dc743ad51c1be83657ee04a53f5c0f94d6d20fc663627a2f`.

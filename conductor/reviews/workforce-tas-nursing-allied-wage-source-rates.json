@@ -1,0 +1,2454 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "records": [
+    {
+      "candidate_id": "tas-nursing-grade-3-year-1-2023-12-01",
+      "classification": "Grade 3, Year 1",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 22, Grade 3, Year 1, 2023-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "75902"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-1-2024-12-01",
+      "classification": "Grade 3, Year 1",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 22, Grade 3, Year 1, 2024-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78179"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-1-2025-12-01",
+      "classification": "Grade 3, Year 1",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 22, Grade 3, Year 1, 2025-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "80524"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-2-2023-12-01",
+      "classification": "Grade 3, Year 2",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 2, 2023-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78561"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-2-2024-12-01",
+      "classification": "Grade 3, Year 2",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 2, 2024-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "80918"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-2-2025-12-01",
+      "classification": "Grade 3, Year 2",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 2, 2025-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "83346"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-3-2023-12-01",
+      "classification": "Grade 3, Year 3",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 3, 2023-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "81737"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-3-2024-12-01",
+      "classification": "Grade 3, Year 3",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 3, 2024-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "84189"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-3-2025-12-01",
+      "classification": "Grade 3, Year 3",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 3, 2025-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "86715"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-4-2023-12-01",
+      "classification": "Grade 3, Year 4",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 4, 2023-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "84910"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-4-2024-12-01",
+      "classification": "Grade 3, Year 4",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 4, 2024-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "87457"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-4-2025-12-01",
+      "classification": "Grade 3, Year 4",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 4, 2025-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "90081"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-5-2023-12-01",
+      "classification": "Grade 3, Year 5",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 5, 2023-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "88088"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-5-2024-12-01",
+      "classification": "Grade 3, Year 5",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 5, 2024-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "90731"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-5-2025-12-01",
+      "classification": "Grade 3, Year 5",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 5, 2025-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "93453"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-6-2023-12-01",
+      "classification": "Grade 3, Year 6",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 6, 2023-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "91262"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-6-2024-12-01",
+      "classification": "Grade 3, Year 6",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 6, 2024-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "94000"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-6-2025-12-01",
+      "classification": "Grade 3, Year 6",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 6, 2025-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "96820"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-7-2023-12-01",
+      "classification": "Grade 3, Year 7",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 7, 2023-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "94445"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-7-2024-12-01",
+      "classification": "Grade 3, Year 7",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 7, 2024-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "97278"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-7-2025-12-01",
+      "classification": "Grade 3, Year 7",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 7, 2025-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "100196"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-8-2023-12-01",
+      "classification": "Grade 3, Year 8",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 8, 2023-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "95502"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-8-2024-12-01",
+      "classification": "Grade 3, Year 8",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 8, 2024-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "98367"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-8-2025-12-01",
+      "classification": "Grade 3, Year 8",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 8, 2025-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "101318"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-9-2023-12-01",
+      "classification": "Grade 3, Year 9",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 9, 2023-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "96423"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-9-2024-12-01",
+      "classification": "Grade 3, Year 9",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 9, 2024-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "99316"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-3-year-9-2025-12-01",
+      "classification": "Grade 3, Year 9",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 23, Grade 3, Year 9, 2025-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "102295"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-1-2023-12-01",
+      "classification": "Grade 4, Year 1",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 1, 2023-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "96558"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-1-2024-12-01",
+      "classification": "Grade 4, Year 1",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 1, 2024-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "99455"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-1-2025-12-01",
+      "classification": "Grade 4, Year 1",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 1, 2025-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "102439"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-2-2023-12-01",
+      "classification": "Grade 4, Year 2",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 2, 2023-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "98676"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-2-2024-12-01",
+      "classification": "Grade 4, Year 2",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 2, 2024-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "101636"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-2-2025-12-01",
+      "classification": "Grade 4, Year 2",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 2, 2025-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "104685"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-3-2023-12-01",
+      "classification": "Grade 4, Year 3",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 3, 2023-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "100796"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-3-2024-12-01",
+      "classification": "Grade 4, Year 3",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 3, 2024-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "103820"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-3-2025-12-01",
+      "classification": "Grade 4, Year 3",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 3, 2025-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "106935"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-4-2023-12-01",
+      "classification": "Grade 4, Year 4",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 4, 2023-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "101924"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-4-2024-12-01",
+      "classification": "Grade 4, Year 4",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 4, 2024-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "104982"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-4-2025-12-01",
+      "classification": "Grade 4, Year 4",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 4, 2025-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "108131"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-5-2023-12-01",
+      "classification": "Grade 4, Year 5",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 5, 2023-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2023-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "102908"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-5-2024-12-01",
+      "classification": "Grade 4, Year 5",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 5, 2024-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2024-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "105995"
+      }
+    },
+    {
+      "candidate_id": "tas-nursing-grade-4-year-5-2025-12-01",
+      "classification": "Grade 4, Year 5",
+      "source_id": "tas-nurses-midwives-agreement-2023",
+      "source_sha256": "8e8a4670b1648ab03994ea016f8d6f91229ea29005e765bda6f782466f609363",
+      "citation": "Schedule 1, PDF p. 24, Grade 4, Year 5, 2025-12-01 base salary column. T15086 decision, paragraph 3.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "109175"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpa-2025-12-01",
+      "classification": "AHPA",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHPA, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "72076"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpa-2026-12-01",
+      "classification": "AHPA",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHPA, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "75063"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpa-2027-09-01",
+      "classification": "AHPA",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHPA, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "77127"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpa-2-2025-12-01",
+      "classification": "AHPA-2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHPA-2, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "72930"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpa-2-2026-12-01",
+      "classification": "AHPA-2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHPA-2, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "75942"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpa-2-2027-09-01",
+      "classification": "AHPA-2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHPA-2, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78030"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpa-3-2025-12-01",
+      "classification": "AHPA-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHPA-3, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "74477"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpa-3-2026-12-01",
+      "classification": "AHPA-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHPA-3, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "77536"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpa-3-2027-09-01",
+      "classification": "AHPA-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHPA-3, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "79668"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpa-4-2025-12-01",
+      "classification": "AHPA-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHPA-4, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "75114"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpa-4-2026-12-01",
+      "classification": "AHPA-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHPA-4, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78191"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpa-4-2027-09-01",
+      "classification": "AHPA-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHPA-4, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "80341"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp1-3-2025-12-01",
+      "classification": "AHP1-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHP1-3, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "81614"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp1-3-2026-12-01",
+      "classification": "AHP1-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHP1-3, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "84887"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp1-3-2027-09-01",
+      "classification": "AHP1-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHP1-3, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "87221"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp1-4-2025-12-01",
+      "classification": "AHP1-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHP1-4, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "83586"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp1-4-2026-12-01",
+      "classification": "AHP1-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHP1-4, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "86917"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp1-4-2027-09-01",
+      "classification": "AHP1-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHP1-4, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "89307"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp1-5-2025-12-01",
+      "classification": "AHP1-5",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHP1-5, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "88204"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp1-5-2026-12-01",
+      "classification": "AHP1-5",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHP1-5, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "91674"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp1-5-2027-09-01",
+      "classification": "AHP1-5",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHP1-5, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "94195"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp1-6-2025-12-01",
+      "classification": "AHP1-6",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHP1-6, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "89789"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp1-6-2026-12-01",
+      "classification": "AHP1-6",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHP1-6, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "93307"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp1-6-2027-09-01",
+      "classification": "AHP1-6",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHP1-6, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "95873"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-2-2025-12-01",
+      "classification": "AHP2-2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHP2-2, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "97444"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-2-2026-12-01",
+      "classification": "AHP2-2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHP2-2, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "101192"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-2-2027-09-01",
+      "classification": "AHP2-2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHP2-2, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "103974"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-3-2025-12-01",
+      "classification": "AHP2-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHP2-3, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "102060"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-3-2026-12-01",
+      "classification": "AHP2-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHP2-3, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "105945"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-3-2027-09-01",
+      "classification": "AHP2-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHP2-3, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "108859"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-4-2025-12-01",
+      "classification": "AHP2-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHP2-4, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "106690"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-4-2026-12-01",
+      "classification": "AHP2-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHP2-4, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "110715"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-4-2027-09-01",
+      "classification": "AHP2-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHP2-4, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "113760"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-5-2025-12-01",
+      "classification": "AHP2-5",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHP2-5, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "111307"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-5-2026-12-01",
+      "classification": "AHP2-5",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHP2-5, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "115470"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-5-2027-09-01",
+      "classification": "AHP2-5",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHP2-5, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "118646"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-6-2025-12-01",
+      "classification": "AHP2-6",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHP2-6, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "115529"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-6-2026-12-01",
+      "classification": "AHP2-6",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHP2-6, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "119819"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-6-2027-09-01",
+      "classification": "AHP2-6",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHP2-6, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "123114"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-6-qual-2025-12-01",
+      "classification": "AHP2-6 Qual",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHP2-6 Qual, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "117074"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-6-qual-2026-12-01",
+      "classification": "AHP2-6 Qual",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHP2-6 Qual, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "121410"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp2-6-qual-2027-09-01",
+      "classification": "AHP2-6 Qual",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHP2-6 Qual, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "124749"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-3-2025-12-01",
+      "classification": "AHP3-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHP3-3, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "117272"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-3-2026-12-01",
+      "classification": "AHP3-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHP3-3, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "121305"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-3-2027-09-01",
+      "classification": "AHP3-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHP3-3, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "124641"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-4-2025-12-01",
+      "classification": "AHP3-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHP3-4, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "119224"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-4-2026-12-01",
+      "classification": "AHP3-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHP3-4, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "123315"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-4-2027-09-01",
+      "classification": "AHP3-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHP3-4, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "126706"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-5-2025-12-01",
+      "classification": "AHP3-5",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 100, AHP3-5, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "123487"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-5-2026-12-01",
+      "classification": "AHP3-5",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 100, AHP3-5, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "127706"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-5-2027-09-01",
+      "classification": "AHP3-5",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 100, AHP3-5, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "131218"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-5-qual-2025-12-01",
+      "classification": "AHP3.5 Qual",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP3.5 Qual, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "126182"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-5-qual-2026-12-01",
+      "classification": "AHP3.5 Qual",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP3.5 Qual, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "130483"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-5-qual-2027-09-01",
+      "classification": "AHP3.5 Qual",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP3.5 Qual, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "134071"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-pug-1-without-pg-qual-2025-12-01",
+      "classification": "AHP3 PUG 1 (without PG Qual)",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP3 PUG 1 (without PG Qual), 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "126182"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-pug-1-without-pg-qual-2026-12-01",
+      "classification": "AHP3 PUG 1 (without PG Qual)",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP3 PUG 1 (without PG Qual), 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "130483"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-pug-1-without-pg-qual-2027-09-01",
+      "classification": "AHP3 PUG 1 (without PG Qual)",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP3 PUG 1 (without PG Qual), 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "134071"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-pug-2-with-pg-qual-2025-12-01",
+      "classification": "AHP3 PUG 2 (with PG Qual)",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP3 PUG 2 (with PG Qual), 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "128047"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-pug-2-with-pg-qual-2026-12-01",
+      "classification": "AHP3 PUG 2 (with PG Qual)",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP3 PUG 2 (with PG Qual), 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "132403"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-pug-2-with-pg-qual-2027-09-01",
+      "classification": "AHP3 PUG 2 (with PG Qual)",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP3 PUG 2 (with PG Qual), 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "136044"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-pug-3-with-pg-qual-2025-12-01",
+      "classification": "AHP3 PUG 3 (with PG Qual)",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP3 PUG 3 (with PG Qual), 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "131122"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-pug-3-with-pg-qual-2026-12-01",
+      "classification": "AHP3 PUG 3 (with PG Qual)",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP3 PUG 3 (with PG Qual), 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "135571"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp3-pug-3-with-pg-qual-2027-09-01",
+      "classification": "AHP3 PUG 3 (with PG Qual)",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP3 PUG 3 (with PG Qual), 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "139299"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-3-2025-12-01",
+      "classification": "AHP4-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP4-3, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "131122"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-3-2026-12-01",
+      "classification": "AHP4-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP4-3, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "135571"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-3-2027-09-01",
+      "classification": "AHP4-3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP4-3, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "139299"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-4-2025-12-01",
+      "classification": "AHP4-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP4-4, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "135445"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-4-2026-12-01",
+      "classification": "AHP4-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP4-4, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "140023"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-4-2027-09-01",
+      "classification": "AHP4-4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP4-4, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "143874"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-4-qual-2025-12-01",
+      "classification": "AHP4-4 Qual",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP4-4 Qual, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "138984"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-4-qual-2026-12-01",
+      "classification": "AHP4-4 Qual",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP4-4 Qual, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "143669"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-4-qual-2027-09-01",
+      "classification": "AHP4-4 Qual",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP4-4 Qual, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "147619"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-gb-y1-2025-12-01",
+      "classification": "AHP4-GB-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP4-GB-Y1, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "139670"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-gb-y1-2026-12-01",
+      "classification": "AHP4-GB-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP4-GB-Y1, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "144375"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-gb-y1-2027-09-01",
+      "classification": "AHP4-GB-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP4-GB-Y1, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "148345"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-gb-y2-2025-12-01",
+      "classification": "AHP4-GB-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP4-GB-Y2, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "143063"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-gb-y2-2026-12-01",
+      "classification": "AHP4-GB-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP4-GB-Y2, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "147870"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp4-gb-y2-2027-09-01",
+      "classification": "AHP4-GB-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP4-GB-Y2, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "151936"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g1-y1-2025-12-01",
+      "classification": "AHP5-G1-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP5-G1-Y1, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "148502"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g1-y1-2026-12-01",
+      "classification": "AHP5-G1-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP5-G1-Y1, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "153369"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g1-y1-2027-09-01",
+      "classification": "AHP5-G1-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP5-G1-Y1, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "157587"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g1-y2-2025-12-01",
+      "classification": "AHP5-G1-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP5-G1-Y2, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "150478"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g1-y2-2026-12-01",
+      "classification": "AHP5-G1-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP5-G1-Y2, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "155404"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g1-y2-2027-09-01",
+      "classification": "AHP5-G1-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP5-G1-Y2, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "159678"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g2-y1-2025-12-01",
+      "classification": "AHP5-G2-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP5-G2-Y1, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "154665"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g2-y1-2026-12-01",
+      "classification": "AHP5-G2-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP5-G2-Y1, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "159717"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g2-y1-2027-09-01",
+      "classification": "AHP5-G2-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP5-G2-Y1, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "164109"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g2-y2-2025-12-01",
+      "classification": "AHP5-G2-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP5-G2-Y2, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "156671"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g2-y2-2026-12-01",
+      "classification": "AHP5-G2-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP5-G2-Y2, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "161783"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g2-y2-2027-09-01",
+      "classification": "AHP5-G2-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP5-G2-Y2, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "166232"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g3-y1-2025-12-01",
+      "classification": "AHP5-G3-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP5-G3-Y1, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "159284"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g3-y1-2026-12-01",
+      "classification": "AHP5-G3-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP5-G3-Y1, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "164475"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g3-y1-2027-09-01",
+      "classification": "AHP5-G3-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP5-G3-Y1, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "168998"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g3-y2-2025-12-01",
+      "classification": "AHP5-G3-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP5-G3-Y2, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "161313"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g3-y2-2026-12-01",
+      "classification": "AHP5-G3-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP5-G3-Y2, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "166565"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g3-y2-2027-09-01",
+      "classification": "AHP5-G3-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP5-G3-Y2, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "171145"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g4-y1-2025-12-01",
+      "classification": "AHP5-G4-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP5-G4-Y1, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "163909"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g4-y1-2026-12-01",
+      "classification": "AHP5-G4-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP5-G4-Y1, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "169238"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g4-y1-2027-09-01",
+      "classification": "AHP5-G4-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP5-G4-Y1, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "173892"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g4-y2-2025-12-01",
+      "classification": "AHP5-G4-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP5-G4-Y2, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "165959"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g4-y2-2026-12-01",
+      "classification": "AHP5-G4-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP5-G4-Y2, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "171350"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5-g4-y2-2027-09-01",
+      "classification": "AHP5-G4-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP5-G4-Y2, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "176062"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g1-2-y1-2025-12-01",
+      "classification": "AHP5S-G1-2-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP5S-G1-2-Y1, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "148502"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g1-2-y1-2026-12-01",
+      "classification": "AHP5S-G1-2-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP5S-G1-2-Y1, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "153369"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g1-2-y1-2027-09-01",
+      "classification": "AHP5S-G1-2-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP5S-G1-2-Y1, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "157587"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g1-2-y2-2025-12-01",
+      "classification": "AHP5S-G1-2-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 101, AHP5S-G1-2-Y2, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "150478"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g1-2-y2-2026-12-01",
+      "classification": "AHP5S-G1-2-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 101, AHP5S-G1-2-Y2, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "155404"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g1-2-y2-2027-09-01",
+      "classification": "AHP5S-G1-2-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 101, AHP5S-G1-2-Y2, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "159678"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g1-2-y3-2025-12-01",
+      "classification": "AHP5S-G1-2-Y3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHP5S-G1-2-Y3, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "154665"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g1-2-y3-2026-12-01",
+      "classification": "AHP5S-G1-2-Y3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHP5S-G1-2-Y3, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "159717"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g1-2-y3-2027-09-01",
+      "classification": "AHP5S-G1-2-Y3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHP5S-G1-2-Y3, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "164109"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g1-2-y4-2025-12-01",
+      "classification": "AHP5S-G1-2-Y4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHP5S-G1-2-Y4, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "156671"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g1-2-y4-2026-12-01",
+      "classification": "AHP5S-G1-2-Y4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHP5S-G1-2-Y4, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "161783"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g1-2-y4-2027-09-01",
+      "classification": "AHP5S-G1-2-Y4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHP5S-G1-2-Y4, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "166232"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g3-4-y1-2025-12-01",
+      "classification": "AHP5S-G3-4-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHP5S-G3-4-Y1, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "159284"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g3-4-y1-2026-12-01",
+      "classification": "AHP5S-G3-4-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHP5S-G3-4-Y1, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "164475"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g3-4-y1-2027-09-01",
+      "classification": "AHP5S-G3-4-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHP5S-G3-4-Y1, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "168998"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g3-4-y2-2025-12-01",
+      "classification": "AHP5S-G3-4-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHP5S-G3-4-Y2, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "161313"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g3-4-y2-2026-12-01",
+      "classification": "AHP5S-G3-4-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHP5S-G3-4-Y2, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "166565"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g3-4-y2-2027-09-01",
+      "classification": "AHP5S-G3-4-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHP5S-G3-4-Y2, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "171145"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g3-4-y3-2025-12-01",
+      "classification": "AHP5S-G3-4-Y3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHP5S-G3-4-Y3, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "163909"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g3-4-y3-2026-12-01",
+      "classification": "AHP5S-G3-4-Y3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHP5S-G3-4-Y3, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "169238"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g3-4-y3-2027-09-01",
+      "classification": "AHP5S-G3-4-Y3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHP5S-G3-4-Y3, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "173892"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g3-4-y4-2025-12-01",
+      "classification": "AHP5S-G3-4-Y4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHP5S-G3-4-Y4, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "165959"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g3-4-y4-2026-12-01",
+      "classification": "AHP5S-G3-4-Y4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHP5S-G3-4-Y4, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "171350"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp5s-g3-4-y4-2027-09-01",
+      "classification": "AHP5S-G3-4-Y4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHP5S-G3-4-Y4, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "176062"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y1-2025-12-01",
+      "classification": "AHPP5a-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y1, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "154665"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y1-2026-12-01",
+      "classification": "AHPP5a-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y1, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "159717"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y1-2027-09-01",
+      "classification": "AHPP5a-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y1, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "164109"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y2-2025-12-01",
+      "classification": "AHPP5a-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y2, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "156671"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y2-2026-12-01",
+      "classification": "AHPP5a-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y2, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "161783"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y2-2027-09-01",
+      "classification": "AHPP5a-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y2, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "166232"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y3-2025-12-01",
+      "classification": "AHPP5a-Y3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y3, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "159284"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y3-2026-12-01",
+      "classification": "AHPP5a-Y3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y3, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "164475"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y3-2027-09-01",
+      "classification": "AHPP5a-Y3",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y3, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "168998"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y4-2025-12-01",
+      "classification": "AHPP5a-Y4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y4, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "161313"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y4-2026-12-01",
+      "classification": "AHPP5a-Y4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y4, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "166565"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y4-2027-09-01",
+      "classification": "AHPP5a-Y4",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y4, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "171145"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y5-2025-12-01",
+      "classification": "AHPP5a-Y5",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y5, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "163909"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y5-2026-12-01",
+      "classification": "AHPP5a-Y5",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y5, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "169238"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y5-2027-09-01",
+      "classification": "AHPP5a-Y5",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y5, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "173892"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y6-2025-12-01",
+      "classification": "AHPP5a-Y6",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y6, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "165959"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y6-2026-12-01",
+      "classification": "AHPP5a-Y6",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y6, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "171350"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahpp5a-y6-2027-09-01",
+      "classification": "AHPP5a-Y6",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHPP5a-Y6, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "176062"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g1-y1-2025-12-01",
+      "classification": "AHP6-G1-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHP6-G1-Y1, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "169080"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g1-y1-2026-12-01",
+      "classification": "AHP6-G1-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHP6-G1-Y1, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "174564"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g1-y1-2027-09-01",
+      "classification": "AHP6-G1-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHP6-G1-Y1, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "179365"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g1-y2-2025-12-01",
+      "classification": "AHP6-G1-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHP6-G1-Y2, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "170483"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g1-y2-2026-12-01",
+      "classification": "AHP6-G1-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHP6-G1-Y2, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "176009"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g1-y2-2027-09-01",
+      "classification": "AHP6-G1-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHP6-G1-Y2, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "180849"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g2-y1-2025-12-01",
+      "classification": "AHP6-G2-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHP6-G2-Y1, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "177708"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g2-y1-2026-12-01",
+      "classification": "AHP6-G2-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHP6-G2-Y1, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "183451"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g2-y1-2027-09-01",
+      "classification": "AHP6-G2-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHP6-G2-Y1, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "188496"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g2-y2-2025-12-01",
+      "classification": "AHP6-G2-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHP6-G2-Y2, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "182023"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g2-y2-2026-12-01",
+      "classification": "AHP6-G2-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHP6-G2-Y2, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "187895"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g2-y2-2027-09-01",
+      "classification": "AHP6-G2-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHP6-G2-Y2, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "193062"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g3-y1-2025-12-01",
+      "classification": "AHP6-G3-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHP6-G3-Y1, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "192145"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g3-y1-2026-12-01",
+      "classification": "AHP6-G3-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHP6-G3-Y1, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "198322"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g3-y1-2027-09-01",
+      "classification": "AHP6-G3-Y1",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHP6-G3-Y1, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "203776"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g3-y2-2025-12-01",
+      "classification": "AHP6-G3-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(i) and Schedule 5 Table 1, PDF p. 102, AHP6-G3-Y2, 2025-12-01 final salary column.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "201948"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g3-y2-2026-12-01",
+      "classification": "AHP6-G3-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(ii) and Schedule 5 Table 1, PDF p. 102, AHP6-G3-Y2, 2026-12-01 final salary column.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "208418"
+      }
+    },
+    {
+      "candidate_id": "tas-allied-health-schedule-1-ahp6-g3-y2-2027-09-01",
+      "classification": "AHP6-G3-Y2",
+      "source_id": "tas-allied-health-agreement-2025",
+      "source_sha256": "e9017096f752986308d391463c9c99876e7458e1ea44dc835139ab248e966605",
+      "citation": "Clause 7.1(iii) and Schedule 5 Table 1, PDF p. 102, AHP6-G3-Y2, 2027-09-01 final salary column.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "214150"
+      }
+    }
+  ]
+}
