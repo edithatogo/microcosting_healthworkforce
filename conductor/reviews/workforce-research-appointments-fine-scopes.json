@@ -560,6 +560,104 @@
       "source_ids": [
         "wa-health-research-ssa-costing-template-20160217"
       ]
+    },
+    {
+      "scope_id": "vic-vu-st-albans-paramedicine-b",
+      "jurisdiction": "VIC",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "Victoria University",
+      "occupation": "Teaching Focused Academic in Paramedicine",
+      "classification": "Academic Level B",
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "vic-vu-paramedicine-950994-level-b"
+      ]
+    },
+    {
+      "scope_id": "vic-vu-st-albans-paramedicine-c",
+      "jurisdiction": "VIC",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "Victoria University",
+      "occupation": "Senior Lecturer in Paramedicine",
+      "classification": "Academic Level C",
+      "employment_type": "Continuing",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "vic-vu-paramedicine-950528-level-c"
+      ]
+    },
+    {
+      "scope_id": "sa-pathology-bacteriology-research-duty-mes2",
+      "jurisdiction": "SA",
+      "industrial_system": "SA public health employment",
+      "employer_class": "Public diagnostic laboratory appointment with research duties",
+      "employer": "SA Pathology",
+      "occupation": "Medical Scientist, Bacteriology, declared research activity",
+      "classification": "MeS-2",
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "sa-pathology-bacteriology-scientist-956180"
+      ]
+    },
+    {
+      "scope_id": "wa-uwa-doctor-medicine-indigenous-health-c",
+      "jurisdiction": "WA",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University Indigenous health academic appointment",
+      "employer": "University of Western Australia",
+      "occupation": "Senior Lecturer in Indigenous Health, Doctor of Medicine programme",
+      "classification": "Academic Level C",
+      "employment_type": "Tenurable",
+      "work_pattern": null,
+      "source_ids": [
+        "wa-uwa-indigenous-medical-education-525164"
+      ]
+    },
+    {
+      "scope_id": "qld-pah-clinical-trials-pharmacist-advanced-hp5",
+      "jurisdiction": "QLD",
+      "industrial_system": "QLD public health employment",
+      "employer_class": "Public hospital clinical trials pharmacy",
+      "employer": "Metro South Health",
+      "occupation": "Pharmacist Advanced (Clinical Trials)",
+      "classification": "HP5",
+      "employment_type": "Fixed term",
+      "work_pattern": "0.4 FTE",
+      "source_ids": [
+        "qld-metro-south-advanced-clinical-trials-pharmacist-ms12697608"
+      ]
+    },
+    {
+      "scope_id": "qld-metro-south-indigenous-health-medical-director",
+      "jurisdiction": "QLD",
+      "industrial_system": "QLD public health employment",
+      "employer_class": "Public Indigenous health medical leadership",
+      "employer": "Metro South Health",
+      "occupation": "Medical Director, Indigenous Health Service, with declared research duties",
+      "classification": null,
+      "employment_type": "Permanent",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "qld-metro-south-indigenous-health-medical-director-ms12697874"
+      ]
+    },
+    {
+      "scope_id": "vic-monash-allied-health-clinician-research",
+      "jurisdiction": "VIC",
+      "industrial_system": null,
+      "employer_class": "Hospital or university allied-health clinician research",
+      "employer": null,
+      "occupation": "Allied-health clinician undertaking research with the Monash Allied Health Research Unit",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "vic-monash-health-allied-health-research-report-2013"
+      ]
     }
   ],
   "links": [
@@ -872,6 +970,70 @@
       "broad": {
         "jurisdiction": "WA",
         "profession_family": "operational_support",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-vu-st-albans-paramedicine-b",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "ambulance_paramedic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-vu-st-albans-paramedicine-c",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "ambulance_paramedic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "sa-pathology-bacteriology-research-duty-mes2",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "health_science_pathology",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "wa-uwa-doctor-medicine-indigenous-health-c",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-pah-clinical-trials-pharmacist-advanced-hp5",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "pharmacy",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-metro-south-indigenous-health-medical-director",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-metro-south-indigenous-health-medical-director",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-monash-allied-health-clinician-research",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "allied_health",
         "sector": "research_academic"
       }
     }
