@@ -448,6 +448,118 @@
         "nt-flinders-nhulunbuy-remote-allied-health-b-20251023",
         "sa-flinders-enterprise-agreement-ae520816"
       ]
+    },
+    {
+      "scope_id": "act-chs-neonatal-research-nurse-rn2",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public-sector health employment",
+      "employer_class": "Public hospital research nursing appointment",
+      "employer": "Canberra Health Services",
+      "occupation": "Neonatal Research Nurse",
+      "classification": "Registered Nurse Level 2",
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "act-chs-neonatal-research-nurse-02cfo-20230810"
+      ]
+    },
+    {
+      "scope_id": "qld-griffith-clinical-exercise-physiology-b",
+      "jurisdiction": "QLD",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "Griffith University",
+      "occupation": "Lecturer in Human Systems and Exercise Physiology in the declared clinical discipline",
+      "classification": "Academic Level B",
+      "employment_type": "Continuing",
+      "work_pattern": "0.5 FTE",
+      "source_ids": [
+        "qld-griffith-clinical-exercise-physiology-744000161218729"
+      ]
+    },
+    {
+      "scope_id": "qld-griffith-translational-genomics-bioinformatics-rf1",
+      "jurisdiction": "QLD",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "Griffith University",
+      "occupation": "Clinical Bioinformatics Research Fellow",
+      "classification": "Research Fellow Grade 1",
+      "employment_type": "Fixed term",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "qld-griffith-clinical-bioinformatics-744000163768909"
+      ]
+    },
+    {
+      "scope_id": "vic-rmit-senior-lecturer-pharmacy-c",
+      "jurisdiction": "VIC",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "RMIT University",
+      "occupation": "Senior Lecturer in Pharmacy",
+      "classification": "Academic Level C",
+      "employment_type": "Fixed term",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "vic-rmit-pharmacy-senior-lecturer-jr51238"
+      ]
+    },
+    {
+      "scope_id": "tas-utas-year5-hobart-gp-rotation-coordinator",
+      "jurisdiction": "TAS",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "University of Tasmania",
+      "occupation": "Year 5 GP Rotation Coordinator",
+      "classification": null,
+      "employment_type": "Continuing",
+      "work_pattern": "0.2 FTE",
+      "source_ids": [
+        "tas-utas-year5-gp-coordinator-504580"
+      ]
+    },
+    {
+      "scope_id": "nsw-health-pathology-liverpool-immunology-research-scientist",
+      "jurisdiction": "NSW",
+      "industrial_system": "NSW state system, public health service",
+      "employer_class": "Public pathology laboratory research appointment",
+      "employer": "NSW Health Pathology",
+      "occupation": "Research Scientist in Immunology, Liverpool Hospital",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "nsw-health-pathology-immunology-research-forum-2022"
+      ]
+    },
+    {
+      "scope_id": "wa-health-research-budget-nurse-anf24-comparator",
+      "jurisdiction": "WA",
+      "industrial_system": "WA state system, public health service",
+      "employer_class": "WA public health research nursing",
+      "employer": null,
+      "occupation": "Research nurse",
+      "classification": "ANF Level 2.4 budget comparator",
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "wa-health-research-ssa-costing-template-20160217"
+      ]
+    },
+    {
+      "scope_id": "wa-health-research-budget-ctc-hsug63-comparator",
+      "jurisdiction": "WA",
+      "industrial_system": "WA state system, public health service",
+      "employer_class": "WA public health clinical trial operations",
+      "employer": null,
+      "occupation": "Clinical Trials Coordinator",
+      "classification": "HSU G-6.3 budget comparator",
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "wa-health-research-ssa-costing-template-20160217"
+      ]
     }
   ],
   "links": [
@@ -696,6 +808,70 @@
       "broad": {
         "jurisdiction": "NT",
         "profession_family": "allied_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "act-chs-neonatal-research-nurse-rn2",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "nursing_midwifery",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-griffith-clinical-exercise-physiology-b",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "allied_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-griffith-translational-genomics-bioinformatics-rf1",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "health_science_pathology",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-rmit-senior-lecturer-pharmacy-c",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "tas-utas-year5-hobart-gp-rotation-coordinator",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "medical",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nsw-health-pathology-liverpool-immunology-research-scientist",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "wa-health-research-budget-nurse-anf24-comparator",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "nursing_midwifery",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "wa-health-research-budget-ctc-hsug63-comparator",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "operational_support",
         "sector": "research_academic"
       }
     }

@@ -13,11 +13,11 @@ such scopes. Review these scopes individually.
 | Public | 96 | 96 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 55 | Identify the appointing university, hospital or institute and the staff stream. |
+| Research and academic | 96 | 63 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 439 targets have at least one specific salary, condition or source-scope
+The 447 targets have at least one specific salary, condition or source-scope
 reference for a defined subset of employers or roles.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,7 +29,7 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 137 targets comprise 41 research appointment
+not an accepted price. The other 129 targets comprise 33 research appointment
 routes and 96 purchased-service exclusions. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -126,6 +126,29 @@ descriptions retain their printed update dates. Check the operative agreement
 and any successor for the chosen valuation period. The held bytes and source
 fingerprints are identified in the linked register.
 [Employer sources](workforce-research-appointments-sources.json) ·
+[Appointment scopes](workforce-research-appointments-fine-scopes.json)
+
+### Research roles and historical trial budgeting — 2 December 2026
+
+Seven primary sources support eight additional research and academic
+references. The WA budget workshop supplies one fingerprint for its two
+historical staff comparators.
+
+| Jurisdiction | Scoped evidence | Open inputs for costing |
+| --- | --- | --- |
+| ACT | Canberra Health Services neonatal research nurse vacancy at Registered Nurse Level 2 in the August 2023 Gazette. | Appointed increment, employment basis, roster and governing instrument. |
+| NSW | NSW Health Pathology's 2022 research programme identifies a Liverpool Hospital immunology research scientist role. | Grade, employment basis, operative instrument and period. |
+| QLD | Griffith University Gold Coast clinical exercise physiology lecturer at Academic Level B and Nathan clinical bioinformatics Research Fellow at Grade 1. | Appointed discipline, pay step and operative schedule. |
+| TAS | University of Tasmania Hobart GP rotation coordinator for a registered medical practitioner, continuing at 0.2 FTE. | Academic grade, pay step and operative schedule. |
+| VIC | RMIT University Melbourne Senior Lecturer in Pharmacy at Academic Level C, full-time fixed term to 10 August 2029. | Appointed step and operative pay period. |
+| WA | Department of Health 2015–2016 research-budget comparators for research nurse time at ANF Level 2.4 and Clinical Trials Coordinator time at HSU G-6.3. | Employing service, actual grade, operative schedule, quantity and cost inclusions. |
+
+The WA workshop separates direct costs, on-costs and overheads. Its levels
+describe budget comparators for the two roles. For a dated case, confirm the
+applicable appointment and approved cost inclusions. The programme and
+recruitment files stay with their original issuers and the held-source
+evidence.
+[Source register](workforce-research-appointments-sources.json) ·
 [Appointment scopes](workforce-research-appointments-fine-scopes.json)
 
 ### Public hospital, ambulance and research appointments — 2 December 2026

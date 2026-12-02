@@ -165,9 +165,9 @@ use their existing validation. The output is deterministic and requires a
 new file. Keep the resulting receipt with the private extraction evidence.
 
 The current inventory covers 576 screening decisions. It records narrow
-references for 439, including 55 of 96 research cells. The 137 decisions
+references for 447, including 63 of 96 research cells. The 129 decisions
 without a narrow reference include 96 employee-costing exclusions for
-genuine service contracts and 41 research routes with outstanding evidence.
+genuine service contracts and 33 research routes with outstanding evidence.
 All 576 default prices remain excluded.
 
 ## Queensland nursing vehicle costs
