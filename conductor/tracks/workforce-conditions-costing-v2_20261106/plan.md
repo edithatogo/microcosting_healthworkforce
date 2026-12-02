@@ -921,6 +921,14 @@ health-worker case retains the continuous-employment and performance
 requirements. Verify actual eligibility and the operative pay change
 before selecting the next price.
 
+An installed successor candidate now carries all 11 reviewed on-call
+terms and four next pay points. It retains the existing wage, ordinary
+hours, leave-loading, superannuation and overtime records and the
+workbook and source coverage payloads. The archived metadata keeps cash
+units, fractional bases, pay-period markers and progression thresholds.
+The senior salary provision has its own source link. Sixteen affected
+tests passed. [Candidate contract](../../../docs/condition_release_history.md#published-wage-candidates)
+
 ### WCHN ASO5 annual award comparison — 2 December 2026
 
 The installed unit-quote calculator compared two published annual rates at

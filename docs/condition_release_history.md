@@ -215,6 +215,19 @@ public holidays, ordinary-hour thresholds or interactions with recall,
 breaks, allowances and other penalties.
 [Tiered roster pricing](condition_snapshot_cli.md#roster-overtime)
 
+The optional `on_call` section keeps the printed amount or fraction,
+its payable unit or salary base, and the clause for each context. The
+published first-full-pay-period trigger is recorded for the fixed amounts.
+The senior doctor provision retains its own held source and all-purpose
+salary basis separately from the resident wage row.
+
+The optional `progression` section keeps the next named pay point, its
+printed currency columns and the stated hours or continuous-service
+threshold. Review the employee's credited experience or service and
+performance, then supply the actual payroll change date before choosing
+the next quote.
+[National allowance and progression qualification](../conductor/reviews/workforce-package-qualification-20261202.md#national-award-on-call-quote-qualification)
+
 Resolve the actual legal employer, classification and pay calendar before
 reviewing a quote or condition for admission. Keep the candidate and the
 reviewed release as separate artifacts.
