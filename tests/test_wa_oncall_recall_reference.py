@@ -187,6 +187,48 @@ def test_three_call_previous_start_replay_preserves_actual_work(
         repeat_reference.replay_rolling(*scenario)
 
 
+def test_actual_senior_extension_splits_at_six_am(
+    scenario: tuple[Path, Path],
+) -> None:
+    """An authorised 24-minute extension pays the two actual-time rates."""
+    result = repeat_reference.replay_senior_extension(*scenario)
+    hours = [
+        Fraction(row.exact_hours_numerator, row.exact_hours_denominator)
+        for row in result.rows
+    ]
+    assert_that(hours == [Fraction(1, 5), Fraction(1, 5)])
+    assert_that(
+        [row.components["recall"] for row in result.rows]
+        == [Decimal(66), Decimal("49.50")],
+    )
+    assert_that(
+        Fraction(result.exact_total_numerator, result.exact_total_denominator)
+        == Fraction(231, 2),
+    )
+    digest = sha256(scenario[1].read_bytes()).hexdigest()
+    assert_that(all(row.source_sha256 == digest for row in result.rows))
+    scenario[1].write_bytes(b"different agreement")
+    with pytest.raises(ValueError, match="Source bytes"):
+        repeat_reference.replay_senior_extension(*scenario)
+
+
+def test_actual_senior_extension_requires_day_rate_coverage(
+    scenario: tuple[Path, Path],
+) -> None:
+    """A daytime quote from an earlier period cannot cover this activity."""
+    path, agreement = scenario
+    data = json.loads(path.read_bytes())
+    day = next(
+        quote
+        for quote in data["release"]["quotes"]
+        if quote["quote_id"] == "wa-consultant-recall-day"
+    )
+    day["starts_on"], day["ends_on"] = "2026-11-29", "2026-11-30"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="Rate interval must be nonempty"):
+        repeat_reference.replay_senior_extension(path, agreement)
+
+
 def test_selected_allocations_replay_in_dapane(scenario: tuple[Path, Path]) -> None:
     """The selected synthetic prices also reach the shared exact consumer."""
     pytest.importorskip("dapane", reason="Dapane is an optional installed consumer")

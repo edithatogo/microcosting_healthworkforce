@@ -117,3 +117,30 @@ an individual entitlement or resolve chains of three or more recalls, boundary
 cases, travel, normal-duty interaction, on-call payment during a guarantee,
 other allowances or payroll rounding. The source and appointment must be
 reviewed for any real case.
+
+## WA senior-practitioner actual-time extension
+
+The agreement describes a separate case where a senior practitioner is
+authorised to continue emergent or unanticipated work beyond the rostered
+shift and professional commitment. Clause 33(2)(e) pays actual time for this
+case. The ordinary workplace recall described above has its own minimum.
+[WA medical practitioners agreement, printed pages 40 to 42](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf#page=42)
+
+The fictional Consultant Year 1 finishes a rostered shift at 05:48 and
+continues until 06:12 on 30 November 2026, Perth time. The scenario assumes
+the agreement's authorisation and eligibility criteria are met. The two
+12-minute periods use AUD 330 per hour before 06:00 and AUD 247.50 from
+06:00. The timed costing ledger retains both intervals and their source
+citations. The exact total is AUD 115.50 for 24 minutes.
+
+```sh
+.venv/bin/python -m scripts.replay_wa_repeat_recall \
+  --senior-extension \
+  --agreement /private/path/to/medical-agreement.pdf \
+  --output /private/path/to/new-receipt.json
+```
+
+The example checks the held PDF's fingerprint and supplies the reviewed
+time intervals and rates explicitly. The costing engine applies each rate
+to elapsed time. A real payroll calculation needs evidence of appointment,
+authorisation, the actual interval and any other applicable components.
