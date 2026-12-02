@@ -31,9 +31,9 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 292
-_SOURCE_RECORD_COUNT = 195
-_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 519, 480, _SOURCE_RECORD_COUNT, 186)
+_FINE_SCOPE_COUNT = 304
+_SOURCE_RECORD_COUNT = 200
+_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 533, 480, _SOURCE_RECORD_COUNT, 191)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -354,6 +354,59 @@ def test_nsw_historical_awards_keep_pay_points_and_operative_dates_separate() ->
     for record in (newer, sources[specialist[0]]):
         assert_that(record.effective_from == date(2022, 7, 1))
         assert_that(record.holding == "held" and record.applicability == "unresolved")
+
+
+def test_queensland_workbook_reference_scopes_keep_streams_and_editions() -> None:
+    """Separate distinct rates and pay points before appointment review."""
+    portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
+    expected = {
+        "administrative_managerial": {("Administrative Stream L3", "4")},
+        "technical_assistant": {
+            ("Technical Stream L1", "1"),
+            ("Technical Stream L3", "4"),
+            ("Professional Stream L1", "1"),
+            ("Professional Stream L2", "6"),
+            ("HP2", "1"),
+            ("HP3", "8"),
+        },
+        "health_science_pathology": {
+            ("Professional Stream Level 2", "1"),
+            ("Professional Stream Level 6", "4"),
+            ("HP2", "1"),
+            ("HP3", "8"),
+        },
+        "medical": {("L18", "C2-1"), ("L27", "MO2-3"), ("L29", "MO4-1")},
+    }
+    for family, pay_points in expected.items():
+        historical = [
+            scope
+            for scope in portfolio.targets_for(GapTarget("QLD", family, "public"))
+            if scope.scope_id.startswith("qld-2022-")
+        ]
+        assert_that(
+            {(scope.classification, scope.pay_point) for scope in historical}
+            == pay_points,
+        )
+        assert_that(
+            all(
+                scope.employer is None and scope.effective_from is None
+                for scope in historical
+            ),
+        )
+    sources = {record.source_id: record for record in portfolio.sources.records}
+    for family in ("general-employees", "medical-officers"):
+        earlier = sources[f"qld-{family}-award-20220901"]
+        later = sources[f"qld-{family}-award-20230301"]
+        assert_that(earlier.effective_from == date(2022, 9, 1))
+        assert_that(later.effective_from == date(2023, 3, 1))
+        assert_that(later.supersedes == (earlier.source_id,))
+        assert_that(earlier.applicability == later.applicability == "unresolved")
+    amendment = sources["qld-health-hpdo-agreement-4-amended-20230801"]
+    reprint = sources["qld-health-hpdo-agreement-4-2022"]
+    assert_that(reprint.effective_from == date(2024, 9, 23))
+    assert_that(reprint.supersedes == (amendment.source_id,))
+    assert_that(amendment.effective_from == date(2023, 5, 26))
+    assert_that(reprint.sha256 != amendment.sha256 and reprint.uri != amendment.uri)
 
 
 def test_sa_casual_consultant_keeps_salary_schemes_separate() -> None:

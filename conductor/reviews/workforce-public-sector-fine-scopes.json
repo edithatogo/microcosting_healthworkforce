@@ -329,6 +329,7 @@
       "classification": "L18",
       "instrument_family": "Medical Officers (Queensland Health) Award – State 2015",
       "source_ids": [
+        "qld-medical-officers-award-20220901",
         "qld-medical-officers-award-20230301"
       ],
       "pay_point": "MO1-1"
@@ -509,6 +510,169 @@
         "wa-health-anf-agreement-2024"
       ],
       "pay_point": "1"
+    },
+    {
+      "scope_id": "qld-2022-eb11-administrative-l3-4",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Administrative employee",
+      "classification": "Administrative Stream L3",
+      "pay_point": "4",
+      "instrument_family": "Queensland Public Health Sector Certified Agreement (No. 11) 2022",
+      "source_ids": [
+        "qld-health-eb11-administrative-2022"
+      ]
+    },
+    {
+      "scope_id": "qld-2022-eb11-professional-l1-1",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Professional stream employee",
+      "classification": "Professional Stream L1",
+      "pay_point": "1",
+      "instrument_family": "Queensland Public Health Sector Certified Agreement (No. 11) 2022",
+      "source_ids": [
+        "qld-health-eb11-administrative-2022"
+      ]
+    },
+    {
+      "scope_id": "qld-2022-eb11-professional-l2-6",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Professional stream employee",
+      "classification": "Professional Stream L2",
+      "pay_point": "6",
+      "instrument_family": "Queensland Public Health Sector Certified Agreement (No. 11) 2022",
+      "source_ids": [
+        "qld-health-eb11-administrative-2022"
+      ]
+    },
+    {
+      "scope_id": "qld-2022-eb11-technical-l1-1",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Technical stream employee",
+      "classification": "Technical Stream L1",
+      "pay_point": "1",
+      "instrument_family": "Queensland Public Health Sector Certified Agreement (No. 11) 2022",
+      "source_ids": [
+        "qld-health-eb11-administrative-2022"
+      ]
+    },
+    {
+      "scope_id": "qld-2022-eb11-technical-l3-4",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Technical stream employee",
+      "classification": "Technical Stream L3",
+      "pay_point": "4",
+      "instrument_family": "Queensland Public Health Sector Certified Agreement (No. 11) 2022",
+      "source_ids": [
+        "qld-health-eb11-administrative-2022"
+      ]
+    },
+    {
+      "scope_id": "qld-2022-general-professional-l2-1",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Professional stream employee",
+      "classification": "Professional Stream Level 2",
+      "pay_point": "1",
+      "instrument_family": "Hospital and Health Service General Employees (Queensland Health) Award – State 2015",
+      "source_ids": [
+        "qld-general-employees-award-20220901",
+        "qld-general-employees-award-20230301"
+      ]
+    },
+    {
+      "scope_id": "qld-2022-general-professional-l6-4",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Professional stream employee",
+      "classification": "Professional Stream Level 6",
+      "pay_point": "4",
+      "instrument_family": "Hospital and Health Service General Employees (Queensland Health) Award – State 2015",
+      "source_ids": [
+        "qld-general-employees-award-20220901",
+        "qld-general-employees-award-20230301"
+      ]
+    },
+    {
+      "scope_id": "qld-2022-hpdo-hp2-1",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Medical laboratory scientist or technician",
+      "classification": "HP2",
+      "pay_point": "1",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Certified Agreement (No. 4) 2022",
+      "source_ids": [
+        "qld-health-hpdo-agreement-4-amended-20230801",
+        "qld-hpdo-award-reprint-20220901"
+      ]
+    },
+    {
+      "scope_id": "qld-2022-hpdo-hp3-8",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Medical laboratory scientist or technician",
+      "classification": "HP3",
+      "pay_point": "8",
+      "instrument_family": "Health Practitioners and Dental Officers (Queensland Health) Certified Agreement (No. 4) 2022",
+      "source_ids": [
+        "qld-health-hpdo-agreement-4-amended-20230801",
+        "qld-hpdo-award-reprint-20220901"
+      ]
+    },
+    {
+      "scope_id": "qld-2022-medical-l18-c2-1",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Medical Officer",
+      "classification": "L18",
+      "pay_point": "C2-1",
+      "instrument_family": "Medical Officers (Queensland Health) Award – State 2015",
+      "source_ids": [
+        "qld-medical-officers-award-20220901",
+        "qld-medical-officers-award-20230301"
+      ]
+    },
+    {
+      "scope_id": "qld-2022-medical-l27-mo2-3",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Medical Officer",
+      "classification": "L27",
+      "pay_point": "MO2-3",
+      "instrument_family": "Medical Officers (Queensland Health) Award – State 2015",
+      "source_ids": [
+        "qld-medical-officers-award-20220901",
+        "qld-medical-officers-award-20230301"
+      ]
+    },
+    {
+      "scope_id": "qld-2022-medical-l29-mo4-1",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Employer covered by the Queensland public health system instrument",
+      "occupation": "Medical Officer",
+      "classification": "L29",
+      "pay_point": "MO4-1",
+      "instrument_family": "Medical Officers (Queensland Health) Award – State 2015",
+      "source_ids": [
+        "qld-medical-officers-award-20220901",
+        "qld-medical-officers-award-20230301"
+      ]
     }
   ],
   "links": [
@@ -861,6 +1025,118 @@
       "broad": {
         "jurisdiction": "WA",
         "profession_family": "nursing_midwifery",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-2022-eb11-administrative-l3-4",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "administrative_managerial",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-2022-eb11-professional-l1-1",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-2022-eb11-professional-l2-6",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-2022-eb11-technical-l1-1",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-2022-eb11-technical-l3-4",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-2022-general-professional-l2-1",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-2022-general-professional-l6-4",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-2022-hpdo-hp2-1",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-2022-hpdo-hp2-1",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-2022-hpdo-hp3-8",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-2022-hpdo-hp3-8",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-2022-medical-l18-c2-1",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-2022-medical-l27-mo2-3",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-2022-medical-l29-mo4-1",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
         "sector": "public"
       }
     }

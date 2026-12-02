@@ -338,7 +338,7 @@
       "source_id": "qld-health-eb11-administrative-2022",
       "title": "Queensland Public Health Sector Certified Agreement (No. 11) 2022",
       "uri": "https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb41.pdf",
-      "edition": "Certified 26 May 2023 with Schedule 1 amendment on 1 August 2023. Administrative stream, PDF page 53.",
+      "edition": "Certified 26 May 2023 with Schedule 1 amendment on 1 August 2023. Administrative, professional and technical streams on PDF pp. 53–55.",
       "jurisdiction": "QLD",
       "kind": "certified agreement",
       "holding": "held",
@@ -347,21 +347,27 @@
       "sha256": "e19751bdfcf5d5626cbb6f1d98f6a47bb49f1e81beb3916755664cd21b028651",
       "retrieved_at": "2026-12-02T14:17:39Z",
       "reason": "The schedule gives retrospective 2022 wage references. Ascertain the historic employer, stream, pay point and instrument before using them for an actual worker.",
-      "effective_from": "2023-05-26"
+      "effective_from": "2023-05-26",
+      "nominal_expiry": "2025-08-31"
     },
     {
       "source_id": "qld-health-hpdo-agreement-4-2022",
       "title": "Health Practitioners and Dental Officers (Queensland Health) Certified Agreement (No. 4) 2022",
-      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb43.pdf",
-      "edition": "2022 certified agreement with 2023 amendment material. Schedule 1 pay tables, PDF pages 54 and 56, and Schedule 2 coverage, PDF page 60.",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2024-11/2023_cb43_reprint_230924.pdf",
+      "edition": "Reprint operative 23 September 2024 under the 2024 Casual Loading General Ruling, B/2024/44. Registrar certification dated 19 November 2024. Original agreement operative 26 May 2023. Schedule 1 tables on PDF pp. 54–56 and coverage on p. 60.",
       "jurisdiction": "QLD",
-      "kind": "certified agreement and amendment",
+      "kind": "certified agreement reprint",
       "holding": "held",
       "authority": "primary",
       "applicability": "unresolved",
       "sha256": "54e1191ba2b27d04493919eb5481a6d8f56540b4b259867613414fd49eaca482",
       "retrieved_at": "2026-11-30T02:37:39Z",
-      "reason": "Compare the applicable agreement edition, role, general registration and classification. Professional development and Dental Officer transitions require separate eligibility."
+      "reason": "Compare the applicable agreement edition, role, general registration and classification. Professional development and Dental Officer transitions require separate eligibility.",
+      "effective_from": "2024-09-23",
+      "nominal_expiry": "2025-10-16",
+      "supersedes": [
+        "qld-health-hpdo-agreement-4-amended-20230801"
+      ]
     },
     {
       "source_id": "qld-medical-officers-award-20230301",
@@ -376,7 +382,10 @@
       "sha256": "715ba5bdea86e7038071bb924d3a732c42b55044cb06ba71c913331e9ec07ace",
       "retrieved_at": "2026-12-02T14:17:39Z",
       "reason": "The award gives rounded fortnightly minimums and annual reference amounts. Confirm the appointment stream, actual agreement, classification, wage date and any applicable allowances.",
-      "effective_from": "2023-03-01"
+      "effective_from": "2023-03-01",
+      "supersedes": [
+        "qld-medical-officers-award-20220901"
+      ]
     },
     {
       "source_id": "qld-nurses-midwives-award-20260901",
@@ -580,6 +589,85 @@
       "sha256": "a2ca8e3d80cde7c3c41e45686ad41cb0588eb8aafdf1d61b83d05d6e5dcc3639",
       "retrieved_at": "2026-11-30T16:11:19Z",
       "reason": "Confirm the named employer, membership or eligibility, actual classification, effective period and applicable exclusions."
+    },
+    {
+      "source_id": "qld-general-employees-award-20220901",
+      "title": "Hospital and Health Service General Employees (Queensland Health) Award – State 2015",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2022-09/hospital_health_010922.pdf",
+      "edition": "Reprint operative 1 September 2022 under B/2022/52, B/2022/53 and B/2022/54. Professional stream on PDF pp. 18–19. Ordinary-hours exception in Schedule 8, PDF p. 76.",
+      "jurisdiction": "QLD",
+      "kind": "award reprint",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "736701e22426547ce901ce1e341c67d27b17d17c394ed475d98a4e04615d24e8",
+      "retrieved_at": "2026-12-02T20:27:26Z",
+      "effective_from": "2022-09-01",
+      "reason": "Confirm employer, appointment, classification and applicable date before using any table for an actual worker."
+    },
+    {
+      "source_id": "qld-general-employees-award-20230301",
+      "title": "Hospital and Health Service General Employees (Queensland Health) Award – State 2015",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2023-03/hospital_health_010323.pdf",
+      "edition": "Reprint operative 1 March 2023 under MA/2023/7. Professional stream on PDF pp. 18–19.",
+      "jurisdiction": "QLD",
+      "kind": "award reprint",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "3555633cf424a5b6a2e7081cb323e7722c4924d1d5de8931cf1bd05e01a6f966",
+      "retrieved_at": "2026-12-02T20:27:26Z",
+      "effective_from": "2023-03-01",
+      "reason": "Confirm employer, appointment, classification and applicable date before using any table for an actual worker.",
+      "supersedes": [
+        "qld-general-employees-award-20220901"
+      ]
+    },
+    {
+      "source_id": "qld-medical-officers-award-20220901",
+      "title": "Medical Officers (Queensland Health) Award – State 2015",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2022-09/medical_officers_010922.pdf",
+      "edition": "Reprint operative 1 September 2022 under B/2022/52, B/2022/53 and B/2022/54. Clause 13.6, senior medical officers on PDF p. 20.",
+      "jurisdiction": "QLD",
+      "kind": "award reprint",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "01c43d5264cce81d3e5e898a1c93025cb805748539a3bf8c8415b3e5140cf68e",
+      "retrieved_at": "2026-12-02T20:27:26Z",
+      "effective_from": "2022-09-01",
+      "reason": "Confirm employer, appointment, classification and applicable date before using any table for an actual worker."
+    },
+    {
+      "source_id": "qld-health-hpdo-agreement-4-amended-20230801",
+      "title": "Health Practitioners and Dental Officers (Queensland Health) Certified Agreement (No. 4) 2022",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb43.pdf",
+      "edition": "Certified 26 May 2023. Schedule 1 amendment approved 1 August 2023. HP2 and HP3 tables on PDF p. 55 and discipline coverage in Schedule 3, PDF p. 61.",
+      "jurisdiction": "QLD",
+      "kind": "certified agreement and amendment",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "33cbcde611bdced6eae000cb21417a11960964259eb76bd3e19c9f0265f06b3a",
+      "retrieved_at": "2026-12-02T20:27:26Z",
+      "effective_from": "2023-05-26",
+      "reason": "Confirm employer, appointment, classification and applicable date before using any table for an actual worker.",
+      "nominal_expiry": "2025-10-16"
+    },
+    {
+      "source_id": "qld-hpdo-award-reprint-20220901",
+      "title": "Health Practitioners and Dental Officers (Queensland Health) Award – State 2015",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2022-09/health_practitioners_010922.pdf",
+      "edition": "Reprint operative 1 September 2022. Clause 15.1 on PDF p. 23 and discipline coverage in Schedule 2, PDF p. 42.",
+      "jurisdiction": "QLD",
+      "kind": "award reprint",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "9f3297aba197f31e6143bcfce32ed56e66f6785bceb3dd850e34af28b0012b62",
+      "retrieved_at": "2026-12-02T20:27:49Z",
+      "effective_from": "2022-09-01",
+      "reason": "Confirm employer, appointment, classification and applicable date before using any table for an actual worker."
     }
   ]
 }

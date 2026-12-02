@@ -77,3 +77,47 @@ pathologist's appointment, or the applicable pay agreement. Preserve the
 original value and grade label as a conflicting historical candidate. A private
 structured record retains the source hash, page, source dates and workbook
 coordinates; redistribution rights remain unassessed.
+
+## Installed 2022-column replay
+
+The 1 September 2022 [General Employees reprint](https://www.qirc.qld.gov.au/sites/default/files/2022-09/hospital_health_010922.pdf)
+and [Medical Officers reprint](https://www.qirc.qld.gov.au/sites/default/files/2022-09/medical_officers_010922.pdf)
+confirm the six selected amounts in the later reprints, in both printed
+units. The Medical Officers table has two L18 pay points, C2-1 and MO1-1,
+at AUD 189,406 annually. L27 MO2-3 is AUD 239,027. The workbook's upper
+value is AUD 262,090, the L29 MO4-1 rate and AUD 23,063 above L27.
+
+The Health Practitioners agreement's 1 August 2023 Schedule 1 amendment and
+the [23 September 2024 reprint](https://www.qirc.qld.gov.au/sites/default/files/2024-11/2023_cb43_reprint_230924.pdf)
+carry the same selected HP2.1 and HP3.8 values in the 17 October 2022
+column. Their certificates, fingerprints and page locations are recorded
+separately. The 2024 reprint was certified by the Registrar on
+19 November 2024 and identifies the original agreement's operative date as
+26 May 2023. The annual amounts for these HP classifications are AUD 69,387
+and AUD 111,858. The General Employees professional amounts used in the
+workbook are AUD 69,031 and AUD 139,576.
+
+One installed Python 3.15.2 replay checked 14 scoped references against the
+held documents. The unit-quote interface priced one fortnight and one
+annual reference independently. The two award reprints label their annual
+values as references based on 26.089 times the rounded fortnightly rates.
+The replay selected 2 September 2022 and 2 March 2023 for the respective
+reprints and 2 August 2023 for the amended agreements. The agreement
+comparisons used the stated 2022 wage columns.
+The replay reproduced all ten annual endpoint literals in workbook rows
+22–26, including both EB11 laboratory streams. It retained the published
+differences at the practitioner and medical classification boundaries.
+
+The same replay priced a two-hour fictional professional L2/1 activity
+through the static and dated interfaces. With the annual reference held
+at AUD 69,031 and 52 assumed weeks, the two results were **AUD 138,062/1,885**
+using the workbook's 36.25-hour week and **AUD 69,031/988** using 38 hours.
+The ratio is 152/145, approximately 4.83% higher with the shorter week.
+The 2022 General Employees award's clause 15.1 and Schedule 8 distinguish
+the usual 38-hour week from the 36.25-hour pathology continuity provision.
+Actual appointment, duties, employer, pay period and continuity evidence
+are needed to select the applicable instrument or hours.
+
+The [source register](workforce-public-sector-sources.json) and
+[scope inventory](workforce-public-sector-fine-scopes.json) retain the
+edition links, conditional classifications and unresolved worker scope.

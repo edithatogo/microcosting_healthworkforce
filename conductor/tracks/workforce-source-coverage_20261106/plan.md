@@ -799,8 +799,11 @@ its own evidence before admission into an accepted costing release.
     references and a dated installed replay bind the administration and
     specialist columns. The original workbook source and appointments remain
     open. [NSW replay](../../reviews/nsw-2022-workbook-source-reconciliation-20261106.md#installed-administration-and-specialist-replay)
-  - [ ] Resolve QLD HP versus general-employees attribution, pay streams and
-    medical grades; do not extend category-specific allowances to generic roles.
+  - [~] Resolve QLD HP versus general-employees attribution, pay streams and
+    medical grades. The 2022 reprints and exact pricing replay qualify the
+    candidate table values for all five Queensland rows. The appointment,
+    stream, grade and ordinary-hours evidence remains open.
+    [Queensland replay](../../reviews/qld-eb11-workbook-reconciliation-20261106.md#installed-2022-column-replay)
   - [~] Resolve WA salaried-officer editions/grades, PACTS/HSU and medical
     agreements, arrangements and supplementary rules.
 - [ ] Task: Qualify each source chain and exact applicable scope.
