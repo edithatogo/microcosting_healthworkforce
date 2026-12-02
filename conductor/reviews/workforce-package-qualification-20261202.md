@@ -430,6 +430,35 @@ It binds the archive, wheel, candidate, static dispositions and legacy
 evidence. The retained source comparisons and appointment records keep
 their existing visibility and applicability decisions.
 
+## Source gap follow-up
+
+The installed Python 3.15.2 report reads the reviewed metadata in the
+extracted source archive and adds responsibilities and next actions.
+It covers all 576 screening decisions, 153 declared fine scopes and
+152 source editions. It retains 25 unique workbook source-row references
+and all 69 original source-map entries with their labels and statuses.
+All 576 default prices remain excluded. The 144 held fingerprints are
+counts of distinct bytes. A retained edition can support multiple scopes.
+[Run the follow-up report](../../docs/source_candidate_links.md#review-the-remaining-source-gaps)
+
+The installed check reconciled every jurisdiction, profession and sector
+total and verified the related source chains and physical-byte groups.
+It recovered both Victorian scopes and their missing appointment
+dimensions under historical priority. Synthetic tests preserve
+restricted access, failed acquisition, conflicting applicability and
+a reasoned exclusion. The earlier coverage output matched byte for
+byte. Twenty-two focused source and candidate checks passed.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Source distribution | `ff399feb64422da749232b63de71082edb5b0f7e00bc298f42afdb4b8378a005` |
+| Installed wheel | `099fe9ccffa397317423e23188bd2ca02b67589902c279e9c556abe2ed0d38bf` |
+| Follow-up report | `abda18ebc89511918cef4ca839b42758049e50ef02276cb8ad1413bc2029e293` |
+| Installed qualification | `d2111b9cd1203db784d0b4e88a0380ed1f4fed12d4cc8aefcec8bae7c1a9385b` |
+
+The report carries the existing source decisions forward. Its next actions
+identify the evidence still needed for an individual source or appointment.
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

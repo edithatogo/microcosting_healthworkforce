@@ -1,23 +1,32 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Reconcile reviewed source batches without inferring worker coverage."""
 
+import json
+import sys
 from datetime import date
 from pathlib import Path
 
 import pytest
+from pydantic import JsonValue, TypeAdapter
 
-from microcosting_healthworkforce.source_coverage_handoff import load_coverage_handoff
+from microcosting_healthworkforce.source_coverage_handoff import (
+    SourceCoverageHandoff,
+    load_coverage_handoff,
+    main,
+)
 from microcosting_healthworkforce.source_fine_scopes import (
     FineScope,
     FineScopeInventory,
     FineScopeLink,
     review_fine_scope_batches,
 )
+from microcosting_healthworkforce.source_follow_up import build_source_follow_up
 from microcosting_healthworkforce.source_gaps import (
     GapTarget,
     ScopeDecision,
 )
 from microcosting_healthworkforce.source_registry import SourceRegistry
+from microcosting_healthworkforce.source_scope_report import summarize_scope_review
 from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
@@ -185,3 +194,126 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
         "classification"
         in portfolio.review.missing_dimensions["victorian-study-bioinformatics"],
     )
+
+
+def test_source_follow_up_preserves_scope_and_historical_identity(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The installed report connects original source records to review actions."""
+    root = Path(__file__).resolve().parents[1]
+    output = tmp_path / "follow-up.json"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "source_coverage_handoff",
+            "--root",
+            str(root),
+            "--follow-up",
+            "--output",
+            str(output),
+        ],
+    )
+    main()
+    document = TypeAdapter(dict[str, JsonValue]).validate_json(output.read_bytes())
+    rows = TypeAdapter(list[dict[str, JsonValue]])
+    broad = rows.validate_python(document["broad_scopes"])
+    fine = rows.validate_python(document["fine_scopes"])
+    sources = rows.validate_python(document["source_editions"])
+    historical = rows.validate_python(document["historical_instruments"])
+    workbook = rows.validate_python(document["workbook_references"])
+    assert_that(
+        (len(broad), len(fine), len(sources), len(historical), len(workbook))
+        == (576, 153, 152, 69, 25),
+    )
+    assert_that(
+        len({str(item["source_id"]) for item in sources}) == len(sources),
+    )
+    contracted = [item for item in broad if item["sector"] == "contracted_service"]
+    contracted_cells = 96
+    assert_that(len(contracted) == contracted_cells)
+    assert_that(
+        all(
+            item["owner_role"] == "service_cost_reviewer"
+            and item["default_costing"] == "excluded"
+            for item in contracted
+        ),
+    )
+    bioinformatics = next(
+        row for row in fine if row["scope_id"] == "victorian-study-bioinformatics"
+    )
+    assert_that(bioinformatics["priority"] == "historical")
+    assert_that(bioinformatics["owner_role"] == "study_evidence_custodian")
+    dependencies = TypeAdapter(list[str]).validate_python(bioinformatics["depends_on"])
+    assert_that("mcri-athena-swan-2023" in dependencies)
+    missing = TypeAdapter(list[str]).validate_python(
+        bioinformatics["missing_dimensions"],
+    )
+    assert_that("classification" in missing and "effective_from" in missing)
+    excluded = [row for row in sources if row["holding"] == "referenced_only"]
+    assert_that(all(row["next_action"] for row in excluded))
+    verified = [row for row in sources if row["applicability"] == "verified"]
+    directly_verified = 3
+    assert_that(len(verified) == directly_verified)
+    assert_that(all(row["next_action"] is None for row in verified))
+    assert_that(any(row["cell"] == "Labour - Prices!D18" for row in workbook))
+
+
+def test_source_follow_up_retains_access_failure_and_conflict() -> None:
+    """Keep source access, unresolved conflicts and exclusions separate."""
+    root = Path(__file__).resolve().parents[1]
+    target = GapTarget("QLD", "nursing", "public")
+    decisions = {
+        target: ScopeDecision("route", "source", "reason", None, "scope needed"),
+    }
+    registry = SourceRegistry(
+        records=(
+            source(
+                source_id="restricted",
+                holding="restricted",
+                sha256=None,
+                retrieved_at=None,
+                applicability="unresolved",
+            ),
+            source(
+                source_id="failed",
+                holding="unavailable",
+                sha256=None,
+                retrieved_at=None,
+                applicability="unresolved",
+            ),
+            source(source_id="conflicting", applicability="conflicting"),
+            source(
+                source_id="excluded",
+                applicability="not_applicable",
+                reason="Different employer",
+            ),
+        ),
+    )
+    portfolio = review_fine_scope_batches(
+        decisions,
+        {"example": (FineScopeInventory(targets=(), links=()), registry)},
+    )
+    handoff = SourceCoverageHandoff(
+        {},
+        decisions,
+        summarize_scope_review(decisions),
+        portfolio,
+    )
+    result = build_source_follow_up(handoff, root)
+    rows = TypeAdapter(list[dict[str, JsonValue]]).validate_json(
+        json.dumps(result["source_editions"]),
+    )
+    by_id = {str(row["source_id"]): row for row in rows}
+    assert_that(by_id["restricted"]["owner_role"] == "evidence_custodian")
+    assert_that(by_id["failed"]["holding"] == "unavailable")
+    assert_that(by_id["conflicting"]["applicability"] == "conflicting")
+    assert_that(
+        all(
+            by_id[name]["next_action"]
+            for name in ("restricted", "failed", "conflicting")
+        ),
+    )
+    assert_that(by_id["excluded"]["reason"] == "Different employer")
+    assert_that(by_id["excluded"]["next_action"] is None)

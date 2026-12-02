@@ -185,6 +185,46 @@ coverage totals and default-price exclusions. The maintained scope review
 records the source details and pending cases.
 [Current coverage review](../conductor/reviews/workforce-costing-scope-20261130.md)
 
+## Review the remaining source gaps
+
+Use the same handoff command with `--follow-up` to record next actions
+from the screened decisions, fine scopes, source editions and original
+historical map. Run it from the installed package against a reviewed
+checkout or the extracted source archive.
+
+```sh
+python -m microcosting_healthworkforce.source_coverage_handoff \
+  --root "/path/to/extracted-source" --follow-up \
+  --output "/private/path/workforce-source-follow-up.json"
+jq -r '.fine_scopes[] | select(.priority == "historical")
+  | [.scope_id, .owner_role, .next_action] | @tsv' \
+  "/private/path/workforce-source-follow-up.json"
+```
+
+The report adds responsible roles and next actions for review. Existing
+custodians retain their assignments. Historical workbook and instrument
+references carry historical priority. A fine scope linked directly to a
+study supplement also carries that priority. Other public-sector cases
+precede later-sector cases. The priority of a linked source edition
+follows the earliest priority among its related scopes.
+
+The broad matrix retains the reviewed routes, default-price exclusions
+and required evidence. Fine scopes retain missing dimensions and the
+related source chain, including predecessor IDs. Source-edition rows
+keep holding, authority, applicability, dates and reasons. Verified and
+reasoned non-applicable source decisions have no remaining source action
+at their recorded scope. A separate appointment can still need review.
+The held fingerprints group identical bytes across source identities.
+
+The historical entries retain the exact map labels and available
+identifier corrections. Workbook source-row references retain their cell
+addresses, including the blank NSW administration citation. For the
+Victorian laboratory technician, recover the original employer, grade
+and dated appointment. For the Victorian bioinformatics row, recover
+the dated MCRI salary schedule and the original classification. The
+related advertisements and employer context remain references for
+those investigations. [Source qualification](../conductor/reviews/workforce-package-qualification-20261202.md#source-gap-follow-up)
+
 ## Queensland nursing vehicle costs
 
 For excess private-vehicle travel, use EB12 clause 22 to establish the
