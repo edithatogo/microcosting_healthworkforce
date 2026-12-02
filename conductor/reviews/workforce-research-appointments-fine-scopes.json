@@ -300,6 +300,154 @@
         "sa-flinders-enterprise-agreement-ae520816",
         "sa-flinders-professional-academic-salary-april-2026"
       ]
+    },
+    {
+      "scope_id": "nsw-notre-dame-sydney-indigenous-health-b",
+      "jurisdiction": "NSW",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "University of Notre Dame Australia",
+      "occupation": "Lecturer in Indigenous Health, Sydney Broadway",
+      "classification": "Academic Level B",
+      "employment_type": "Continuing",
+      "work_pattern": "0.5 FTE",
+      "source_ids": [
+        "nsw-notre-dame-indigenous-health-oS18Afwl"
+      ]
+    },
+    {
+      "scope_id": "nsw-utas-sydney-casual-paramedicine-tutor",
+      "jurisdiction": "NSW",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "University of Tasmania",
+      "occupation": "Casual Academic Tutor in Paramedicine, Sydney",
+      "classification": null,
+      "employment_type": "Casual",
+      "work_pattern": null,
+      "source_ids": [
+        "utas-paramedicine-casual-academic-504691"
+      ]
+    },
+    {
+      "scope_id": "tas-utas-hobart-casual-paramedicine-tutor",
+      "jurisdiction": "TAS",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "University of Tasmania",
+      "occupation": "Casual Academic Tutor in Paramedicine, Hobart",
+      "classification": null,
+      "employment_type": "Casual",
+      "work_pattern": null,
+      "source_ids": [
+        "utas-paramedicine-casual-academic-504691"
+      ]
+    },
+    {
+      "scope_id": "nsw-swslhd-clinical-trials-nurse",
+      "jurisdiction": "NSW",
+      "industrial_system": "NSW state system, public health service",
+      "employer_class": "Public health district clinical research employment",
+      "employer": "South Western Sydney Local Health District",
+      "occupation": "Clinical trials nurse",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "nsw-swslhd-clinical-trials-nursing-route-20261202",
+        "nsw-health-nursing-research-grade-ib2014-036"
+      ]
+    },
+    {
+      "scope_id": "sa-flinders-riverland-indigenous-health-b",
+      "jurisdiction": "SA",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "Flinders University",
+      "occupation": "Lecturer in Aboriginal Health, Riverland",
+      "classification": "Teaching Specialist (Academic) Level B",
+      "employment_type": "Fixed term",
+      "work_pattern": "Part time",
+      "source_ids": [
+        "sa-flinders-riverland-indigenous-health-b-20261022",
+        "sa-flinders-enterprise-agreement-ae520816"
+      ]
+    },
+    {
+      "scope_id": "sa-flinders-adelaide-nursing-lecturer-b",
+      "jurisdiction": "SA",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "Flinders University",
+      "occupation": "Lecturer in Nursing, Adelaide",
+      "classification": "Academic Level B",
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "sa-flinders-nursing-recruitment-booklet-20260310",
+        "sa-flinders-enterprise-agreement-ae520816"
+      ]
+    },
+    {
+      "scope_id": "nt-flinders-darwin-indigenous-health-b",
+      "jurisdiction": "NT",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "Flinders University",
+      "occupation": "Lecturer in Aboriginal and Torres Strait Islander Health, Darwin",
+      "classification": "Teaching Specialist (Academic) Level B",
+      "employment_type": "Fixed term",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "nt-flinders-darwin-indigenous-health-b-20250704",
+        "sa-flinders-enterprise-agreement-ae520816"
+      ]
+    },
+    {
+      "scope_id": "nt-flinders-medical-program-clinical-c",
+      "jurisdiction": "NT",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "Flinders University",
+      "occupation": "Senior Lecturer, NT Medical Program Clinical",
+      "classification": "Teaching Specialist (Clinical/Practitioner) Level C",
+      "employment_type": "Fixed term",
+      "work_pattern": "Part time",
+      "source_ids": [
+        "nt-flinders-medical-program-clinical-c-20250130",
+        "sa-flinders-enterprise-agreement-ae520816"
+      ]
+    },
+    {
+      "scope_id": "nt-flinders-darwin-paramedicine-b",
+      "jurisdiction": "NT",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "Flinders University",
+      "occupation": "Lecturer in Paramedicine, Darwin",
+      "classification": "Teaching Specialist (Clinical/Practitioner) Level B",
+      "employment_type": "Fixed term",
+      "work_pattern": "0.5 FTE",
+      "source_ids": [
+        "nt-flinders-darwin-paramedicine-b-20230609",
+        "nt-flinders-darwin-paramedicine-program-20261202",
+        "sa-flinders-enterprise-agreement-ae520816"
+      ]
+    },
+    {
+      "scope_id": "nt-flinders-nhulunbuy-remote-allied-health-b",
+      "jurisdiction": "NT",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University academic appointment",
+      "employer": "Flinders University",
+      "occupation": "Lecturer in Remote Health (Allied Health), Nhulunbuy",
+      "classification": "Academic Teaching and Research (Balanced) Level B",
+      "employment_type": "Fixed term",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "nt-flinders-nhulunbuy-remote-allied-health-b-20251023",
+        "sa-flinders-enterprise-agreement-ae520816"
+      ]
     }
   ],
   "links": [
@@ -468,6 +616,86 @@
       "broad": {
         "jurisdiction": "SA",
         "profession_family": "operational_support",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nsw-notre-dame-sydney-indigenous-health-b",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nsw-utas-sydney-casual-paramedicine-tutor",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "ambulance_paramedic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "tas-utas-hobart-casual-paramedicine-tutor",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "ambulance_paramedic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nsw-swslhd-clinical-trials-nurse",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "nursing_midwifery",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "sa-flinders-riverland-indigenous-health-b",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "sa-flinders-adelaide-nursing-lecturer-b",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "nursing_midwifery",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-flinders-darwin-indigenous-health-b",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-flinders-medical-program-clinical-c",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "medical",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-flinders-darwin-paramedicine-b",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "ambulance_paramedic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-flinders-nhulunbuy-remote-allied-health-b",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "allied_health",
         "sector": "research_academic"
       }
     }
