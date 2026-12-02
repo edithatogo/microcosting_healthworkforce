@@ -222,6 +222,11 @@ agreement's 1 September 2022 schedules. Identical laboratory amounts occur in
 multiple streams; worker scope and the 2023 certification/2022 wage-date
 distinction remain explicit. Practitioner-row amounts match General Employees professional Level 2–6 reference salaries, while the HP2–HP3 label belongs to a different health-practitioner scale; worker applicability remains unresolved. The Queensland medical-officer upper workbook endpoint matches L29 in a 2023 reprint, while its grade label ends at L27; dates and individual applicability remain separate.
 
+The [installed Queensland replay](../../reviews/qld-eb11-workbook-reconciliation-20261106.md#installed-2022-column-replay)
+prices the published fortnight and annual units separately. The same nominal
+hours input gives exact agreement between static and dated pricing and
+retains the 36.25-hour and 38-hour assumptions as separate scenarios.
+
 ## Static condition snapshot — 6 November 2026
 
 Source commit `36f0c7e` adds a nominal-hours static snapshot for the versioned
