@@ -131,6 +131,60 @@
       "authority": "primary",
       "applicability": "unresolved",
       "retrieved_at": "2026-12-01T07:16:08Z"
+    },
+    {
+      "source_id": "nsw-health-admin-award-2021",
+      "title": "Health Employees' Administrative Staff (State) Award 2021",
+      "uri": "https://irc.nsw.gov.au/documents/industrial-gazette/2021/291021ig.pdf",
+      "sha256": "586178a61872bc3848e1a91d4f99f46e3d001d39ea85b58526a997de84949099",
+      "edition": "Serial C9326, NSW Industrial Gazette 390, p. 958. PDF pp. 139 and 143–144, clause 8 and Table 1.",
+      "kind": "state award",
+      "reason": "Historical NSW Health Service classification reference outside the County of Yancowinna. Confirm the actual employer, classification, employment basis and first full pay-period boundary.",
+      "jurisdiction": "NSW",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "retrieved_at": "2026-12-02T20:08:46Z",
+      "published_on": "2021-10-29",
+      "effective_from": "2021-07-01",
+      "nominal_expiry": "2022-07-01"
+    },
+    {
+      "source_id": "nsw-health-admin-award-2022",
+      "title": "Health Employees' Administrative Staff (State) Award 2022",
+      "uri": "https://irc.nsw.gov.au/documents/industrial-gazette/2022/201022ig.pdf",
+      "sha256": "5116e7c9fd2b531ab654f125b0cddb6740fa3925d0a4ff0c5456717b824c12e2",
+      "edition": "Serial C9522, NSW Industrial Gazette 392, p. 1304. PDF pp. 12 and 16–17, clause 8 and Table 1.",
+      "kind": "state award",
+      "reason": "Historical NSW Health Service classification reference outside the County of Yancowinna. Confirm the actual employer, classification, employment basis and first full pay-period boundary.",
+      "jurisdiction": "NSW",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "retrieved_at": "2026-12-02T19:59:19Z",
+      "published_on": "2022-10-20",
+      "effective_from": "2022-07-01",
+      "nominal_expiry": "2023-07-01",
+      "supersedes": [
+        "nsw-health-admin-award-2021"
+      ]
+    },
+    {
+      "source_id": "nsw-staff-specialists-award-2022",
+      "title": "Staff Specialists (State) Award 2022",
+      "uri": "https://irc.nsw.gov.au/documents/industrial-gazette/2022/160822ig.pdf",
+      "sha256": "cec8e85de932104b204460dbb3cf52182a7b5b6aacda497a1fe6fd7edeef5832",
+      "edition": "Serial C9499, NSW Industrial Gazette 392. Clause 2 and clause 32, Schedule 1 on PDF p. 39.",
+      "kind": "state award",
+      "reason": "Historical annual salary schedules. Confirm the covered appointment, Specialist or Senior classification, employment basis and first full pay period.",
+      "jurisdiction": "NSW",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "retrieved_at": "2026-12-02T19:59:19Z",
+      "published_on": "2022-08-16",
+      "effective_from": "2022-07-01",
+      "nominal_expiry": "2023-07-01"
     }
   ]
 }

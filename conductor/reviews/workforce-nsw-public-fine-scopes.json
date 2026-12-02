@@ -142,6 +142,73 @@
       "source_ids": [
         "nsw-hsu-pay-attachment-2026"
       ]
+    },
+    {
+      "scope_id": "nsw-2022-admin-level1-year1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Administration Officer",
+      "classification": "Level 1",
+      "pay_point": "1st Year",
+      "instrument_family": "Health Employees' Administrative Staff (State) Award",
+      "source_ids": [
+        "nsw-health-admin-award-2021",
+        "nsw-health-admin-award-2022"
+      ]
+    },
+    {
+      "scope_id": "nsw-2022-admin-level4-year2",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Administration Officer",
+      "classification": "Level 4",
+      "pay_point": "2nd Year",
+      "instrument_family": "Health Employees' Administrative Staff (State) Award",
+      "source_ids": [
+        "nsw-health-admin-award-2021",
+        "nsw-health-admin-award-2022"
+      ]
+    },
+    {
+      "scope_id": "nsw-2022-staff-specialist1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Staff Specialist",
+      "classification": "Staff Specialist",
+      "pay_point": "1",
+      "instrument_family": "Staff Specialists (State) Award",
+      "source_ids": [
+        "nsw-staff-specialists-award-2022"
+      ]
+    },
+    {
+      "scope_id": "nsw-2022-staff-specialist5",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Staff Specialist",
+      "classification": "Staff Specialist",
+      "pay_point": "5",
+      "instrument_family": "Staff Specialists (State) Award",
+      "source_ids": [
+        "nsw-staff-specialists-award-2022"
+      ]
+    },
+    {
+      "scope_id": "nsw-2022-senior-staff-specialist",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Staff Specialist",
+      "classification": "Senior Staff Specialist",
+      "pay_point": "Senior",
+      "instrument_family": "Staff Specialists (State) Award",
+      "source_ids": [
+        "nsw-staff-specialists-award-2022"
+      ]
     }
   ],
   "links": [
@@ -230,6 +297,46 @@
       "broad": {
         "jurisdiction": "NSW",
         "profession_family": "administrative_managerial",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-2022-admin-level1-year1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "administrative_managerial",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-2022-admin-level4-year2",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "administrative_managerial",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-2022-staff-specialist1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-2022-staff-specialist5",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-2022-senior-staff-specialist",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "medical",
         "sector": "public"
       }
     }

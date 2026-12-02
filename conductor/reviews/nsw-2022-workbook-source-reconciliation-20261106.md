@@ -89,6 +89,37 @@ records are retained privately in `nsw-2022-admin-specialist-review.json` and
 its sibling files. The original workbook is unchanged; redistribution rights and
 individual source applicability remain unassessed.
 
+### Installed administration and specialist replay
+
+The [29 October 2021 gazette](https://irc.nsw.gov.au/documents/industrial-gazette/2021/291021ig.pdf)
+contains predecessor C9326. PDF pages 143–144 confirm both amounts in the
+2021 award's new weekly column. C9522 clause 8(ii) identifies that edition as
+its predecessor. C9499 clause 32 and Schedule 1 give the 2022 specialist
+trigger and annual rates. The [NSW source register](workforce-nsw-public-sources.json)
+records the three held fingerprints, dates of publication and instrument
+commencement. The [scope inventory](workforce-nsw-public-fine-scopes.json)
+links the five historical reference classes.
+
+One installed Python 3.15.2 replay used a fictional eligible NSW Health
+Service employer and fortnight boundaries on 20 June, 4 July and 18 July
+2022 at midnight in Sydney. The existing first-full-pay-period selector
+chose 4 July for the 1 July trigger. The costing inputs used the workbook's
+40 nominal hours per week and 52 weeks as research assumptions. The scoped
+snapshot and dated activity paths returned exact amounts.
+
+| Administration class | Prior weekly AUD | Weekly AUD from 4 July | Two-hour activity across the transition, AUD |
+| --- | ---: | ---: | ---: |
+| Level 1 Year 1 | 926.56 | 950.00 | 46.914 |
+| Level 4 Year 2 | 1,269.89 | 1,302.02 | 64.29775 |
+
+The two workbook endpoints annualise to AUD 48,181.12 and AUD 67,705.04.
+The specialist snapshots returned annual amounts of AUD 179,078,
+AUD 220,986 and AUD 241,940 for Steps 1 and 5 and Senior respectively.
+The original upper endpoint in `X20` is AUD 20,954 above Step 5. The
+workbook still has blank source and grade cells at `D18` and `E18` and
+the `SS1-SS5` label at `E20`. The actual appointments, starting pay
+periods and hours basis still need evidence.
+
 ## Hospital scientist ordinary hours
 
 The 2022 Hospital Scientists award in the recovered gazette, clause 4(i)–(ii)
