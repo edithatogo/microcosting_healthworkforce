@@ -853,8 +853,9 @@ The accepted-release validator now identifies overlapping salary or paid-hours
 conditions even when their component labels differ. Review can retain competing
 candidates and select one for the covered date. Both conflict regressions
 failed on the previous validator. The selected synthetic basis prices at AUD
-100 for two hours. All 27 affected condition, candidate, snapshot and
-pay-period cases passed on Python 3.15.2.
+100 for two hours. All 34 affected condition, candidate, snapshot,
+bundled-salary and pay-period cases passed on Python 3.15.2. The validator
+retains the existing duplicate-inclusion diagnostic.
 
 The installed CLI rejected both conflicting releases before writing a result.
 The valid synthetic dental snapshot and dated activity each returned exactly
