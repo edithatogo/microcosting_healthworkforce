@@ -217,6 +217,40 @@ scopes. The portfolio now has 152 unique fine scopes, 164 links, 150 source
 IDs and 142 held fingerprints. The 480 conditional broad references and
 all 576 default-price exclusions are retained.
 
+## Tasmanian rural medical recall
+
+The held 2025 agreement and registration decision now share a scope in the
+source candidate. These three fictional cases assume a covered Rural Medical
+Practitioner appointment, employer approval and the wage column from the first
+full pay period on or after 1 April 2026. The weekday evening cases assume
+employer-requested inpatient work outside rostered hours and use AUD 209.41
+per hour plus 50% under clauses 8.2 and 11.2(i)(d). The overnight phone case
+assumes the medical matter required no facility attendance.
+[Agreement clauses 8 and 11.2](https://www.tic.tas.gov.au/__data/assets/pdf_file/0006/855339/Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf)
+· [Registration decision, paragraph 9](https://www.tic.tas.gov.au/__data/assets/pdf_file/0009/855081/2026-TASIC-24-T15338-of-2026-Filing-of-Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=3)
+
+| Independent case, Hobart time | Selected quantity | Exact cost in AUD |
+| --- | --- | --- |
+| 18 November 2026, 18:30, 20 minutes outbound, 10 working and 5 returning | The 15-minute cap leaves 30 minutes. The minimum yields 2 payable hours. | 628.23 |
+| 19 November 2026, 18:15, 25 minutes outbound, 130 working and 7 returning | The cap leaves 152 minutes. Nearest-quarter rounding yields 150 payable minutes. | 785.2875 |
+| 20 November 2026, 02:15, approved non-attendance phone call | 1 call | 50 |
+
+The installed quantity API uses explicit rounding ties. Neither worked
+attendance is at a tie. The installed quotation API and CLI reproduced the
+short case as a snapshot and the three priced quantities as dated events.
+
+For a repeat at 19:20 after the 18:30 call, the 19:30 cutoff excludes five
+outbound and five working minutes. Five working and five return minutes
+remain eligible. Both existing anchor methods agree for these two calls.
+The comparison retains all 20 actual minutes. A worked payroll schedule or
+governing interpretation is needed to determine the payable quantity for
+this repeat, how to handle a third call or travel crossing the cutoff, and
+whether any period boundary resets the history. The rural clause gives a
+one-hour exclusion and its own approval requirement. The S099 clause has
+its own first-recall and day-or-night wording.
+[Agreement clause 11.2(v)–(vi)](https://www.tic.tas.gov.au/__data/assets/pdf_file/0006/855339/Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=9)
+· [S099 call-back clause](https://www.tic.tas.gov.au/__data/assets/pdf_file/0013/206131/Medical_Practitioners_Public_Sector_-_S099.pdf#page=67)
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

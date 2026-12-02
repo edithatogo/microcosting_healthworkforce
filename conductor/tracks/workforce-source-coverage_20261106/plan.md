@@ -1320,6 +1320,16 @@ of edition, scope and reuse rights. Keep the 2018 workbook as historical
 context. Verify employer, classification and effective dates against the
 governing instrument before applying any condition.
 
+## Tasmanian rural medical recall references — 2 December 2026
+
+The [dated recall qualification](../../reviews/workforce-package-qualification-20261202.md#tasmanian-rural-medical-recall)
+registers the held rural medical agreement and decision T15339 under one
+Tasmanian public medical scope. The portfolio now has 153 fine scopes and
+165 links, with 480 conditional references and all 576 default exclusions.
+The covered appointment, employer approval and first full pay period are
+fixture assumptions. An applicable worker and combined repeat-call payment
+still need dated employer evidence.
+
 ## Tasmanian public nursing salary references — 1 December 2026
 
 The held [2023 agreement](https://www.tic.tas.gov.au/__data/assets/pdf_file/0011/738866/Nurses-and-Midwives-Tasmanian-State-Service-Agreement-2023.pdf#page=22)

@@ -1963,6 +1963,13 @@ evidence. The workbook cache alone cannot verify those outcomes.
 
 ## Tasmanian repeat-recall applicability
 
+The [rural recall qualification](../../reviews/workforce-package-qualification-20261202.md#tasmanian-rural-medical-recall)
+exercises the agreement's first-call travel cap, rounding and minimum,
+its overnight phone fee and the separate repeat-time exclusion. The
+worked cases reuse the installed quantity, exclusion and quotation APIs.
+A partially eligible repeat's payable quantity and longer-chain treatment
+still require the governing interpretation and a worked payroll schedule.
+
 The [30 November coverage review](../../reviews/workforce-costing-scope-20261130.md)
 verifies a different Tasmanian call-back rule under S099 cl. 37. The
 synthetic case prices one three-hour minimum and 30 minutes of eligible
