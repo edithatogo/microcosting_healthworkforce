@@ -895,6 +895,18 @@ the references do not establish them.
   - [ ] Inspect source rights, applicability, gaps and unchanged private bindings;
     retain an honest batch/track status if the declared scope remains incomplete.
 
+The [national award scope batch](../../reviews/workforce-package-qualification-20261202.md#national-award-scope-links)
+links all 96 cells in each of private employment, not-for-profit employment
+and agency/on-hire employment. Eight held awards supply 12 named
+classification references, reused through the jurisdiction-specific fine
+scopes. The two higher-education awards also cover the conditional role
+references in the remaining 22 research cells. Each of the 480 conditional
+targets now has a fine-scope link. Each retains its screening decision and
+the employer, appointment and pay-period evidence still required. On-hire cases also
+need the placement, governing agency instrument and any applicable order.
+Employer agreements and contracted-service prices still require their
+own review.
+
 ### Research appointment review — 2 December 2026
 
 Nine held university sources add 12 appointment scopes. Four existing public

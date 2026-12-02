@@ -31,9 +31,9 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 188
-_SOURCE_RECORD_COUNT = 179
-_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 201, 172, _SOURCE_RECORD_COUNT, 170)
+_FINE_SCOPE_COUNT = 284
+_SOURCE_RECORD_COUNT = 187
+_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 511, 480, _SOURCE_RECORD_COUNT, 178)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -152,7 +152,10 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
         ),
     )
     assert_that(
-        all(target.sector != "public" for target in portfolio.review.unlinked_broad),
+        all(
+            target.sector == "contracted_service"
+            for target in portfolio.review.unlinked_broad
+        ),
     )
     tas_allied = GapTarget("TAS", "allied_health", "public")
     tas_research = GapTarget("TAS", "allied_health", "research_academic")
@@ -162,6 +165,21 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
         & {scope.scope_id for scope in portfolio.targets_for(tas_research)},
     )
     sources = {record.source_id: record for record in portfolio.sources.records}
+    national_awards = [
+        sources[source_id]
+        for source_id, batches in portfolio.source_batches.items()
+        if "national-award-scopes" in batches
+    ]
+    award_count = 8
+    assert_that(len(national_awards) == award_count)
+    assert_that(
+        all(
+            award.holding == "held"
+            and award.authority == "primary"
+            and award.applicability == "unresolved"
+            for award in national_awards
+        ),
+    )
     rural_sources = ("tas-rural-medical-2025", "tas-rural-medical-2025-decision")
     rural_scope = "tas-rural-medical-2025-employer-approved-recall"
     assert_that(portfolio.related_source_chain(rural_scope) == rural_sources)

@@ -1,0 +1,3695 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "nsw-ma000031-resident-medical-practitioner",
+      "jurisdiction": "NSW",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a setting within the award or a qualifying on-hire employer under the award",
+      "occupation": "Resident Medical Practitioner",
+      "classification": "Resident Medical Practitioner",
+      "instrument_family": "Medical Practitioners Award 2020",
+      "source_ids": [
+        "ma000031-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "nsw-ma000034-non-aged-care-registered-nurse",
+      "jurisdiction": "NSW",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a non-aged-care nursing setting or a qualifying on-hire employer under the award",
+      "occupation": "Registered Nurse in non-aged-care employment",
+      "classification": "Registered Nurse Level 1",
+      "instrument_family": "Nurses Award 2020",
+      "source_ids": [
+        "ma000034-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "nsw-ma000027-physiotherapist",
+      "jurisdiction": "NSW",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible registered physiotherapist appointment or a qualifying on-hire employer under the award",
+      "occupation": "Physiotherapist",
+      "classification": "Health Professional employee Level 1",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "nsw-ma000027-dental-assistant-transitional",
+      "jurisdiction": "NSW",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with a dental assistant meeting the transitional experience limits or a qualifying on-hire employer under the award",
+      "occupation": "Dental Assistant in the transitional unqualified stream",
+      "classification": "Support Services Level 3",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "nsw-ma000012-community-pharmacist",
+      "jurisdiction": "NSW",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the defined community pharmacy industry or a qualifying on-hire employer under the award",
+      "occupation": "Community Pharmacist",
+      "classification": "Pharmacist",
+      "instrument_family": "Pharmacy Industry Award 2020",
+      "source_ids": [
+        "ma000012-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "nsw-ma000098-ambulance-officer",
+      "jurisdiction": "NSW",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the ambulance and patient transport industry or a qualifying on-hire employer under the award",
+      "occupation": "Ambulance Officer",
+      "classification": "Ambulance Officer",
+      "instrument_family": "Ambulance and Patient Transport Industry Award 2020",
+      "source_ids": [
+        "ma000098-official-award-source-20261201"
+      ],
+      "pay_point": "Year 1"
+    },
+    {
+      "scope_id": "nsw-ma000115-generalist-health-worker",
+      "jurisdiction": "NSW",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the award's health service or medical practice scope or a qualifying on-hire employer under the award",
+      "occupation": "Generalist Health Worker",
+      "classification": "Generalist Health Worker Grade 3",
+      "instrument_family": "Aboriginal and Torres Strait Islander Health Workers and Practitioners and Aboriginal Community Controlled Health Services Award 2020",
+      "source_ids": [
+        "ma000115-official-award-source-20261201"
+      ],
+      "pay_point": "Level 1"
+    },
+    {
+      "scope_id": "nsw-ma000027-pathology-collector-transitional",
+      "jurisdiction": "NSW",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible pathology collector appointment and experience or a qualifying on-hire employer under the award",
+      "occupation": "Pathology Collector in the transitional entry stream",
+      "classification": "Support Services Level 5",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "nsw-ma000007-higher-education-technical-staff",
+      "jurisdiction": "NSW",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Technical Employee",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "nsw-ma000007-higher-education-administrator",
+      "jurisdiction": "NSW",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Administrator",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "nsw-ma000027-health-industry-cleaner",
+      "jurisdiction": "NSW",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible introductory health-industry support role or a qualifying on-hire employer under the award",
+      "occupation": "Health Industry Cleaner",
+      "classification": "Support Services employee Level 1 entry level",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "nsw-ma000006-higher-education-academic",
+      "jurisdiction": "NSW",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Academic",
+      "classification": "Level A",
+      "instrument_family": "Higher Education Industry—Academic Staff—Award 2020",
+      "source_ids": [
+        "ma000006-official-award-source-20261201"
+      ],
+      "pay_point": "Step 6"
+    },
+    {
+      "scope_id": "vic-ma000031-resident-medical-practitioner",
+      "jurisdiction": "VIC",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a setting within the award or a qualifying on-hire employer under the award",
+      "occupation": "Resident Medical Practitioner",
+      "classification": "Resident Medical Practitioner",
+      "instrument_family": "Medical Practitioners Award 2020",
+      "source_ids": [
+        "ma000031-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "vic-ma000034-non-aged-care-registered-nurse",
+      "jurisdiction": "VIC",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a non-aged-care nursing setting or a qualifying on-hire employer under the award",
+      "occupation": "Registered Nurse in non-aged-care employment",
+      "classification": "Registered Nurse Level 1",
+      "instrument_family": "Nurses Award 2020",
+      "source_ids": [
+        "ma000034-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "vic-ma000027-physiotherapist",
+      "jurisdiction": "VIC",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible registered physiotherapist appointment or a qualifying on-hire employer under the award",
+      "occupation": "Physiotherapist",
+      "classification": "Health Professional employee Level 1",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "vic-ma000027-dental-assistant-transitional",
+      "jurisdiction": "VIC",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with a dental assistant meeting the transitional experience limits or a qualifying on-hire employer under the award",
+      "occupation": "Dental Assistant in the transitional unqualified stream",
+      "classification": "Support Services Level 3",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "vic-ma000012-community-pharmacist",
+      "jurisdiction": "VIC",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the defined community pharmacy industry or a qualifying on-hire employer under the award",
+      "occupation": "Community Pharmacist",
+      "classification": "Pharmacist",
+      "instrument_family": "Pharmacy Industry Award 2020",
+      "source_ids": [
+        "ma000012-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "vic-ma000098-ambulance-officer",
+      "jurisdiction": "VIC",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the ambulance and patient transport industry or a qualifying on-hire employer under the award",
+      "occupation": "Ambulance Officer",
+      "classification": "Ambulance Officer",
+      "instrument_family": "Ambulance and Patient Transport Industry Award 2020",
+      "source_ids": [
+        "ma000098-official-award-source-20261201"
+      ],
+      "pay_point": "Year 1"
+    },
+    {
+      "scope_id": "vic-ma000115-generalist-health-worker",
+      "jurisdiction": "VIC",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the award's health service or medical practice scope or a qualifying on-hire employer under the award",
+      "occupation": "Generalist Health Worker",
+      "classification": "Generalist Health Worker Grade 3",
+      "instrument_family": "Aboriginal and Torres Strait Islander Health Workers and Practitioners and Aboriginal Community Controlled Health Services Award 2020",
+      "source_ids": [
+        "ma000115-official-award-source-20261201"
+      ],
+      "pay_point": "Level 1"
+    },
+    {
+      "scope_id": "vic-ma000027-pathology-collector-transitional",
+      "jurisdiction": "VIC",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible pathology collector appointment and experience or a qualifying on-hire employer under the award",
+      "occupation": "Pathology Collector in the transitional entry stream",
+      "classification": "Support Services Level 5",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "vic-ma000007-higher-education-technical-staff",
+      "jurisdiction": "VIC",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Technical Employee",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "vic-ma000007-higher-education-administrator",
+      "jurisdiction": "VIC",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Administrator",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "vic-ma000027-health-industry-cleaner",
+      "jurisdiction": "VIC",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible introductory health-industry support role or a qualifying on-hire employer under the award",
+      "occupation": "Health Industry Cleaner",
+      "classification": "Support Services employee Level 1 entry level",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "vic-ma000006-higher-education-academic",
+      "jurisdiction": "VIC",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Academic",
+      "classification": "Level A",
+      "instrument_family": "Higher Education Industry—Academic Staff—Award 2020",
+      "source_ids": [
+        "ma000006-official-award-source-20261201"
+      ],
+      "pay_point": "Step 6"
+    },
+    {
+      "scope_id": "qld-ma000031-resident-medical-practitioner",
+      "jurisdiction": "QLD",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a setting within the award or a qualifying on-hire employer under the award",
+      "occupation": "Resident Medical Practitioner",
+      "classification": "Resident Medical Practitioner",
+      "instrument_family": "Medical Practitioners Award 2020",
+      "source_ids": [
+        "ma000031-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "qld-ma000034-non-aged-care-registered-nurse",
+      "jurisdiction": "QLD",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a non-aged-care nursing setting or a qualifying on-hire employer under the award",
+      "occupation": "Registered Nurse in non-aged-care employment",
+      "classification": "Registered Nurse Level 1",
+      "instrument_family": "Nurses Award 2020",
+      "source_ids": [
+        "ma000034-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "qld-ma000027-physiotherapist",
+      "jurisdiction": "QLD",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible registered physiotherapist appointment or a qualifying on-hire employer under the award",
+      "occupation": "Physiotherapist",
+      "classification": "Health Professional employee Level 1",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "qld-ma000027-dental-assistant-transitional",
+      "jurisdiction": "QLD",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with a dental assistant meeting the transitional experience limits or a qualifying on-hire employer under the award",
+      "occupation": "Dental Assistant in the transitional unqualified stream",
+      "classification": "Support Services Level 3",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "qld-ma000012-community-pharmacist",
+      "jurisdiction": "QLD",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the defined community pharmacy industry or a qualifying on-hire employer under the award",
+      "occupation": "Community Pharmacist",
+      "classification": "Pharmacist",
+      "instrument_family": "Pharmacy Industry Award 2020",
+      "source_ids": [
+        "ma000012-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "qld-ma000098-ambulance-officer",
+      "jurisdiction": "QLD",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the ambulance and patient transport industry or a qualifying on-hire employer under the award",
+      "occupation": "Ambulance Officer",
+      "classification": "Ambulance Officer",
+      "instrument_family": "Ambulance and Patient Transport Industry Award 2020",
+      "source_ids": [
+        "ma000098-official-award-source-20261201"
+      ],
+      "pay_point": "Year 1"
+    },
+    {
+      "scope_id": "qld-ma000115-generalist-health-worker",
+      "jurisdiction": "QLD",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the award's health service or medical practice scope or a qualifying on-hire employer under the award",
+      "occupation": "Generalist Health Worker",
+      "classification": "Generalist Health Worker Grade 3",
+      "instrument_family": "Aboriginal and Torres Strait Islander Health Workers and Practitioners and Aboriginal Community Controlled Health Services Award 2020",
+      "source_ids": [
+        "ma000115-official-award-source-20261201"
+      ],
+      "pay_point": "Level 1"
+    },
+    {
+      "scope_id": "qld-ma000027-pathology-collector-transitional",
+      "jurisdiction": "QLD",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible pathology collector appointment and experience or a qualifying on-hire employer under the award",
+      "occupation": "Pathology Collector in the transitional entry stream",
+      "classification": "Support Services Level 5",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "qld-ma000007-higher-education-technical-staff",
+      "jurisdiction": "QLD",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Technical Employee",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "qld-ma000007-higher-education-administrator",
+      "jurisdiction": "QLD",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Administrator",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "qld-ma000027-health-industry-cleaner",
+      "jurisdiction": "QLD",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible introductory health-industry support role or a qualifying on-hire employer under the award",
+      "occupation": "Health Industry Cleaner",
+      "classification": "Support Services employee Level 1 entry level",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "qld-ma000006-higher-education-academic",
+      "jurisdiction": "QLD",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Academic",
+      "classification": "Level A",
+      "instrument_family": "Higher Education Industry—Academic Staff—Award 2020",
+      "source_ids": [
+        "ma000006-official-award-source-20261201"
+      ],
+      "pay_point": "Step 6"
+    },
+    {
+      "scope_id": "sa-ma000031-resident-medical-practitioner",
+      "jurisdiction": "SA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a setting within the award or a qualifying on-hire employer under the award",
+      "occupation": "Resident Medical Practitioner",
+      "classification": "Resident Medical Practitioner",
+      "instrument_family": "Medical Practitioners Award 2020",
+      "source_ids": [
+        "ma000031-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "sa-ma000034-non-aged-care-registered-nurse",
+      "jurisdiction": "SA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a non-aged-care nursing setting or a qualifying on-hire employer under the award",
+      "occupation": "Registered Nurse in non-aged-care employment",
+      "classification": "Registered Nurse Level 1",
+      "instrument_family": "Nurses Award 2020",
+      "source_ids": [
+        "ma000034-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "sa-ma000027-physiotherapist",
+      "jurisdiction": "SA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible registered physiotherapist appointment or a qualifying on-hire employer under the award",
+      "occupation": "Physiotherapist",
+      "classification": "Health Professional employee Level 1",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "sa-ma000027-dental-assistant-transitional",
+      "jurisdiction": "SA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with a dental assistant meeting the transitional experience limits or a qualifying on-hire employer under the award",
+      "occupation": "Dental Assistant in the transitional unqualified stream",
+      "classification": "Support Services Level 3",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "sa-ma000012-community-pharmacist",
+      "jurisdiction": "SA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the defined community pharmacy industry or a qualifying on-hire employer under the award",
+      "occupation": "Community Pharmacist",
+      "classification": "Pharmacist",
+      "instrument_family": "Pharmacy Industry Award 2020",
+      "source_ids": [
+        "ma000012-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "sa-ma000098-ambulance-officer",
+      "jurisdiction": "SA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the ambulance and patient transport industry or a qualifying on-hire employer under the award",
+      "occupation": "Ambulance Officer",
+      "classification": "Ambulance Officer",
+      "instrument_family": "Ambulance and Patient Transport Industry Award 2020",
+      "source_ids": [
+        "ma000098-official-award-source-20261201"
+      ],
+      "pay_point": "Year 1"
+    },
+    {
+      "scope_id": "sa-ma000115-generalist-health-worker",
+      "jurisdiction": "SA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the award's health service or medical practice scope or a qualifying on-hire employer under the award",
+      "occupation": "Generalist Health Worker",
+      "classification": "Generalist Health Worker Grade 3",
+      "instrument_family": "Aboriginal and Torres Strait Islander Health Workers and Practitioners and Aboriginal Community Controlled Health Services Award 2020",
+      "source_ids": [
+        "ma000115-official-award-source-20261201"
+      ],
+      "pay_point": "Level 1"
+    },
+    {
+      "scope_id": "sa-ma000027-pathology-collector-transitional",
+      "jurisdiction": "SA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible pathology collector appointment and experience or a qualifying on-hire employer under the award",
+      "occupation": "Pathology Collector in the transitional entry stream",
+      "classification": "Support Services Level 5",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "sa-ma000007-higher-education-technical-staff",
+      "jurisdiction": "SA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Technical Employee",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "sa-ma000007-higher-education-administrator",
+      "jurisdiction": "SA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Administrator",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "sa-ma000027-health-industry-cleaner",
+      "jurisdiction": "SA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible introductory health-industry support role or a qualifying on-hire employer under the award",
+      "occupation": "Health Industry Cleaner",
+      "classification": "Support Services employee Level 1 entry level",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "sa-ma000006-higher-education-academic",
+      "jurisdiction": "SA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Academic",
+      "classification": "Level A",
+      "instrument_family": "Higher Education Industry—Academic Staff—Award 2020",
+      "source_ids": [
+        "ma000006-official-award-source-20261201"
+      ],
+      "pay_point": "Step 6"
+    },
+    {
+      "scope_id": "wa-ma000031-resident-medical-practitioner",
+      "jurisdiction": "WA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a setting within the award or a qualifying on-hire employer under the award",
+      "occupation": "Resident Medical Practitioner",
+      "classification": "Resident Medical Practitioner",
+      "instrument_family": "Medical Practitioners Award 2020",
+      "source_ids": [
+        "ma000031-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "wa-ma000034-non-aged-care-registered-nurse",
+      "jurisdiction": "WA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a non-aged-care nursing setting or a qualifying on-hire employer under the award",
+      "occupation": "Registered Nurse in non-aged-care employment",
+      "classification": "Registered Nurse Level 1",
+      "instrument_family": "Nurses Award 2020",
+      "source_ids": [
+        "ma000034-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "wa-ma000027-physiotherapist",
+      "jurisdiction": "WA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible registered physiotherapist appointment or a qualifying on-hire employer under the award",
+      "occupation": "Physiotherapist",
+      "classification": "Health Professional employee Level 1",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "wa-ma000027-dental-assistant-transitional",
+      "jurisdiction": "WA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with a dental assistant meeting the transitional experience limits or a qualifying on-hire employer under the award",
+      "occupation": "Dental Assistant in the transitional unqualified stream",
+      "classification": "Support Services Level 3",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "wa-ma000012-community-pharmacist",
+      "jurisdiction": "WA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the defined community pharmacy industry or a qualifying on-hire employer under the award",
+      "occupation": "Community Pharmacist",
+      "classification": "Pharmacist",
+      "instrument_family": "Pharmacy Industry Award 2020",
+      "source_ids": [
+        "ma000012-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "wa-ma000098-ambulance-officer",
+      "jurisdiction": "WA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the ambulance and patient transport industry or a qualifying on-hire employer under the award",
+      "occupation": "Ambulance Officer",
+      "classification": "Ambulance Officer",
+      "instrument_family": "Ambulance and Patient Transport Industry Award 2020",
+      "source_ids": [
+        "ma000098-official-award-source-20261201"
+      ],
+      "pay_point": "Year 1"
+    },
+    {
+      "scope_id": "wa-ma000115-generalist-health-worker",
+      "jurisdiction": "WA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the award's health service or medical practice scope or a qualifying on-hire employer under the award",
+      "occupation": "Generalist Health Worker",
+      "classification": "Generalist Health Worker Grade 3",
+      "instrument_family": "Aboriginal and Torres Strait Islander Health Workers and Practitioners and Aboriginal Community Controlled Health Services Award 2020",
+      "source_ids": [
+        "ma000115-official-award-source-20261201"
+      ],
+      "pay_point": "Level 1"
+    },
+    {
+      "scope_id": "wa-ma000027-pathology-collector-transitional",
+      "jurisdiction": "WA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible pathology collector appointment and experience or a qualifying on-hire employer under the award",
+      "occupation": "Pathology Collector in the transitional entry stream",
+      "classification": "Support Services Level 5",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "wa-ma000007-higher-education-technical-staff",
+      "jurisdiction": "WA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Technical Employee",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "wa-ma000007-higher-education-administrator",
+      "jurisdiction": "WA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Administrator",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "wa-ma000027-health-industry-cleaner",
+      "jurisdiction": "WA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible introductory health-industry support role or a qualifying on-hire employer under the award",
+      "occupation": "Health Industry Cleaner",
+      "classification": "Support Services employee Level 1 entry level",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "wa-ma000006-higher-education-academic",
+      "jurisdiction": "WA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Academic",
+      "classification": "Level A",
+      "instrument_family": "Higher Education Industry—Academic Staff—Award 2020",
+      "source_ids": [
+        "ma000006-official-award-source-20261201"
+      ],
+      "pay_point": "Step 6"
+    },
+    {
+      "scope_id": "tas-ma000031-resident-medical-practitioner",
+      "jurisdiction": "TAS",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a setting within the award or a qualifying on-hire employer under the award",
+      "occupation": "Resident Medical Practitioner",
+      "classification": "Resident Medical Practitioner",
+      "instrument_family": "Medical Practitioners Award 2020",
+      "source_ids": [
+        "ma000031-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "tas-ma000034-non-aged-care-registered-nurse",
+      "jurisdiction": "TAS",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a non-aged-care nursing setting or a qualifying on-hire employer under the award",
+      "occupation": "Registered Nurse in non-aged-care employment",
+      "classification": "Registered Nurse Level 1",
+      "instrument_family": "Nurses Award 2020",
+      "source_ids": [
+        "ma000034-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "tas-ma000027-physiotherapist",
+      "jurisdiction": "TAS",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible registered physiotherapist appointment or a qualifying on-hire employer under the award",
+      "occupation": "Physiotherapist",
+      "classification": "Health Professional employee Level 1",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "tas-ma000027-dental-assistant-transitional",
+      "jurisdiction": "TAS",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with a dental assistant meeting the transitional experience limits or a qualifying on-hire employer under the award",
+      "occupation": "Dental Assistant in the transitional unqualified stream",
+      "classification": "Support Services Level 3",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "tas-ma000012-community-pharmacist",
+      "jurisdiction": "TAS",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the defined community pharmacy industry or a qualifying on-hire employer under the award",
+      "occupation": "Community Pharmacist",
+      "classification": "Pharmacist",
+      "instrument_family": "Pharmacy Industry Award 2020",
+      "source_ids": [
+        "ma000012-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "tas-ma000098-ambulance-officer",
+      "jurisdiction": "TAS",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the ambulance and patient transport industry or a qualifying on-hire employer under the award",
+      "occupation": "Ambulance Officer",
+      "classification": "Ambulance Officer",
+      "instrument_family": "Ambulance and Patient Transport Industry Award 2020",
+      "source_ids": [
+        "ma000098-official-award-source-20261201"
+      ],
+      "pay_point": "Year 1"
+    },
+    {
+      "scope_id": "tas-ma000115-generalist-health-worker",
+      "jurisdiction": "TAS",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the award's health service or medical practice scope or a qualifying on-hire employer under the award",
+      "occupation": "Generalist Health Worker",
+      "classification": "Generalist Health Worker Grade 3",
+      "instrument_family": "Aboriginal and Torres Strait Islander Health Workers and Practitioners and Aboriginal Community Controlled Health Services Award 2020",
+      "source_ids": [
+        "ma000115-official-award-source-20261201"
+      ],
+      "pay_point": "Level 1"
+    },
+    {
+      "scope_id": "tas-ma000027-pathology-collector-transitional",
+      "jurisdiction": "TAS",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible pathology collector appointment and experience or a qualifying on-hire employer under the award",
+      "occupation": "Pathology Collector in the transitional entry stream",
+      "classification": "Support Services Level 5",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "tas-ma000007-higher-education-technical-staff",
+      "jurisdiction": "TAS",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Technical Employee",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "tas-ma000007-higher-education-administrator",
+      "jurisdiction": "TAS",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Administrator",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "tas-ma000027-health-industry-cleaner",
+      "jurisdiction": "TAS",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible introductory health-industry support role or a qualifying on-hire employer under the award",
+      "occupation": "Health Industry Cleaner",
+      "classification": "Support Services employee Level 1 entry level",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "tas-ma000006-higher-education-academic",
+      "jurisdiction": "TAS",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Academic",
+      "classification": "Level A",
+      "instrument_family": "Higher Education Industry—Academic Staff—Award 2020",
+      "source_ids": [
+        "ma000006-official-award-source-20261201"
+      ],
+      "pay_point": "Step 6"
+    },
+    {
+      "scope_id": "act-ma000031-resident-medical-practitioner",
+      "jurisdiction": "ACT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a setting within the award or a qualifying on-hire employer under the award",
+      "occupation": "Resident Medical Practitioner",
+      "classification": "Resident Medical Practitioner",
+      "instrument_family": "Medical Practitioners Award 2020",
+      "source_ids": [
+        "ma000031-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "act-ma000034-non-aged-care-registered-nurse",
+      "jurisdiction": "ACT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a non-aged-care nursing setting or a qualifying on-hire employer under the award",
+      "occupation": "Registered Nurse in non-aged-care employment",
+      "classification": "Registered Nurse Level 1",
+      "instrument_family": "Nurses Award 2020",
+      "source_ids": [
+        "ma000034-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "act-ma000027-physiotherapist",
+      "jurisdiction": "ACT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible registered physiotherapist appointment or a qualifying on-hire employer under the award",
+      "occupation": "Physiotherapist",
+      "classification": "Health Professional employee Level 1",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "act-ma000027-dental-assistant-transitional",
+      "jurisdiction": "ACT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with a dental assistant meeting the transitional experience limits or a qualifying on-hire employer under the award",
+      "occupation": "Dental Assistant in the transitional unqualified stream",
+      "classification": "Support Services Level 3",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "act-ma000012-community-pharmacist",
+      "jurisdiction": "ACT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the defined community pharmacy industry or a qualifying on-hire employer under the award",
+      "occupation": "Community Pharmacist",
+      "classification": "Pharmacist",
+      "instrument_family": "Pharmacy Industry Award 2020",
+      "source_ids": [
+        "ma000012-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "act-ma000098-ambulance-officer",
+      "jurisdiction": "ACT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the ambulance and patient transport industry or a qualifying on-hire employer under the award",
+      "occupation": "Ambulance Officer",
+      "classification": "Ambulance Officer",
+      "instrument_family": "Ambulance and Patient Transport Industry Award 2020",
+      "source_ids": [
+        "ma000098-official-award-source-20261201"
+      ],
+      "pay_point": "Year 1"
+    },
+    {
+      "scope_id": "act-ma000115-generalist-health-worker",
+      "jurisdiction": "ACT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the award's health service or medical practice scope or a qualifying on-hire employer under the award",
+      "occupation": "Generalist Health Worker",
+      "classification": "Generalist Health Worker Grade 3",
+      "instrument_family": "Aboriginal and Torres Strait Islander Health Workers and Practitioners and Aboriginal Community Controlled Health Services Award 2020",
+      "source_ids": [
+        "ma000115-official-award-source-20261201"
+      ],
+      "pay_point": "Level 1"
+    },
+    {
+      "scope_id": "act-ma000027-pathology-collector-transitional",
+      "jurisdiction": "ACT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible pathology collector appointment and experience or a qualifying on-hire employer under the award",
+      "occupation": "Pathology Collector in the transitional entry stream",
+      "classification": "Support Services Level 5",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "act-ma000007-higher-education-technical-staff",
+      "jurisdiction": "ACT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Technical Employee",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "act-ma000007-higher-education-administrator",
+      "jurisdiction": "ACT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Administrator",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "act-ma000027-health-industry-cleaner",
+      "jurisdiction": "ACT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible introductory health-industry support role or a qualifying on-hire employer under the award",
+      "occupation": "Health Industry Cleaner",
+      "classification": "Support Services employee Level 1 entry level",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "act-ma000006-higher-education-academic",
+      "jurisdiction": "ACT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Academic",
+      "classification": "Level A",
+      "instrument_family": "Higher Education Industry—Academic Staff—Award 2020",
+      "source_ids": [
+        "ma000006-official-award-source-20261201"
+      ],
+      "pay_point": "Step 6"
+    },
+    {
+      "scope_id": "nt-ma000031-resident-medical-practitioner",
+      "jurisdiction": "NT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a setting within the award or a qualifying on-hire employer under the award",
+      "occupation": "Resident Medical Practitioner",
+      "classification": "Resident Medical Practitioner",
+      "instrument_family": "Medical Practitioners Award 2020",
+      "source_ids": [
+        "ma000031-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "nt-ma000034-non-aged-care-registered-nurse",
+      "jurisdiction": "NT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in a non-aged-care nursing setting or a qualifying on-hire employer under the award",
+      "occupation": "Registered Nurse in non-aged-care employment",
+      "classification": "Registered Nurse Level 1",
+      "instrument_family": "Nurses Award 2020",
+      "source_ids": [
+        "ma000034-official-award-source-20261201"
+      ],
+      "pay_point": "1"
+    },
+    {
+      "scope_id": "nt-ma000027-physiotherapist",
+      "jurisdiction": "NT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible registered physiotherapist appointment or a qualifying on-hire employer under the award",
+      "occupation": "Physiotherapist",
+      "classification": "Health Professional employee Level 1",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "nt-ma000027-dental-assistant-transitional",
+      "jurisdiction": "NT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with a dental assistant meeting the transitional experience limits or a qualifying on-hire employer under the award",
+      "occupation": "Dental Assistant in the transitional unqualified stream",
+      "classification": "Support Services Level 3",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "nt-ma000012-community-pharmacist",
+      "jurisdiction": "NT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the defined community pharmacy industry or a qualifying on-hire employer under the award",
+      "occupation": "Community Pharmacist",
+      "classification": "Pharmacist",
+      "instrument_family": "Pharmacy Industry Award 2020",
+      "source_ids": [
+        "ma000012-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "nt-ma000098-ambulance-officer",
+      "jurisdiction": "NT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the ambulance and patient transport industry or a qualifying on-hire employer under the award",
+      "occupation": "Ambulance Officer",
+      "classification": "Ambulance Officer",
+      "instrument_family": "Ambulance and Patient Transport Industry Award 2020",
+      "source_ids": [
+        "ma000098-official-award-source-20261201"
+      ],
+      "pay_point": "Year 1"
+    },
+    {
+      "scope_id": "nt-ma000115-generalist-health-worker",
+      "jurisdiction": "NT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the award's health service or medical practice scope or a qualifying on-hire employer under the award",
+      "occupation": "Generalist Health Worker",
+      "classification": "Generalist Health Worker Grade 3",
+      "instrument_family": "Aboriginal and Torres Strait Islander Health Workers and Practitioners and Aboriginal Community Controlled Health Services Award 2020",
+      "source_ids": [
+        "ma000115-official-award-source-20261201"
+      ],
+      "pay_point": "Level 1"
+    },
+    {
+      "scope_id": "nt-ma000027-pathology-collector-transitional",
+      "jurisdiction": "NT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible pathology collector appointment and experience or a qualifying on-hire employer under the award",
+      "occupation": "Pathology Collector in the transitional entry stream",
+      "classification": "Support Services Level 5",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "nt-ma000007-higher-education-technical-staff",
+      "jurisdiction": "NT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Technical Employee",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "nt-ma000007-higher-education-administrator",
+      "jurisdiction": "NT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Administrator",
+      "classification": "Higher Education Worker Level 5",
+      "instrument_family": "Higher Education Industry—General Staff—Award 2020",
+      "source_ids": [
+        "ma000007-official-award-source-20261201"
+      ],
+      "pay_point": "HEW Level 5.1"
+    },
+    {
+      "scope_id": "nt-ma000027-health-industry-cleaner",
+      "jurisdiction": "NT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer with an eligible introductory health-industry support role or a qualifying on-hire employer under the award",
+      "occupation": "Health Industry Cleaner",
+      "classification": "Support Services employee Level 1 entry level",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "nt-ma000006-higher-education-academic",
+      "jurisdiction": "NT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system employer in the higher education industry or a qualifying on-hire employer under the award",
+      "occupation": "Higher Education Academic",
+      "classification": "Level A",
+      "instrument_family": "Higher Education Industry—Academic Staff—Award 2020",
+      "source_ids": [
+        "ma000006-official-award-source-20261201"
+      ],
+      "pay_point": "Step 6"
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "nsw-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "medical",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "medical",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "medical",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "nursing_midwifery",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "nursing_midwifery",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "nursing_midwifery",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "allied_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "allied_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "allied_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "dental",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "dental",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "dental",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "pharmacy",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "pharmacy",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "pharmacy",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "ambulance_paramedic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "ambulance_paramedic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "ambulance_paramedic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "technical_assistant",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "technical_assistant",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "technical_assistant",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "administrative_managerial",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "operational_support",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "operational_support",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "operational_support",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "vic-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "medical",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "vic-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "medical",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "medical",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "vic-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "nursing_midwifery",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "vic-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "nursing_midwifery",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "nursing_midwifery",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "vic-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "allied_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "vic-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "allied_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "allied_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "vic-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "dental",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "vic-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "dental",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "dental",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "vic-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "vic-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "vic-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "ambulance_paramedic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "vic-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "ambulance_paramedic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "ambulance_paramedic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "vic-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "vic-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "vic-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "health_science_pathology",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "vic-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "health_science_pathology",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "health_science_pathology",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "vic-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "technical_assistant",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "vic-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "technical_assistant",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "technical_assistant",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "vic-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "vic-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "administrative_managerial",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "vic-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "operational_support",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "vic-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "operational_support",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "operational_support",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "vic-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "vic-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "qld-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "qld-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "qld-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "qld-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "nursing_midwifery",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "qld-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "nursing_midwifery",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "qld-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "nursing_midwifery",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "qld-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "allied_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "qld-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "allied_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "qld-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "allied_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "qld-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "dental",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "qld-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "dental",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "qld-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "dental",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "qld-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "pharmacy",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "qld-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "pharmacy",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "qld-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "pharmacy",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "qld-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "qld-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "qld-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "qld-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "qld-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "qld-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "qld-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "health_science_pathology",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "qld-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "health_science_pathology",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "qld-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "health_science_pathology",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "qld-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "qld-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "qld-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "qld-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "qld-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "qld-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "administrative_managerial",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "qld-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "operational_support",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "qld-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "operational_support",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "qld-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "operational_support",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "qld-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "qld-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "qld-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "sa-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "medical",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "sa-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "medical",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "sa-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "medical",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "sa-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "nursing_midwifery",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "sa-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "nursing_midwifery",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "sa-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "nursing_midwifery",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "sa-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "allied_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "sa-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "allied_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "sa-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "allied_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "sa-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "dental",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "sa-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "dental",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "sa-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "dental",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "sa-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "pharmacy",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "sa-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "pharmacy",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "sa-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "pharmacy",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "sa-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "ambulance_paramedic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "sa-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "ambulance_paramedic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "sa-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "ambulance_paramedic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "sa-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "sa-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "sa-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "sa-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "health_science_pathology",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "sa-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "health_science_pathology",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "sa-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "health_science_pathology",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "sa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "technical_assistant",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "sa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "technical_assistant",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "sa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "technical_assistant",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "sa-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "sa-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "sa-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "administrative_managerial",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "sa-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "operational_support",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "sa-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "operational_support",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "sa-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "operational_support",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "sa-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "sa-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "sa-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "wa-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "medical",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "wa-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "medical",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "wa-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "medical",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "wa-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "nursing_midwifery",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "wa-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "nursing_midwifery",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "wa-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "nursing_midwifery",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "wa-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "allied_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "wa-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "allied_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "wa-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "allied_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "wa-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "dental",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "wa-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "dental",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "wa-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "dental",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "wa-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "pharmacy",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "wa-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "pharmacy",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "wa-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "pharmacy",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "wa-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "ambulance_paramedic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "wa-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "ambulance_paramedic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "wa-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "ambulance_paramedic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "wa-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "wa-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "wa-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "wa-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "health_science_pathology",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "wa-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "health_science_pathology",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "wa-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "health_science_pathology",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "wa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "technical_assistant",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "wa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "technical_assistant",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "wa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "technical_assistant",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "wa-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "wa-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "wa-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "administrative_managerial",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "wa-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "operational_support",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "wa-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "operational_support",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "wa-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "operational_support",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "wa-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "wa-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "wa-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "tas-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "medical",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "tas-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "medical",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "tas-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "medical",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "tas-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "nursing_midwifery",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "tas-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "nursing_midwifery",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "tas-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "nursing_midwifery",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "tas-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "allied_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "tas-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "allied_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "tas-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "allied_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "tas-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "dental",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "tas-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "dental",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "tas-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "dental",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "tas-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "pharmacy",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "tas-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "pharmacy",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "tas-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "pharmacy",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "tas-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "ambulance_paramedic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "tas-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "ambulance_paramedic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "tas-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "ambulance_paramedic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "tas-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "tas-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "tas-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "tas-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "health_science_pathology",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "tas-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "health_science_pathology",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "tas-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "health_science_pathology",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "tas-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "technical_assistant",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "tas-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "technical_assistant",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "tas-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "technical_assistant",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "tas-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "tas-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "tas-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "administrative_managerial",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "tas-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "operational_support",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "tas-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "operational_support",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "tas-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "operational_support",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "tas-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "tas-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "tas-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "act-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "medical",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "act-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "medical",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "act-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "medical",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "act-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "nursing_midwifery",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "act-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "nursing_midwifery",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "act-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "nursing_midwifery",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "act-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "allied_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "act-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "allied_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "act-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "allied_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "act-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "dental",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "act-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "dental",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "act-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "dental",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "act-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "pharmacy",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "act-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "pharmacy",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "act-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "pharmacy",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "act-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "ambulance_paramedic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "act-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "ambulance_paramedic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "act-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "ambulance_paramedic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "act-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "act-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "act-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "act-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "health_science_pathology",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "act-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "health_science_pathology",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "act-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "health_science_pathology",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "act-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "technical_assistant",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "act-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "technical_assistant",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "act-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "technical_assistant",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "act-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "act-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "act-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "administrative_managerial",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "act-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "operational_support",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "act-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "operational_support",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "act-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "operational_support",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "act-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "act-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "act-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nt-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "medical",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nt-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "medical",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nt-ma000031-resident-medical-practitioner",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "medical",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nt-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "nursing_midwifery",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nt-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "nursing_midwifery",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nt-ma000034-non-aged-care-registered-nurse",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "nursing_midwifery",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nt-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "allied_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nt-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "allied_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nt-ma000027-physiotherapist",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "allied_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nt-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "dental",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nt-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "dental",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nt-ma000027-dental-assistant-transitional",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "dental",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nt-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "pharmacy",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nt-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "pharmacy",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nt-ma000012-community-pharmacist",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "pharmacy",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nt-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "ambulance_paramedic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nt-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "ambulance_paramedic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nt-ma000098-ambulance-officer",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "ambulance_paramedic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nt-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nt-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nt-ma000115-generalist-health-worker",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nt-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "health_science_pathology",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nt-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "health_science_pathology",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nt-ma000027-pathology-collector-transitional",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "health_science_pathology",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nt-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "technical_assistant",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nt-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "technical_assistant",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nt-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "technical_assistant",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nt-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nt-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nt-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "administrative_managerial",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nt-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "operational_support",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nt-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "operational_support",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nt-ma000027-health-industry-cleaner",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "operational_support",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nt-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nt-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nt-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "act-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "administrative_managerial",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "act-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "act-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "technical_assistant",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "administrative_managerial",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "technical_assistant",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "administrative_managerial",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "technical_assistant",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "administrative_managerial",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "sa-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "administrative_managerial",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "sa-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "sa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "technical_assistant",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "tas-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "administrative_managerial",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "tas-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "tas-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "technical_assistant",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "administrative_managerial",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "wa-ma000007-higher-education-administrator",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "administrative_managerial",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "wa-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "wa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "technical_assistant",
+        "sector": "research_academic"
+      }
+    }
+  ]
+}
