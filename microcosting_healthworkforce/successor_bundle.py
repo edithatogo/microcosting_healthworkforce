@@ -72,13 +72,14 @@ def main(argv: list[str] | None = None) -> None:
             **wage_candidates.model_dump(mode="json"),
             "input_sha256": sha256(raw_wages).hexdigest(),
         }
-        if any(row.date_basis == "calendar" for row in wage_candidates.records):
-            changes.append(
-                "Bind published wage candidates and their stated date bases.",
-            )
-        else:
+        date_bases = {row.date_basis for row in wage_candidates.records}
+        if "first_full_pay_period" in date_bases:
             changes.append(
                 "Bind published wage candidates and their pay-period triggers.",
+            )
+        if "calendar" in date_bases:
+            changes.append(
+                "Bind published wage candidates and their stated calendar dates.",
             )
         if wage_candidates.ordinary_hours:
             changes.append("Bind published ordinary-hours bases to their wage rows.")

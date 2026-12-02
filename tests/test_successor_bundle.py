@@ -142,6 +142,14 @@ def test_successor_bundle_binds_selected_calendar_and_pay_period_wages(
         == {**mixed.model_dump(mode="json"), "input_sha256": sha256(raw).hexdigest()},
     )
     assert_that(bundle["status"] == published["status"] == "candidate")
+    changes = TypeAdapter(list[str]).validate_python(bundle["change_log"])
+    assert_that(
+        changes[1:3]
+        == [
+            "Bind published wage candidates and their pay-period triggers.",
+            "Bind published wage candidates and their stated calendar dates.",
+        ],
+    )
 
 
 def test_successor_bundle_rejects_unavailable_explicit_input(tmp_path: Path) -> None:

@@ -228,9 +228,6 @@ class PublishedWageCandidates(BaseModel):
     def check_condition_links(self) -> Self:
         """Keep each condition tied to distinct wage rows from the same edition."""
         row_sources = {item.candidate_id: item.source_id for item in self.records}
-        if len(row_sources) != len(self.records):
-            msg = "Published wage candidate IDs must be unique"
-            raise ValueError(msg)
         super_awards = () if self.superannuation is None else self.superannuation.awards
         overtime_awards = () if self.overtime is None else self.overtime.awards
         for rules in (

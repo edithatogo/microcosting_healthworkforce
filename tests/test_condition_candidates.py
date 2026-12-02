@@ -46,8 +46,8 @@ def test_published_wage_candidates_enforce_exact_values_and_held_source() -> Non
     with pytest.raises(ValueError, match="held primary source"):
         batch.check_sources(SourceRegistry(records=(source(),)))
     repeated = batch.model_copy(update={"records": (*batch.records, batch.records[0])})
-    with pytest.raises(ValueError, match="candidate IDs must be unique"):
-        PublishedWageCandidates.model_validate_json(repeated.model_dump_json())
+    with pytest.raises(ValueError, match="candidate identities must be unique"):
+        repeated.check_sources(sources)
     malformed = raw.replace(b'"year": "81432"', b'"year": 81432', 1)
     assert_that(malformed != raw)
     with pytest.raises(ValueError, match="valid string"):
