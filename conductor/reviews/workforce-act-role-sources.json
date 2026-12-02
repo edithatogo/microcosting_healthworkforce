@@ -88,6 +88,34 @@
       "holding": "held",
       "authority": "primary",
       "applicability": "unresolved"
+    },
+    {
+      "source_id": "act-chs-research-pharmacist-p71082",
+      "title": "Canberra Health Services Clinical Trials Pharmacist, position P71082",
+      "uri": "https://www.canberrahealthservices.act.gov.au/careers/position-descriptions/allied-health-and-corporate-pds/clinical-trials-pharmacist-pharmacist-level-23-medical-services",
+      "edition": "Position description P71082. Site creation metadata records 27 March 2026. Publication date unspecified.",
+      "jurisdiction": "ACT",
+      "kind": "public employer clinical trials position description",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "a3f24c12a944599ec1f175d03a1df24988bbb49374b997c20854c24b99e021dd",
+      "retrieved_at": "2026-12-02T05:28:58Z",
+      "reason": "The Canberra Hospital position provides dedicated pharmacy services for clinical trials and requires pharmacist registration. The role is Pharmacist Level 2/3. Legal employer, operative instrument, assigned step and employment terms need case evidence."
+    },
+    {
+      "source_id": "act-gazette-clinical-trials-pharmacist-02q3c",
+      "title": "ACT Government Gazette 2 April 2026, Clinical Trials Pharmacist notice 02Q3C",
+      "uri": "https://www.jobs.act.gov.au/__data/assets/pdf_file/0004/3045244/Gazette-2-Apr-2026.pdf",
+      "edition": "Published 2 April 2026, printed pages 9–10. Vacancy 02Q3C dated 1 April 2026, with closing date 26 April.",
+      "jurisdiction": "ACT",
+      "kind": "government gazette recruitment notice",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "59cdf844ed072d5971244359b0927605b791e8203e51949985f777c6a1dc06ed",
+      "retrieved_at": "2026-12-02T05:28:57Z",
+      "reason": "Position 71082 at The Canberra Hospital advertises AUD 99,336–128,816 annually for Pharmacist Level 2/3. The possible personal upgrade to AUD 135,130 is separately identified. The advertised figures match specific historical schedule entries and require case-level pay-step and payroll-date confirmation."
     }
   ]
 }

@@ -42,6 +42,21 @@
         "act-chs-agreement-coverage-20261201",
         "act-chs-aboriginal-health-p72473"
       ]
+    },
+    {
+      "scope_id": "act-chs-clinical-trials-pharmacist-ph2-3",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "Canberra Health Services directorate; employing entity to be confirmed",
+      "occupation": "Clinical Trials Pharmacist, The Canberra Hospital, Garran",
+      "classification": "Pharmacist Level 2/3",
+      "instrument_family": "ACTPS Health Professional Enterprise Agreement 2023-2026",
+      "source_ids": [
+        "act-health-professional-2023-2026",
+        "act-chs-agreement-coverage-20261201",
+        "act-chs-research-pharmacist-p71082",
+        "act-gazette-clinical-trials-pharmacist-02q3c"
+      ]
     }
   ],
   "links": [
@@ -67,6 +82,14 @@
         "jurisdiction": "ACT",
         "profession_family": "aboriginal_torres_strait_islander_health",
         "sector": "public"
+      }
+    },
+    {
+      "scope_id": "act-chs-clinical-trials-pharmacist-ph2-3",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "pharmacy",
+        "sector": "research_academic"
       }
     }
   ]

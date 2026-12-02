@@ -13,7 +13,7 @@ from tests.checks import assert_that
 
 
 def test_act_roles_keep_appointments_and_pay_periods_unresolved() -> None:
-    """Three distinct classifications do not establish an individual's cost."""
+    """Role and classification evidence leaves individual coverage unresolved."""
     reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
     inventory = FineScopeInventory.model_validate_json(
         (reviews / "workforce-act-role-fine-scopes.json").read_text(),
@@ -30,23 +30,32 @@ def test_act_roles_keep_appointments_and_pay_periods_unresolved() -> None:
         "act-chs-clinical-pharmacist-ph2-3": (
             "Pharmacist Level 2/3",
             "pharmacy",
+            "public",
             "act-health-professional-2023-2026",
         ),
         "act-chs-diagnostic-genomics-hp3": (
             "Health Professional Level 3",
             "health_science_pathology",
+            "public",
             "act-health-professional-2023-2026",
         ),
         "act-chs-community-aboriginal-health-po2": (
             "Professional Officer Class 2",
             "aboriginal_torres_strait_islander_health",
+            "public",
             "act-technical-professional-2023-2026",
+        ),
+        "act-chs-clinical-trials-pharmacist-ph2-3": (
+            "Pharmacist Level 2/3",
+            "pharmacy",
+            "research_academic",
+            "act-health-professional-2023-2026",
         ),
     }
     assert_that({item.scope_id for item in inventory.targets} == set(expected))
     for item in inventory.targets:
-        classification, family, agreement = expected[item.scope_id]
-        broad = GapTarget("ACT", family, "public")
+        classification, family, sector, agreement = expected[item.scope_id]
+        broad = GapTarget("ACT", family, sector)
         assert_that(item.classification == classification)
         assert_that(agreement in item.source_ids)
         assert_that(

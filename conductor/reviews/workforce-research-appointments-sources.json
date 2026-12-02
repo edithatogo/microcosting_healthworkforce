@@ -630,6 +630,62 @@
       "sha256": "da555fc235bc63b6a345bc36407faf5e3c9b13eb2eb57a49ae1066481e3bcfe4",
       "retrieved_at": "2026-12-02T05:21:53Z",
       "reason": "The Allied Health report identifies clinician research through the joint Monash Health and Monash University Allied Health Research Unit. It describes the historical programme and clinical research scope. Each cost case needs an actual employer, discipline, employment basis, classification and research allocation."
+    },
+    {
+      "source_id": "act-anu-indigenous-health-fellow-564046",
+      "title": "Australian National University Indigenous health Fellow, vacancy 564046",
+      "uri": "https://jobs.anu.edu.au/jobs/fellow-indigenous-identified-position-canberra-act-act-australia",
+      "edition": "ANU employer notice 564046 captured 2 December 2026. Advertised closing date 6 December 2026.",
+      "jurisdiction": "ACT",
+      "kind": "employer academic research recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "7eacd8365d2ee72fee0a4226432fff9a35e98f159cc69dc451be57fa37187de3",
+      "retrieved_at": "2026-12-02T05:32:03Z",
+      "reason": "The Canberra-based Academic Level C role leads the Mayi Kuwayu Indigenous health and wellbeing study. Advertised terms are full time and fixed term for up to three years from January 2027, with annual base AUD 149,657–166,338 plus superannuation. Confirm the contract and selected step before costing."
+    },
+    {
+      "source_id": "nsw-usyd-dental-radiology-clinical-lecturer",
+      "title": "University of Sydney Dental School academic directory, dental radiology lecturer",
+      "uri": "https://profiles.sydney.edu.au/groups/177820/experts",
+      "edition": "University academic directory, captured 2 December 2026. Original publication date unspecified.",
+      "jurisdiction": "NSW",
+      "kind": "university clinical academic role directory",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "863b070cb643203d60277ba3f069c3a9fad5d6ff240724a61f4400d191a6af1b",
+      "retrieved_at": "2026-12-02T05:46:46Z",
+      "reason": "The Sydney Dental School directory identifies a dentistry-qualified lecturer leading clinical dental radiology teaching and supervising dental research. Establish the paid employment basis, formal grade, effective dates and pay step for a costing case."
+    },
+    {
+      "source_id": "sa-dental-adh-teaching-partnership-2019-2020",
+      "title": "SA Dental Service 2019–2020 Yearbook, Adelaide Dental Hospital Division",
+      "uri": "https://www.dental.sa.gov.au/assets/downloads/Documents/About/Our-organisation/Yearbook-2019-2020.pdf?v=1648095666",
+      "edition": "SA Dental Service Yearbook 2019–2020, PDF page 9.",
+      "jurisdiction": "SA",
+      "kind": "public dental teaching hospital annual report",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "7669270f919afb8a6c8aa9427c0b4fce6c44149eefee465df26fc978aeaf9106",
+      "retrieved_at": "2026-12-02T05:47:25Z",
+      "reason": "The hospital reports that its dental staff provide patient care and clinical supervision for University of Adelaide dental students. This historical joint teaching scope leaves individual employer, grade, paid work allocation and operative dates open."
+    },
+    {
+      "source_id": "sa-nalhn-lmh-clinical-trial-pharmacist-guide-2023",
+      "title": "Lyell McEwin Hospital Clinical Trials Unit Site Information Guide",
+      "uri": "https://www.sahealth.sa.gov.au/wps/wcm/connect/4d36d0fb-a0a6-4ee8-99c6-d954b11fb47d/CTU%2BSite%2BInformation%2BGuide%2BV1_08%2BJan%2B2020.pdf?MOD=AJPERES",
+      "edition": "Version 1.0 dated 20 December 2023 as printed in the PDF; historical 2020 URL filename.",
+      "jurisdiction": "SA",
+      "kind": "public hospital clinical trials site guide",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "7b44db38acb1e05f0d3adbb8c966f981732052b65dff9ab1425e39551a36e9e6",
+      "retrieved_at": "2026-12-02T05:46:47Z",
+      "reason": "The Northern Adelaide Local Health Network guide identifies a clinical trial pharmacist at Lyell McEwin Hospital. The role supplies a scope for clinical research. Verify actual employer, classification, trial time, employment basis and operative dates in any cost case."
     }
   ]
 }
