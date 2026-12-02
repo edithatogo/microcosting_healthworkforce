@@ -100,6 +100,20 @@
       "sha256": "79caa9aab998806c3af22b1a3af395fe4fd5a2b5cdba72967cc81298e3ff8f39",
       "retrieved_at": "2026-12-01T21:38:46Z",
       "reason": "Advertised role, classification and range do not establish an appointment, applicable agreement, pay point, actual payroll period or entitlement."
+    },
+    {
+      "source_id": "tas-doh-ot-clinical-education-526834",
+      "title": "Tasmanian Department of Health Occupational Therapy Lead, Clinical Education and Support 526834",
+      "uri": "https://careers.jobs.tas.gov.au/jobs/occupational-therapy-lead-clinical-education-and-support-526834-north-west-tas-australia",
+      "edition": "Employer advertisement 526834 captured 2 December 2026. Advertised closing date 2 December 2026.",
+      "jurisdiction": "TAS",
+      "kind": "public employer allied health clinical education position",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "e80032e05e1f72dc0609ef1206e5f5e358261c1e7ca9217dd4cf26d00d239e11",
+      "retrieved_at": "2026-12-02T05:43:46Z",
+      "reason": "Hospitals North West advertises Allied Health Professional Level 4, permanent part-time day work up to 38 hours per fortnight. The headline AUD 131,122–138,984 matches the December 2025 AHP4-3 and AHP4-4 Qual entries. The prose gives a different lower figure and a truncated upper figure. The held agreement gives dated ordinary and qualification-dependent steps. Select actual work pattern, pay point, qualifications and first full pay period."
     }
   ]
 }

@@ -714,6 +714,118 @@
       "source_ids": [
         "sa-nalhn-lmh-clinical-trial-pharmacist-guide-2023"
       ]
+    },
+    {
+      "scope_id": "act-chs-general-medicine-conjoint-research",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector and optional university appointment",
+      "employer_class": "Public hospital specialist with optional conjoint role",
+      "employer": null,
+      "occupation": "Specialist in General Medicine with research and teaching",
+      "classification": null,
+      "employment_type": "Permanent",
+      "work_pattern": null,
+      "source_ids": [
+        "act-chs-general-medicine-conjoint-specialist"
+      ]
+    },
+    {
+      "scope_id": "act-ambulance-paramedic-clinical-educator",
+      "jurisdiction": "ACT",
+      "industrial_system": "ACT public sector",
+      "employer_class": "Public ambulance clinical education",
+      "employer": null,
+      "occupation": "Paramedic Clinical Educator",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "act-esa-graduate-paramedicine-clinical-educator"
+      ]
+    },
+    {
+      "scope_id": "vic-monash-gastroenterology-clinical-academic",
+      "jurisdiction": "VIC",
+      "industrial_system": "Victorian public health and university employment",
+      "employer_class": "Hospital and university clinical academic appointment",
+      "employer": null,
+      "occupation": "Gastroenterologist with academic research duties",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "vic-monash-gastroenterology-clinical-academic-directory"
+      ]
+    },
+    {
+      "scope_id": "sa-flinders-paramedicine-clinical-academic",
+      "jurisdiction": "SA",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University paramedicine academic appointment",
+      "employer": "Flinders University",
+      "occupation": "Registered paramedic in academic teaching and research",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "sa-flinders-regional-paramedicine-education"
+      ]
+    },
+    {
+      "scope_id": "wa-uwa-paediatric-dentistry-research-lead",
+      "jurisdiction": "WA",
+      "industrial_system": "National system, university employment",
+      "employer_class": "University clinical dentistry research",
+      "employer": "University of Western Australia",
+      "occupation": "Paediatric dentistry research programme lead",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "wa-uwa-paediatric-oral-health-research-programme"
+      ]
+    },
+    {
+      "scope_id": "wa-emhs-clinical-trials-pharmacist",
+      "jurisdiction": "WA",
+      "industrial_system": "WA public health employment",
+      "employer_class": "Public hospital clinical trials pharmacy",
+      "employer": null,
+      "occupation": "Clinical Trials Pharmacist",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "wa-emhs-research-governance-oct2025"
+      ]
+    },
+    {
+      "scope_id": "tas-southern-community-pharmacy-researcher",
+      "jurisdiction": "TAS",
+      "industrial_system": null,
+      "employer_class": "Community pharmacy research programme",
+      "employer": null,
+      "occupation": "Pharmacist researcher, southern Tasmania",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "tas-utas-medication-outcomes-pharmacist-trial-protocol"
+      ]
+    },
+    {
+      "scope_id": "nt-hospital-clinical-trials-pharmacy-service",
+      "jurisdiction": "NT",
+      "industrial_system": null,
+      "employer_class": "Hospital clinical trials pharmacy service",
+      "employer": null,
+      "occupation": "Clinical Trials Pharmacist",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
+      "source_ids": [
+        "nt-health-clinical-trials-pharmacy-service-presentation"
+      ]
     }
   ],
   "links": [
@@ -1121,6 +1233,70 @@
       "scope_id": "sa-nalhn-lmh-clinical-trial-pharmacist",
       "broad": {
         "jurisdiction": "SA",
+        "profession_family": "pharmacy",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "act-chs-general-medicine-conjoint-research",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "medical",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "act-ambulance-paramedic-clinical-educator",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "ambulance_paramedic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-monash-gastroenterology-clinical-academic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "medical",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "sa-flinders-paramedicine-clinical-academic",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "ambulance_paramedic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "wa-uwa-paediatric-dentistry-research-lead",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "dental",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "wa-emhs-clinical-trials-pharmacist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "pharmacy",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "tas-southern-community-pharmacy-researcher",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "pharmacy",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-hospital-clinical-trials-pharmacy-service",
+      "broad": {
+        "jurisdiction": "NT",
         "profession_family": "pharmacy",
         "sector": "research_academic"
       }

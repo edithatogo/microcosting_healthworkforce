@@ -85,6 +85,22 @@
       "source_ids": [
         "tas-doh-ic-paramedic-register-2026"
       ]
+    },
+    {
+      "scope_id": "tas-doh-occupational-therapy-education-lead-ahp4",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian state public sector",
+      "employer_class": "Tasmanian Department of Health; individual appointment to be confirmed",
+      "employer": null,
+      "occupation": "Occupational Therapy Lead - Clinical Education and Support",
+      "classification": "Allied Health Professional Level 4",
+      "employment_type": "Permanent",
+      "work_pattern": "Part-time day work up to 38 hours per fortnight",
+      "source_ids": [
+        "tas-allied-health-agreement-2025",
+        "tas-doh-ot-clinical-education-526834"
+      ],
+      "instrument_family": "Allied Health Professionals Public Sector Union Wages Agreement 2025"
     }
   ],
   "links": [
@@ -142,6 +158,14 @@
         "jurisdiction": "TAS",
         "profession_family": "ambulance_paramedic",
         "sector": "public"
+      }
+    },
+    {
+      "scope_id": "tas-doh-occupational-therapy-education-lead-ahp4",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "allied_health",
+        "sector": "research_academic"
       }
     }
   ]

@@ -91,6 +91,14 @@
         "profession_family": "pharmacy",
         "sector": "research_academic"
       }
+    },
+    {
+      "scope_id": "act-chs-diagnostic-genomics-hp3",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "health_science_pathology",
+        "sector": "research_academic"
+      }
     }
   ]
 }

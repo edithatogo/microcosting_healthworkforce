@@ -69,11 +69,21 @@ def test_tas_register_links_roles_without_assuming_a_worker_or_pay_point() -> No
             "Intensive Care Paramedic",
             "tas-doh-ic-paramedic-register-2026",
         ),
+        "tas-doh-occupational-therapy-education-lead-ahp4": (
+            "Occupational Therapy Lead - Clinical Education and Support",
+            "allied_health",
+            "Allied Health Professional Level 4",
+            "tas-doh-ot-clinical-education-526834",
+        ),
     }
     assert_that({item.scope_id for item in inventory.targets} == set(roles))
     for item in inventory.targets:
         occupation, family, classification, source_id = roles[item.scope_id]
-        broad = GapTarget("TAS", family, "public")
+        clinical_education = (
+            item.scope_id == "tas-doh-occupational-therapy-education-lead-ahp4"
+        )
+        sector = "research_academic" if clinical_education else "public"
+        broad = GapTarget("TAS", family, sector)
         assert_that(item.occupation == occupation)
         assert_that(item.classification == classification)
         assert_that(source_id in item.source_ids)
@@ -89,11 +99,18 @@ def test_tas_register_links_roles_without_assuming_a_worker_or_pay_point() -> No
             {
                 "employer",
                 "pay_point",
-                "employment_type",
                 "effective_from",
                 "effective_to",
             }.issubset(report.missing_dimensions[item.scope_id]),
         )
+        if clinical_education:
+            assert_that(item.employment_type == "Permanent")
+            assert_that(
+                item.work_pattern == "Part-time day work up to 38 hours per fortnight",
+            )
+            assert_that("tas-allied-health-agreement-2025" in item.source_ids)
+        else:
+            assert_that("employment_type" in report.missing_dimensions[item.scope_id])
     oral = next(
         item
         for item in inventory.targets
