@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "nsw-health-joint-clinical-academic",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public sector",
+      "employer_class": "NSW Health Service secondary public hospital appointment",
+      "occupation": "Clinical Academic",
+      "classification": "Clinical Academic",
+      "instrument_family": "PD2019_055 and IB2026_006",
+      "source_ids": [
+        "nsw-pd2019-055-clinical-academics",
+        "nsw-ib2026-006-clinical-academic-rates"
+      ]
+    },
+    {
+      "scope_id": "vic-monash-kingston-food-services",
+      "jurisdiction": "VIC",
+      "industrial_system": "Victorian public health",
+      "employer_class": "Monash Health advertised appointment",
+      "occupation": "Food Services Assistant, Kingston Centre",
+      "employment_type": "Ongoing",
+      "work_pattern": "Part time",
+      "source_ids": [
+        "vic-monash-food-services-9913"
+      ]
+    },
+    {
+      "scope_id": "vic-monash-paediatric-oncology-research",
+      "jurisdiction": "VIC",
+      "industrial_system": "Victorian public health",
+      "employer_class": "Monash Health advertised appointment",
+      "occupation": "Clinical Research Associate, Haematology and Oncology",
+      "employment_type": "Fixed term",
+      "work_pattern": "Part time, 7.6 hours per week in the description",
+      "source_ids": [
+        "vic-monash-clinical-research-9857"
+      ]
+    },
+    {
+      "scope_id": "saas-level2-ambulance-paramedic",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian public sector",
+      "employer_class": "SA Ambulance Service covered salaried appointment",
+      "occupation": "Ambulance Paramedic",
+      "classification": "Level 2",
+      "instrument_family": "SA Ambulance Service Enterprise Agreement 2025",
+      "source_ids": [
+        "saas-salaried-2025-march-2026-compilation",
+        "saas-salaried-2025-award-advice-20260217"
+      ]
+    },
+    {
+      "scope_id": "sa-nalhn-trials-coordinator-po-1",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian public sector",
+      "employer_class": "Northern Adelaide Local Health Network advertised appointment",
+      "occupation": "Clinical Trials Coordinator, Lyell McEwin Hospital",
+      "classification": "PO-1",
+      "employment_type": "Temporary",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "sa-nalhn-clinical-trials-coordinator-954881"
+      ]
+    },
+    {
+      "scope_id": "sa-nalhn-trials-coordinator-ops4",
+      "jurisdiction": "SA",
+      "industrial_system": "South Australian public sector",
+      "employer_class": "Northern Adelaide Local Health Network advertised appointment",
+      "occupation": "Clinical Trials Coordinator, Lyell McEwin Hospital",
+      "classification": "OPS4",
+      "employment_type": "Temporary",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "sa-nalhn-clinical-trials-coordinator-954881"
+      ]
+    },
+    {
+      "scope_id": "wa-rph-transport-officer",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian public sector",
+      "employer_class": "Royal Perth Hospital appointment within the covered WA Health system",
+      "occupation": "Transport Officer (Royal Perth Hospital)",
+      "classification": "Hospital Worker Level 7",
+      "instrument_family": "WA Hospital Support Workers Industrial Agreement 2024",
+      "source_ids": [
+        "wa-hospital-support-2024-wairc-00964"
+      ]
+    },
+    {
+      "scope_id": "wa-wachs-all-purpose-orderly-ambulance",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian public sector",
+      "employer_class": "Covered hospital appointment at Derby, Fitzroy Crossing or Halls Creek",
+      "occupation": "All Purpose Orderly on regular ambulance duties",
+      "classification": "Hospital Worker Level 3/4",
+      "work_pattern": "Regularly rostered ambulance duties",
+      "instrument_family": "WA Hospital Support Workers Industrial Agreement 2024",
+      "source_ids": [
+        "wa-hospital-support-2024-wairc-00964"
+      ]
+    },
+    {
+      "scope_id": "wa-hospital-sterilisation-technician",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian public sector",
+      "employer_class": "Covered WA Health hospital support appointment",
+      "occupation": "Sterilisation Technician",
+      "classification": "Hospital Worker Level 11",
+      "instrument_family": "WA Hospital Support Workers Industrial Agreement 2024",
+      "source_ids": [
+        "wa-hospital-support-2024-wairc-00964"
+      ]
+    },
+    {
+      "scope_id": "wa-hospital-orderly-patient-handling",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian public sector",
+      "employer_class": "Covered WA Health hospital support appointment",
+      "occupation": "Orderly (handling patients)",
+      "classification": "Hospital Worker Level 1/2",
+      "instrument_family": "WA Hospital Support Workers Industrial Agreement 2024",
+      "source_ids": [
+        "wa-hospital-support-2024-wairc-00964"
+      ]
+    },
+    {
+      "scope_id": "wa-health-aboriginal-health-worker-level1",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian public sector",
+      "employer_class": "Employer covered by the WA Health industrial agreement",
+      "occupation": "Aboriginal Health Worker",
+      "classification": "Level 1",
+      "instrument_family": "WA Health Enrolled Nurses and Health Workers Industrial Agreement 2024",
+      "source_ids": [
+        "wa-health-workers-2024-wairc-00291"
+      ]
+    },
+    {
+      "scope_id": "wa-health-uwa-joint-clinical-academic",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian public sector",
+      "employer_class": "Named WA Health Service Provider jointly employing a University of Western Australia clinical academic",
+      "occupation": "Clinical Academic, health-service component",
+      "classification": "Clinical Academic",
+      "instrument_family": "WA Medical Practitioners (Clinical Academics) AMA Industrial Agreement 2026",
+      "source_ids": [
+        "wa-medical-clinical-academics-2026"
+      ]
+    },
+    {
+      "scope_id": "tas-health-aboriginal-liaison-officer",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian public sector",
+      "employer_class": "Tasmanian public hospital workforce identified by Department of Health",
+      "occupation": "Aboriginal Health Liaison Officer",
+      "source_ids": [
+        "tas-doh-submission-129-aboriginal-liaison"
+      ]
+    },
+    {
+      "scope_id": "nt-health-aeromedical-retrieval-consultant",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "NT Department of Health advertised appointment",
+      "occupation": "Medical Retrieval Consultant, Coordination",
+      "classification": "SMO2.1–SMO2.3",
+      "employment_type": "Casual",
+      "source_ids": [
+        "nt-health-medical-retrieval-360658"
+      ]
+    },
+    {
+      "scope_id": "nt-health-nurse-research-specialist",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "NT Department of Health advertised appointment",
+      "occupation": "Nurse Research Specialist",
+      "classification": "Nurse Level 4",
+      "employment_type": "Fixed term",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "nt-health-nurse-research-362395"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "nsw-health-joint-clinical-academic",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "research_academic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-monash-kingston-food-services",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "operational_support",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-monash-paediatric-oncology-research",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "saas-level2-ambulance-paramedic",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "sa-nalhn-trials-coordinator-po-1",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "research_academic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "sa-nalhn-trials-coordinator-ops4",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "research_academic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-rph-transport-officer",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-wachs-all-purpose-orderly-ambulance",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-hospital-sterilisation-technician",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-hospital-orderly-patient-handling",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "operational_support",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-health-aboriginal-health-worker-level1",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-health-uwa-joint-clinical-academic",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "research_academic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "tas-health-aboriginal-liaison-officer",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nt-health-aeromedical-retrieval-consultant",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nt-health-nurse-research-specialist",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "research_academic",
+        "sector": "public"
+      }
+    }
+  ]
+}

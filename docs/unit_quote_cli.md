@@ -99,6 +99,25 @@ microcosting-healthworkforce-units \
   --output /tmp/vic-pharmacist-events.json
 ```
 
+### Royal Perth transport example
+
+The fictional covered Level 7 first-year Transport Officer uses the clause
+19.1 weekly base amounts of AUD 1,349.46 before 5 August 2026 and AUD 1,414.46
+from that date. The snapshot supplies a half-week on 5 August for exactly
+AUD 707.23. The event request supplies a quarter-week to each side of the
+change for exactly AUD 690.98. The user supplies the dated quote IDs and
+quantities. Clause 19.2 lists the Royal Perth appointment under Level 7.
+[Wage table, PDF page 35](https://www.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Miscellaneous-workers/WA-Health-System--United-Workers-Union-WA--Hospital-Support-Workers-Industrial-Agreement-2024.pdf#page=35)
+
+```sh
+microcosting-healthworkforce-units \
+  --release examples/dapane/wa-rph-transport-synthetic-reference.json \
+  --request examples/dapane/wa-rph-transport-synthetic-events.json \
+  --output /tmp/wa-rph-transport-events.json
+```
+
+Use `wa-rph-transport-synthetic-request.json` and a fresh output path to run the snapshot.
+
 ## Output and exact arithmetic
 
 The output envelope carries `schema_version: 1`, explicit `mode`, snapshot

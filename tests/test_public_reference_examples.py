@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import NamedTuple, cast
 
 import pytest
+from pydantic import TypeAdapter
 
 from microcosting_healthworkforce.dapane_adapter import (
     DapaneQuoteBinding,
@@ -20,6 +21,7 @@ from microcosting_healthworkforce.unit_quotes import (
     UnitQuoteRelease,
     price_units,
 )
+from microcosting_healthworkforce.unit_quotes_cli import UnitQuoteRun, main
 from tests.checks import assert_that
 lazy from microcosting_healthworkforce.dapane_adapter import JsonObject
 
@@ -267,3 +269,44 @@ def test_nsw_pharmacist_weekly_reference_replays_in_dapane() -> None:
     )
     totals = cast("JsonObject", report["totals"])
     assert_that(totals["exact"] == {"numerator": "100137", "denominator": "80"})
+
+
+def test_royal_perth_transport_replays_both_weekly_rates(tmp_path: Path) -> None:
+    """The base quote changes on 5 August and retains exact fractional cents."""
+    prefix = "wa-rph-transport-synthetic"
+    release_path = _EXAMPLES / f"{prefix}-reference.json"
+    results: list[UnitQuoteRun] = []
+    for request in ("request", "events"):
+        output = tmp_path / f"{request}.json"
+        assert_that(
+            main(
+                [
+                    "--release",
+                    str(release_path),
+                    "--request",
+                    str(_EXAMPLES / f"{prefix}-{request}.json"),
+                    "--output",
+                    str(output),
+                ],
+            )
+            == 0,
+        )
+        results.append(TypeAdapter(UnitQuoteRun).validate_json(output.read_bytes()))
+    snapshot, events = results
+    assert_that(snapshot.mode == "snapshot")
+    assert_that(snapshot.as_of == date(2026, 8, 5))
+    assert_that(snapshot.result.total == Fraction(70723, 100))
+    assert_that(events.mode == "events")
+    assert_that(events.result.total == Fraction(34549, 50))
+    earlier, later = events.result.rows
+    assert_that(
+        (earlier.cost, later.cost) == (Fraction(67473, 200), Fraction(70723, 200)),
+    )
+    assert_that(earlier.quote.ends_on == later.quote.starts_on == date(2026, 8, 5))
+    release = UnitQuoteRelease.model_validate_json(release_path.read_bytes())
+    assert_that(release.sources.records[0].kind == "synthetic")
+    with pytest.raises(ValueError, match="outside"):
+        price_units(
+            release,
+            (earlier.quantity.model_copy(update={"valued_on": date(2026, 8, 5)}),),
+        )
