@@ -870,6 +870,27 @@ reproduced the counts outside the checkout using the register files from the
 source archive. All runtime files matched the previously qualified wheel.
 [Appointment evidence](../../reviews/workforce-costing-scope-20261130.md#south-australian-university-appointment-routes--2-december-2026)
 
+### Regional academic and research appointments — 2 December 2026
+
+Eleven held primary editions add ten conditional research scopes across NSW,
+SA, TAS and NT. The Sydney and Hobart paramedicine scopes share one source.
+Six Flinders scopes link to the existing agreement for instrument review at
+the relevant date. The NSW clinical trials nursing route retains the actual
+award classification as a required input. All 576 default prices are excluded.
+
+The candidate handoff records 55 of 96 research references and 439 of 576
+overall. It reconciles 104 fine scopes and 114 links to 91 broad cells, with
+102 source identities and 94 held fingerprints. Forty-one research routes
+and both original Victorian wage inputs still require evidence. The 96
+purchased-service routes require their own contracts.
+
+Forty-seven affected tests passed on Python 3.15.2. The installed handoff
+matched the current checkout and all 38 source archive input fingerprints.
+The review confirmed exactly ten new references and all 576 default
+exclusions. The installed wheel and the archive match the 100 tracked runtime
+files byte for byte.
+[Regional appointment evidence](../../reviews/workforce-costing-scope-20261130.md#regional-academic-and-research-appointments--2-december-2026)
+
 ## Phase 5: Coverage release, documentation and terminal handoff
 
 - [~] Task: Produce a versioned coverage release and source-to-extraction handoff.

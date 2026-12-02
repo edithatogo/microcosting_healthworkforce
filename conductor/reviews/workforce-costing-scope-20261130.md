@@ -13,11 +13,11 @@ such scopes. Review these scopes individually.
 | Public | 96 | 96 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 45 | Identify the appointing university, hospital or institute and the staff stream. |
+| Research and academic | 96 | 55 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 429 targets have at least one specific salary, condition or source-scope
+The 439 targets have at least one specific salary, condition or source-scope
 reference for a defined subset of employers or roles.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,8 +29,8 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 147 targets have
-a source route and documented appointment evidence requirements. The 1,329
+not an accepted price. The other 137 targets comprise 41 research appointment
+routes and 96 purchased-service exclusions. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
@@ -105,6 +105,28 @@ operative date before using the current amounts for a later appointment.
 [Agreement](https://staff.flinders.edu.au/content/dam/staff/pc/enterprise-agreement/enterprise-agreement-2023-2026/enterprise_agreement_2023-2026.pdf)
 · [Salary table](https://staff.flinders.edu.au/content/dam/staff/pc/salary-rates/prof_and_acad_staff_salary_rates.pdf)
 · [November bargaining update](https://news.flinders.edu.au/blog/2026/11/24/flinders-moves-to-reward-staff-sooner-with-18-per-cent-pay-rise-and-new-benefits/)
+
+### Regional academic and research appointments — 2 December 2026
+
+Eleven held primary editions support ten new research references. The
+University of Tasmania expression of interest covers registered paramedics
+at two campuses and shares one source fingerprint across those scopes.
+
+| Jurisdiction | Scoped appointment evidence | Needed before costing |
+| --- | --- | --- |
+| NSW | Notre Dame Sydney Indigenous Health Lecturer at Level B, University of Tasmania Sydney casual paramedicine tutoring, and South Western Sydney Local Health District clinical trials nursing. | Select the academic pay step, tutoring activity and hours, or the actual nursing award classification and engagement. |
+| SA | Flinders Riverland Aboriginal Health Lecturer at Level B and the Adelaide Level B nursing lecturer route. | Verify the relevant academic salary edition, pay step and appointment terms. |
+| TAS | University of Tasmania Hobart casual paramedicine tutoring. | Verify the appointment, classified tutoring activity, hours and applicable pay schedule. |
+| NT | Flinders Darwin Aboriginal and Torres Strait Islander Health and Paramedicine Level B lecturer roles, the Level C NT Medical Program clinical senior lecturer role, and Nhulunbuy Level B remote allied-health teaching and research. | Confirm the appointed discipline and applicable instrument, step and dates. Apply any hospital appointment under its own conditions. |
+
+The NSW Health coding bulletin records the removal of the research suffix
+from nursing classifications in 2014. The district careers page identifies
+the nursing opportunity category and leaves the grade open. The Flinders
+descriptions retain their printed update dates. Check the operative agreement
+and any successor for the chosen valuation period. The held bytes and source
+fingerprints are identified in the linked register.
+[Employer sources](workforce-research-appointments-sources.json) ·
+[Appointment scopes](workforce-research-appointments-fine-scopes.json)
 
 ### Public hospital, ambulance and research appointments — 2 December 2026
 
