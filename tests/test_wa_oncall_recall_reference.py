@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from fractions import Fraction
 from hashlib import sha256
@@ -17,6 +17,7 @@ from microcosting_healthworkforce.dapane_adapter import (
     evaluate_dapane,
     export_dapane_quotes,
 )
+from microcosting_healthworkforce.exclusive_quotes import price_on_call_and_recall
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from scripts import replay_wa_oncall_recall as reference
 from scripts import replay_wa_repeat_recall as repeat_reference
@@ -55,6 +56,79 @@ def test_separate_roster_periods_price_exactly(scenario: tuple[Path, Path]) -> N
     assert_that(prices == [Decimal(165) * Decimal("1.5"), Decimal("26.02")])
     digest = sha256(scenario[1].read_bytes()).hexdigest()
     assert_that(result.rule.source_sha256 == digest)
+
+
+@pytest.mark.parametrize(
+    ("start_minutes", "end_minutes", "recall_hours", "on_call_hours"),
+    [
+        (30, 210, Fraction(3), Fraction(1)),
+        (-10, 10, Fraction(1, 3), Fraction(23, 6)),
+        (0, 240, Fraction(4), Fraction(0)),
+    ],
+)
+def test_paid_recall_excludes_only_overlapping_on_call(
+    scenario: tuple[Path, Path],
+    start_minutes: int,
+    end_minutes: int,
+    recall_hours: Fraction,
+    on_call_hours: Fraction,
+) -> None:
+    """Price the supplied recall and exclude it from one eligible hourly roster."""
+    selected = reference.replay(*scenario)
+    release = UnitQuoteRelease.model_validate_json(
+        json.dumps(json.loads(scenario[0].read_bytes())["release"]),
+    )
+    recall, on_call = selected.allocations
+    start = recall.starts_at
+    roster = on_call.model_copy(update={"starts_at": start, "quantity": Fraction(4)})
+    paid = recall.model_copy(
+        update={
+            "starts_at": start + timedelta(minutes=start_minutes),
+            "ends_at": start + timedelta(minutes=end_minutes),
+            "quantity": recall_hours,
+        },
+    )
+    combined = price_on_call_and_recall(selected.rule, release, roster, (paid,))
+    assert_that(combined.roster == roster)
+    assert_that(paid in combined.result.allocations)
+    on_call_rows = [
+        row for row in combined.result.prices.rows if row.quote.component == "on_call"
+    ]
+    assert_that(
+        sum((row.quantity.quantity for row in on_call_rows), Fraction(0))
+        == on_call_hours,
+    )
+    assert_that(
+        combined.result.prices.total
+        == Fraction(495, 2) * recall_hours + Fraction(1301, 50) * on_call_hours,
+    )
+
+
+def test_on_call_and_recall_rejects_nonhourly_quantities_and_overlaps(
+    scenario: tuple[Path, Path],
+) -> None:
+    """Paid windows require exact durations and a disjoint recall ledger."""
+    selected = reference.replay(*scenario)
+    release = UnitQuoteRelease.model_validate_json(
+        json.dumps(json.loads(scenario[0].read_bytes())["release"]),
+    )
+    recall, on_call = selected.allocations
+    with pytest.raises(ValueError, match="elapsed hours"):
+        price_on_call_and_recall(
+            selected.rule,
+            release,
+            on_call,
+            (recall.model_copy(update={"quantity": Fraction(2)}),),
+        )
+    with pytest.raises(ValueError, match="windows overlap"):
+        price_on_call_and_recall(
+            selected.rule,
+            release,
+            on_call,
+            (recall, recall.model_copy(update={"allocation_id": "duplicate-time"})),
+        )
+    only_on_call = price_on_call_and_recall(selected.rule, release, on_call, ())
+    assert_that(only_on_call.result.prices.total == Fraction(1301, 50))
 
 
 def test_repeat_recall_preserves_work_and_one_guarantee(
