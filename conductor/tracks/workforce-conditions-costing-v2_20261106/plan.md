@@ -686,11 +686,38 @@ existing assumption/input lineage, profile and row-link tests passed on Python
 offline-built wheel reproduced all five links and section counts outside the
 checkout.
 
+### Address-level DSA cost replay — 2 December 2026
+
+The [installed replay](../../../docs/workbook_dsa_aggregate.md#replay-state-and-all-costs-against-the-earlier-workbook)
+binds both workbook editions and checks all 4,460 DSA source cells and their
+defined names. It maps the candidate profile's ten axes, three bounds and
+two units to the 25 state and five ALL rows. It reuses the existing
+arithmetic compiler for 51 distinct expressions. The original inputs and
+formula coordinates remain traceable. The final state axis varies leave
+loading and the final ALL axis varies salary.
+
+All 1,800 computations exactly match the earlier saved workbook.
+The delivered edition has an absent cache at each selected address.
+The only blank operand is `AK34` under the reviewed `CW34` formula. It
+remains blank in the extraction. The replay uses the original arithmetic
+zero for that formula and leaves `AK39` outside the calculation. It uses
+recomputed annual values for hourly results and preserves failed cache
+comparisons. The prior 900 publication literals and 17 historical flags
+retain their separate qualification.
+
+Seventeen affected tests passed on Python 3.15.2, and all four new tests
+also passed from the extracted source archive. The installed wheel
+reproduced the full DSA receipt outside the checkout. The five-year
+ALL projection receipt matched the preceding installed wheel byte for
+byte after the cache comparison helpers were shared.
+
 - [~] Task: Verify the semantic mapping and unit tests.
   - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
     component dollars/shares, Medicare data/method notes and assumptions.
   - [ ] Cover DSA inputs and wide/long/publication outputs, PSA-labelled archived
     bounds, fixed-header inputs, summaries, empty percentage sheet and scalar archive.
+  - [x] Verify the 1,800 historical DSA state and ALL output formulas by address,
+    including the original blank input and the distinct final axes.
   - [ ] Cover 1.5 versus 0.015 indexation, currency under reused percentage labels,
     display versus numeric columns, state/order variants and duplicate identities.
 - [~] Task: Implement typed semantic tables with explicit archive status.
