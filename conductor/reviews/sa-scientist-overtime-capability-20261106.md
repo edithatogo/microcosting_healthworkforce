@@ -150,3 +150,26 @@ the rounding helper, then prices 4.25 payable hours at AUD 60. Cash is
 AUD 255. Leave credit and the base cost adjustment use the original
 worked duration. This test assumes the rounding rule applies to the
 time-off cash case. Current payroll applicability remains open.
+
+## Reviewed cash hours by tier
+
+For ordinary cash overtime, set `DailyHistory.tiered_cash_payable_hours`
+to one `TierCashHours` entry per rule threshold in schedule order. Give
+each entry its `starts_at_hours` and `payable_hours`, including explicit
+zeros. Submit the original activity interval and complete preceding
+history. Use this input on its own for cash payment.
+
+The worked time and prior history determine how much salary has already
+been counted in each tier. The supplied payable hours determine cash
+at each tier's capped rate. The API returns the base ledger and exact
+per-tier adjustments. Retain the reviewed hours and their allocation
+evidence with the original request.
+
+In a fictional 4-hour 8-minute case, the reviewed allocation uses 3 cash
+hours at AUD 60 and 1.25 at AUD 80. Cash is AUD 280. A separate AUD 1 per
+hour allowance uses the original worked time of 62/15 hours. The exact
+total is AUD 4,262/15. The November 2025 reprint gives the tier rates and
+quarter-hour provision. The fixture supplies the allocation of the rounded
+remainder. A current payroll case needs evidence for that allocation,
+applicable transitions and worker eligibility.
+[SAET reprint, PDF p. 13](https://www.saet.sa.gov.au/app/uploads/2025/11/279p.pdf#page=13)

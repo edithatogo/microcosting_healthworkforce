@@ -1691,6 +1691,16 @@ AUD 100/hour while subtracting only four hours of pre-counted salary.
 Multiple tiers require a reviewed allocation and reject the override.
 All 17 capped-overtime tests passed.
 
+The capped daily API now accepts [reviewed cash hours by tier](../../reviews/sa-scientist-overtime-capability-20261106.md#reviewed-cash-hours-by-tier).
+It uses actual work and preceding hours to subtract the salary already
+counted in each tier, and uses reviewed payable hours for the replacement
+cash. Other worked-hour components retain the original interval. The
+synthetic two-tier case costs exactly AUD 4,262/15, including the worked-time
+allowance. The reviewed allocation is an explicit input. Actual payroll
+composition and the South Australian case's applicability remain open.
+Thirty-five focused tests passed on Python 3.15.2. An installed wheel
+reproduced the same exact total outside the checkout.
+
 ## NT nursing salary commencement comparison
 
 [Clause 19 of the NT nursing and midwifery agreement](https://ocpe.nt.gov.au/__data/assets/pdf_file/0003/1262595/ntps-nurses-and-midwives-2022-2026-enterprise-agreement.PDF)

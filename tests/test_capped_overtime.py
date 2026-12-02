@@ -11,6 +11,7 @@ from microcosting_healthworkforce.capped_overtime import (
     CappedDailyRule,
     DailyHistory,
     DailyTier,
+    TierCashHours,
     cost_capped_daily_overtime,
     quarter_hour_cash_duration,
 )
@@ -281,7 +282,7 @@ def test_flat_holiday_cash_replaces_precounted_salary() -> None:
     holiday = rule().model_copy(
         update={
             "tiers": (
-                DailyTier(starts_at_hours=Decimal(0), multiplier=Decimal("2.5")),
+                DailyTier(starts_at_hours=Decimal("0.00"), multiplier=Decimal("2.5")),
             ),
         },
     )
@@ -304,6 +305,7 @@ def test_flat_holiday_cash_replaces_precounted_salary() -> None:
     rounded = cost_capped_daily_overtime(release(), holiday, activity(), "UTC", history)
     assert_that(rounded.total == Fraction(425))
     assert_that(rounded.adjustments[0].adjustment == Fraction(225))
+    assert_that(rounded.adjustments[0].tier_start.as_tuple() == Decimal(0).as_tuple())
     with pytest.raises(ValueError, match="require a single tier"):
         cost_capped_daily_overtime(release(), rule(), activity(), "UTC", history)
 
@@ -326,6 +328,105 @@ def test_reviewed_time_off_payable_hours_preserve_worked_credit() -> None:
     assert_that(result.adjustments[0].adjustment == Fraction(145, 3))
     with pytest.raises(ValueError, match="require a time-off rule"):
         cost_capped_daily_overtime(release(), rule(), shift, "UTC", history)
+
+
+def test_reviewed_cash_hours_replace_salary_across_two_tiers() -> None:
+    """Four hours and eight minutes stay in the base and allowance ledger."""
+    original = activity()
+    worked = timedelta(hours=4, minutes=8)
+    shift = original.model_copy(update={"ends_at": original.starts_at + worked})
+    prices = release()
+    prices = prices.model_copy(
+        update={
+            "conditions": (
+                *prices.conditions,
+                condition("allowance", "fixed_annual", "2000", "AUD/year"),
+            ),
+        },
+    )
+    history = DailyHistory.model_validate_json(
+        """
+        {
+          "prior_hours": "0",
+          "complete": true,
+          "tiered_cash_payable_hours": [
+            {"starts_at_hours": "0", "payable_hours": "3"},
+            {"starts_at_hours": "3", "payable_hours": "1.25"}
+          ]
+        }
+        """,
+    )
+    result = cost_capped_daily_overtime(prices, rule(), shift, "UTC", history)
+    assert_that(quarter_hour_cash_duration(worked) == timedelta(hours=4, minutes=15))
+    assert_that(result.base.segments[0].ends_at == shift.ends_at)
+    assert_that(
+        Fraction(result.base.exact_total_numerator, result.base.exact_total_denominator)
+        == Fraction(1054, 5),
+    )
+    assert_that(
+        [row.hours for row in result.adjustments] == [Fraction(3), Fraction(5, 4)],
+    )
+    assert_that(
+        [row.adjustment for row in result.adjustments]
+        == [Fraction(30), Fraction(130, 3)],
+    )
+    assert_that(result.total == Fraction(280) + Fraction(62, 15))
+
+
+def test_zero_payable_cash_keeps_original_work_and_prior_tier() -> None:
+    """An explicit zero removes counted salary while retaining twenty worked minutes."""
+    original = activity()
+    shift = original.model_copy(
+        update={"ends_at": original.starts_at + timedelta(minutes=20)},
+    )
+    history = DailyHistory(
+        prior_hours=Decimal(3),
+        complete=True,
+        tiered_cash_payable_hours=(
+            TierCashHours(starts_at_hours=Decimal(0), payable_hours=Decimal(0)),
+            TierCashHours(starts_at_hours=Decimal(3), payable_hours=Decimal(0)),
+        ),
+    )
+    result = cost_capped_daily_overtime(release(), rule(), shift, "UTC", history)
+    assert_that(result.base.segments[0].ends_at == shift.ends_at)
+    assert_that(result.prior_overtime_hours == Decimal(3))
+    assert_that([row.adjustment for row in result.adjustments] == [0, Fraction(-50, 3)])
+    assert_that(result.total == 0)
+
+
+@pytest.mark.parametrize("thresholds", [(0,), (3, 0), (0, 0)])
+def test_reviewed_cash_hours_match_all_tiers_in_order(
+    thresholds: tuple[int, ...],
+) -> None:
+    """Omitted, reversed and duplicate tier identities cannot price the request."""
+    history = DailyHistory(
+        prior_hours=Decimal(0),
+        complete=True,
+        tiered_cash_payable_hours=tuple(
+            TierCashHours(starts_at_hours=Decimal(start), payable_hours=Decimal(1))
+            for start in thresholds
+        ),
+    )
+    with pytest.raises(ValueError, match="match the daily tier thresholds"):
+        cost_capped_daily_overtime(release(), rule(), activity(), "UTC", history)
+
+
+def test_tiered_cash_hours_cannot_mix_with_flat_cash_or_time_off() -> None:
+    """Independent cash elections cannot be combined in one calculation."""
+    history = DailyHistory(
+        prior_hours=Decimal(0),
+        complete=True,
+        tiered_cash_payable_hours=(
+            TierCashHours(starts_at_hours=Decimal(0), payable_hours=Decimal(3)),
+            TierCashHours(starts_at_hours=Decimal(3), payable_hours=Decimal(1)),
+        ),
+    )
+    flat = history.model_copy(update={"flat_cash_payable_hours": Decimal(4)})
+    with pytest.raises(ValueError, match="either flat or tiered"):
+        cost_capped_daily_overtime(release(), rule(), activity(), "UTC", flat)
+    time_off = rule().model_copy(update={"time_off_cash_multiplier": Decimal("1.5")})
+    with pytest.raises(ValueError, match="cannot apply to a time-off rule"):
+        cost_capped_daily_overtime(release(), time_off, activity(), "UTC", history)
 
 
 @pytest.mark.parametrize(("worked", "payable"), [(29, 0), (30, 30), (37, 30), (38, 45)])
