@@ -12,7 +12,10 @@ lazy from decimal import Decimal
 
 from pydantic import Field, field_validator, model_validator
 
-from microcosting_healthworkforce.condition_history import release_sha256
+from microcosting_healthworkforce.condition_history import (
+    bind_release_identity,
+    release_sha256,
+)
 from microcosting_healthworkforce.conditions import (
     ConditionRelease,
     SnapshotQuantity,
@@ -124,11 +127,7 @@ class AssignmentTimeline(QuoteModel):
                 ):
                     msg = "Assignment source retrieval is after the knowledge cutoff"
                     raise ValueError(msg)
-            identity = release_sha256(state.release)
-            prior = releases.setdefault(state.release.release_id, identity)
-            if prior != identity:
-                msg = "Release identity reused with different content"
-                raise ValueError(msg)
+            bind_release_identity(releases, state.release)
             previous = state
         return self
 

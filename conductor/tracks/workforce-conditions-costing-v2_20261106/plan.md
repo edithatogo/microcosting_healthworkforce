@@ -1362,10 +1362,10 @@ and Dapane 0.1.0 wheel reproduced all three exact values independently
 outside the checkout. The Dapane quote snapshots retain synthetic provenance.
 [Flinders example](../../../docs/unit_quote_cli.md#flinders-casual-academic-teaching-example)
 
-- [~] Task: Write failing public-interface integration tests first.
-  - [ ] Cover explicit static/dynamic selection, input/release/method paths, invalid
+- [x] Task: Write failing public-interface integration tests first.
+  - [x] Cover explicit static/dynamic selection, input/release/method paths, invalid
     requests, output lineage and unchanged default legacy CLI behaviour.
-  - [ ] Verify new scenario wrappers call the same selected cost function; keep PSA
+  - [x] Verify new scenario wrappers call the same selected cost function; keep PSA
     optional and do not silently change old seeds, priors, dependence or estimand.
 - [x] Task: Expose supported library and bounded CLI interfaces.
   - [x] Document all-input/accepted-release requirements, quantity and price units,
@@ -1374,9 +1374,15 @@ outside the checkout. The Dapane quote snapshots retain synthetic provenance.
     migration instructions, v1/v2 differences and unsupported-rule/source gaps.
   - [x] Cross-link source acquisition, workbook intake, modernization and GHA
     evidence without replacing their ownership or duplicating native mutations.
-- [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
-  - [ ] Inspect actual CLI outputs/examples and API errors; confirm every sheet's
+- [x] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
+  - [x] Inspect actual CLI outputs/examples and API errors; confirm every sheet's
     disposition and every candidate/accepted distinction is documented truthfully.
+
+The [installed public-interface checkpoint](../../reviews/workforce-package-qualification-20261202.md#installed-public-interface-checkpoint)
+binds the comparison, explicit release selection, rejects and workbook
+dispositions to the built wheel. The legacy DSA and exploratory PSA use
+their earlier exact replay evidence. Source-specific methods and the final
+release and handoff have their own open checks.
 
 ## Phase 7: Installed qualification, source-only integration and handoff
 
