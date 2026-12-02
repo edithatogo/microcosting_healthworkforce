@@ -185,6 +185,13 @@ the National Employment Standards. Use reviewed appointment and roster
 evidence for paid hours. Productive capacity uses observed time or an
 explicitly declared modelling assumption.
 
+The optional `leave_loading` section links each award's fraction, pay
+basis, comparisons and caps to its wage rows. A benchmark cap retains
+the required earnings series and timing. A reviewed leave exposure
+supplies the applicable benchmark amount, cap consumption, pay basis
+and penalty amounts for pricing.
+[Leave-loading calculation](leave_pricing.md#compare-capped-loading-with-penalties)
+
 Resolve the actual legal employer, classification and pay calendar before
 reviewing a quote or condition for admission. Keep the candidate and the
 reviewed release as separate artifacts.

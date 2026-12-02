@@ -719,6 +719,34 @@ cross-source and repeated wage links.
 [Installed CLI](../../docs/unit_quote_cli.md) ·
 [Pay-period rule](../../docs/pay_period_effective.md)
 
+### Annual leave loading and comparison caps
+
+Eight held award clauses add leave-loading candidates for all 12 wage
+rows. They share the exact fraction `7/40`. The candidate keeps the
+salary, minimum-rate, minimum-weekly-rate and ordinary-pay bases
+distinct. It records both ABS benchmark definitions, the medical
+four-week limit, the nursing non-shiftworker 152-hour limit, the pharmacy
+day-work weekend comparison and the ambulance addition to would-have-worked
+pay. The source clauses retain their separate payment dates and shiftwork
+eligibility.
+[Award loading records](workforce-national-award-source-rates.json)
+
+The installed Python 3.15.2 package evaluated one fictional case per
+award. The installed leave command also crossed a wage-quote change
+within one grouped comparison. An assumed remaining cap of AUD 120
+left AUD 130 in penalties as the winning amount. With an assumed cap
+of AUD 145 the percentage amount won at AUD 145. The command rejected
+an inconsistent cap for the same period. The benchmark and penalty
+amounts are scenario inputs.
+[Shared comparison](../../docs/leave_pricing.md#compare-capped-loading-with-penalties)
+
+The 76 focused tests passed across the initial run and one corrected
+serialization case. The new wheel reproduced the prior successor
+candidate byte for byte from the retained archive. The new candidate
+preserved the prior workbook, source coverage, wage and ordinary-hours
+values and added the eight loading clauses. All 101 library files matched
+the checkout, archive, wheel and installation.
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

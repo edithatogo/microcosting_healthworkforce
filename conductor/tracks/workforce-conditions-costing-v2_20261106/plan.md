@@ -882,6 +882,13 @@ fictional appointments. Employment fractions, actual rosters, recognised
 paid capacity and additional conditions retain their individual evidence
 requirements.
 
+The [leave-loading qualification](../../reviews/workforce-package-qualification-20261202.md#annual-leave-loading-and-comparison-caps)
+links the eight held clauses to their 12 wage rows. The existing exact
+leave-pricing interface handles both ordinary comparisons and the capped
+percentage branch across a change of wage quote. Employer-specific
+coverage, available leave, benchmark editions and prior cap consumption
+remain review inputs.
+
 ### WCHN ASO5 annual award comparison — 2 December 2026
 
 The installed unit-quote calculator compared two published annual rates at

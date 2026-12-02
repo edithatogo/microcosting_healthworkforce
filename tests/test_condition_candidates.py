@@ -4,6 +4,7 @@
 import json
 from datetime import UTC, date, datetime
 from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -68,7 +69,7 @@ def test_published_ordinary_hours_stay_with_their_source_and_wage_rows() -> None
     assert_that(academic.basis == "nes_reference")
     assert_that(set(by_wage) == {item.candidate_id for item in batch.records})
 
-    legacy = batch.model_dump(exclude={"ordinary_hours"})
+    legacy = batch.model_dump(exclude={"ordinary_hours", "leave_loading"})
     invalid_source = pacct.model_copy(update={"source_id": academic.source_id})
     for invalid in ((invalid_source,), (pacct, pacct)):
         with pytest.raises(ValueError, match="distinct wage row with its own source"):
@@ -76,6 +77,40 @@ def test_published_ordinary_hours_stay_with_their_source_and_wage_rows() -> None
                 {**legacy, "ordinary_hours": invalid},
             )
     assert_that(PublishedWageCandidates.model_validate(legacy).model_dump() == legacy)
+
+
+def test_published_leave_loading_keeps_the_held_award_variations() -> None:
+    """The shared percentage must retain each cap and alternative's basis."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    raw = (root / "workforce-national-award-source-rates.json").read_bytes()
+    batch = PublishedWageCandidates.model_validate_json(raw)
+    by_wage = {
+        wage_id: loading
+        for loading in batch.leave_loading
+        for wage_id in loading.wage_candidate_ids
+    }
+    assert_that(set(by_wage) == {row.candidate_id for row in batch.records})
+    assert_that({loading.rate for loading in batch.leave_loading} == {Fraction(7, 40)})
+    ambulance = by_wage["ma000098-ambulance-officer-year1-20260701"]
+    pharmacist = by_wage["ma000012-community-pharmacist-20260701"]
+    nurse = by_wage["ma000034-non-aged-care-nurse-level1-point1-20260701"]
+    medic = by_wage["ma000031-resident-medical-practitioner-1-20260701"]
+    academic = by_wage["ma000006-academic-level-a-step-6-20260701"]
+    assert_that(ambulance.shiftworker_alternative is None)
+    assert_that(pharmacist.day_worker_alternative == "weekend_penalties")
+    assert_that(pharmacist.basis == "minimum_rate")
+    cap_weeks = 4
+    assert_that(nurse.day_worker_hours_cap == cap_weeks * 38)
+    assert_that(medic.standard_weeks_cap == cap_weeks)
+    academic_cap_basis = "abs_may_average_weekly_total_male_earnings"
+    assert_that(academic.earnings_cap_basis == academic_cap_basis)
+    legacy = batch.model_dump(exclude={"leave_loading"})
+    assert_that(PublishedWageCandidates.model_validate(legacy).model_dump() == legacy)
+    misplaced = academic.model_copy(update={"source_id": nurse.source_id})
+    with pytest.raises(ValueError, match="distinct wage row with its own source"):
+        PublishedWageCandidates.model_validate(
+            {**legacy, "leave_loading": (misplaced,)},
+        )
 
 
 def pending(identity: str, kind: str, value: str, unit: str) -> Condition:
