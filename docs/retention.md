@@ -19,3 +19,8 @@ rule is imported into pharmacy proration.
 
 Still required: complete pharmacy binding, additional source-specific/adversarial
 cases, full tests, installed-package checks, privacy review and hosted gates.
+
+For matched retrospective amounts, the adjustment interface checks the
+authorised interval and the held source for the selected scope. It reconciles
+previously credited amounts and retains any separately supplied planned
+payment date. [NT pharmacy transition example](pay_period_effective.md#nt-pharmacy-transition)

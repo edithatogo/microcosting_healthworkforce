@@ -1211,6 +1211,28 @@ their own qualification.
 
 ## Phase 6: API/CLI integration, scenarios and documentation
 
+### NT pharmacy retrospective adjustment — 2 December 2026
+
+The [source-bound replay](../../../docs/pay_period_effective.md#nt-pharmacy-transition)
+uses the existing adjustment subtraction with the reviewed 6 February to
+13 May 2026 half-open transition. The amendment's operative date and the
+later evidence and review dates remain distinct. The validator checks the
+authorised interval, the exact held source digest and source applicability
+on the crystallisation date.
+
+The fictional Darwin pharmacist's comparison reconciles AUD 900 for market
+and AUD 1,000 for retention. The case supplies its eligible salary base,
+continuous service, matched credits and inclusion of both allowances. It
+retains the payment date as unknown. The settlement also takes exact rational
+amounts from other costing methods. An actual case needs its own appointment,
+pay-period coverage, amounts and reviewed transition treatment.
+
+Fifty-seven affected tests passed on Python 3.15.2. The final settlement
+tests checked exact rational round-trip, the interval, the knowledge date,
+source identity and worker scope. The built wheel reproduced the exact
+comparison outside the checkout using the source archive inputs and the
+held amendment. Both independently derived allowance amounts matched.
+
 ### Flinders casual academic teaching — 2 December 2026
 
 Three dated teaching quantities exercise the existing unit quote interface.
