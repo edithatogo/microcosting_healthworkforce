@@ -1,0 +1,15 @@
+{
+  "mode": "snapshot",
+  "as_of": "2026-12-02",
+  "quantities": [
+    {
+      "quantity_id": "half-week-exposure",
+      "quote_id": "ma000157-pharmacist-grade1-year1-week",
+      "unit": "week",
+      "quantity": "0.5",
+      "valued_on": "2026-12-02",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Explicit fictional exposure in weekly-equivalent units."
+    }
+  ]
+}

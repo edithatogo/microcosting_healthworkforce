@@ -1,0 +1,51 @@
+{
+  "release_id": "vic-ma000157-pharmacist-synthetic-20261202",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-12-02",
+  "jurisdiction": "VIC",
+  "employer": "Hypothetical Victorian state-reference public employer",
+  "classification": "Pharmacist Grade I, first year of experience after registration",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "vic-fwo-ma000157-20261202-synthetic",
+        "title": "Health Professionals, Medical Scientists and Support Services (Victoria) State Reference Public Sector Modern Award 2018",
+        "uri": "https://awards.fairwork.gov.au/MA000157.html",
+        "edition": "Consolidation captured 2 December 2026. Clauses 3, 4 and 12.4(f), Schedule C.5.",
+        "jurisdiction": "VIC",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "d073426f9ffaaee705e174517fd40423aa1df1b11c70082f4593cc0611ad3c4c",
+        "retrieved_at": "2026-12-02T00:03:07.221377Z",
+        "reason": "The scenario assumes a qualifying state-reference public-sector employer, a covered Grade I first-year pharmacist and a first full pay period already reached by 1 December. The dates bound the example only.",
+        "effective_from": "2026-12-01",
+        "verified_through": "2026-12-03",
+        "employers": [
+          "Hypothetical Victorian state-reference public employer"
+        ],
+        "classifications": [
+          "Pharmacist Grade I, first year of experience after registration"
+        ]
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "ma000157-pharmacist-grade1-year1-week",
+      "component": "base_salary",
+      "unit": "week",
+      "amount": "1187.90",
+      "starts_on": "2026-12-01",
+      "ends_on": "2026-12-03",
+      "known_from": "2026-12-02",
+      "source_id": "vic-fwo-ma000157-20261202-synthetic",
+      "source_sha256": "d073426f9ffaaee705e174517fd40423aa1df1b11c70082f4593cc0611ad3c4c",
+      "citation": "Clause 12.4(f), Pharmacist Grade I, first year of experience after registration, PR799436 column in force from the applicable first full pay period on or after 1 July 2026.",
+      "status": "accepted"
+    }
+  ]
+}

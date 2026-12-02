@@ -898,6 +898,13 @@ requirements. [Hourly availability method](../../../docs/costing_v2_foundation.m
 
 ## Phase 4: Static snapshot and quantity-based microcosting
 
+A [Victorian pharmacist scenario](../../../docs/unit_quote_cli.md#runnable-synthetic-examples)
+uses the existing weekly quote method to price explicit exposure at one date
+and across two dated events. Both give exactly `11879/20` AUD using the
+MA000157 clause 12.4(f) first-year Grade I amount. The scenario assumes a
+covered appointment and an applicable first full pay period. Employer-specific
+pharmacy terms still require their own evidence.
+
 Opt-in snapshot and activity receipts bind the existing results to the exact
 request bytes and canonical resolved-release fingerprint. The complete resolved
 release, including separately supplied workbook origins, is retained along with

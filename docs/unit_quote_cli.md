@@ -79,6 +79,26 @@ The supplied 0.2 annual-equivalent quantity values the selected floor once at
 `67979/5` AUD. Eligibility and equivalent classification are assumptions,
 and the brief exposure window does not determine the annual quantity.
 
+The Victorian pharmacist example takes the AUD 1,187.90 weekly minimum from
+clause 12.4(f) and uses a fictional covered Grade I first-year appointment.
+It assumes that the applicable first full pay period on or after 1 July 2026
+has already started. A half-week exposure and two separately dated quarter-week
+exposures both give the exact total `11879/20` AUD. Eligibility, the payroll
+calendar and both quantities are explicit scenario assumptions.
+[MA000157](https://awards.fairwork.gov.au/MA000157.html)
+
+```sh
+microcosting-healthworkforce-units \
+  --release examples/dapane/vic-pharmacist-synthetic-reference.json \
+  --request examples/dapane/vic-pharmacist-synthetic-request.json \
+  --output /tmp/vic-pharmacist-snapshot.json
+
+microcosting-healthworkforce-units \
+  --release examples/dapane/vic-pharmacist-synthetic-reference.json \
+  --request examples/dapane/vic-pharmacist-synthetic-events.json \
+  --output /tmp/vic-pharmacist-events.json
+```
+
 ## Output and exact arithmetic
 
 The output envelope carries `schema_version: 1`, explicit `mode`, snapshot

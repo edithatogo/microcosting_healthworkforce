@@ -1,7 +1,10 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Keep Victorian public role references separate from individual prices."""
 
+from fractions import Fraction
 from pathlib import Path
+
+from pydantic import TypeAdapter
 
 from microcosting_healthworkforce.source_fine_scopes import (
     FineScopeInventory,
@@ -9,6 +12,7 @@ from microcosting_healthworkforce.source_fine_scopes import (
 )
 from microcosting_healthworkforce.source_gaps import GapTarget, load_scope_review
 from microcosting_healthworkforce.source_registry import SourceRegistry
+from microcosting_healthworkforce.unit_quotes_cli import UnitQuoteRun, main
 from tests.checks import assert_that
 
 
@@ -45,6 +49,24 @@ def test_victorian_roles_are_conditional_and_dated_by_their_sources() -> None:
             None,
             "vic-alfred-trainee-76305-2025",
         ),
+        "vic-awh-wodonga-dental-assistant-grade2": (
+            "Dental Assistant",
+            "dental",
+            "Dental Assistant Grade 2",
+            "vic-awh-dental-assistant-pd0491",
+        ),
+        "vic-bendigo-hospital-pharmacist": (
+            "Hospital Pharmacist",
+            "pharmacy",
+            "Pharmacist Grade 1 or Grade 2 (SW5 to SX5 range)",
+            "vic-bendigo-pharmacy-4890-2026",
+        ),
+        "vic-state-reference-pharmacist-grade1": (
+            "Pharmacist",
+            "pharmacy",
+            "Pharmacist Grade I",
+            "vic-fwo-ma000157-20261202",
+        ),
     }
     assert_that({item.scope_id for item in inventory.targets} == set(expected))
     for item in inventory.targets:
@@ -65,7 +87,6 @@ def test_victorian_roles_are_conditional_and_dated_by_their_sources() -> None:
         assert_that(
             {
                 "employer",
-                "pay_point",
                 "employment_type",
                 "effective_from",
                 "effective_to",
@@ -77,6 +98,13 @@ def test_victorian_roles_are_conditional_and_dated_by_their_sources() -> None:
         if item.scope_id == "vic-alfred-aboriginal-trainee"
     )
     assert_that(historical.instrument_family is None)
+    by_id = {item.scope_id: item for item in inventory.targets}
+    bendigo = by_id["vic-bendigo-hospital-pharmacist"]
+    award = by_id["vic-state-reference-pharmacist-grade1"]
+    assert_that(bendigo.instrument_family is None and bendigo.pay_point is None)
+    assert_that(bendigo.source_ids == ("vic-bendigo-pharmacy-4890-2026",))
+    assert_that(award.instrument_family == "MA000157")
+    assert_that(award.pay_point == "First year of experience after registration")
     assert_that(
         all(
             item.holding == "held"
@@ -86,3 +114,29 @@ def test_victorian_roles_are_conditional_and_dated_by_their_sources() -> None:
         ),
     )
     assert_that(all(item.default_costing == "excluded" for item in decisions.values()))
+
+
+def test_hypothetical_pharmacist_quote_prices_explicit_weekly_units(
+    tmp_path: Path,
+) -> None:
+    """A half-week snapshot and two allocated quarters have the same exact cost."""
+    examples = Path(__file__).resolve().parents[1] / "examples" / "dapane"
+    prefix = "vic-pharmacist-synthetic"
+    for name, mode in (("request", "snapshot"), ("events", "events")):
+        output = tmp_path / f"{mode}.json"
+        assert_that(
+            main(
+                [
+                    "--release",
+                    str(examples / f"{prefix}-reference.json"),
+                    "--request",
+                    str(examples / f"{prefix}-{name}.json"),
+                    "--output",
+                    str(output),
+                ],
+            )
+            == 0,
+        )
+        run = TypeAdapter(UnitQuoteRun).validate_json(output.read_bytes())
+        assert_that(run.mode == mode and run.result.total == Fraction(11879, 20))
+        assert_that(all(row.quote.unit == "week" for row in run.result.rows))

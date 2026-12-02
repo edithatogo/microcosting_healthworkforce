@@ -58,6 +58,48 @@
       "sha256": "abb1e08dd60757cca74d05c54d73cfe6b8e40f0aebff887a641b71c8a97ecbd7",
       "retrieved_at": "2026-12-01T23:51:56.102458Z",
       "reason": "The employer reports that AVEA 2024 became operational on 21 February 2025. The report is not the agreement text and does not establish coverage, a pay point or a salary for an individual."
+    },
+    {
+      "source_id": "vic-awh-dental-assistant-pd0491",
+      "title": "Albury Wodonga Health Dental Assistant Grade 2, PD0491",
+      "uri": "https://www.awh.org.au/Portals/0/PDs/Dental/PD0491%20Dental%20Assistant%20-%20Grade%20Two.pdf?ver=_BVtHvgiW7-qQDf06zvCng%3D%3D",
+      "edition": "Position description page 1, captured 2 December 2026. Publication date unconfirmed.",
+      "jurisdiction": "VIC",
+      "kind": "employer position description",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "40f9c4b20b6364bf36dc90a6b701c1b178a31c4c7f7d68fcc8bc5fa60f67c210",
+      "retrieved_at": "2026-12-02T00:01:47.659336Z",
+      "reason": "The Wodonga position description names Grade 2, progression across pay codes 2.1 to 2.5 and an agreement family. Its operative agreement edition, appointment and actual pay point require confirmation."
+    },
+    {
+      "source_id": "vic-bendigo-pharmacy-4890-2026",
+      "title": "Bendigo Health Pharmacist Grade 1 or 2, job 4890",
+      "uri": "https://careers.lmhn.org.au/job/Pharmacist-Grade-1-or-Grade-2-Bend/1370700266/",
+      "edition": "Employer advertisement closes 6 December 2026. Captured 2 December 2026.",
+      "jurisdiction": "VIC",
+      "kind": "employer recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "b6481970c67a4de45d7eb1d33c7acfe0eb7243f34d9660178d509605d8e1096b",
+      "retrieved_at": "2026-12-02T00:03:07.307223Z",
+      "reason": "The advertisement identifies a hospital pharmacist role and classification range SW5 to SX5. Confirm the applicable agreement, basis of employment, pay point and effective dates before pricing an appointment."
+    },
+    {
+      "source_id": "vic-fwo-ma000157-20261202",
+      "title": "Health Professionals, Medical Scientists and Support Services (Victoria) State Reference Public Sector Modern Award 2018",
+      "uri": "https://awards.fairwork.gov.au/MA000157.html",
+      "edition": "Consolidation captured 2 December 2026. Clauses 3, 4 and 12.4(f), Schedule C.5.",
+      "jurisdiction": "VIC",
+      "kind": "state reference public sector award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "d073426f9ffaaee705e174517fd40423aa1df1b11c70082f4593cc0611ad3c4c",
+      "retrieved_at": "2026-12-02T00:03:07.221377Z",
+      "reason": "Coverage is limited to state-reference public-sector employers and listed classifications under clauses 3 and 4. Confirm employer status, exclusions, actual classification, first full pay period and applicable agreement independently."
     }
   ]
 }
