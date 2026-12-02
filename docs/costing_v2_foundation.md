@@ -266,6 +266,27 @@ rate as a declared allocation method; their actual timing is not inferred. This
 method does not combine the minimum with overtime, shift penalties, multiple
 engagements or changes across local dates.
 
+The v2 CLI runs the same method through `--minimum-engagement`. The
+[NSW dental release](../examples/dapane/nsw-dental-divisor-synthetic-release.json)
+and [request](../examples/dapane/nsw-dental-minimum-synthetic-request.json)
+assume one eligible permanent part-time start under clause 5, Part 1(ii) of
+the scoped professional conditions award. The request specifies the local
+timezone, actual activity, included component and reviewed rule. Run the
+fixture from a checkout with an unused output path.
+
+```sh
+microcosting-healthworkforce-v2 \
+  --release examples/dapane/nsw-dental-divisor-synthetic-release.json \
+  --minimum-engagement examples/dapane/nsw-dental-minimum-synthetic-request.json \
+  --output /tmp/nsw-dental-minimum.json
+```
+
+One hour of work plus two hours of guaranteed salary gives exactly
+`16718850000/99139283` AUD. The version 1 receipt keeps the resolved release,
+validated request, their fingerprints and the rule source. The example uses
+a fictional appointment and pay period. Submit each independently confirmed
+start separately and use the appropriate rule for its pay components.
+
 ## Selected minimum and tiered overtime interaction
 
 `src.rule_interaction.cost_minimum_with_tiered_overtime` composes the existing
