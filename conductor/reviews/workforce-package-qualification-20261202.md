@@ -69,6 +69,30 @@ accepted editions with their saved release pins and knowledge dates.
 [Source archive replay](../../docs/source_candidate_links.md#freeze-the-source-coverage-handoff)
 · [Assignment example](../../docs/assignment_costing.md#quantities-ledgers-and-replay)
 
+## Shared exact condition pricing
+
+Single-release snapshots and assignment snapshots use the same exact component
+pricing. Dated work in both APIs uses the same local-day slices, exact elapsed
+hours and selected conditions. The single-release API projects its existing
+Decimal fields from those amounts. Assignment rows retain Fractions and the
+assignment, release and condition identities.
+
+Eighty-four focused tests passed on Python 3.15.2. They include conditional
+admission, historical replay, retrospective scope, local day and DST changes,
+assignment boundaries, exact arithmetic, CLI dispatch and tiered overtime.
+Four installed JSON outputs matched the previous qualified package byte for
+byte. The single-release snapshot, dated activity and assignment snapshot each
+cost AUD 54. The assignment activity crossing the two work patterns cost AUD
+106. The legacy workbook and source candidate use the earlier receipts above.
+
+| Implemented contract | Verification |
+| --- | --- |
+| Static quantities, exact totals, admissible release and component lineage | [Snapshot tests](../../tests/test_condition_snapshot.py) · [Explicit unit tests](../../tests/test_unit_quotes.py) |
+| Nominal hours, productive capacity and separately priced leave cover | [Capacity guide](../../docs/costing_v2_foundation.md#paid-capacity-and-replacement-cover-scenarios) · [Capacity tests](../../tests/test_capacity_costing.py) |
+| Dated splits, resource identity and allocation, and accumulated worked history | [Assignment tests](../../tests/test_assignment_costing.py) · [Allocation tests](../../tests/test_costing.py) · [Overtime tests](../../tests/test_assignment_overtime.py) |
+| Explicit entitlement, effective payroll and settlement timing | [Pay-period and settlement guide](../../docs/pay_period_effective.md) · [Retrospective tests](../../tests/test_retrospective_conditions.py) |
+| Shared API and CLI entry points, explicit scenario changes and input binding | [Assignment request tests](../../tests/test_assignment_requests.py) · [Receipt tests](../../tests/test_condition_receipts.py) |
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

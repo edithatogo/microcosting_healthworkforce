@@ -1080,21 +1080,25 @@ slightly from an independently projected total under finite precision.
   - [ ] Retain nominal-hours baseline and paired productive-capacity/leave-cover
     examples with no salary/cover double counting; compare compatibility mode
     against unchanged legacy results with explicit tolerance and source identity.
-- [~] Task: Implement the static library interface and auditable output ledger.
-  - [ ] Separate explicit resource quantities, accepted unit prices, component
+- [x] Task: Implement the static library interface and auditable output ledger.
+  - [x] Separate explicit resource quantities, accepted unit prices, component
     rules, paid cost and productive capacity; emit totals, currency/price date,
     method/release/source lineage and diagnostic decisions.
   - [x] Retain the declared appointment work pattern and FTE through candidate
     review, acceptance and nominal-hour valuation.
   - [x] Reuse the existing legacy calculation through an explicit compatibility
     adapter; introduce no silent change to its defaults, direct outputs or priors.
-  - [ ] Reject unresolved v2 inputs rather than applying legacy zero/neutral fallbacks.
+  - [x] Reject unresolved v2 inputs rather than applying legacy zero/neutral fallbacks.
 - [ ] Task: Qualify the static interface with source-backed and synthetic cases.
   - [ ] Classify every successor difference as extraction, unit, effective-date,
     formula or declared method change. Do not tune parameters to recover old costs.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Inspect component-ledger arithmetic and source traces, targeted properties
     and applicable full checks; retain any unresolved method/coverage blockers.
+
+The [deterministic pricing qualification](../../reviews/workforce-package-qualification-20261202.md#shared-exact-condition-pricing)
+records the installed static and dated output comparisons. Source-specific
+qualification and successor differences remain open below and in Phase 3.
 
 ## Phase 5: Effective-dated activity/roster dynamic costing
 
@@ -1239,15 +1243,15 @@ individual sources, wider rule composition or the complete dynamic phase.
     rules, minimum engagements and state carry-over where the accepted rules need it.
   - [x] Check constant-rate/date reduction to static costing and segmentation/
     aggregation invariance where no threshold or approved rounding changes the result.
-- [~] Task: Implement the deterministic dynamic costing interface.
-  - [ ] Split activity/resource segments at relevant boundaries and apply selected
+- [x] Task: Implement the deterministic dynamic costing interface.
+  - [x] Split activity/resource segments at relevant boundaries and apply selected
     accepted rules in a stable chronological order; require necessary prior history.
-  - [ ] Keep retrospective wage entitlement, pay-effective period and cash/backpay
+  - [x] Keep retrospective wage entitlement, pay-effective period and cash/backpay
     timing distinct according to explicit cost perspective; do not silently reprice
     an uncovered period or apply knowledge from a later release to a frozen run.
-  - [ ] Emit event/time/resource/component ledgers with exact rule/source versions;
+  - [x] Emit event/time/resource/component ledgers with exact rule/source versions;
     allow fixed-quantity price scenarios and changed quantities/rosters separately.
-  - [ ] Validate duplicate/overlapping resource allocations where the input contract
+  - [x] Validate duplicate/overlapping resource allocations where the input contract
     requires it. Use synthetic opaque identities; no patient/staff data acquisition.
 - [ ] Task: Qualify dynamic results independently of stochastic uncertainty.
   - [ ] Demonstrate simple hand-calculated dated activities and nontrivial rule
@@ -1350,12 +1354,12 @@ outside the checkout. The Dapane quote snapshots retain synthetic provenance.
     requests, output lineage and unchanged default legacy CLI behaviour.
   - [ ] Verify new scenario wrappers call the same selected cost function; keep PSA
     optional and do not silently change old seeds, priors, dependence or estimand.
-- [~] Task: Expose supported library and bounded CLI interfaces.
-  - [ ] Document all-input/accepted-release requirements, quantity and price units,
+- [x] Task: Expose supported library and bounded CLI interfaces.
+  - [x] Document all-input/accepted-release requirements, quantity and price units,
     capacity/leave-cover perspective, date/rule failures and immutable run identity.
-  - [ ] Provide synthetic static and dynamic examples, source/condition dictionaries,
+  - [x] Provide synthetic static and dynamic examples, source/condition dictionaries,
     migration instructions, v1/v2 differences and unsupported-rule/source gaps.
-  - [ ] Cross-link source acquisition, workbook intake, modernization and GHA
+  - [x] Cross-link source acquisition, workbook intake, modernization and GHA
     evidence without replacing their ownership or duplicating native mutations.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Inspect actual CLI outputs/examples and API errors; confirm every sheet's
