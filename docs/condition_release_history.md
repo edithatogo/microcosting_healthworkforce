@@ -167,6 +167,21 @@ For explicitly declared changes between classifications, use the separate
 scoped condition releases with dated decision evidence and supports changes
 in employment basis under the same classification.
 
+## Published wage candidates
+
+The successor bundle includes the reviewed published wage file when it is
+present under the source root. `data.published_wages` carries its exact input
+SHA-256, candidate status and source-linked rows. Each row keeps the
+year, week and hour columns as exact decimal strings. These columns are
+independent source values. The declared trigger identifies the first full
+pay period on or after the printed date. A last published day records the
+end of the cited transition table.
+
+Resolve the actual legal employer, classification and pay calendar before
+reviewing a quote or condition for admission. Keep the candidate and the
+reviewed release as separate artifacts.
+[Held award wage rows](../conductor/reviews/workforce-national-award-source-rates.json)
+
 ## Freeze the successor candidate
 
 Run the installed Python 3.15.2 package with the reviewed source checkout and

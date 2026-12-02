@@ -3,7 +3,7 @@
 
 import json
 from hashlib import sha256
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 lazy from datetime import date
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -16,6 +16,62 @@ from microcosting_healthworkforce.conditions import (
     WorkbookConditionOrigin,
 )
 lazy from microcosting_healthworkforce.source_registry import SourceRegistry
+
+
+class PublishedWageCandidate(BaseModel):
+    """One published salary row awaiting appointment and pay-period review."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    candidate_id: str = Field(pattern=r"\S")
+    classification: str = Field(pattern=r"\S")
+    source_id: str = Field(pattern=r"\S")
+    source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    citation: str = Field(pattern=r"\S")
+    trigger_on: date
+    date_basis: Literal["first_full_pay_period"]
+    last_published_day: date | None = None
+    amounts_aud: dict[
+        Literal["year", "week", "hour"],
+        Annotated[str, Field(pattern=r"^[0-9]+(?:\.[0-9]+)?$")],
+    ] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def valid_published_dates(self) -> Self:
+        """Require a stated last day to follow or equal the schedule trigger."""
+        if (
+            self.last_published_day is not None
+            and self.last_published_day < self.trigger_on
+        ):
+            msg = "Published wage table ends before its trigger"
+            raise ValueError(msg)
+        return self
+
+
+class PublishedWageCandidates(BaseModel):
+    """A versioned batch of exact published amounts and their source triggers."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    schema_version: Literal[1] = 1
+    status: Literal["candidate"] = "candidate"
+    records: tuple[PublishedWageCandidate, ...] = Field(min_length=1)
+
+    def check_sources(self, sources: SourceRegistry) -> None:
+        """Verify distinct row identities and each held primary edition."""
+        identities = {item.candidate_id.casefold() for item in self.records}
+        if len(identities) != len(self.records):
+            msg = "Published wage candidate identities must be unique"
+            raise ValueError(msg)
+        registry = {record.source_id: record for record in sources.records}
+        for item in self.records:
+            source = registry.get(item.source_id)
+            if (
+                source is None
+                or source.holding != "held"
+                or source.authority != "primary"
+                or source.sha256 != item.source_sha256
+            ):
+                msg = "Published wage candidate requires its held primary source"
+                raise ValueError(msg)
 
 
 class CandidateGap(BaseModel):

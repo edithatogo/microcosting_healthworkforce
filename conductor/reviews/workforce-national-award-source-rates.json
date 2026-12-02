@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "records": [
+    {
+      "candidate_id": "ma000006-academic-level-a-step-6-20260701",
+      "classification": "Academic Level A step 6",
+      "source_id": "ma000006-official-award-source-20261201",
+      "source_sha256": "d123e035d1bbbdbc4b50cde489b8703c802341faa3d3a56801df78b8233a9aca",
+      "citation": "Clause 16.1, Level A step 6 and footnote 2.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "81432",
+        "hour": "41.08"
+      }
+    },
+    {
+      "candidate_id": "ma000007-hew-5-1-other-20260701",
+      "classification": "HEW Level 5.1, staff other than PACCT",
+      "source_id": "ma000007-official-award-source-20261201",
+      "source_sha256": "84060de9f839df44e470bd08db81c3c539389aa836b8c3a379ab210b5ff17d86",
+      "citation": "Clause 17.1, HEW Level 5.1, other-staff hourly column.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "66928.49",
+        "hour": "33.87"
+      }
+    },
+    {
+      "candidate_id": "ma000007-hew-5-1-pacct-20260701",
+      "classification": "HEW Level 5.1, PACCT staff",
+      "source_id": "ma000007-official-award-source-20261201",
+      "source_sha256": "84060de9f839df44e470bd08db81c3c539389aa836b8c3a379ab210b5ff17d86",
+      "citation": "Clause 17.1, HEW Level 5.1, PACCT hourly column.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "66928.49",
+        "hour": "35.02"
+      }
+    },
+    {
+      "candidate_id": "ma000012-community-pharmacist-20260701",
+      "classification": "Adult community pharmacist",
+      "source_id": "ma000012-official-award-source-20261201",
+      "source_sha256": "9a5583e5ca26dd82d84f755c876b28e990e8e89185bc4811d48f4dd043cd0656",
+      "citation": "Clause 16.1, Table 3, Pharmacist.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1586.30",
+        "hour": "41.74"
+      }
+    },
+    {
+      "candidate_id": "ma000027-physiotherapist-aqf7-year1-20260701",
+      "classification": "Health Professional Level 1, AQF Level 7 first year, physiotherapist",
+      "source_id": "ma000027-official-award-source-20261201",
+      "source_sha256": "0a35755a0bd01020ff71218b29a7c10e6240a4b4cccfd53d0ae3c6967b5dff74",
+      "citation": "Clause 16.3, AQF Level 7 first year, and Schedule B.3, Physiotherapist.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1308.80",
+        "hour": "34.44"
+      }
+    },
+    {
+      "candidate_id": "ma000027-dental-assistant-level3-20260701",
+      "classification": "Dental Assistant, transitional Level 3, unqualified with under 12 months of experience",
+      "source_id": "ma000027-official-award-source-20261201",
+      "source_sha256": "0a35755a0bd01020ff71218b29a7c10e6240a4b4cccfd53d0ae3c6967b5dff74",
+      "citation": "Clause 16.2(b), Level 3 dental assistant transition table.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1106.20",
+        "hour": "29.11"
+      },
+      "last_published_day": "2026-12-31"
+    },
+    {
+      "candidate_id": "ma000027-pathology-collector-level5-20260701",
+      "classification": "Pathology Collector, transitional Level 5 entry level",
+      "source_id": "ma000027-official-award-source-20261201",
+      "source_sha256": "0a35755a0bd01020ff71218b29a7c10e6240a4b4cccfd53d0ae3c6967b5dff74",
+      "citation": "Clause 16.2(c), Level 5 entry-level pathology collector transition table.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1157.20",
+        "hour": "30.45"
+      },
+      "last_published_day": "2026-12-31"
+    },
+    {
+      "candidate_id": "ma000027-health-industry-cleaner-level1-20260701",
+      "classification": "Health-industry cleaner, Support Services Level 1 entry level",
+      "source_id": "ma000027-official-award-source-20261201",
+      "source_sha256": "0a35755a0bd01020ff71218b29a7c10e6240a4b4cccfd53d0ae3c6967b5dff74",
+      "citation": "Clause 16.2(a), Level 1, and Schedule A.1.1, indicative cleaner role.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1024.70",
+        "hour": "26.97"
+      }
+    },
+    {
+      "candidate_id": "ma000031-resident-medical-practitioner-1-20260701",
+      "classification": "Resident Medical Practitioner pay point 1",
+      "source_id": "ma000031-official-award-source-20261201",
+      "source_sha256": "b7ee62dba68cd5a8d0715dc6f83373cf92c78eadfee20c9a09670e44d2a5a5fd",
+      "citation": "Clause 16.1(b), Resident Medical Practitioner pay point 1.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "70529",
+        "week": "1356.33",
+        "hour": "35.69"
+      }
+    },
+    {
+      "candidate_id": "ma000034-non-aged-care-nurse-level1-point1-20260701",
+      "classification": "Registered Nurse Level 1 pay point 1, other than aged care",
+      "source_id": "ma000034-official-award-source-20261201",
+      "source_sha256": "7f8a0c3732106698bdb60d7f0586c71396d135c8ffc90a00c3f487f6100cc18f",
+      "citation": "Clause 15.1(c)(i), non-aged-care registered nurse table, Level 1 pay point 1.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1219.50",
+        "hour": "32.09"
+      }
+    },
+    {
+      "candidate_id": "ma000098-ambulance-officer-year1-20260701",
+      "classification": "Ambulance Officer Year 1",
+      "source_id": "ma000098-official-award-source-20261201",
+      "source_sha256": "735977f04fca8f627b06af6ca67e346647a7534c32a7ee4b95f2848497d28269",
+      "citation": "Clause 16.1(a)(i), operational classifications Year 1, Ambulance Officer.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1309.50",
+        "hour": "34.46"
+      }
+    },
+    {
+      "candidate_id": "ma000115-generalist-grade3-level1-20260701",
+      "classification": "Generalist Health Worker Grade 3 Level 1",
+      "source_id": "ma000115-official-award-source-20261201",
+      "source_sha256": "981cb77551533a465a1c26bee2f160f1ba57a9081f5f309ec5056ba8a164c3f0",
+      "citation": "Clause 16.1(a)(ii), Generalist Health Worker Grade 3 Level 1.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1244.80",
+        "hour": "32.76"
+      }
+    }
+  ]
+}
