@@ -144,6 +144,51 @@ signed differences are retained with the private receipt.
 [NSW gazette and hours review](nsw-2022-workbook-source-reconciliation-20261106.md)
 · [Legacy compatibility](../../docs/legacy_compatibility.md)
 
+## Western Australian salaried-officer cost basis
+
+WAIRC recorded the 2020 agreement on 30 December 2020, its correcting
+order on 28 May 2021, replacement by the 2022 agreement on 16 December
+2022, and replacement by the 2024 agreement on 19 March 2025. The
+registered 2022 PDF matched the WA Health copy byte for byte. The 2020
+copies have different hashes and the same extracted text, including the
+correcting order. The source registry links the three editions and
+retains actual replacement separately from nominal expiry.
+
+All eight workbook salary endpoints in rows 28–31 matched amounts in
+the 2022 agreement's schedules. For each selected classification, its
+2021 rate in the corrected predecessor matched the existing-rate
+column in the 2022 agreement. Seven workbook amounts occur in the
+July 2022 column. The remaining amount occurs in the July 2023 column.
+
+| Workbook row | Selected schedule matches | Scope or date question |
+| --- | --- | --- |
+| 28, lab technician | G-1/2.1 and G-4.3 | The upper amount falls outside the workbook's stated G1–3 range. Confirm the classification and agreement. |
+| 29, medical scientist | P-1.1 and P-4.2 | The upper P-4.2 amount comes from July 2023, although the workbook says 2022. The same amount appears at G-9.2 in the general division. |
+| 30, administration | G-1/2.1 and G-2.4 or G-1/2.8 | The upper amount alone leaves the two increments indistinguishable. |
+| 31, bioinformatics | G-4.1 and G-5.4 | Both are general-division comparisons. Confirm duties, employer and stream. |
+
+The July 2022 wage column is earlier than registration. Clause 20.2
+limits eligibility for the agreement's salary changes where employment
+ended before registration. Clause 20.5 also sets qualification and
+entry-increment rules for the listed specified callings. Original
+appointments and actual payroll periods still require source evidence.
+
+Clause 16.1(b) gives a 38-hour full-time average. With the workbook's
+52-week convention it yields 1,976 nominal hours per year. Clauses
+20.8(b) and (c) price a payroll hour at annual salary multiplied by
+12 and divided by 313 and 76. The resulting divisor is exactly
+5,947/3 hours. Eight installed dated scenarios used explicitly declared
+eligible appointments and valuation dates after registration. Static
+and timed activity outputs matched the payroll formula exactly.
+Separate zero-loss capacity examples returned the annual salary and
+the nominal rate with the 1,976-hour denominator. The signed
+differences, dated sources and release fingerprints are in the private
+receipt.
+
+[Corrected 2020 agreement](https://downloads.wairc.wa.gov.au/agreements/wah028.pdf)
+· [Registered 2022 agreement](https://downloads.wairc.wa.gov.au/agreements/wah036.pdf)
+· [2024 replacement](https://www.wairc.wa.gov.au/resources/agreements?id=WAH043)
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

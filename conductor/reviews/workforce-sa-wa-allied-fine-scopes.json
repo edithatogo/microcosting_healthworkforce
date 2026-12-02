@@ -89,6 +89,50 @@
       "source_ids": [
         "wa-pacts-2024-agreement"
       ]
+    },
+    {
+      "scope_id": "wa-pacts-2022-workbook-lab-technician",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian state public sector",
+      "employer_class": "Covered WA Health Service Provider (workbook appointment unconfirmed)",
+      "occupation": "Laboratory technician",
+      "instrument_family": "WA Health System - HSUWA - PACTS Industrial Agreement 2022",
+      "source_ids": [
+        "wa-pacts-2022-agreement"
+      ]
+    },
+    {
+      "scope_id": "wa-pacts-2022-workbook-medical-scientist",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian state public sector",
+      "employer_class": "Covered WA Health Service Provider (workbook appointment unconfirmed)",
+      "occupation": "Medical scientist",
+      "instrument_family": "WA Health System - HSUWA - PACTS Industrial Agreement 2022",
+      "source_ids": [
+        "wa-pacts-2022-agreement"
+      ]
+    },
+    {
+      "scope_id": "wa-pacts-2022-workbook-administration",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian state public sector",
+      "employer_class": "Covered WA Health Service Provider (workbook appointment unconfirmed)",
+      "occupation": "Administrative staff",
+      "instrument_family": "WA Health System - HSUWA - PACTS Industrial Agreement 2022",
+      "source_ids": [
+        "wa-pacts-2022-agreement"
+      ]
+    },
+    {
+      "scope_id": "wa-pacts-2022-workbook-bioinformatics",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian state public sector",
+      "employer_class": "Covered WA Health Service Provider (workbook appointment unconfirmed)",
+      "occupation": "Bioinformatics staff",
+      "instrument_family": "WA Health System - HSUWA - PACTS Industrial Agreement 2022",
+      "source_ids": [
+        "wa-pacts-2022-agreement"
+      ]
     }
   ],
   "links": [
@@ -150,6 +194,38 @@
     },
     {
       "scope_id": "wa-pacts-medical-scientist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-pacts-2022-workbook-lab-technician",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-pacts-2022-workbook-medical-scientist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-pacts-2022-workbook-administration",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "administrative_managerial",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-pacts-2022-workbook-bioinformatics",
       "broad": {
         "jurisdiction": "WA",
         "profession_family": "health_science_pathology",

@@ -52,10 +52,12 @@ def test_allied_sources_are_narrow_conditional_references() -> None:
         GapTarget("SA", "dental", "public"),
         GapTarget("SA", "pharmacy", "public"),
         GapTarget("SA", "technical_assistant", "public"),
+        GapTarget("WA", "administrative_managerial", "public"),
         GapTarget("WA", "allied_health", "public"),
         GapTarget("WA", "dental", "public"),
         GapTarget("WA", "pharmacy", "public"),
         GapTarget("WA", "health_science_pathology", "public"),
+        GapTarget("WA", "technical_assistant", "public"),
     }
     assert_that({link.broad for link in inventory.links} == expected)
     assert_that(all(decisions[item].scoped_reference is not None for item in expected))

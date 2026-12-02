@@ -736,7 +736,7 @@ its own evidence before admission into an accepted costing release.
 
 ## Phase 2: Historical source recovery and five-state public baseline
 
-- [ ] Task: Recover the original instrument editions and supporting schedules.
+- [~] Task: Recover the original instrument editions and supporting schedules.
   - [ ] Resolve VIC HPA/MSEBA, grade/reference conflicts and employer-specific
     MCRI bioinformatics applicability; preserve historical/current editions.
   - [ ] Resolve SA technical/ASO/PO/scientist/medical sources without treating an
@@ -745,7 +745,7 @@ its own evidence before admission into an accepted costing release.
     specialist classification and determination chains.
   - [ ] Resolve QLD HP versus general-employees attribution, pay streams and
     medical grades; do not extend category-specific allowances to generic roles.
-  - [ ] Resolve WA salaried-officer editions/grades, PACTS/HSU and medical
+  - [~] Resolve WA salaried-officer editions/grades, PACTS/HSU and medical
     agreements, arrangements and supplementary rules.
 - [ ] Task: Qualify each source chain and exact applicable scope.
   - [ ] Retrieve primary instruments, approval/commencement evidence, variations
@@ -768,6 +768,16 @@ traced the other three to the selected pay-period column or grade. Two
 declared hospital scientist scenarios used a source-verified ordinary-hours
 basis. The workbook's original worker classification, source intent and
 applicable pay period still require evidence.
+
+The [WA salaried-officer comparison](../../reviews/workforce-package-qualification-20261202.md#western-australian-salaried-officer-cost-basis)
+links the corrected 2020 edition, the registered 2022 edition and the
+2024 successor. Four historical scopes cover workbook rows 28–31. The
+eight amounts match selected wage columns. The lab technician grade,
+scientist valuation date, administration increment and bioinformatics
+stream still require appointment evidence. The updated handoff has 149
+fine scopes, 161 links, 147 source IDs and 139 held fingerprints. The
+480 conditional broad references and all 576 default-cost exclusions are
+retained.
 
 ## Phase 3: Missing jurisdictions and broader public-sector workforce
 
