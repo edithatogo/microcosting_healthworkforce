@@ -214,3 +214,34 @@ after normal duty starts.
   --agreement /private/path/to/medical-agreement.pdf \
   --output /private/path/to/new-receipt.json
 ```
+
+## SA Consultant recall additions
+
+For the signed 2022 agreement, clauses 37 and 38 provide separate standard
+and immediate recall paths. A reviewed example supplies the applicable hourly
+rate, designation and election where required, original work and travel times,
+and eligible payment bands. Use `price_units` to keep the percentage of the
+supplied base and the Schedule 4 hourly amount as separate rows. [Signed agreement, clauses 37 and 38](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=25) · [Schedule 4](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=51)
+
+In the fictional weekday cases below, the declared base is AUD 120 an hour
+and the Steps 1–4 Schedule 4 column applies. The example quantities are
+exact quarter-hours. The totals are the agreement's additions over the
+declared base.
+
+| Case | Declared payable bands | Exact addition (AUD) |
+| --- | --- | ---: |
+| Standard recall, 05:00–08:15 | Three hours at 50% of the base plus AUD 19.24/hour from Schedule 4.1, then 15 minutes at 100% plus AUD 25.65/hour from Schedule 4.2 | `109653/400` |
+| Immediate recall, 05:15–08:30 | Two hours 45 minutes at 50% plus AUD 115.43/hour from Schedule 4.4a, 15 minutes at 50% plus AUD 38.48/hour from Schedule 4.4, then 15 minutes at 100% plus AUD 51.30/hour from Schedule 4.5 | `219951/400` |
+
+A separate standard case starts its first trip at 06:00 and has 75
+minutes of work and travel. A repeat begins at 08:15 and finishes at
+09:00, wholly within the first three hours. `partition_repeat_recalls`
+retains the actual intervals and gives the repeat zero eligible payment
+minutes under the selected three-hour convention. The first recall's
+reviewed three-hour minimum costs `5943/25` AUD in additions.
+[Agreement clauses 37.5–37.8](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=25)
+
+A total payroll amount requires a reviewed hourly basis and the applicable
+agreement and Award interaction. General use also requires evidence for
+part-quarter rounding, repeats that extend beyond the cutoff, public holidays,
+and the separate Medicare election. [Immediate recall election and interaction](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=27)

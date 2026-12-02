@@ -75,6 +75,45 @@ def test_part_time_and_distinct_half_pay_accrual() -> None:
     assert_that(separate.payable == Fraction(395, 26))
 
 
+def test_fractional_periods_survive_allocation_and_payment_matching() -> None:
+    """Keep a nonterminating period count exact across JSON and ledger paths."""
+    active = portion("eligible", "38", "1", "1")
+    leave = portion("full leave", "38", "0", "0")
+    parent = period(active, leave).model_copy(
+        update={"periods_per_year": Fraction(313, 12)},
+    )
+    restored = AllowancePeriod.model_validate_json(parent.model_dump_json())
+    assert_that(restored.periods_per_year == Fraction(313, 12))
+    boundary = date(2026, 6, 8)
+    worked = restored.model_copy(update={"ends_on": boundary, "portions": (active,)})
+    absent = restored.model_copy(update={"starts_on": boundary, "portions": (leave,)})
+    allowance = condition("training", "fixed_annual", "21878.405", "AUD/year")
+    selected = release().model_copy(update={"conditions": (allowance,)})
+    result = cost_periodic_allowance_schedule(
+        selected,
+        "training",
+        restored,
+        (worked, absent),
+    )
+    expected = Fraction(13_127_043, 31_300)
+    direct = cost_periodic_allowance(selected, "training", restored)
+    assert_that(result.accrued == result.payable == direct.payable == expected)
+    assert_that(result.segments[1].payable == 0)
+    posting = ContributionPayment(
+        payment_id="posting",
+        resource_id="staff",
+        allocation_id="worker",
+        component="training",
+        paid_at=START,
+        amount=Decimal("419.39"),
+        evidence="Synthetic payroll posting",
+        earned_from=restored.starts_on,
+        earned_to=restored.ends_on,
+    )
+    compared = reconcile_allowance_payment(direct, posting)
+    assert_that(compared.paid_minus_payable == Fraction(41939, 100) - expected)
+
+
 def test_unpaid_and_overtime_depend_on_explicit_inputs() -> None:
     """Zero factors contribute nothing; no leave or overtime rules are inferred."""
     result = cost_periodic_allowance(
@@ -96,6 +135,9 @@ def test_invalid_or_changing_period_is_rejected() -> None:
     excessive = valid.model_copy(update={"full_time_hours": Decimal(10)})
     with pytest.raises(ValueError, match="exceed"):
         cost_periodic_allowance(release(), "training", excessive)
+    negative = valid.model_copy(update={"periods_per_year": Fraction(-313, 12)})
+    with pytest.raises(ValueError, match="greater than 0"):
+        cost_periodic_allowance(release(), "training", negative)
     with pytest.raises(ValueError, match="unique"):
         period(portion("same", "1", "1", "1"), portion("same", "1", "1", "1"))
 

@@ -19,10 +19,7 @@ from microcosting_healthworkforce.costing import (
     cost_dynamic,
     cost_static,
 )
-lazy from microcosting_healthworkforce.periodic_allowance import (
-    AllowancePeriod,
-    PeriodicAllowanceCost,
-)
+lazy from microcosting_healthworkforce.periodic_allowance import PeriodicAllowanceCost
 
 
 def _utc(value: datetime) -> datetime:
@@ -584,7 +581,7 @@ def reconcile_allowance_payment(
     if payment.component != allowance.condition.component:
         msg = "Payment component does not match the priced allowance"
         raise ValueError(msg)
-    period = AllowancePeriod.model_validate(allowance.period.model_dump())
+    period = allowance.period.revalidated()
     if period.resource_id is not None and (
         period.resource_id != payment.resource_id
         or period.allocation_id != payment.allocation_id

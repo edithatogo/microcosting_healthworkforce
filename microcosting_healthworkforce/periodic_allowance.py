@@ -3,7 +3,7 @@
 
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Self
+from typing import Annotated, Self
 lazy from datetime import date
 lazy from decimal import Decimal
 
@@ -38,7 +38,10 @@ class AllowancePeriod(BaseModel):
     starts_on: date
     ends_on: date
     full_time_hours: Decimal = Field(gt=0, allow_inf_nan=False)
-    periods_per_year: Decimal = Field(gt=0, allow_inf_nan=False)
+    periods_per_year: (
+        Annotated[Decimal, Field(gt=0, allow_inf_nan=False)]
+        | Annotated[Fraction, Field(gt=0)]
+    )
     portions: tuple[AllowancePortion, ...] = Field(min_length=1)
     resource_id: str | None = None
     allocation_id: str | None = None
@@ -65,6 +68,13 @@ class AllowancePeriod(BaseModel):
             msg = "Allowance hours exceed specified full-time hours"
             raise ValueError(msg)
         return self
+
+    def revalidated(self) -> AllowancePeriod:
+        """Check nested portions while preserving the original exact divisor."""
+        # Pydantic serializes Fraction fields to strings even in Python mode.
+        data = self.model_dump(exclude={"periods_per_year"})
+        data["periods_per_year"] = self.periods_per_year
+        return AllowancePeriod.model_validate(data)
 
 
 @dataclass(frozen=True)
@@ -103,7 +113,7 @@ def cost_periodic_allowance(
     fixed annual condition.
     """
     release = ConditionRelease.model_validate(release.model_dump())
-    period = AllowancePeriod.model_validate(period.model_dump())
+    period = period.revalidated()
     if any(
         component in condition.included_components
         and condition.effective_from < period.ends_on
@@ -202,11 +212,8 @@ def cost_periodic_allowance_allocations(
     allocations: tuple[tuple[ConditionRelease, str, AllowancePeriod], ...],
 ) -> PeriodicAllowanceSchedule:
     """Price reviewed component changes while conserving the parent allocation."""
-    period = AllowancePeriod.model_validate(period.model_dump())
-    segments = tuple(
-        AllowancePeriod.model_validate(segment.model_dump())
-        for _, _, segment in allocations
-    )
+    period = period.revalidated()
+    segments = tuple(segment.revalidated() for _, _, segment in allocations)
     if not segments:
         msg = "Allowance schedule requires at least one segment"
         raise ValueError(msg)

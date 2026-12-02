@@ -1247,6 +1247,23 @@ recall still require a reviewed case.
 
 ## Phase 5: Effective-dated activity/roster dynamic costing
 
+### SA Consultant regular remote-call and recall
+
+The periodic allowance ledger accepts an exact fractional period divisor.
+The installed Python 3.15.2 replay applied the signed agreement's `12/313`
+factor. The full eligible case matches the unit-quote result at
+`13127043/15650` AUD. A split period retains its exact denominator and
+pays `13127043/31300` AUD for the eligible half and zero for the leave half.
+The same filed period reconciles to a declared cents-rounded posting.
+[Periodic allowance example](../../../docs/periodic_allowance.md#sa-consultant-regular-remote-call-allowance)
+
+The existing recall and unit-quote paths price the reviewed standard and
+immediate weekday additions. A wholly excluded repeat keeps the actual
+travel and work records. The replay uses an explicitly declared base rate.
+Outstanding cases include a source-qualified total-pay basis, selected
+rounding and additional recall eligibility.
+[Recall examples](../../../docs/recall_windows.md#sa-consultant-recall-additions)
+
 ### Declared appointment FTE transition — 2 December 2026
 
 The candidate and release can identify a full-time, part-time or casual work
