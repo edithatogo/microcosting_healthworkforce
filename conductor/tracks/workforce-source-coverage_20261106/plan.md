@@ -891,6 +891,26 @@ exclusions. The installed wheel and the archive match the 100 tracked runtime
 files byte for byte.
 [Regional appointment evidence](../../reviews/workforce-costing-scope-20261130.md#regional-academic-and-research-appointments--2-december-2026)
 
+### Research roles and historical trial budgeting — 2 December 2026
+
+Seven held primary records add eight conditional references across ACT, NSW,
+QLD, TAS, VIC and WA. The Griffith clinical bioinformatics reference covers
+clinical translation in the health-science family. The WA historical
+budgeting guide supplies both a nursing comparator and a trial operations
+comparator. The original dates and missing scope dimensions are retained.
+
+The source handoff reconciles 447 of 576 total references and 63 of 96
+research cells. It contains 112 fine scopes and 122 links to 99 broad cells,
+with 109 source IDs and 101 held fingerprints. All 576 default prices remain
+excluded. Thirty-three research cells and both historical Victorian wage
+inputs still require evidence.
+
+Forty-seven affected tests passed on Python 3.15.2. The command from the
+installed wheel reproduced the eight new references and 38 fingerprints from
+the rebuilt source archive. Verification matched all 100 runtime files to the
+previously qualified wheel and confirmed each of the 576 default exclusions.
+[Acquisition evidence](../../reviews/workforce-costing-scope-20261130.md#research-roles-and-historical-trial-budgeting--2-december-2026)
+
 ## Phase 5: Coverage release, documentation and terminal handoff
 
 - [~] Task: Produce a versioned coverage release and source-to-extraction handoff.
