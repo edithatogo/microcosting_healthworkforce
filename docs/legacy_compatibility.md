@@ -28,3 +28,9 @@ Synthetic regression evidence compares the adapter directly with
 workbook compatibility qualification must reuse or perform an explicitly
 attributed comparison against the selected workbook/formula edition; a synthetic
 match alone does not prove complete workbook parity.
+
+To replay the original workbook's simple indexation, select
+`mode="workbook_projection_v1"` and `projection_years=4` with the reviewed
+extraction. The historical comparison records the 750 Year 0–4 annual and
+hourly results, the two workbook fingerprints and the comparison tolerance.
+[Historical projection comparison](workbook_candidate_profile.md#compare-the-historical-projection-cache)

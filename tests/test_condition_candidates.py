@@ -147,6 +147,40 @@ def test_condition_review_builds_a_costable_replayable_subset(
     assert_that(history.select(reviewed.knowledge_date)[1] == pin)
 
 
+@pytest.mark.parametrize("basis_id", ["salary", "hours"])
+def test_review_requires_one_active_pay_basis(
+    candidates: ConditionCandidateSet,
+    basis_id: str,
+) -> None:
+    """Allow competing candidates and require one basis in the accepted release."""
+    basis = next(
+        item for item in candidates.conditions if item.condition_id == basis_id
+    )
+    alternative = basis.model_copy(
+        update={"condition_id": "alternative", "component": "alternate basis"},
+    )
+    draft = candidates.model_copy(
+        update={"conditions": (*candidates.conditions, alternative)},
+    )
+    reviewed = review(draft)
+    decision = CandidateDecision(
+        condition_id=alternative.condition_id,
+        accepted=True,
+        evidence="Synthetic alternative reviewed",
+    )
+    both = reviewed.model_copy(update={"decisions": (*reviewed.decisions, decision)})
+    with pytest.raises(ValueError, match=f"Overlapping.*{basis_id} and alternative"):
+        build_condition_subset(draft, both)
+
+    declined = decision.model_copy(
+        update={"accepted": False, "evidence": "Synthetic original basis selected"},
+    )
+    chosen = reviewed.model_copy(update={"decisions": (*reviewed.decisions, declined)})
+    selected, _ = build_condition_subset(draft, chosen)
+    result = cost_condition_snapshot(selected, date(2026, 6, 1), Decimal(2))
+    assert_that(result.total == Decimal(100))
+
+
 def test_review_rejects_missing_or_stale_dispositions(
     candidates: ConditionCandidateSet,
 ) -> None:

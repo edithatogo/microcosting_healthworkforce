@@ -185,10 +185,23 @@ class ConditionRelease(BaseModel):
                 ):
                     msg = "Separate condition duplicates a salary inclusion"
                     raise ValueError(msg)
-                if overlap and set(left.included_components).intersection(
-                    right.included_components,
+                if (
+                    overlap
+                    and left.kind == right.kind
+                    and left.kind
+                    in (
+                        "salary",
+                        "paid_hours",
+                    )
                 ):
-                    msg = "Overlapping salaries duplicate an included component"
+                    conflict = (
+                        "Overlapping condition periods"
+                        if set(left.included_components).isdisjoint(
+                            right.included_components,
+                        )
+                        else "Overlapping salaries duplicate an included component"
+                    )
+                    msg = f"{conflict} for {left.condition_id} and {right.condition_id}"
                     raise ValueError(msg)
         return self
 

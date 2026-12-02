@@ -818,7 +818,7 @@ between a parameter and its reviewed source column.
     eligibility. No empirical prior/dependence calibration is inferred.
   - [ ] Keep entitlements, observed utilisation, analyst assumptions, statistical
     weights and uncertainty distributions as different typed record classes.
-- [~] Task: Build the versioned successor candidate and accepted-subset machinery.
+- [x] Task: Build the versioned successor candidate and accepted-subset machinery.
   - [x] Freeze schema/data/method versions, manifests, lineage and complete v1-to-v2
     changes; never overwrite earlier inputs/releases or silently revise a published ID.
   - [x] Admit only verified applicable records to an accepted costing subset.
@@ -846,6 +846,22 @@ verified all 38 source metadata input hashes. The output SHA-256 was
 `0996c57e6a7fab2459097e7c84418876bef1c7aa9fe201be2916df6a5e3994e4`.
 The focused regression checks the data fingerprint and existing-output protection.
 [Reproduction](../../../docs/condition_release_history.md#freeze-the-successor-candidate)
+
+### Salary and paid-hours condition overlap — 2 December 2026
+
+The accepted-release validator now identifies overlapping salary or paid-hours
+conditions even when their component labels differ. Review can retain competing
+candidates and select one for the covered date. Both conflict regressions
+failed on the previous validator. The selected synthetic basis prices at AUD
+100 for two hours. All 34 affected condition, candidate, snapshot,
+bundled-salary and pay-period cases passed on Python 3.15.2. The validator
+retains the existing duplicate-inclusion diagnostic.
+
+The installed CLI rejected both conflicting releases before writing a result.
+The valid synthetic dental snapshot and dated activity each returned exactly
+AUD 11145900000/99139283 for two hours. Both output files matched the preceding
+wheel byte for byte.
+[Review contract](../../../docs/condition_release_history.md#review-candidate-conditions)
 
 ### Royal Perth patient transport wage transition — 2 December 2026
 
@@ -1068,7 +1084,7 @@ slightly from an independently projected total under finite precision.
   - [ ] Separate explicit resource quantities, accepted unit prices, component
     rules, paid cost and productive capacity; emit totals, currency/price date,
     method/release/source lineage and diagnostic decisions.
-  - [ ] Reuse the existing legacy calculation through an explicit compatibility
+  - [x] Reuse the existing legacy calculation through an explicit compatibility
     adapter; introduce no silent change to its defaults, direct outputs or priors.
   - [ ] Reject unresolved v2 inputs rather than applying legacy zero/neutral fallbacks.
 - [ ] Task: Qualify the static interface with source-backed and synthetic cases.
@@ -1202,7 +1218,7 @@ individual sources, wider rule composition or the complete dynamic phase.
     and duration/quantity units. Calendar/holiday inputs are versioned, not guessed.
   - [ ] Cover ordering, cumulative overtime/eligibility history, exclusive/stacked
     rules, minimum engagements and state carry-over where the accepted rules need it.
-  - [ ] Check constant-rate/date reduction to static costing and segmentation/
+  - [x] Check constant-rate/date reduction to static costing and segmentation/
     aggregation invariance where no threshold or approved rounding changes the result.
 - [~] Task: Implement the deterministic dynamic costing interface.
   - [ ] Split activity/resource segments at relevant boundaries and apply selected

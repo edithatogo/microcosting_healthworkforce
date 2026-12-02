@@ -147,6 +147,11 @@ and review files with the pin so the admitted values and exclusions can
 be reconstructed. For a correction, review a fresh candidate fingerprint
 and add a new `ReleaseEdition` with its own identity and knowledge date.
 
+Each release can contain at most one salary and one paid-hours condition on a
+given date, independently of component labels. A candidate may retain
+competing records for review. A release can use different bases in adjacent
+periods.
+
 For explicitly declared changes between classifications, use the separate
 [assignment timeline costing API](assignment_costing.md). It composes independently
 scoped condition releases with dated decision evidence while preserving this
