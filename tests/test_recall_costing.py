@@ -61,6 +61,65 @@ def test_uncovered_guarantee_fails_even_when_work_is_covered() -> None:
         )
 
 
+def test_mixed_recall_minima_use_the_triggering_recall() -> None:
+    """Workplace and remote recalls use the same grouping and pricing paths."""
+    start = datetime(2026, 1, 1, 9, tzinfo=UTC)
+    events = tuple(
+        RecallEvent(
+            name,
+            "worker",
+            start + offset,
+            start + offset + timedelta(minutes=15),
+        )
+        for name, offset in (
+            ("workplace", timedelta()),
+            ("remote-during-workplace", timedelta(hours=1, minutes=30)),
+            ("remote", timedelta(hours=3, minutes=15)),
+            ("workplace-during-remote", timedelta(hours=4)),
+        )
+    )
+    minima = {
+        "workplace": timedelta(hours=3),
+        "remote-during-workplace": timedelta(hours=1),
+        "remote": timedelta(hours=1),
+        "workplace-during-remote": timedelta(hours=3),
+    }
+    result = cost_recall_windows(
+        release(),
+        "staff",
+        events,
+        minima,
+        "anchored_first_recall_v1",
+    )
+    assert_that(
+        [window.events for window in result.windows] == [events[:2], events[2:]],
+    )
+    assert_that(
+        [window.minimum_ends_at - window.starts_at for window in result.windows]
+        == [timedelta(hours=3), timedelta(hours=1)],
+    )
+    assert_that(
+        Fraction(
+            result.ledger.exact_total_numerator,
+            result.ledger.exact_total_denominator,
+        )
+        == 3 * 50 + 70,
+    )
+    for invalid in (
+        {},
+        {**minima, "unmatched": timedelta(hours=1)},
+        {**minima, "remote": timedelta()},
+    ):
+        with pytest.raises(ValueError, match="one positive minimum per recall event"):
+            cost_recall_windows(
+                release(),
+                "staff",
+                events,
+                invalid,
+                "anchored_first_recall_v1",
+            )
+
+
 def test_separate_windows_keep_guarantees_and_no_event_costs_nothing() -> None:
     """Boundary events create two guarantees; empty evidence creates no charge."""
     start = datetime(2026, 1, 1, 10, tzinfo=UTC)

@@ -5,7 +5,9 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from itertools import pairwise
 from typing import Literal
-lazy from collections.abc import Iterable, Iterator
+lazy from collections.abc import Iterable, Iterator, Mapping
+
+type RecallMinimum = timedelta | Mapping[str, timedelta]
 
 
 @dataclass(frozen=True)
@@ -135,19 +137,32 @@ def _ordered_events(events: tuple[RecallEvent, ...]) -> list[RecallEvent]:
 
 def plan_recall_windows(
     events: tuple[RecallEvent, ...],
-    minimum: timedelta,
+    minimum: RecallMinimum,
     method: Literal["anchored_first_recall_v1"],
 ) -> tuple[RecallWindow, ...]:
-    """Group starts strictly inside the first recall's fixed minimum window.
+    """Group starts strictly inside the minimum of the triggering recall.
 
-    The caller selects this method and minimum after qualifying the applicable
-    source. Another event does not reset the anchor. Work beyond the guarantee
-    extends payable duration. This planner supplies no entitlement or pay rate.
+    Supply a shared duration or one reviewed duration per event ID. A grouped
+    event does not reset the anchor. Work beyond the guarantee extends payable
+    duration. This planner supplies no entitlement or pay rate.
     """
-    if method != "anchored_first_recall_v1" or minimum <= timedelta(0):
+    if method != "anchored_first_recall_v1" or (
+        isinstance(minimum, timedelta) and minimum <= timedelta(0)
+    ):
         msg = "Select the supported method and a positive minimum"
         raise ValueError(msg)
     ordered = _ordered_events(events)
+    event_ids = {event.event_id for event in ordered}
+    minima = (
+        dict.fromkeys(event_ids, minimum)
+        if isinstance(minimum, timedelta)
+        else dict(minimum)
+    )
+    if minima.keys() != event_ids or any(
+        duration <= timedelta(0) for duration in minima.values()
+    ):
+        msg = "Supply one positive minimum per recall event"
+        raise ValueError(msg)
     groups: list[list[RecallEvent]] = []
     prior_end: datetime | None = None
     window_end: datetime | None = None
@@ -159,13 +174,13 @@ def plan_recall_windows(
             raise ValueError(msg)
         if window_end is None or start >= window_end:
             groups.append([])
-            window_end = start + minimum
+            window_end = start + minima[event.event_id]
         groups[-1].append(event)
         prior_end = end
     result: list[RecallWindow] = []
     for group in groups:
         start = group[0].starts_at.astimezone(UTC)
-        guaranteed_end = start + minimum
+        guaranteed_end = start + minima[group[0].event_id]
         paid_end = max(guaranteed_end, group[-1].ends_at.astimezone(UTC))
         worked = sum(
             _micros(e.ends_at.astimezone(UTC) - e.starts_at.astimezone(UTC))

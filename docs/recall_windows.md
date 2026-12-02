@@ -2,6 +2,8 @@
 
 `plan_recall_windows` requires an explicit `anchored_first_recall_v1` selection,
 a positive minimum duration and timestamped evidence for one opaque allocation.
+Supply a single duration for the whole set or a mapping from each event ID
+to its reviewed duration. The triggering event supplies each window's minimum.
 A recall starting strictly before the first event's minimum ends joins that
 window. An event at the boundary starts another window. A later contact does
 not reset the anchor. Work extending beyond the minimum extends the planned
@@ -245,3 +247,42 @@ A total payroll amount requires a reviewed hourly basis and the applicable
 agreement and Award interaction. General use also requires evidence for
 part-quarter rounding, repeats that extend beyond the cutoff, public holidays,
 and the separate Medicare election. [Immediate recall election and interaction](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=27)
+
+## ACT nursing workplace and remote recall
+
+The ACT nursing agreement provides a three-hour minimum for an eligible
+recall at a designated workplace and a one-hour minimum for eligible remote
+work. For both ordinary on-call and close-call, the call that earns the minimum
+sets the window. Supply the reviewed duration for each event ID to the existing
+anchored planner. Remove paid overtime intervals from the applicable standby
+roster using the existing interval subtraction.
+[Clauses 30 and 32](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0007/2548897/ACTPS-Nursing-and-Midwifery-EA-2023-2026.pdf#page=33)
+
+The fictional Sunday roster runs from 06:00 to 13:00 Canberra time. Each of
+the four calls lasts 15 minutes.
+
+| Local start | Type | Pay window |
+| --- | --- | --- |
+| 07:00 | Workplace | Opens the 07:00–10:00 minimum |
+| 08:30 | Remote | Within the workplace minimum |
+| 10:15 | Remote | Opens the 10:15–11:15 minimum |
+| 11:00 | Workplace | Within the remote minimum |
+
+The planner retains one hour of actual work, four hours of paid recall and
+three hours of remaining standby. At the Schedule 1 annual salary of
+AUD 82,993, clauses 12.3.1 and 79.5 give an exact overtime base of
+AUD `248979/5947` per hour. For this example, assume the same hourly base for
+standby, no higher duties or other allowances, and a covered full-time
+appointment with the 4 December 2025 pay-period start. The four paid Sunday
+recall hours use double time. The remaining standby uses 15% for ordinary
+on-call or 30% for close-call in two separate scenarios. The installed
+condition APIs reproduce exact static and dynamic totals of AUD
+`42077451/118940` and AUD `22159131/59470` respectively.
+[Schedule 1, PDF page 183](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0007/2548897/ACTPS-Nursing-and-Midwifery-EA-2023-2026.pdf#page=183)
+· [Clauses 78 and 79](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0007/2548897/ACTPS-Nursing-and-Midwifery-EA-2023-2026.pdf#page=61)
+
+The case uses four paid overtime hours, already a multiple of the quarter-hour
+in clause 79.2. It assumes complete call and roster history and stays within
+one Sunday. Other cases may need the daily overtime tiers, pay-period
+aggregation and rounding, actual allowance bases, or separate emergency-duty
+conditions.

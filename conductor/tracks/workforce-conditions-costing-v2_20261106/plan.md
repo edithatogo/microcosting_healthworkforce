@@ -2859,3 +2859,21 @@ windows of paid recall come from the reviewed case. Sixty-seven focused
 tests passed on Python 3.15.2, with one optional installed Dapane test
 skipped in that environment. The checks cover complete exclusion, a
 boundary overlap, incorrect hours and overlapping recall entries.
+
+### ACT nursing mixed recall and standby — 3 December 2026
+
+The [ACT worked example](../../../docs/recall_windows.md#act-nursing-workplace-and-remote-recall)
+uses the existing first-anchored planner with three hours for a workplace
+recall and one hour for a remote recall. Each new window uses the duration
+of the recall that opens it. One test exercises both orders of overlap
+through the effective-dated pricing entry point and rejects incomplete,
+extra and nonpositive durations. The same API still accepts a shared
+duration for all events.
+
+Twelve focused source and recall tests passed on Python 3.15.2. An
+offline-built wheel ran outside the checkout against the held agreement
+hash and the new salary candidates. For the declared Sunday case it retained
+one hour worked, four hours of paid recall and three hours of standby.
+The static and dynamic condition calculations agreed exactly for both
+the on-call and close-call scenarios. The result applies to the declared
+appointment and complete event history in the worked example.
