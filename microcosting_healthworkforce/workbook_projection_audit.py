@@ -131,7 +131,7 @@ class AllProjectionAudit:
     comparisons: tuple[AllProjectionComparison, ...]
 
 
-def _same_worksheet_source(current: WorkbookCatalog, prior: WorkbookCatalog) -> bool:
+def same_worksheet_source(current: WorkbookCatalog, prior: WorkbookCatalog) -> bool:
     """Compare source cells and names without treating cached values as formulas."""
 
     def cells(catalog: WorkbookCatalog) -> tuple[object, ...]:
@@ -147,13 +147,20 @@ def _same_worksheet_source(current: WorkbookCatalog, prior: WorkbookCatalog) -> 
         )
 
     return (
-        cells(current) == cells(prior)
+        len(current.sheets) == len(prior.sheets) == 1
+        and current.sheets[0].name == prior.sheets[0].name
+        and cells(current) == cells(prior)
         and current.defined_names == prior.defined_names
         and current.sheets[0].defined_names == prior.sheets[0].defined_names
     )
 
 
-def _cache_status(value: object, excel_type: str, actual: float) -> ProjectionStatus:
+def compare_numeric_cache(
+    value: object,
+    excel_type: str,
+    actual: float,
+) -> ProjectionStatus:
+    """Distinguish a value match from a failed or unavailable numeric cache."""
     if value is None:
         return "missing_cache"
     if excel_type == "e":
@@ -235,7 +242,7 @@ def compare_projection_rows(
                             _retained_value(value),
                             cell.data_type,
                             float(actual),
-                            _cache_status(value, cell.data_type, float(actual)),
+                            compare_numeric_cache(value, cell.data_type, float(actual)),
                         ),
                     )
     return tuple(records)
@@ -283,7 +290,7 @@ def audit_projection(
         raise ValueError(msg)
     current_sheet = current.sheets[0]
 
-    if not _same_worksheet_source(current, prior):
+    if not same_worksheet_source(current, prior):
         msg = "The selected worksheet source cells or defined names differ"
         raise ValueError(msg)
     formulas = load_formulas(str(formulas_path))
@@ -398,7 +405,7 @@ def compare_all_projection_rows(
                             _retained_value(actual.value),
                             actual.data_type,
                             projection.model_value,
-                            _cache_status(
+                            compare_numeric_cache(
                                 actual.value,
                                 actual.data_type,
                                 projection.model_value,
@@ -427,7 +434,11 @@ def compare_all_projection_rows(
                         str(amount),
                         _retained_value(output.value),
                         output.data_type,
-                        _cache_status(output.value, output.data_type, float(amount)),
+                        compare_numeric_cache(
+                            output.value,
+                            output.data_type,
+                            float(amount),
+                        ),
                     ),
                 )
     return tuple(result)
@@ -446,7 +457,7 @@ def audit_all_projection(
     if (
         current.sha256 != projection.delivered_sha256
         or prior.sha256 != projection.historical_sha256
-        or not _same_worksheet_source(current, prior)
+        or not same_worksheet_source(current, prior)
     ):
         msg = "The ALL worksheet source or workbook fingerprint differs"
         raise ValueError(msg)
