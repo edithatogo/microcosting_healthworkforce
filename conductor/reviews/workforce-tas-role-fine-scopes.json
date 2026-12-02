@@ -101,6 +101,22 @@
         "tas-doh-ot-clinical-education-526834"
       ],
       "instrument_family": "Allied Health Professionals Public Sector Union Wages Agreement 2025"
+    },
+    {
+      "scope_id": "tas-doh-launceston-medical-scientist-research-ahp1-2",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian state public sector",
+      "employer_class": "Tasmanian Department of Health; individual appointment to be confirmed",
+      "employer": null,
+      "occupation": "Medical Scientist, Launceston Pathology research and education duties",
+      "classification": "Allied Health Professional Level 1-2",
+      "employment_type": "Permanent",
+      "work_pattern": "Part-time shift work, 60.8 hours per fortnight",
+      "source_ids": [
+        "tas-allied-health-agreement-2025",
+        "tas-doh-launceston-medical-scientist-529141"
+      ],
+      "instrument_family": "Allied Health Professionals Public Sector Union Wages Agreement 2025"
     }
   ],
   "links": [
@@ -165,6 +181,14 @@
       "broad": {
         "jurisdiction": "TAS",
         "profession_family": "allied_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "tas-doh-launceston-medical-scientist-research-ahp1-2",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "health_science_pathology",
         "sector": "research_academic"
       }
     }

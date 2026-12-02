@@ -75,14 +75,26 @@ def test_tas_register_links_roles_without_assuming_a_worker_or_pay_point() -> No
             "Allied Health Professional Level 4",
             "tas-doh-ot-clinical-education-526834",
         ),
+        "tas-doh-launceston-medical-scientist-research-ahp1-2": (
+            "Medical Scientist, Launceston Pathology research and education duties",
+            "health_science_pathology",
+            "Allied Health Professional Level 1-2",
+            "tas-doh-launceston-medical-scientist-529141",
+        ),
+    }
+    research_work_patterns = {
+        "tas-doh-occupational-therapy-education-lead-ahp4": (
+            "Part-time day work up to 38 hours per fortnight"
+        ),
+        "tas-doh-launceston-medical-scientist-research-ahp1-2": (
+            "Part-time shift work, 60.8 hours per fortnight"
+        ),
     }
     assert_that({item.scope_id for item in inventory.targets} == set(roles))
     for item in inventory.targets:
         occupation, family, classification, source_id = roles[item.scope_id]
-        clinical_education = (
-            item.scope_id == "tas-doh-occupational-therapy-education-lead-ahp4"
-        )
-        sector = "research_academic" if clinical_education else "public"
+        work_pattern = research_work_patterns.get(item.scope_id)
+        sector = "research_academic" if work_pattern else "public"
         broad = GapTarget("TAS", family, sector)
         assert_that(item.occupation == occupation)
         assert_that(item.classification == classification)
@@ -103,11 +115,9 @@ def test_tas_register_links_roles_without_assuming_a_worker_or_pay_point() -> No
                 "effective_to",
             }.issubset(report.missing_dimensions[item.scope_id]),
         )
-        if clinical_education:
-            assert_that(item.employment_type == "Permanent")
-            assert_that(
-                item.work_pattern == "Part-time day work up to 38 hours per fortnight",
-            )
+        assert_that(item.work_pattern == work_pattern)
+        assert_that(item.employment_type == ("Permanent" if work_pattern else None))
+        if work_pattern:
             assert_that("tas-allied-health-agreement-2025" in item.source_ids)
         else:
             assert_that("employment_type" in report.missing_dimensions[item.scope_id])
