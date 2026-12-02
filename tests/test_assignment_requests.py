@@ -133,6 +133,9 @@ def test_assignment_adapter_revalidates_unchecked_request_copy(tmp_path: Path) -
     bad = request.model_copy(update={"hours": Decimal(-1)})
     with pytest.raises(ValueError, match="greater than or equal"):
         run_assignment_request(timeline(), bad)
+    unparsed = request.model_copy(update={"hours": "1/3"})
+    with pytest.raises(ValidationError, match="Input should be an instance"):
+        run_assignment_request(timeline(), unparsed)
 
 
 def test_assignment_request_cannot_be_used_as_single_release(tmp_path: Path) -> None:
@@ -186,13 +189,13 @@ def test_assignment_comparison_cli_emits_exact_difference(tmp_path: Path) -> Non
     args, output = files(tmp_path, "snapshot")
     alternative = tmp_path / "alternative.json"
     request = json.loads(Path(args[3]).read_bytes())
-    request["hours"] = "3"
+    request["hours"] = "7/3"
     alternative.write_text(json.dumps(request))
     assert_that(main([*args, "--compare-assignment-request", str(alternative)]) == 0)
     data = json.loads(output.read_bytes())
-    assert_that(Fraction(data["difference"]) == Fraction(60))
+    assert_that(Fraction(data["difference"]) == Fraction(20))
     assert_that(Fraction(data["baseline"]["total"]) == Fraction(120))
-    assert_that(Fraction(data["alternative"]["total"]) == Fraction(180))
+    assert_that(Fraction(data["alternative"]["total"]) == Fraction(140))
 
 
 @pytest.mark.parametrize("reused_id", [None, "timeline", "release"])

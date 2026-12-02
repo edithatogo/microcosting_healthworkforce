@@ -281,6 +281,34 @@ matched the earlier wheel and replay. The original DSA and seeded
 exploratory PSA outputs were verified by their retained hashes.
 [Workbook dispositions](../../docs/workbook_candidate_profile.md#reconcile-the-candidate-row-crosswalk)
 
+## Exact-hour static costing
+
+The static condition and assignment APIs and CLI accept exact fractional
+hours using the same quantity type as unit quotes. Both regression checks
+rejected a valid fraction before the change. The installed Python 3.15.2
+wheel `0f8476d973ab71e2a6f6113e2308a540330f11e777a5ee3e65bcc022f125c1bb` priced
+twenty minutes at exactly AUD 50/3 in the snapshot and dated activity. Ten
+minutes cost AUD 25/3. The same timeline comparison priced two hours at
+AUD 120 and seven-thirds of an hour at AUD 140. The previous decimal
+snapshot receipt reproduced byte for byte. Thirty-seven focused tests
+passed after the fix. [Snapshot inputs](../../docs/condition_snapshot_cli.md)
+· [Assignment inputs](../../docs/assignment_costing.md)
+
+A covered zero-hour request retained the selected conditions. An uncovered
+zero, negative fraction and zero denominator failed before writing output.
+The paired capacity scenario retained AUD 100,000 of paid cost, added AUD
+6,000 in cover once and reported 1,800 original productive hours. The exact
+productive-hour rate is AUD 530/9.
+
+The same evidence check verified the retained workbook, formula and legacy
+result hashes. All 75 lower, midpoint and upper comparisons reconciled
+exactly after the recorded signed adjustments to the nominal salary-only
+basis. The earlier annual and hourly compatibility outputs were within one
+cent. Employer scope and current source applicability require their own
+evidence. The installed receipt is `c934db8ab1f101b66eebf1f136dadc6395a4fd5e1ee40b8b44b1053886539396`.
+[Workbook and dated cost basis](#workbook-and-dated-cost-basis)
+· [Capacity and cover](../../docs/costing_v2_foundation.md#paid-capacity-and-replacement-cover-scenarios)
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

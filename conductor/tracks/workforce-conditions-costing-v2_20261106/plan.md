@@ -1072,12 +1072,12 @@ it does not change the retained exact total, add a monetary rounding rule,
 or establish real-world eligibility. Projected components may still differ
 slightly from an independently projected total under finite precision.
 
-- [ ] Task: Write failing static costing contracts and economic examples first.
-  - [ ] Cover explicit accepted release/date/employer/classification selection,
+- [x] Task: Write failing static costing contracts and economic examples first.
+  - [x] Cover explicit accepted release/date/employer/classification selection,
     missing/overlapping coverage, unit mismatches, positive/zero quantities and rounding.
-  - [ ] Demonstrate independently calculated component costs and proportional
+  - [x] Demonstrate independently calculated component costs and proportional
     quantity scaling; distinguish annual/weekly/hourly and per-activity units.
-  - [ ] Retain nominal-hours baseline and paired productive-capacity/leave-cover
+  - [x] Retain nominal-hours baseline and paired productive-capacity/leave-cover
     examples with no salary/cover double counting; compare compatibility mode
     against unchanged legacy results with explicit tolerance and source identity.
 - [x] Task: Implement the static library interface and auditable output ledger.
@@ -1092,9 +1092,14 @@ slightly from an independently projected total under finite precision.
 - [~] Task: Qualify the static interface with source-backed and synthetic cases.
   - [~] Classify every successor difference as extraction, unit, effective-date,
     formula or declared method change. Do not tune parameters to recover old costs.
-- [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
-  - [ ] Inspect component-ledger arithmetic and source traces, targeted properties
+- [~] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
+  - [~] Inspect component-ledger arithmetic and source traces, targeted properties
     and applicable full checks; retain any unresolved method/coverage blockers.
+
+The [exact-hour static evidence](../../reviews/workforce-package-qualification-20261202.md#exact-hour-static-costing)
+qualifies the proportional and zero-hour contracts, the paired capacity
+example and the compatibility basis for the retained workbook. Wider
+successor differences still require source and appointment evidence.
 
 The [deterministic pricing qualification](../../reviews/workforce-package-qualification-20261202.md#shared-exact-condition-pricing)
 records the installed static and dated output comparisons. Source-specific

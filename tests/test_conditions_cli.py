@@ -2,7 +2,7 @@
 """Exercise the installed-style v2 CLI with synthetic inputs and safe output."""
 
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from fractions import Fraction
 lazy from pathlib import Path
@@ -14,6 +14,8 @@ from microcosting_healthworkforce.condition_history import release_sha256
 from microcosting_healthworkforce.conditions import (
     ConditionRelease,
     ConditionSnapshotResult,
+    cost_condition_activity,
+    cost_condition_snapshot,
 )
 from microcosting_healthworkforce.conditions_cli import RosterRequest, main
 from microcosting_healthworkforce.costing import Activity
@@ -128,6 +130,43 @@ def test_snapshot_cli_preserves_exact_total_and_rejects_invalid_mode(
         main([*args, "--timezone", "UTC"])
     with pytest.raises(SystemExit):
         main([*args, "--activity", "unused.json"])
+
+
+def test_fractional_snapshot_matches_exact_dated_activity(tmp_path: Path) -> None:
+    """Price twenty minutes in the same reviewed release through both paths."""
+    reviewed = release()
+    release_path = tmp_path / "release.json"
+    request = tmp_path / "snapshot.json"
+    output = tmp_path / "result.json"
+    release_path.write_text(reviewed.model_dump_json())
+    request.write_text('{"as_of":"2026-06-01","hours":"1/3"}')
+    args = [
+        "--release",
+        str(release_path),
+        "--snapshot",
+        str(request),
+        "--output",
+        str(output),
+    ]
+    assert_that(main(args) == 0)
+    snapshot = ConditionSnapshotResult.model_validate_json(output.read_bytes())
+    start = datetime(2026, 6, 1, tzinfo=UTC)
+    activity = Activity(
+        activity_id="twenty-minutes",
+        resource_id="fictional-worker",
+        starts_at=start,
+        ends_at=start + timedelta(minutes=20),
+        resources=Decimal(1),
+    )
+    dated = cost_condition_activity(reviewed, activity, "UTC")
+    direct = cost_condition_snapshot(reviewed, start.date(), Fraction(1, 3))
+    assert_that(snapshot == direct)
+    assert_that(snapshot.hours == Fraction(1, 3))
+    assert_that(
+        Fraction(snapshot.exact_total_numerator, snapshot.exact_total_denominator)
+        == Fraction(dated.exact_total_numerator, dated.exact_total_denominator)
+        == Fraction(50, 3),
+    )
 
 
 @pytest.mark.parametrize(

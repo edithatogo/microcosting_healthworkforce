@@ -181,6 +181,9 @@ one request mode in `request.json`:
 {"mode": "snapshot", "when": "2026-06-02T00:00:00+00:00", "hours": "2"}
 ```
 
+Snapshot hours can also be an exact fraction such as `"1/3"`. The ledger
+keeps the exact nominal hours and component amounts.
+
 For dated work, supply an `activities` array of the existing `Activity` JSON
 objects. The subject must match the timeline; each state supplies its timezone.
 

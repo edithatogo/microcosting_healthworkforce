@@ -2,8 +2,11 @@
 
 Run `python -m src.conditions_cli --release release.json --snapshot snapshot.json
 --output result.json` with the selected repository interpreter. The snapshot
-JSON contains `{"as_of":"2026-06-01","hours":"2"}`. The supplied release must
-pass the same source and condition validation as the static library API.
+JSON contains `{"as_of":"2026-06-01","hours":"2"}`. Use an exact fraction
+such as `"1/3"` for twenty minutes. Python callers can supply a `Fraction`
+or `Decimal`. The CLI emits the exact quantity as a JSON string.
+The release must pass the same source and condition validation as the
+static library API.
 
 The result retains release, method, classification, date, component amounts,
 exact total and source condition details. Both nominal-hour modes include the

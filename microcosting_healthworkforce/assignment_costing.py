@@ -209,7 +209,7 @@ def _result(
 def cost_assignment_snapshot(
     timeline: AssignmentTimeline,
     when: datetime,
-    hours: Decimal,
+    hours: Decimal | Fraction,
 ) -> AssignmentCost:
     """Value explicit nominal hours in the state effective at an aware instant."""
     timeline = _validated(timeline)
