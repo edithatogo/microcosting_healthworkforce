@@ -911,6 +911,25 @@ the rebuilt source archive. Verification matched all 100 runtime files to the
 previously qualified wheel and confirmed each of the 576 default exclusions.
 [Acquisition evidence](../../reviews/workforce-costing-scope-20261130.md#research-roles-and-historical-trial-budgeting--2-december-2026)
 
+### Clinical academic and laboratory research sources — 2 December 2026
+
+Seven primary holdings add conditional references to seven open research
+cells across VIC, SA, WA and QLD. Two paramedicine position descriptions
+share one broad cell, and one Metro South medical director scope links to
+both medical research and Indigenous health. UWA's conflicting work-pattern
+labels leave that dimension open.
+
+The handoff records 454 of 576 conditional references overall and 70 of 96
+in research. It contains 119 fine scopes, 130 links to 106 broad cells,
+116 source IDs and 108 held fingerprints. Twenty-six research cells and
+the two original Victorian wage inputs still need evidence.
+
+Eight targeted tests passed on Python 3.15.2. The installed handoff checked
+all 38 source archive fingerprints and the seven changed screening decisions.
+The previously qualified wheel and rebuilt archive match all 100 runtime
+files. The readback retained both shared-link cases and UWA's open work pattern.
+[Clinical academic and laboratory evidence](../../reviews/workforce-costing-scope-20261130.md#clinical-academic-and-laboratory-research-sources--2-december-2026)
+
 ## Phase 5: Coverage release, documentation and terminal handoff
 
 - [~] Task: Produce a versioned coverage release and source-to-extraction handoff.

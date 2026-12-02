@@ -13,11 +13,11 @@ such scopes. Review these scopes individually.
 | Public | 96 | 96 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 63 | Identify the appointing university, hospital or institute and the staff stream. |
+| Research and academic | 96 | 70 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 447 targets have at least one specific salary, condition or source-scope
+The 454 targets have at least one specific salary, condition or source-scope
 reference for a defined subset of employers or roles.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,7 +29,7 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 129 targets comprise 33 research appointment
+not an accepted price. The other 122 targets comprise 26 research appointment
 routes and 96 purchased-service exclusions. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
@@ -149,6 +149,25 @@ applicable appointment and approved cost inclusions. The programme and
 recruitment files stay with their original issuers and the held-source
 evidence.
 [Source register](workforce-research-appointments-sources.json) ·
+[Appointment scopes](workforce-research-appointments-fine-scopes.json)
+
+### Clinical academic and laboratory research sources — 2 December 2026
+
+Seven primary records support seven additional research cells. Two Victoria
+University posts share the paramedicine cell. The Metro South medical
+director role links to medical research and the dedicated Indigenous health
+service through the same appointment.
+
+| Jurisdiction | Scoped evidence | Open inputs for costing |
+| --- | --- | --- |
+| VIC | Victoria University St Albans paramedicine teaching at Levels B and C. Monash Health's 2013 report records allied-health clinician research with Monash University. | Establish the appointment, applicable instrument, pay period and research activity. Confirm the Monash employing entity for the selected role. |
+| SA | SA Pathology Bedford Park Medical Scientist in Bacteriology at MeS-2, with research alongside operational duties. | Confirm the appointment, research allocation, pay step and operative dates. |
+| WA | UWA Indigenous health curriculum leadership in the Doctor of Medicine programme, tenurable Level C. | The notice gives both full-time and 0.5 FTE. Obtain the appointment fraction, pay step and term. |
+| QLD | Princess Alexandra Hospital's Advanced Clinical Trials Pharmacist at HP5 and Metro South's Indigenous Health Service Medical Director. | Confirm the appointed pay step and periods. The medical director role lists alternative grades. Identify the research work separately from other responsibilities. |
+
+The report and advertisements identify conditional routes for specific roles.
+Confirm the assigned duties and operative pay instruments before calculating
+any cost. [Source register](workforce-research-appointments-sources.json) ·
 [Appointment scopes](workforce-research-appointments-fine-scopes.json)
 
 ### Public hospital, ambulance and research appointments — 2 December 2026
