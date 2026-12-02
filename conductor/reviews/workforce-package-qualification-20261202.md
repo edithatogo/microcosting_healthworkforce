@@ -531,6 +531,26 @@ both Christmas Eve results reproduced their prior serialized bytes.
 | Installed result | `0bb897f067111cda04a8d8113b56bd9fcf5b7eff4150af27fa5df4546f7c8f6e` |
 | Installed qualification | `b6267c3fbb2fcf94d435d0e6602daaabc2807c1c29885a7fbc0db5eb943eb872` |
 
+## Source identity checkpoint
+
+The source register rejects blank evidence labels, padded identifiers and
+case-ambiguous IDs. The source archive and clean installed wheel carry the
+same validator, and 52 focused Python 3.15.2 tests passed. Missing titles and
+unheld records are rejected at intake or selection as applicable. The tests
+also exercise variation lineage, duplicate identities and the three
+unresolved historical pattern references.
+
+The installed package reproduced the coverage, follow-up, successor
+candidate and substituted holiday roster byte for byte. The coverage
+report has 576 screening decisions, 153 finer scopes and 153 source
+editions. The historical report retains 69 source-map references.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Source distribution | `0f2b75e1b1b6a6e0b6d10b14e8b3427229be83b2c900f7e4de4c932253943503` |
+| Installed wheel | `fb0ede54cec86f47e4e9911e7c3cab087e5d90d864906c233b174e58077f6e35` |
+| Installed qualification | `29c57baf00d10fe0f63b292249890070823dcd7f0ad30c80f0a35caa0324f82a` |
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

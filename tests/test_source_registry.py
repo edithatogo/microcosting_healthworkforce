@@ -39,6 +39,10 @@ def test_reference_is_not_applicable_evidence() -> None:
     """A URL without verified bytes and scope cannot qualify an entitlement."""
     with pytest.raises(ValidationError):
         source(holding="referenced_only", sha256=None)
+    with pytest.raises(ValidationError, match="byte hash"):
+        source(sha256=None)
+    with pytest.raises(ValidationError, match="title"):
+        SourceRecord.model_validate(source().model_dump(exclude={"title"}))
     with pytest.raises(ValidationError):
         source(employers=())
     with pytest.raises(ValidationError):
@@ -51,6 +55,38 @@ def test_registry_rejects_duplicate_identity_and_unknown_supersession() -> None:
         SourceRegistry(records=(source(), source()))
     with pytest.raises(ValidationError):
         SourceRegistry(records=(source(supersedes=("missing",)),))
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"source_id": "   "},
+        {"source_id": " synthetic-award-1 "},
+        {"title": " \u00a0"},
+        {"edition": "   "},
+        {"jurisdiction": "   "},
+        {"kind": "   "},
+        {"employers": ("   ",)},
+        {"classifications": ("   ",)},
+    ],
+)
+def test_verified_source_requires_identifying_text(changes: dict[str, object]) -> None:
+    """Blank labels or padded IDs cannot identify evidence in an accepted scope."""
+    with pytest.raises(ValidationError, match=r"Source ID|Source evidence labels"):
+        source(**changes)
+
+
+def test_registry_revalidates_a_blank_title_on_a_copied_record() -> None:
+    """Recheck an already constructed source at register assembly."""
+    record = source().model_copy(update={"title": "   "})
+    with pytest.raises(ValidationError, match="Source evidence labels"):
+        SourceRegistry(records=(record,))
+
+
+def test_registry_rejects_case_ambiguous_ids() -> None:
+    """Use the same uniqueness rule for a standalone register and combined batches."""
+    with pytest.raises(ValidationError, match="Duplicate source identity"):
+        SourceRegistry(records=(source(), source(source_id="SYNTHETIC-AWARD-1")))
 
 
 def test_nominal_expiry_does_not_end_applicability() -> None:
