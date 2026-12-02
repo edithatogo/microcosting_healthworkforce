@@ -318,11 +318,14 @@ def test_nsw_historical_awards_keep_pay_points_and_operative_dates_separate() ->
             ("Senior Staff Specialist", "Senior", specialist),
         },
     }
+    current_ids = {
+        "administrative_managerial": "nsw-public-administration-officer-level1",
+        "medical": "nsw-public-staff-specialist1",
+    }
     for family, expected in expectations.items():
+        references = portfolio.targets_for(GapTarget("NSW", family, "public"))
         historical = [
-            scope
-            for scope in portfolio.targets_for(GapTarget("NSW", family, "public"))
-            if scope.scope_id.startswith("nsw-2022-")
+            scope for scope in references if scope.scope_id.startswith("nsw-2022-")
         ]
         assert_that(
             {
@@ -330,6 +333,13 @@ def test_nsw_historical_awards_keep_pay_points_and_operative_dates_separate() ->
                 for scope in historical
             }
             == expected,
+        )
+        current = next(
+            scope for scope in references if scope.scope_id == current_ids[family]
+        )
+        assert_that(
+            {scope.instrument_family for scope in historical}
+            == {current.instrument_family},
         )
         assert_that(
             all(
