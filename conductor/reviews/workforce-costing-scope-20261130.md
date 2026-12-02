@@ -10,14 +10,14 @@ such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
-| Public | 96 | 77 | Select the public employer, appointment and dated instrument chain. |
+| Public | 96 | 78 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 25 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 390 targets have at least one specific salary, condition or source-scope
+The 391 targets have at least one specific salary, condition or source-scope
 reference; a reference does not cover every employer or role in its broad target.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
@@ -29,11 +29,25 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 186 targets have
+not an accepted price. The other 185 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
+
+### NT Health administrative appointments
+
+Two permanent full-time vacancies share the dated Schedule 11 salary table.
+AO3 Emergency Department Receptionist endpoints of AUD 70,839 and 76,115
+match the first and fourth AO3 rows. SAO2 Director NT Coding endpoints of
+AUD 157,334 and 171,482 match the first and third SAO2 rows. All four
+comparisons use the column headed 13 August 2026 on printed page 230.
+The salary endpoints are distinct from the advertised remuneration packages.
+Each appointment still needs its governing instrument, individual pay point
+and operative pay period. The two fine scopes add one broad public reference.
+[AO3 vacancy](https://jobs.nt.gov.au/Home/JobDetails?rtfId=361967) ·
+[SAO2 vacancy](https://jobs.nt.gov.au/Home/JobDetails?rtfId=361693) ·
+[Schedule 11](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=236)
 
 Three further Victorian public references identify a Monash Health Grade 2
 occupational therapist advertisement, an Ambulance Victoria triage practitioner

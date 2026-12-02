@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "title": "Northern Territory Public Sector 2025–2029 Enterprise Agreement",
+      "uri": "https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf",
+      "edition": "Schedule 11 Part A, printed page 230 (PDF page 236), column dated 13 August 2026",
+      "jurisdiction": "NT",
+      "kind": "enterprise agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "retrieved_at": "2026-11-06T13:43:19Z",
+      "effective_from": "2026-02-06",
+      "nominal_expiry": "2029-08-10",
+      "reason": "The AO3 and SAO2 annual salary rows reconcile to their advertised endpoints. A dated appointment, applicable instrument, pay point and payroll period still require confirmation."
+    },
+    {
+      "source_id": "nt-health-ao3-receptionist-361967",
+      "title": "NT Health Emergency Department Receptionist",
+      "uri": "https://jobs.nt.gov.au/Home/JobDetails?rtfId=361967",
+      "edition": "Employer vacancy 000719, RTF 361967. Captured 2 December 2026. Closes 9 December 2026.",
+      "jurisdiction": "NT",
+      "kind": "employer recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "908252bfb7057772b544470c28671fa10750539c854861cdb2bc1c859d970aa3",
+      "retrieved_at": "2026-12-02T00:29:28Z",
+      "reason": "The advertised permanent full-time AO3 appointment has base salary endpoints of AUD 70,839 and 76,115. The remuneration package is a separate figure. An actual appointment, pay point and payroll period are unconfirmed."
+    },
+    {
+      "source_id": "nt-health-sao2-coding-361693",
+      "title": "NT Health Director NT Coding",
+      "uri": "https://jobs.nt.gov.au/Home/JobDetails?rtfId=361693",
+      "edition": "Employer vacancy 046464, RTF 361693. Captured 2 December 2026. Closes 7 December 2026.",
+      "jurisdiction": "NT",
+      "kind": "employer recruitment reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "512903f1018dbcd8c246bf6e8c7ec2267b872c9dddd168b5eafd1bcd0379b065",
+      "retrieved_at": "2026-12-02T00:32:54Z",
+      "reason": "The advertised permanent full-time SAO2 appointment has base salary endpoints of AUD 157,334 and 171,482. The remuneration package is a separate figure. An actual appointment, pay point and payroll period are unconfirmed."
+    }
+  ]
+}
