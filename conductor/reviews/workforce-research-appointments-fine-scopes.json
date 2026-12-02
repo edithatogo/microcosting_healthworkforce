@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "wa-uwa-medical-regional-training-hubs-c",
+      "jurisdiction": "WA",
+      "industrial_system": "National system, university academic employment",
+      "employer_class": "University advertised academic appointment",
+      "employer": "University of Western Australia",
+      "occupation": "Senior Lecturer, regional medical training hub",
+      "classification": "Academic Level C",
+      "employment_type": "Fixed term",
+      "work_pattern": "0.2 FTE",
+      "source_ids": [
+        "wa-uwa-regional-training-hub-senior-lecturer-524731"
+      ]
+    },
+    {
+      "scope_id": "wa-uwa-clinical-psychology-lecturer-b",
+      "jurisdiction": "WA",
+      "industrial_system": "National system, university academic employment",
+      "employer_class": "University advertised academic appointment",
+      "employer": "University of Western Australia",
+      "occupation": "Lecturer, clinical psychology",
+      "classification": "Academic Level B",
+      "employment_type": "Fixed term",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "wa-uwa-lecturer-clinical-psychology-20261202"
+      ]
+    },
+    {
+      "scope_id": "qld-griffith-paramedicine-academic-d",
+      "jurisdiction": "QLD",
+      "industrial_system": "National system, university academic employment",
+      "employer_class": "University advertised academic appointment",
+      "employer": "Griffith University",
+      "occupation": "Associate Professor, paramedicine",
+      "classification": "Academic Level D",
+      "employment_type": "Continuing",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "qld-griffith-paramedicine-academic-20261202"
+      ]
+    },
+    {
+      "scope_id": "qld-griffith-paramedicine-academic-e",
+      "jurisdiction": "QLD",
+      "industrial_system": "National system, university academic employment",
+      "employer_class": "University advertised academic appointment",
+      "employer": "Griffith University",
+      "occupation": "Professor, paramedicine",
+      "classification": "Academic Level E",
+      "employment_type": "Continuing",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "qld-griffith-paramedicine-academic-20261202"
+      ]
+    },
+    {
+      "scope_id": "qld-griffith-dental-public-health-academic-d",
+      "jurisdiction": "QLD",
+      "industrial_system": "National system, university academic employment",
+      "employer_class": "University advertised academic appointment",
+      "employer": "Griffith University",
+      "occupation": "Associate Professor, dental public health",
+      "classification": "Academic Level D",
+      "employment_type": "Continuing",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "qld-griffith-dental-public-health-academic-20261202"
+      ]
+    },
+    {
+      "scope_id": "qld-griffith-dental-public-health-academic-e",
+      "jurisdiction": "QLD",
+      "industrial_system": "National system, university academic employment",
+      "employer_class": "University advertised academic appointment",
+      "employer": "Griffith University",
+      "occupation": "Professor, dental public health",
+      "classification": "Academic Level E",
+      "employment_type": "Continuing",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "qld-griffith-dental-public-health-academic-20261202"
+      ]
+    },
+    {
+      "scope_id": "qld-cqu-nursing-senior-lecturer-c",
+      "jurisdiction": "QLD",
+      "industrial_system": "National system, university academic employment",
+      "employer_class": "University advertised academic appointment",
+      "employer": "CQUniversity",
+      "occupation": "Senior Lecturer, nursing",
+      "classification": "Academic Level C",
+      "employment_type": "Continuing",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "qld-cqu-senior-lecturer-nursing-7843"
+      ]
+    },
+    {
+      "scope_id": "vic-deakin-nursing-senior-lecturer-c",
+      "jurisdiction": "VIC",
+      "industrial_system": "National system, university academic employment",
+      "employer_class": "University advertised academic appointment",
+      "employer": "Deakin University",
+      "occupation": "Senior Lecturer, nursing",
+      "classification": "Academic Level C",
+      "employment_type": "Continuing",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "vic-deakin-nursing-senior-lecturer-590831"
+      ]
+    },
+    {
+      "scope_id": "vic-deakin-nikeri-indigenous-health-academic-c",
+      "jurisdiction": "VIC",
+      "industrial_system": "National system, university academic employment",
+      "employer_class": "University advertised academic appointment",
+      "employer": "Deakin University",
+      "occupation": "Senior Lecturer, NIKERI Indigenous health education",
+      "classification": "Academic Level C",
+      "employment_type": "Continuing",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "vic-deakin-nikeri-health-senior-lecturer-590950"
+      ]
+    },
+    {
+      "scope_id": "nsw-csu-pharmacy-practice-academic-b",
+      "jurisdiction": "NSW",
+      "industrial_system": "National system, university academic employment",
+      "employer_class": "University advertised academic appointment",
+      "employer": "Charles Sturt University",
+      "occupation": "Lecturer, pharmacy practice",
+      "classification": "Academic Level B",
+      "employment_type": "Fixed term",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "nsw-csu-pharmacy-practice-academic-20261202"
+      ]
+    },
+    {
+      "scope_id": "nsw-csu-pharmacy-practice-academic-c",
+      "jurisdiction": "NSW",
+      "industrial_system": "National system, university academic employment",
+      "employer_class": "University advertised academic appointment",
+      "employer": "Charles Sturt University",
+      "occupation": "Senior Lecturer, pharmacy practice",
+      "classification": "Academic Level C",
+      "employment_type": "Fixed term",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "nsw-csu-pharmacy-practice-academic-20261202"
+      ]
+    },
+    {
+      "scope_id": "nsw-csu-diagnostic-imaging-senior-lecturer-c",
+      "jurisdiction": "NSW",
+      "industrial_system": "National system, university academic employment",
+      "employer_class": "University advertised academic appointment",
+      "employer": "Charles Sturt University",
+      "occupation": "Senior Lecturer, diagnostic imaging",
+      "classification": "Academic Level C",
+      "employment_type": "Continuing",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "nsw-csu-diagnostic-imaging-academic-20261202"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "wa-uwa-medical-regional-training-hubs-c",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "medical",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "wa-uwa-clinical-psychology-lecturer-b",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "allied_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-griffith-paramedicine-academic-d",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-griffith-paramedicine-academic-e",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-griffith-dental-public-health-academic-d",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "dental",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-griffith-dental-public-health-academic-e",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "dental",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-cqu-nursing-senior-lecturer-c",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "nursing_midwifery",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-deakin-nursing-senior-lecturer-c",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "nursing_midwifery",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-deakin-nikeri-indigenous-health-academic-c",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nsw-csu-pharmacy-practice-academic-b",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "pharmacy",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nsw-csu-pharmacy-practice-academic-c",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "pharmacy",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nsw-csu-diagnostic-imaging-senior-lecturer-c",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "allied_health",
+        "sector": "research_academic"
+      }
+    }
+  ]
+}

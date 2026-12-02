@@ -13,12 +13,12 @@ such scopes. Review these scopes individually.
 | Public | 96 | 96 | Select the public employer, appointment and dated instrument chain. |
 | Private | 96 | 96 | Match the employer and classified duties to the applicable agreement or award. |
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
-| Research and academic | 96 | 25 | Identify the appointing university, hospital or institute and the staff stream. |
+| Research and academic | 96 | 37 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
 | Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 409 targets have at least one specific salary, condition or source-scope
-reference; a reference does not cover every employer or role in its broad target.
+The 421 targets have at least one specific salary, condition or source-scope
+reference for a defined subset of employers or roles.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
 three other national award references. Fifty-six medical-practitioner and
@@ -29,18 +29,49 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The other 167 targets have
+not an accepted price. The other 155 targets have
 a source route and documented appointment evidence requirements. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
+
+### Research and university appointments — 2 December 2026
+
+Nine held university notices describe 12 appointment scopes. Four additional
+links reuse the existing public scopes for joint clinical academics in NSW
+and WA and research nurses in the NT and Tasmania. The joint appointments
+identify the health-service component. The UWA regional medical educator
+notice has its own separate university scope. A combined calculation needs
+the applicable university base, paid clinical loading and covered hospital
+component for the same appointment and period.
+
+| Jurisdiction | Newly referenced research cells | Appointment evidence |
+| --- | ---: | --- |
+| NSW | 3 | NSW Health's secondary Clinical Academic role and Charles Sturt University appointments in pharmacy practice and diagnostic imaging. |
+| VIC | 2 | Deakin University Level C nursing and NIKERI Indigenous health academic roles. |
+| QLD | 3 | Griffith University Level D and E paramedicine and dentistry academic appointments and a CQUniversity Level C nursing appointment. |
+| WA | 2 | Joint clinical academics, the UWA regional medical educator and a UWA clinical psychology lecturer. |
+| TAS | 1 | Department of Health Project/Research Nurse role. |
+| NT | 1 | Department of Health Nurse Research Specialist at Nurse Level 4. |
+
+The employer notices distinguish academic classifications and advertised base
+salary from role qualifications and remuneration packages. The Charles Sturt
+diagnostic imaging notice has incomplete digits for its Level B upper salary.
+The review uses the separately stated Level C branch. The Deakin Level C
+endpoints agree with the employer's current published salary table, whose exact
+PDF bytes could not be retrieved through the CLI. The role references use
+the held employer notices. Confirm the operative schedule, pay step, date and
+employment basis for each cost release. All broad default prices are excluded.
+[Deakin academic salary table](https://www.deakin.edu.au/__data/assets/pdf_file/0013/114502/2026-deakin-academic-salary-rates.pdf) ·
+[Held source metadata](workforce-research-appointments-sources.json) ·
+[Appointment scopes](workforce-research-appointments-fine-scopes.json)
 
 ### Public hospital, ambulance and research appointments — 2 December 2026
 
 The [source register](workforce-public-sector-sources.json) records 18 held
 edition references. The [fine scopes](workforce-public-sector-fine-scopes.json)
 connect 20 appointment or instrument scopes to 18 public targets across six
-jurisdictions.
+jurisdictions. Four of those scopes also link to the research cells above.
 
 | Jurisdiction | New public cells | Narrow evidence |
 | --- | ---: | --- |
