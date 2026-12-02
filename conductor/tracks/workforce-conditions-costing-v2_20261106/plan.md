@@ -242,6 +242,12 @@ both endpoints for the laboratory and scientist workbook rows to specific
 salary tables. Individual classifications, employer and pay-period applicability
 remain unresolved; the historical matches are not accepted entitlements. A further bioinformatics candidate matches a restricted transferred-staff table across different 2021/2022 rate columns; its source and applicability remain unresolved. Administration endpoints also match different pay-period columns in a 2022 award; the staff-specialist upper amount matches Senior rather than the labelled level 5. These are candidate matches, not individual applicability. A 2022 Hospital Scientists clause supports a 38-hour average for its ordinary-hours measures; the workbook bioinformatics row records 40, with basis and coverage unresolved. Technical and administrative candidates also have 40-hour inputs versus a conditional 38-hour roster average under their incorporated 2022 conditions award; individual roster basis remains unresolved. Nine original hourly formulas directly divide by the 40-hour inputs; a 38-hour denominator would increase those outputs by 5.26% with annual cost held constant, a sensitivity only.
 
+The [installed NSW replay](../../reviews/nsw-2022-workbook-source-reconciliation-20261106.md#installed-administration-and-specialist-replay)
+reuses first-full-pay-period selection and exact snapshot and dated pricing.
+It verifies two administration transitions and three specialist rates under
+stated research assumptions. The recorded source scopes await appointment
+and payroll evidence for real use.
+
 ## Component summary mapping — 6 November 2026
 
 The [component summary trace](../../reviews/workbook-component-summary-lineage-20261106.md)

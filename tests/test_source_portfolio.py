@@ -31,9 +31,9 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 287
-_SOURCE_RECORD_COUNT = 192
-_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 514, 480, _SOURCE_RECORD_COUNT, 183)
+_FINE_SCOPE_COUNT = 292
+_SOURCE_RECORD_COUNT = 195
+_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 519, 480, _SOURCE_RECORD_COUNT, 186)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -300,6 +300,60 @@ def test_held_act_and_nsw_pay_tables_extend_conditional_public_scopes() -> None:
                 for source_id in target.source_ids
             ),
         )
+
+
+def test_nsw_historical_awards_keep_pay_points_and_operative_dates_separate() -> None:
+    """The historical candidates retain editions and missing worker scope."""
+    portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
+    administration = ("nsw-health-admin-award-2021", "nsw-health-admin-award-2022")
+    specialist = ("nsw-staff-specialists-award-2022",)
+    expectations = {
+        "administrative_managerial": {
+            ("Level 1", "1st Year", administration),
+            ("Level 4", "2nd Year", administration),
+        },
+        "medical": {
+            ("Staff Specialist", "1", specialist),
+            ("Staff Specialist", "5", specialist),
+            ("Senior Staff Specialist", "Senior", specialist),
+        },
+    }
+    current_ids = {
+        "administrative_managerial": "nsw-public-administration-officer-level1",
+        "medical": "nsw-public-staff-specialist1",
+    }
+    for family, expected in expectations.items():
+        references = portfolio.targets_for(GapTarget("NSW", family, "public"))
+        historical = [
+            scope for scope in references if scope.scope_id.startswith("nsw-2022-")
+        ]
+        assert_that(
+            {
+                (scope.classification, scope.pay_point, scope.source_ids)
+                for scope in historical
+            }
+            == expected,
+        )
+        current = next(
+            scope for scope in references if scope.scope_id == current_ids[family]
+        )
+        assert_that(
+            {scope.instrument_family for scope in historical}
+            == {current.instrument_family},
+        )
+        assert_that(
+            all(
+                scope.employer is None and scope.effective_from is None
+                for scope in historical
+            ),
+        )
+    sources = {record.source_id: record for record in portfolio.sources.records}
+    earlier, newer = (sources[key] for key in administration)
+    assert_that(newer.supersedes == (earlier.source_id,))
+    assert_that(earlier.nominal_expiry == newer.effective_from == date(2022, 7, 1))
+    for record in (newer, sources[specialist[0]]):
+        assert_that(record.effective_from == date(2022, 7, 1))
+        assert_that(record.holding == "held" and record.applicability == "unresolved")
 
 
 def test_sa_casual_consultant_keeps_salary_schemes_separate() -> None:

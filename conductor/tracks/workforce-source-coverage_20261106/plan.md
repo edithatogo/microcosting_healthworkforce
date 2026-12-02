@@ -794,8 +794,11 @@ its own evidence before admission into an accepted costing release.
     schedules are linked to a dated replay. The original workbook
     calculation and other source and appointment evidence remain open.
     [SA medical comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#casual-consultant-costing-and-the-workbook-salary-comparison)
-  - [ ] Resolve NSW administration's blank award and the technician/scientist/
-    specialist classification and determination chains.
+  - [~] Resolve NSW administration's blank award and the technician/scientist/
+    specialist classification and determination chains. Five historical
+    references and a dated installed replay bind the administration and
+    specialist columns. The original workbook source and appointments remain
+    open. [NSW replay](../../reviews/nsw-2022-workbook-source-reconciliation-20261106.md#installed-administration-and-specialist-replay)
   - [ ] Resolve QLD HP versus general-employees attribution, pay streams and
     medical grades; do not extend category-specific allowances to generic roles.
   - [~] Resolve WA salaried-officer editions/grades, PACTS/HSU and medical
@@ -813,9 +816,16 @@ its own evidence before admission into an accepted costing release.
     · [Nurses MA000034](https://awards.fairwork.gov.au/MA000034.html)
   - [ ] Record instrument-specific eligibility. Inherited GHA QLD allowance and
     WA Arrangement A evidence cannot be treated as universal role entitlements.
-  - [ ] Hand the first frozen verified batch to the extraction track; retain
+  - [x] Hand the first frozen verified batch to the extraction track; retain
     unresolved items as explicit gaps and do not wait for nationwide completion
     before delivering a genuinely qualified subset.
+    The installed successor handoff for
+    [PR #477](https://github.com/edithatogo/microcosting_healthworkforce/pull/477)
+    verified 40 metadata hashes and carried 192 source records, 287 finer scopes
+    and three source-qualified research references. It retained all 576
+    default-price exclusions and the previous workbook crosswalk fingerprint.
+    The data release SHA-256 is
+    `d89a08669ba446281a4ecc0895dc244d29e0ff586d2f5ed1f218f6d2ce3f263c`.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Inspect document identity/pages and sampled cited clauses; verify hashes,
     applicability evidence and historical/current separation, not merely URLs.
