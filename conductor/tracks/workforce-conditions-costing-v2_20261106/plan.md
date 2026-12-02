@@ -711,19 +711,19 @@ reproduced the full DSA receipt outside the checkout. The five-year
 ALL projection receipt matched the preceding installed wheel byte for
 byte after the cache comparison helpers were shared.
 
-- [~] Task: Verify the semantic mapping and unit tests.
-  - [ ] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
+- [x] Task: Verify the semantic mapping and unit tests.
+  - [x] Cover primary/source metadata, Year 0–4 outputs, ALL and WM variants,
     component dollars/shares, Medicare data/method notes and assumptions.
-  - [ ] Cover DSA inputs and wide/long/publication outputs, PSA-labelled archived
+  - [x] Cover DSA inputs and wide/long/publication outputs, PSA-labelled archived
     bounds, fixed-header inputs, summaries, empty percentage sheet and scalar archive.
   - [x] Verify the 1,800 historical DSA state and ALL output formulas by address,
     including the original blank input and the distinct final axes.
-  - [ ] Cover 1.5 versus 0.015 indexation, currency under reused percentage labels,
+  - [x] Cover 1.5 versus 0.015 indexation, currency under reused percentage labels,
     display versus numeric columns, state/order variants and duplicate identities.
-- [~] Task: Implement typed semantic tables with explicit archive status.
-  - [ ] Split adjacent/stacked semantic subtables beyond the physical-row regions;
+- [x] Task: Implement typed semantic tables with explicit archive status.
+  - [x] Split adjacent/stacked semantic subtables beyond the physical-row regions;
     attach schemas, identity keys, units, roles and source-cell/formula lineage.
-  - [ ] Keep nominal/weighted/component variants separate. WM midpoints are weighted;
+  - [x] Keep nominal/weighted/component variants separate. WM midpoints are weighted;
     MIN/MAX bounds and 95% CI display labels are not new statistical intervals.
   - [x] Preserve original DSA baseline/axes and all 17 false archived diagnostics;
     do not relabel them as passing checks or force both signs onto one midpoint.
@@ -731,18 +731,56 @@ byte after the cache comparison helpers were shared.
     workbook conditions and assumptions to candidate successor uses. Keep
     each retained variant in its original units. Condition and assumption
     admission to a source-backed release remains in Phase 3.
-- [~] Task: Document and qualify complete semantic incorporation.
+- [x] Task: Document and qualify complete semantic incorporation.
   - [x] Reconcile semantic coverage to all 20 sheets/94 regions and record the
     original Year 0–4 versus current default Year 0–5 horizon distinction.
   - [x] Export lossless candidate records privately, retaining archive and
     unresolved dispositions.
-- [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
-  - [ ] Manually trace representative tables/units/aggregates back to exact cells;
+- [x] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
+  - [x] Manually trace representative tables/units/aggregates back to exact cells;
     retain unresolved semantics and independent source acceptance boundaries.
-    The packaged profile no longer carries assumed unit labels. The annual-unit
-    audit below establishes workbook calculation units, while source instrument
-    bases, historical workbook discrepancies and remaining semantic checks stay
-    open.
+
+### Workbook semantic verification — 2 December 2026
+
+The installed Python 3.15.2 package reconciled all 20 sheets, 94 physical
+regions, 273 sections and 27,929 populated cells in the pinned workbook.
+The 99 files in the main package matched the source and installed copies. The row
+crosswalk assigned 129 indexed sections, 137 linked output sections and
+seven explicit context, header, formula or unresolved sections. Indexing the
+five Assumptions rows moved `WS19-R01` from the earlier context group into the
+indexed group. This accounts for the change from 128 indexed and eight other
+sections at the structural checkpoint. The verification retained
+all 9,299 absent formula caches and the empty `Labour - BY (%)` sheet.
+[Candidate profile and row crosswalk](../../../docs/workbook_candidate_profile.md#reconcile-the-candidate-row-crosswalk)
+
+- The audit traced 30 representative cells across all 19 populated sheets.
+  It checked source aliases, Year 0–4, the distinct ALL and WM outputs,
+  component dollars and shares, the Medicare counts and notes, assumption
+  rationales, sensitivity inputs and archived views. The raw percentage
+  headings at `Components $ and %!C2` and `Labour - BY ($)!C1` retain their
+  original wording. Their data columns carry the reviewed currency units.
+  Summary and label-only blocks have explicit roles.
+  [Aggregate inputs and display conventions](../../../docs/workbook_aggregate_inputs.md)
+- The input crosswalk binds 525 primary cell links, five assumption rationales
+  and 69 pointers into the three pinned configuration files. It verifies
+  `Labour - Prices!U4` at 0.015 per year and the fixed-header `O2` at
+  1.5 percent per year. The current count is 1,991 variant links.
+  `Weightings!H7` accounts for the difference from the initial 1,992.
+  It remains in the row crosswalk as `=SUM(H2:H6)`.
+  [Input crosswalk](../../../docs/workbook_candidate_profile.md#trace-the-inputs-into-a-successor-review)
+- The retained installed replays verify 1,800 DSA formula outputs and
+  900 publication bounds. The 17 original failed archive diagnostics
+  match their entries in the 19-flag report that also checks both Leave
+  Loading scenarios. The recalculated workbook report separately passes all
+  20 configured scenarios. The two unresolved values, `AK39` on the DSA
+  sheet and `A2` on the PSA validation sheet, retain their original cells
+  and unknown units. Phase 3 owns admission into source-backed releases.
+  [DSA formula replay](../../../docs/workbook_dsa_aggregate.md#replay-state-and-all-costs-against-the-earlier-workbook) ·
+  [Publication and archive comparisons](../../../docs/workbook_publication_dispositions.md#compare-the-sensitivity-baselines)
+
+The receiving CI at `11740da` passed the profile, input-lineage, archive,
+weighting and identity-key tests. The installed audit reused the same
+runtime source and pinned data.
 
 ### Workbook input dispositions
 
@@ -753,7 +791,7 @@ rows, the five assumption rationales, all 29 original configuration records,
 archived and weighted inputs, fixed-header units and the two unresolved cells
 remain separately traceable. The receipt identifies the evidence a successor
 review needs for each field and preserves blank cells and absent formula caches.
-The CPython 3.15.2 wheel replay from outside the checkout resolved 69
+The initial CPython 3.15.2 wheel replay from outside the checkout resolved 69
 configuration pointers and 1,992 variant cell links. It confirmed that primary
 indexation stores 0.015 as a fraction per year and the fixed-header variant
 stores 1.5 as a percentage per year. The regression rejects a changed mapping
