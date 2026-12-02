@@ -22,7 +22,7 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_BASELINE_COUNTS = (152, 164, 136, 150, 142)
+_BASELINE_COUNTS = (153, 165, 137, 152, 144)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -140,10 +140,20 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
             if target.sector == "public"
         ),
     )
-    pacts = {record.source_id: record for record in portfolio.sources.records}
-    previous = pacts["wa-pacts-2020-agreement"]
-    historical = pacts["wa-pacts-2022-agreement"]
-    successor = pacts["wa-pacts-2024-agreement"]
+    sources = {record.source_id: record for record in portfolio.sources.records}
+    rural_sources = ("tas-rural-medical-2025", "tas-rural-medical-2025-decision")
+    rural_scope = "tas-rural-medical-2025-employer-approved-recall"
+    assert_that(portfolio.related_source_chain(rural_scope) == rural_sources)
+    assert_that(
+        all(
+            sources[source_id].holding == "held"
+            and sources[source_id].applicability == "unresolved"
+            for source_id in rural_sources
+        ),
+    )
+    previous = sources["wa-pacts-2020-agreement"]
+    historical = sources["wa-pacts-2022-agreement"]
+    successor = sources["wa-pacts-2024-agreement"]
     assert_that(
         previous.effective_to == historical.effective_from == date(2022, 12, 16),
     )

@@ -128,6 +128,38 @@
       "sha256": "261c17f4a99c572dfd2d401d7b941101337066bdb07b867e1f76d5def8f647c9",
       "retrieved_at": "2026-12-02T06:09:15Z",
       "reason": "Launceston General Hospital Pathology advertises an Allied Health Professional Level 1–2 Medical Scientist who supports research and education. The role is permanent part-time shift work at 60.8 hours per fortnight. Confirm the actual pay step, qualification, shift allocation, employer and payroll dates."
+    },
+    {
+      "source_id": "tas-rural-medical-2025",
+      "title": "Rural Medical Practitioners (Tasmanian State Service) Agreement 2025",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0006/855339/Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf",
+      "edition": "[2026] TASIC 24, T15339",
+      "jurisdiction": "TAS",
+      "kind": "filed agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "06cfa9a08f7c3a9558234d10cfc1603b2347aa178ea1bb3b767d1dd634e8a7a3",
+      "retrieved_at": "2026-11-06T13:47:00.929518Z",
+      "effective_from": "2025-01-01",
+      "nominal_expiry": "2026-12-30",
+      "reason": "Clauses 8.2 and 11.2 support declared recall comparisons. Verify the covered appointment, employer approval, pay-period trigger, and repeat-recall interactions before admitting a worker's condition."
+    },
+    {
+      "source_id": "tas-rural-medical-2025-decision",
+      "title": "Filing of the Rural Medical Practitioners (Tasmanian State Service) Agreement 2025",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0009/855081/2026-TASIC-24-T15338-of-2026-Filing-of-Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf",
+      "edition": "[2026] TASIC 24, T15339",
+      "jurisdiction": "TAS",
+      "kind": "commission registration decision",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "970bc74908a78715424b7d4b3ec7290f9b96b146d9989d45da4964036cd9ea51",
+      "retrieved_at": "2026-11-06T13:47:01.769230Z",
+      "effective_from": "2025-01-01",
+      "nominal_expiry": "2026-12-30",
+      "reason": "Paragraph 9 records the operative term. The signed decision identifies T15339. The filename contains T15338, the separate medical practitioner case number."
     }
   ]
 }

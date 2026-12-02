@@ -117,6 +117,20 @@
         "tas-doh-launceston-medical-scientist-529141"
       ],
       "instrument_family": "Allied Health Professionals Public Sector Union Wages Agreement 2025"
+    },
+    {
+      "scope_id": "tas-rural-medical-2025-employer-approved-recall",
+      "jurisdiction": "TAS",
+      "industrial_system": "Tasmanian state public sector",
+      "employer_class": "Minister administering the State Service Act 2000 for a covered appointment",
+      "occupation": "Rural Medical Practitioner",
+      "classification": "Rural Medical Practitioner",
+      "work_pattern": "Employer-approved call-back for a covered position",
+      "instrument_family": "Rural Medical Practitioners (Tasmanian State Service) Agreement 2025",
+      "source_ids": [
+        "tas-rural-medical-2025",
+        "tas-rural-medical-2025-decision"
+      ]
     }
   ],
   "links": [
@@ -190,6 +204,14 @@
         "jurisdiction": "TAS",
         "profession_family": "health_science_pathology",
         "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "tas-rural-medical-2025-employer-approved-recall",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "medical",
+        "sector": "public"
       }
     }
   ]
