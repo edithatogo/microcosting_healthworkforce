@@ -179,7 +179,7 @@ scope retains the separate appointment and pay evidence it needs.
 | --- | --- | --- |
 | ACT | Canberra Hospital Clinical Trials Pharmacist P71082, Pharmacist Level 2/3. ANU Indigenous health research fellow vacancy 564046, Academic Level C. | The pharmacist's legal employer, appointed step, employment terms and first full pay period. The fellow's actual contract, pay step and dates. |
 | NSW | University of Sydney dentistry-qualified lecturer leading clinical teaching in dento-maxillofacial radiology, including dental research supervision. | Appointed grade, paid basis, instrument and dates. |
-| SA | Adelaide University registered dentist teaching periodontics and a clinical pharmacy academic who supervises research. | Dated employer and grade, paid basis and research allocation. The source describing a separate SA Pharmacy role requires its own case evidence. |
+| SA | Adelaide Dental Hospital clinicians supervising University of Adelaide students in the 2019–2020 yearbook. Lyell McEwin Hospital clinical trial pharmacist in the 2023 site guide. | Dated employer and grade, paid basis and allocation to teaching or trials. |
 
 ACT Gazette notice 02Q3C records AUD 99,336–128,816 annually. Its separate
 AUD 135,130 personal upgrade matches step 3.5. The ordinary endpoints match

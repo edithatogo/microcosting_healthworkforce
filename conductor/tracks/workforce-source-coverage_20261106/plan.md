@@ -934,12 +934,12 @@ files. The readback retained both shared-link cases and UWA's open work pattern.
 
 Six held primary records add five conditional references across ACT, NSW
 and SA. They cover clinical trials pharmacy, Indigenous health research
-leadership, dental radiology teaching, periodontics and clinical pharmacy
-teaching. The pharmacist's role description and Gazette match position
+leadership, dental radiology teaching, dental hospital
+clinical supervision and Lyell McEwin Hospital trial pharmacy. The pharmacist's role description and Gazette match position
 P71082. The role links to the existing ACT agreement, which provides
 the historical salary steps matching the notice. Actual employment terms
-and pay-effective dates remain open. The university profiles supply role
-evidence with limited classification and appointment dimensions.
+and pay-effective dates remain open. University and hospital publications supply
+role evidence with open classification and appointment dimensions.
 
 The register contains 459 of 576 conditional references and 75 of 96
 research references, with 124 fine scopes, 135 links to 111 cells, 122

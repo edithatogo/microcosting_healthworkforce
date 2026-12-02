@@ -680,30 +680,39 @@
       "employer_class": "University clinical academic role",
       "employer": "University of Sydney",
       "occupation": "Lecturer in Medical Imaging and Radiology, Sydney Dental School",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
       "source_ids": [
         "nsw-usyd-dental-radiology-clinical-lecturer"
       ]
     },
     {
-      "scope_id": "sa-adelaide-periodontics-senior-lecturer",
+      "scope_id": "sa-adh-dental-clinical-supervision",
       "jurisdiction": "SA",
-      "industrial_system": "National system, university employment",
-      "employer_class": "University clinical academic role",
+      "industrial_system": "SA public health employment",
+      "employer_class": "Public dental teaching hospital appointment",
       "employer": null,
-      "occupation": "Senior Lecturer in Periodontics",
+      "occupation": "Dental clinician performing student clinical supervision",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
       "source_ids": [
-        "sa-adelaide-dental-periodontics-senior-lecturer"
+        "sa-dental-adh-teaching-partnership-2019-2020"
       ]
     },
     {
-      "scope_id": "sa-adelaide-pharmacy-clinical-academic",
+      "scope_id": "sa-nalhn-lmh-clinical-trial-pharmacist",
       "jurisdiction": "SA",
-      "industrial_system": "National system, university employment",
-      "employer_class": "University clinical academic role",
+      "industrial_system": "SA public health employment",
+      "employer_class": "Public hospital clinical trials pharmacy",
       "employer": null,
-      "occupation": "Clinical pharmacy academic",
+      "occupation": "Clinical Trial Pharmacist, Lyell McEwin Hospital",
+      "classification": null,
+      "employment_type": null,
+      "work_pattern": null,
       "source_ids": [
-        "sa-adelaide-clinical-pharmacy-research-lecturer"
+        "sa-nalhn-lmh-clinical-trial-pharmacist-guide-2023"
       ]
     }
   ],
@@ -1101,7 +1110,7 @@
       }
     },
     {
-      "scope_id": "sa-adelaide-periodontics-senior-lecturer",
+      "scope_id": "sa-adh-dental-clinical-supervision",
       "broad": {
         "jurisdiction": "SA",
         "profession_family": "dental",
@@ -1109,7 +1118,7 @@
       }
     },
     {
-      "scope_id": "sa-adelaide-pharmacy-clinical-academic",
+      "scope_id": "sa-nalhn-lmh-clinical-trial-pharmacist",
       "broad": {
         "jurisdiction": "SA",
         "profession_family": "pharmacy",

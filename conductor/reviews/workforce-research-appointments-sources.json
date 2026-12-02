@@ -647,45 +647,45 @@
     },
     {
       "source_id": "nsw-usyd-dental-radiology-clinical-lecturer",
-      "title": "University of Sydney lecturer leading dento-maxillofacial radiology",
-      "uri": "https://profiles.sydney.edu.au/eduardo.delamare/about",
-      "edition": "University staff profile captured 2 December 2026. Original publication date unspecified.",
+      "title": "University of Sydney Dental School academic directory, dental radiology lecturer",
+      "uri": "https://profiles.sydney.edu.au/groups/177820/experts",
+      "edition": "University academic directory, captured 2 December 2026. Original publication date unspecified.",
       "jurisdiction": "NSW",
-      "kind": "university clinical academic role profile",
+      "kind": "university clinical academic role directory",
       "holding": "held",
       "authority": "primary",
       "applicability": "unresolved",
-      "sha256": "3d12e650bff4181fee5019a42f378d6fcfa2521a4380fb0f15095fddc57ba534",
-      "retrieved_at": "2026-12-02T05:41:53Z",
-      "reason": "The university identifies a dentistry-qualified lecturer leading clinical dental radiology teaching and supervising dental research. Paid employment basis, formal grade, exact dates and pay step require case evidence."
+      "sha256": "863b070cb643203d60277ba3f069c3a9fad5d6ff240724a61f4400d191a6af1b",
+      "retrieved_at": "2026-12-02T05:46:46Z",
+      "reason": "The Sydney Dental School directory identifies a dentistry-qualified lecturer leading clinical dental radiology teaching and supervising dental research. Establish the paid employment basis, formal grade, effective dates and pay step for a costing case."
     },
     {
-      "source_id": "sa-adelaide-dental-periodontics-senior-lecturer",
-      "title": "Adelaide University School of Dentistry senior lecturer in periodontics",
-      "uri": "https://researchers.adelaide.edu.au/profile/sabine.selbach",
-      "edition": "Adelaide University profile captured 2 December 2026. Original publication date unspecified.",
+      "source_id": "sa-dental-adh-teaching-partnership-2019-2020",
+      "title": "SA Dental Service 2019–2020 Yearbook, Adelaide Dental Hospital Division",
+      "uri": "https://www.dental.sa.gov.au/assets/downloads/Documents/About/Our-organisation/Yearbook-2019-2020.pdf?v=1648095666",
+      "edition": "SA Dental Service Yearbook 2019–2020, PDF page 9.",
       "jurisdiction": "SA",
-      "kind": "university dental academic role profile",
+      "kind": "public dental teaching hospital annual report",
       "holding": "held",
       "authority": "primary",
       "applicability": "unresolved",
-      "sha256": "edddaca4ea7a23618a89c944b4a469eed8af1680eb6ac5b6446a80c791d7a53a",
-      "retrieved_at": "2026-12-02T05:32:03Z",
-      "reason": "The publisher describes a registered dentist and Senior Lecturer in Periodontics with research activity. The reported appointment history crosses institutions. Confirm the dated appointing entity, grade, paid basis and research duties for the selected case."
+      "sha256": "7669270f919afb8a6c8aa9427c0b4fce6c44149eefee465df26fc978aeaf9106",
+      "retrieved_at": "2026-12-02T05:47:25Z",
+      "reason": "The hospital reports that its dental staff provide patient care and clinical supervision for University of Adelaide dental students. This historical joint teaching scope leaves individual employer, grade, paid work allocation and operative dates open."
     },
     {
-      "source_id": "sa-adelaide-clinical-pharmacy-research-lecturer",
-      "title": "Adelaide University School of Pharmacy and Biomedical Sciences clinical academic",
-      "uri": "https://researchers.adelaide.edu.au/profile/jacinta.johnson",
-      "edition": "Adelaide University profile captured 2 December 2026. Original publication date unspecified.",
+      "source_id": "sa-nalhn-lmh-clinical-trial-pharmacist-guide-2023",
+      "title": "Lyell McEwin Hospital Clinical Trials Unit Site Information Guide",
+      "uri": "https://www.sahealth.sa.gov.au/wps/wcm/connect/4d36d0fb-a0a6-4ee8-99c6-d954b11fb47d/CTU%2BSite%2BInformation%2BGuide%2BV1_08%2BJan%2B2020.pdf?MOD=AJPERES",
+      "edition": "Version 1.0 dated 20 December 2023 as printed in the PDF; historical 2020 URL filename.",
       "jurisdiction": "SA",
-      "kind": "university clinical pharmacy academic role profile",
+      "kind": "public hospital clinical trials site guide",
       "holding": "held",
       "authority": "primary",
       "applicability": "unresolved",
-      "sha256": "40d39ea3ebb75e2b08f0bc9e3b7fc31183080fed6c12b5d026ff634831411ca4",
-      "retrieved_at": "2026-12-02T05:33:01Z",
-      "reason": "The profile describes a credentialled advanced practice pharmacist teaching and supervising research in pharmacy. It also describes a separate SA Pharmacy research role. Identify the appointing entity, duties, grade, paid basis and dates for each cost component."
+      "sha256": "7b44db38acb1e05f0d3adbb8c966f981732052b65dff9ab1425e39551a36e9e6",
+      "retrieved_at": "2026-12-02T05:46:47Z",
+      "reason": "The Northern Adelaide Local Health Network guide identifies a clinical trial pharmacist at Lyell McEwin Hospital. The role supplies a scope for clinical research. Verify actual employer, classification, trial time, employment basis and operative dates in any cost case."
     }
   ]
 }
