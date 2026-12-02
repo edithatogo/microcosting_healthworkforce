@@ -1089,8 +1089,8 @@ slightly from an independently projected total under finite precision.
   - [x] Reuse the existing legacy calculation through an explicit compatibility
     adapter; introduce no silent change to its defaults, direct outputs or priors.
   - [x] Reject unresolved v2 inputs rather than applying legacy zero/neutral fallbacks.
-- [ ] Task: Qualify the static interface with source-backed and synthetic cases.
-  - [ ] Classify every successor difference as extraction, unit, effective-date,
+- [~] Task: Qualify the static interface with source-backed and synthetic cases.
+  - [~] Classify every successor difference as extraction, unit, effective-date,
     formula or declared method change. Do not tune parameters to recover old costs.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Inspect component-ledger arithmetic and source traces, targeted properties
@@ -1099,6 +1099,10 @@ slightly from an independently projected total under finite precision.
 The [deterministic pricing qualification](../../reviews/workforce-package-qualification-20261202.md#shared-exact-condition-pricing)
 records the installed static and dated output comparisons. Source-specific
 qualification and successor differences remain open below and in Phase 3.
+The [workbook and dated cost-basis review](../../reviews/workforce-package-qualification-20261202.md#workbook-and-dated-cost-basis)
+reconciles 75 Year 0 cases to the declared salary-only basis and verifies two
+dated NSW reference scenarios through the installed static and dynamic APIs.
+The original appointments and wider successor releases remain open.
 
 ## Phase 5: Effective-dated activity/roster dynamic costing
 

@@ -762,6 +762,13 @@ its own evidence before admission into an accepted costing release.
   - [ ] Inspect document identity/pages and sampled cited clauses; verify hashes,
     applicability evidence and historical/current separation, not merely URLs.
 
+The [dated NSW cost-basis comparison](../../reviews/workforce-package-qualification-20261202.md#workbook-and-dated-cost-basis)
+matched seven of ten salary endpoints at the selected table amounts and
+traced the other three to the selected pay-period column or grade. Two
+declared hospital scientist scenarios used a source-verified ordinary-hours
+basis. The workbook's original worker classification, source intent and
+applicable pay period still require evidence.
+
 ## Phase 3: Missing jurisdictions and broader public-sector workforce
 
 - [ ] Task: Acquire ACT, NT and TAS public-sector instrument chains.
