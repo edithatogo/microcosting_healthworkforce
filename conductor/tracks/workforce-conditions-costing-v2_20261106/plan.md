@@ -1102,7 +1102,10 @@ qualification and successor differences remain open below and in Phase 3.
 The [workbook and dated cost-basis review](../../reviews/workforce-package-qualification-20261202.md#workbook-and-dated-cost-basis)
 reconciles 75 Year 0 cases to the declared salary-only basis and verifies two
 dated NSW reference scenarios through the installed static and dynamic APIs.
-The original appointments and wider successor releases remain open.
+The [WA payroll and capacity comparison](../../reviews/workforce-package-qualification-20261202.md#western-australian-salaried-officer-cost-basis)
+adds eight exact static and dated payroll calculations and their annual
+capacity basis. The original appointments and wider successor
+releases remain open.
 
 ## Phase 5: Effective-dated activity/roster dynamic costing
 

@@ -1,6 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Reconcile reviewed source batches without inferring worker coverage."""
 
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -21,7 +22,7 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_BASELINE_COUNTS = (145, 157, 132, 145, 137)
+_BASELINE_COUNTS = (149, 161, 133, 147, 139)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -138,6 +139,24 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
             for target, decision in decisions.items()
             if target.sector == "public"
         ),
+    )
+    pacts = {record.source_id: record for record in portfolio.sources.records}
+    previous = pacts["wa-pacts-2020-agreement"]
+    historical = pacts["wa-pacts-2022-agreement"]
+    successor = pacts["wa-pacts-2024-agreement"]
+    assert_that(
+        previous.effective_to == historical.effective_from == date(2022, 12, 16),
+    )
+    assert_that(
+        historical.effective_to == successor.effective_from == date(2025, 3, 19),
+    )
+    assert_that(
+        portfolio.related_source_chain("wa-pacts-2022-workbook-medical-scientist")
+        == (previous.source_id, historical.source_id),
+    )
+    assert_that(
+        portfolio.related_source_chain("wa-pacts-medical-scientist")
+        == (previous.source_id, historical.source_id, successor.source_id),
     )
     nt_research_nurse = portfolio.targets_for(
         GapTarget("NT", "nursing_midwifery", "research_academic"),

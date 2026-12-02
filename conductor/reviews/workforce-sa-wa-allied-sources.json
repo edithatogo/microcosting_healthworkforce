@@ -46,6 +46,43 @@
       "reason": "The listed disciplines and recruitment pools do not establish individual classification, appointment or salary."
     },
     {
+      "source_id": "wa-pacts-2020-agreement",
+      "title": "WA Health System - HSUWA - PACTS Industrial Agreement 2020",
+      "uri": "https://downloads.wairc.wa.gov.au/agreements/wah028.pdf",
+      "edition": "2020 WAIRC 01002 with correcting order 2021 WAIRC 00150",
+      "jurisdiction": "WA",
+      "kind": "registered industrial agreement with correction",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "a3c9853d73e6f9b13644210724fffb1854823e781d7d22955c073326583f2a1c",
+      "retrieved_at": "2026-12-02T09:29:05Z",
+      "effective_from": "2020-12-30",
+      "effective_to": "2022-12-16",
+      "nominal_expiry": "2022-06-30",
+      "reason": "The register records replacement on 16 December 2022. The 2021 salary column supplies the selected existing rates shown in the later edition. Employer, appointment, classification and valuation date must be established separately."
+    },
+    {
+      "source_id": "wa-pacts-2022-agreement",
+      "title": "WA Health System - HSUWA - PACTS Industrial Agreement 2022",
+      "uri": "https://downloads.wairc.wa.gov.au/agreements/wah036.pdf",
+      "edition": "Registered 16 December 2022, 2022 WAIRC 00853",
+      "jurisdiction": "WA",
+      "kind": "registered industrial agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "1eef47a45950617e88992b2eba84f6a32cf97e4cc8e9fd0fbec1e76414adfff7",
+      "retrieved_at": "2026-12-02T09:29:09Z",
+      "effective_from": "2022-12-16",
+      "effective_to": "2025-03-19",
+      "nominal_expiry": "2024-06-30",
+      "supersedes": [
+        "wa-pacts-2020-agreement"
+      ],
+      "reason": "Schedules 1 and 2 give July 2022 and July 2023 salary columns. Clause 20.2 restricts eligibility to the earlier salary changes. Workbook matches require separate appointment, pay point and relevant date evidence."
+    },
+    {
       "source_id": "wa-pacts-2024-agreement",
       "title": "WA Health System - HSUWA - PACTS Industrial Agreement 2024",
       "uri": "https://fsfhg.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Salaried-officers/WA-HEALTH-SYSTEM---HSUWA---PACTS-INDUSTRIAL-AGREEMENT-2024.pdf",
@@ -59,7 +96,10 @@
       "retrieved_at": "2026-12-01T21:15:10Z",
       "effective_from": "2025-03-19",
       "nominal_expiry": "2027-06-30",
-      "reason": "The covered employer, appointment, qualification, instrument, classification, pay point and relevant dates must be verified; other dental instruments may apply."
+      "reason": "The covered employer, appointment, qualification, instrument, classification, pay point and relevant dates must be verified; other dental instruments may apply.",
+      "supersedes": [
+        "wa-pacts-2022-agreement"
+      ]
     }
   ]
 }
