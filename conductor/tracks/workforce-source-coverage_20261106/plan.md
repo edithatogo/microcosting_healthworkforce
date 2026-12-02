@@ -1011,14 +1011,14 @@ still need the specific appointment, classification and dated instruments.
     declared source batches, with exact metadata input fingerprints.
   - [x] Freeze register/schema/manifest versions, applicability decisions, source
     hashes, duplicate/supersession edges and all unresolved-target dispositions.
-  - [ ] Publish only approved source-code/metadata documentation; source PDFs,
+  - [x] Publish only approved source-code/metadata documentation; source PDFs,
     restricted contracts, values and private evidence remain outside public packets.
   - [ ] Update workbook/source documentation, matrix definitions and reproducible
     acquisition/recovery instructions; no automatic recurring acquisition job.
 - [~] Task: Run applicable final qualification and source integration.
   - [x] Validate register/link/hash consistency and focused/full code gates, inspect
     package contents where changed, and reuse unchanged workbook/native receipts.
-  - [ ] Use integration preflight, whole outgoing-range privacy scans and exact-head
+  - [x] Use integration preflight, whole outgoing-range privacy scans and exact-head
     Actions before any authorised merge; verify receiving main before pruning.
   - [ ] Record the next owner/action for every unresolved source or applicability
     gap; track completion requires the approved target scope actually be resolved.
@@ -1035,7 +1035,11 @@ records.
 The [shared installed-package qualification](../../reviews/workforce-package-qualification-20261202.md#coverage-candidate-and-installed-costing)
 reproduced the candidate from the archived source metadata. It records the
 coverage denominator, archive checks and evidence still required for
-historical and employer-specific cases.
+historical and employer-specific cases. The source-only package passed
+integration preflight, outgoing privacy scans and exact-head Actions before
+merge. The receiving tree matched and passed all four workflows before pruning.
+[Package PR](https://github.com/edithatogo/microcosting_healthworkforce/pull/452)
+· [Receiving CI](https://github.com/edithatogo/microcosting_healthworkforce/actions/runs/46844903024)
 
 ### Reproducible candidate source handoff — 2 December 2026
 

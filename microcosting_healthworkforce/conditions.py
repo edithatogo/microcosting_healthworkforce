@@ -1,10 +1,12 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Versioned, explicitly reviewed conditions and limited hourly costing rules."""
 
+from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 from fractions import Fraction
 from typing import Annotated, Literal, Self
 from zoneinfo import ZoneInfo
+lazy from collections.abc import Iterator
 lazy from decimal import Decimal
 
 from pydantic import (
@@ -379,9 +381,18 @@ def exact_hourly_components(
 ) -> dict[str, Fraction]:
     """Keep annual condition ratios exact until the caller chooses rounding."""
     release = ConditionRelease.model_validate(release.model_dump())
-    current = [
+    return _condition_rates_at(release, when, use_payroll_basis=use_payroll_basis)[1]
+
+
+def _condition_rates_at(
+    release: ConditionRelease,
+    when: date,
+    *,
+    use_payroll_basis: bool = True,
+) -> tuple[tuple[Condition, ...], dict[str, Fraction]]:
+    current = tuple(
         c for c in release.conditions if c.effective_from <= when < c.effective_to
-    ]
+    )
     salaries = [c for c in current if c.kind == "salary"]
     hours = [c for c in current if c.kind == "paid_hours"]
     if len(salaries) != 1 or len(hours) != 1:
@@ -401,7 +412,17 @@ def exact_hourly_components(
             components[item.component] = Fraction(item.value) / annual_hours
         elif item.kind == "salary_fraction":
             components[item.component] = salary * Fraction(item.value) / salary_hours
-    return components
+    return current, components
+
+
+def price_validated_condition_hours(
+    release: ConditionRelease,
+    when: date,
+    hours: Fraction,
+) -> tuple[tuple[Condition, ...], dict[str, Fraction]]:
+    """Price supplied hours in a validated release before Decimal projection."""
+    conditions, rates = _condition_rates_at(release, when)
+    return conditions, {name: rate * hours for name, rate in rates.items()}
 
 
 class SnapshotQuantity(BaseModel):
@@ -443,10 +464,11 @@ def cost_condition_snapshot(
     """
     release = ConditionRelease.model_validate(release.model_dump())
     quantity = SnapshotQuantity(hours=hours)
-    exact_components = {
-        name: rate * Fraction(quantity.hours)
-        for name, rate in exact_hourly_components(release, when).items()
-    }
+    conditions, exact_components = price_validated_condition_hours(
+        release,
+        when,
+        Fraction(quantity.hours),
+    )
     components = {
         name: fraction_to_decimal(amount) for name, amount in exact_components.items()
     }
@@ -463,11 +485,48 @@ def cost_condition_snapshot(
         total=fraction_to_decimal(exact),
         exact_total_numerator=exact.numerator,
         exact_total_denominator=exact.denominator,
-        conditions=tuple(
-            c for c in release.conditions if c.effective_from <= when < c.effective_to
-        ),
+        conditions=conditions,
         employment_basis=release.employment_basis,
     )
+
+
+@dataclass(frozen=True)
+class _PricedConditionSegment:
+    starts_at: datetime
+    ends_at: datetime
+    hours: Fraction
+    condition_ids: tuple[str, ...]
+    components: dict[str, Fraction]
+
+
+def iter_validated_condition_segments(
+    release: ConditionRelease,
+    activity: Activity,
+    zone: ZoneInfo,
+) -> Iterator[_PricedConditionSegment]:
+    """Price the local days of a validated activity and release exactly."""
+    cursor = activity.starts_at.astimezone(UTC)
+    end = activity.ends_at.astimezone(UTC)
+    while cursor < end:
+        day = cursor.astimezone(zone).date()
+        next_day = datetime.combine(day + timedelta(days=1), time.min, zone).astimezone(
+            UTC,
+        )
+        if next_day <= cursor:
+            msg = "Timezone produces an unsupported calendar transition"
+            raise ValueError(msg)
+        stop = min(end, next_day)
+        microseconds = (stop - cursor) // timedelta(microseconds=1)
+        hours = Fraction(microseconds, 3_600_000_000) * Fraction(activity.resources)
+        conditions, components = price_validated_condition_hours(release, day, hours)
+        yield _PricedConditionSegment(
+            cursor,
+            stop,
+            hours,
+            tuple(c.condition_id for c in conditions),
+            components,
+        )
+        cursor = stop
 
 
 def cost_condition_activity(
@@ -483,47 +542,22 @@ def cost_condition_activity(
     release = ConditionRelease.model_validate(release.model_dump())
     activity = Activity.model_validate(activity.model_dump())
     zone = ZoneInfo(local_timezone)
-    cursor = activity.starts_at.astimezone(UTC)
-    end = activity.ends_at.astimezone(UTC)
     segments: list[ConditionCostSegment] = []
     exact_total = Fraction(0)
-    while cursor < end:
-        day = cursor.astimezone(zone).date()
-        next_day = datetime.combine(day + timedelta(days=1), time.min, zone).astimezone(
-            UTC,
-        )
-        if next_day <= cursor:
-            msg = "Timezone produces an unsupported calendar transition"
-            raise ValueError(msg)
-        stop = min(end, next_day)
-        duration = stop - cursor
-        microseconds = (
-            duration.days * 86400 + duration.seconds
-        ) * 1000000 + duration.microseconds
-        exact_hours = Fraction(microseconds, 3600000000) * Fraction(activity.resources)
-        exact_components = {
-            name: rate * exact_hours
-            for name, rate in exact_hourly_components(release, day).items()
-        }
-        exact_total += sum(exact_components.values(), Fraction(0))
-        active = tuple(
-            c.condition_id
-            for c in release.conditions
-            if c.effective_from <= day < c.effective_to
-        )
+    for segment in iter_validated_condition_segments(release, activity, zone):
+        exact_total += sum(segment.components.values(), Fraction(0))
         segments.append(
             ConditionCostSegment(
-                starts_at=cursor,
-                ends_at=stop,
-                hours=fraction_to_decimal(exact_hours),
-                condition_ids=active,
+                starts_at=segment.starts_at,
+                ends_at=segment.ends_at,
+                hours=fraction_to_decimal(segment.hours),
+                condition_ids=segment.condition_ids,
                 components={
                     name: fraction_to_decimal(value)
-                    for name, value in exact_components.items()
+                    for name, value in segment.components.items()
                 },
             ),
         )
-        cursor = stop
     return ConditionCostResult(
         release_id=release.release_id,
         method_id=release.method_id,

@@ -16,9 +16,8 @@ from microcosting_healthworkforce.condition_history import release_sha256
 from microcosting_healthworkforce.conditions import (
     ConditionRelease,
     SnapshotQuantity,
-    cost_condition_activity,
-    cost_condition_snapshot,
-    exact_hourly_components,
+    iter_validated_condition_segments,
+    price_validated_condition_hours,
 )
 from microcosting_healthworkforce.costing import Activity
 from microcosting_healthworkforce.unit_quotes import QuoteModel
@@ -219,8 +218,12 @@ def cost_assignment_snapshot(
     quantity = SnapshotQuantity(hours=hours)
     state = _state_at(timeline, instant)
     day = instant.astimezone(ZoneInfo(state.timezone)).date()
-    priced = cost_condition_snapshot(state.release, day, quantity.hours)
     exact_hours = Fraction(quantity.hours)
+    conditions, components = price_validated_condition_hours(
+        state.release,
+        day,
+        exact_hours,
+    )
     row = AssignmentCostRow(
         activity_id="snapshot",
         state_id=state.state_id,
@@ -229,12 +232,9 @@ def cost_assignment_snapshot(
         release_sha256=release_sha256(state.release),
         starts_at=instant,
         ends_at=None,
-        condition_ids=tuple(c.condition_id for c in priced.conditions),
+        condition_ids=tuple(c.condition_id for c in conditions),
         exact_hours=exact_hours,
-        components={
-            name: rate * exact_hours
-            for name, rate in exact_hourly_components(state.release, day).items()
-        },
+        components=components,
     )
     return _result(timeline, (), (row,), instant)
 
@@ -244,35 +244,23 @@ def _activity_rows(
     activity: Activity,
 ) -> tuple[AssignmentCostRow, ...]:
     """Reuse condition/calendar admission and retain unrounded rational amounts."""
-    priced = cost_condition_activity(state.release, activity, state.timezone)
     identity = release_sha256(state.release)
     zone = ZoneInfo(state.timezone)
-    rows: list[AssignmentCostRow] = []
-    for segment in priced.segments:
-        duration = segment.ends_at - segment.starts_at
-        micros = (
-            duration.days * 86400 + duration.seconds
-        ) * 1000000 + duration.microseconds
-        hours = Fraction(micros, 3600000000) * Fraction(activity.resources)
-        rates = exact_hourly_components(
-            state.release,
-            segment.starts_at.astimezone(zone).date(),
+    return tuple(
+        AssignmentCostRow(
+            activity_id=activity.activity_id,
+            state_id=state.state_id,
+            decision_id=state.decision_id,
+            release_id=state.release.release_id,
+            release_sha256=identity,
+            starts_at=segment.starts_at,
+            ends_at=segment.ends_at,
+            condition_ids=segment.condition_ids,
+            exact_hours=segment.hours,
+            components=segment.components,
         )
-        rows.append(
-            AssignmentCostRow(
-                activity_id=activity.activity_id,
-                state_id=state.state_id,
-                decision_id=state.decision_id,
-                release_id=state.release.release_id,
-                release_sha256=identity,
-                starts_at=segment.starts_at,
-                ends_at=segment.ends_at,
-                condition_ids=segment.condition_ids,
-                exact_hours=hours,
-                components={name: rate * hours for name, rate in rates.items()},
-            ),
-        )
-    return tuple(rows)
+        for segment in iter_validated_condition_segments(state.release, activity, zone)
+    )
 
 
 def cost_assignment_activities(

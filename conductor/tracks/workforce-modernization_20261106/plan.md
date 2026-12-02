@@ -369,9 +369,9 @@ badge route if applied. Metadata application is a separate repository task.
 - [x] Task: Run coherent final full gates and clean installed-package checks.
   - [x] Reuse exact unchanged evidence and obtain designated-owner oracle readback.
   - [x] Separate implementation completion from unresolved scientific acceptance.
-- [ ] Task: Prepare reviewed source-only integration packet for the integrator.
-  - [ ] Screen complete outgoing history; exclude data and private artifacts.
-  - [ ] Require exact-head hosted checks and receiving-main readback if later authorized.
+- [x] Task: Prepare reviewed source-only integration packet for the integrator.
+  - [x] Screen complete outgoing history; exclude data and private artifacts.
+  - [x] Require exact-head hosted checks and receiving-main readback if later authorized.
 - [ ] Task: Phase verification and final track disposition under canonical workflow.
 
 ### Optional tooling decisions — 30 November 2026
@@ -387,8 +387,12 @@ badge route if applied. Metadata application is a separate repository task.
 
 The [shared package qualification](../../reviews/workforce-package-qualification-20261202.md)
 records the installed workbook, DSA and exploratory PSA comparison and the
-reused native test and mutation runs. The scientific acceptance requirements
-remain in Phase 2.
+reused native test and mutation runs. The source-only package packet passed
+review and Actions on its PR head and receiving main.
+[Package PR](https://github.com/edithatogo/microcosting_healthworkforce/pull/452)
+· [Receiving CI](https://github.com/edithatogo/microcosting_healthworkforce/actions/runs/46844903024)
+
+Scientific acceptance remains in Phase 2.
 
 ## Integration checkpoint — 6 November 2026
 
