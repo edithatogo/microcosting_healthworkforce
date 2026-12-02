@@ -872,7 +872,9 @@ source archive. All runtime files matched the previously qualified wheel.
 
 ## Phase 5: Coverage release, documentation and terminal handoff
 
-- [ ] Task: Produce a versioned coverage release and source-to-extraction handoff.
+- [~] Task: Produce a versioned coverage release and source-to-extraction handoff.
+  - [x] Generate a candidate handoff for the current screened decisions and
+    declared source batches, with exact metadata input fingerprints.
   - [ ] Freeze register/schema/manifest versions, applicability decisions, source
     hashes, duplicate/supersession edges and all unresolved-target dispositions.
   - [ ] Publish only approved source-code/metadata documentation; source PDFs,
@@ -889,6 +891,23 @@ source archive. All runtime files matched the previously qualified wheel.
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Supply one terminal evidence handoff with exact revision, covered denominator,
     source batches, tests, remaining blockers and private artifact locations.
+
+### Reproducible candidate source handoff — 2 December 2026
+
+The [installed handoff command](../../../docs/source_candidate_links.md#freeze-the-source-coverage-handoff)
+uses the same 16-batch manifest as the portfolio regression. It binds all 38
+metadata inputs, including the manifest, with SHA-256 and preserves the
+reviewed screening decisions, source records and their missing applicability
+dimensions. There are 94 declared fine scopes, 104 links, 91 source IDs and
+83 distinct held fingerprints. The report is a source-to-extraction
+candidate. Fifty-one research routes and the two original Victorian wage
+inputs still need evidence.
+
+Forty-seven affected tests passed on Python 3.15.2, including the existing
+scope and portfolio contracts. The three portfolio tests also passed from
+the extracted source archive. The installed package used those archived
+metadata files and reproduced the checkout report byte for byte. A repeat
+request for the same output path preserved the existing report.
 
 ## Cross-track dependencies and stop conditions
 

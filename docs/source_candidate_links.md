@@ -142,9 +142,33 @@ The source chain includes directly related records and their recorded
 supersession ancestors. Inspect `portfolio.sources` for individual records and
 edges. A related source, even one verified for a different scope, does not
 establish the target's eligibility. A known broad cell may have no declared
-finer targets; a linked cell may still contain unexamined roles. The complete
-nine-batch input used for the present reconciliation is exercised in
-`tests/test_source_portfolio.py`.
+finer targets; a linked cell may still contain unexamined roles.
+
+## Freeze the source coverage handoff
+
+The [coverage manifest](../conductor/reviews/workforce-coverage-source-batches.json)
+lists the reviewed screening decisions and the 16 declared source batches.
+Run the installed Python 3.15.2 package against a checkout or extracted source
+archive to generate a candidate handoff.
+
+```sh
+python -m microcosting_healthworkforce.source_coverage_handoff \
+  --root "/path/to/extracted-source" \
+  --output "/private/path/workforce-source-coverage.json"
+```
+
+The handoff records SHA-256 for the manifest and every input. It retains the
+required applicability evidence on each screening decision, links and source
+editions from the declared batches, each source's review status and
+supersession edges, and missing dimensions. The scope report and portfolio
+use their existing validation. The output is deterministic and requires a
+new file. Keep the resulting receipt with the private extraction evidence.
+
+The current inventory covers 576 screening decisions. It records narrow
+references for 429, including 45 of 96 research cells. The 147 decisions
+without a narrow reference include 96 employee-costing exclusions for
+genuine service contracts and 51 research routes with outstanding evidence.
+All 576 default prices remain excluded.
 
 ## Queensland nursing vehicle costs
 

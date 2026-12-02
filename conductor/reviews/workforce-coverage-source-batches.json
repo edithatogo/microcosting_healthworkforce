@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "screening": "conductor/reviews/workforce-source-gap-screening-20261106.csv",
+  "review": "conductor/reviews/workforce-costing-scope-20261130.csv",
+  "batches": {
+    "victorian-study": {
+      "inventory": "conductor/reviews/workforce-victorian-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-victorian-scope-sources.json"
+    },
+    "qld-hpdo": {
+      "inventory": "conductor/reviews/workforce-qld-hpdo-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-qld-hpdo-award-source.json",
+      "quote_releases": [
+        "examples/dapane/qld-hp3p1-release.json",
+        "examples/dapane/qld-hp3p2-release.json"
+      ]
+    },
+    "qld-ambulance": {
+      "inventory": "conductor/reviews/workforce-qas-acp-qualified-fine-scope.json",
+      "registry": "conductor/reviews/workforce-qas-instruments.json",
+      "quote_releases": [
+        "examples/dapane/qas-acp-qualified-release.json"
+      ]
+    },
+    "qld-support": {
+      "inventory": "conductor/reviews/workforce-qld-support-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-qld-support-sources.json"
+    },
+    "sa-ancillary": {
+      "inventory": "conductor/reviews/workforce-sa-ancillary-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-sa-ancillary-source.json"
+    },
+    "sa-aboriginal": {
+      "inventory": "conductor/reviews/workforce-sa-aboriginal-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-sa-aboriginal-sources.json"
+    },
+    "act-health": {
+      "inventory": "conductor/reviews/workforce-act-role-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-act-role-sources.json"
+    },
+    "tas-health": {
+      "inventory": "conductor/reviews/workforce-tas-role-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-tas-role-sources.json"
+    },
+    "anu-psychology": {
+      "inventory": "conductor/reviews/workforce-anu-psychology-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-anu-psychology-sources.json"
+    },
+    "sa-wa-allied": {
+      "inventory": "conductor/reviews/workforce-sa-wa-allied-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-sa-wa-allied-sources.json"
+    },
+    "nt-allied": {
+      "inventory": "conductor/reviews/workforce-nt-allied-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-nt-allied-sources.json"
+    },
+    "nt-public": {
+      "inventory": "conductor/reviews/workforce-nt-public-role-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-nt-public-role-sources.json"
+    },
+    "nsw-public": {
+      "inventory": "conductor/reviews/workforce-nsw-public-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-nsw-public-sources.json"
+    },
+    "vic-public": {
+      "inventory": "conductor/reviews/workforce-vic-public-role-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-vic-public-role-sources.json"
+    },
+    "broader-public": {
+      "inventory": "conductor/reviews/workforce-public-sector-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-public-sector-sources.json"
+    },
+    "research-appointments": {
+      "inventory": "conductor/reviews/workforce-research-appointments-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-research-appointments-sources.json"
+    }
+  }
+}
