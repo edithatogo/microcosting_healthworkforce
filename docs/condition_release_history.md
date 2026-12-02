@@ -270,6 +270,15 @@ The January 2025 comparison column stays with the source evidence until the
 predecessor's original salary schedule is verified.
 [Tasmanian qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#tasmanian-medical-wage-schedules--3-december-2026)
 
+Select the ACT nursing and midwifery schedules with
+`--wage-candidates conductor/reviews/workforce-act-nursing-wage-source-rates.json`.
+The file retains 61 salary rows across the three pay increases after the
+2023–2026 agreement commenced operation. Each entry retains the clause's
+first-full-pay-period trigger and cites the separate calendar date printed
+in Schedule 1. Where the schedule leaves individual salary rows unlabelled,
+the row number describes their order under the classification.
+[ACT qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#act-nursing-and-midwifery-wages--3-december-2026)
+
 The candidate records its schema version, condition method and data release
 fingerprint. The fingerprint covers the UTF-8 JSON in `data` with sorted keys,
 compact separators and non-ASCII characters retained. The workbook crosswalk

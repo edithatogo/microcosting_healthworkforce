@@ -4,7 +4,6 @@
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Literal
-lazy from datetime import timedelta
 
 from microcosting_healthworkforce.costing import (
     Activity,
@@ -14,6 +13,7 @@ from microcosting_healthworkforce.costing import (
 )
 from microcosting_healthworkforce.recall_windows import (
     RecallEvent,
+    RecallMinimum,
     RecallPaidInterval,
     RecallWindow,
     RollingRecallPlan,
@@ -54,14 +54,14 @@ def cost_recall_windows(
     release: CostRelease,
     resource_id: str,
     events: tuple[RecallEvent, ...],
-    minimum: timedelta,
+    minimum: RecallMinimum,
     grouping_method: Literal["anchored_first_recall_v1"],
 ) -> RecallCost:
     """Price guaranteed intervals with caller-qualified precomputed rates.
 
-    Rate composition, eligibility and the selected grouping convention must be
-    established by the caller. Worked event time is not used as overtime history;
-    guarantee time and actual work remain separate in the returned evidence.
+    The caller supplies the rate basis, eligibility, recall minima and grouping
+    convention. The returned evidence retains actual work and guaranteed time
+    separately.
     """
     windows = plan_recall_windows(events, minimum, grouping_method)
     activities = tuple(

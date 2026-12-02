@@ -2173,3 +2173,27 @@ exporter ran outside the checkout against the built source distribution and
 exported the 40 wage candidates. Its 102 installed Python modules matched the
 distribution. Five held PDF hashes matched the registry. The wage input
 SHA-256 is `bc90fe2e2cc74bc54f4cc6e74a056ff968d5f44094ff99d1a8c3501c708ebd99`.
+
+## ACT nursing and midwifery wages — 3 December 2026
+
+The approved 2023–2026 agreement commenced on 13 August 2024. Schedule 1
+contains 61 salary rows on PDF pages 182–187. The three columns after
+commencement contain 183 annual wage candidates. The clause 11 triggers are
+1 December 2024, 1 June 2025 and 1 December 2025. The printed calendar
+dates are 5 December 2024, 5 June 2025 and 4 December 2025. The file retains
+the first-full-pay-period basis and cites the printed date and individual
+salary row. The earlier five table columns remain source comparison evidence
+for a separately qualified historical or retrospective case.
+[Pay increases and fortnight conversion, PDF page 19](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0007/2548897/ACTPS-Nursing-and-Midwifery-EA-2023-2026.pdf#page=19)
+· [Schedule 1, PDF pages 182–187](https://www.cmtedd.act.gov.au/__data/assets/pdf_file/0007/2548897/ACTPS-Nursing-and-Midwifery-EA-2023-2026.pdf#page=182)
+
+The [wage candidate file](../../reviews/workforce-act-nursing-wage-source-rates.json)
+binds all amounts to the existing held source. Layout and raw PDF text yielded
+the same 488 schedule figures. The installed successor exporter read all 183
+selected entries from the source distribution outside the checkout. Its
+wage input SHA-256 is
+`65212bd14b9d0a2f455eae4d24516343188f02b2e098b3df679297e2b5cf0bd5`.
+Verify the covered appointment, payroll calendar and later variations before
+selecting a rate for an individual case. The ACT employment portal still
+lists this edition and notes ongoing negotiations.
+[ACTPS Employment Portal](https://www.cmtedd.act.gov.au/employment-framework/for-employees/agreements)
