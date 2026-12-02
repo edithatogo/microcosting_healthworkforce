@@ -835,6 +835,28 @@ hourly and 24-hour units and two separate percentage bases. Roster
 eligibility, period grouping across dates, ties and interactions with
 recall, salary inclusions and other allowances need scoped evidence.
 
+### National award pay-point progression
+
+A single installed replay checked four source editions and eight printed
+hourly rates. It gave the three hours-based cases the same fictional
+reviewed daily credits. The 1,786-hour threshold was attained on
+26 November 2026 and the 1,824-hour threshold on 1 December 2026. The
+credited-hours resolver returned no crossing when given only the credits
+before the threshold. Each costing case supplied a separate pay-change
+date for the reviewed appointment scenario.
+
+| Award and reviewed scope | Progression basis and quoted hourly change |
+| --- | --- |
+| AQF Level 7 physiotherapist | Clause 16.1 specifies 1,824 hours of similar experience for part-time or casual progression and considers acquired and used skills. The two rates are AUD 34.44 and 37.08. [Clauses 16.1 and 16.3(c)](https://awards.fairwork.gov.au/MA000027.html) |
+| Resident medical practitioner | Clause 16.2 uses the same 1,824-hour and skills basis. The two rates are AUD 35.69 and 37.13. [Clauses 16.1(b) and 16.2](https://awards.fairwork.gov.au/MA000031.html) |
+| Level 1 registered nurse outside aged care | Clause 15.2 specifies 1,786 hours of experience for part-time or casual progression and considers skills and practice knowledge. The two rates are AUD 32.09 and 32.75. [Clauses 15.1(c)(i) and 15.2](https://awards.fairwork.gov.au/MA000034.html) |
+| Grade 3 generalist health worker | Clause 12.3 uses 12 months of continuous employment and competency and performance criteria for within-grade levels. The two rates are AUD 32.76 and 34.47. [Clauses 12.3 and 16.1(a)(ii)](https://awards.fairwork.gov.au/MA000115.html) |
+
+The four dated cases used the existing quote API for one ordinary hour
+at each of the two supplied pay points. Actual credited service, skills
+or performance, classification and payroll commencement require scoped
+review. Keep the printed thresholds separate from payroll divisors.
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

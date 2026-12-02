@@ -913,6 +913,14 @@ payable quantities. Individual eligibility, mixed-day grouping,
 interactions with recall and allowances already included in salary
 retain their case-specific review requirements.
 
+The [pay-point qualification](../../reviews/workforce-package-qualification-20261202.md#national-award-pay-point-progression)
+replays 1,786- and 1,824-hour thresholds using one reviewed fictional
+credit history and the existing resolver. Exact hourly quotes from four
+held awards price both sides of declared pay changes. The generalist
+health-worker case retains the continuous-employment and performance
+requirements. Verify actual eligibility and the operative pay change
+before selecting the next price.
+
 ### WCHN ASO5 annual award comparison — 2 December 2026
 
 The installed unit-quote calculator compared two published annual rates at
