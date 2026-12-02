@@ -28,6 +28,14 @@ class DailyTier(BaseModel):
     multiplier: Decimal = Field(gt=0, allow_inf_nan=False)
 
 
+class TierCashHours(BaseModel):
+    """A caller-reviewed payable duration for a named cash tier."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    starts_at_hours: Decimal = Field(ge=0, allow_inf_nan=False)
+    payable_hours: Decimal = Field(ge=0, allow_inf_nan=False)
+
+
 class PayrollBasisReview(BaseModel):
     """Explicitly review the capped rule against one exact condition release."""
 
@@ -102,11 +110,16 @@ class DailyHistory(BaseModel):
         ge=0,
         allow_inf_nan=False,
     )
+    tiered_cash_payable_hours: tuple[TierCashHours, ...] | None = Field(
+        default=None,
+        min_length=1,
+        exclude_if=lambda value: value is None,
+    )
 
 
 @dataclass(frozen=True)
 class DailyTierAdjustment:
-    """An exact duration and signed adjustment for a single tier."""
+    """An exact payable duration and signed adjustment for a single tier."""
 
     tier_start: Decimal
     multiplier: Decimal
@@ -166,7 +179,8 @@ def cost_capped_daily_overtime(
     The caller establishes eligibility, the applicable day/rate schedule and cash
     choice. An explicit time-off multiplier replaces cash tiers and grants one
     hour of leave credit per worked hour. Holiday precedence, recall grouping
-    and rounding require separate review.
+    and rounding require separate review. Cash tier overrides retain the original
+    worked time when subtracting salary already counted in the base ledger.
     The supplied cap and source must apply to the identified worker and day.
     """
     release = ConditionRelease.model_validate(release.model_dump())
@@ -212,6 +226,9 @@ def cost_capped_daily_overtime(
         if history.flat_cash_payable_hours is not None:
             msg = "Flat cash payable hours cannot apply to a time-off rule"
             raise ValueError(msg)
+        if history.tiered_cash_payable_hours is not None:
+            msg = "Tiered cash payable hours cannot apply to a time-off rule"
+            raise ValueError(msg)
         cash_hours = remaining if payable_hours is None else Fraction(payable_hours)
         cash = cash_hours * basis * Fraction(multiplier)
         adjustment = cash - remaining * salary_rate
@@ -252,58 +269,63 @@ def _reviewed_cash_adjustments(
     basis: Fraction,
     salary_rate: Fraction,
 ) -> tuple[DailyTierAdjustment, ...]:
-    if history.flat_cash_payable_hours is None:
-        return _cash_adjustments(
-            rule,
-            worked,
-            Fraction(history.prior_hours),
-            basis,
-            salary_rate,
-        )
-    if len(rule.tiers) != 1:
-        msg = "Explicit flat cash payable hours require a single tier"
-        raise ValueError(msg)
-    hours = Fraction(history.flat_cash_payable_hours)
-    multiplier = rule.tiers[0].multiplier
-    adjustment = hours * basis * Fraction(multiplier) - worked * salary_rate
-    return (DailyTierAdjustment(Decimal(0), multiplier, hours, adjustment),)
+    prior = Fraction(history.prior_hours)
+    worked_by_tier = _worked_hours_by_tier(rule.tiers, worked, prior)
+    payable_by_tier = worked_by_tier
+    tiered = history.tiered_cash_payable_hours
+    if (flat := history.flat_cash_payable_hours) is not None:
+        if tiered is not None:
+            msg = "Choose either flat or tiered cash payable hours"
+            raise ValueError(msg)
+        if len(rule.tiers) != 1:
+            msg = "Explicit flat cash payable hours require a single tier"
+            raise ValueError(msg)
+        payable_by_tier = {rule.tiers[0].starts_at_hours: Fraction(flat)}
+    elif tiered is not None:
+        if tuple(row.starts_at_hours for row in tiered) != tuple(
+            tier.starts_at_hours for tier in rule.tiers
+        ):
+            msg = "Payable hours must match the daily tier thresholds in order"
+            raise ValueError(msg)
+        payable_by_tier = {
+            row.starts_at_hours: Fraction(row.payable_hours) for row in tiered
+        }
 
-
-def _cash_adjustments(
-    rule: CappedDailyRule,
-    remaining: Fraction,
-    cumulative: Fraction,
-    basis: Fraction,
-    salary_rate: Fraction,
-) -> tuple[DailyTierAdjustment, ...]:
     adjustments: list[DailyTierAdjustment] = []
-    for index, tier in enumerate(rule.tiers):
-        if remaining <= 0:
-            break
-        next_threshold = (
-            Fraction(rule.tiers[index + 1].starts_at_hours)
-            if index + 1 < len(rule.tiers)
-            else None
-        )
-        if next_threshold is not None and cumulative >= next_threshold:
+    for tier in rule.tiers:
+        if tier.starts_at_hours not in payable_by_tier:
             continue
-        hours = (
-            remaining
-            if next_threshold is None
-            else min(remaining, next_threshold - cumulative)
+        payable_hours = payable_by_tier[tier.starts_at_hours]
+        counted_salary = (
+            worked_by_tier.get(tier.starts_at_hours, Fraction(0)) * salary_rate
         )
-        adjustment = hours * (basis * Fraction(tier.multiplier) - salary_rate)
+        cash = payable_hours * basis * Fraction(tier.multiplier)
         adjustments.append(
             DailyTierAdjustment(
-                tier.starts_at_hours,
+                Decimal(0) if flat is not None else tier.starts_at_hours,
                 tier.multiplier,
-                hours,
-                adjustment,
+                payable_hours,
+                cash - counted_salary,
             ),
         )
-        remaining -= hours
-        cumulative += hours
     return tuple(adjustments)
+
+
+def _worked_hours_by_tier(
+    tiers: tuple[DailyTier, ...],
+    worked: Fraction,
+    prior: Fraction,
+) -> dict[Decimal, Fraction]:
+    end = prior + worked
+    hours_by_tier: dict[Decimal, Fraction] = {}
+    for index, tier in enumerate(tiers):
+        lower = max(prior, Fraction(tier.starts_at_hours))
+        upper = end
+        if index + 1 < len(tiers):
+            upper = min(end, Fraction(tiers[index + 1].starts_at_hours))
+        if upper > lower:
+            hours_by_tier[tier.starts_at_hours] = upper - lower
+    return hours_by_tier
 
 
 def quarter_hour_cash_duration(worked: timedelta) -> timedelta:
