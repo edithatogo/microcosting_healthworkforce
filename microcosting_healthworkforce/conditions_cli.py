@@ -47,6 +47,11 @@ from microcosting_healthworkforce.conditions import (
     cost_condition_snapshot,
 )
 from microcosting_healthworkforce.costing import Activity
+from microcosting_healthworkforce.minimum_engagement import (
+    MinimumEngagementResult,
+    MinimumEngagementRule,
+    cost_minimum_engagement,
+)
 from microcosting_healthworkforce.roster_costing import (
     OvertimeRule,
     PayPeriod,
@@ -79,6 +84,14 @@ class RosterRequest(QuoteModel):
     period: PayPeriod
     rule: OvertimeRule | tuple[OvertimeRule, ...] | TieredOvertimeRule
     activities: tuple[Activity, ...]
+    timezone: str
+
+
+class MinimumEngagementRequest(QuoteModel):
+    """One actual start with a separately reviewed minimum rule."""
+
+    rule: MinimumEngagementRule
+    activity: Activity
     timezone: str
 
 
@@ -144,6 +157,14 @@ class ActivityReceipt(_SingleReleaseReceipt):
     request: Activity
     timezone: str
     result: ConditionCostResult
+
+
+@dataclass(frozen=True)
+class MinimumEngagementReceipt(_SingleReleaseReceipt):
+    """Retain the source-linked minimum, original work and exact result."""
+
+    request: MinimumEngagementRequest
+    result: MinimumEngagementResult
 
 
 class CapacityRequest(CapacityScenarioInputs):
@@ -283,6 +304,7 @@ def _parser() -> argparse.ArgumentParser:
     inputs.add_argument("--activity", type=Path)
     inputs.add_argument("--activity-receipt", type=Path)
     inputs.add_argument("--roster", type=Path)
+    inputs.add_argument("--minimum-engagement", type=Path)
     inputs.add_argument("--minimum-tiered", type=Path)
     inputs.add_argument("--snapshot", type=Path)
     inputs.add_argument("--snapshot-receipt", type=Path)
@@ -400,6 +422,27 @@ def _activity_output(
     return TypeAdapter(ActivityReceipt).dump_json(recorded).decode()
 
 
+def _minimum_engagement_output(release: ConditionRelease, path: Path) -> str:
+    """Price one reviewed start and bind its inputs to the existing result."""
+    request_bytes = path.read_bytes()
+    request = MinimumEngagementRequest.model_validate_json(request_bytes)
+    result = cost_minimum_engagement(
+        release,
+        request.rule,
+        request.activity,
+        request.timezone,
+    )
+    recorded = MinimumEngagementReceipt(
+        1,
+        sha256(request_bytes).hexdigest(),
+        release_sha256(release),
+        release,
+        request,
+        result,
+    )
+    return TypeAdapter(MinimumEngagementReceipt).dump_json(recorded).decode()
+
+
 def main(argv: list[str] | None = None) -> int:
     """Validate both inputs, then create a new output without overwriting files."""
     parser = _parser()
@@ -412,7 +455,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     _validate_single_release_options(parser, args)
     release = _load_release(args.release, args.workbook_origins)
-    if args.minimum_tiered is not None:
+    if args.minimum_engagement is not None:
+        encoded = _minimum_engagement_output(release, args.minimum_engagement)
+    elif args.minimum_tiered is not None:
         request_bytes = args.minimum_tiered.read_bytes()
         request = TieredMinimumRequest.model_validate_json(request_bytes)
         result = TieredMinimumRun(

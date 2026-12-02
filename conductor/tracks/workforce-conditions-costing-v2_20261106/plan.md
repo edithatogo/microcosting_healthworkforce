@@ -2284,3 +2284,15 @@ equivalent capacity, appointment and pay-period commencement are assumptions.
 Forty-six focused condition, history, overtime, capacity and example tests
 passed on Python 3.15.2. This is one bounded source-backed example, not
 completion of phases 2–7 or a real employee's entitlement.
+
+### NSW dental minimum engagement — 2 December 2026
+
+The [v2 CLI example](../../../docs/costing_v2_foundation.md#explicit-minimum-engagement)
+now uses the existing minimum engagement method on one fictional eligible
+permanent part-time start. It reuses the qualified salary and divisor above
+and cites the professional conditions award for the separate three-hour rule.
+The receipt records one worked hour, two additional guaranteed salary hours
+and the exact total `16718850000/99139283` AUD, with request, release and
+rule-source provenance. Eligibility and the pay period are fixture assumptions.
+Sixteen focused CLI and minimum rule checks passed on Python 3.15.2, including
+rejection of a mismatched rule-source hash before writing a receipt.

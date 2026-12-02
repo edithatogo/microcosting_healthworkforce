@@ -1,0 +1,22 @@
+{
+  "timezone": "Australia/Sydney",
+  "activity": {
+    "activity_id": "synthetic-part-time-start",
+    "resource_id": "synthetic-dentist",
+    "starts_at": "2026-12-01T09:00:00+11:00",
+    "ends_at": "2026-12-01T10:00:00+11:00",
+    "resources": "1"
+  },
+  "rule": {
+    "rule_id": "nsw-professional-permanent-part-time-minimum",
+    "minimum_hours": "3",
+    "included_components": ["salary"],
+    "source_id": "nsw-dental-hours-2025",
+    "source_sha256": "876e0c3cb043f6e89bc3ed292fbd31fb6240e2f8a2138bac843c50993195f646",
+    "citation": "Clause 5, Part 1(ii), page 9. A fictional eligible permanent part-time appointment and pay period are assumed for this one start.",
+    "effective_from": "2026-12-01",
+    "effective_to": "2026-12-02",
+    "reviewed": true,
+    "eligibility_confirmed": true
+  }
+}
