@@ -31,9 +31,9 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 284
-_SOURCE_RECORD_COUNT = 189
-_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 511, 480, _SOURCE_RECORD_COUNT, 180)
+_FINE_SCOPE_COUNT = 285
+_SOURCE_RECORD_COUNT = 191
+_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 512, 480, _SOURCE_RECORD_COUNT, 182)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -165,6 +165,30 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
         & {scope.scope_id for scope in portfolio.targets_for(tas_research)},
     )
     sources = {record.source_id: record for record in portfolio.sources.records}
+    pathologist = next(
+        scope
+        for scope in portfolio.targets_for(GapTarget("WA", "medical", "public"))
+        if scope.scope_id == "wa-study-pathologist-arrangement-a-2022"
+    )
+    registered, varied = (sources[source] for source in pathologist.source_ids)
+    assert_that(pathologist.employer is None and pathologist.pay_point is None)
+    assert_that(
+        pathologist.effective_from == registered.approved_on == date(2022, 9, 2),
+    )
+    assert_that(varied.approved_on == date(2024, 3, 28))
+    assert_that(registered.applicability == varied.applicability == "unresolved")
+    assert_that(
+        set(portfolio.related_source_chain(pathologist.scope_id))
+        == {
+            registered.source_id,
+            varied.source_id,
+            "wa-health-ama-medical-practitioners-agreement-2016",
+        },
+    )
+    assert_that(
+        sources["wa-health-ama-medical-practitioners-agreement-2024"].supersedes
+        == (varied.source_id,),
+    )
     nt_medical = sources["nt-medical-2026"]
     assert_that(
         portfolio.related_source_chain("nt-health-aeromedical-retrieval-consultant")

@@ -965,11 +965,13 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "WA Health System - Medical Practitioners - AMA Industrial Agreement 2022",
+      "official_identifier_source": "https://www.wairc.wa.gov.au/resources/agreements?id=WAH033",
+      "industrial_system_if_identifier_verified": "Western Australian public sector",
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The Commission supplies the original registration order and the agreement varied in March 2024. The exact archived copy remains unresolved."
+      ],
       "historical_commit": "b486e6d"
     },
     {

@@ -497,6 +497,43 @@
       "reason": "Official copy corresponding to the HIST-069 filename. The Commission register records cancellation on 2 September 2022. Clause 3 excludes clinical academics on their separate agreement and senior executives. Confirm the historic employer, appointment and pay period."
     },
     {
+      "source_id": "wa-health-ama-medical-practitioners-agreement-2022-registration",
+      "title": "WA Health System - Medical Practitioners - AMA Industrial Agreement 2022 (registration order)",
+      "uri": "https://downloads.wairc.wa.gov.au/decisions/orders/2022/psaag-5-2022-202200646.docx",
+      "edition": "2022 WAIRC 00646, PSAAG 5/2022. Registration order dated 2 September 2022.",
+      "jurisdiction": "WA",
+      "kind": "registration order",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "e15642cfd9d6e5feeabae89fb58b670b516b3a993a3ab8f7e0828c2514822e5f",
+      "retrieved_at": "2026-12-02T19:11:09Z",
+      "approved_on": "2022-09-02",
+      "effective_from": "2022-09-02",
+      "reason": "The order registers and names the 2022 agreement as the replacement of the 2016 agreement. Obtain the original attachment for original-edition byte comparison."
+    },
+    {
+      "source_id": "wa-health-ama-medical-practitioners-agreement-2022-varied-2024",
+      "title": "WA Health System - Medical Practitioners - AMA Industrial Agreement 2022 (varied 28 March 2024)",
+      "uri": "https://downloads.wairc.wa.gov.au/agreements/wah033.pdf",
+      "edition": "2024 WAIRC 00138, P 1/2024. Clause 22 on PDF page 25, clause 30(6) on page 38 and Schedule 1 Table 2 on page 79.",
+      "jurisdiction": "WA",
+      "kind": "registered agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "9f8075a5df9ae1a67fa2cbf1a6ada1aa21860148b651a4a1bbb060d65f5e27d0",
+      "retrieved_at": "2026-12-02T19:08:15Z",
+      "approved_on": "2024-03-28",
+      "effective_from": "2022-09-02",
+      "effective_to": "2024-11-28",
+      "nominal_expiry": "2024-09-02",
+      "supersedes": [
+        "wa-health-ama-medical-practitioners-agreement-2016"
+      ],
+      "reason": "The varied agreement retains the July 2022 consultant salary and development allowance amounts. Appointment, senior practitioner pay point, Arrangement A and pay period require individual evidence."
+    },
+    {
       "source_id": "wa-health-ama-medical-practitioners-agreement-2024",
       "title": "WA Health System – Medical Practitioners – AMA Industrial Agreement 2024",
       "uri": "https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf",
@@ -508,7 +545,10 @@
       "applicability": "unresolved",
       "sha256": "1328d12a620336fbe609e67873b80779fc248a4af7c3ed7073b221f7f3649a25",
       "retrieved_at": "2026-12-01T04:37:48Z",
-      "reason": "Confirm the eligible appointment, employer, year and location. The northern WACHS schedule has distinct coverage."
+      "reason": "Confirm the eligible appointment, employer, year and location. The northern WACHS schedule has distinct coverage.",
+      "supersedes": [
+        "wa-health-ama-medical-practitioners-agreement-2022-varied-2024"
+      ]
     },
     {
       "source_id": "wa-health-anf-agreement-2024",

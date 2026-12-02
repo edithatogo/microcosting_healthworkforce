@@ -189,6 +189,35 @@ receipt.
 · [Registered 2022 agreement](https://downloads.wairc.wa.gov.au/agreements/wah036.pdf)
 · [2024 replacement](https://www.wairc.wa.gov.au/resources/agreements?id=WAH043)
 
+## WA pathologist Arrangement A salary and development allowance
+
+The Commission registered **2022 WAIRC 00646** on 2 September 2022 and
+cancelled the 2016 agreement. The registration download contains the
+order. The held agreement is the March 2024 variation of the 2022
+edition, and the 2024 successor took effect on 28 November 2024. The
+source register preserves those dates and the separate 2 September
+2024 nominal expiry. The exact PDF from the historical source map is
+still unrecovered. [Original registration order](https://www.wairc.wa.gov.au/resources/decisions?id=202200646)
+· [2022 agreement as varied](https://www.wairc.wa.gov.au/resources/agreements?id=WAH033)
+· [2024 successor](https://www.wairc.wa.gov.au/resources/agreements?id=WAH041)
+
+In `Labour - Prices`, `V32` and `X32` match the July 2022 Schedule 1
+Table 2 rates for Arrangement A Consultants in Years 1 and 9, respectively
+AUD 297,757 and AUD 386,515 annually. `R32` matches the separate
+AUD 28,909 annual professional development allowance in clause 30(6)(a).
+It is payable pro rata fortnightly from the first pay period on or after
+the listed date. `K32` matches the 40-hour ordinary full-time average
+under clause 22(2)(a). [Salary schedule](https://downloads.wairc.wa.gov.au/agreements/wah033.pdf#page=79)
+· [Development allowance](https://downloads.wairc.wa.gov.au/agreements/wah033.pdf#page=38)
+· [Hours](https://downloads.wairc.wa.gov.au/agreements/wah033.pdf#page=25)
+
+On 1 November 2022, the installed static and activity APIs priced one
+ordinary hour in each fictional full-time PathWest appointment at
+exactly AUD 163333/1040 and AUD 12982/65, respectively. Each rate
+includes the two published components and uses the declared 52-week
+nominal model. The scope record leaves the study's original employer,
+pay point, Arrangement A election and pay period unresolved.
+
 ## Victorian historical salary schedules
 
 The dated comparisons now account for both salary endpoints in all 25

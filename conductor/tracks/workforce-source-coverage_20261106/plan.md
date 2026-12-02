@@ -853,6 +853,14 @@ hash. The archived copy, original appointment and later wage basis remain
 unresolved. [Commission register](https://www.wairc.wa.gov.au/resources/agreements?id=WAH020)
 · [Registration order and agreement](https://downloads.wairc.wa.gov.au/agreements/wah020.pdf)
 
+The [WA pathologist comparison](../../reviews/workforce-package-qualification-20261202.md#wa-pathologist-arrangement-a-salary-and-development-allowance)
+links the 2016, 2022 and 2024 medical practitioner agreements. The 2022
+registration order and March 2024 varied edition are held separately. A
+new fine scope reproduces the two historical salary endpoints, the
+development allowance and the ordinary full-time hours in row 32. The
+original study appointment, pay point and Arrangement A election
+remain open.
+
 ## Phase 3: Missing jurisdictions and broader public-sector workforce
 
 - [ ] Task: Acquire ACT, NT and TAS public-sector instrument chains.
