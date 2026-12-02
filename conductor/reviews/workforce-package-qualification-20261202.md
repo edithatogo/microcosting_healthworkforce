@@ -814,6 +814,27 @@ binding of 60 minutes. The native line amounts were exactly AUD 150,
 `100/3` and 150, matching the Workforce total of AUD `1000/3`. The
 optional WA on-call consumer test also passed with the qualified wheel.
 
+### National award on-call quote qualification
+
+One installed Python 3.15.2 replay checked nine fixed rates and two
+percentage terms across five held award editions. Each fictional case
+supplied a reviewed rate basis, local date and payable quantity to the
+existing unit-quote API.
+
+| Award | Reviewed input and exact result |
+| --- | --- |
+| Health Professionals and Support Services | AUD 26.34 for one Monday–Saturday period and AUD 52.56 for one Sunday or holiday period. [Clause 23.2(d)](https://awards.fairwork.gov.au/MA000027.html) |
+| Ambulance and Patient Transport | One six-hour, fifteen-minute interval represents seven hourly allowance units. Separate on-call and control-call cases return AUD 30.66 and 43.68. [Clauses 18.2(h)–(i)](https://awards.fairwork.gov.au/MA000098.html) |
+| Aboriginal and Torres Strait Islander Health Workers and Practitioners and Aboriginal Community Controlled Health Services | AUD 24.52 for one off-duty period and AUD 49.05 for one public holiday period. [Clause 20.7(a)](https://awards.fairwork.gov.au/MA000115.html) |
+| Nurses | AUD 28.66 for a weekday period, 43.17 for Saturday and 50.37 for Sunday. The overnight case puts two hours on Friday and six on Saturday and uses the Saturday rate for the whole period. [Clause 17.2(a)](https://awards.fairwork.gov.au/MA000034.html) |
+| Medical Practitioners | Ten per cent of a fictional AUD 400 daily base gives AUD 40. Ten per cent of a separate AUD 180,000 senior annual base gives AUD 18,000. The senior allowance forms part of salary for all purposes under the cited provision. [Clauses 20.3(a), (c)](https://awards.fairwork.gov.au/MA000031.html) |
+
+The fixed-rate clauses carry the July 2026 variation markers. Confirm
+the operative pay period for actual use. The examples preserve distinct
+hourly and 24-hour units and two separate percentage bases. Roster
+eligibility, period grouping across dates, ties and interactions with
+recall, salary inclusions and other allowances need scoped evidence.
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

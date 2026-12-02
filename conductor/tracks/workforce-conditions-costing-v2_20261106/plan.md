@@ -905,6 +905,14 @@ classification, roster history and overlapping entitlements before
 admitting any payroll rule. The academic row and unsupported health
 worker day types retain their source review requirements.
 
+The [on-call allowance qualification](../../reviews/workforce-package-qualification-20261202.md#national-award-on-call-quote-qualification)
+reuses the unit-quote API for nine fixed amounts and two percentage terms
+from five held awards. It retains the hourly or 24-hour unit and the
+daily or annual percentage base. The cases price explicitly selected
+payable quantities. Individual eligibility, mixed-day grouping,
+interactions with recall and allowances already included in salary
+retain their case-specific review requirements.
+
 ### WCHN ASO5 annual award comparison — 2 December 2026
 
 The installed unit-quote calculator compared two published annual rates at
