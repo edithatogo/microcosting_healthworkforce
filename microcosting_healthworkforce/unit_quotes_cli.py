@@ -1,5 +1,5 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""Price explicit unit quantities or reviewed highest-quote alternatives."""
+"""Price explicit quantities, highest quotes or reviewed SA remote contacts."""
 
 import argparse
 from dataclasses import dataclass
@@ -15,6 +15,11 @@ from microcosting_healthworkforce.highest_quotes import (
     HighestQuoteResult,
     HighestQuoteRule,
     price_highest_quotes,
+)
+from microcosting_healthworkforce.sa_remote_contact import (
+    SaRemoteContactRequest,
+    SaRemoteContactResult,
+    price_sa_remote_contacts,
 )
 from microcosting_healthworkforce.unit_quotes import (
     QuoteModel,
@@ -57,7 +62,10 @@ class QuoteHighestRequest(QuoteModel):
 
 
 type QuoteRequest = Annotated[
-    QuoteSnapshotRequest | QuoteEventsRequest | QuoteHighestRequest,
+    QuoteSnapshotRequest
+    | QuoteEventsRequest
+    | QuoteHighestRequest
+    | SaRemoteContactRequest,
     Field(discriminator="mode"),
 ]
 
@@ -84,6 +92,17 @@ class HighestQuoteRun:
     result: HighestQuoteResult
 
 
+@dataclass(frozen=True)
+class SaRemoteContactRun:
+    """Keep the exact request-byte identity beside the contact addition ledger."""
+
+    schema_version: Literal[1]
+    mode: Literal["sa_remote_contact"]
+    as_of: None
+    request_sha256: str
+    result: SaRemoteContactResult
+
+
 def main(argv: list[str] | None = None) -> int:
     """Validate a request, call the selected calculator and create one new output."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -106,6 +125,15 @@ def main(argv: list[str] | None = None) -> int:
                 price_highest_quotes(request.rule, release, request.cases),
             )
             output_bytes = TypeAdapter(HighestQuoteRun).dump_json(highest, indent=2)
+        elif isinstance(request, SaRemoteContactRequest):
+            contacts = SaRemoteContactRun(
+                1,
+                request.mode,
+                None,
+                request_sha256,
+                price_sa_remote_contacts(release, request),
+            )
+            output_bytes = TypeAdapter(SaRemoteContactRun).dump_json(contacts, indent=2)
         else:
             run = UnitQuoteRun(
                 1,
