@@ -433,7 +433,7 @@ Coordinating track: [Dapane Python consumers](https://github.com/edithatogo/dapa
 - [x] Provide the canonical `microcosting_healthworkforce` namespace with explicit legacy import and console compatibility.
 - [x] Export immutable, source-selected quotation artifacts and delegate valuation to installed Dapane.
 - [x] Qualify one bounded public HP3.1 hourly reference and exact minute transport.
-- [~] Verify provider gates and independently installed wheels on the pinned Python 3.15.2 runtime.
+- [x] Verify provider gates and independently installed wheels on the pinned Python 3.15.2 runtime.
 - [x] Record source, compatibility and rollback evidence; retain broader source and scientific acceptance separately.
 
 The changes use public source observations and synthetic resource quantities.
@@ -447,6 +447,15 @@ tests. The full local run passes 1,082 tests with 91.17% coverage; three native
 workbook tests require the unavailable LibreOffice executable. The unchanged
 hosted gate installs that dependency and retains all three tests. PR #305 and the
 coordinating track record subsequent exact-head and installed-wheel evidence.
+
+The provider CI on `f69d2bb` passed the qualified Python 3.15.2 runtime,
+full model and workbook checks, installed wheel and source archive. Fresh
+Workforce 0.0.1 and Dapane 0.1.0 wheels installed outside both checkouts
+reproduced the pinned HP3.1 scenario. Its declared one-third-minute quantity
+costs AUD 230329/900000, rounded to AUD 0.26. The private receipt has
+SHA-256 `da849a4a4c4d724a026a07210ee8a41ce0bc86366bfcc149825014c44b373c6c`.
+[Provider CI](https://github.com/edithatogo/microcosting_healthworkforce/actions/runs/46908568263)
+· [Installed handoff](../../reviews/workforce-package-qualification-20261202.md#published-wage-candidates-and-installed-handoff)
 
 ## PSA workforce identity and run provenance
 

@@ -4,6 +4,7 @@
 import json
 from datetime import UTC, date, datetime
 from decimal import Decimal
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
@@ -13,6 +14,7 @@ from microcosting_healthworkforce.condition_candidates import (
     CandidateGap,
     CandidateReview,
     ConditionCandidateSet,
+    PublishedWageCandidates,
     build_condition_subset,
 )
 from microcosting_healthworkforce.condition_history import (
@@ -27,6 +29,23 @@ from tests.test_source_registry import source
 
 if TYPE_CHECKING:
     from microcosting_healthworkforce.conditions import Condition
+
+
+def test_published_wage_candidates_enforce_exact_values_and_held_source() -> None:
+    """Reject inexact input and a source mismatch before freezing the candidate."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    raw = (root / "workforce-national-award-source-rates.json").read_bytes()
+    sources = SourceRegistry.model_validate_json(
+        (root / "workforce-national-award-sources.json").read_bytes(),
+    )
+    batch = PublishedWageCandidates.model_validate_json(raw)
+    batch.check_sources(sources)
+    with pytest.raises(ValueError, match="held primary source"):
+        batch.check_sources(SourceRegistry(records=(source(),)))
+    malformed = raw.replace(b'"year": "81432"', b'"year": 81432', 1)
+    assert_that(malformed != raw)
+    with pytest.raises(ValueError, match="valid string"):
+        PublishedWageCandidates.model_validate_json(malformed)
 
 
 def pending(identity: str, kind: str, value: str, unit: str) -> Condition:

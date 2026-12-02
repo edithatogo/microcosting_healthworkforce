@@ -668,6 +668,25 @@ protected-pay order. An agency's charges and a contracted-service price
 require their own evidence. Research cases still require the actual
 university, hospital or institute employer, appointment stream and duties.
 
+## Published wage candidates and installed handoff
+
+The eight held national award editions supply 12 typed wage rows and 25
+separately verified year, week and hour amounts. The candidate retains each
+clause, exact source digest and published first-full-pay-period trigger.
+The dental-assistant and pathology-collector rows also retain the last
+published day of their transition tables. The PACCT and other-staff hourly
+columns remain separate. The ordinary award figures are inputs to review
+of an applicable appointment and calendar.
+[Reviewed award wage rows](workforce-national-award-source-rates.json)
+· [Successor bundle](../../docs/condition_release_history.md#freeze-the-successor-candidate)
+· [Python consumer handoff](../tracks/workforce-modernization_20261106/plan.md#dapane-python-consumer-handoff--15-november-2026)
+
+The focused Python 3.15.2 checks compare the complete candidate section and
+input digest with the reviewed source file. The installed wheel reproduced
+the preceding archive's candidate byte for byte and matched the native
+Dapane handoff at AUD `230329/900000`, rounded to AUD `0.26`. Only the
+successor test changed in the reviewed source archive after that replay.
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |

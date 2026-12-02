@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from pydantic import JsonValue, TypeAdapter
 
+from microcosting_healthworkforce.condition_candidates import PublishedWageCandidates
 from microcosting_healthworkforce.successor_bundle import main
 from microcosting_healthworkforce.workbook_input_lineage import WorkbookInputLineage
 from tests.checks import assert_that
@@ -35,6 +36,19 @@ def test_successor_bundle_binds_reviewed_data_and_preserves_existing_file(
     data = _OBJECT.validate_python(bundle["data"])
     lineage = TypeAdapter(WorkbookInputLineage).validate_python(data["v1_to_v2"])
     coverage = _OBJECT.validate_python(data["source_coverage"])
+    published = _OBJECT.validate_python(data["published_wages"])
+    source_bytes = (
+        root / "conductor/reviews/workforce-national-award-source-rates.json"
+    ).read_bytes()
+    assert_that(
+        published
+        == {
+            **PublishedWageCandidates.model_validate_json(source_bytes).model_dump(
+                mode="json",
+            ),
+            "input_sha256": sha256(source_bytes).hexdigest(),
+        },
+    )
     expected_addresses = 2516
     expected_pointers = 69
     assert_that(bundle["schema_version"] == 1)

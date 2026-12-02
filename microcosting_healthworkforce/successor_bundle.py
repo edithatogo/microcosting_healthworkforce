@@ -8,6 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from microcosting_healthworkforce.condition_candidates import PublishedWageCandidates
 from microcosting_healthworkforce.source_coverage_handoff import load_coverage_handoff
 from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
 from microcosting_healthworkforce.workbook_input_lineage import trace_workbook_inputs
@@ -36,19 +37,34 @@ def main(argv: list[str] | None = None) -> None:
     )
     # Reject ambiguous cell addresses before freezing the crosswalk.
     lineage.cells_by_address()
+    coverage = load_coverage_handoff(args.root)
     data = {
         "v1_to_v2": asdict(lineage),
-        "source_coverage": load_coverage_handoff(args.root).payload(),
+        "source_coverage": coverage.payload(),
     }
+    changes = ["Bind the historical field dispositions and reviewed source handoff."]
+    wage_path = (
+        args.root / "conductor/reviews/workforce-national-award-source-rates.json"
+    ).resolve()
+    if wage_path.exists():
+        if not wage_path.is_relative_to(args.root.resolve()):
+            msg = "Published wage candidates must be within the source root"
+            raise ValueError(msg)
+        raw_wages = wage_path.read_bytes()
+        wage_candidates = PublishedWageCandidates.model_validate_json(raw_wages)
+        wage_candidates.check_sources(coverage.portfolio.sources)
+        data["published_wages"] = {
+            **wage_candidates.model_dump(mode="json"),
+            "input_sha256": sha256(raw_wages).hexdigest(),
+        }
+        changes.append("Bind published wage candidates and their pay-period triggers.")
     bundle = {
         "schema_version": 1,
         "status": "candidate",
         "condition_method_id": "annual_salary_components_v1",
         "data_release_sha256": sha256(_canonical_json(data)).hexdigest(),
         "workbook_lineage_sha256": lineage.sha256(),
-        "change_log": [
-            "Bind the historical field dispositions and reviewed source handoff.",
-        ],
+        "change_log": changes,
         "data": data,
     }
     output: Path = args.output

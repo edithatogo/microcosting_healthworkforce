@@ -869,6 +869,12 @@ verified all 38 source metadata input hashes. The output SHA-256 was
 The focused regression checks the data fingerprint and existing-output protection.
 [Reproduction](../../../docs/condition_release_history.md#freeze-the-successor-candidate)
 
+The [published wage candidate intake](../../reviews/workforce-package-qualification-20261202.md#published-wage-candidates-and-installed-handoff)
+re-extracts the eight held national award editions. It retains the 12 named
+rows, separately printed units and first-full-pay-period triggers in the
+successor bundle. Appointment coverage, calendars and additional conditions
+remain open where the evidence is still needed.
+
 ### WCHN ASO5 annual award comparison — 2 December 2026
 
 The installed unit-quote calculator compared two published annual rates at
