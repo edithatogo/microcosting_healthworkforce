@@ -1436,6 +1436,24 @@ contain the modified runtime and licence. Longer-chain source interpretation,
 concurrent normal-duty payments and applicable rate changes stay subject to
 their own qualification.
 
+### Previous-call timing for on-call recalls — 3 December 2026
+
+The [installed ambulance-award case](../../../docs/recall_windows.md#previous-call-commencement)
+uses recorded call commencements to select the next minimum. It uses
+actual work starts to place the selected paid intervals. The planner retains
+both timestamps and reuses the previous-start decision and existing
+effective-dated cost ledger. Missing timestamps, ambiguous simultaneous
+calls and overlapping minimum placements fail validation.
+
+For the held MA000098 clause 20.6(b) example, the first and third calls
+qualify for 90-minute minima. The installed Python 3.15.2 wheel returns
+40 worked minutes and 200 payable minutes, exactly AUD `1000/3` at
+the fictional doubled rate. The previous work-start plan matches its
+retained installed output byte for byte. Forty-three affected tests
+passed. One optional Dapane comparison was skipped in this provider-only
+environment. Actual call eligibility, payment placement and allowance
+interactions require scoped evidence.
+
 ## Phase 6: API/CLI integration, scenarios and documentation
 
 ### NT pharmacy retrospective adjustment — 2 December 2026

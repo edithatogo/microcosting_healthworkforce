@@ -11,6 +11,7 @@ import pytest
 
 from microcosting_healthworkforce.recall_costing import cost_rolling_recall_payments
 from microcosting_healthworkforce.recall_windows import (
+    RecallCall,
     RecallEvent,
     plan_rolling_recall_payments,
 )
@@ -20,6 +21,7 @@ from tests.test_costing import release
 START = datetime(2026, 1, 1, 10, tzinfo=UTC)
 MINUTE = 60_000_000
 METHOD = "previous_start_half_open_v1"
+CALL_METHOD = "previous_call_start_half_open_v1"
 
 
 def event(identity: str, start: int, end: int) -> RecallEvent:
@@ -30,6 +32,121 @@ def event(identity: str, start: int, end: int) -> RecallEvent:
         START + timedelta(minutes=start),
         START + timedelta(minutes=end),
     )
+
+
+def recall_call(identity: str, called: int, start: int, end: int) -> RecallCall:
+    """Keep both clocks for one fictional recall."""
+    return RecallCall(
+        identity,
+        "worker",
+        START + timedelta(minutes=start),
+        START + timedelta(minutes=end),
+        START + timedelta(minutes=called),
+    )
+
+
+def test_call_commencement_selects_minima_and_work_start_places_them() -> None:
+    """A 90-minute call boundary and the dated work ledger use distinct clocks."""
+    calls = (
+        recall_call("a", 0, 10, 20),
+        recall_call("b", 75, 110, 130),
+        recall_call("c", 165, 170, 180),
+    )
+    minimum = timedelta(minutes=90)
+    by_work = plan_rolling_recall_payments(
+        calls,
+        minimum,
+        METHOD,
+        complete_history=True,
+    )
+    by_call = plan_rolling_recall_payments(
+        (calls[2], calls[0], calls[1]),
+        minimum,
+        CALL_METHOD,
+        complete_history=True,
+    )
+    assert_that([d.minimum_applies for d in by_work.decisions] == [True, True, False])
+    assert_that([d.minimum_applies for d in by_call.decisions] == [True, False, True])
+    assert_that([d.event for d in by_call.decisions] == list(calls))
+    expected_intervals = [("a", 10, 100), ("b", 110, 130), ("c", 170, 260)]
+    assert_that(
+        [(r.event_id, r.starts_at, r.ends_at) for r in by_call.paid_intervals]
+        == [
+            (key, START + timedelta(minutes=first), START + timedelta(minutes=last))
+            for key, first, last in expected_intervals
+        ],
+    )
+    worked_minutes, paid_minutes, exact_aud = 40, 200, 200
+    assert_that(by_call.worked_microseconds == worked_minutes * MINUTE)
+    assert_that(by_call.payable_microseconds == paid_minutes * MINUTE)
+    result = cost_rolling_recall_payments(release(), "staff", by_call)
+    assert_that(
+        Fraction(
+            result.ledger.exact_total_numerator,
+            result.ledger.exact_total_denominator,
+        )
+        == exact_aud,
+    )
+
+
+def test_call_order_can_differ_from_work_order() -> None:
+    """Earlier work can relate to a later call when dispatch and work diverge."""
+    calls = (
+        recall_call("second-call", 75, 80, 90),
+        recall_call("first-call", 0, 100, 110),
+    )
+    plan = plan_rolling_recall_payments(
+        calls,
+        timedelta(minutes=90),
+        CALL_METHOD,
+        complete_history=True,
+    )
+    assert_that(
+        [
+            (d.event.event_id, d.previous_event_id, d.minimum_applies)
+            for d in plan.decisions
+        ]
+        == [("second-call", "first-call", False), ("first-call", None, True)],
+    )
+    assert_that([r.kind for r in plan.paid_intervals] == ["actual", "minimum"])
+
+
+@pytest.mark.parametrize(
+    ("calls", "message"),
+    [
+        ((event("a", 0, 10),), "call commencement"),
+        ((recall_call("a", 5, 0, 10),), "later than"),
+        (
+            (
+                replace(
+                    recall_call("a", 0, 5, 10),
+                    call_started_at=START.replace(tzinfo=None),
+                ),
+            ),
+            "timezone-aware",
+        ),
+        (
+            (recall_call("a", 0, 5, 10), recall_call("b", 0, 90, 100)),
+            "distinct",
+        ),
+        (
+            (recall_call("a", 0, 80, 85), recall_call("b", 90, 90, 95)),
+            "minimum placements",
+        ),
+    ],
+)
+def test_reject_unqualified_call_clock(
+    calls: tuple[RecallEvent, ...],
+    message: str,
+) -> None:
+    """Require complete clock evidence and disjoint guaranteed placements."""
+    with pytest.raises(ValueError, match=message):
+        plan_rolling_recall_payments(
+            calls,
+            timedelta(minutes=90),
+            CALL_METHOD,
+            complete_history=True,
+        )
 
 
 def test_three_calls_use_the_previous_start_without_paying_a_gap() -> None:

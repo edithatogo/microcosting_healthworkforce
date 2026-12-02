@@ -796,6 +796,18 @@ targeted runs. Appointment eligibility, the local calendar and interactions
 with recall, rest breaks and other payments require dated evidence.
 [Usage](../../docs/condition_release_history.md#published-wage-candidates)
 
+### Recorded call commencement and paid recall time
+
+The installed Python 3.15.2 release reused the rolling recall planner for
+the held MA000098 clause 20.6(b). It verified an exact 90-minute
+commencement boundary and retained the second call's 20 actual minutes
+between other calls' minima. A complete fictional history yielded 200
+paid minutes from 40 worked minutes at exactly AUD `1000/3`. The
+preceding wheel produced the same bytes for the original work-start plan.
+The changed planner matched its source, source archive and wheel. The
+qualification uses an explicit contiguous payment placement and rate.
+[Call and work chronology](../../docs/recall_windows.md#previous-call-commencement)
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |
