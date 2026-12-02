@@ -93,6 +93,57 @@ cost AUD 54. The assignment activity crossing the two work patterns cost AUD
 | Explicit entitlement, effective payroll and settlement timing | [Pay-period and settlement guide](../../docs/pay_period_effective.md) · [Retrospective tests](../../tests/test_retrospective_conditions.py) |
 | Shared API and CLI entry points, explicit scenario changes and input binding | [Assignment request tests](../../tests/test_assignment_requests.py) · [Receipt tests](../../tests/test_condition_receipts.py) |
 
+## Workbook and dated cost basis
+
+The installed Python 3.15.2 package at `c32c3f3` was used for the
+dated condition examples. An independent exact calculation from the
+frozen workbook verified all 75 lower, midpoint and upper Year 0 cases
+for the 25 jurisdiction and role rows. The 150 annual and hourly results
+matched the retained compatibility output within one cent. The maximum
+differences were under AUD 0.000000001 annually and AUD 0.000000000001
+hourly.
+
+All 75 hourly costs reconcile exactly to the workbook's nominal
+salary-only rate with the following signed adjustments.
+
+- Remove a full salary from the annual-leave proxy, which includes salary
+  already present in the base.
+- Remove the rest of the historical leave proxy and the separate
+  historical on-costs. The calculation retains each amount as a distinct
+  difference when changing the cost scope to salary alone.
+- Convert the salary basis from productive to nominal hours. All 25
+  primary rows use a productive factor of one, so this adjustment is
+  zero in the replay.
+
+The arithmetic compares a declared salary-only basis with the historical
+model. Actual annual leave, additional costs and productive capacity
+require their own review. The input workbook and compatibility outputs
+remain available for exact replay.
+
+Ten NSW lower and upper salary endpoints from five workbook rows were
+compared with the selected 2022 gazette amounts. For weekly rates, both
+sides use the workbook's 52-week conversion. Direct annual rates keep
+their published units.
+
+| Finding | Endpoints | Evidence |
+| --- | ---: | --- |
+| Same salary amount | 7 | Salary-table values match the workbook arithmetic. Some values occur at more than one classification. |
+| Different pay-period column | 2 | Administration and transferred-staff scientific lower endpoints match earlier columns for the selected classes. |
+| Different grade | 1 | The specialist upper endpoint matches the separate Senior rate. The workbook's upper label corresponds to the Step 5 comparison. |
+
+For the two hospital scientist examples, the independently read weekly
+salary and the day-worker basis of 152 ordinary hours per 28 days give
+the same exact nominal hourly amounts through the installed snapshot and
+dated APIs. Both examples declare full-time, eligible appointments for
+a date after the selected tables' pay-period threshold and publication.
+Coverage of the original workbook's appointments remains unresolved,
+including the technical, administrative, transferred-staff and specialist
+comparisons. The source editions, workbook cell addresses and exact
+signed differences are retained with the private receipt.
+
+[NSW gazette and hours review](nsw-2022-workbook-source-reconciliation-20261106.md)
+· [Legacy compatibility](../../docs/legacy_compatibility.md)
+
 ## Remaining evidence
 
 | Open outcome | Evidence needed |
