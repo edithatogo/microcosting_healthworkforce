@@ -117,6 +117,31 @@ def test_events_select_each_explicit_version_at_the_change(tmp_path: Path) -> No
     )
 
 
+def test_flinders_teaching_retains_published_rate_and_half_cents(
+    tmp_path: Path,
+) -> None:
+    """The packaged replay preserves the three distinct quoted quantities."""
+    examples = Path(__file__).resolve().parents[1] / "examples" / "dapane"
+    case = "sa-flinders-schedule5-casual-teaching-synthetic"
+    output = tmp_path / "result.json"
+    args = [
+        "--release",
+        str(examples / f"{case}-reference.json"),
+        "--request",
+        str(examples / f"{case}-events.json"),
+        "--output",
+        str(output),
+    ]
+    assert_that(main(args) == 0)
+    run = TypeAdapter(UnitQuoteRun).validate_json(output.read_bytes())
+    assert_that(run.mode == "events")
+    assert_that(
+        [row.cost for row in run.result.rows]
+        == [Fraction(10699, 100), Fraction(16047, 200), Fraction(1181, 40)],
+    )
+    assert_that(run.result.total == Fraction(867, 4))
+
+
 def test_fraction_json_survives_low_decimal_precision(tmp_path: Path) -> None:
     """The file interface cannot round an exact one-third quantity into a decimal."""
     args, output = inputs(tmp_path, payload((quantity(quantity=Fraction(1, 3)),)))

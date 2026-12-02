@@ -159,6 +159,31 @@ microcosting-healthworkforce-units \
   --output /tmp/anu-casual-support.json
 ```
 
+### Flinders casual academic teaching example
+
+The dated example prices a fictional August 2025 casual allied-health
+teaching engagement using the 2 July 2025 column of Schedule 5.
+
+| Activity | Quantity | Quote | Exact cost (AUD) |
+| --- | ---: | --- | ---: |
+| Initial scripted tutorial under close coordinator direction | 1 delivered hour | TUT02, including preparation and consultation | 106.99 |
+| Substantially the same tutorial four days later | 1.5 paid hours | TA1, one delivery hour plus 30 minutes of consultation | 80.235 |
+| Separately assigned short-answer marking outside the tutorial | 0.5 paid hours | MRK02 | 29.525 |
+
+The exact gross cash total is AUD **216.75**. Use the published TUT02 amount
+for the initial tutorial. The assigned duties and repeat interval determine
+the supplied quantities. Marking during the tutorial is included in the
+tutorial payment. The example supplies the duty classification and the
+related hours explicitly. It covers gross cash wages only.
+[Flinders agreement, clause 21 and Schedule 5](https://staff.flinders.edu.au/content/dam/staff/pc/enterprise-agreement/enterprise-agreement-2023-2026/enterprise_agreement_2023-2026.pdf)
+
+```sh
+microcosting-healthworkforce-units \
+  --release examples/dapane/sa-flinders-schedule5-casual-teaching-synthetic-reference.json \
+  --request examples/dapane/sa-flinders-schedule5-casual-teaching-synthetic-events.json \
+  --output /tmp/flinders-casual-teaching.json
+```
+
 ## Output and exact arithmetic
 
 The output envelope carries `schema_version: 1`, explicit `mode`, snapshot
