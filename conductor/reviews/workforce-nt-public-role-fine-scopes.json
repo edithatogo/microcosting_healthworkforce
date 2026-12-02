@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "nt-health-ao3-receptionist",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "Department of Health advertised appointment",
+      "occupation": "Emergency Department Receptionist, Darwin or Palmerston",
+      "classification": "Administrative Officer 3",
+      "employment_type": "Permanent",
+      "work_pattern": "Full time",
+      "instrument_family": "NTPS general agreement, Schedule 11 comparator",
+      "source_ids": [
+        "nt-health-ao3-receptionist-361967",
+        "nt-general-2025-2029-schedule-11"
+      ]
+    },
+    {
+      "scope_id": "nt-health-sao2-coding",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "Department of Health advertised appointment",
+      "occupation": "Director NT Coding, Darwin",
+      "classification": "Senior Administrative Officer 2",
+      "employment_type": "Permanent",
+      "work_pattern": "Full time",
+      "instrument_family": "NTPS general agreement, Schedule 11 comparator",
+      "source_ids": [
+        "nt-health-sao2-coding-361693",
+        "nt-general-2025-2029-schedule-11"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "nt-health-ao3-receptionist",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "administrative_managerial",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nt-health-sao2-coding",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "administrative_managerial",
+        "sector": "public"
+      }
+    }
+  ]
+}

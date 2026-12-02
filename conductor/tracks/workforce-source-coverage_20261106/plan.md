@@ -625,6 +625,17 @@ The screen now has 390 of 576 broad cells with a conditional reference and
 186 with a route or exclusion. The thirteen batches contain 51 fine scopes,
 57 links to 42 broad cells, 50 source IDs and 43 held fingerprints.
 
+### NT Health administrative reference — 2 December 2026
+
+The [two NT Health vacancies](../../reviews/workforce-costing-scope-20261130.md#nt-health-administrative-appointments)
+match both AO3 and SAO2 base salary endpoints to the held Schedule 11 table.
+The scopes retain advertised employment basis and classification. The
+operative appointment, pay point and payroll period remain open. This adds
+one conditional public-sector reference, bringing the screen to 391 of 576
+with a narrow reference and 185 with a source route or exclusion. The
+fourteen reviewed batches now contain 53 fine scopes, 59 links to 43 broad
+cells, 53 source IDs and 46 held fingerprints.
+
 ## Victorian scientist reconciliation — 6 November 2026
 
 The [source reconciliation](../../reviews/victorian-scientist-source-reconciliation-20261106.md)

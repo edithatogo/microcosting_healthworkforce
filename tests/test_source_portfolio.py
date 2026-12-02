@@ -21,7 +21,7 @@ from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from tests.checks import assert_that
 from tests.test_source_registry import source
 
-_BASELINE_COUNTS = (51, 57, 42, 50, 43)
+_BASELINE_COUNTS = (53, 59, 43, 53, 46)
 
 
 def test_shared_scopes_sources_and_lineage_remain_distinct_from_coverage() -> None:
@@ -180,6 +180,10 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
         "nt-allied": (
             inventory("workforce-nt-allied-fine-scopes.json"),
             sources("workforce-nt-allied-sources.json"),
+        ),
+        "nt-public": (
+            inventory("workforce-nt-public-role-fine-scopes.json"),
+            sources("workforce-nt-public-role-sources.json"),
         ),
         "nsw-public": (
             inventory("workforce-nsw-public-fine-scopes.json"),
