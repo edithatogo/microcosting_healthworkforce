@@ -176,19 +176,21 @@ class ConditionRelease(BaseModel):
                     left.effective_from < right.effective_to
                     and right.effective_from < left.effective_to
                 )
-                if overlap and left.component == right.component:
-                    msg = "Overlapping condition component periods"
+                same_basis = left.kind == right.kind and left.kind in (
+                    "salary",
+                    "paid_hours",
+                )
+                if overlap and (left.component == right.component or same_basis):
+                    msg = (
+                        "Overlapping condition periods for "
+                        f"{left.condition_id} and {right.condition_id}"
+                    )
                     raise ValueError(msg)
                 if overlap and (
                     left.component in right.included_components
                     or right.component in left.included_components
                 ):
                     msg = "Separate condition duplicates a salary inclusion"
-                    raise ValueError(msg)
-                if overlap and set(left.included_components).intersection(
-                    right.included_components,
-                ):
-                    msg = "Overlapping salaries duplicate an included component"
                     raise ValueError(msg)
         return self
 
