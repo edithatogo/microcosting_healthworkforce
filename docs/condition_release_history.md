@@ -279,6 +279,13 @@ classification and qualifications, relevant agreement and first full pay
 period before accepting any of these entries.
 [Tasmanian nursing and allied-health qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#tasmanian-nursing-and-allied-health-wages--3-december-2026)
 
+Select Tasmanian ambulance salary candidates with
+`--wage-candidates conductor/reviews/workforce-tas-ambulance-wage-source-rates.json`.
+The file includes the two later salary columns and five former Intensive
+Care Paramedic increments. Review the classification, registration and
+payroll calendar for the appointment before accepting a rate.
+[Tasmanian ambulance qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#tasmanian-ambulance-wages--3-december-2026)
+
 Select the ACT nursing and midwifery schedules with
 `--wage-candidates conductor/reviews/workforce-act-nursing-wage-source-rates.json`.
 The file retains 61 salary rows across the three pay increases after the

@@ -1,0 +1,1674 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "records": [
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-03-pre-registration-structure-2025-12-01",
+      "classification": "Intensive Care Paramedic 03, pre-registration structure",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 1, PDF p. 21, 1 December 2025 structural-adjustment column. Clauses 7.2 and 7.3. Former increment before registration-based translation.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "104898"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-04-pre-registration-structure-2025-12-01",
+      "classification": "Intensive Care Paramedic 04, pre-registration structure",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 1, PDF p. 21, 1 December 2025 structural-adjustment column. Clauses 7.2 and 7.3. Former increment before registration-based translation.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "107374"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-05-pre-registration-structure-2025-12-01",
+      "classification": "Intensive Care Paramedic 05, pre-registration structure",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 1, PDF p. 21, 1 December 2025 structural-adjustment column. Clauses 7.2 and 7.3. Former increment before registration-based translation.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "110623"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-06-pre-registration-structure-2025-12-01",
+      "classification": "Intensive Care Paramedic 06, pre-registration structure",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 1, PDF p. 21, 1 December 2025 structural-adjustment column. Clauses 7.2 and 7.3. Former increment before registration-based translation.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "113100"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-07-pre-registration-structure-2025-12-01",
+      "classification": "Intensive Care Paramedic 07, pre-registration structure",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 1, PDF p. 21, 1 December 2025 structural-adjustment column. Clauses 7.2 and 7.3. Former increment before registration-based translation.",
+      "trigger_on": "2025-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "114046"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-student-paramedic-01-2026-12-01",
+      "classification": "Student Paramedic 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "69124"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-student-paramedic-01-2027-09-01",
+      "classification": "Student Paramedic 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "71025"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-student-paramedic-02-2026-12-01",
+      "classification": "Student Paramedic 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "73579"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-student-paramedic-02-2027-09-01",
+      "classification": "Student Paramedic 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "75602"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-student-paramedic-03-2026-12-01",
+      "classification": "Student Paramedic 03",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "79788"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-student-paramedic-03-2027-09-01",
+      "classification": "Student Paramedic 03",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "81982"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-intern-01-2026-12-01",
+      "classification": "Paramedic Intern 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "81855"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-intern-01-2027-09-01",
+      "classification": "Paramedic Intern 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "84106"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-1-p1-2026-12-01",
+      "classification": "Paramedic Level 1 (P1)",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "81855"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-1-p1-2027-09-01",
+      "classification": "Paramedic Level 1 (P1)",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "84106"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-2-p2-01-2026-12-01",
+      "classification": "Paramedic Level 2 (P2) 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "90225"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-2-p2-01-2027-09-01",
+      "classification": "Paramedic Level 2 (P2) 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "92706"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-2-p2-02-2026-12-01",
+      "classification": "Paramedic Level 2 (P2) 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "92849"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-2-p2-02-2027-09-01",
+      "classification": "Paramedic Level 2 (P2) 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "95402"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-2-p2-03-2026-12-01",
+      "classification": "Paramedic Level 2 (P2) 03",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "95481"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-2-p2-03-2027-09-01",
+      "classification": "Paramedic Level 2 (P2) 03",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "98107"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-2-p2-04-2026-12-01",
+      "classification": "Paramedic Level 2 (P2) 04",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "98108"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-2-p2-04-2027-09-01",
+      "classification": "Paramedic Level 2 (P2) 04",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "100806"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-2-p2-05-2026-12-01",
+      "classification": "Paramedic Level 2 (P2) 05",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "101554"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-2-p2-05-2027-09-01",
+      "classification": "Paramedic Level 2 (P2) 05",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "104347"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-2-p2-06-2026-12-01",
+      "classification": "Paramedic Level 2 (P2) 06",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "104182"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-2-p2-06-2027-09-01",
+      "classification": "Paramedic Level 2 (P2) 06",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "107047"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-2-p2-07-2026-12-01",
+      "classification": "Paramedic Level 2 (P2) 07",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "105186"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-level-2-p2-07-2027-09-01",
+      "classification": "Paramedic Level 2 (P2) 07",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "108079"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-mental-health-emergency-response-paramedic-mherp-01-2026-12-01",
+      "classification": "Mental Health Emergency Response Paramedic (MHERP) 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "105979"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-mental-health-emergency-response-paramedic-mherp-01-2027-09-01",
+      "classification": "Mental Health Emergency Response Paramedic (MHERP) 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "108893"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-mental-health-emergency-response-paramedic-mherp-02-2026-12-01",
+      "classification": "Mental Health Emergency Response Paramedic (MHERP) 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "109325"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-mental-health-emergency-response-paramedic-mherp-02-2027-09-01",
+      "classification": "Mental Health Emergency Response Paramedic (MHERP) 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "112331"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-mental-health-emergency-response-paramedic-mherp-03-2026-12-01",
+      "classification": "Mental Health Emergency Response Paramedic (MHERP) 03",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "111877"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-mental-health-emergency-response-paramedic-mherp-03-2027-09-01",
+      "classification": "Mental Health Emergency Response Paramedic (MHERP) 03",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 25, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "114954"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-mental-health-emergency-response-paramedic-mherp-04-2026-12-01",
+      "classification": "Mental Health Emergency Response Paramedic (MHERP) 04",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "112851"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-mental-health-emergency-response-paramedic-mherp-04-2027-09-01",
+      "classification": "Mental Health Emergency Response Paramedic (MHERP) 04",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "115954"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-primary-care-paramedic-01-2026-12-01",
+      "classification": "Primary Care Paramedic 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "108766"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-primary-care-paramedic-01-2027-09-01",
+      "classification": "Primary Care Paramedic 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "111757"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-primary-care-paramedic-02-2026-12-01",
+      "classification": "Primary Care Paramedic 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "111316"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-primary-care-paramedic-02-2027-09-01",
+      "classification": "Primary Care Paramedic 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "114377"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-primary-care-paramedic-03-2026-12-01",
+      "classification": "Primary Care Paramedic 03",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "114663"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-primary-care-paramedic-03-2027-09-01",
+      "classification": "Primary Care Paramedic 03",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "117816"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-primary-care-paramedic-04-2026-12-01",
+      "classification": "Primary Care Paramedic 04",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "117214"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-primary-care-paramedic-04-2027-09-01",
+      "classification": "Primary Care Paramedic 04",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "120437"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-primary-care-paramedic-05-2026-12-01",
+      "classification": "Primary Care Paramedic 05",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "118188"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-primary-care-paramedic-05-2027-09-01",
+      "classification": "Primary Care Paramedic 05",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "121438"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-01-2026-12-01",
+      "classification": "Intensive Care Paramedic 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "108766"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-01-2027-09-01",
+      "classification": "Intensive Care Paramedic 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "111757"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-02-2026-12-01",
+      "classification": "Intensive Care Paramedic 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "111316"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-02-2027-09-01",
+      "classification": "Intensive Care Paramedic 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "114377"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-03-2026-12-01",
+      "classification": "Intensive Care Paramedic 03",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "114663"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-03-2027-09-01",
+      "classification": "Intensive Care Paramedic 03",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "117816"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-04-2026-12-01",
+      "classification": "Intensive Care Paramedic 04",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "117214"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-04-2027-09-01",
+      "classification": "Intensive Care Paramedic 04",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "120437"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-05-2026-12-01",
+      "classification": "Intensive Care Paramedic 05",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "118188"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-intensive-care-paramedic-05-2027-09-01",
+      "classification": "Intensive Care Paramedic 05",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "121438"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-extended-care-paramedic-01-2026-12-01",
+      "classification": "Extended Care Paramedic 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "123538"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-extended-care-paramedic-01-2027-09-01",
+      "classification": "Extended Care Paramedic 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "126935"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-extended-care-paramedic-02-2026-12-01",
+      "classification": "Extended Care Paramedic 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "124747"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-extended-care-paramedic-02-2027-09-01",
+      "classification": "Extended Care Paramedic 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "128178"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-critical-care-flight-paramedic-fixed-wing-01-2026-12-01",
+      "classification": "Critical Care Flight Paramedic Fixed Wing 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "123861"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-critical-care-flight-paramedic-fixed-wing-01-2027-09-01",
+      "classification": "Critical Care Flight Paramedic Fixed Wing 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "127267"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-critical-care-flight-paramedic-fixed-wing-02-2026-12-01",
+      "classification": "Critical Care Flight Paramedic Fixed Wing 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "125074"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-critical-care-flight-paramedic-fixed-wing-02-2027-09-01",
+      "classification": "Critical Care Flight Paramedic Fixed Wing 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 26, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "128514"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-critical-care-flight-paramedic-rotary-wing-01-2026-12-01",
+      "classification": "Critical Care Flight Paramedic Rotary Wing 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "123861"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-critical-care-flight-paramedic-rotary-wing-01-2027-09-01",
+      "classification": "Critical Care Flight Paramedic Rotary Wing 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "127267"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-critical-care-flight-paramedic-rotary-wing-02-2026-12-01",
+      "classification": "Critical Care Flight Paramedic Rotary Wing 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "125074"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-critical-care-flight-paramedic-rotary-wing-02-2027-09-01",
+      "classification": "Critical Care Flight Paramedic Rotary Wing 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "128514"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-branch-station-officer-level-1-bso1-year-1-2026-12-01",
+      "classification": "Branch Station Officer Level 1 (BSO1) Year 1",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "107741"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-branch-station-officer-level-1-bso1-year-1-2027-09-01",
+      "classification": "Branch Station Officer Level 1 (BSO1) Year 1",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "110704"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-branch-station-officer-level-1-bso1-year-2-2026-12-01",
+      "classification": "Branch Station Officer Level 1 (BSO1) Year 2",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "112123"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-branch-station-officer-level-1-bso1-year-2-2027-09-01",
+      "classification": "Branch Station Officer Level 1 (BSO1) Year 2",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "115206"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-branch-station-officer-level-1-bso1-year-3-2026-12-01",
+      "classification": "Branch Station Officer Level 1 (BSO1) Year 3",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "113219"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-branch-station-officer-level-1-bso1-year-3-2027-09-01",
+      "classification": "Branch Station Officer Level 1 (BSO1) Year 3",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "116333"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-branch-station-officer-level-2-bso2-year-1-2026-12-01",
+      "classification": "Branch Station Officer Level 2 (BSO2) Year 1",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "123861"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-branch-station-officer-level-2-bso2-year-1-2027-09-01",
+      "classification": "Branch Station Officer Level 2 (BSO2) Year 1",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "127267"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-branch-station-officer-level-2-bso2-year-2-2026-12-01",
+      "classification": "Branch Station Officer Level 2 (BSO2) Year 2",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "126532"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-branch-station-officer-level-2-bso2-year-2-2027-09-01",
+      "classification": "Branch Station Officer Level 2 (BSO2) Year 2",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "130012"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-branch-station-officer-level-2-bso2-year-3-2026-12-01",
+      "classification": "Branch Station Officer Level 2 (BSO2) Year 3",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "127774"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-branch-station-officer-level-2-bso2-year-3-2027-09-01",
+      "classification": "Branch Station Officer Level 2 (BSO2) Year 3",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "131288"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-educator-level-1-year-1-2026-12-01",
+      "classification": "Paramedic Educator Level 1 Year 1",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "117379"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-educator-level-1-year-1-2027-09-01",
+      "classification": "Paramedic Educator Level 1 Year 1",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "120607"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-educator-level-1-year-2-2026-12-01",
+      "classification": "Paramedic Educator Level 1 Year 2",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "118524"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-educator-level-1-year-2-2027-09-01",
+      "classification": "Paramedic Educator Level 1 Year 2",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "121783"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-educator-level-2-year-1-2026-12-01",
+      "classification": "Paramedic Educator Level 2 Year 1",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1. Level and year follow clauses 8.15 and 8.20(vii). The table repeats the PED1 abbreviation.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "161699"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-educator-level-2-year-1-2027-09-01",
+      "classification": "Paramedic Educator Level 2 Year 1",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1. Level and year follow clauses 8.15 and 8.20(vii). The table repeats the PED1 abbreviation.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "166146"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-educator-level-2-year-2-2026-12-01",
+      "classification": "Paramedic Educator Level 2 Year 2",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1. Level and year follow clauses 8.15 and 8.20(vii). The table repeats the PED1 abbreviation.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "163291"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-paramedic-educator-level-2-year-2-2027-09-01",
+      "classification": "Paramedic Educator Level 2 Year 2",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1. Level and year follow clauses 8.15 and 8.20(vii). The table repeats the PED1 abbreviation.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "167782"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-clinical-support-officer-transition-row-for-former-increment-01-2026-12-01",
+      "classification": "Clinical Support Officer, transition row for former increment 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1. Merged classification cells. Confirm the translated increment before applying.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "127429"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-clinical-support-officer-transition-row-for-former-increment-01-2027-09-01",
+      "classification": "Clinical Support Officer, transition row for former increment 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1. Merged classification cells. Confirm the translated increment before applying.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "130933"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-clinical-support-officer-transition-row-for-former-increment-02-2026-12-01",
+      "classification": "Clinical Support Officer, transition row for former increment 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1. Merged classification cells. Confirm the translated increment before applying.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "128317"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-clinical-support-officer-transition-row-for-former-increment-02-2027-09-01",
+      "classification": "Clinical Support Officer, transition row for former increment 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1. Merged classification cells. Confirm the translated increment before applying.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "131846"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-clinical-support-officer-transition-row-for-former-increment-03-2026-12-01",
+      "classification": "Clinical Support Officer, transition row for former increment 03",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2026-12-01 final salary column. Clause 7.1. Merged classification cells. Confirm the translated increment before applying.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "129210"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-clinical-support-officer-transition-row-for-former-increment-03-2027-09-01",
+      "classification": "Clinical Support Officer, transition row for former increment 03",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 27, 2027-09-01 final salary column. Clause 7.1. Merged classification cells. Confirm the translated increment before applying.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "132763"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-clinical-support-officer-transition-row-for-former-increment-04-2026-12-01",
+      "classification": "Clinical Support Officer, transition row for former increment 04",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2026-12-01 final salary column. Clause 7.1. Merged classification cells. Confirm the translated increment before applying.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "130475"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-clinical-support-officer-transition-row-for-former-increment-04-2027-09-01",
+      "classification": "Clinical Support Officer, transition row for former increment 04",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2027-09-01 final salary column. Clause 7.1. Merged classification cells. Confirm the translated increment before applying.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "134063"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-1-eco1-year-1-2026-12-01",
+      "classification": "Emergency Communications Officer Level 1 (ECO1) Year 1",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78720"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-1-eco1-year-1-2027-09-01",
+      "classification": "Emergency Communications Officer Level 1 (ECO1) Year 1",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "80885"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-1-eco1-year-2-2026-12-01",
+      "classification": "Emergency Communications Officer Level 1 (ECO1) Year 2",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "82459"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-1-eco1-year-2-2027-09-01",
+      "classification": "Emergency Communications Officer Level 1 (ECO1) Year 2",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "84727"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-1-eco1-year-3-2026-12-01",
+      "classification": "Emergency Communications Officer Level 1 (ECO1) Year 3",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "83206"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-1-eco1-year-3-2027-09-01",
+      "classification": "Emergency Communications Officer Level 1 (ECO1) Year 3",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "85494"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-2-eco2-year-1-2026-12-01",
+      "classification": "Emergency Communications Officer Level 2 (ECO2) Year 1",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "84252"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-2-eco2-year-1-2027-09-01",
+      "classification": "Emergency Communications Officer Level 2 (ECO2) Year 1",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "86569"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-2-eco2-year-2-2026-12-01",
+      "classification": "Emergency Communications Officer Level 2 (ECO2) Year 2",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "86048"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-2-eco2-year-2-2027-09-01",
+      "classification": "Emergency Communications Officer Level 2 (ECO2) Year 2",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "88414"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-2-eco2-year-3-2026-12-01",
+      "classification": "Emergency Communications Officer Level 2 (ECO2) Year 3",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "87259"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-2-eco2-year-3-2027-09-01",
+      "classification": "Emergency Communications Officer Level 2 (ECO2) Year 3",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "89659"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-2-eco2-year-4-2026-12-01",
+      "classification": "Emergency Communications Officer Level 2 (ECO2) Year 4",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "90128"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-2-eco2-year-4-2027-09-01",
+      "classification": "Emergency Communications Officer Level 2 (ECO2) Year 4",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "92607"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-2-eco2-year-5-2026-12-01",
+      "classification": "Emergency Communications Officer Level 2 (ECO2) Year 5",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "91003"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-emergency-communications-officer-level-2-eco2-year-5-2027-09-01",
+      "classification": "Emergency Communications Officer Level 2 (ECO2) Year 5",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "93506"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-communication-team-leader-01-2026-12-01",
+      "classification": "Communication Team Leader 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "97128"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-communication-team-leader-01-2027-09-01",
+      "classification": "Communication Team Leader 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "99799"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-communication-team-leader-02-2026-12-01",
+      "classification": "Communication Team Leader 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "98072"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-communication-team-leader-02-2027-09-01",
+      "classification": "Communication Team Leader 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 28, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "100769"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-communication-centre-educator-01-2026-12-01",
+      "classification": "Communication Centre Educator 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "113981"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-communication-centre-educator-01-2027-09-01",
+      "classification": "Communication Centre Educator 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "117115"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-communication-centre-educator-02-2026-12-01",
+      "classification": "Communication Centre Educator 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "115093"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-communication-centre-educator-02-2027-09-01",
+      "classification": "Communication Centre Educator 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "118258"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-secondary-triage-paramedic-01-2026-12-01",
+      "classification": "Secondary Triage Paramedic 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "108766"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-secondary-triage-paramedic-01-2027-09-01",
+      "classification": "Secondary Triage Paramedic 01",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "111757"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-secondary-triage-paramedic-02-2026-12-01",
+      "classification": "Secondary Triage Paramedic 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "111316"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-secondary-triage-paramedic-02-2027-09-01",
+      "classification": "Secondary Triage Paramedic 02",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "114377"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-secondary-triage-paramedic-03-2026-12-01",
+      "classification": "Secondary Triage Paramedic 03",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "114663"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-secondary-triage-paramedic-03-2027-09-01",
+      "classification": "Secondary Triage Paramedic 03",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "117816"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-secondary-triage-paramedic-04-2026-12-01",
+      "classification": "Secondary Triage Paramedic 04",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "117214"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-secondary-triage-paramedic-04-2027-09-01",
+      "classification": "Secondary Triage Paramedic 04",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "120437"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-secondary-triage-paramedic-05-2026-12-01",
+      "classification": "Secondary Triage Paramedic 05",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "118188"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-secondary-triage-paramedic-05-2027-09-01",
+      "classification": "Secondary Triage Paramedic 05",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "121438"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-ambulance-manager-man1-2026-12-01",
+      "classification": "Ambulance Manager (MAN1)",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "131047"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-ambulance-manager-man1-2027-09-01",
+      "classification": "Ambulance Manager (MAN1)",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "134651"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-ambulance-manager-man2-2026-12-01",
+      "classification": "Ambulance Manager (MAN2)",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "161443"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-ambulance-manager-man2-2027-09-01",
+      "classification": "Ambulance Manager (MAN2)",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "165883"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-ambulance-manager-man3-2026-12-01",
+      "classification": "Ambulance Manager (MAN3)",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "190422"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-ambulance-manager-man3-2027-09-01",
+      "classification": "Ambulance Manager (MAN3)",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "195659"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-ambulance-manager-man4-2026-12-01",
+      "classification": "Ambulance Manager (MAN4)",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2026-12-01 final salary column. Clause 7.1.",
+      "trigger_on": "2026-12-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "199811"
+      }
+    },
+    {
+      "candidate_id": "tas-ambulance-ambulance-manager-man4-2027-09-01",
+      "classification": "Ambulance Manager (MAN4)",
+      "source_id": "tas-ambulance-agreement-2025",
+      "source_sha256": "b9b9b9d8658e72552864fa613c3da2cceca41c5bfaddce531ddf43610cf5bad8",
+      "citation": "Schedule 1, Table 2, PDF p. 29, 2027-09-01 final salary column. Clause 7.1.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "205306"
+      }
+    }
+  ]
+}
