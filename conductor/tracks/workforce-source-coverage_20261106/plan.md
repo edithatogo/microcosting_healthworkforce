@@ -892,6 +892,26 @@ all 576 broad default exclusions; apart from the register fingerprint, the
 only changes are the five related-reference records. The archive contains
 the source metadata and test, but no captured pages, PDFs or workbooks.
 
+### 2022 national-award wage determinations — 4 December 2026
+
+Three Fair Work Commission determinations dated 28 June 2022 amend the
+national Health Professionals and Support Services, Medical Practitioners
+and Nurses awards. Direct issuer retrieval returned HTTP 403. Retained
+Internet Archive copies captured on 16 November 2022 match their catalogue
+payload digests. Each determination states the 1 July 2022 operation and
+the first full pay-period trigger for an individual employee.
+[PR740705](https://web.archive.org/web/20221116035124id_/https://www.fwc.gov.au/documents/awardsandorders/html/pr740705.htm)
+· [PR740712](https://web.archive.org/web/20221116035423id_/https://www.fwc.gov.au/documents/awardsandorders/html/pr740712.htm)
+· [PR740715](https://web.archive.org/web/20221116035544id_/https://www.fwc.gov.au/documents/awardsandorders/html/pr740715.htm)
+
+Twenty-five ordinary minimum wage tables match the retained award-viewer
+consolidations above row for row, including classification headings and
+the printed amounts. These are related issuer materials, not independent
+proof of an appointment, a complete variation chain or the original
+study files. The source pages and derived rows remain private pending
+reuse-rights review. The [costing handoff](../workforce-conditions-costing-v2_20261106/plan.md#historical-national-award-wage-candidates--4-december-2026)
+records the candidate extraction and its limits.
+
 - [~] Task: Recover the original instrument editions and supporting schedules.
   - [~] Resolve VIC HPA/MSEBA, grade/reference conflicts and employer-specific
     MCRI bioinformatics applicability; preserve historical/current editions.
