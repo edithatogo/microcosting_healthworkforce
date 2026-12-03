@@ -248,6 +248,48 @@ agreement and Award interaction. General use also requires evidence for
 part-quarter rounding, repeats that extend beyond the cutoff, public holidays,
 and the separate Medicare election. [Immediate recall election and interaction](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=27)
 
+### SA Consultant private-vehicle recall travel
+
+`price_sa_recall_vehicle` and CLI mode `sa_recall_vehicle` price reviewed
+private-vehicle recall journeys with the existing dated unit-quote ledger.
+Supply a source record for the held 2022 SA medical agreement, the reviewed
+Consultant and employer scope, and independently accepted kilometre quotes
+from the applicable HR Manual edition. A claim records its date, selected
+quote, reviewed recall eligibility, actual private-vehicle use, evidence date
+and whether the quantity is observed or an analyst assumption. The caller
+reviews the shortest practical route and any election; the calculator does not
+establish employment or travel eligibility.
+
+For each case, `deemed` is either `null`, meaning the review found no relevant
+deemed election, or a reviewed round-trip distance and five explicit facts:
+employer notification, mutual agreement, the worker's election, vehicle-use
+declaration and whether the worker had left the health unit when recalled.
+When all five are true, the mutually deemed distance is selected. Otherwise
+the actual shortest practical distance is required. Unknown is not zero: use
+`null` for the actual distance only when the deemed conditions are satisfied.
+The result retains the source record, every input decision, the selected basis
+and the exact unrounded ledger. An observed journey cannot be known before its
+date; evidence must also be known by the release cutoff.
+
+The [fictional release](../examples/unit_quotes/sa_recall_vehicle_release.json)
+and [request](../examples/unit_quotes/sa_recall_vehicle_request.json) use a
+fictional employer and a [fictional rate file](../examples/unit_quotes/sa_recall_vehicle_fictional_rate.txt).
+The two dated claims price 12 actual kilometres at AUD 0.90 and 8.5 deemed
+kilometres at AUD 1.10, for exactly AUD `403/20`. These are not HR Manual rates.
+
+```sh
+.venv/bin/microcosting-healthworkforce-units \
+  --release examples/unit_quotes/sa_recall_vehicle_release.json \
+  --request examples/unit_quotes/sa_recall_vehicle_request.json \
+  --output /private/path/to/sa-recall-vehicle-result.json
+```
+
+Clause 39 also addresses taxis, government vehicles and necessary parking.
+Those costs, travel time, recall additions and full payroll are separate from
+this private-vehicle mileage ledger. The caller must reconcile separate claims
+and retain evidence of the applicable rate and actual appointment.
+[Signed agreement, clause 39.1](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=27)
+
 ## ACT nursing workplace and remote recall
 
 The ACT nursing agreement provides a three-hour minimum for an eligible

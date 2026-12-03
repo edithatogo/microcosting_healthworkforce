@@ -44,6 +44,11 @@ from microcosting_healthworkforce.nt_specialist_callback import (
     price_nt_medical_overtime,
     price_nt_specialist_callback,
 )
+from microcosting_healthworkforce.sa_recall_vehicle import (
+    SaRecallVehicleRequest,
+    SaRecallVehicleResult,
+    price_sa_recall_vehicle,
+)
 from microcosting_healthworkforce.sa_remote_contact import (
     SaRemoteContactRequest,
     SaRemoteContactResult,
@@ -103,6 +108,7 @@ type QuoteRequest = Annotated[
     | QuoteHighestRequest
     | QuoteEb12ExperienceRequest
     | SaRemoteContactRequest
+    | SaRecallVehicleRequest
     | NTRuralRetentionRequest
     | NTCallbackRequest
     | NTImmediateRosterRequest
@@ -145,6 +151,15 @@ class SaRemoteContactRun(_QuoteRun):
     mode: Literal["sa_remote_contact"]
     as_of: None
     result: SaRemoteContactResult
+
+
+@dataclass(frozen=True)
+class SaRecallVehicleRun(_QuoteRun):
+    """Keep the request identity and the recall-vehicle distance decisions."""
+
+    mode: Literal["sa_recall_vehicle"]
+    as_of: None
+    result: SaRecallVehicleResult
 
 
 @dataclass(frozen=True)
@@ -304,6 +319,14 @@ def main(argv: list[str] | None = None) -> int:
                 None,
                 request_sha256,
                 price_nt_rural_retention(release, request),
+            )
+        elif isinstance(request, SaRecallVehicleRequest):
+            run = SaRecallVehicleRun(
+                1,
+                request.mode,
+                None,
+                request_sha256,
+                price_sa_recall_vehicle(release, request),
             )
         elif isinstance(request, SaRemoteContactRequest):
             run = SaRemoteContactRun(

@@ -295,6 +295,13 @@ observations, the worked and payable quantities, and the rule ID.
 Full payroll still requires an accepted hourly rate and evidence of its
 interaction with the other earnings.
 
+## SA Consultant recall vehicle travel
+
+Use `mode: "sa_recall_vehicle"` to select reviewed actual or deemed
+private-vehicle recall distances and price them with dated kilometre quotes.
+The [vehicle travel example](recall_windows.md#sa-consultant-private-vehicle-recall-travel)
+documents the required source, evidence and fictional runnable inputs.
+
 ## NT medical salary-based overtime
 
 Use `mode: "nt_medical_overtime"` for an assessed series of authorised

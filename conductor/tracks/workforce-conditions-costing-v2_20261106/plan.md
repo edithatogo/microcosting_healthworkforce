@@ -1321,6 +1321,24 @@ recall still require a reviewed case.
 
 ## Phase 5: Effective-dated activity/roster dynamic costing
 
+### SA Consultant recall vehicle travel — 4 December 2026
+
+The private-vehicle recall path selects the mutually deemed return distance
+only when the reviewed notice, agreement, election, vehicle declaration and
+off-site conditions are all met. Otherwise it requires the actual shortest
+practical distance. It binds the held agreement to each dated case and reuses
+the unit-quote ledger for separately selected, source-qualified kilometre
+rates. The [fictional CLI example](../../../docs/recall_windows.md#sa-consultant-private-vehicle-recall-travel)
+exercises actual and deemed journeys across a rate change. It does not use
+real HR Manual rates or establish a worker's entitlement. Taxis, government
+vehicles, necessary parking and full payroll remain separate work.
+
+Forty focused private-vehicle, remote-contact and unit-quote CLI cases passed
+on Python 3.15.2. An isolated installed wheel ran the fictional request outside
+the checkout and returned the two selected distance bases and exact total
+`403/20` AUD. The fictional rate fixture's hash and the separately held
+agreement hash were checked; neither makes the fictional appointment real.
+
 ### SA Consultant regular remote-call and recall
 
 The periodic allowance ledger accepts an exact fractional period divisor.

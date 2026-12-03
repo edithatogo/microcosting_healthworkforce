@@ -1,0 +1,78 @@
+{
+  "release_id": "fictional-sa-recall-vehicle-example",
+  "currency": "AUD",
+  "as_known_on": "2026-12-04",
+  "jurisdiction": "SA",
+  "employer": "Fictional employer",
+  "classification": "Fictional Consultant",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "sa-2022-agreement-example",
+        "title": "SA Health Salaried Medical Officers Enterprise Agreement 2022",
+        "uri": "https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf",
+        "edition": "Clause 39.1.1, PDF page 27",
+        "jurisdiction": "SA",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "13912dc0b0198c72e8a91420ca058abac4dd547a608b220b0417ecea65b8c530",
+        "retrieved_at": "2026-12-04T00:13:46+10:00",
+        "approved_on": "2022-02-02",
+        "effective_from": "2022-02-02",
+        "verified_through": "2023-01-01",
+        "employers": ["Fictional employer"],
+        "classifications": ["Fictional Consultant"],
+        "reason": "Fictional scope assumes a covered appointment and recall journeys; the verification horizon is a fixture boundary, not an agreement expiry."
+      },
+      {
+        "source_id": "fictional-vehicle-rates",
+        "title": "Fictional vehicle-rate evidence for a software example",
+        "uri": "https://example.org/fictional-vehicle-rates",
+        "edition": "examples/unit_quotes/sa_recall_vehicle_fictional_rate.txt",
+        "jurisdiction": "SA",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "3f737408cdd0a68de09dad235d5a4c4e0691d5cc18f54ad832f46162e06f7dd1",
+        "retrieved_at": "2026-12-04T00:30:20+10:00",
+        "effective_from": "2022-02-02",
+        "verified_through": "2023-01-01",
+        "employers": ["Fictional employer"],
+        "classifications": ["Fictional Consultant"],
+        "reason": "Fictional local rate evidence; not a real HR Manual, payment rate or employment determination."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "fictional-rate-before-july",
+      "component": "private-vehicle-travel",
+      "unit": "km",
+      "amount": "0.90",
+      "starts_on": "2022-02-02",
+      "ends_on": "2022-07-01",
+      "known_from": "2026-12-04",
+      "source_id": "fictional-vehicle-rates",
+      "source_sha256": "3f737408cdd0a68de09dad235d5a4c4e0691d5cc18f54ad832f46162e06f7dd1",
+      "citation": "Fictional rate fixture, first row",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "fictional-rate-from-july",
+      "component": "private-vehicle-travel",
+      "unit": "km",
+      "amount": "1.10",
+      "starts_on": "2022-07-01",
+      "ends_on": "2023-01-01",
+      "known_from": "2026-12-04",
+      "source_id": "fictional-vehicle-rates",
+      "source_sha256": "3f737408cdd0a68de09dad235d5a4c4e0691d5cc18f54ad832f46162e06f7dd1",
+      "citation": "Fictional rate fixture, second row",
+      "status": "accepted"
+    }
+  ]
+}
