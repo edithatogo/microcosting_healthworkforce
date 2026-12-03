@@ -38,6 +38,51 @@ _SOURCE_RECORD_COUNT = 212
 _BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 535, 480, _SOURCE_RECORD_COUNT, 201)
 
 
+def test_held_public_wages_preserve_trigger_and_column_dates() -> None:
+    """Keep each reviewed schedule's distinct dates, pay points and units."""
+    root = Path(__file__).resolve().parents[1]
+    sources = load_coverage_handoff(root).portfolio.sources
+    path = root / "conductor/reviews/workforce-held-public-wage-source-rates.json"
+    wages = PublishedWageCandidates.model_validate_json(path.read_bytes())
+    wages.check_sources(sources)
+    assert_that(
+        Counter(row.source_id for row in wages.records)
+        == {
+            "tas-ambulance-agreement-2025": 46,
+            "nt-general-2025-2029-schedule-11": 132,
+            "nt-ahp-2025-2029-approved-agreement": 124,
+            "nt-nurses-midwives-agreement-2022-2026": 168,
+        },
+    )
+    rows = {row.candidate_id: row for row in wages.records}
+    suffix = date(2026, 8, 10)
+    ao3 = rows["nt-schedule-11-ao3-salary-row-1-2026-08-10"]
+    assert_that(ao3.trigger_on == suffix and ao3.date_basis == "first_full_pay_period")
+    assert_that(ao3.amounts_aud == {"year": "70839"} and "2026-08-13" in ao3.citation)
+    first = rows["nt-schedule-11-ao3-salary-row-1-2025-11-17"]
+    assert_that(
+        first.date_basis == "calendar" and first.amounts_aud == {"year": "68776"},
+    )
+    future = rows["nt-schedule-11-sao2-salary-row-3-2028-08-10"]
+    assert_that(future.amounts_aud == {"year": "183696"} and "CPI" in future.citation)
+    ahp = rows["nt-aboriginal-health-ahp-class-8-salary-row-4-2028-08-10"]
+    assert_that(ahp.amounts_aud == {"year": "185422"})
+    nurse = rows["nt-nursing-nurse-2-point-2-1-2025-08-09"]
+    assert_that(nurse.amounts_aud == {"year": "80665"})
+    assert_that(nurse.date_basis == "first_full_pay_period")
+    assert_that("2025-08-19" in nurse.citation and "2025-08-14" in nurse.citation)
+    student = rows["nt-nursing-ruson-or-rusom-third-year-casual-2024-08-15"]
+    assert_that(
+        student.date_basis == "calendar" and student.amounts_aud == {"hour": "37.86"},
+    )
+    fixed = rows["nt-nursing-ruson-or-rusom-third-year-fixed-period-2024-08-15"]
+    assert_that(fixed.amounts_aud == {"year": "61512"})
+    cso = rows[
+        "tas-ambulance-clinical-support-officer-03-pre-registration-structure-2025-12-01"
+    ]
+    assert_that(cso.amounts_aud == {"year": "124747"} and "7.2 and 7.3" in cso.citation)
+
+
 def test_historical_wages_bind_held_primary_editions() -> None:
     """The packaged reference set preserves source identity, dates and printed units."""
     root = Path(__file__).resolve().parents[1]

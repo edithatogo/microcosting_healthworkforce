@@ -303,7 +303,9 @@
       "sha256": "17b61be4eb2ff28f6484c22a40fbbc74d843de9e817754fbf22da5faa3a726e3",
       "retrieved_at": "2026-11-06T13:43:19Z",
       "reason": "Confirm the Department of Health appointment, pay date and non-casual status, approvals and eligibility for any exemplary-practice allowance.",
-      "effective_from": "2026-03-31"
+      "approved_on": "2026-03-24",
+      "effective_from": "2026-03-31",
+      "nominal_expiry": "2029-08-10"
     },
     {
       "source_id": "nt-health-diagnostic-radiographer-professional2-901885",
@@ -332,7 +334,9 @@
       "sha256": "e6d3b786f641f33dbb043efc8bae07bd07b1a3c0bab8eef0fb1fea5cf335d20d",
       "retrieved_at": "2026-11-06T13:43:18Z",
       "reason": "The table and undertaking show the same selected Nurse 2 amounts with different column dates. Resolve their precedence, the actual payroll calendar and any successor instrument before admitting a rate.",
-      "effective_from": "2023-08-09"
+      "approved_on": "2023-08-02",
+      "effective_from": "2023-08-09",
+      "nominal_expiry": "2026-08-09"
     },
     {
       "source_id": "qld-health-eb11-administrative-2022",

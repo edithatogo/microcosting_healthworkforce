@@ -5,7 +5,7 @@
       "source_id": "nt-general-2025-2029-schedule-11",
       "title": "Northern Territory Public Sector 2025–2029 Enterprise Agreement",
       "uri": "https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf",
-      "edition": "Schedule 11 Part A, printed page 230 (PDF page 236), column dated 13 August 2026",
+      "edition": "[2026] FWCA 177. Clause 35 and Schedule 11 Part A, printed page 230 (PDF page 236).",
       "jurisdiction": "NT",
       "kind": "enterprise agreement",
       "holding": "held",
@@ -13,6 +13,7 @@
       "applicability": "unresolved",
       "sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
       "retrieved_at": "2026-11-06T13:43:19Z",
+      "approved_on": "2026-01-30",
       "effective_from": "2026-02-06",
       "nominal_expiry": "2029-08-10",
       "reason": "The AO3 and SAO2 annual salary rows reconcile to their advertised endpoints. A dated appointment, applicable instrument, pay point and payroll period still require confirmation."
