@@ -2529,3 +2529,19 @@ follow-up for current appointments. Future amounts require their dated
 determination. The public index returned HTTP 403 over the CLI and the
 retained issuer PDF matched its recorded fingerprint.
 [Re-issued Determination 1, PDF pp. 1–2](https://ocpe.nt.gov.au/__data/assets/pdf_file/0010/1605979/determination1-2026-re-issued-annual-review-allowances.PDF#page=1)
+
+### NT specialist fixed hourly callbacks — 3 December 2026
+
+The [specialist callback candidate](../../reviews/workforce-nt-medical-callback-source-rates.json)
+binds nine classifications and **45 printed amounts** to the held AE534347
+agreement. It retains the nine January 2025 comparisons, the stated
+12 March 2026 rate date and the three later first-full-pay-period triggers.
+The source record preserves the separate October approval and commencement.
+
+Clause 48.16 and the table title specify hourly rates for a Specialist
+recalled to the workplace on First Roster. The table columns display annual
+abbreviations. The candidate uses the operative hourly unit and retains
+the printed amounts, including the SMO2.1 hourly rate of AUD 147 in the
+12 March 2026 column. The standby allowance has its own determination and
+appointment scope.
+[NT medical agreement, PDF pp. 62–63](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=62)

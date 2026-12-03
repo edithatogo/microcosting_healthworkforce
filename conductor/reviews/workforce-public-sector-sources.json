@@ -762,6 +762,37 @@
       "edition": "Signed 9 April 2026, annual allowances on PDF pp. 1–2",
       "effective_from": "2026-04-09",
       "reason": "The reissue specifies a paid-to-entitled difference for eligible work from 1 January through 8 April 2026. The schedule retains the By-law 25 meal rate and the medical hourly on-call rate cited to the 2022–2025 agreement. Check scope and any authorised agency rate."
+    },
+    {
+      "source_id": "nt-medical-2026-specialist-callback",
+      "title": "Medical Officers Northern Territory Public Sector 2026–2029 Enterprise Agreement",
+      "uri": "https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf",
+      "edition": "AE534347, [2026] FWCA 2826, specialist callback and minimums, PDF pp. 62–63",
+      "jurisdiction": "NT",
+      "kind": "approved agreement and undertaking",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "retrieved_at": "2026-11-06T13:44:14.601021Z",
+      "approved_on": "2026-10-13",
+      "effective_from": "2026-10-20",
+      "nominal_expiry": "2029-12-31",
+      "employers": [
+        "NT Department of Health"
+      ],
+      "reason": "Clause 48.16 specifies fixed hourly rates. Review First Roster workplace attendance, duty dates and the adopted continuous-attendance comparison.",
+      "classifications": [
+        "SMO1.1",
+        "SMO1.2",
+        "SMO1.3",
+        "SMO1.4",
+        "SMO1.5",
+        "SMO1.6",
+        "SMO2.1",
+        "SMO2.2",
+        "SMO2.3"
+      ]
     }
   ]
 }
