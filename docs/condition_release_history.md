@@ -293,6 +293,14 @@ and unit for each amount. Review eligibility and dated applicability before
 accepting an annual salary or undergraduate hourly rate.
 [Held public wage qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#held-public-wage-schedules--3-december-2026)
 
+Select the NT medical salary spine with
+`--wage-candidates conductor/reviews/workforce-nt-medical-wage-source-rates.json`.
+The 147 candidates retain 124 current-agreement amounts and 23 earlier
+comparisons. The 38-hour full-time reference links to the current agreement's
+31 groupings. Review the actual classification, agreement commencement and
+pay-period boundaries before pricing the annual salary.
+[NT medical source qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#northern-territory-medical-salary-spine--3-december-2026)
+
 Select the cited Queensland HPDO award minimums with
 `--wage-candidates conductor/reviews/workforce-qld-hpdo-award-source-rates.json`.
 The amounts use the payable fortnightly unit and retain the certified reprint

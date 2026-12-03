@@ -34,7 +34,7 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 306
-_SOURCE_RECORD_COUNT = 215
+_SOURCE_RECORD_COUNT = 216
 _BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 535, 480, _SOURCE_RECORD_COUNT, 211)
 
 
@@ -653,3 +653,43 @@ def test_source_follow_up_retains_access_failure_and_conflict() -> None:
     )
     assert_that(by_id["excluded"]["reason"] == "Different employer")
     assert_that(by_id["excluded"]["next_action"] is None)
+
+
+def test_nt_medical_salary_spine_preserves_all_dated_columns() -> None:
+    """Separate the normal commencement and first-full-pay-period dates."""
+    root = Path(__file__).resolve().parents[1]
+    sources = load_coverage_handoff(root).portfolio.sources
+    path = root / "conductor/reviews/workforce-nt-medical-wage-source-rates.json"
+    batch = PublishedWageCandidates.model_validate_json(path.read_bytes())
+    batch.check_sources(sources)
+    assert_that(
+        Counter((row.trigger_on, row.date_basis) for row in batch.records)
+        == {
+            (date(2025, 1, 1), "first_full_pay_period"): 23,
+            (date(2026, 3, 12), "calendar"): 31,
+            (date(2027, 1, 1), "first_full_pay_period"): 31,
+            (date(2028, 1, 1), "first_full_pay_period"): 31,
+            (date(2029, 1, 1), "first_full_pay_period"): 31,
+        },
+    )
+    rows = {row.candidate_id: row for row in batch.records}
+    assert_that(rows["nt-medical-mo1-2027-01-01"].amounts_aud == {"year": "95084"})
+    assert_that(rows["nt-medical-smo1-2026-03-12"].amounts_aud == {"year": "219141"})
+    assert_that(rows["nt-medical-smo7-2025-01-01"].amounts_aud == {"year": "270033"})
+    assert_that(rows["nt-medical-vt2-2026-03-12"].amounts_aud == {"year": "141316"})
+    assert_that("nt-medical-vt2-2025-01-01" not in rows)
+    end = rows["nt-medical-smo9-2029-01-01"]
+    assert_that(end.amounts_aud == {"year": "334240"})
+    assert_that("RL4.6 (previous RL5)" in end.classification)
+    ordinary = batch.ordinary_hours[0]
+    full_time_minutes = 38 * 60
+    first_current_salary = date(2026, 3, 12)
+    assert_that(ordinary.minutes_per_week == full_time_minutes)
+    assert_that(
+        set(ordinary.wage_candidate_ids)
+        == {
+            row.candidate_id
+            for row in batch.records
+            if row.trigger_on >= first_current_salary
+        },
+    )

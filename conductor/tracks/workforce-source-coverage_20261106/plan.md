@@ -2456,3 +2456,28 @@ point 5 numerically. That comparison retains both labels and leaves the
 individual classification and experience progression to the case review.
 [Queensland Health operational rates](https://www.health.qld.gov.au/hrpolicies/wage-rates/operational)
 · [EB12 clauses 2.2 and 13.1](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb157.pdf)
+
+
+### Northern Territory medical salary spine — 3 December 2026
+
+The [Schedule 1.1 batch](../../reviews/workforce-nt-medical-wage-source-rates.json)
+contains all 124 annual salary entries across 31 groupings and four columns.
+The groupings cover MO1–MO13, VT1–VT8, Fellow and SMO1–SMO9. The batch retains
+the listed aliases, including the separately reviewed rural transitions.
+It carries 23 further rates from the dated January 2025 comparison column.
+The eight vocational-trainee transition figures remain in the source
+comparison. Review the previous classification and the clause 21 transition
+before selecting a historical rate.
+[Approved agreement, Schedule 1.1, PDF pp. 137–138](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=137)
+
+Approval was on 13 October 2026 and operation began on 20 October. Clause 21
+states a 12 March 2026 salary-effective date and three later first-full-pay-
+period triggers on or after 1 January 2027, 2028 and 2029. Its commencement
+and back-payment provisions require employment scope and a pay calendar.
+Clause 47.1(a) gives the 38-hour ordinary full-time reference linked to the
+124 current-agreement amounts. The earlier retrieval vacancy scope and the
+full Schedule 1.1 comparison each retain their own register record. Both
+records identify the same held agreement bytes. The current issuer URL
+returned HTTP 403 during retrieval, so the extraction used the existing
+SHA-256-verified approval copy.
+[Salary and transition clauses, PDF pp. 30–32](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=30)

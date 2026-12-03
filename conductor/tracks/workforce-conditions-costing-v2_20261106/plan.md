@@ -3068,3 +3068,33 @@ an unavailable applicable quote, incomplete history, evidence dates and
 source admission. The installed wheel matched all 102 source module
 files. The two original snapshot and events fixtures produced
 byte-identical installed outputs.
+
+### Northern Territory medical salary transitions — 3 December 2026
+
+The installed successor exporter preserved all 147
+[NT medical salary records](../workforce-source-coverage_20261106/plan.md#northern-territory-medical-salary-spine--3-december-2026)
+and their linked ordinary-hours reference. All 124 successive salary
+figures also matched the clause 21.1 increments rounded to whole dollars
+from the respective preceding printed figures. The export uses the actual
+Schedule 1.1 amounts, including the transition-dependent groupings.
+The data fingerprint is
+`9bc87b37fb5d730c0c37c857fb47173bd3d3660aa69cf91fb246763cd02732ff`.
+
+The installed first-full-pay-period selector used an explicitly declared
+fictional fortnightly calendar. The existing unit-quote CLI priced each
+comparable normal MO1 fortnight at `12/313` of the annual amount. The
+March 2026 salary was valued after agreement commencement. The three later
+salary changes took effect at the resolved period starts.
+
+| Valuation date | Annual salary AUD | Exact fortnight AUD |
+| --- | ---: | ---: |
+| 31 December 2026 | 92,584 | `1111008/313` |
+| 14 January 2027 | 95,084 | `1141008/313` |
+| 13 January 2028 | 97,937 | `1175244/313` |
+| 11 January 2029 | 100,875 | `1210500/313` |
+
+The 102 installed Python files matched the source archive byte for byte.
+Fifteen focused source and successor checks passed on Python 3.15.2, along
+with Ruff and basedpyright. Actual payroll requires the approved
+appointment, work pattern, dates and treatment of later changes.
+[NT medical agreement, fortnight formula, PDF p. 32](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=32)
