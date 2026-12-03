@@ -286,6 +286,13 @@ Care Paramedic increments. Review the classification, registration and
 payroll calendar for the appointment before accepting a rate.
 [Tasmanian ambulance qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#tasmanian-ambulance-wages--3-december-2026)
 
+Select the combined NT and Tasmanian schedule batch with
+`--wage-candidates conductor/reviews/workforce-held-public-wage-source-rates.json`.
+The file retains the cited salary column, pay-period trigger, classification
+and unit for each amount. Review eligibility and dated applicability before
+accepting an annual salary or undergraduate hourly rate.
+[Held public wage qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#held-public-wage-schedules--3-december-2026)
+
 Select the ACT nursing and midwifery schedules with
 `--wage-candidates conductor/reviews/workforce-act-nursing-wage-source-rates.json`.
 The file retains 61 salary rows across the three pay increases after the

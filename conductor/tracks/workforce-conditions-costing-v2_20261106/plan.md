@@ -2952,3 +2952,17 @@ AUD `543830/261`. This is regular base salary exposure before rounding.
 Confirm actual appointment, roster, payroll calendar and any additional
 pay components for use beyond this example.
 [Award, normal fortnightly salary](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/929248/T15375-No-4-of-2026-Consolidated-Ambulance-Tasmania-Award-S004.pdf#page=15)
+
+### NT administrative fortnightly salary — 3 December 2026
+
+The [held public wage export](../workforce-source-coverage_20261106/plan.md#held-public-wage-schedules--3-december-2026)
+supplies AUD 70,839 annual salary for the first AO3 row. For a fictional
+full-time appointment the installed period selector applied the clause
+35.3(b) trigger of 10 August 2026 to a declared 30 July, 13 August and
+27 August payroll calendar. It chose 13 August, the date of that salary
+column. Clause 35.5 gives a regular fortnight's salary as `12/313` of
+the annual amount. One snapshot and two dated `6/313` quantities both
+returned the exact base salary total of AUD `850068/313` in the installed
+unit quote CLI. The calculation uses a declared appointment and payroll
+calendar and values base salary before rounding.
+[NT general agreement, Schedule 11 Part A](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=236)

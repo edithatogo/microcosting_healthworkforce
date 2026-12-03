@@ -2313,7 +2313,9 @@ through 30 June 2028, cancelled the 2022 agreement and referred the
 2025 agreement for registration. The award order and variation reasons
 describe some August commencement dates differently. Resolve the
 registration and applicable payroll boundaries for any transition case.
-Other Table 1 rows and registration-triggered salary columns remain to qualify.
+The [held wage batch](#held-public-wage-schedules--3-december-2026)
+adds the other December 2025 salary rows. The registration-triggered
+salary column still needs a verified registration and payroll boundary.
 [Filing reasons](https://www.tic.tas.gov.au/__data/assets/pdf_file/0006/929094/2026-TASIC-47-T15376-of-2026-Filing-of-the-Ambulance-Tasmania-Industrial-Agreement-2025.pdf#page=2)
 · [Award variation reasons](https://www.tic.tas.gov.au/__data/assets/pdf_file/0003/929091/2025-TASIC-46-T15375-of-2026-Variation-of-Ambulance-Tasmania-Award.pdf#page=2)
 
@@ -2323,3 +2325,38 @@ All 102 installed module files matched the distribution. Fourteen focused
 tests passed on Python 3.15.2. Wage input SHA-256
 `0ef6e7155bef98172a5e8f11065fc38c8d00cadc27a18494e4bdc67de6b2c509`.
 [Installed fortnight replay](../workforce-conditions-costing-v2_20261106/plan.md#tasmanian-ambulance-fortnightly-salary--3-december-2026)
+
+## Held public wage schedules — 3 December 2026
+
+One [wage candidate file](../../reviews/workforce-held-public-wage-source-rates.json)
+binds 470 amounts from four held public agreements to their sources and quoted
+units. Each printed salary row retains its classification and trigger.
+
+| Source | Coverage | Amounts |
+| --- | --- | ---: |
+| [NT public sector, Schedule 11 Part A](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=236) | 33 Administrative and Executive Officer rows across four salary columns | 132 |
+| [NT Aboriginal Health Practitioner, Schedule C](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1604663/northern-territory-public-sector-aboriginal-health-practitioner-2025-2029-enterprise-agreement.PDF#page=122) | 31 rows across Classes 1–8 and four salary columns | 124 |
+| [NT nurses and midwives, Schedule 3](https://ocpe.nt.gov.au/media/documents/nt-public-sector-employment-information-about-ntps-employment/information-about-ntps-employment/ntps-nurses-and-midwives-2022-2026-enterprise-agreement.PDF#page=114) | 38 annual salary rows and four corrected student rows across four dates | 168 |
+| [Tasmanian ambulance, Schedule 1 Table 1](https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/929305/Ambulance-Tasmania-Industrial-Agreement-2025-Redacted.pdf#page=20) | 46 remaining salary rows for the December 2025 trigger, plus five already held in the earlier file | 46 |
+
+The NT general agreement uses a fixed 17 November 2025 date and an August 10
+first-full-pay-period trigger in each subsequent year. The Aboriginal Health
+Practitioner agreement uses the August 10 trigger for all four increases. The
+citations retain the different dates printed above the salary columns. The
+2028 general rates remain subject to the CPI provision in clause 35.3(d).
+
+The nursing annual base figures retain the clause 19.1 triggers, original
+table dates and corrected dates from the salary-date undertaking. The
+separate student undertaking supplies annual fixed-period figures and
+casual hourly figures on its printed dates. The 2025 third-year student
+casual rate is AUD 38.99 per hour. Appointment, progression, retrospective
+eligibility and actual payroll boundaries still need scoped evidence.
+[Salary-date undertaking](https://ocpe.nt.gov.au/media/documents/nt-public-sector-employment-information-about-ntps-employment/information-about-ntps-employment/ntps-nurses-and-midwives-2022-2026-enterprise-agreement.PDF#page=120)
+· [Student-rate undertaking](https://ocpe.nt.gov.au/media/documents/nt-public-sector-employment-information-about-ntps-employment/information-about-ntps-employment/ntps-nurses-and-midwives-2022-2026-enterprise-agreement.PDF#page=122)
+
+All four PDF fingerprints matched their registry records. The installed
+exporter read all 470 rows from the source distribution outside the checkout.
+The 102 installed module files matched the distribution. Eleven focused tests
+passed on Python 3.15.2. Wage input SHA-256
+`0552931ea232cdb532ffc5bd9998758bf86f4e64373f06dee86fab70b98e0a63`.
+[NT fortnight replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-administrative-fortnightly-salary--3-december-2026)
