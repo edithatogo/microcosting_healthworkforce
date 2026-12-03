@@ -318,6 +318,34 @@ identity spelling is retained. The raw catalogue remains available for
 examining such cells. This is a mapping of the hash-pinned historical worksheet,
 not an accepted price or condition.
 
+## Compare preprint component amounts
+
+The retained [version 3 preprint supplement, Table 2](https://www.medrxiv.org/content/10.1101/2024.04.09.24305541v3.supplementary-material)
+was compared with the original `Components $ and %` worksheet by jurisdiction,
+personnel and component. All 300 amount cells in the 25 state-personnel rows
+matched at the table's whole-dollar display precision, rounding the workbook
+values with decimal half-up. The 75 salary-bound cells are included in that
+count. All 60 cells in the five `ALL` rows matched exactly as text; their
+formatted ranges were not treated as numeric observations.
+
+The workbook SHA-256 is
+`c72a5f9d8a232ee559516978537a7efdd1aea6df55738e9d851840fff837ddca`;
+the preprint DOCX SHA-256 is
+`b692f5fe68e2e4ceb5e06b1c01b7b4668351965be0abc7907e7cd5364fe0e59e`.
+The private comparison report retains each workbook cell and preprint table
+locator and has SHA-256
+`2f08cd2a5189bc1df9b7a966eb440a9e86c46d815982b157ff2e4ed84d3868af`.
+The comparison used the installed workbook mapping and docx CLI 0.29.0; a
+separate read of the DOCX OpenXML and workbook cells checked all 360 source
+values against the report. The DOCX revision listing was empty.
+
+This is an output comparison at the stated precision, not exact equality of
+the underlying amounts or independent validation of wage schedules. The
+workbook and preprint may share a source. The preprint is a distinct edition
+from the final journal supplement, whose referenced source remains unheld;
+neither the original Victorian position descriptions nor the dated MCRI
+salary schedule was recovered by this comparison.
+
 ## Compare archived component shares
 
 An optional audit joins the archived annual amount and share rows to an
