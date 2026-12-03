@@ -66,7 +66,7 @@ def release() -> UnitQuoteRelease:
                             if row.payment_basis == "lump_sum"
                             else row.unit
                         ),
-                        "amount": row.amounts_aud[1],
+                        "amount": amount,
                         "starts_on": "2026-10-20",
                         "ends_on": "2027-01-14",
                         "known_from": "2026-11-06",
@@ -75,8 +75,15 @@ def release() -> UnitQuoteRelease:
                         "citation": row.citation,
                         "status": "accepted",
                     }
-                    for row in table.schedules[0].rates
+                    for schedule in table.schedules
+                    for row in schedule.rates
                     if row.allowance_id in components
+                    for column, amount in zip(
+                        schedule.columns,
+                        row.amounts_aud,
+                        strict=True,
+                    )
+                    if column.trigger_on == date(2026, 3, 12)
                 ],
             },
         ),

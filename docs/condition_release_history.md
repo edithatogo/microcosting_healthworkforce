@@ -302,12 +302,15 @@ pay-period boundaries before pricing the annual salary.
 [NT medical source qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#northern-territory-medical-salary-spine--3-december-2026)
 
 Add `--allowance-candidates conductor/reviews/workforce-nt-medical-allowance-source-rates.json`
-to the same successor command to include Schedule 1.2. Its 33 rows retain
-three shared date grids, exact amounts and payment bases. The output
+to the same successor command to include Schedule 1.2 and its signed
+undertaking. The 33 rows contain 160 amounts across four date grids. The
+regional and remote combined grid starts on 12 March 2026. The 2028 and 2029
+rural amounts come from Annexure A, and the Senior Rural Medical Practitioner
+pathway covers RL4.1 through RL4.6. The output
 `published_allowances` records the supplied input hash and the two rates
 that require Commissioner Determination 1. Review the appointment, eligible
 quantity and payment basis before admitting a rate to an accepted quote release.
-[Allowance source qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#northern-territory-medical-allowance-schedules--3-december-2026)
+[Allowance source qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#signed-nt-medical-allowance-undertaking--3-december-2026)
 
 Select `--allowance-candidates conductor/reviews/workforce-nt-medical-determination-source-rates.json`
 to freeze the re-issued Determination 1 of 2026 as its own candidate. It

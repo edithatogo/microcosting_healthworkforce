@@ -218,150 +218,105 @@
           "allowance_id": "rural-attraction-level-1",
           "label": "Regional and Remote Attraction (Level 1)",
           "scope": "Darwin residence and majority regional or remote duties. First twelve months of continuous service.",
-          "citation": "Schedule 1.2, PDF p. 140, cl 32.4",
+          "citation": "Annexure A, Schedule 1, PDF p. 4, cl 32.4",
           "unit": "year",
           "payment_basis": "fortnightly",
           "amounts_aud": [
             "14836",
             "15237",
             "15648",
-            "16070",
-            "16552"
+            "16117",
+            "16601"
           ]
         },
         {
           "allowance_id": "rural-attraction-level-2",
           "label": "Regional and Remote Attraction (Level 2)",
           "scope": "Katherine, Alice Springs or Nhulunbuy residence and majority regional or remote duties. First twelve months of continuous service.",
-          "citation": "Schedule 1.2, PDF p. 140, cl 32.4",
+          "citation": "Annexure A, Schedule 1, PDF p. 4, cl 32.4",
           "unit": "year",
           "payment_basis": "fortnightly",
           "amounts_aud": [
             "29670",
             "30471",
             "31294",
-            "32139",
-            "33103"
+            "32233",
+            "33200"
           ]
         },
         {
           "allowance_id": "rural-attraction-level-3",
           "label": "Regional and Remote Attraction (Level 3)",
           "scope": "Tennant Creek or remote NT community residence and majority regional or remote duties. First twelve months of continuous service.",
-          "citation": "Schedule 1.2, PDF p. 140, cl 32.4",
+          "citation": "Annexure A, Schedule 1, PDF p. 4, cl 32.4",
           "unit": "year",
           "payment_basis": "fortnightly",
           "amounts_aud": [
             "44502",
             "45704",
             "46938",
-            "48205",
-            "49651"
+            "48346",
+            "49796"
           ]
         },
         {
           "allowance_id": "rural-retention-level-1",
           "label": "Regional and Remote Retention (Level 1)",
           "scope": "Darwin residence and majority regional or remote duties. Completion of the qualifying first twelve months, subject to transition rules.",
-          "citation": "Schedule 1.2, PDF p. 140, cl 32.5",
+          "citation": "Annexure A, Schedule 1, PDF p. 4, cl 32.5",
           "unit": "year",
           "payment_basis": "lump_sum",
           "amounts_aud": [
             "22251",
             "22852",
             "23469",
-            "24103",
-            "24826"
+            "24173",
+            "24898"
           ]
         },
         {
           "allowance_id": "rural-retention-level-2",
           "label": "Regional and Remote Retention (Level 2)",
           "scope": "Katherine, Alice Springs or Nhulunbuy residence and majority regional or remote duties. Completion of the qualifying first twelve months, subject to transition rules.",
-          "citation": "Schedule 1.2, PDF p. 140, cl 32.5",
+          "citation": "Annexure A, Schedule 1, PDF p. 4, cl 32.5",
           "unit": "year",
           "payment_basis": "lump_sum",
           "amounts_aud": [
             "37087",
             "38088",
             "39116",
-            "40172",
-            "41377"
+            "40289",
+            "41498"
           ]
         },
         {
           "allowance_id": "rural-retention-level-3",
           "label": "Regional and Remote Retention (Level 3)",
           "scope": "Tennant Creek or remote NT community residence and majority regional or remote duties. Completion of the qualifying first twelve months, subject to transition rules.",
-          "citation": "Schedule 1.2, PDF p. 140, cl 32.5",
+          "citation": "Annexure A, Schedule 1, PDF p. 4, cl 32.5",
           "unit": "year",
           "payment_basis": "lump_sum",
           "amounts_aud": [
             "44502",
             "45704",
             "46938",
-            "48205",
-            "49651"
-          ]
-        },
-        {
-          "allowance_id": "rural-combined-level-1",
-          "label": "Regional and Remote Attraction and Retention (Level 1)",
-          "scope": "Darwin residence and majority regional or remote duties. After completion of the qualifying first twelve months, subject to transition rules.",
-          "citation": "Schedule 1.2, PDF p. 140, cl 32.6",
-          "unit": "year",
-          "payment_basis": "fortnightly",
-          "amounts_aud": [
-            "37087",
-            "38089",
-            "39117",
-            "40173",
-            "41378"
-          ]
-        },
-        {
-          "allowance_id": "rural-combined-level-2",
-          "label": "Regional and Remote Attraction and Retention (Level 2)",
-          "scope": "Katherine, Alice Springs or Nhulunbuy residence and majority regional or remote duties. After completion of the qualifying first twelve months, subject to transition rules.",
-          "citation": "Schedule 1.2, PDF p. 140, cl 32.6",
-          "unit": "year",
-          "payment_basis": "fortnightly",
-          "amounts_aud": [
-            "66757",
-            "68559",
-            "70410",
-            "72311",
-            "74480"
-          ]
-        },
-        {
-          "allowance_id": "rural-combined-level-3",
-          "label": "Regional and Remote Attraction and Retention (Level 3)",
-          "scope": "Tennant Creek or remote NT community residence and majority regional or remote duties. After completion of the qualifying first twelve months, subject to transition rules.",
-          "citation": "Schedule 1.2, PDF p. 140, cl 32.6",
-          "unit": "year",
-          "payment_basis": "fortnightly",
-          "amounts_aud": [
-            "89004",
-            "91408",
-            "93876",
-            "96410",
-            "99302"
+            "48346",
+            "49796"
           ]
         },
         {
           "allowance_id": "senior-rural",
           "label": "Senior Rural",
-          "scope": "Eligible Senior Rural Medical Practitioners or Senior Staff Specialists with qualifying duties.",
-          "citation": "Schedule 1.2, PDF p. 140, cl 33",
+          "scope": "Senior Rural Medical Practitioners at RL4.1–RL4.6, or Senior Staff Specialists at SMO2.1–SMO2.3 who satisfy the regional or remote duty requirement in clause 32.3.",
+          "citation": "Annexure A, Schedule 1, PDF p. 4, cl 33",
           "unit": "year",
           "payment_basis": "fortnightly",
           "amounts_aud": [
             "29670",
             "30471",
             "31294",
-            "32139",
-            "33103"
+            "32233",
+            "33200"
           ]
         }
       ]
@@ -584,6 +539,75 @@
             "31294",
             "32233",
             "33200"
+          ]
+        }
+      ]
+    },
+    {
+      "schedule_id": "regional-remote-combined",
+      "columns": [
+        {
+          "trigger_on": "2026-03-12",
+          "date_basis": "calendar",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2027-01-01",
+          "date_basis": "first_full_pay_period",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2028-01-01",
+          "date_basis": "first_full_pay_period",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2029-01-01",
+          "date_basis": "first_full_pay_period",
+          "comparison_only": false
+        }
+      ],
+      "rates": [
+        {
+          "allowance_id": "rural-combined-level-1",
+          "label": "Regional and Remote Attraction and Retention (Level 1)",
+          "scope": "Darwin residence and majority regional or remote duties. After completion of the qualifying first twelve months, subject to transition rules.",
+          "citation": "Annexure A, Schedule 1, PDF p. 4, cl 32.6",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "38089",
+            "39117",
+            "40290",
+            "41499"
+          ]
+        },
+        {
+          "allowance_id": "rural-combined-level-2",
+          "label": "Regional and Remote Attraction and Retention (Level 2)",
+          "scope": "Katherine, Alice Springs or Nhulunbuy residence and majority regional or remote duties. After completion of the qualifying first twelve months, subject to transition rules.",
+          "citation": "Annexure A, Schedule 1, PDF p. 4, cl 32.6",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "68559",
+            "70410",
+            "72522",
+            "74698"
+          ]
+        },
+        {
+          "allowance_id": "rural-combined-level-3",
+          "label": "Regional and Remote Attraction and Retention (Level 3)",
+          "scope": "Tennant Creek or remote NT community residence and majority regional or remote duties. After completion of the qualifying first twelve months, subject to transition rules.",
+          "citation": "Annexure A, Schedule 1, PDF p. 4, cl 32.6",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "91408",
+            "93876",
+            "96692",
+            "99592"
           ]
         }
       ]

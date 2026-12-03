@@ -190,6 +190,39 @@ def test_allowance_candidates_reject_unbound_amounts() -> None:
         mismatched.check_sources(load_coverage_handoff(root).portfolio.sources)
 
 
+def test_nt_signed_undertaking_has_four_combined_allowance_dates() -> None:
+    """Use amended future rates and leave the inapplicable earlier cells absent."""
+    root = Path(__file__).resolve().parents[1]
+    path = root / "conductor/reviews/workforce-nt-medical-allowance-source-rates.json"
+    allowances = PublishedAllowanceCandidates.model_validate_json(path.read_bytes())
+    combined = next(
+        table
+        for table in allowances.schedules
+        if table.schedule_id == "regional-remote-combined"
+    )
+    assert_that(
+        [column.trigger_on for column in combined.columns]
+        == [date(2026, 3, 12), date(2027, 1, 1), date(2028, 1, 1), date(2029, 1, 1)],
+    )
+    assert_that(
+        {row.allowance_id: row.amounts_aud[-2:] for row in combined.rates}
+        == {
+            "rural-combined-level-1": ("40290", "41499"),
+            "rural-combined-level-2": ("72522", "74698"),
+            "rural-combined-level-3": ("96692", "99592"),
+        },
+    )
+    senior = next(
+        row
+        for table in allowances.schedules
+        for row in table.rates
+        if row.allowance_id == "senior-rural"
+    )
+    assert_that(
+        senior.amounts_aud[-2:] == ("32233", "33200") and "RL4.6" in senior.scope,
+    )
+
+
 def test_determination_rates_retain_break_and_hour_units() -> None:
     """A meal break and an on-call hour each retain their stated denominator."""
     root = Path(__file__).resolve().parents[1]

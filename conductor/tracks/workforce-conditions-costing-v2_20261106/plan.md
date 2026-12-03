@@ -3281,3 +3281,13 @@ overtime examples. All 104 installed Python modules matched the checkout
 and both package archives.
 [NT medical agreement, PDF pp. 66–68](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=66)
 · [CLI inputs](../../../docs/unit_quote_cli.md#nt-immediate-roster-standby-and-emergency-duty)
+
+### NT rural rate correction from the signed undertaking — 3 December 2026
+
+The corrected rate selection follows the signed undertaking and uses the
+stated effective dates. In a declared fictional Darwin calendar, the
+first full pay periods began on 13 January 2028 and 11 January 2029.
+The installed unit-quote CLI applied `12/313` to the corrected level 1
+combined amounts of AUD 40,290 and AUD 41,499. The respective full
+fortnight costs were exactly `483480/313` AUD and `497988/313` AUD.
+[Source and installed evidence](../workforce-source-coverage_20261106/plan.md#signed-nt-medical-allowance-undertaking--3-december-2026)
