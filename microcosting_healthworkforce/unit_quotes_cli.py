@@ -44,6 +44,11 @@ from microcosting_healthworkforce.nt_specialist_callback import (
     price_nt_medical_overtime,
     price_nt_specialist_callback,
 )
+from microcosting_healthworkforce.sa_medicare_recall import (
+    SaMedicareRecallRequest,
+    SaMedicareRecallResult,
+    price_sa_medicare_recall,
+)
 from microcosting_healthworkforce.sa_recall_vehicle import (
     SaRecallVehicleRequest,
     SaRecallVehicleResult,
@@ -109,6 +114,7 @@ type QuoteRequest = Annotated[
     | QuoteEb12ExperienceRequest
     | SaRemoteContactRequest
     | SaRecallVehicleRequest
+    | SaMedicareRecallRequest
     | NTRuralRetentionRequest
     | NTCallbackRequest
     | NTImmediateRosterRequest
@@ -160,6 +166,15 @@ class SaRecallVehicleRun(_QuoteRun):
     mode: Literal["sa_recall_vehicle"]
     as_of: None
     result: SaRecallVehicleResult
+
+
+@dataclass(frozen=True)
+class SaMedicareRecallRun(_QuoteRun):
+    """Keep the request identity and exact procedural item terms."""
+
+    mode: Literal["sa_medicare_recall"]
+    as_of: None
+    result: SaMedicareRecallResult
 
 
 @dataclass(frozen=True)
@@ -257,6 +272,36 @@ def _nt_duty_run(
     )
 
 
+def _sa_run(
+    release: UnitQuoteRelease,
+    request: SaRecallVehicleRequest | SaMedicareRecallRequest | SaRemoteContactRequest,
+    request_sha256: str,
+) -> _QuoteRun:
+    if isinstance(request, SaRecallVehicleRequest):
+        return SaRecallVehicleRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_sa_recall_vehicle(release, request),
+        )
+    if isinstance(request, SaMedicareRecallRequest):
+        return SaMedicareRecallRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_sa_medicare_recall(release, request),
+        )
+    return SaRemoteContactRun(
+        1,
+        request.mode,
+        None,
+        request_sha256,
+        price_sa_remote_contacts(release, request),
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     """Validate a request, call the selected calculator and create one new output."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -320,22 +365,11 @@ def main(argv: list[str] | None = None) -> int:
                 request_sha256,
                 price_nt_rural_retention(release, request),
             )
-        elif isinstance(request, SaRecallVehicleRequest):
-            run = SaRecallVehicleRun(
-                1,
-                request.mode,
-                None,
-                request_sha256,
-                price_sa_recall_vehicle(release, request),
-            )
-        elif isinstance(request, SaRemoteContactRequest):
-            run = SaRemoteContactRun(
-                1,
-                request.mode,
-                None,
-                request_sha256,
-                price_sa_remote_contacts(release, request),
-            )
+        elif isinstance(
+            request,
+            (SaRecallVehicleRequest, SaMedicareRecallRequest, SaRemoteContactRequest),
+        ):
+            run = _sa_run(release, request, request_sha256)
         else:
             run = UnitQuoteRun(
                 1,

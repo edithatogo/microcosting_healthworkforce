@@ -1,0 +1,27 @@
+{
+  "mode": "sa_medicare_recall",
+  "agreement_source_id": "sa-2022-agreement-example",
+  "recall_id": "fictional-procedural-recall",
+  "valued_on": "2022-05-01",
+  "evidence_known_on": "2026-12-04",
+  "immediate_call_verified": true,
+  "recall_authorised": true,
+  "medicare_election_verified": true,
+  "items_and_order_verified": true,
+  "items": [
+    {
+      "item_id": "fictional-1",
+      "quote_id": "fictional-item-1"
+    },
+    {
+      "item_id": "fictional-2",
+      "quote_id": "fictional-item-2"
+    },
+    {
+      "item_id": "fictional-3",
+      "quote_id": "fictional-item-3"
+    }
+  ],
+  "quantity_kind": "analyst_assumption",
+  "basis": "Fictional reviewed procedural items and ordering"
+}
