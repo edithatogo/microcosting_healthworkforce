@@ -1,0 +1,810 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "records": [
+    {
+      "candidate_id": "qld-qpso-award-oo1-1-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 1, point 1",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 24, operational Level 1 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1663"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo1-2-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 1, point 2",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 24, operational Level 1 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1810"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo1-3-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 1, point 3",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 24, operational Level 1 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1932"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo1-4-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 1, point 4",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 24, operational Level 1 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2079"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo1-5-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 1, point 5",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 24, operational Level 1 point 5, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2201"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo1-6-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 1, point 6",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 24, operational Level 1 point 6, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2348"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo2-1-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 2, point 1",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 24, operational Level 2 point 1, payable fortnightly award column. Note 4 identifies the minimum classification point for employees aged 21 years and over.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2446"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo2-2-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 2, point 2",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 24, operational Level 2 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2511"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo2-3-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 2, point 3",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 2 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2579"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo2-4-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 2, point 4",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 2 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2644"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo3-1-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 3, point 1",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 3 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2684"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo3-2-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 3, point 2",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 3 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2735"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo3-3-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 3, point 3",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 3 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2793"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo3-4-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 3, point 4",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 3 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2850"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo4-1-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 4, point 1",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 4 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2965"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo4-2-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 4, point 2",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 4 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3059"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo4-3-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 4, point 3",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 4 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3154"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo4-4-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 4, point 4",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 4 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3245"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo5-1-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 5, point 1",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 5 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3327"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo5-2-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 5, point 2",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 5 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3432"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo5-3-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 5, point 3",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 5 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3542"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo5-4-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 5, point 4",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 5 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3648"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo6-1-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 6, point 1",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 6 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3802"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo6-2-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 6, point 2",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 6 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3903"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo6-3-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 6, point 3",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 6 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3998"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo7-1-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 7, point 1",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 7 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4186"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo7-2-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 7, point 2",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 7 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4283"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-award-oo7-3-2026-09-01",
+      "classification": "Queensland Public Service operational award Level 7, point 3",
+      "source_id": "qld-qps-officers-award-20260901",
+      "source_sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "citation": "Clause 12.3(d), PDF p. 25, operational Level 7 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4384"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo1-1-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 1, point 1",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 1 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1648"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo1-2-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 1, point 2",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 1 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1798"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo1-3-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 1, point 3",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 1 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1923"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo1-4-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 1, point 4",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 1 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2073"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo1-5-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 1, point 5",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 1 point 5, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2222"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo1-6-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 1, point 6",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 1 point 6, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2347"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo2-1-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 2, point 1",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 2 point 1, payable fortnightly award column. Note 4 identifies the minimum classification point for employees aged 21 years and over.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2497"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo2-2-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 2, point 2",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 2 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2561"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo2-3-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 2, point 3",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 2 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2629"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo2-4-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 2, point 4",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 2 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2693"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo2-5-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 2, point 5",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 2 point 5, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2732"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo3-1-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 3, point 1",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 3 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2733"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo3-2-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 3, point 2",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 3 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2785"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo3-3-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 3, point 3",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 3 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2840"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo3-4-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 3, point 4",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 3 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2893"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo4-1-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 4, point 1",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 4 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3008"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo4-2-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 4, point 2",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 4 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3106"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo4-3-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 4, point 3",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 22, operational Level 4 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3198"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo4-4-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 4, point 4",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 4 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3291"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo5-1-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 5, point 1",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 5 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3376"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo5-2-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 5, point 2",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 5 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3482"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo5-3-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 5, point 3",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 5 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3593"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo5-4-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 5, point 4",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 5 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3701"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo6-1-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 6, point 1",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 6 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3861"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo6-2-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 6, point 2",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 6 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3957"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo6-3-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 6, point 3",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 6 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4060"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo7-1-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 7, point 1",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 7 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4247"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo7-2-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 7, point 2",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 7 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4348"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo7-3-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 7, point 3",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 7 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4451"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo8-1-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 8, point 1",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 8 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4511"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo8-2-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 8, point 2",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 8 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4629"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo8-3-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 8, point 3",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 8 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4884"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo9-1-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 9, point 1",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 9 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4992"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo9-2-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 9, point 2",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 9 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5106"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo9-3-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 9, point 3",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 9 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5216"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo10-1-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 10, point 1",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 10 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5448"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo10-2-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 10, point 2",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 10 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5577"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo10-3-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 10, point 3",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 10 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5707"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-award-oo10-4-2026-09-01",
+      "classification": "Hospital and Health Service operational award Level 10, point 4",
+      "source_id": "qld-hhs-general-award-20260901",
+      "source_sha256": "6ab706eb11a15e2414e99bc44ed892cec976ba907801be67b53edb9875ad037b",
+      "citation": "Clause 12.3(d), PDF p. 23, operational Level 10 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5836"
+      }
+    }
+  ]
+}

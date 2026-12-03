@@ -308,6 +308,13 @@ streams, HWF pay points and date-specific footnotes. Review eligibility, award
 precedence and subsequent adjustments for the declared appointment.
 [Queensland support qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#queensland-health-support-wage-schedules--3-december-2026)
 
+Select the Queensland operational award floors with
+`--wage-candidates conductor/reviews/workforce-qld-operational-award-source-rates.json`.
+The 67 fortnightly values use the 1 September 2026 parent award reprints.
+Select the correct stream and compare the applicable pay point with the
+employer rate. Review the conditions of any experience increment separately.
+[Queensland operational floor qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#queensland-operational-award-floors--3-december-2026)
+
 Select the ACT nursing and midwifery schedules with
 `--wage-candidates conductor/reviews/workforce-act-nursing-wage-source-rates.json`.
 The file retains 61 salary rows across the three pay increases after the

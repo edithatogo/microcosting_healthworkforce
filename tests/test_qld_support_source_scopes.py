@@ -74,6 +74,8 @@ def test_qld_support_scope_and_source_evidence_remain_conditional() -> None:
             "qld-hwf-wage-page",
             "qld-operational-wage-page",
             "qld-brisbane-cpi-mar-2026",
+            "qld-qps-officers-award-20260901",
+            "qld-state-wage-ruling-20260901",
         },
     )
     assert_that(
@@ -115,3 +117,41 @@ def test_qld_support_wages_keep_dated_amounts_and_award_streams() -> None:
     assert_that("note 1, 2" in hhs.citation and "note 1." in qps.citation)
     assert_that(hhs.amounts_aud == {"fortnight": "2732.00"})
     assert_that(qps.amounts_aud == {"fortnight": "2712.40"})
+
+
+def test_qld_operational_award_floors_preserve_printed_points() -> None:
+    """Bind the two streams, with age footnotes outside the payable values."""
+    reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
+    sources = SourceRegistry.model_validate_json(
+        (reviews / "workforce-qld-support-sources.json").read_bytes(),
+    )
+    awards = PublishedWageCandidates.model_validate_json(
+        (reviews / "workforce-qld-operational-award-source-rates.json").read_bytes(),
+    )
+    awards.check_sources(sources)
+    assert_that(
+        Counter(row.source_id for row in awards.records)
+        == {
+            "qld-qps-officers-award-20260901": 28,
+            "qld-hhs-general-award-20260901": 39,
+        },
+    )
+    assert_that(
+        all(
+            row.trigger_on == date(2026, 9, 1)
+            and row.date_basis == "calendar"
+            and row.amounts_aud.keys() == {"fortnight"}
+            for row in awards.records
+        ),
+    )
+    rows = {row.candidate_id: row for row in awards.records}
+    qps_adult = rows["qld-qpso-award-oo2-1-2026-09-01"]
+    hhs_adult = rows["qld-hhso-award-oo2-1-2026-09-01"]
+    assert_that(qps_adult.amounts_aud == {"fortnight": "2446"})
+    assert_that(hhs_adult.amounts_aud == {"fortnight": "2497"})
+    assert_that("Note 4" in qps_adult.citation and "Note 4" in hhs_adult.citation)
+    qps_floor = rows["qld-qpso-award-oo4-2-2026-09-01"]
+    assert_that(qps_floor.amounts_aud == {"fortnight": "3059"})
+    hhs_point_five = rows["qld-hhso-award-oo2-5-2026-09-01"]
+    assert_that(hhs_point_five.amounts_aud == {"fortnight": "2732"})
+    assert_that(all("-4e-" not in identity for identity in rows))
