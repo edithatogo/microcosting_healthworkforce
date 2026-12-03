@@ -330,6 +330,34 @@ authorisation, continuity, any meal interruption disregarded under clause
 48.11, included pay components and the comparator before submitting the
 series. [NT medical agreement, clauses 48 and 51](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=61)
 
+## NT Immediate Roster standby and emergency duty
+
+Both modes take a reviewed NT AUD release with Schedule 1.1 annual salary
+quotes and the held agreement `source_sha256`. Identify the selected salary
+with `annual_salary_component` and any approved ordinary salary additions
+with `annual_salary_additions`. Supply `eligibility_verified: true`,
+`quantity_kind` and the review `basis`. Each interval uses aware
+`starts_at` and `ends_at`. Its date comes from the Darwin calendar.
+
+- For `nt_immediate_roster`, pass the approved and eligible `standby`
+  interval and the actual `other_paid_periods`, with a distinct
+  `interval_id` for each. The calculation subtracts the union of all paid
+  overlaps within standby. It values the remaining time at 21% of the hourly
+  salary, including qualifying higher duties as the only selected annual
+  additions. The output keeps the original overlaps, eligible intervals
+  and exact price ledger.
+- For `nt_emergency_duty`, submit one reviewed emergency call outside
+  restrictive duty and ordinary hours. Its first notice came on or after
+  the end of the preceding ordinary shift. Confirm the scheduled shift
+  start was retained. The ordered `periods` have distinct `interval_id` values and
+  a `kind` of `outbound_travel`, `work` or `return_travel`.
+  Supply the reviewed local `minimum_valued_on` within eligible work or
+  travel, especially across a salary change. The result compares actual
+  double-time work and necessary travel with one two-hour double-time
+  minimum and returns the higher exact amount.
+
+[NT medical agreement, clauses 51.9–51.10 and 52](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=66)
+
 ## Output and exact arithmetic
 
 The output envelope carries `schema_version: 1`, explicit `mode`, snapshot

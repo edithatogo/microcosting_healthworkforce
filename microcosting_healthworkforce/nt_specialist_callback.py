@@ -1,5 +1,5 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""Cost reviewed NT medical overtime and specialist workplace callbacks."""
+"""Cost reviewed NT medical overtime, emergency duty and standby."""
 
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
@@ -11,6 +11,8 @@ from zoneinfo import ZoneInfo
 
 from pydantic import AwareDatetime, Field, model_validator
 
+from microcosting_healthworkforce.recall_windows import uncovered_intervals
+from microcosting_healthworkforce.started_units import ExposureInterval, TimedExposure
 from microcosting_healthworkforce.unit_quotes import (
     QuoteModel,
     QuoteQuantity,
@@ -27,6 +29,9 @@ _MINIMUM_HOURS = 3
 _WEEKEND_START = 5
 _MICROSECONDS_PER_HOUR = 3_600_000_000
 _SALARY_YEAR_PER_HOUR = Fraction(6, 313 * 38)
+_IMMEDIATE_ROSTER_FRACTION = Fraction(21, 100)
+_EMERGENCY_RATE_MULTIPLIER = Fraction(2)
+_EMERGENCY_MINIMUM_HOURS = Fraction(2)
 _SPECIALIST_CLASSES = {
     *(f"SMO1.{point}" for point in range(1, 7)),
     *(f"SMO2.{point}" for point in range(1, 4)),
@@ -47,6 +52,21 @@ _DUTY_MINIMUMS: dict[OvertimeDuty, int] = {
     "clinical_advice": _MINIMUM_HOURS,
     "training": 0,
 }
+type EmergencyPeriodKind = Literal["outbound_travel", "work", "return_travel"]
+_EMERGENCY_PERIOD_ORDER: dict[EmergencyPeriodKind, int] = {
+    "outbound_travel": 0,
+    "work": 1,
+    "return_travel": 2,
+}
+
+
+def _require_distinct_components(salary: str, additions: tuple[str, ...]) -> None:
+    components = (salary, *additions)
+    if len(set(components)) != len(components) or any(
+        not component.strip() for component in components
+    ):
+        msg = "Use distinct named annual overtime salary components"
+        raise ValueError(msg)
 
 
 class NTCallbackAttendance(QuoteModel):
@@ -115,12 +135,10 @@ class NTMedicalOvertimeRequest(
     @model_validator(mode="after")
     def check_overtime_basis(self) -> Self:
         """Require distinct salary inputs and a separate series for training."""
-        components = (self.annual_salary_component, *self.annual_salary_additions)
-        if len(set(components)) != len(components) or any(
-            not component.strip() for component in components
-        ):
-            msg = "Use distinct named annual overtime salary components"
-            raise ValueError(msg)
+        _require_distinct_components(
+            self.annual_salary_component,
+            self.annual_salary_additions,
+        )
         duties = {attendance.duty for attendance in self.attendances}
         if "training" in duties and len(duties) != 1:
             msg = "Price approved single-time training as a separate series"
@@ -131,6 +149,82 @@ class NTMedicalOvertimeRequest(
             for attendance in self.attendances
         ):
             msg = "Zero-work attendance requires reviewed restrictive duty"
+            raise ValueError(msg)
+        return self
+
+
+class _NTMedicalDutyRequest[Mode: str](QuoteModel):
+    mode: Mode
+    source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    annual_salary_component: str
+    annual_salary_additions: tuple[str, ...] = ()
+    eligibility_verified: Literal[True]
+    quantity_kind: Literal["observed_use", "analyst_assumption"]
+    basis: str
+
+    @model_validator(mode="after")
+    def check_salary_components(self) -> Self:
+        """Keep the reviewed ordinary salary and its additions distinct."""
+        _require_distinct_components(
+            self.annual_salary_component,
+            self.annual_salary_additions,
+        )
+        return self
+
+
+class NTImmediateRosterRequest(_NTMedicalDutyRequest[Literal["nt_immediate_roster"]]):
+    """One approved Immediate Roster period and its other paid intervals."""
+
+    standby: TimedExposure
+    other_paid_periods: tuple[ExposureInterval, ...] = ()
+
+    @model_validator(mode="after")
+    def check_payment_ids(self) -> Self:
+        """Keep each payment's evidence independently identifiable."""
+        if len({period.interval_id for period in self.other_paid_periods}) != len(
+            self.other_paid_periods,
+        ):
+            msg = "Use distinct identities for other paid periods"
+            raise ValueError(msg)
+        return self
+
+
+class NTEmergencyDutyPeriod(ExposureInterval):
+    """One interval of actual emergency work or necessary travel."""
+
+    kind: EmergencyPeriodKind
+
+
+class NTEmergencyDutyRequest(_NTMedicalDutyRequest[Literal["nt_emergency_duty"]]):
+    """One assessed clause 52 emergency, including necessary travel."""
+
+    periods: tuple[NTEmergencyDutyPeriod, ...] = Field(min_length=1)
+    minimum_valued_on: date
+
+    @model_validator(mode="after")
+    def check_periods(self) -> Self:
+        """Require real, disjoint time and the reviewed local date of the floor."""
+        if (
+            len({period.interval_id for period in self.periods}) != len(self.periods)
+            or not any(period.kind == "work" for period in self.periods)
+            or any(
+                left.ends_at > right.starts_at
+                or _EMERGENCY_PERIOD_ORDER[left.kind]
+                > _EMERGENCY_PERIOD_ORDER[right.kind]
+                for left, right in pairwise(self.periods)
+            )
+        ):
+            msg = "Supply distinct, ordered emergency work and necessary travel periods"
+            raise ValueError(msg)
+        if not any(
+            period.starts_at.astimezone(_DARWIN).date()
+            <= self.minimum_valued_on
+            <= (period.ends_at - timedelta(microseconds=1)).astimezone(_DARWIN).date()
+            for period in self.periods
+        ):
+            msg = (
+                "Value the emergency minimum on a reviewed local date of eligible duty"
+            )
             raise ValueError(msg)
         return self
 
@@ -187,16 +281,39 @@ class NTMedicalOvertimeResult(_NTOvertimeResult[NTMedicalOvertimeRequest]):
     request: NTMedicalOvertimeRequest
 
 
+@dataclass(frozen=True)
+class NTImmediateRosterResult:
+    """Retain the original paid overlaps and the uncovered standby ledger."""
+
+    request: NTImmediateRosterRequest
+    eligible_periods: tuple[TimedExposure, ...]
+    prices: UnitQuoteResult
+
+
+@dataclass(frozen=True)
+class NTEmergencyDutyResult:
+    """Retain actual work and travel and the separate double-time minimum."""
+
+    request: NTEmergencyDutyRequest
+    actual: UnitQuoteResult
+    minimum: UnitQuoteResult
+    payable: Fraction
+
+
 def _multiplier(day: date, holidays: tuple[date, ...]) -> Fraction:
     if day in holidays:
         return Fraction(5, 2)
     return Fraction(2) if day.weekday() >= _WEEKEND_START else Fraction(3, 2)
 
 
+type _AttendanceRequest = NTCallbackRequest | NTMedicalOvertimeRequest
+type _SalaryDutyRequest = NTImmediateRosterRequest | NTEmergencyDutyRequest
+
+
 @dataclass(frozen=True)
-class _CallbackPrices:
+class _NTPrices[Request: _AttendanceRequest | _SalaryDutyRequest]:
     release: UnitQuoteRelease
-    request: NTCallbackRequest | NTMedicalOvertimeRequest
+    request: Request
 
     def quote(
         self,
@@ -252,19 +369,48 @@ class _CallbackPrices:
             self.quote(day, component, "year", "annual salary addition")
             for component in request.annual_salary_additions
         )
-        penalty = (
-            Fraction(1)
-            if request.attendances[0].duty == "training"
-            else _multiplier(day, request.public_holidays)
-        )
+        if isinstance(request, NTImmediateRosterRequest):
+            penalty = _IMMEDIATE_ROSTER_FRACTION
+        elif isinstance(request, NTEmergencyDutyRequest):
+            penalty = _EMERGENCY_RATE_MULTIPLIER
+        elif request.attendances[0].duty == "training":
+            penalty = Fraction(1)
+        else:
+            penalty = _multiplier(day, request.public_holidays)
         return (salary, *additions), _SALARY_YEAR_PER_HOUR * penalty
 
-    def interval(
+    def hours_on(
+        self,
+        day: date,
+        identity: str,
+        hours: Fraction,
+    ) -> tuple[tuple[QuoteQuantity, ...], Fraction]:
+        """Convert exact hours to each quote's unit at the applicable rate."""
+        quotes, per_hour = self.rate(day)
+        rows = tuple(
+            QuoteQuantity(
+                quantity_id=(
+                    f"{identity}-{day}"
+                    if len(quotes) == 1
+                    else f"{identity}-{day}-{quote.quote_id}"
+                ),
+                quote_id=quote.quote_id,
+                unit=quote.unit,
+                quantity=hours * per_hour,
+                valued_on=day,
+                quantity_kind=self.request.quantity_kind,
+                basis=self.request.basis,
+            )
+            for quote in quotes
+        )
+        return rows, sum(Fraction(q.amount) for q in quotes) * per_hour
+
+    def interval_rows(
         self,
         start: datetime,
         end: datetime,
         identity: str,
-    ) -> NTCallbackInterval:
+    ) -> tuple[list[QuoteQuantity], Fraction]:
         """Split at Darwin midnight and price exact penalty-adjusted quantities."""
         left, right = start.astimezone(UTC), end.astimezone(UTC)
         quantities: list[QuoteQuantity] = []
@@ -273,31 +419,31 @@ class _CallbackPrices:
             day = left.astimezone(_DARWIN).date()
             midnight = datetime.combine(day + timedelta(days=1), time.min, _DARWIN)
             stop = min(right, midnight.astimezone(UTC))
-            quotes, per_hour = self.rate(day)
             duration = (stop - left) // timedelta(microseconds=1)
-            quantity = Fraction(duration, _MICROSECONDS_PER_HOUR) * per_hour
-            quantities.extend(
-                QuoteQuantity(
-                    quantity_id=(
-                        f"{identity}-{day}"
-                        if len(quotes) == 1
-                        else f"{identity}-{day}-{quote.quote_id}"
-                    ),
-                    quote_id=quote.quote_id,
-                    unit=quote.unit,
-                    quantity=quantity,
-                    valued_on=day,
-                    quantity_kind=self.request.quantity_kind,
-                    basis=self.request.basis,
-                )
-                for quote in quotes
+            rows, hourly = self.hours_on(
+                day,
+                identity,
+                Fraction(duration, _MICROSECONDS_PER_HOUR),
             )
-            highest = max(highest, sum(Fraction(q.amount) for q in quotes) * per_hour)
+            quantities.extend(rows)
+            highest = max(highest, hourly)
             left = stop
+        return quantities, highest
+
+    def interval(
+        self,
+        start: datetime,
+        end: datetime,
+        identity: str,
+    ) -> NTCallbackInterval:
+        """Price a callback or overtime span with its highest hourly rate."""
+        quantities, highest = self.interval_rows(start, end, identity)
         return NTCallbackInterval(price_units(self.release, tuple(quantities)), highest)
 
 
-def _reviewed_gaps(pricer: _CallbackPrices) -> tuple[NTCallbackInterval, ...]:
+def _reviewed_gaps(
+    pricer: _NTPrices[_AttendanceRequest],
+) -> tuple[NTCallbackInterval, ...]:
     return tuple(
         pricer.interval(left.ends_at, right.starts_at, f"gap-{index}")
         if left.ends_at.astimezone(UTC) < right.starts_at.astimezone(UTC)
@@ -371,7 +517,7 @@ def _maximum_topup(edges: list[list[tuple[int, Fraction]]]) -> Fraction:
 
 
 def _assess_series(
-    pricer: _CallbackPrices,
+    pricer: _NTPrices[_AttendanceRequest],
     minimum_hours: tuple[int, ...],
 ) -> tuple[
     tuple[NTCallbackAttendanceCost, ...],
@@ -428,7 +574,7 @@ def price_nt_specialist_callback(
     return NTCallbackResult(
         request,
         *_assess_series(
-            _CallbackPrices(release, request),
+            _NTPrices(release, request),
             (_MINIMUM_HOURS,) * len(request.attendances),
         ),
     )
@@ -452,7 +598,84 @@ def price_nt_medical_overtime(
     return NTMedicalOvertimeResult(
         request,
         *_assess_series(
-            _CallbackPrices(release, request),
+            _NTPrices(release, request),
             tuple(_DUTY_MINIMUMS[item.duty] for item in request.attendances),
         ),
+    )
+
+
+def _medical_duty_prices[Request: _SalaryDutyRequest](
+    release: UnitQuoteRelease,
+    request: Request,
+) -> _NTPrices[Request]:
+    release = UnitQuoteRelease.model_validate(release.model_dump())
+    if release.jurisdiction != "NT" or release.currency != "AUD":
+        msg = "NT medical duty requires a reviewed NT AUD release"
+        raise ValueError(msg)
+    return _NTPrices(release, request)
+
+
+def price_nt_immediate_roster(
+    release: UnitQuoteRelease,
+    request: NTImmediateRosterRequest,
+) -> NTImmediateRosterResult:
+    """Price uncovered, reviewed standby time at 21% of the hourly salary."""
+    request = NTImmediateRosterRequest.model_validate_json(request.model_dump_json())
+    pricer = _medical_duty_prices(release, request)
+    eligible = tuple(
+        TimedExposure(starts_at=start, ends_at=end)
+        for start, end in uncovered_intervals(
+            request.standby.starts_at,
+            request.standby.ends_at,
+            sorted(
+                (item.starts_at, item.ends_at) for item in request.other_paid_periods
+            ),
+        )
+    )
+    if not eligible:
+        pricer.rate(request.standby.starts_at.astimezone(_DARWIN).date())
+    quantities = tuple(
+        quantity
+        for index, period in enumerate(eligible, start=1)
+        for quantity in pricer.interval_rows(
+            period.starts_at,
+            period.ends_at,
+            f"standby-{index}",
+        )[0]
+    )
+    return NTImmediateRosterResult(
+        request,
+        eligible,
+        price_units(pricer.release, quantities),
+    )
+
+
+def price_nt_emergency_duty(
+    release: UnitQuoteRelease,
+    request: NTEmergencyDutyRequest,
+) -> NTEmergencyDutyResult:
+    """Price one emergency at double time, including travel and one two-hour floor."""
+    request = NTEmergencyDutyRequest.model_validate_json(request.model_dump_json())
+    pricer = _medical_duty_prices(release, request)
+    quantities = tuple(
+        quantity
+        for index, period in enumerate(request.periods, start=1)
+        for quantity in pricer.interval_rows(
+            period.starts_at,
+            period.ends_at,
+            f"emergency-{index}-{period.interval_id}",
+        )[0]
+    )
+    floor, _ = pricer.hours_on(
+        request.minimum_valued_on,
+        "emergency-minimum",
+        _EMERGENCY_MINIMUM_HOURS,
+    )
+    actual = price_units(pricer.release, quantities)
+    minimum = price_units(pricer.release, floor)
+    return NTEmergencyDutyResult(
+        request,
+        actual,
+        minimum,
+        max(actual.total, minimum.total),
     )
