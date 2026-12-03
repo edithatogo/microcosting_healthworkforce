@@ -89,6 +89,56 @@ records are retained privately in `nsw-2022-admin-specialist-review.json` and
 its sibling files. The original workbook is unchanged; redistribution rights and
 individual source applicability remain unassessed.
 
+### NSW Health source counterparts — 4 December 2026
+
+NSW Health's archive identifies `IB2022_033` as the Staff Specialists salary
+bulletin and `IB2022_037` as the Staff Specialists' training, education and
+study leave (TESL) funding bulletin. The linked [policy directive `PD2019_043`](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2019_043.pdf)
+governs TESL for Staff Specialists. The earlier source map described the first
+bulletin more broadly, called the second a salary increase and labelled the
+policy as recognition of prior service. These three official counterparts are
+rescinded; their byte identity with the original historical copies is unknown.
+The [candidate register](source-candidate-register-20261106.json) records their
+distinct titles, links and fingerprints without changing the original-copy or
+applicability status.
+
+The TESL bulletin also links to the [2015 Staff Specialists determination](https://www.health.nsw.gov.au/careers/conditions/Awards/ss_determination.pdf).
+NSW Health separately provides a [2022 award with 2023 variations](https://www.health.nsw.gov.au/careers/conditions/Awards/staff-specialists-award.pdf).
+Those two held counterparts match historical filenames, but their current
+status and original-copy byte identities are unverified. The varied award's
+monetary rates must not replace the 2022 gazette rates above.
+
+Seven further same-named NSW Health files identify later award editions:
+the 2023 Health Professional and Medical Salaries award; 2025 Health
+Professionals, administrative, Health Employees, technical and Hospital
+Scientists awards; and the 2023 Public Hospital Medical Officers award varied
+in 2024. Their current status and identity with the historical copies remain
+unverified. They do not establish the 2022 rates or appointment applicability.
+The held Medical Officers PDF produced qpdf linearization and hint-table
+warnings; its diagnostics remain with the private source evidence.
+
+The [salary bulletin, PDF page 2](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/IB2022_033.pdf#page=2)
+separately confirms the Staff Specialist 1, Staff Specialist 5 and Senior
+amounts above and the first-full-pay-period trigger. It names a 17.4% special
+allowance for private-practice Levels 1–4 and a 20% private-practice allowance
+for Level 1. The workbook's `O20` and `P20` values match those percentages, but
+the heading for `P20` calls it attraction and retention. The bulletin calls it
+a special allowance; do not silently treat the labels as equivalent or infer
+an individual's private-practice level.
+
+The [TESL bulletin, PDF page 2](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/IB2022_037.pdf#page=2)
+gives a $38,000 Level 1 funding entitlement for 2022/23. The workbook's `R20`
+contains the same amount under professional development allowance. A funding
+entitlement is not evidence that this amount was spent or paid. Salary grade
+and private-practice level are separate dimensions; appointment, applicable
+pay period and source interpretation remain required.
+
+The private cell-level comparison is bound to workbook SHA-256
+`c72a5f9d8a232ee559516978537a7efdd1aea6df55738e9d851840fff837ddca`
+and report SHA-256
+`2e97c7043e8393b4eaf18df00e24f8d2cfeffd9d59ae27f2a49ae3361b472fe6`.
+The PDF table and TESL passage were also inspected in rendered pages.
+
 ### Installed administration and specialist replay
 
 The [29 October 2021 gazette](https://irc.nsw.gov.au/documents/industrial-gazette/2021/291021ig.pdf)

@@ -11,11 +11,20 @@
       "document_class": "wage_schedule_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Health Professional and Medical Salaries (State) Award 2023",
+      "official_identifier_source": "https://www.health.nsw.gov.au/careers/conditions/Awards/he-profmed-salaries.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "0cfa00c9c868db7355a397ea0d2f9f5304538be64caa9345080ec6bb56211d91",
+        "retrieved_on": "2026-12-04",
+        "edition": "2023 award",
+        "status": "unverified",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -26,11 +35,20 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "NSW Health Service Health Professionals (State) Award 2025",
+      "official_identifier_source": "https://www.health.nsw.gov.au/careers/conditions/Awards/health-professional.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "3d53e404cc458cc513dfc0cf9bc5d1c0147072ca15aff09f6f095b01c3b5c16f",
+        "retrieved_on": "2026-12-04",
+        "edition": "2025 award",
+        "status": "unverified",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -41,11 +59,20 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Health Employees' Administrative Staff (State) Award 2025",
+      "official_identifier_source": "https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-administrative.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "22bccae7dec0fb960c43964f2132e262770cf6b997d2f2297e19471fb844cca1",
+        "retrieved_on": "2026-12-04",
+        "edition": "2025 award",
+        "status": "unverified",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -56,11 +83,20 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Health Employees' (State) Award 2025",
+      "official_identifier_source": "https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-state.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "cb87d232cd2ce28452a18b5fbccae209fa7ffa8a449bbc045e8328e0dd2e284d",
+        "retrieved_on": "2026-12-04",
+        "edition": "2025 award",
+        "status": "unverified",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -71,11 +107,20 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Health Employees' Technical (State) Award 2025",
+      "official_identifier_source": "https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-technical.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "0afe8d3bc3bec7464fd59e4bdb0f158ae13fe1479043d48f753d0f7a20ae611f",
+        "retrieved_on": "2026-12-04",
+        "edition": "2025 award",
+        "status": "unverified",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -86,11 +131,20 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Hospital Scientists (State) Award 2025",
+      "official_identifier_source": "https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-hospital-scientists.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "7cf1b857519c72572f4e2898bbaf5ef68d0e80a636d960816affb9f74b232e12",
+        "retrieved_on": "2026-12-04",
+        "edition": "2025 award",
+        "status": "unverified",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -101,11 +155,20 @@
       "document_class": "bulletin_or_attachment",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Staff Specialists (State) Award Salary Increases",
+      "official_identifier_source": "https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/IB2022_033.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "1c6b1e0d855b4f5cd1c7edf45605816103fdb8f1e6a5c73e4460e201c45bded7",
+        "retrieved_on": "2026-12-04",
+        "status": "rescinded",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The historical map's broad Health Awards label overstates the scope: this bulletin concerns Staff Specialists.",
+        "A rescinded official counterpart is held; the original historical file's bytes remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -116,11 +179,20 @@
       "document_class": "bulletin_or_attachment",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Staff Specialists’ Training Education and Study Leave - New Funding Entitlement 2022/2023",
+      "official_identifier_source": "https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/IB2022_037.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "7fa3f2d88ed1575a76fd28a18b608280884369a7fac1054f220da357d44673a8",
+        "retrieved_on": "2026-12-04",
+        "status": "rescinded",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The historical map calls this a salary increase; the official bulletin concerns Staff Specialists' training, education and study leave funding.",
+        "A rescinded official counterpart is held; the original historical file's bytes remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -191,11 +263,20 @@
       "document_class": "policy",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Training, Education and Study Leave (TESL) for Staff Specialists",
+      "official_identifier_source": "https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2019_043.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "0c866b202fd5a795b862bb92cec9ce8cac44ca1fd0d0efff2f5ae3e9fd716eb8",
+        "retrieved_on": "2026-12-04",
+        "status": "rescinded",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The historical map labels this as recognition of prior service; the official policy concerns Staff Specialists' training, education and study leave.",
+        "A rescinded official counterpart is held; the original historical file's bytes remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -206,11 +287,22 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Public Hospital Medical Officers (State) Award 2023",
+      "official_identifier_source": "https://www.health.nsw.gov.au/careers/conditions/Awards/ph-medical-officers.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "17020511ff314c3b785c5bedc9ac6d4990c861e64843e96b27a41598dd7842fb",
+        "retrieved_on": "2026-12-04",
+        "edition": "2023 award varied 1 July 2024",
+        "status": "unverified",
+        "historical_copy_byte_identity": "unknown",
+        "pdf_structure": "qpdf_warnings"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified.",
+        "qpdf reported linearization and hint-table warnings for the held PDF; retain the diagnostics."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -221,11 +313,20 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Staff Specialists Determination 2015",
+      "official_identifier_source": "https://www.health.nsw.gov.au/careers/conditions/Awards/ss_determination.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "f6f181cb17a9db9ce93bb1f08858cd2b6eaa11176ff15606a5f43a8810956956",
+        "retrieved_on": "2026-12-04",
+        "edition": "2015 determination",
+        "status": "unverified",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "An official 2015 counterpart is held; its current status and the original historical file's bytes remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -236,11 +337,20 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Staff Specialists (State) Award 2022",
+      "official_identifier_source": "https://www.health.nsw.gov.au/careers/conditions/Awards/staff-specialists-award.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "42e83db230ef657a4d67275cb8c4d94c51ca475a87b90c22f0068c60d2b640ee",
+        "retrieved_on": "2026-12-04",
+        "edition": "2022 award with clause 32 and monetary rates varied 1 July 2023",
+        "status": "unverified",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The held official counterpart contains 2023 variations; do not substitute its varied rates for the 2022 source. Its current status and original historical file identity are unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {

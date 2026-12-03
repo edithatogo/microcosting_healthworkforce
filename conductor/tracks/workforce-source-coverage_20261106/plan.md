@@ -777,6 +777,27 @@ and unresolved dispositions, including the five entries with an earlier
 official identifier check.
 [Historical candidate inventory](../../reviews/source-candidate-register-20261106.json)
 
+### NSW historical source counterparts — 4 December 2026
+
+NSW Health supplied official counterparts for two 2022 bulletin filenames, a
+related policy directive, a 2015 determination and a 2022 award varied in 2023.
+The two bulletins and policy are rescinded; the determination and varied award's
+current status is unverified. The salary bulletin concerns
+Staff Specialists; the other concerns their training, education and study leave
+funding, rather than a general salary increase. The policy governs that leave,
+rather than recognition of prior service as the earlier map stated. The original
+historical files' byte identities and applicability remain unresolved. The held
+salary table
+corroborates the already recorded Staff Specialist 1 versus Senior endpoint
+and its conflict with the workbook's SS1–SS5 label. It also identifies the
+workbook's 17.4% attraction-and-retention-labelled value as matching a special
+allowance, while the $38,000 development value matches a Level 1 TESL funding
+entitlement. Neither match establishes an actual payment or appointment.
+Seven additional same-named NSW files are later 2023–2025 award editions;
+they remain separate from the historical copies and 2022 rates. The Public
+Hospital Medical Officers PDF has retained qpdf linearization warnings.
+[Source and workbook comparison](../../reviews/nsw-2022-workbook-source-reconciliation-20261106.md#nsw-health-source-counterparts--4-december-2026)
+
 The scope loader now retains the historical workbook addresses alongside
 each reviewed decision. Deduplicating the addresses yields all 25
 workforce rows in the installed reconciliation of the original workbook.
