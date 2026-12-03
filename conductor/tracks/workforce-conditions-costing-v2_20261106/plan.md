@@ -1337,6 +1337,13 @@ A clean installed wheel read the fictional example from the source archive and
 returned the same exact amount and item factors. The archive retained its
 fictional inputs and excluded workbooks.
 
+For consultation-only recall, the existing unit-quote snapshot priced a
+fictional 45-minute ordinary-day example without a new calculation mode. Its
+declared hourly basis and the held agreement's Schedule 4.4 rate produced
+exact `3693/50` AUD in additions. The selected date, period and election are
+reviewed assumptions; Schedule 4.4's caption, the minimum and total-pay
+interactions remain open. [Example](../../../docs/recall_windows.md#sa-consultant-consultation-only-medicare-election)
+
 ### SA Consultant recall vehicle travel — 4 December 2026
 
 The private-vehicle recall path selects the mutually deemed return distance

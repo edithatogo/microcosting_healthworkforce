@@ -1,0 +1,86 @@
+{
+  "release_id": "fictional-sa-consultation-example-20261204",
+  "currency": "AUD",
+  "as_known_on": "2026-12-04",
+  "jurisdiction": "SA",
+  "employer": "Fictional employer",
+  "classification": "Fictional Consultant",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "sa-2022-agreement-example",
+        "title": "SA Health Salaried Medical Officers Enterprise Agreement 2022",
+        "uri": "https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf",
+        "edition": "Clause 39.1.1, PDF page 27",
+        "jurisdiction": "SA",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "13912dc0b0198c72e8a91420ca058abac4dd547a608b220b0417ecea65b8c530",
+        "retrieved_at": "2026-12-04T00:13:46+10:00",
+        "approved_on": "2022-02-02",
+        "effective_from": "2022-02-02",
+        "verified_through": "2023-01-01",
+        "employers": [
+          "Fictional employer"
+        ],
+        "classifications": [
+          "Fictional Consultant"
+        ],
+        "reason": "Fictional scope assumes a covered appointment and recall journeys; the verification horizon is a fixture boundary, not an agreement expiry."
+      },
+      {
+        "source_id": "fictional-hourly-basis",
+        "title": "Fictional hourly basis",
+        "uri": "https://example.org/fictional-hourly-basis",
+        "edition": "examples/unit_quotes/sa_consultation_fictional_basis.txt",
+        "jurisdiction": "SA",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "364ff26ad676ab6e76ad8044771c713904bd488e56f1bc19a9bea8dc88ad6267",
+        "retrieved_at": "2026-12-04T00:30:20+10:00",
+        "effective_from": "2022-02-02",
+        "verified_through": "2023-01-01",
+        "employers": [
+          "Fictional employer"
+        ],
+        "classifications": [
+          "Fictional Consultant"
+        ],
+        "reason": "Fictional scenario only; not a real salary."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "unit": "hour",
+      "starts_on": "2022-02-02",
+      "ends_on": "2023-01-01",
+      "known_from": "2026-12-04",
+      "status": "accepted",
+      "quote_id": "fictional-base",
+      "component": "fictional-hourly-base",
+      "amount": "120.00",
+      "source_id": "fictional-hourly-basis",
+      "source_sha256": "364ff26ad676ab6e76ad8044771c713904bd488e56f1bc19a9bea8dc88ad6267",
+      "citation": "Fictional hourly basis"
+    },
+    {
+      "unit": "hour",
+      "starts_on": "2022-02-02",
+      "ends_on": "2023-01-01",
+      "known_from": "2026-12-04",
+      "status": "accepted",
+      "quote_id": "schedule-4-4",
+      "component": "agreement-schedule-4-4",
+      "amount": "38.48",
+      "source_id": "sa-2022-agreement-example",
+      "source_sha256": "13912dc0b0198c72e8a91420ca058abac4dd547a608b220b0417ecea65b8c530",
+      "citation": "2022 agreement Schedule 4.4, PDF page 51; step 1-4, reviewed pay-period column"
+    }
+  ]
+}
