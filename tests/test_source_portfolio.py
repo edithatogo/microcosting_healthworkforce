@@ -584,6 +584,11 @@ def test_source_follow_up_preserves_scope_and_historical_identity(
     )
     assert_that(bioinformatics["priority"] == "historical")
     assert_that(bioinformatics["owner_role"] == "study_evidence_custodian")
+    study_scopes = [row for row in fine if row["priority"] == "historical"]
+    for row in (*study_scopes, *workbook):
+        action = str(row["next_action"])
+        assert_that("study's original source" in action)
+        assert_that("appointment" not in action)
     dependencies = TypeAdapter(list[str]).validate_python(bioinformatics["depends_on"])
     assert_that("mcri-athena-swan-2023" in dependencies)
     missing = TypeAdapter(list[str]).validate_python(

@@ -20,6 +20,9 @@ if TYPE_CHECKING:
 HISTORICAL_REGISTER = "conductor/reviews/source-candidate-register-20261106.json"
 type _Priority = Literal["historical", "public", "later"]
 _PRIORITY = {"historical": 0, "public": 1, "later": 2}
+_STUDY_SOURCE_ACTION = (
+    "Recover the study's original source, classification and date basis."
+)
 _HOLDING_ACTIONS = {
     "restricted": ("evidence_custodian", "Check authorized access and reuse terms."),
     "unavailable": ("source_reviewer", "Keep the failure and check an official route."),
@@ -142,7 +145,7 @@ def _fine_scopes(
         if study_supplements.intersection(scope.source_ids):
             priority: _Priority = "historical"
             owner = "study_evidence_custodian"
-            action = "Recover the original appointment, grade, date and wage schedule."
+            action = _STUDY_SOURCE_ACTION
         else:
             priority = (
                 "public" if any(item.sector == "public" for item in broad) else "later"
@@ -227,7 +230,7 @@ def build_source_follow_up(
                 "cell": address,
                 "priority": "historical",
                 "owner_role": "study_evidence_custodian",
-                "next_action": "Recover the original citation, appointment and date.",
+                "next_action": _STUDY_SOURCE_ACTION,
                 "depends_on": [],
                 "linked_broad_scopes": [asdict(target) for target in targets],
             }
