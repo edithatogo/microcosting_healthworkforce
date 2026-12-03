@@ -85,6 +85,10 @@
     "dva-treatment": {
       "inventory": "conductor/reviews/workforce-dva-treatment-fine-scopes.json",
       "registry": "conductor/reviews/workforce-dva-treatment-sources.json"
+    },
+    "contracted-support": {
+      "inventory": "conductor/reviews/workforce-contracted-support-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-contracted-support-sources.json"
     }
   }
 }

@@ -1009,16 +1009,36 @@ DVA rate for the actual case. The eight named ambulance providers each need
 their own applicable fee terms.
 [Source and example details](../../../docs/unit_quote_cli.md#dva-treatment-fees)
 
-The handoff covers 544 of 576 broad targets with a conditional reference.
-The remaining 32 cells need a source or evidence-based disposition for
-technical and assistant, administrative and managerial, operational and
-support, or research and academic services. Every default cost is excluded.
+This checkpoint covered 544 of 576 broad targets with a conditional
+reference. It left 32 service scopes for the contracted support batch below.
+Every default cost was excluded.
 [Current coverage review](../../reviews/workforce-costing-scope-20261130.md#dva-treatment-and-ambulance--3-december-2026)
 
 Forty-four focused source tests passed on Python 3.15.2. All eleven registry
 hashes match the held sources. The source archive supplied the handoff and the
 five examples. A previously qualified wheel with the same 104 runtime modules
 priced all five exactly outside the checkout.
+
+### Contracted support services and research — 3 December 2026
+
+Six held publications support 32 conditional links across the eight
+jurisdictions. The scopes cover assistive equipment repairs, contracted
+project coordination, domestic assistance and commissioned health research.
+All 576 broad targets now have a narrow reference and a follow-up route.
+All 576 defaults are excluded. Actual prices still need applicable
+supplier terms, approval and valuation dates, including the unpriced DVA
+health and ambulance cases above.
+
+The Support at Home administration example reconciles the published
+AUD 562.80 equipment bundle, its AUD 56.28 cap and the same agreed charge
+in the existing reimbursement ledger. The price remains case-specific.
+[Sources and exact replay](../../reviews/workforce-costing-scope-20261130.md#contracted-support-services-and-research--3-december-2026)
+
+Forty-four focused checks passed on Python 3.15.2. The extracted source
+archive produced the complete candidate handoff and supplied the fee
+example. All six held fingerprints matched and the 104 runtime modules
+matched a qualified wheel byte for byte. That installed wheel reproduced
+the exact approved amount outside the checkout.
 
 ### Research appointment review — 2 December 2026
 

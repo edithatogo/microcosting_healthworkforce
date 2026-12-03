@@ -1,0 +1,639 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "contracted-support-assistive-repair-act",
+      "jurisdiction": "ACT",
+      "employer_class": "Suitable AT-HM equipment repairer through a registered Support at Home provider",
+      "occupation": "Technical repair or maintenance of funded assistive equipment",
+      "instrument_family": "Support at Home AT-HM assistive equipment repair and maintenance",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-act",
+      "jurisdiction": "ACT",
+      "employer_class": "Contracted coordinator for an approved Support at Home modification",
+      "occupation": "AT-HM home modification project coordination and eligible equipment procurement administration",
+      "instrument_family": "Support at Home AT-HM contracted coordination and administration terms",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-act",
+      "jurisdiction": "ACT",
+      "employer_class": "Associated provider supplying registered Support at Home domestic services",
+      "occupation": "Approved general house cleaning under a participant service agreement",
+      "instrument_family": "Support at Home domestic assistance through an associated provider",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-act",
+      "jurisdiction": "ACT",
+      "employer_class": "Approved MAS Research and data collection supplier for an eligible Commonwealth health entity",
+      "occupation": "Commissioned health or aged-care research and data collection",
+      "instrument_family": "Commonwealth MAS Panel commissioned health research and data collection",
+      "source_ids": [
+        "commonwealth-mas-panel-guide-202610",
+        "commonwealth-mas-panel-research-suppliers",
+        "commonwealth-pgpa-bodies-20261201"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-assistive-repair-nsw",
+      "jurisdiction": "NSW",
+      "employer_class": "Suitable AT-HM equipment repairer through a registered Support at Home provider",
+      "occupation": "Technical repair or maintenance of funded assistive equipment",
+      "instrument_family": "Support at Home AT-HM assistive equipment repair and maintenance",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-nsw",
+      "jurisdiction": "NSW",
+      "employer_class": "Contracted coordinator for an approved Support at Home modification",
+      "occupation": "AT-HM home modification project coordination and eligible equipment procurement administration",
+      "instrument_family": "Support at Home AT-HM contracted coordination and administration terms",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-nsw",
+      "jurisdiction": "NSW",
+      "employer_class": "Associated provider supplying registered Support at Home domestic services",
+      "occupation": "Approved general house cleaning under a participant service agreement",
+      "instrument_family": "Support at Home domestic assistance through an associated provider",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-nsw",
+      "jurisdiction": "NSW",
+      "employer_class": "Approved MAS Research and data collection supplier for an eligible Commonwealth health entity",
+      "occupation": "Commissioned health or aged-care research and data collection",
+      "instrument_family": "Commonwealth MAS Panel commissioned health research and data collection",
+      "source_ids": [
+        "commonwealth-mas-panel-guide-202610",
+        "commonwealth-mas-panel-research-suppliers",
+        "commonwealth-pgpa-bodies-20261201"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-assistive-repair-nt",
+      "jurisdiction": "NT",
+      "employer_class": "Suitable AT-HM equipment repairer through a registered Support at Home provider",
+      "occupation": "Technical repair or maintenance of funded assistive equipment",
+      "instrument_family": "Support at Home AT-HM assistive equipment repair and maintenance",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-nt",
+      "jurisdiction": "NT",
+      "employer_class": "Contracted coordinator for an approved Support at Home modification",
+      "occupation": "AT-HM home modification project coordination and eligible equipment procurement administration",
+      "instrument_family": "Support at Home AT-HM contracted coordination and administration terms",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-nt",
+      "jurisdiction": "NT",
+      "employer_class": "Associated provider supplying registered Support at Home domestic services",
+      "occupation": "Approved general house cleaning under a participant service agreement",
+      "instrument_family": "Support at Home domestic assistance through an associated provider",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-nt",
+      "jurisdiction": "NT",
+      "employer_class": "Approved MAS Research and data collection supplier for an eligible Commonwealth health entity",
+      "occupation": "Commissioned health or aged-care research and data collection",
+      "instrument_family": "Commonwealth MAS Panel commissioned health research and data collection",
+      "source_ids": [
+        "commonwealth-mas-panel-guide-202610",
+        "commonwealth-mas-panel-research-suppliers",
+        "commonwealth-pgpa-bodies-20261201"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-assistive-repair-qld",
+      "jurisdiction": "QLD",
+      "employer_class": "Suitable AT-HM equipment repairer through a registered Support at Home provider",
+      "occupation": "Technical repair or maintenance of funded assistive equipment",
+      "instrument_family": "Support at Home AT-HM assistive equipment repair and maintenance",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-qld",
+      "jurisdiction": "QLD",
+      "employer_class": "Contracted coordinator for an approved Support at Home modification",
+      "occupation": "AT-HM home modification project coordination and eligible equipment procurement administration",
+      "instrument_family": "Support at Home AT-HM contracted coordination and administration terms",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-qld",
+      "jurisdiction": "QLD",
+      "employer_class": "Associated provider supplying registered Support at Home domestic services",
+      "occupation": "Approved general house cleaning under a participant service agreement",
+      "instrument_family": "Support at Home domestic assistance through an associated provider",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-qld",
+      "jurisdiction": "QLD",
+      "employer_class": "Approved MAS Research and data collection supplier for an eligible Commonwealth health entity",
+      "occupation": "Commissioned health or aged-care research and data collection",
+      "instrument_family": "Commonwealth MAS Panel commissioned health research and data collection",
+      "source_ids": [
+        "commonwealth-mas-panel-guide-202610",
+        "commonwealth-mas-panel-research-suppliers",
+        "commonwealth-pgpa-bodies-20261201"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-assistive-repair-sa",
+      "jurisdiction": "SA",
+      "employer_class": "Suitable AT-HM equipment repairer through a registered Support at Home provider",
+      "occupation": "Technical repair or maintenance of funded assistive equipment",
+      "instrument_family": "Support at Home AT-HM assistive equipment repair and maintenance",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-sa",
+      "jurisdiction": "SA",
+      "employer_class": "Contracted coordinator for an approved Support at Home modification",
+      "occupation": "AT-HM home modification project coordination and eligible equipment procurement administration",
+      "instrument_family": "Support at Home AT-HM contracted coordination and administration terms",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-sa",
+      "jurisdiction": "SA",
+      "employer_class": "Associated provider supplying registered Support at Home domestic services",
+      "occupation": "Approved general house cleaning under a participant service agreement",
+      "instrument_family": "Support at Home domestic assistance through an associated provider",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-sa",
+      "jurisdiction": "SA",
+      "employer_class": "Approved MAS Research and data collection supplier for an eligible Commonwealth health entity",
+      "occupation": "Commissioned health or aged-care research and data collection",
+      "instrument_family": "Commonwealth MAS Panel commissioned health research and data collection",
+      "source_ids": [
+        "commonwealth-mas-panel-guide-202610",
+        "commonwealth-mas-panel-research-suppliers",
+        "commonwealth-pgpa-bodies-20261201"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-assistive-repair-tas",
+      "jurisdiction": "TAS",
+      "employer_class": "Suitable AT-HM equipment repairer through a registered Support at Home provider",
+      "occupation": "Technical repair or maintenance of funded assistive equipment",
+      "instrument_family": "Support at Home AT-HM assistive equipment repair and maintenance",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-tas",
+      "jurisdiction": "TAS",
+      "employer_class": "Contracted coordinator for an approved Support at Home modification",
+      "occupation": "AT-HM home modification project coordination and eligible equipment procurement administration",
+      "instrument_family": "Support at Home AT-HM contracted coordination and administration terms",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-tas",
+      "jurisdiction": "TAS",
+      "employer_class": "Associated provider supplying registered Support at Home domestic services",
+      "occupation": "Approved general house cleaning under a participant service agreement",
+      "instrument_family": "Support at Home domestic assistance through an associated provider",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-tas",
+      "jurisdiction": "TAS",
+      "employer_class": "Approved MAS Research and data collection supplier for an eligible Commonwealth health entity",
+      "occupation": "Commissioned health or aged-care research and data collection",
+      "instrument_family": "Commonwealth MAS Panel commissioned health research and data collection",
+      "source_ids": [
+        "commonwealth-mas-panel-guide-202610",
+        "commonwealth-mas-panel-research-suppliers",
+        "commonwealth-pgpa-bodies-20261201"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-assistive-repair-vic",
+      "jurisdiction": "VIC",
+      "employer_class": "Suitable AT-HM equipment repairer through a registered Support at Home provider",
+      "occupation": "Technical repair or maintenance of funded assistive equipment",
+      "instrument_family": "Support at Home AT-HM assistive equipment repair and maintenance",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-vic",
+      "jurisdiction": "VIC",
+      "employer_class": "Contracted coordinator for an approved Support at Home modification",
+      "occupation": "AT-HM home modification project coordination and eligible equipment procurement administration",
+      "instrument_family": "Support at Home AT-HM contracted coordination and administration terms",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-vic",
+      "jurisdiction": "VIC",
+      "employer_class": "Associated provider supplying registered Support at Home domestic services",
+      "occupation": "Approved general house cleaning under a participant service agreement",
+      "instrument_family": "Support at Home domestic assistance through an associated provider",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-vic",
+      "jurisdiction": "VIC",
+      "employer_class": "Approved MAS Research and data collection supplier for an eligible Commonwealth health entity",
+      "occupation": "Commissioned health or aged-care research and data collection",
+      "instrument_family": "Commonwealth MAS Panel commissioned health research and data collection",
+      "source_ids": [
+        "commonwealth-mas-panel-guide-202610",
+        "commonwealth-mas-panel-research-suppliers",
+        "commonwealth-pgpa-bodies-20261201"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-assistive-repair-wa",
+      "jurisdiction": "WA",
+      "employer_class": "Suitable AT-HM equipment repairer through a registered Support at Home provider",
+      "occupation": "Technical repair or maintenance of funded assistive equipment",
+      "instrument_family": "Support at Home AT-HM assistive equipment repair and maintenance",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-wa",
+      "jurisdiction": "WA",
+      "employer_class": "Contracted coordinator for an approved Support at Home modification",
+      "occupation": "AT-HM home modification project coordination and eligible equipment procurement administration",
+      "instrument_family": "Support at Home AT-HM contracted coordination and administration terms",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-athm-guidelines",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-wa",
+      "jurisdiction": "WA",
+      "employer_class": "Associated provider supplying registered Support at Home domestic services",
+      "occupation": "Approved general house cleaning under a participant service agreement",
+      "instrument_family": "Support at Home domestic assistance through an associated provider",
+      "source_ids": [
+        "support-at-home-manual-v4-4",
+        "support-at-home-agreed-prices"
+      ]
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-wa",
+      "jurisdiction": "WA",
+      "employer_class": "Approved MAS Research and data collection supplier for an eligible Commonwealth health entity",
+      "occupation": "Commissioned health or aged-care research and data collection",
+      "instrument_family": "Commonwealth MAS Panel commissioned health research and data collection",
+      "source_ids": [
+        "commonwealth-mas-panel-guide-202610",
+        "commonwealth-mas-panel-research-suppliers",
+        "commonwealth-pgpa-bodies-20261201"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "contracted-support-assistive-repair-act",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "technical_assistant",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-act",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "administrative_managerial",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-act",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "operational_support",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-act",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "research_academic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-assistive-repair-nsw",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "technical_assistant",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-nsw",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "administrative_managerial",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-nsw",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "operational_support",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-nsw",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "research_academic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-assistive-repair-nt",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "technical_assistant",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-nt",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "administrative_managerial",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-nt",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "operational_support",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-nt",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "research_academic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-assistive-repair-qld",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "technical_assistant",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-qld",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "administrative_managerial",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-qld",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "operational_support",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-qld",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "research_academic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-assistive-repair-sa",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "technical_assistant",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-sa",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "administrative_managerial",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-sa",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "operational_support",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-sa",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "research_academic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-assistive-repair-tas",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "technical_assistant",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-tas",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "administrative_managerial",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-tas",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "operational_support",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-tas",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "research_academic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-assistive-repair-vic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "technical_assistant",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-vic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "administrative_managerial",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-vic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "operational_support",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-vic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-assistive-repair-wa",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "technical_assistant",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-modification-coordination-wa",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "administrative_managerial",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-domestic-support-wa",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "operational_support",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "contracted-support-commissioned-health-research-wa",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "research_academic",
+        "sector": "contracted_service"
+      }
+    }
+  ]
+}
