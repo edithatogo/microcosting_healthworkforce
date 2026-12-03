@@ -209,6 +209,46 @@ def test_published_transition_quote_stops_after_last_published_day(
             )
 
 
+def test_calendar_wage_quote_cannot_start_before_its_published_date() -> None:
+    """A calendar date is a lower bound, including for a spanning quote."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    batch = PublishedWageCandidates.model_validate_json(
+        (root / "workforce-held-public-wage-source-rates.json").read_bytes(),
+    )
+    wage = next(
+        row
+        for row in batch.records
+        if row.candidate_id == "nt-schedule-11-ao3-salary-row-1-2025-11-17"
+    )
+    assert_that(wage.date_basis == "calendar" and wage.trigger_on == date(2025, 11, 17))
+    for period in (
+        (date(2025, 11, 16), date(2025, 11, 17)),
+        (date(2025, 11, 16), date(2025, 11, 18)),
+    ):
+        with pytest.raises(ValueError, match="published calendar trigger"):
+            published_wage_quote(
+                wage,
+                "year",
+                component="salary",
+                period=period,
+                known_from=date(2025, 11, 18),
+            )
+    for period in (
+        (date(2025, 11, 17), date(2025, 11, 18)),
+        (date(2025, 11, 18), date(2025, 11, 19)),
+    ):
+        quote = published_wage_quote(
+            wage,
+            "year",
+            component="salary",
+            period=period,
+            known_from=date(2025, 11, 18),
+        )
+        assert_that(quote.status == "candidate")
+        assert_that((quote.starts_on, quote.ends_on) == period)
+        assert_that(str(quote.amount) == wage.amounts_aud["year"])
+
+
 def test_wage_quote_without_a_last_day_or_at_date_max_remains_usable() -> None:
     """Do not invent an expiry or overflow the maximum representable date."""
     wage = PublishedWageCandidate(
