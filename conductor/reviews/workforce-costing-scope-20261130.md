@@ -16,11 +16,11 @@ A broad target can contain several such scopes. Review these scopes individually
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 96 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
-| Contracted service | 96 | 64 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
+| Contracted service | 96 | 96 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-A narrow reference is recorded for 544 targets. This includes 480
-employment targets and 64 contracted-service targets. Each reference applies
-to the documented scope.
+A narrow conditional reference is recorded for every one of the 576 targets.
+This includes 480 employment targets and 96 contracted-service targets.
+Use the specified scope and obtain case-specific evidence before costing.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
 three other national award references. Fifty-six medical-practitioner and
@@ -31,8 +31,7 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The 32 targets without a scoped reference still
-require applicable purchased-service terms or an evidence-based exclusion. The 1,329
+not an accepted price. All 576 broad defaults are excluded. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
@@ -53,10 +52,66 @@ Seven DVA service families add 56 links across the eight jurisdictions,
 including a second source route for NSW dental. The links cover physiotherapy,
 dental examinations, GP attendances, pathology, Aboriginal and Torres Strait
 Islander health services, pharmacy dose administration aids and ambulance.
-The 32 contracted-service cells still awaiting a narrow reference are the
-technical and assistant, administrative and managerial, operational and support,
-and research and academic families.
+At that checkpoint, 32 contracted-service cells still needed a reference
+across four families.
 [Fee examples and source limits](../../docs/unit_quote_cli.md#dva-treatment-fees)
+
+### Contracted support services and research — 3 December 2026
+
+The four routes below supply 32 first references across eight jurisdictions.
+
+| Family | Narrow route | Evidence needed to price a case |
+| --- | --- | --- |
+| Technical and assistant | Support at Home repair or maintenance of funded assistive equipment | Approved item and funding, warranty, responsible provider, qualified repairer and dated invoice |
+| Administrative and managerial | AT-HM contracted home modification coordination and eligible equipment procurement administration | Approved project, binding terms, agreed charge and the applicable equipment or modification cap |
+| Operational and support | Support at Home associated provider delivering general house cleaning | Eligible support plan, registered service, provider agreement, agreed inclusive fee and delivered hours |
+| Research and academic | Commissioned health research or data collection through the Commonwealth MAS Panel | Eligible commissioning entity, approved panellist and scope, actual delivery jurisdiction, order and priced deliverables |
+
+Support at Home allows an associated provider to deliver listed services.
+The agreement holds the actual charge. Standard domestic assistance includes
+administration and travel in the agreed unit price. AT-HM defines separate
+eligible administration and coordination activities subject to distinct caps.
+[Registered provider manual, sections 10 and 13](https://www.health.gov.au/sites/default/files/2026-09/support-at-home-program-manual-a-guide-for-registered-providers_0.pdf#page=130) ·
+[AT-HM guidelines, pages 36 to 39](https://www.health.gov.au/sites/default/files/2025-10/at-hm-scheme-guidelines_0.pdf#page=36)
+
+The Department of Health, Disability and Ageing is a non-corporate
+Commonwealth entity. The MAS Research category includes eligible health
+research suppliers. Supplier rates require the authorised quote or order
+for the actual work. [Entity list, page 12](https://www.finance.gov.au/sites/default/files/2026-11/pgpa-bodies-list.pdf#page=12) ·
+[MAS user guide, sections 3, 4, 14 and 15](https://www.finance.gov.au/sites/default/files/2026-10/mas-panel-user-guide-october-2026.pdf#page=4) ·
+[Panellists](https://www.finance.gov.au/government/procurement/whole-australian-government-procurement/management-advisory-services-panel/mas-panellists)
+
+#### Reproduce the AT-HM administration example
+
+The manual's four items total AUD 562.80. The lower of 10% of that bundle
+and AUD 500 is AUD 56.28. The manual separately records AUD 56.28 as the
+agreed administration charge. The existing reimbursement ledger prices
+that supplied eligible expense using the reviewed ceiling. An actual case
+needs its own agreement, eligible cost and approved funding. [Manual, pages 177 to 179](https://www.health.gov.au/sites/default/files/2026-09/support-at-home-program-manual-a-guide-for-registered-providers_0.pdf#page=177)
+
+```sh
+.venv/bin/python -I - <<'PY'
+import json
+from fractions import Fraction
+from pathlib import Path
+from microcosting_healthworkforce.reimbursement import (
+    ReimbursementPeriod,
+    build_reimbursement_ledger,
+)
+
+sample = Path("examples/dapane/support-at-home-administration-example.json")
+case = json.loads(sample.read_text())
+period = ReimbursementPeriod.model_validate_json(json.dumps(case["period"]))
+bundle = sum(map(Fraction, case["equipment_amounts_aud"].values()))
+limit = case["administration_limit"]
+assert period.cap is not None
+assert Fraction(period.cap) == min(
+    bundle * Fraction(limit["fraction_of_item_bundle"]),
+    Fraction(limit["max_aud"]),
+)
+print(build_reimbursement_ledger(period).total)  # 1407/25 AUD
+PY
+```
 
 ### Research and university appointments — 2 December 2026
 

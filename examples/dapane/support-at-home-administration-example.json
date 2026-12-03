@@ -1,0 +1,35 @@
+{
+  "source_id": "support-at-home-manual-v4-4",
+  "source_sha256": "53ac20705b39b0692687ebe3454be8ca751fbeb69be696ba30f849ebefa8b283",
+  "source_pages": [
+    177,
+    178,
+    179
+  ],
+  "equipment_amounts_aud": {
+    "shower_chair": "180.00",
+    "commode_chair": "150.00",
+    "walking_frame": "210.00",
+    "non_slip_mat": "22.80"
+  },
+  "administration_limit": {
+    "fraction_of_item_bundle": "0.10",
+    "max_aud": "500.00"
+  },
+  "period": {
+    "currency": "AUD",
+    "starts_on": "2026-12-03",
+    "ends_on": "2026-12-04",
+    "cap": "56.28",
+    "prior_use": "0",
+    "applicability_evidence": "Support at Home program manual v4.4, sections 13.4.3 and 13.4.4. One fictional reviewed AT administration scope and assigned date, based on the published equipment case.",
+    "claims": [
+      {
+        "claim_id": "published-equipment-administration",
+        "charged_on": "2026-12-03",
+        "eligible_amount": "56.28",
+        "approval_evidence": "The example records AUD 56.28 as the amount agreed for sourcing and purchasing the four items."
+      }
+    ]
+  }
+}

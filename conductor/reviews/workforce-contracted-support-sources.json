@@ -1,0 +1,88 @@
+{
+  "records": [
+    {
+      "source_id": "support-at-home-manual-v4-4",
+      "title": "Support at Home program manual: A guide for registered providers",
+      "uri": "https://www.health.gov.au/sites/default/files/2026-09/support-at-home-program-manual-a-guide-for-registered-providers_0.pdf",
+      "edition": "Version 4.4, September 2026, sections 10.2 to 10.6 and 13.4.3 to 13.4.5",
+      "jurisdiction": "AUS",
+      "kind": "government provider terms and worked example",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "53ac20705b39b0692687ebe3454be8ca751fbeb69be696ba30f849ebefa8b283",
+      "retrieved_at": "2026-12-03T07:27:17Z",
+      "reason": "Defines eligible domestic services, associated provider arrangements, agreed service prices and a capped equipment administration example."
+    },
+    {
+      "source_id": "support-at-home-athm-guidelines",
+      "title": "Assistive Technology and Home Modifications scheme guidelines",
+      "uri": "https://www.health.gov.au/sites/default/files/2025-10/at-hm-scheme-guidelines_0.pdf",
+      "edition": "Version 1, linked from the AT-HM programme, pages 36 to 39",
+      "jurisdiction": "AUS",
+      "kind": "government provider operating terms",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "cebf35bed075acdb6353b3e834a3831360dacf1143157f4060778f959cbbf4ac",
+      "retrieved_at": "2026-12-03T07:29:36Z",
+      "reason": "Supports eligible assistive equipment repair by a suitable supplier and subcontracted home modification coordination under scheme terms."
+    },
+    {
+      "source_id": "support-at-home-agreed-prices",
+      "title": "Prices for Support at Home participants",
+      "uri": "https://www.health.gov.au/our-work/support-at-home/charging-for-support-at-home-services/prices-for-support-at-home-participants",
+      "edition": "Provider pricing guidance captured 3 December 2026",
+      "jurisdiction": "AUS",
+      "kind": "government pricing guidance",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "7b3e66de9fdc4a3fd30530b86d490d436aa66adf9536eb90471cb88a98ad33ce",
+      "retrieved_at": "2026-12-03T07:28:32Z",
+      "reason": "Requires provider-specific agreed prices. One-off equipment work applies the invoiced cost and separate eligible administration or coordination limits."
+    },
+    {
+      "source_id": "commonwealth-mas-panel-guide-202610",
+      "title": "Management Advisory Services Panel User Guide",
+      "uri": "https://www.finance.gov.au/sites/default/files/2026-10/mas-panel-user-guide-october-2026.pdf",
+      "edition": "October 2026, SON3751667, sections 3 to 4 and 14 to 15",
+      "jurisdiction": "AUS",
+      "kind": "government procurement arrangement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "c6707e80c4d72bd2c11041a059ed6f09bc1326a67675fe1b37f162560d96b3f2",
+      "retrieved_at": "2026-12-03T07:27:17Z",
+      "reason": "Identifies Research as a service category, applicable Commonwealth entity rules and required service scope and quoted fees."
+    },
+    {
+      "source_id": "commonwealth-mas-panel-research-suppliers",
+      "title": "Management Advisory Services Panel panellists",
+      "uri": "https://www.finance.gov.au/government/procurement/whole-australian-government-procurement/management-advisory-services-panel/mas-panellists",
+      "edition": "Finance panellist catalogue captured 3 December 2026",
+      "jurisdiction": "AUS",
+      "kind": "government supplier catalogue",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "5bb20b216894b31f19f4149a8b7f427e6d2718560d2c032712c4a89b185cb52b",
+      "retrieved_at": "2026-12-03T07:28:33Z",
+      "reason": "The Australian Catholic University and University of Newcastle are listed for Research and data collection. ACU describes nursing and public-health capability."
+    },
+    {
+      "source_id": "commonwealth-pgpa-bodies-20261201",
+      "title": "List of Commonwealth entities and companies under the PGPA Act",
+      "uri": "https://www.finance.gov.au/sites/default/files/2026-11/pgpa-bodies-list.pdf",
+      "edition": "1 December 2026 edition, PDF page 12",
+      "jurisdiction": "AUS",
+      "kind": "government eligibility register",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "4c89e75875a740a35b77071ad373cd6e20f884472028e89597fc48ea9d7b567f",
+      "retrieved_at": "2026-12-03T07:30:48Z",
+      "reason": "Names the Department of Health, Disability and Ageing as a non-corporate Commonwealth entity."
+    }
+  ]
+}

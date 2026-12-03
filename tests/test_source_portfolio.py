@@ -33,14 +33,14 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 371
-_SOURCE_RECORD_COUNT = 235
+_FINE_SCOPE_COUNT = 403
+_SOURCE_RECORD_COUNT = 241
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
-    600,
+    632,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    228,
+    234,
 )
 
 
@@ -227,12 +227,7 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
             if target.sector == "public"
         ),
     )
-    assert_that(
-        all(
-            target.sector == "contracted_service"
-            for target in portfolio.review.unlinked_broad
-        ),
-    )
+    assert_that(not portfolio.review.unlinked_broad)
     tas_allied = GapTarget("TAS", "allied_health", "public")
     tas_research = GapTarget("TAS", "allied_health", "research_academic")
     assert_that(
@@ -545,32 +540,10 @@ def test_source_follow_up_preserves_scope_and_historical_identity(
     contracted = [item for item in broad if item["sector"] == "contracted_service"]
     contracted_cells = 96
     assert_that(len(contracted) == contracted_cells)
-    contract_references = {
-        (item["jurisdiction"], item["profession_family"])
-        for item in contracted
-        if item["scoped_reference"] is not None
-    }
-    sourced_families = {
-        "aboriginal_torres_strait_islander_health",
-        "allied_health",
-        "ambulance_paramedic",
-        "dental",
-        "health_science_pathology",
-        "medical",
-        "nursing_midwifery",
-        "pharmacy",
-    }
-    assert_that(
-        contract_references
-        == {
-            (jurisdiction, family)
-            for jurisdiction in ("ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA")
-            for family in sourced_families
-        },
-    )
     assert_that(
         all(
-            item["owner_role"] == "service_cost_reviewer"
+            item["scoped_reference"] is not None
+            and item["owner_role"] == "service_cost_reviewer"
             and item["default_costing"] == "excluded"
             for item in contracted
         ),
