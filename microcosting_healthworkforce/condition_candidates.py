@@ -146,6 +146,12 @@ def published_wage_quote(
     if wage.date_basis == "first_full_pay_period" and starts_on < wage.trigger_on:
         msg = "Quote cannot start before the published pay-period trigger"
         raise ValueError(msg)
+    if (
+        wage.last_published_day is not None
+        and (ends_on - wage.last_published_day).days > 1
+    ):
+        msg = "Quote cannot extend beyond the table's last published day"
+        raise ValueError(msg)
     return UnitQuote(
         quote_id=":".join(
             escape_identifier(part, safe="")

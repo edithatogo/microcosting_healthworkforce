@@ -896,6 +896,24 @@ the focused candidate and unit-quote tests (42 cases); an independently installe
 wheel also priced a reviewed synthetic quote exactly and preserved the later-source
 retrospective case.
 
+### Published wage quote boundary — 4 December 2026
+
+The published-wage adapter rejects a candidate quote extending beyond an
+explicit last published table day. That day is inclusive and the quote end is
+exclusive. A table without a stated last day retains its prior behavior;
+the guard does not invent an expiry or establish legal coverage. A modified
+quote and any actual appointment, variation or pay-period boundary require
+separate review.
+
+The two MA000027 transitional wage candidates record 31 December 2026 as
+their last published day. Previously the adapter could create a candidate
+quote entirely in January 2027. Focused checks now cover both transitions,
+the final-day boundary, a calendar-based leap day, unchanged unbounded behavior
+and the maximum representable date. A clean installed Python 3.15.2 wheel
+reproduced both bounded cases; an unbounded quote's JSON matched the earlier
+installed provider byte for byte. This is a conversion safeguard, not
+acceptance of either rate or proof of any worker's entitlement.
+
 ### Historical national-award wage candidates — 4 December 2026
 
 A private source-linked batch uses the existing wage importer for 128

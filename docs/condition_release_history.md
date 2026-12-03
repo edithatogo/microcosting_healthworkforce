@@ -275,11 +275,15 @@ quote = published_wage_quote(
 
 The caller supplies a half-open interval and the knowledge date. For a
 first-full-pay-period trigger, the start cannot precede the trigger; use the
-reviewed payroll calendar to establish the actual boundary. Calendar-based
-table dates do not by themselves establish pay applicability. No annual/period
-conversion is performed. Retain the original candidate batch, its fingerprint,
-the appointment and date review evidence: the quote alone does not include the
-candidate's classification, trigger or date basis. The quote starts as
+reviewed payroll calendar to establish the actual boundary. If a last published
+day is supplied, it is inclusive: the quote's exclusive end cannot be later
+than the following day. A missing last day does not imply an expiry. This
+conversion guard does not establish legal applicability or validate a later
+modified quote. Calendar-based table dates do not by themselves establish
+pay applicability. No annual/period conversion is performed. Retain the
+original candidate batch, its fingerprint, the appointment and date review
+evidence: the quote alone does not include the candidate's classification,
+trigger, last published day or date basis. The quote starts as
 `candidate` and cannot be priced until explicitly accepted into a release with
 the existing source, scope, hash and knowledge checks.
 

@@ -170,6 +170,100 @@ def test_published_wage_column_is_an_unaccepted_exact_quote() -> None:
         )
 
 
+@pytest.mark.parametrize(
+    "candidate_id",
+    [
+        "ma000027-dental-assistant-level3-20260701",
+        "ma000027-pathology-collector-level5-20260701",
+    ],
+)
+def test_published_transition_quote_stops_after_last_published_day(
+    candidate_id: str,
+) -> None:
+    """The stated final day is inclusive, while the quote end is exclusive."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    batch = PublishedWageCandidates.model_validate_json(
+        (root / "workforce-national-award-source-rates.json").read_bytes(),
+    )
+    wage = next(row for row in batch.records if row.candidate_id == candidate_id)
+    assert_that(wage.last_published_day == date(2026, 12, 31))
+    final_day = published_wage_quote(
+        wage,
+        "hour",
+        component="salary",
+        period=(date(2026, 12, 31), date(2027, 1, 1)),
+        known_from=date(2026, 12, 1),
+    )
+    assert_that(final_day.status == "candidate")
+    for period in (
+        (date(2026, 12, 31), date(2027, 1, 2)),
+        (date(2027, 1, 1), date(2027, 2, 1)),
+    ):
+        with pytest.raises(ValueError, match="last published day"):
+            published_wage_quote(
+                wage,
+                "hour",
+                component="salary",
+                period=period,
+                known_from=date(2026, 12, 1),
+            )
+
+
+def test_wage_quote_without_a_last_day_or_at_date_max_remains_usable() -> None:
+    """Do not invent an expiry or overflow the maximum representable date."""
+    wage = PublishedWageCandidate(
+        candidate_id="synthetic-wage-boundary",
+        classification="Synthetic grade",
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        citation="Synthetic wage table",
+        trigger_on=date(2026, 1, 1),
+        date_basis="calendar",
+        amounts_aud={"hour": "10"},
+    )
+    period = (date(9999, 12, 30), date.max)
+    for candidate in (wage, wage.model_copy(update={"last_published_day": date.max})):
+        quote = published_wage_quote(
+            candidate,
+            "hour",
+            component="salary",
+            period=period,
+            known_from=date(2026, 2, 1),
+        )
+        assert_that((quote.starts_on, quote.ends_on) == period)
+
+
+def test_calendar_wage_quote_respects_inclusive_leap_day() -> None:
+    """Calendar-based tables use the same inclusive source boundary."""
+    wage = PublishedWageCandidate(
+        candidate_id="synthetic-calendar-wage",
+        classification="Synthetic grade",
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        citation="Synthetic dated table",
+        trigger_on=date(2024, 1, 1),
+        date_basis="calendar",
+        last_published_day=date(2024, 2, 29),
+        amounts_aud={"hour": "10"},
+    )
+    last_day = published_wage_quote(
+        wage,
+        "hour",
+        component="salary",
+        period=(date(2024, 2, 29), date(2024, 3, 1)),
+        known_from=date(2024, 3, 1),
+    )
+    assert_that(last_day.status == "candidate")
+    with pytest.raises(ValueError, match="last published day"):
+        published_wage_quote(
+            wage,
+            "hour",
+            component="salary",
+            period=(date(2024, 2, 29), date(2024, 3, 2)),
+            known_from=date(2024, 3, 1),
+        )
+
+
 def test_published_ordinary_hours_stay_with_their_source_and_wage_rows() -> None:
     """Preserve source-specific minutes and reject misleading links."""
     root = Path(__file__).resolve().parents[1] / "conductor/reviews"
