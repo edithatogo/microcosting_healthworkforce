@@ -1,5 +1,5 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""Cost reviewed NT medical overtime, emergency duty and standby."""
+"""Cost reviewed NT medical overtime, standby, emergency duty and excess travel."""
 
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
@@ -14,6 +14,7 @@ from pydantic import AwareDatetime, Field, model_validator
 from microcosting_healthworkforce.recall_windows import uncovered_intervals
 from microcosting_healthworkforce.started_units import ExposureInterval, TimedExposure
 from microcosting_healthworkforce.unit_quotes import (
+    NonnegativeQuantity,
     QuoteModel,
     QuoteQuantity,
     UnitQuote,
@@ -32,6 +33,9 @@ _SALARY_YEAR_PER_HOUR = Fraction(6, 313 * 38)
 _IMMEDIATE_ROSTER_FRACTION = Fraction(21, 100)
 _EMERGENCY_RATE_MULTIPLIER = Fraction(2)
 _EMERGENCY_MINIMUM_HOURS = Fraction(2)
+_MINIMUM_DAILY_TRAVEL = Fraction(1, 2)
+_MINIMUM_PERIOD_TRAVEL = Fraction(5, 2)
+_MAXIMUM_DAILY_TRAVEL_CLAIM = Fraction(5)
 _SPECIALIST_CLASSES = {
     *(f"SMO1.{point}" for point in range(1, 7)),
     *(f"SMO2.{point}" for point in range(1, 4)),
@@ -229,6 +233,50 @@ class NTEmergencyDutyRequest(_NTMedicalDutyRequest[Literal["nt_emergency_duty"]]
         return self
 
 
+class NTTravelDay(QuoteModel):
+    """Reviewed Darwin-local on-duty travel, excess time and overlap on one day."""
+
+    day: date
+    on_duty_hours: NonnegativeQuantity
+    excess_hours: NonnegativeQuantity
+    already_paid_excess_hours: NonnegativeQuantity
+
+    @model_validator(mode="after")
+    def check_hours(self) -> Self:
+        """Require nested quantities with no duplicate paid overlap."""
+        if not (
+            Fraction(self.already_paid_excess_hours)
+            <= Fraction(self.excess_hours)
+            <= Fraction(self.on_duty_hours)
+        ):
+            msg = "Paid travel must be within the excess hours and total on-duty travel"
+            raise ValueError(msg)
+        return self
+
+
+class NTExcessTravelCashRequest(
+    _NTMedicalDutyRequest[Literal["nt_excess_travel_cash"]],
+):
+    """One complete pay-period claim for the approved single-time cash alternative."""
+
+    period_starts_on: date
+    period_ends_on: date
+    days: tuple[NTTravelDay, ...] = Field(min_length=1)
+    history_complete: Literal[True]
+    time_off_unavailable: Literal[True]
+
+    @model_validator(mode="after")
+    def check_period(self) -> Self:
+        """Require distinct days in the reviewed half-open pay period."""
+        dates = [entry.day for entry in self.days]
+        if dates != sorted(set(dates)) or any(
+            not self.period_starts_on <= day < self.period_ends_on for day in dates
+        ):
+            msg = "Use distinct ordered travel days within one reviewed pay period"
+            raise ValueError(msg)
+        return self
+
+
 @dataclass(frozen=True)
 class NTCallbackInterval:
     """Exact dated quote ledger and the highest rate used in the interval."""
@@ -300,6 +348,16 @@ class NTEmergencyDutyResult:
     payable: Fraction
 
 
+@dataclass(frozen=True)
+class NTExcessTravelCashResult:
+    """Keep actual on-duty travel, payable daily hours and the exact cash ledger."""
+
+    request: NTExcessTravelCashRequest
+    period_on_duty_hours: Fraction
+    cash_hours_by_date: dict[date, Fraction]
+    prices: UnitQuoteResult
+
+
 def _multiplier(day: date, holidays: tuple[date, ...]) -> Fraction:
     if day in holidays:
         return Fraction(5, 2)
@@ -307,7 +365,9 @@ def _multiplier(day: date, holidays: tuple[date, ...]) -> Fraction:
 
 
 type _AttendanceRequest = NTCallbackRequest | NTMedicalOvertimeRequest
-type _SalaryDutyRequest = NTImmediateRosterRequest | NTEmergencyDutyRequest
+type _SalaryDutyRequest = (
+    NTImmediateRosterRequest | NTEmergencyDutyRequest | NTExcessTravelCashRequest
+)
 
 
 @dataclass(frozen=True)
@@ -373,7 +433,10 @@ class _NTPrices[Request: _AttendanceRequest | _SalaryDutyRequest]:
             penalty = _IMMEDIATE_ROSTER_FRACTION
         elif isinstance(request, NTEmergencyDutyRequest):
             penalty = _EMERGENCY_RATE_MULTIPLIER
-        elif request.attendances[0].duty == "training":
+        elif (
+            isinstance(request, NTExcessTravelCashRequest)
+            or request.attendances[0].duty == "training"
+        ):
             penalty = Fraction(1)
         else:
             penalty = _multiplier(day, request.public_holidays)
@@ -678,4 +741,43 @@ def price_nt_emergency_duty(
         actual,
         minimum,
         max(actual.total, minimum.total),
+    )
+
+
+def price_nt_excess_travel_cash(
+    release: UnitQuoteRelease,
+    request: NTExcessTravelCashRequest,
+) -> NTExcessTravelCashResult:
+    """Apply the clause 53 cash thresholds and pay approved excess at single time."""
+    request = NTExcessTravelCashRequest.model_validate_json(request.model_dump_json())
+    pricer = _medical_duty_prices(release, request)
+    period_hours = sum(
+        (Fraction(day.on_duty_hours) for day in request.days),
+        Fraction(0),
+    )
+    cash_hours = {
+        day.day: (
+            min(
+                Fraction(day.excess_hours) - Fraction(day.already_paid_excess_hours),
+                _MAXIMUM_DAILY_TRAVEL_CLAIM,
+            )
+            if period_hours >= _MINIMUM_PERIOD_TRAVEL
+            and Fraction(day.on_duty_hours) >= _MINIMUM_DAILY_TRAVEL
+            else Fraction(0)
+        )
+        for day in request.days
+    }
+    if not any(cash_hours.values()):
+        pricer.rate(request.days[0].day)
+    quantities = tuple(
+        quantity
+        for day, hours in cash_hours.items()
+        if hours
+        for quantity in pricer.hours_on(day, "excess-travel", hours)[0]
+    )
+    return NTExcessTravelCashResult(
+        request,
+        period_hours,
+        cash_hours,
+        price_units(pricer.release, quantities),
     )

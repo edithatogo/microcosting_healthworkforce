@@ -18,10 +18,12 @@ from microcosting_healthworkforce.condition_candidates import (
 from microcosting_healthworkforce.nt_specialist_callback import (
     NTCallbackRequest,
     NTEmergencyDutyRequest,
+    NTExcessTravelCashRequest,
     NTImmediateRosterRequest,
     NTMedicalOvertimeRequest,
     OvertimeDuty,
     price_nt_emergency_duty,
+    price_nt_excess_travel_cash,
     price_nt_immediate_roster,
     price_nt_medical_overtime,
     price_nt_specialist_callback,
@@ -31,6 +33,7 @@ from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from microcosting_healthworkforce.unit_quotes_cli import (
     NTCallbackRun,
     NTEmergencyDutyRun,
+    NTExcessTravelCashRun,
     NTImmediateRosterRun,
     NTMedicalOvertimeRun,
     main,
@@ -446,7 +449,9 @@ def _span(start: str, end: str) -> dict[str, str]:
 def _duty_cli(
     tmp_path: Path,
     release: UnitQuoteRelease,
-    request: NTImmediateRosterRequest | NTEmergencyDutyRequest,
+    request: NTImmediateRosterRequest
+    | NTEmergencyDutyRequest
+    | NTExcessTravelCashRequest,
 ) -> bytes:
     release_path, request_path, output_path = (
         tmp_path / name for name in ("release.json", "request.json", "output.json")
@@ -618,4 +623,109 @@ def test_nt_emergency_rejects_overlaps_and_an_unrelated_guarantee_date(
             price_nt_emergency_duty(
                 salary_release,
                 emergency_request.model_copy(update=change),
+            )
+
+
+def _travel_claim(
+    release: UnitQuoteRelease,
+    rows: tuple[tuple[str, str, str, str], ...],
+) -> NTExcessTravelCashRequest:
+    return NTExcessTravelCashRequest.model_validate_json(
+        json.dumps(
+            _annual_duty_basis(release)
+            | {
+                "mode": "nt_excess_travel_cash",
+                "period_starts_on": "2027-01-14",
+                "period_ends_on": "2027-01-28",
+                "history_complete": True,
+                "time_off_unavailable": True,
+                "days": [
+                    {
+                        "day": day,
+                        "on_duty_hours": on_duty,
+                        "excess_hours": excess,
+                        "already_paid_excess_hours": already_paid,
+                    }
+                    for day, on_duty, excess, already_paid in rows
+                ],
+            },
+        ),
+    )
+
+
+def test_nt_excess_travel_cash_applies_cap_and_paid_exclusion(
+    salary_release: UnitQuoteRelease,
+    tmp_path: Path,
+) -> None:
+    """Price only eligible excess time, with the correct rate at each date."""
+    request = _travel_claim(
+        salary_release,
+        (
+            ("2027-01-14", "7", "25/4", "3/4"),
+            ("2027-01-16", "1/2", "1/2", "0"),
+            ("2027-01-17", "1/4", "1/4", "0"),
+            ("2027-01-18", "2", "5/4", "1/2"),
+        ),
+    )
+    run = TypeAdapter(NTExcessTravelCashRun).validate_json(
+        _duty_cli(tmp_path, salary_release, request),
+    )
+    assert_that(run.result.period_on_duty_hours == Fraction(39, 4))
+    assert_that(
+        run.result.cash_hours_by_date
+        == {
+            date(2027, 1, 14): Fraction(5),
+            date(2027, 1, 16): Fraction(1, 2),
+            date(2027, 1, 17): Fraction(0),
+            date(2027, 1, 18): Fraction(3, 4),
+        },
+    )
+    expected = Fraction(6 * 95_084, 313 * 38) * Fraction(25, 4)
+    assert_that(run.result.prices.total == expected)
+
+
+@pytest.mark.parametrize(
+    ("on_duty", "paid_hours"),
+    [("2", Fraction(3, 2)), ("7/4", Fraction(0))],
+)
+def test_nt_excess_travel_cash_uses_on_duty_period_threshold(
+    salary_release: UnitQuoteRelease,
+    on_duty: str,
+    paid_hours: Fraction,
+) -> None:
+    """Test the inclusive 2.5-hour threshold separately from excess hours."""
+    request = _travel_claim(
+        salary_release,
+        (("2027-01-14", on_duty, "1", "0"), ("2027-01-16", "1/2", "1/2", "0")),
+    )
+    result = price_nt_excess_travel_cash(salary_release, request)
+    assert_that(sum(result.cash_hours_by_date.values(), Fraction(0)) == paid_hours)
+    assert_that(bool(result.prices.rows) == bool(paid_hours))
+
+
+def test_nt_excess_travel_cash_requires_a_valid_unpaid_claim(
+    salary_release: UnitQuoteRelease,
+) -> None:
+    """Reject duplicated days, impossible overlap and an available time-off route."""
+    request = _travel_claim(
+        salary_release,
+        (("2027-01-14", "3", "2", "0"),),
+    )
+    day = request.days[0]
+    for change, message in (
+        ({"days": (day, day)}, "distinct ordered travel days"),
+        (
+            {
+                "days": (
+                    day.model_copy(update={"already_paid_excess_hours": Fraction(3)}),
+                ),
+            },
+            "within the excess hours",
+        ),
+        ({"time_off_unavailable": False}, "time_off_unavailable"),
+    ):
+        with pytest.raises(ValueError, match=message):
+            price_nt_excess_travel_cash(
+                salary_release,
+                request.model_copy(update=change),
             )

@@ -358,6 +358,28 @@ with `annual_salary_additions`. Supply `eligibility_verified: true`,
 
 [NT medical agreement, clauses 51.9–51.10 and 52](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=66)
 
+## NT remote-community excess travel cash
+
+Use `mode: "nt_excess_travel_cash"` for a complete reviewed pay-period
+claim under clause 53. Supply its inclusive `period_starts_on` and exclusive
+`period_ends_on`, the accepted NT AUD salary quote and the agreement hash.
+Set `history_complete`, `eligibility_verified` and `time_off_unavailable`
+to true for the assessed cash route. Use `basis` for the approved scope,
+including the remote-community travel assignment and the cash decision.
+
+Provide one entry in `days` per reviewed Darwin-local remote-community travel date. Each
+entry records `day`, `on_duty_hours`, `excess_hours` outside ordinary
+duty, and `already_paid_excess_hours` covered by an overlapping overtime,
+penalty or comparable payment. The supplied overlap is the duration of
+that paid time counted once.
+
+The result retains the full on-duty travel total. It applies the
+30-minute daily and 2.5-hour pay-period thresholds to on-duty travel.
+Each qualifying day pays the uncompensated excess up to five hours at
+single time, using the accepted salary quote for that date. The output
+shows each day's cash hours and the exact unit-quote ledger.
+[NT medical agreement, clause 53, PDF pp. 68–69](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=68)
+
 ## Output and exact arithmetic
 
 The output envelope carries `schema_version: 1`, explicit `mode`, snapshot

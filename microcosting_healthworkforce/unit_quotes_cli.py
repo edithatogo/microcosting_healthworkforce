@@ -32,11 +32,14 @@ from microcosting_healthworkforce.nt_specialist_callback import (
     NTCallbackResult,
     NTEmergencyDutyRequest,
     NTEmergencyDutyResult,
+    NTExcessTravelCashRequest,
+    NTExcessTravelCashResult,
     NTImmediateRosterRequest,
     NTImmediateRosterResult,
     NTMedicalOvertimeRequest,
     NTMedicalOvertimeResult,
     price_nt_emergency_duty,
+    price_nt_excess_travel_cash,
     price_nt_immediate_roster,
     price_nt_medical_overtime,
     price_nt_specialist_callback,
@@ -104,6 +107,7 @@ type QuoteRequest = Annotated[
     | NTCallbackRequest
     | NTImmediateRosterRequest
     | NTEmergencyDutyRequest
+    | NTExcessTravelCashRequest
     | NTMedicalOvertimeRequest,
     Field(discriminator="mode"),
 ]
@@ -197,6 +201,47 @@ class NTEmergencyDutyRun(_QuoteRun):
     result: NTEmergencyDutyResult
 
 
+@dataclass(frozen=True)
+class NTExcessTravelCashRun(_QuoteRun):
+    """Keep the complete travel claim and single-time price ledger."""
+
+    mode: Literal["nt_excess_travel_cash"]
+    as_of: None
+    result: NTExcessTravelCashResult
+
+
+def _nt_duty_run(
+    release: UnitQuoteRelease,
+    request: (
+        NTImmediateRosterRequest | NTEmergencyDutyRequest | NTExcessTravelCashRequest
+    ),
+    request_sha256: str,
+) -> _QuoteRun:
+    if isinstance(request, NTImmediateRosterRequest):
+        return NTImmediateRosterRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_immediate_roster(release, request),
+        )
+    if isinstance(request, NTEmergencyDutyRequest):
+        return NTEmergencyDutyRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_emergency_duty(release, request),
+        )
+    return NTExcessTravelCashRun(
+        1,
+        request.mode,
+        None,
+        request_sha256,
+        price_nt_excess_travel_cash(release, request),
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     """Validate a request, call the selected calculator and create one new output."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -243,22 +288,15 @@ def main(argv: list[str] | None = None) -> int:
                 request_sha256,
                 price_nt_medical_overtime(release, request),
             )
-        elif isinstance(request, NTImmediateRosterRequest):
-            run = NTImmediateRosterRun(
-                1,
-                request.mode,
-                None,
-                request_sha256,
-                price_nt_immediate_roster(release, request),
-            )
-        elif isinstance(request, NTEmergencyDutyRequest):
-            run = NTEmergencyDutyRun(
-                1,
-                request.mode,
-                None,
-                request_sha256,
-                price_nt_emergency_duty(release, request),
-            )
+        elif isinstance(
+            request,
+            (
+                NTImmediateRosterRequest,
+                NTEmergencyDutyRequest,
+                NTExcessTravelCashRequest,
+            ),
+        ):
+            run = _nt_duty_run(release, request, request_sha256)
         elif isinstance(request, NTRuralRetentionRequest):
             run = NTRuralRetentionRun(
                 1,
