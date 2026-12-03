@@ -847,9 +847,16 @@ between a parameter and its reviewed source column.
 The [published wage intake](../../../docs/condition_release_history.md#published-wage-candidates)
 retains printed calendar dates and fortnight amounts alongside the existing
 first-full-pay-period, weekly, annual and hourly records. The installed
-successor command accepts one explicitly selected reviewed wage file and
-binds its bytes to the same held source registry and workbook crosswalk.
-Each wage candidate ID is unique.
+successor command accepts repeatable explicitly selected wage and allowance
+files, binding their bytes to the held source registry and workbook crosswalk.
+The published-wage quote adapter copies one selected amount, unit, source hash
+and citation into an unaccepted direct-unit quote without conversion. The caller
+supplies the interval and evidence knowledge date and retains the originating
+candidate, payroll calendar and appointment review. The first-full-period
+trigger is a lower bound, not proof of a payroll boundary. Python 3.15.2 passed
+the focused candidate and unit-quote tests (42 cases); an independently installed
+wheel also priced a reviewed synthetic quote exactly and preserved the later-source
+retrospective case.
 
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Independently inspect sampled and material numeric/rule citations and full

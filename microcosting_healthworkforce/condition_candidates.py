@@ -18,6 +18,7 @@ from microcosting_healthworkforce.conditions import (
     OptionalEmploymentBasis,
     WorkbookConditionOrigin,
 )
+from microcosting_healthworkforce.unit_quotes import UnitQuote
 lazy from microcosting_healthworkforce.source_registry import SourceRegistry
 lazy from microcosting_healthworkforce.superannuation import (
     GeneralSuperannuationSchedule,
@@ -69,6 +70,42 @@ class PublishedWageCandidate(BaseModel):
             msg = "Published wage table ends before its trigger"
             raise ValueError(msg)
         return self
+
+
+def published_wage_quote(
+    wage: PublishedWageCandidate,
+    unit: Literal["year", "fortnight", "week", "hour"],
+    *,
+    component: str,
+    period: tuple[date, date],
+    known_from: date,
+) -> UnitQuote:
+    """Copy a published column to an unaccepted quote without conversion.
+
+    The caller supplies reviewed dates and must retain the originating wage
+    candidate and its pay-period evidence separately.
+    """
+    wage = PublishedWageCandidate.model_validate(wage.model_dump())
+    starts_on, ends_on = period
+    if unit not in wage.amounts_aud:
+        msg = "Selected wage unit was not published"
+        raise ValueError(msg)
+    if wage.date_basis == "first_full_pay_period" and starts_on < wage.trigger_on:
+        msg = "Quote cannot start before the published pay-period trigger"
+        raise ValueError(msg)
+    return UnitQuote(
+        quote_id=f"{wage.source_id}:{wage.candidate_id}:{unit}",
+        component=component,
+        unit=unit,
+        amount=Decimal(wage.amounts_aud[unit]),
+        starts_on=starts_on,
+        ends_on=ends_on,
+        known_from=known_from,
+        source_id=wage.source_id,
+        source_sha256=wage.source_sha256,
+        citation=wage.citation,
+        status="candidate",
+    )
 
 
 class _PublishedWageCondition(BaseModel):
