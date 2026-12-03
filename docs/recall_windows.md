@@ -284,6 +284,40 @@ Medicare eligibility and other agreement or Award interactions require separate
 review. Clause 38.5 addresses overlapping recall payments.
 [Signed agreement, clauses 38.4–38.5](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=27)
 
+### SA Consultant consultation-only Medicare election
+
+Clause 38.4.2 specifies an additional 50% of the applicable hourly rate plus
+Schedule 4.4 for consultation-only recall. The existing unit-quote snapshot
+can price a reviewed allocation without another calculation mode. In the
+[fictional release](../examples/unit_quotes/sa_consultation_release.json) and
+[request](../examples/unit_quotes/sa_consultation_request.json), a 45-minute
+consultation uses a [fictional AUD 120 hourly basis](../examples/unit_quotes/sa_consultation_fictional_basis.txt)
+and the agreement's AUD 38.48 Schedule 4.4 amount for Consultant steps 1–4.
+The example assumes a non-public-holiday Monday, 09:00–09:45, in the first
+three hours. These facts and the selected pay-period column are caller reviews,
+not determinations made by the snapshot command.
+
+The `3/8` base-quote quantity represents half of the actual `3/4` hour;
+the Schedule 4.4 quantity is `3/4` hour. Their additions are AUD 45 and 28.86,
+for exact AUD `3693/50` (73.86). The first quantity is a pricing factor, not
+an assertion that the consultation lasted 22.5 minutes.
+
+```sh
+.venv/bin/microcosting-healthworkforce-units \
+  --release examples/unit_quotes/sa_consultation_release.json \
+  --request examples/unit_quotes/sa_consultation_request.json \
+  --output /private/path/to/sa-consultation-result.json
+```
+
+The caller must verify the designation, authorised recall, election,
+appointment, applicable hourly basis, rate and date. Schedule 4.4's table
+caption describes ordinary-day 8am–midnight first-three-hour recall, while
+clause 38.4.2 refers to that schedule for each hour. Application outside the
+example's reviewed assumptions, the three-hour minimum, rounding and total
+recall pay remain open. No real employee eligibility or payment is inferred.
+[Clause 38.4.2](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=27)
+· [Schedule 4.4](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=51)
+
 ### SA Consultant private-vehicle recall travel
 
 `price_sa_recall_vehicle` and CLI mode `sa_recall_vehicle` price reviewed

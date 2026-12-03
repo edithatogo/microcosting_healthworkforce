@@ -302,6 +302,8 @@ Mode `sa_medicare_recall` applies the reviewed procedural item terms while
 retaining the original item quantities and their source-qualified quotes.
 The [fictional example and limits](recall_windows.md#sa-consultant-procedural-medicare-election)
 show the request, exact amounts and unresolved payroll interactions.
+The existing snapshot mode also supports a [reviewed consultation-only
+arithmetic example](recall_windows.md#sa-consultant-consultation-only-medicare-election).
 
 ## SA Consultant recall vehicle travel
 

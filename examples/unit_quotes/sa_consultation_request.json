@@ -1,0 +1,24 @@
+{
+  "mode": "snapshot",
+  "as_of": "2022-05-02",
+  "quantities": [
+    {
+      "quantity_id": "half-base",
+      "quote_id": "fictional-base",
+      "unit": "hour",
+      "quantity": "3/8",
+      "valued_on": "2022-05-02",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Fictional non-public-holiday Monday 09:00–09:45 consultation in first three hours"
+    },
+    {
+      "quantity_id": "schedule",
+      "quote_id": "schedule-4-4",
+      "unit": "hour",
+      "quantity": "3/4",
+      "valued_on": "2022-05-02",
+      "quantity_kind": "analyst_assumption",
+      "basis": "Fictional non-public-holiday Monday 09:00–09:45 consultation in first three hours"
+    }
+  ]
+}
