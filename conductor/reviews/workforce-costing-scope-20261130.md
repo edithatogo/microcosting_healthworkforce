@@ -3,10 +3,11 @@
 The [decision register](workforce-costing-scope-20261130.csv) covers the
 same 576 unique targets as the [original screen](workforce-source-gap-screening-20261106.csv).
 It records the industrial-system route, evidence for a specific scope where
-available, and the reason to exclude a default price for each target. A cost
-release needs the employer, occupation and classification, basis of employment,
-operative instrument and valuation date. A broad target can contain several
-such scopes. Review these scopes individually.
+available, and the reason to exclude a default price for each target. An
+employee cost release needs the employer, occupation and classification,
+employment basis, operative instrument and valuation date. A purchased-service
+case needs its own provider terms, approved item, valuation date and fee basis.
+A broad target can contain several such scopes. Review these scopes individually.
 
 | Sector | Targets | Targets with a narrow conditional reference | Required decision |
 | --- | ---: | ---: | --- |
@@ -15,10 +16,10 @@ such scopes. Review these scopes individually.
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 96 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
-| Contracted service | 96 | 0 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
+| Contracted service | 96 | 9 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 480 targets have at least one specific salary, condition or source-scope
-reference for a defined subset of employers or roles.
+The 489 targets with a narrow reference include 480 employment references
+and nine conditional provider-fee links. Each applies to the documented scope.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
 three other national award references. Fifty-six medical-practitioner and
@@ -29,11 +30,21 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The 96 targets without a scoped reference are
-genuine purchased-service exclusions. The 1,329
+not an accepted price. The 87 targets without a scoped reference still
+require the applicable purchased-service terms for any resulting cost. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
+
+### Contracted community nursing and dental services — 3 December 2026
+
+One DVA provider agreement chain supplies eight conditional state and
+territory links for approved community nursing claims. NSW's dental voucher
+scheme supplies the ninth link. Each retains the provider agreement,
+eligibility, item, claimed or service date, and tax checks required for the
+actual case. All 576 broad default costs remain excluded.
+[Source batches](workforce-coverage-source-batches.json) ·
+[Exact CLI examples](../../docs/unit_quote_cli.md#contracted-service-fees)
 
 ### Research and university appointments — 2 December 2026
 

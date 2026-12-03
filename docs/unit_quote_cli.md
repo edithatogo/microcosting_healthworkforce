@@ -380,6 +380,33 @@ single time, using the accepted salary quote for that date. The output
 shows each day's cash hours and the exact unit-quote ledger.
 [NT medical agreement, clause 53, PDF pp. 68–69](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=68)
 
+## Contracted-service fees
+
+The fictional cases supply already approved service items with fees exclusive
+of GST. DVA's NL03 uses one fee per 28-day claim period with the tariff selected
+by the claim-period start. The starts on 31 July and 28 August select AUD 235.45
+and AUD 239.60, for an exact total of `9501/20` AUD. The NSW general care voucher
+uses one item 011 examination on 28 August for `6161/100` AUD. The item code and
+voucher class together identify the fee. The actual provider terms, patient or
+client eligibility, approval and tax treatment remain case-specific.
+[DVA provider notes](https://www.dva.gov.au/sites/default/files/2026-07/notes-for-community-nursing-providers-effective-july-2026.pdf#page=6) ·
+[July tariff](https://www.dva.gov.au/sites/default/files/2026-06/community-nursing-schedule-of-fees-effective-1-july-2026.pdf#page=1) ·
+[August tariff](https://www.dva.gov.au/sites/default/files/2026-07/community-nursing-schedule-of-fees-effective-1august2026.pdf#page=1) ·
+[NSW voucher policy](https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2026_006.pdf) ·
+[NSW voucher fees](https://www.health.nsw.gov.au/oralhealth/Factsheets/fee-for-service-scheme-schedule.pdf#page=1)
+
+```sh
+run=$(mktemp -d)
+for case in dva-community-nursing-synthetic nsw-ohffss-dental-synthetic; do
+  sample="examples/dapane/$case.json"
+  jq '.release' "$sample" > "$run/release.json"
+  jq '.request' "$sample" > "$run/request.json"
+  microcosting-healthworkforce-units \
+    --release "$run/release.json" --request "$run/request.json" \
+    --output "$run/$case.json"
+done
+```
+
 ## Output and exact arithmetic
 
 The output envelope carries `schema_version: 1`, explicit `mode`, snapshot

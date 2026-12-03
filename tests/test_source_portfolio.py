@@ -33,9 +33,15 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 306
-_SOURCE_RECORD_COUNT = 219
-_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 535, 480, _SOURCE_RECORD_COUNT, 212)
+_FINE_SCOPE_COUNT = 315
+_SOURCE_RECORD_COUNT = 224
+_BASELINE_COUNTS = (
+    _FINE_SCOPE_COUNT,
+    544,
+    SCOPED_REFERENCES,
+    _SOURCE_RECORD_COUNT,
+    217,
+)
 
 
 def test_held_public_wages_preserve_trigger_and_column_dates() -> None:
@@ -539,6 +545,19 @@ def test_source_follow_up_preserves_scope_and_historical_identity(
     contracted = [item for item in broad if item["sector"] == "contracted_service"]
     contracted_cells = 96
     assert_that(len(contracted) == contracted_cells)
+    contract_references = {
+        (item["jurisdiction"], item["profession_family"])
+        for item in contracted
+        if item["scoped_reference"] is not None
+    }
+    assert_that(
+        contract_references
+        == {
+            (jurisdiction, "nursing_midwifery")
+            for jurisdiction in ("ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA")
+        }
+        | {("NSW", "dental")},
+    )
     assert_that(
         all(
             item["owner_role"] == "service_cost_reviewer"

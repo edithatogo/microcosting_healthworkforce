@@ -1,0 +1,82 @@
+{
+  "records": [
+    {
+      "source_id": "dva-contracted-community-nursing-notes-jul-2026",
+      "title": "DVA Notes for Community Nursing Providers",
+      "uri": "https://www.dva.gov.au/sites/default/files/2026-07/notes-for-community-nursing-providers-effective-july-2026.pdf",
+      "edition": "Effective July 2026, contract Annexure A, sections 1, 3.2.3 and 6",
+      "jurisdiction": "AUS",
+      "kind": "contract provider notes",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "afd2ef40a7a79623bdc78670fdbb2ec27109f2182a3db4906e2be22f67d3f0fa",
+      "retrieved_at": "2026-12-03T06:47:46Z",
+      "reason": "The national contracted programme and its 28-day fee methodology. Confirm the provider agreement, approval, referral, location and episode classification."
+    },
+    {
+      "source_id": "dva-contracted-community-nursing-fees-20260701",
+      "title": "DVA Community Nursing Schedule of Fees",
+      "uri": "https://www.dva.gov.au/sites/default/files/2026-06/community-nursing-schedule-of-fees-effective-1-july-2026.pdf",
+      "edition": "28-day claim periods starting from 1 July 2026; Annexure B",
+      "jurisdiction": "AUS",
+      "kind": "contract fee schedule",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "2e47655ca5cb9628689ebe92c862775a968752088e9f585ed8383e9a1afe54c8",
+      "retrieved_at": "2026-12-03T06:47:46Z",
+      "effective_from": "2026-07-01",
+      "effective_to": "2026-08-01",
+      "reason": "Published provider fees exclusive of GST. Select this edition by claim-period start."
+    },
+    {
+      "source_id": "dva-contracted-community-nursing-fees-20260801",
+      "title": "DVA Community Nursing Schedule of Fees",
+      "uri": "https://www.dva.gov.au/sites/default/files/2026-07/community-nursing-schedule-of-fees-effective-1august2026.pdf",
+      "edition": "28-day claim periods starting from 1 August 2026; Annexure B",
+      "jurisdiction": "AUS",
+      "kind": "contract fee schedule",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "c269939f0736005b5be02085ef2855e7ab54a5d70b0438e38136a85b55b91477",
+      "retrieved_at": "2026-12-03T06:47:46Z",
+      "effective_from": "2026-08-01",
+      "supersedes": [
+        "dva-contracted-community-nursing-fees-20260701"
+      ],
+      "reason": "Published provider fees exclusive of GST. Select this edition by claim-period start."
+    },
+    {
+      "source_id": "nsw-ohffss-policy-pd2026-006",
+      "title": "NSW Oral Health Fee for Service Scheme policy directive",
+      "uri": "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2026_006.pdf",
+      "edition": "PD2026_006, February 2026; provider participation, voucher terms and claims",
+      "jurisdiction": "NSW",
+      "kind": "provider scheme terms",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "3978d2547c420177c7839e327fd4a3270ff39cd13dde7f74b6f795aeacaa85ad",
+      "retrieved_at": "2026-12-03T06:49:43Z",
+      "published_on": "2026-02-27",
+      "reason": "Local health districts engage registered private businesses and practitioners for authorised public dental vouchers."
+    },
+    {
+      "source_id": "nsw-ohffss-provider-fees-20260701",
+      "title": "NSW Oral Health Fee for Service Scheme Schedule of Fees",
+      "uri": "https://www.health.nsw.gov.au/oralhealth/Factsheets/fee-for-service-scheme-schedule.pdf",
+      "edition": "Effective 1 July 2026; voucher classes and authorised service fees",
+      "jurisdiction": "NSW",
+      "kind": "provider fee schedule",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "818ed7f7ffbfda3e897a34fced652cf1eb4b7a615a8609387a70cf95f460fe94",
+      "retrieved_at": "2026-12-03T06:49:01Z",
+      "effective_from": "2026-07-01",
+      "reason": "Published provider fees exclusive of GST. Confirm the authorised voucher, its actual printed limit and applicable item restrictions."
+    }
+  ]
+}
