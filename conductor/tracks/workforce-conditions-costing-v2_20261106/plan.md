@@ -474,6 +474,18 @@ pricing. Five focused tests passed on Python 3.15.2. An installed wheel outside
 the checkout read the pinned workbook and returned the same 25, five, 25 and
 five rows without converting their source values.
 
+### Preprint component comparison — 4 December 2026
+
+The retained version 3 preprint supplement's Table 2 matches all 300 numeric
+component cells from the 25 state-personnel workbook rows at whole-dollar
+precision, using decimal half-up on workbook values. Its five `ALL` rows match
+all 60 workbook display cells as text. The 75 salary-bound cells are part of
+the 300, not an additional set. A separate OpenXML and read-only workbook-cell
+readback checked every source value in the private fingerprint-bound report.
+The [comparison and source identities](../../../docs/workbook_candidate_profile.md#compare-preprint-component-amounts)
+do not establish independent source rates, applicable conditions or agreement
+with the unheld final journal supplement.
+
 ### Archived component-share reconciliation — 2 December 2026
 
 The component-share audit joins the 25 archived amount and share rows to an

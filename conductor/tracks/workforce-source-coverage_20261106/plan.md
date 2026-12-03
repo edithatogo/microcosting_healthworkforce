@@ -2096,6 +2096,15 @@ original technician position description and scale, and the dated 2022 MCRI
 schedule with endpoint steps, are still needed to qualify the provenance of
 the published annual bounds.
 
+The separately held version 3 preprint supplement provides another historical
+output check: its Table 2 matches the workbook's 300 numeric component cells
+at displayed whole-dollar precision and its 60 `ALL` cells as text. The
+[fingerprinted comparison](../../../docs/workbook_candidate_profile.md#compare-preprint-component-amounts)
+does not identify the underlying Victorian employer, position descriptions or
+MCRI schedule. The exact publisher URL for the final journal supplement
+returned HTTP 403 on 4 December 2026; its source record remains referenced-only.
+The preprint and final supplement are distinct editions.
+
 The [finer scope inventory](../../reviews/workforce-victorian-fine-scopes.json)
 records both labour categories with unknown employment and date dimensions.
 Its links to broad screening cells are candidate review routes, not findings
