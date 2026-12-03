@@ -190,6 +190,27 @@ def test_allowance_candidates_reject_unbound_amounts() -> None:
         mismatched.check_sources(load_coverage_handoff(root).portfolio.sources)
 
 
+def test_determination_rates_retain_break_and_hour_units() -> None:
+    """A meal break and an on-call hour each retain their stated denominator."""
+    root = Path(__file__).resolve().parents[1]
+    path = (
+        root / "conductor/reviews/workforce-nt-medical-determination-source-rates.json"
+    )
+    candidates = PublishedAllowanceCandidates.model_validate_json(path.read_bytes())
+    candidates.check_sources(load_coverage_handoff(root).portfolio.sources)
+    table = candidates.schedules[0]
+    assert_that(table.columns[0].trigger_on == date(2026, 4, 9))
+    assert_that(
+        [(rate.unit, rate.amounts_aud) for rate in table.rates]
+        == [("break", ("27.00",)), ("hour", ("5.02",))],
+    )
+    invalid_rate = table.rates[1].model_copy(update={"payment_basis": "per_duty"})
+    invalid = table.model_copy(update={"rates": (invalid_rate,)})
+    wrong = candidates.model_copy(update={"schedules": (invalid,)})
+    with pytest.raises(ValueError, match="match its quoted unit"):
+        PublishedAllowanceCandidates.model_validate_json(wrong.model_dump_json())
+
+
 @pytest.mark.parametrize("option", ["--wage-candidates", "--allowance-candidates"])
 def test_successor_bundle_rejects_unavailable_explicit_input(
     tmp_path: Path,

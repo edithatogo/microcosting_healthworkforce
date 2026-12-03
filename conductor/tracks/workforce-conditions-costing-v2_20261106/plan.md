@@ -3138,3 +3138,27 @@ full pay period after 1 January 2027 to **14 January 2027**.
 | Telephone advice day/night duty | `235` |
 | Combined allowance for the fortnight before the rate change | `457068/313` |
 | Combined allowance at the resolved new rate | `469404/313` |
+
+### NT determination meal and on-call units — 3 December 2026
+
+The successor exporter can bind the
+[reissued determination](../workforce-source-coverage_20261106/plan.md#nt-commissioner-determination-1-of-2026--3-december-2026)
+as an allowance candidate. Meal breaks and hourly on-call quantities use the
+existing exact unit pricer. The published restrictive-duty amount retains
+the predecessor agreement scope, and the successor applicability follow-up
+travels with the candidate. Quote selection requires the reviewed duty,
+appointment, dates and any authorised agency rate. The existing retrospective
+settlement method uses the January–April transition and matched paid credits.
+
+The installed Python 3.15.2 wheel preserved both published figures and the
+scope follow-up from the inspected archive. The earlier Schedule 1.2 export
+reproduced byte for byte from its prior archive. The new data fingerprint is
+`97ed139e97df7cc50b23491a5e6f85fc5ca74b117ebdd9e1c6d1c805851fb6f3`.
+
+One reviewed fictional successor meal occasion priced at AUD 27.00. A
+fictional 3.5-hour First Roster exposure under the predecessor agreement
+priced at exact AUD 17.57. Quote validation rejected selecting that
+predecessor quote on 20 October 2026. The installed retrospective method
+returned AUD 2.57 from the two fictional credits and rejected transitional
+work dated 9 April. Eighteen affected tests passed alongside Ruff and strict
+basedpyright.

@@ -747,6 +747,21 @@
         "NT Department of Health"
       ],
       "reason": "Published allowance rates and source references. Confirm the appointment, eligibility, payment unit, dates and applicable determination for actual use."
+    },
+    {
+      "source_id": "nt-allowances-determination-reissued-held",
+      "uri": "https://ocpe.nt.gov.au/__data/assets/pdf_file/0010/1605979/determination1-2026-re-issued-annual-review-allowances.PDF",
+      "jurisdiction": "NT",
+      "kind": "determination",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "7a57e3845c210e1977c2c4d3b25c6f2504d1206569bff4eb0ccc2b701d9ced08",
+      "retrieved_at": "2026-11-07T00:27:40.115579Z",
+      "title": "Commissioner for Public Employment Determination 1 of 2026 (re-issued)",
+      "edition": "Signed 9 April 2026, annual allowances on PDF pp. 1–2",
+      "effective_from": "2026-04-09",
+      "reason": "The reissue specifies a paid-to-entitled difference for eligible work from 1 January through 8 April 2026. The schedule retains the By-law 25 meal rate and the medical hourly on-call rate cited to the 2022–2025 agreement. Check scope and any authorised agency rate."
     }
   ]
 }
