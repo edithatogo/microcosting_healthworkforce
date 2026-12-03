@@ -886,6 +886,14 @@ eligibility and actual pay periods still require evidence for the individual row
 
 ### Queensland nursing agreement and private wage intake — 3 December 2026
 
+The source registry also identifies the held September 2025 nursing CUA FAQ
+and the ABS quarterly index workbook by SHA-256. These are an employer guide
+and a statistical series, respectively, not verified employment coverage.
+The [conditional comparison](../workforce-conditions-costing-v2_20261106/plan.md#conditional-cpi-uplift-comparison--3-december-2026)
+checks the guide's worked examples and keeps quarterly and monthly measures
+distinct. Source files remain private; individual eligibility and applicable
+rates require separate review.
+
 The held [EB12 certified agreement](https://www.qirc.qld.gov.au/sites/default/files/2025-10/2025_cb126.pdf)
 is now linked alongside the nursing award to the existing conditional Grade 5
 scope. Its hash is recorded in the source registry; the agreement and the

@@ -818,6 +818,28 @@ between a parameter and its reviewed source column.
 
 ## Phase 3: Source-backed condition registry and immutable successor bundle
 
+### Conditional CPI uplift comparison — 3 December 2026
+
+The [conditional wage-increase calculator](../../../docs/condition_release_history.md#compare-conditional-wage-increases)
+uses one exact formula for a declared increase, capped index uplift and later
+compounding. It begins with a caller-supplied pre-increase amount and leaves
+eligibility, award floors, rounding, payment and the source of each input for
+separate review. It does not adjust the previously imported nursing grid.
+
+For the held nursing agreement and [Queensland Health FAQ](https://www.careers.health.qld.gov.au/__data/assets/pdf_file/0021/450552/NMEB12-CUA-Frequently-asked-Questions-FAQs-and-Visual-Aids.pdf),
+three employer-supplied worked salary rows matched the unrounded conditional
+calculation. The [ABS March 2026 release](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/mar-2026)
+contains different monthly and quarterly Brisbane series: the held quarterly
+table 17, series `A2325816R`, gives 4.2% year-on-year when the published
+March 2025 and 2026 index numbers are compared and rounded to one decimal;
+the monthly March figure is 4.7%. The user must select and substantiate the
+applicable series. The FAQ, workbook and detailed checks stay in private
+evidence. No 2027 observation is asserted.
+
+Twenty-one focused calculation and source-portfolio tests passed on Python
+3.15.2, as did strict type checks. A clean installed wheel outside the checkout
+reproduced the documented synthetic receipt and the three source examples.
+
 - [x] Task: Write failing condition/release contract tests before implementation.
   - [x] Cover source/hash/citation identity, employer/classification applicability,
     currency and units, genuine zero versus missing, overlap/gap and conflict rejection.

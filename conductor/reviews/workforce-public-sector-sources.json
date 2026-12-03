@@ -810,6 +810,34 @@
         "SMO2.2",
         "SMO2.3"
       ]
+    },
+    {
+      "source_id": "qld-nurses-eb12-cua-faq-2025",
+      "title": "Wage increases including the CPI Uplift Adjustment: nurses and midwives EB12 FAQ",
+      "uri": "https://www.careers.health.qld.gov.au/__data/assets/pdf_file/0021/450552/NMEB12-CUA-Frequently-asked-Questions-FAQs-and-Visual-Aids.pdf",
+      "edition": "September 2025 FAQ and worked examples",
+      "jurisdiction": "QLD",
+      "kind": "employer explanatory guide",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "ed2a6bb74a9fcb5f1db5eacf2860d13496ef2b0ce25492377a1e6ce8ef15bb52",
+      "retrieved_at": "2026-12-03T10:28:51Z",
+      "reason": "Employer examples explain a conditional wage uplift. The signed agreement, index measure, crystallisation, award floor, rounding and individual eligibility remain separate evidence."
+    },
+    {
+      "source_id": "abs-brisbane-quarterly-cpi-2026-03",
+      "title": "Consumer Price Index, Australia: quarterly all groups index numbers and percentage change",
+      "uri": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/mar-2026/6401017.xlsx",
+      "edition": "March 2026 release, table 17, series A2325816R",
+      "jurisdiction": "QLD",
+      "kind": "official statistical series",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "b5d207df1354e278477cfdd0e189dc108e447294165030d2e3b617cca5c9f0a9",
+      "retrieved_at": "2026-12-03T10:29:02Z",
+      "reason": "This is an index series, not an employment instrument. Select and substantiate the applicable index frequency and publication vintage before using it in a wage scenario."
     }
   ]
 }
