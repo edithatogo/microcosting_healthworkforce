@@ -3253,3 +3253,31 @@ MO1 salary and fictional approved annual addition, the actual hour cost
 `95084` AUD annual salaries at the fictional January pay-period boundary.
 Seven earlier CLI modes matched the prior wheel byte for byte. All 104
 installed Python modules matched the source and both package archives.
+
+### NT Immediate Roster standby and emergency duty — 3 December 2026
+
+Clause 51.10(c) excludes Immediate Roster time that attracts another
+payment. The calculator subtracts overlapping and partly outside payment
+intervals once, then values the remaining eligible time under clauses
+51.9(a) and 51.10(d). It uses the shared Darwin date split and a factor of
+21% on the approved hourly salary and qualifying higher duties. A fully
+covered standby period returns an explicit zero.
+
+Clause 52 includes necessary travel to and from the emergency and uses
+double time for actual eligible hours. The result keeps those periods
+and the two-hour minimum as separate ledgers. The assessed local date of
+the minimum is explicit when a case crosses a resolved salary change.
+The caller qualifies the unexpected off-roster call, restriction status
+and original shift start. The First Roster standby rate still requires
+successor-specific authority.
+
+Seventy-one focused checks passed on Python 3.15.2. In the fictional
+pay-period change cases, the two eligible standby hours cost
+`6148107/297350` AUD. The emergency's actual work and travel cost
+`29566/313` AUD and its separate minimum gave `1141008/5947` AUD payable.
+The installed console reproduced both new results byte for byte and
+matched the prior wheel for the specialist callback and salary-based
+overtime examples. All 104 installed Python modules matched the checkout
+and both package archives.
+[NT medical agreement, PDF pp. 66–68](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=66)
+· [CLI inputs](../../../docs/unit_quote_cli.md#nt-immediate-roster-standby-and-emergency-duty)

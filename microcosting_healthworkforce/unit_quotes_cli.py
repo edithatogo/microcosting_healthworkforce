@@ -30,8 +30,14 @@ from microcosting_healthworkforce.nt_rural_retention import (
 from microcosting_healthworkforce.nt_specialist_callback import (
     NTCallbackRequest,
     NTCallbackResult,
+    NTEmergencyDutyRequest,
+    NTEmergencyDutyResult,
+    NTImmediateRosterRequest,
+    NTImmediateRosterResult,
     NTMedicalOvertimeRequest,
     NTMedicalOvertimeResult,
+    price_nt_emergency_duty,
+    price_nt_immediate_roster,
     price_nt_medical_overtime,
     price_nt_specialist_callback,
 )
@@ -96,6 +102,8 @@ type QuoteRequest = Annotated[
     | SaRemoteContactRequest
     | NTRuralRetentionRequest
     | NTCallbackRequest
+    | NTImmediateRosterRequest
+    | NTEmergencyDutyRequest
     | NTMedicalOvertimeRequest,
     Field(discriminator="mode"),
 ]
@@ -171,6 +179,24 @@ class NTMedicalOvertimeRun(_QuoteRun):
     result: NTMedicalOvertimeResult
 
 
+@dataclass(frozen=True)
+class NTImmediateRosterRun(_QuoteRun):
+    """Keep the input identity and the net standby prices."""
+
+    mode: Literal["nt_immediate_roster"]
+    as_of: None
+    result: NTImmediateRosterResult
+
+
+@dataclass(frozen=True)
+class NTEmergencyDutyRun(_QuoteRun):
+    """Keep the input identity and the clause 52 assessment."""
+
+    mode: Literal["nt_emergency_duty"]
+    as_of: None
+    result: NTEmergencyDutyResult
+
+
 def main(argv: list[str] | None = None) -> int:
     """Validate a request, call the selected calculator and create one new output."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -216,6 +242,22 @@ def main(argv: list[str] | None = None) -> int:
                 None,
                 request_sha256,
                 price_nt_medical_overtime(release, request),
+            )
+        elif isinstance(request, NTImmediateRosterRequest):
+            run = NTImmediateRosterRun(
+                1,
+                request.mode,
+                None,
+                request_sha256,
+                price_nt_immediate_roster(release, request),
+            )
+        elif isinstance(request, NTEmergencyDutyRequest):
+            run = NTEmergencyDutyRun(
+                1,
+                request.mode,
+                None,
+                request_sha256,
+                price_nt_emergency_duty(release, request),
             )
         elif isinstance(request, NTRuralRetentionRequest):
             run = NTRuralRetentionRun(

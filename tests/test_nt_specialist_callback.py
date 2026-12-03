@@ -17,8 +17,12 @@ from microcosting_healthworkforce.condition_candidates import (
 )
 from microcosting_healthworkforce.nt_specialist_callback import (
     NTCallbackRequest,
+    NTEmergencyDutyRequest,
+    NTImmediateRosterRequest,
     NTMedicalOvertimeRequest,
     OvertimeDuty,
+    price_nt_emergency_duty,
+    price_nt_immediate_roster,
     price_nt_medical_overtime,
     price_nt_specialist_callback,
 )
@@ -26,6 +30,8 @@ from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from microcosting_healthworkforce.unit_quotes_cli import (
     NTCallbackRun,
+    NTEmergencyDutyRun,
+    NTImmediateRosterRun,
     NTMedicalOvertimeRun,
     main,
 )
@@ -421,3 +427,195 @@ def test_nt_salary_overtime_requires_reviewed_annual_source_and_route(
     ):
         with pytest.raises(ValueError, match=message):
             price_nt_medical_overtime(salary_release, request.model_copy(update=change))
+
+
+def _annual_duty_basis(release: UnitQuoteRelease) -> dict[str, object]:
+    return {
+        "source_sha256": release.sources.records[0].sha256,
+        "annual_salary_component": "annual-salary",
+        "eligibility_verified": True,
+        "quantity_kind": "analyst_assumption",
+        "basis": "Fictional reviewed MO1 NT medical duty and its payable periods.",
+    }
+
+
+def _span(start: str, end: str) -> dict[str, str]:
+    return {"starts_at": f"{start}+09:30", "ends_at": f"{end}+09:30"}
+
+
+def _duty_cli(
+    tmp_path: Path,
+    release: UnitQuoteRelease,
+    request: NTImmediateRosterRequest | NTEmergencyDutyRequest,
+) -> bytes:
+    release_path, request_path, output_path = (
+        tmp_path / name for name in ("release.json", "request.json", "output.json")
+    )
+    release_path.write_text(release.model_dump_json(), encoding="utf-8")
+    request_path.write_text(request.model_dump_json(), encoding="utf-8")
+    assert_that(
+        main(
+            [
+                "--release",
+                str(release_path),
+                "--request",
+                str(request_path),
+                "--output",
+                str(output_path),
+            ],
+        )
+        == 0,
+    )
+    return output_path.read_bytes()
+
+
+def test_nt_immediate_roster_clips_paid_overlaps_and_splits_salary_date(
+    salary_release: UnitQuoteRelease,
+    tmp_path: Path,
+) -> None:
+    """Subtract the union of already-paid periods before pricing eligible standby."""
+    request = NTImmediateRosterRequest.model_validate_json(
+        json.dumps(
+            _annual_duty_basis(salary_release)
+            | {
+                "mode": "nt_immediate_roster",
+                "annual_salary_additions": ["higher-duties"],
+                "standby": _span("2027-01-13T22:00:00", "2027-01-14T03:00:00"),
+                "other_paid_periods": [
+                    _span("2027-01-14T02:30:00", "2027-01-14T04:00:00")
+                    | {"interval_id": "remote-travel"},
+                    _span("2027-01-13T22:30:00", "2027-01-14T00:30:00")
+                    | {"interval_id": "first-overtime"},
+                    _span("2027-01-13T23:30:00", "2027-01-14T01:00:00")
+                    | {"interval_id": "second-overtime"},
+                ],
+            },
+        ),
+    )
+    run = TypeAdapter(NTImmediateRosterRun).validate_json(
+        _duty_cli(tmp_path, salary_release, request),
+    )
+    expected = Fraction((92_584 + 3_130) + 3 * (95_084 + 3_130), 2)
+    assert_that(run.result.prices.total == expected * Fraction(6 * 21, 313 * 38 * 100))
+    assert_that(
+        [period.model_dump(mode="json") for period in run.result.eligible_periods]
+        == [
+            {"starts_at": "2027-01-13T12:30:00Z", "ends_at": "2027-01-13T13:00:00Z"},
+            {"starts_at": "2027-01-13T15:30:00Z", "ends_at": "2027-01-13T17:00:00Z"},
+        ],
+    )
+
+
+def test_nt_immediate_roster_fully_excluded_retains_verified_zero(
+    salary_release: UnitQuoteRelease,
+) -> None:
+    """Keep zero eligible standby distinct from a stale salary source."""
+    request = NTImmediateRosterRequest.model_validate_json(
+        json.dumps(
+            _annual_duty_basis(salary_release)
+            | {
+                "mode": "nt_immediate_roster",
+                "standby": _span("2026-11-28T06:00:00", "2026-11-28T10:00:00"),
+                "other_paid_periods": [
+                    _span("2026-11-28T05:00:00", "2026-11-28T11:00:00")
+                    | {"interval_id": "overtime"},
+                ],
+            },
+        ),
+    )
+    result = price_nt_immediate_roster(salary_release, request)
+    assert_that(result.prices.total == 0 and result.eligible_periods == ())
+    with pytest.raises(ValueError, match="Missing reviewed annual salary quote"):
+        price_nt_immediate_roster(
+            salary_release,
+            request.model_copy(update={"source_sha256": "a" * 64}),
+        )
+
+
+@pytest.fixture
+def emergency_request(salary_release: UnitQuoteRelease) -> NTEmergencyDutyRequest:
+    """Supply a reviewed emergency call and guarantee date at the salary cutover."""
+    return NTEmergencyDutyRequest.model_validate_json(
+        json.dumps(
+            _annual_duty_basis(salary_release)
+            | {
+                "mode": "nt_emergency_duty",
+                "minimum_valued_on": "2027-01-14",
+                "periods": [
+                    _span("2027-01-13T23:10:00", "2027-01-13T23:30:00")
+                    | {"interval_id": "travel-to", "kind": "outbound_travel"},
+                    _span("2027-01-13T23:45:00", "2027-01-14T00:15:00")
+                    | {"interval_id": "work", "kind": "work"},
+                    _span("2027-01-14T00:25:00", "2027-01-14T00:35:00")
+                    | {"interval_id": "travel-back", "kind": "return_travel"},
+                ],
+            },
+        ),
+    )
+
+
+def test_nt_emergency_counts_travel_and_applies_one_two_hour_minimum(
+    salary_release: UnitQuoteRelease,
+    emergency_request: NTEmergencyDutyRequest,
+    tmp_path: Path,
+) -> None:
+    """Value short emergency duty and travel on their actual dates."""
+    run = TypeAdapter(NTEmergencyDutyRun).validate_json(
+        _duty_cli(tmp_path, salary_release, emergency_request),
+    )
+    assert_that(run.result.actual.total == Fraction(7 * 92_584 + 5 * 95_084, 313 * 38))
+    assert_that(run.result.payable == Fraction(95_084 * 24, 313 * 38))
+    assert_that(run.result.payable == run.result.minimum.total)
+
+
+def test_nt_emergency_long_weekend_duty_is_double_time(
+    salary_release: UnitQuoteRelease,
+) -> None:
+    """Use actual double-time work and travel when they exceed the guarantee."""
+    request = NTEmergencyDutyRequest.model_validate_json(
+        json.dumps(
+            _annual_duty_basis(salary_release)
+            | {
+                "mode": "nt_emergency_duty",
+                "minimum_valued_on": "2026-11-28",
+                "periods": [
+                    _span("2026-11-28T03:45:00", "2026-11-28T04:00:00")
+                    | {"interval_id": "travel-to", "kind": "outbound_travel"},
+                    _span("2026-11-28T04:00:00", "2026-11-28T06:30:00")
+                    | {"interval_id": "work", "kind": "work"},
+                    _span("2026-11-28T06:30:00", "2026-11-28T06:45:00")
+                    | {"interval_id": "travel-back", "kind": "return_travel"},
+                ],
+            },
+        ),
+    )
+    result = price_nt_emergency_duty(salary_release, request)
+    assert_that(
+        result.payable == result.actual.total == Fraction(92_584 * 36, 313 * 38),
+    )
+
+
+def test_nt_emergency_rejects_overlaps_and_an_unrelated_guarantee_date(
+    salary_release: UnitQuoteRelease,
+    emergency_request: NTEmergencyDutyRequest,
+) -> None:
+    """Keep travel disjoint and bind the reviewed floor to the assessed call."""
+    outbound, work, inbound = emergency_request.periods
+    for change, message in (
+        (
+            {
+                "periods": (
+                    outbound,
+                    work.model_copy(update={"starts_at": outbound.starts_at}),
+                    inbound,
+                ),
+            },
+            "distinct, ordered emergency",
+        ),
+        ({"minimum_valued_on": date(2027, 1, 15)}, "reviewed local date"),
+    ):
+        with pytest.raises(ValueError, match=message):
+            price_nt_emergency_duty(
+                salary_release,
+                emergency_request.model_copy(update=change),
+            )
