@@ -96,11 +96,17 @@ bulletin and `IB2022_037` as the Staff Specialists' training, education and
 study leave (TESL) funding bulletin. The linked [policy directive `PD2019_043`](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2019_043.pdf)
 governs TESL for Staff Specialists. The earlier source map described the first
 bulletin more broadly, called the second a salary increase and labelled the
-policy as recognition of prior service. The retained official files are
-rescinded counterparts; their byte identity with the original historical
-copies is unknown. The [candidate register](source-candidate-register-20261106.json)
-records their distinct titles, links and fingerprints without changing the
-original-copy or applicability status.
+policy as recognition of prior service. These three official counterparts are
+rescinded; their byte identity with the original historical copies is unknown.
+The [candidate register](source-candidate-register-20261106.json) records their
+distinct titles, links and fingerprints without changing the original-copy or
+applicability status.
+
+The TESL bulletin also links to the [2015 Staff Specialists determination](https://www.health.nsw.gov.au/careers/conditions/Awards/ss_determination.pdf).
+NSW Health separately provides a [2022 award with 2023 variations](https://www.health.nsw.gov.au/careers/conditions/Awards/staff-specialists-award.pdf).
+Those two held counterparts match historical filenames, but their current
+status and original-copy byte identities are unverified. The varied award's
+monetary rates must not replace the 2022 gazette rates above.
 
 The [salary bulletin, PDF page 2](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/IB2022_033.pdf#page=2)
 separately confirms the Staff Specialist 1, Staff Specialist 5 and Senior

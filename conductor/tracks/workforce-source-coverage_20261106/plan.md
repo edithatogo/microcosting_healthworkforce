@@ -779,8 +779,10 @@ official identifier check.
 
 ### NSW historical source counterparts — 4 December 2026
 
-NSW Health's archive supplied rescinded official counterparts for two 2022
-bulletin filenames and a related policy directive. The salary bulletin concerns
+NSW Health supplied official counterparts for two 2022 bulletin filenames, a
+related policy directive, a 2015 determination and a 2022 award varied in 2023.
+The two bulletins and policy are rescinded; the determination and varied award's
+current status is unverified. The salary bulletin concerns
 Staff Specialists; the other concerns their training, education and study leave
 funding, rather than a general salary increase. The policy governs that leave,
 rather than recognition of prior service as the earlier map stated. The original

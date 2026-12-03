@@ -248,11 +248,20 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Staff Specialists Determination 2015",
+      "official_identifier_source": "https://www.health.nsw.gov.au/careers/conditions/Awards/ss_determination.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "f6f181cb17a9db9ce93bb1f08858cd2b6eaa11176ff15606a5f43a8810956956",
+        "retrieved_on": "2026-12-04",
+        "edition": "2015 determination",
+        "status": "unverified",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "An official 2015 counterpart is held; its current status and the original historical file's bytes remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -263,11 +272,20 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Staff Specialists (State) Award 2022",
+      "official_identifier_source": "https://www.health.nsw.gov.au/careers/conditions/Awards/staff-specialists-award.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "42e83db230ef657a4d67275cb8c4d94c51ca475a87b90c22f0068c60d2b640ee",
+        "retrieved_on": "2026-12-04",
+        "edition": "2022 award with clause 32 and monetary rates varied 1 July 2023",
+        "status": "unverified",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The held official counterpart contains 2023 variations; do not substitute its varied rates for the 2022 source. Its current status and original historical file identity are unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
