@@ -1,0 +1,738 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "records": [
+    {
+      "candidate_id": "qld-hpdo-award-hp1-p1-2026-09-01",
+      "classification": "Health Practitioner HP1, point 1",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP1 point 1, payable fortnightly award column. Check the age-based classification in clause 12.6(c).",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2512"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp1-p2-2026-09-01",
+      "classification": "Health Practitioner HP1, point 2",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP1 point 2, payable fortnightly award column. Check the age-based classification in clause 12.6(c).",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2586"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp1-p3-2026-09-01",
+      "classification": "Health Practitioner HP1, point 3",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP1 point 3, payable fortnightly award column. Check the age-based classification in clause 12.6(c).",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2659"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp1-p4-2026-09-01",
+      "classification": "Health Practitioner HP1, point 4",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP1 point 4, payable fortnightly award column. Check the age-based classification in clause 12.6(c).",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2736"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp1-p5-2026-09-01",
+      "classification": "Health Practitioner HP1, point 5",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP1 point 5, payable fortnightly award column. Check the age-based classification in clause 12.6(c).",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2810"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp1-p6-2026-09-01",
+      "classification": "Health Practitioner HP1, point 6",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP1 point 6, payable fortnightly award column. Check the age-based classification in clause 12.6(c).",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2879"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp1-p7-2026-09-01",
+      "classification": "Health Practitioner HP1, point 7",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP1 point 7, payable fortnightly award column. Check the age-based classification in clause 12.6(c).",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2951"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp2-p1-2026-09-01",
+      "classification": "Health Practitioner HP2, point 1",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP2 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3034"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp2-p2-2026-09-01",
+      "classification": "Health Practitioner HP2, point 2",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP2 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3213"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp2-p3-2026-09-01",
+      "classification": "Health Practitioner HP2, point 3",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP2 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3356"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp2-p4-2026-09-01",
+      "classification": "Health Practitioner HP2, point 4",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP2 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3501"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp2-p5-2026-09-01",
+      "classification": "Health Practitioner HP2, point 5",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP2 point 5, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3700"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp2-p6-2026-09-01",
+      "classification": "Health Practitioner HP2, point 6",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP2 point 6, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3927"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp2-p7-2026-09-01",
+      "classification": "Health Practitioner HP2, point 7",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP2 point 7, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4020"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp2-p8-2026-09-01",
+      "classification": "Health Practitioner HP2, point 8",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP2 point 8, payable fortnightly award column. Review the marked point under clauses 12.6(d) and 12.10.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4138"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp3-p0-2026-09-01",
+      "classification": "Health Practitioner HP3, point 0",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP3 point 0, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3213"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp3-p1-2026-09-01",
+      "classification": "Health Practitioner HP3, point 1",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP3 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3501"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp3-p2-2026-09-01",
+      "classification": "Health Practitioner HP3, point 2",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP3 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3700"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp3-p3-2026-09-01",
+      "classification": "Health Practitioner HP3, point 3",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP3 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3927"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp3-p4-2026-09-01",
+      "classification": "Health Practitioner HP3, point 4",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP3 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4073"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp3-p5-2026-09-01",
+      "classification": "Health Practitioner HP3, point 5",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP3 point 5, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4243"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp3-p6-2026-09-01",
+      "classification": "Health Practitioner HP3, point 6",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP3 point 6, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4419"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp3-p7-2026-09-01",
+      "classification": "Health Practitioner HP3, point 7",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP3 point 7, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4628"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp3-p8-2026-09-01",
+      "classification": "Health Practitioner HP3, point 8",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP3 point 8, payable fortnightly award column. Review the marked point under clauses 12.6(d) and 12.10.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4765"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp4-p1-2026-09-01",
+      "classification": "Health Practitioner HP4, point 1",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP4 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5086"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp4-p2-2026-09-01",
+      "classification": "Health Practitioner HP4, point 2",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP4 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5186"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp4-p3-2026-09-01",
+      "classification": "Health Practitioner HP4, point 3",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP4 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5317"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp4-p4-2026-09-01",
+      "classification": "Health Practitioner HP4, point 4",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP4 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5455"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp5-p1-2026-09-01",
+      "classification": "Health Practitioner HP5, point 1",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP5 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5725"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp5-p2-2026-09-01",
+      "classification": "Health Practitioner HP5, point 2",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 16, HP5 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5966"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp6-p1-2026-09-01",
+      "classification": "Health Practitioner HP6, point 1",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 17, HP6 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6356"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp6-p2-2026-09-01",
+      "classification": "Health Practitioner HP6, point 2",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 17, HP6 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6573"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp7-p1-2026-09-01",
+      "classification": "Health Practitioner HP7, point 1",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 17, HP7 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7211"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp7-p2-2026-09-01",
+      "classification": "Health Practitioner HP7, point 2",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 17, HP7 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7714"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp8-p1-2026-09-01",
+      "classification": "Health Practitioner HP8, point 1",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 17, HP8 point 1, payable fortnightly award column. Review the marked point under clauses 12.6(d) and 12.10.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7986"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp8-p2-2026-09-01",
+      "classification": "Health Practitioner HP8, point 2",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 17, HP8 point 2, payable fortnightly award column. Review the marked point under clauses 12.6(d) and 12.10.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8313"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp8-p3-2026-09-01",
+      "classification": "Health Practitioner HP8, point 3",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 17, HP8 point 3, payable fortnightly award column. Review the marked point under clauses 12.6(d) and 12.10.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8681"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp8-p4-2026-09-01",
+      "classification": "Health Practitioner HP8, point 4",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 17, HP8 point 4, payable fortnightly award column. Review the marked point under clauses 12.6(d) and 12.10.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "9338"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-hp8-p5-2026-09-01",
+      "classification": "Health Practitioner HP8, point 5",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(a), PDF p. 17, HP8 point 5, payable fortnightly award column. Review the marked point under clauses 12.6(d) and 12.10.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "9721"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-l1-p1-2026-09-01",
+      "classification": "Dentist L1, point 1",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, L1 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4990"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-l1-p2-2026-09-01",
+      "classification": "Dentist L1, point 2",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, L1 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5133"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-l1-p3-2026-09-01",
+      "classification": "Dentist L1, point 3",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, L1 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5270"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-l1-p4-2026-09-01",
+      "classification": "Dentist L1, point 4",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, L1 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5515"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-l1-p5-2026-09-01",
+      "classification": "Dentist L1, point 5",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, L1 point 5, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5691"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-l1-p6-2026-09-01",
+      "classification": "Dentist L1, point 6",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, L1 point 6, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5972"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-l2-p1-2026-09-01",
+      "classification": "Senior Dentist L2, point 1",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, L2 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6144"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-l2-p2-2026-09-01",
+      "classification": "Senior Dentist L2, point 2",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, L2 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6320"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-l2-p3-2026-09-01",
+      "classification": "Senior Dentist L2, point 3",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, L2 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6530"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-l2-p4-2026-09-01",
+      "classification": "Senior Dentist L2, point 4",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, L2 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6772"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-l3-p1-2026-09-01",
+      "classification": "Principal Dentist L3, point 1",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, L3 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7021"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-l3-p2-2026-09-01",
+      "classification": "Principal Dentist L3, point 2",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, L3 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7227"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-l4-p1-2026-09-01",
+      "classification": "Director L4, point 1",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, L4 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7545"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-l4-p2-2026-09-01",
+      "classification": "Director L4, point 2",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, L4 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7857"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-ds1-p1-2026-09-01",
+      "classification": "Dental Specialist DS1, point 1",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, DS1 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7545"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-ds1-p2-2026-09-01",
+      "classification": "Dental Specialist DS1, point 2",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 17, DS1 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7857"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-ds1-p3-2026-09-01",
+      "classification": "Dental Specialist DS1, point 3",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 18, DS1 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8172"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-ds1-p4-2026-09-01",
+      "classification": "Dental Specialist DS1, point 4",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 18, DS1 point 4, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8485"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-ds1-p5-2026-09-01",
+      "classification": "Dental Specialist DS1, point 5",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 18, DS1 point 5, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8802"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-ds2-p1-2026-09-01",
+      "classification": "Senior Dental Specialist DS2, point 1",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 18, DS2 point 1, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "9118"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-ds2-p2-2026-09-01",
+      "classification": "Senior Dental Specialist DS2, point 2",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 18, DS2 point 2, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "9433"
+      }
+    },
+    {
+      "candidate_id": "qld-hpdo-award-ds2-p3-2026-09-01",
+      "classification": "Senior Dental Specialist DS2, point 3",
+      "source_id": "qld-hpdo-award-reprint-20260901",
+      "source_sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "citation": "Clause 12.3(b), PDF p. 18, DS2 point 3, payable fortnightly award column.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "9676"
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from microcosting_healthworkforce.condition_candidates import PublishedWageCandidates
 from microcosting_healthworkforce.source_fine_scopes import (
     FineScopeInventory,
     review_fine_scopes,
@@ -113,3 +114,42 @@ def test_qld_hpdo_fine_scopes_keep_appointment_and_basis_unresolved() -> None:
     assert_that(
         all(decision.default_costing == "excluded" for decision in decisions.values()),
     )
+
+
+def test_qld_hpdo_award_keeps_payable_fortnightly_rates() -> None:
+    """Preserve the age-marked floor and dental rows across page breaks."""
+    sources = SourceRegistry.model_validate_json(
+        (_REVIEWS / "workforce-qld-hpdo-award-source.json").read_bytes(),
+    )
+    wages = PublishedWageCandidates.model_validate_json(
+        (_REVIEWS / "workforce-qld-hpdo-award-source-rates.json").read_bytes(),
+    )
+    wages.check_sources(sources)
+    (source,) = sources.records
+    assert_that(source.holding == "held" and source.applicability == "unresolved")
+    assert_that(source.effective_from == date(2026, 9, 1))
+    assert_that(source.published_on == date(2026, 9, 11))
+    expected_count = 61
+    assert_that(len(wages.records) == expected_count)
+    assert_that(
+        all(
+            row.date_basis == "calendar"
+            and row.trigger_on == source.effective_from
+            and row.amounts_aud.keys() == {"fortnight"}
+            for row in wages.records
+        ),
+    )
+    rows = {row.classification: row for row in wages.records}
+    assert_that(len(rows) == expected_count)
+    expected = {
+        "Health Practitioner HP1, point 4": "2736",
+        "Health Practitioner HP3, point 2": "3700",
+        "Health Practitioner HP8, point 5": "9721",
+        "Dentist L1, point 1": "4990",
+        "Dental Specialist DS1, point 3": "8172",
+        "Senior Dental Specialist DS2, point 3": "9676",
+    }
+    assert_that(
+        {label: rows[label].amounts_aud["fortnight"] for label in expected} == expected,
+    )
+    assert_that("12.6(c)" in rows["Health Practitioner HP1, point 4"].citation)

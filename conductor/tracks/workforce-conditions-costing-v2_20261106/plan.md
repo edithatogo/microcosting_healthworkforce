@@ -2966,3 +2966,24 @@ returned the exact base salary total of AUD `850068/313` in the installed
 unit quote CLI. The calculation uses a declared appointment and payroll
 calendar and values base salary before rounding.
 [NT general agreement, Schedule 11 Part A](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=236)
+
+### Queensland dental casual weekend award floor — 3 December 2026
+
+The [held award export](../workforce-source-coverage_20261106/plan.md#recovered-sources-and-queensland-award-minimums--3-december-2026)
+supplies the AUD 4,990 fortnightly minimum for Dentist L1 point 1. The
+fictional award-floor case supplies two ordinary engagements on 5 and
+6 December 2026. Clause 8.3(c) uses one seventy-sixth of the fortnightly
+rate per ordinary hour. Clause 8.3(d) gives a two-hour minimum for each
+casual engagement. Clauses 8.3(f) and (g) specify different weekend bases.
+[Casual provisions, PDF p. 10](https://www.qirc.qld.gov.au/sites/default/files/2026-09/health_practitioners_010926.pdf#page=10)
+
+| Engagement | Worked and paid hours | Multiplier | Exact AUD |
+| --- | --- | --- | ---: |
+| Saturday | 1.5 worked, 2 paid | `(1 + 0.25) × 1.5` | `37425/152` |
+| Sunday | 3 worked and paid | `2`, with the Sunday casual loading excluded under clause 8.3(f) | `7485/19` |
+
+The installed unit quote CLI prices the reviewed fractions `15/304` and
+`3/38` of the cited fortnightly amount. The snapshot and two dated
+quantities both total exactly AUD `97305/152` before payroll rounding.
+Use the applicable award and agreement precedence, appointment and actual
+worked intervals when reviewing a real case.

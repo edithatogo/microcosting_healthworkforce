@@ -35,7 +35,7 @@ from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 306
 _SOURCE_RECORD_COUNT = 212
-_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 535, 480, _SOURCE_RECORD_COUNT, 201)
+_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 535, 480, _SOURCE_RECORD_COUNT, 206)
 
 
 def test_held_public_wages_preserve_trigger_and_column_dates() -> None:

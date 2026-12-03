@@ -18,7 +18,11 @@
       "edition": "2022 advertised role",
       "jurisdiction": "VIC",
       "kind": "position description",
-      "holding": "referenced_only",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "2feaa87a2172ce747ab2d681ac93fe962022f39ab553a779320fec67ce0ec607",
+      "retrieved_at": "2026-12-03T00:41:32Z",
       "reason": "Related advertised position; its use in the study is not established."
     },
     {
@@ -28,7 +32,11 @@
       "edition": "2021 advertised role",
       "jurisdiction": "VIC",
       "kind": "position description",
-      "holding": "referenced_only",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "d5f934e58bb71707e46bb2d19d69e26caca34a749372a8466e89ecf2890957b5",
+      "retrieved_at": "2026-12-03T00:41:32Z",
       "reason": "Related earlier senior position; its use in the study is not established."
     },
     {
@@ -38,7 +46,11 @@
       "edition": "October 2023",
       "jurisdiction": "VIC",
       "kind": "employer classification context",
-      "holding": "referenced_only",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "1994915bce7a447c031f07b0c3bb798d74e9ccbacfea59fecca23e2c95b37b61",
+      "retrieved_at": "2026-12-03T00:41:33Z",
       "reason": "Describes MCRI professional levels and steps; the report's 2018–2022 staff data excludes VCGS. Aggregate figures are not the 2022 salary schedule or study inputs."
     },
     {

@@ -191,13 +191,15 @@
       "edition": "[2024] TASIC 15, T15145",
       "jurisdiction": "TAS",
       "kind": "commission registration decision",
-      "holding": "referenced_only",
+      "holding": "held",
       "authority": "primary",
       "applicability": "unresolved",
+      "sha256": "af110f8f1bb16ef0fdf477e401af20769caa2d896042b0303f562a7ba8fdd5d5",
+      "retrieved_at": "2026-12-03T00:38:01Z",
       "approved_on": "2024-07-31",
       "effective_from": "2022-07-01",
       "nominal_expiry": "2024-12-30",
-      "reason": "The indexed reasons record the wage increases, the change to listed communities and the filing outcome. The decision reference was inspected through the index. Its original bytes are pending capture."
+      "reason": "Paragraphs 6 and 7 record cancellation of the 2021 agreement, retrospective operation and referral for registration. The reasons distinguish the wage and allowance triggers. Confirm the applicable appointment and payroll calendar."
     },
     {
       "source_id": "tas-medical-2025",

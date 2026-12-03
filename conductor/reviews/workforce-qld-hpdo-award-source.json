@@ -8,12 +8,14 @@
       "edition": "1 September 2026 reprint",
       "jurisdiction": "QLD",
       "kind": "award reprint",
-      "holding": "referenced_only",
+      "holding": "held",
       "authority": "primary",
       "applicability": "unresolved",
+      "sha256": "3bc2975cf266073a906f221992f0ee4d844540ee56d4e5ff07a0f2dcf5b931db",
+      "retrieved_at": "2026-12-03T00:33:20Z",
       "published_on": "2026-09-11",
       "effective_from": "2026-09-01",
-      "reason": "Schedule 2 lists eligible disciplines and additional duty conditions; actual appointments and classification remain unassessed."
+      "reason": "Clause 12.3 gives payable fortnightly award minimums. Schedule 2 lists eligible disciplines and additional duty conditions. Confirm appointment, classification, applicable pay period and agreement precedence."
     }
   ]
 }

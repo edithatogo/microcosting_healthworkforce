@@ -159,7 +159,6 @@ def test_tas_register_links_roles_without_assuming_a_worker_or_pay_point() -> No
         }
         == {
             "tas-medical-2022": "referenced_only",
-            "tas-rural-medical-2022-decision": "referenced_only",
         },
     )
     assert_that(
