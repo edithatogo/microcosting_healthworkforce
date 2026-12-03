@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "source_id": "nt-medical-2026-specialist-callback",
+  "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+  "schedules": [
+    {
+      "schedule_id": "nt-specialist-fixed-hourly-callback-rates",
+      "columns": [
+        {
+          "trigger_on": "2025-01-01",
+          "date_basis": "calendar",
+          "comparison_only": true
+        },
+        {
+          "trigger_on": "2026-03-12",
+          "date_basis": "calendar",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2027-01-01",
+          "date_basis": "first_full_pay_period",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2028-01-01",
+          "date_basis": "first_full_pay_period",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2029-01-01",
+          "date_basis": "first_full_pay_period",
+          "comparison_only": false
+        }
+      ],
+      "rates": [
+        {
+          "allowance_id": "specialist-callback-smo1.1",
+          "label": "Specialist Fixed Hourly Call Back Rate (SMO1.1)",
+          "scope": "SMO1.1 First Roster workplace callback under clause 48.16. The operative provision and table title establish the hourly unit.",
+          "citation": "Clause 48.16, PDF p. 62, SMO1.1 row",
+          "unit": "hour",
+          "payment_basis": "per_unit",
+          "amounts_aud": [
+            "116",
+            "119",
+            "122",
+            "125",
+            "128"
+          ]
+        },
+        {
+          "allowance_id": "specialist-callback-smo1.2",
+          "label": "Specialist Fixed Hourly Call Back Rate (SMO1.2)",
+          "scope": "SMO1.2 First Roster workplace callback under clause 48.16. The operative provision and table title establish the hourly unit.",
+          "citation": "Clause 48.16, PDF p. 62, SMO1.2 row",
+          "unit": "hour",
+          "payment_basis": "per_unit",
+          "amounts_aud": [
+            "120",
+            "123",
+            "126",
+            "129",
+            "132"
+          ]
+        },
+        {
+          "allowance_id": "specialist-callback-smo1.3",
+          "label": "Specialist Fixed Hourly Call Back Rate (SMO1.3)",
+          "scope": "SMO1.3 First Roster workplace callback under clause 48.16. The operative provision and table title establish the hourly unit.",
+          "citation": "Clause 48.16, PDF p. 62, SMO1.3 row",
+          "unit": "hour",
+          "payment_basis": "per_unit",
+          "amounts_aud": [
+            "124",
+            "127",
+            "130",
+            "133",
+            "136"
+          ]
+        },
+        {
+          "allowance_id": "specialist-callback-smo1.4",
+          "label": "Specialist Fixed Hourly Call Back Rate (SMO1.4)",
+          "scope": "SMO1.4 First Roster workplace callback under clause 48.16. The operative provision and table title establish the hourly unit.",
+          "citation": "Clause 48.16, PDF p. 62, SMO1.4 row",
+          "unit": "hour",
+          "payment_basis": "per_unit",
+          "amounts_aud": [
+            "128",
+            "131",
+            "134",
+            "138",
+            "142"
+          ]
+        },
+        {
+          "allowance_id": "specialist-callback-smo1.5",
+          "label": "Specialist Fixed Hourly Call Back Rate (SMO1.5)",
+          "scope": "SMO1.5 First Roster workplace callback under clause 48.16. The operative provision and table title establish the hourly unit.",
+          "citation": "Clause 48.16, PDF p. 62, SMO1.5 row",
+          "unit": "hour",
+          "payment_basis": "per_unit",
+          "amounts_aud": [
+            "132",
+            "135",
+            "138",
+            "142",
+            "146"
+          ]
+        },
+        {
+          "allowance_id": "specialist-callback-smo1.6",
+          "label": "Specialist Fixed Hourly Call Back Rate (SMO1.6)",
+          "scope": "SMO1.6 First Roster workplace callback under clause 48.16. The operative provision and table title establish the hourly unit.",
+          "citation": "Clause 48.16, PDF p. 62, SMO1.6 row",
+          "unit": "hour",
+          "payment_basis": "per_unit",
+          "amounts_aud": [
+            "139",
+            "142",
+            "145",
+            "149",
+            "153"
+          ]
+        },
+        {
+          "allowance_id": "specialist-callback-smo2.1",
+          "label": "Specialist Fixed Hourly Call Back Rate (SMO2.1)",
+          "scope": "SMO2.1 First Roster workplace callback under clause 48.16. The operative provision and table title establish the hourly unit.",
+          "citation": "Clause 48.16, PDF p. 62, SMO2.1 row",
+          "unit": "hour",
+          "payment_basis": "per_unit",
+          "amounts_aud": [
+            "144",
+            "147",
+            "150",
+            "154",
+            "158"
+          ]
+        },
+        {
+          "allowance_id": "specialist-callback-smo2.2",
+          "label": "Specialist Fixed Hourly Call Back Rate (SMO2.2)",
+          "scope": "SMO2.2 First Roster workplace callback under clause 48.16. The operative provision and table title establish the hourly unit.",
+          "citation": "Clause 48.16, PDF p. 62, SMO2.2 row",
+          "unit": "hour",
+          "payment_basis": "per_unit",
+          "amounts_aud": [
+            "152",
+            "156",
+            "160",
+            "164",
+            "168"
+          ]
+        },
+        {
+          "allowance_id": "specialist-callback-smo2.3",
+          "label": "Specialist Fixed Hourly Call Back Rate (SMO2.3)",
+          "scope": "SMO2.3 First Roster workplace callback under clause 48.16. The operative provision and table title establish the hourly unit.",
+          "citation": "Clause 48.16, PDF p. 62, SMO2.3 row",
+          "unit": "hour",
+          "payment_basis": "per_unit",
+          "amounts_aud": [
+            "158",
+            "162",
+            "166",
+            "170",
+            "175"
+          ]
+        }
+      ]
+    }
+  ],
+  "gaps": []
+}

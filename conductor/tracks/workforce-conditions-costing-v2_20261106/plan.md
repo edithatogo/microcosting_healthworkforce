@@ -3193,3 +3193,34 @@ after the reviewed correctional exclusion. The later fortnight produces
 only the combined allowance. Thirty-two focused tests passed on Python 3.15.2.
 The installed wheel reproduced the transition output byte for byte.
 [NT medical agreement, PDF pp. 42–44](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=42)
+
+### NT specialist workplace callbacks — 3 December 2026
+
+The existing units CLI accepts a reviewed First Roster attendance series
+and the approved hourly quotes from the
+[callback candidate](../workforce-source-coverage_20261106/plan.md#nt-specialist-fixed-hourly-callbacks--3-december-2026).
+The calculator splits actual time and hypothetical intervening time at
+Darwin midnight. It applies the weekday, weekend and declared public-holiday
+multipliers to the same source-bound hourly quote. For a required attendance
+it takes one three-hour minimum at the higher applicable rate when the
+attendance spans days.
+
+The reviewed continuous-attendance comparator controls whether the
+counterfactual uses continuous time alone or retains one applicable minimum.
+The ledger prices the caps for each contiguous set of attendances and
+limits the extra payment while preserving actual work. Retain the roster,
+appointment, holiday and comparator evidence with the request.
+
+In a fictional SMO2.1 case, a 30-minute Friday and 30-minute Saturday split
+priced actual work at exact AUD 257.25 and the minimum at AUD 882. The
+three-attendance case produced raw exact AUD 937.125 when the approved
+comparator was actual continuous time and AUD 1,212.75 when it retained one
+minimum. A weekend date declared a public holiday in a separate fictional
+case produced one AUD 1,102.50 minimum for required attendance with zero
+actual work. Forty-one focused tests passed on Python 3.15.2.
+[NT medical agreement, PDF pp. 62–63](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=62)
+
+The installed Python 3.15.2 wheel reproduced the midnight result byte for
+byte. The successor bundle from the inspected archive matched all 45
+printed amounts, enforced the hourly unit and recorded data SHA-256
+`2646e2f96a31f66bdf12673445edfcd8f44cad7936e42632a1c66ca569002113`.

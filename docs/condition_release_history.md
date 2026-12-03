@@ -327,6 +327,16 @@ retention quote. The result carries the credited service, the selected
 component for each allocation and the exact cost rows.
 [NT transition qualification](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-medical-rural-retention-transition--3-december-2026)
 
+Use `--allowance-candidates conductor/reviews/workforce-nt-medical-callback-source-rates.json`
+to freeze the nine specialist fixed hourly callback rows in the successor
+bundle. For assessed First Roster workplace callbacks, use
+`mode: "nt_specialist_callback"` with the existing units CLI, a scoped AUD
+release, ordered attendances and the reviewed holiday calendar. The request
+declares which continuous-attendance comparator applies. Use the callback
+allowance ID as the hourly quote component. The output includes actual
+time, the minimums and the continuous-duty comparisons as exact amounts.
+[Callback costing qualification](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-specialist-workplace-callbacks--3-december-2026)
+
 Select the cited Queensland HPDO award minimums with
 `--wage-candidates conductor/reviews/workforce-qld-hpdo-award-source-rates.json`.
 The amounts use the payable fortnightly unit and retain the certified reprint

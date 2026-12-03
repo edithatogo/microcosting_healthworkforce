@@ -27,6 +27,11 @@ from microcosting_healthworkforce.nt_rural_retention import (
     NTRuralRetentionResult,
     price_nt_rural_retention,
 )
+from microcosting_healthworkforce.nt_specialist_callback import (
+    NTCallbackRequest,
+    NTCallbackResult,
+    price_nt_specialist_callback,
+)
 from microcosting_healthworkforce.sa_remote_contact import (
     SaRemoteContactRequest,
     SaRemoteContactResult,
@@ -86,7 +91,8 @@ type QuoteRequest = Annotated[
     | QuoteHighestRequest
     | QuoteEb12ExperienceRequest
     | SaRemoteContactRequest
-    | NTRuralRetentionRequest,
+    | NTRuralRetentionRequest
+    | NTCallbackRequest,
     Field(discriminator="mode"),
 ]
 
@@ -146,6 +152,17 @@ class NTRuralRetentionRun:
     result: NTRuralRetentionResult
 
 
+@dataclass(frozen=True)
+class NTCallbackRun:
+    """Keep the exact request identity and assessed callback payment."""
+
+    schema_version: Literal[1]
+    mode: Literal["nt_specialist_callback"]
+    as_of: None
+    request_sha256: str
+    result: NTCallbackResult
+
+
 def main(argv: list[str] | None = None) -> int:
     """Validate a request, call the selected calculator and create one new output."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -180,6 +197,15 @@ def main(argv: list[str] | None = None) -> int:
                 experience,
                 indent=2,
             )
+        elif isinstance(request, NTCallbackRequest):
+            callback = NTCallbackRun(
+                1,
+                request.mode,
+                None,
+                request_sha256,
+                price_nt_specialist_callback(release, request),
+            )
+            output_bytes = TypeAdapter(NTCallbackRun).dump_json(callback, indent=2)
         elif isinstance(request, NTRuralRetentionRequest):
             retention = NTRuralRetentionRun(
                 1,
