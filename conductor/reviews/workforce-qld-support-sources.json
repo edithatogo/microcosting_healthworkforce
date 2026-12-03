@@ -53,27 +53,44 @@
       "source_id": "qld-hwf-wage-page",
       "title": "Queensland Health Aboriginal and Torres Strait Islander health workforce wage rates",
       "uri": "https://www.health.qld.gov.au/hrpolicies/wage-rates/aboriginal-torres-strait-hw",
-      "edition": "indexed 1 September 2026 table observed 1 December 2026",
+      "edition": "Rendered payable fortnightly columns for September 2025, 2026 and 2027, observed 3 December 2026",
       "jurisdiction": "QLD",
       "kind": "published wage table",
-      "holding": "referenced_only",
+      "holding": "held",
       "authority": "primary",
       "applicability": "unresolved",
-      "effective_from": "2026-09-01",
-      "reason": "Indexed table observed; direct retrieval returned HTTP 403 and no full byte capture was held. Award mapping and individual eligibility are unassessed."
+      "reason": "Fingerprint of the rendered wage-table extract. Check instrument, date and eligibility for the appointment before use.",
+      "sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "retrieved_at": "2026-12-03T01:11:26Z"
     },
     {
       "source_id": "qld-operational-wage-page",
       "title": "Queensland Health operational stream wage rates",
       "uri": "https://www.health.qld.gov.au/hrpolicies/wage-rates/operational",
-      "edition": "indexed 1 September 2026 table observed 1 December 2026",
+      "edition": "Rendered payable fortnightly columns for September 2025, 2026 and 2027, observed 3 December 2026",
       "jurisdiction": "QLD",
       "kind": "published wage table",
-      "holding": "referenced_only",
+      "holding": "held",
       "authority": "primary",
       "applicability": "unresolved",
-      "effective_from": "2026-09-01",
-      "reason": "Indexed table observed without a full byte capture. Its separate award streams and actual appointment require assessment."
+      "reason": "Fingerprint of the rendered wage-table extract. Check instrument, date and eligibility for the appointment before use.",
+      "sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "retrieved_at": "2026-12-03T01:11:26Z"
+    },
+    {
+      "source_id": "qld-brisbane-cpi-mar-2026",
+      "title": "ABS Consumer Price Index, Australia, March 2026",
+      "uri": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/mar-2026",
+      "edition": "March 2026, Brisbane All Groups annual CPI change 4.7%",
+      "jurisdiction": "QLD",
+      "kind": "statistical release",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "6bf8b9f8030b44c89c4d08cc2c2426f62f2b636b4474f80a7680e0347dd2fd48",
+      "retrieved_at": "2026-12-03T01:04:31Z",
+      "published_on": "2026-04-29",
+      "reason": "The annual Brisbane percentage is an input to the first CPI adjustment. Individual entitlement requires separate agreement eligibility."
     }
   ]
 }

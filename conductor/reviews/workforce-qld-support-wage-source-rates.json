@@ -1,0 +1,4074 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "records": [
+    {
+      "candidate_id": "qld-hwf-1-1-2025-09-01",
+      "classification": "HWF1.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 1 pay point 1.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2506.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-1-2026-09-01",
+      "classification": "HWF1.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 1 pay point 1.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2569.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-1-2027-09-01",
+      "classification": "HWF1.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 1 pay point 1.1. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2633.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-2-2025-09-01",
+      "classification": "HWF1.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 1 pay point 1.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2579.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-2-2026-09-01",
+      "classification": "HWF1.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 1 pay point 1.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2643.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-2-2027-09-01",
+      "classification": "HWF1.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 1 pay point 1.2. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2710.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-3-2025-09-01",
+      "classification": "HWF1.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 1 pay point 1.3. HWF EB3 clauses 18.1–18.4 apply. Published note 1.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2653.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-3-2026-09-01",
+      "classification": "HWF1.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 1 pay point 1.3. HWF EB3 clauses 18.1–18.4 apply. Published note 1.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2719.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-3-2027-09-01",
+      "classification": "HWF1.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 1 pay point 1.3. HWF EB3 clauses 18.1–18.4 apply. Published note 1. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2787.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-4-2025-09-01",
+      "classification": "HWF1.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 1 pay point 1.4. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2723.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-4-2026-09-01",
+      "classification": "HWF1.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 1 pay point 1.4. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2791.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-4-2027-09-01",
+      "classification": "HWF1.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 1 pay point 1.4. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2861.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-5-2025-09-01",
+      "classification": "HWF1.5",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 1 pay point 1.5. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2790.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-5-2026-09-01",
+      "classification": "HWF1.5",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 1 pay point 1.5. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2860.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-5-2027-09-01",
+      "classification": "HWF1.5",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 1 pay point 1.5. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2931.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-6-2025-09-01",
+      "classification": "HWF1.6",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 1 pay point 1.6. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2864.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-6-2026-09-01",
+      "classification": "HWF1.6",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 1 pay point 1.6. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2935.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-1-6-2027-09-01",
+      "classification": "HWF1.6",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 1 pay point 1.6. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3009.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-2-1-2025-09-01",
+      "classification": "HWF2.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 2 pay point 2.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2790.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-2-1-2026-09-01",
+      "classification": "HWF2.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 2 pay point 2.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2860.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-2-1-2027-09-01",
+      "classification": "HWF2.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 2 pay point 2.1. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2931.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-2-2-2025-09-01",
+      "classification": "HWF2.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 2 pay point 2.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2864.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-2-2-2026-09-01",
+      "classification": "HWF2.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 2 pay point 2.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2935.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-2-2-2027-09-01",
+      "classification": "HWF2.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 2 pay point 2.2. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3009.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-2-3-2025-09-01",
+      "classification": "HWF2.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 2 pay point 2.3. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2955.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-2-3-2026-09-01",
+      "classification": "HWF2.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 2 pay point 2.3. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3029.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-2-3-2027-09-01",
+      "classification": "HWF2.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 2 pay point 2.3. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3105.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-no-qualification-2025-09-01",
+      "classification": "HWF3 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 3 pay point 3 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2978.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-no-qualification-2026-09-01",
+      "classification": "HWF3 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 3 pay point 3 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3053.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-no-qualification-2027-09-01",
+      "classification": "HWF3 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 3 pay point 3 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3129.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-1-2025-09-01",
+      "classification": "HWF3.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 3 pay point 3.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3089.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-1-2026-09-01",
+      "classification": "HWF3.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 3 pay point 3.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3166.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-1-2027-09-01",
+      "classification": "HWF3.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 3 pay point 3.1. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3245.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-2-2025-09-01",
+      "classification": "HWF3.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 3 pay point 3.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3158.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-2-2026-09-01",
+      "classification": "HWF3.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 3 pay point 3.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3237.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-2-2027-09-01",
+      "classification": "HWF3.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 3 pay point 3.2. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3318.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-3-2025-09-01",
+      "classification": "HWF3.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 3 pay point 3.3. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3284.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-3-2026-09-01",
+      "classification": "HWF3.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 3 pay point 3.3. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3366.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-3-2027-09-01",
+      "classification": "HWF3.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 3 pay point 3.3. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3450.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-4-2025-09-01",
+      "classification": "HWF3.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 3 pay point 3.4. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3435.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-4-2026-09-01",
+      "classification": "HWF3.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 3 pay point 3.4. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3521.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-4-2027-09-01",
+      "classification": "HWF3.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 3 pay point 3.4. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3609.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-5-2025-09-01",
+      "classification": "HWF3.5",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 3 pay point 3.5. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3642.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-5-2026-09-01",
+      "classification": "HWF3.5",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 3 pay point 3.5. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3733.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-5-2027-09-01",
+      "classification": "HWF3.5",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 3 pay point 3.5. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3826.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-6-2025-09-01",
+      "classification": "HWF3.6",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 3 pay point 3.6. HWF EB3 clauses 18.1–18.4 apply. Published note 3.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3880.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-6-2026-09-01",
+      "classification": "HWF3.6",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 3 pay point 3.6. HWF EB3 clauses 18.1–18.4 apply. Published note 3.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3977.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-6-2027-09-01",
+      "classification": "HWF3.6",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 3 pay point 3.6. HWF EB3 clauses 18.1–18.4 apply. Published note 3. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4076.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-7-2025-09-01",
+      "classification": "HWF3.7",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 3 pay point 3.7. HWF EB3 clauses 18.1–18.4 apply. Published note 3.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3976.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-7-2026-09-01",
+      "classification": "HWF3.7",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 3 pay point 3.7. HWF EB3 clauses 18.1–18.4 apply. Published note 3.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4075.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-7-2027-09-01",
+      "classification": "HWF3.7",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 3 pay point 3.7. HWF EB3 clauses 18.1–18.4 apply. Published note 3. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4177.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-8-transitionary-2025-09-01",
+      "classification": "HWF3.8 Transitionary",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 3 pay point 3.8 Transitionary. HWF EB3 clauses 18.1–18.4 apply. Published note 3,4.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4096.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-8-transitionary-2026-09-01",
+      "classification": "HWF3.8 Transitionary",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 3 pay point 3.8 Transitionary. HWF EB3 clauses 18.1–18.4 apply. Published note 3,4.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4198.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-3-8-transitionary-2027-09-01",
+      "classification": "HWF3.8 Transitionary",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 3 pay point 3.8 Transitionary. HWF EB3 clauses 18.1–18.4 apply. Published note 3,4. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4303.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-no-qualification-2025-09-01",
+      "classification": "HWF4 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 4 pay point 4 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3909.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-no-qualification-2026-09-01",
+      "classification": "HWF4 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 4 pay point 4 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4007.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-no-qualification-2027-09-01",
+      "classification": "HWF4 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 4 pay point 4 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4107.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-1-2025-09-01",
+      "classification": "HWF4.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 4 pay point 4.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4030.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-1-2026-09-01",
+      "classification": "HWF4.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 4 pay point 4.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4131.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-1-2027-09-01",
+      "classification": "HWF4.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 4 pay point 4.1. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4234.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-2-2025-09-01",
+      "classification": "HWF4.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 4 pay point 4.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4211.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-2-2026-09-01",
+      "classification": "HWF4.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 4 pay point 4.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4316.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-2-2027-09-01",
+      "classification": "HWF4.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 4 pay point 4.2. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4424.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-3-2025-09-01",
+      "classification": "HWF4.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 4 pay point 4.3. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4391.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-3-2026-09-01",
+      "classification": "HWF4.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 4 pay point 4.3. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4501.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-3-2027-09-01",
+      "classification": "HWF4.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 4 pay point 4.3. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4613.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-4-2025-09-01",
+      "classification": "HWF4.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 4 pay point 4.4. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4609.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-4-2026-09-01",
+      "classification": "HWF4.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 4 pay point 4.4. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4724.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-4-4-2027-09-01",
+      "classification": "HWF4.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 4 pay point 4.4. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4842.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-no-qualification-2025-09-01",
+      "classification": "HWF5 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 5 pay point 5 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4932.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-no-qualification-2026-09-01",
+      "classification": "HWF5 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 5 pay point 5 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5055.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-no-qualification-2027-09-01",
+      "classification": "HWF5 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 5 pay point 5 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5181.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-1-2025-09-01",
+      "classification": "HWF5.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 5 pay point 5.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5084.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-1-2026-09-01",
+      "classification": "HWF5.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 5 pay point 5.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5211.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-1-2027-09-01",
+      "classification": "HWF5.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 5 pay point 5.1. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5342.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-2-2025-09-01",
+      "classification": "HWF5.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 5 pay point 5.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5190.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-2-2026-09-01",
+      "classification": "HWF5.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 5 pay point 5.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5320.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-2-2027-09-01",
+      "classification": "HWF5.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 5 pay point 5.2. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5453.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-3-2025-09-01",
+      "classification": "HWF5.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 5 pay point 5.3. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5326.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-3-2026-09-01",
+      "classification": "HWF5.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 5 pay point 5.3. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5459.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-3-2027-09-01",
+      "classification": "HWF5.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 5 pay point 5.3. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5596.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-4-2025-09-01",
+      "classification": "HWF5.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 5 pay point 5.4. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5471.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-4-2026-09-01",
+      "classification": "HWF5.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 5 pay point 5.4. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5608.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-5-4-2027-09-01",
+      "classification": "HWF5.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 5 pay point 5.4. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5748.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-6-no-qualification-2025-09-01",
+      "classification": "HWF6 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 6 pay point 6 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5579.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-6-no-qualification-2026-09-01",
+      "classification": "HWF6 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 6 pay point 6 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5719.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-6-no-qualification-2027-09-01",
+      "classification": "HWF6 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 6 pay point 6 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5862.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-6-1-2025-09-01",
+      "classification": "HWF6.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 6 pay point 6.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5752.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-6-1-2026-09-01",
+      "classification": "HWF6.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 6 pay point 6.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5895.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-6-1-2027-09-01",
+      "classification": "HWF6.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 6 pay point 6.1. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6043.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-6-2-2025-09-01",
+      "classification": "HWF6.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 6 pay point 6.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6001.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-6-2-2026-09-01",
+      "classification": "HWF6.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 6 pay point 6.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6151.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-6-2-2027-09-01",
+      "classification": "HWF6.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 6 pay point 6.2. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6305.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-7-no-qualification-2025-09-01",
+      "classification": "HWF7 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 7 pay point 7 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6216.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-7-no-qualification-2026-09-01",
+      "classification": "HWF7 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 7 pay point 7 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6371.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-7-no-qualification-2027-09-01",
+      "classification": "HWF7 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 7 pay point 7 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6531.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-7-1-2025-09-01",
+      "classification": "HWF7.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 7 pay point 7.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6408.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-7-1-2026-09-01",
+      "classification": "HWF7.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 7 pay point 7.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6568.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-7-1-2027-09-01",
+      "classification": "HWF7.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 7 pay point 7.1. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6732.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-7-2-2025-09-01",
+      "classification": "HWF7.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 7 pay point 7.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6633.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-7-2-2026-09-01",
+      "classification": "HWF7.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 7 pay point 7.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6799.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-7-2-2027-09-01",
+      "classification": "HWF7.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 7 pay point 7.2. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6969.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-8-no-qualification-2025-09-01",
+      "classification": "HWF8 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 8 pay point 8 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7081.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-8-no-qualification-2026-09-01",
+      "classification": "HWF8 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 8 pay point 8 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7258.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-8-no-qualification-2027-09-01",
+      "classification": "HWF8 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 8 pay point 8 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7439.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-8-1-2025-09-01",
+      "classification": "HWF8.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 8 pay point 8.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7300.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-8-1-2026-09-01",
+      "classification": "HWF8.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 8 pay point 8.1. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7482.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-8-1-2027-09-01",
+      "classification": "HWF8.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 8 pay point 8.1. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7669.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-8-2-2025-09-01",
+      "classification": "HWF8.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 8 pay point 8.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7823.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-8-2-2026-09-01",
+      "classification": "HWF8.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 8 pay point 8.2. HWF EB3 clauses 18.1–18.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8019.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-8-2-2027-09-01",
+      "classification": "HWF8.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 8 pay point 8.2. HWF EB3 clauses 18.1–18.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8219.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-no-qualification-2025-09-01",
+      "classification": "HWF9 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 9 pay point 9 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "7863.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-no-qualification-2026-09-01",
+      "classification": "HWF9 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 9 pay point 9 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8060.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-no-qualification-2027-09-01",
+      "classification": "HWF9 No qualification",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 9 pay point 9 No qualification. HWF EB3 clauses 18.1–18.4 apply. Published note 2. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8261.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-1-2025-09-01",
+      "classification": "HWF9.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 9 pay point 9.1. HWF EB3 clauses 18.1–18.4 apply. Published note 5.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8106.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-1-2026-09-01",
+      "classification": "HWF9.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 9 pay point 9.1. HWF EB3 clauses 18.1–18.4 apply. Published note 5.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8309.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-1-2027-09-01",
+      "classification": "HWF9.1",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 9 pay point 9.1. HWF EB3 clauses 18.1–18.4 apply. Published note 5. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8517.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-2-2025-09-01",
+      "classification": "HWF9.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 9 pay point 9.2. HWF EB3 clauses 18.1–18.4 apply. Published note 5.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8447.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-2-2026-09-01",
+      "classification": "HWF9.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 9 pay point 9.2. HWF EB3 clauses 18.1–18.4 apply. Published note 5.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8658.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-2-2027-09-01",
+      "classification": "HWF9.2",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 9 pay point 9.2. HWF EB3 clauses 18.1–18.4 apply. Published note 5. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8875.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-3-2025-09-01",
+      "classification": "HWF9.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 9 pay point 9.3. HWF EB3 clauses 18.1–18.4 apply. Published note 5.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "8831.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-3-2026-09-01",
+      "classification": "HWF9.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 9 pay point 9.3. HWF EB3 clauses 18.1–18.4 apply. Published note 5.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "9052.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-3-2027-09-01",
+      "classification": "HWF9.3",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 9 pay point 9.3. HWF EB3 clauses 18.1–18.4 apply. Published note 5. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "9278.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-4-2025-09-01",
+      "classification": "HWF9.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 9 pay point 9.4. HWF EB3 clauses 18.1–18.4 apply. Published note 5.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "9516.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-4-2026-09-01",
+      "classification": "HWF9.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 9 pay point 9.4. HWF EB3 clauses 18.1–18.4 apply. Published note 5.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "9754.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-4-2027-09-01",
+      "classification": "HWF9.4",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 9 pay point 9.4. HWF EB3 clauses 18.1–18.4 apply. Published note 5. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "9998.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-5-2025-09-01",
+      "classification": "HWF9.5",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table91028), HWF 9 pay point 9.5. HWF EB3 clauses 18.1–18.4 apply. Published note 5.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "9915.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-5-2026-09-01",
+      "classification": "HWF9.5",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table73629), HWF 9 pay point 9.5. HWF EB3 clauses 18.1–18.4 apply. Published note 5.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "10163.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hwf-9-5-2027-09-01",
+      "classification": "HWF9.5",
+      "source_id": "qld-hwf-wage-page",
+      "source_sha256": "b7f85791320fc09efe34033b413c21b8ffdb2119b9a1ea60953cd17c34fc963f",
+      "citation": "Queensland Health (table85049), HWF 9 pay point 9.5. HWF EB3 clauses 18.1–18.4 apply. Published note 5. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "10417.30"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-1-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L1 (OO1) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1855.20"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-1-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L1 (OO1) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1901.60"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-1-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L1 (OO1) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1949.10"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-2-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L1 (OO1) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1969.80"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-2-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L1 (OO1) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2019.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-2-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L1 (OO1) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2069.50"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-3-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L1 (OO1) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2084.20"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-3-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L1 (OO1) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2136.30"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-3-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L1 (OO1) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2189.70"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-4-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L1 (OO1) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2198.90"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-4-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L1 (OO1) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2253.90"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-4-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L1 (OO1) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2310.20"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-5-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 5",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L1 (OO1) pay point 5. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2313.50"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-5-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 5",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L1 (OO1) pay point 5. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2371.30"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-5-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 5",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L1 (OO1) pay point 5. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2430.60"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-6-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 6",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L1 (OO1) pay point 6. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2428.20"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-6-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 6",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L1 (OO1) pay point 6. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2488.90"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo1-6-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L1 (OO1) point 6",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L1 (OO1) pay point 6. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2551.10"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-1-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L2 (OO2) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2459.70"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-1-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L2 (OO2) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2521.20"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-1-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L2 (OO2) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2584.20"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-2-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L2 (OO2) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2511.70"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-2-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L2 (OO2) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2574.50"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-2-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L2 (OO2) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2638.90"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-3-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L2 (OO2) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2565.70"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-3-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L2 (OO2) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2629.80"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-3-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L2 (OO2) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2695.50"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-4-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L2 (OO2) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2618.40"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-4-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L2 (OO2) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2683.90"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-4-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L2 (OO2) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2751.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-4e-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 4E",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L2 (OO2) pay point 4E. EB12 clauses 2.1 and 2.2.4 apply. Published note 1.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2646.20"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-4e-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 4E",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L2 (OO2) pay point 4E. EB12 clauses 2.1 and 2.2.4 apply. Published note 1.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2712.40"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo2-4e-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L2 (OO2) point 4E",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L2 (OO2) pay point 4E. EB12 clauses 2.1 and 2.2.4 apply. Published note 1. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2780.20"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-1-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L3 (OO3) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2671.20"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-1-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L3 (OO3) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2738.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-1-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L3 (OO3) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2806.50"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-2-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L3 (OO3) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2692.30"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-2-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L3 (OO3) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2759.60"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-2-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L3 (OO3) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2828.60"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-3-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L3 (OO3) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2735.90"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-3-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L3 (OO3) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2804.30"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-3-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L3 (OO3) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2874.40"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-4-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L3 (OO3) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2785.30"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-4-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L3 (OO3) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2854.90"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-4-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L3 (OO3) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2926.30"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-4e-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 4E",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L3 (OO3) pay point 4E. EB12 clauses 2.1 and 2.2.4 apply. Published note 1.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2813.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-4e-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 4E",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L3 (OO3) pay point 4E. EB12 clauses 2.1 and 2.2.4 apply. Published note 1.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2883.30"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo3-4e-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L3 (OO3) point 4E",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L3 (OO3) pay point 4E. EB12 clauses 2.1 and 2.2.4 apply. Published note 1. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2955.40"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo4-1-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L4 (OO4) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L4 (OO4) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2885.30"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo4-1-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L4 (OO4) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L4 (OO4) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2965.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo4-1-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L4 (OO4) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L4 (OO4) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3031.30"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo4-2-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L4 (OO4) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L4 (OO4) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2971.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo4-2-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L4 (OO4) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L4 (OO4) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3059.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo4-2-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L4 (OO4) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L4 (OO4) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3121.40"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo4-3-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L4 (OO4) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L4 (OO4) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3061.10"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo4-3-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L4 (OO4) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L4 (OO4) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3154.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo4-3-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L4 (OO4) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L4 (OO4) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3216.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo4-4-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L4 (OO4) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L4 (OO4) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3153.50"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo4-4-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L4 (OO4) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L4 (OO4) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3245.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo4-4-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L4 (OO4) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L4 (OO4) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3313.10"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo5-1-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L5 (OO5) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L5 (OO5) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3237.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo5-1-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L5 (OO5) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L5 (OO5) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3327.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo5-1-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L5 (OO5) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L5 (OO5) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3400.80"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo5-2-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L5 (OO5) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L5 (OO5) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3344.90"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo5-2-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L5 (OO5) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L5 (OO5) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3432.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo5-2-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L5 (OO5) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L5 (OO5) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3514.20"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo5-3-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L5 (OO5) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L5 (OO5) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3452.40"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo5-3-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L5 (OO5) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L5 (OO5) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3542.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo5-3-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L5 (OO5) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L5 (OO5) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3627.20"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo5-4-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L5 (OO5) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L5 (OO5) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3560.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo5-4-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L5 (OO5) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L5 (OO5) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3649.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo5-4-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L5 (OO5) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L5 (OO5) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3740.20"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo6-1-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L6 (OO6) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L6 (OO6) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3716.10"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo6-1-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L6 (OO6) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L6 (OO6) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3809.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo6-1-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L6 (OO6) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L6 (OO6) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3904.20"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo6-2-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L6 (OO6) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L6 (OO6) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3814.40"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo6-2-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L6 (OO6) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L6 (OO6) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3909.80"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo6-2-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L6 (OO6) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L6 (OO6) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4007.50"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo6-3-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L6 (OO6) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L6 (OO6) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3913.50"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo6-3-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L6 (OO6) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L6 (OO6) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4011.30"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo6-3-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L6 (OO6) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L6 (OO6) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4111.60"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo7-1-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L7 (OO7) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L7 (OO7) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4101.00"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo7-1-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L7 (OO7) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L7 (OO7) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4203.50"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo7-1-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L7 (OO7) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L7 (OO7) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4308.60"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo7-2-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L7 (OO7) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L7 (OO7) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4201.10"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo7-2-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L7 (OO7) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L7 (OO7) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4306.10"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo7-2-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L7 (OO7) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L7 (OO7) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4413.80"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo7-3-2025-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L7 (OO7) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table00695), L7 (OO7) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4301.40"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo7-3-2026-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L7 (OO7) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table91167), L7 (OO7) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4408.90"
+      }
+    },
+    {
+      "candidate_id": "qld-qpso-oo7-3-2027-09-01",
+      "classification": "Queensland Public Service operational, 72.5-hour fortnight, L7 (OO7) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table29876), L7 (OO7) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4519.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-1-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L1 (OO1) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1839.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-1-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L1 (OO1) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1885.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-1-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L1 (OO1) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1932.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-2-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L1 (OO1) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "1953.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-2-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L1 (OO1) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2002.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-2-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L1 (OO1) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2052.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-3-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L1 (OO1) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2068.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-3-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L1 (OO1) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2120.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-3-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L1 (OO1) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2173.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-4-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L1 (OO1) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2186.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-4-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L1 (OO1) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2241.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-4-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L1 (OO1) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2297.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-5-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 5",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L1 (OO1) pay point 5. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2305.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-5-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 5",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L1 (OO1) pay point 5. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2363.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-5-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 5",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L1 (OO1) pay point 5. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2422.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-6-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 6",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L1 (OO1) pay point 6. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2424.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-6-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 6",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L1 (OO1) pay point 6. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2485.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo1-6-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L1 (OO1) point 6",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L1 (OO1) pay point 6. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2547.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-1-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L2 (OO2) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2457.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-1-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L2 (OO2) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2519.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-1-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L2 (OO2) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2582.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-2-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L2 (OO2) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2511.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-2-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L2 (OO2) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2574.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-2-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L2 (OO2) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2638.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-3-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L2 (OO2) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2566.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-3-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L2 (OO2) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2631.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-3-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L2 (OO2) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2696.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-4-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L2 (OO2) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2622.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-4-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L2 (OO2) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2693.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-4-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L2 (OO2) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2754.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-4e-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 4E",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L2 (OO2) pay point 4E. EB12 clauses 2.1 and 2.2.4 apply. Published note 1.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2649.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-4e-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 4E",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L2 (OO2) pay point 4E. EB12 clauses 2.1 and 2.2.4 apply. Published note 1, 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2732.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo2-4e-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L2 (OO2) point 4E",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L2 (OO2) pay point 4E. EB12 clauses 2.1 and 2.2.4 apply. Published note 1. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2783.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-1-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L3 (OO3) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2676.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-1-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L3 (OO3) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2743.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-1-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L3 (OO3) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2811.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-2-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L3 (OO3) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2699.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-2-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L3 (OO3) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2785.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-2-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L3 (OO3) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2836.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-3-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L3 (OO3) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2752.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-3-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L3 (OO3) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2840.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-3-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L3 (OO3) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2891.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-4-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L3 (OO3) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2805.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-4-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L3 (OO3) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2893.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-4-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L3 (OO3) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2947.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-4e-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 4E",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L3 (OO3) pay point 4E. EB12 clauses 2.1 and 2.2.4 apply. Published note 1.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2833.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-4e-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 4E",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L3 (OO3) pay point 4E. EB12 clauses 2.1 and 2.2.4 apply. Published note 1.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2903.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo3-4e-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L3 (OO3) point 4E",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L3 (OO3) pay point 4E. EB12 clauses 2.1 and 2.2.4 apply. Published note 1. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2976.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo4-1-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L4 (OO4) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L4 (OO4) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "2917.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo4-1-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L4 (OO4) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L4 (OO4) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3008.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo4-1-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L4 (OO4) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L4 (OO4) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3064.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo4-2-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L4 (OO4) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L4 (OO4) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3010.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo4-2-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L4 (OO4) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L4 (OO4) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3106.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo4-2-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L4 (OO4) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L4 (OO4) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3162.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo4-3-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L4 (OO4) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L4 (OO4) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3099.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo4-3-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L4 (OO4) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L4 (OO4) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3198.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo4-3-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L4 (OO4) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L4 (OO4) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3256.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo4-4-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L4 (OO4) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L4 (OO4) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3190.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo4-4-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L4 (OO4) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L4 (OO4) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3291.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo4-4-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L4 (OO4) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L4 (OO4) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3352.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo5-1-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L5 (OO5) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L5 (OO5) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3272.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo5-1-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L5 (OO5) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L5 (OO5) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3376.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo5-1-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L5 (OO5) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L5 (OO5) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3438.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo5-2-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L5 (OO5) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L5 (OO5) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3380.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo5-2-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L5 (OO5) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L5 (OO5) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3482.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo5-2-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L5 (OO5) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L5 (OO5) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3551.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo5-3-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L5 (OO5) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L5 (OO5) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3492.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo5-3-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L5 (OO5) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L5 (OO5) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3593.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo5-3-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L5 (OO5) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L5 (OO5) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3669.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo5-4-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L5 (OO5) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L5 (OO5) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3603.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo5-4-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L5 (OO5) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L5 (OO5) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3701.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo5-4-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L5 (OO5) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L5 (OO5) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3785.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo6-1-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L6 (OO6) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L6 (OO6) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3765.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo6-1-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L6 (OO6) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L6 (OO6) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Published note 2.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3861.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo6-1-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L6 (OO6) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L6 (OO6) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3956.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo6-2-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L6 (OO6) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L6 (OO6) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3867.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo6-2-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L6 (OO6) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L6 (OO6) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3963.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo6-2-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L6 (OO6) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L6 (OO6) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4062.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo6-3-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L6 (OO6) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L6 (OO6) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "3969.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo6-3-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L6 (OO6) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L6 (OO6) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4069.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo6-3-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L6 (OO6) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L6 (OO6) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4170.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo7-1-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L7 (OO7) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L7 (OO7) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4164.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo7-1-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L7 (OO7) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L7 (OO7) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4268.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo7-1-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L7 (OO7) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L7 (OO7) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4375.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo7-2-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L7 (OO7) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L7 (OO7) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4267.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo7-2-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L7 (OO7) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L7 (OO7) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4374.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo7-2-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L7 (OO7) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L7 (OO7) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4483.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo7-3-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L7 (OO7) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L7 (OO7) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4371.80"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo7-3-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L7 (OO7) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L7 (OO7) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4481.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo7-3-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L7 (OO7) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L7 (OO7) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4593.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo8-1-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L8 (OO8) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L8 (OO8) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4434.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo8-1-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L8 (OO8) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L8 (OO8) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4545.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo8-1-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L8 (OO8) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L8 (OO8) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4658.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo8-2-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L8 (OO8) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L8 (OO8) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4556.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo8-2-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L8 (OO8) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L8 (OO8) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4670.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo8-2-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L8 (OO8) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L8 (OO8) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4787.40"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo8-3-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L8 (OO8) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L8 (OO8) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4814.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo8-3-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L8 (OO8) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L8 (OO8) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4934.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo8-3-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L8 (OO8) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L8 (OO8) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5058.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo9-1-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L9 (OO9) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L9 (OO9) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "4929.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo9-1-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L9 (OO9) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L9 (OO9) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5052.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo9-1-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L9 (OO9) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L9 (OO9) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5178.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo9-2-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L9 (OO9) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L9 (OO9) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5042.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo9-2-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L9 (OO9) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L9 (OO9) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5169.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo9-2-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L9 (OO9) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L9 (OO9) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5298.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo9-3-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L9 (OO9) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L9 (OO9) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5157.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo9-3-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L9 (OO9) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L9 (OO9) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5286.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo9-3-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L9 (OO9) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L9 (OO9) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5418.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo10-1-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L10 (OO10) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L10 (OO10) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5396.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo10-1-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L10 (OO10) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L10 (OO10) pay point 1. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5531.60"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo10-1-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L10 (OO10) point 1",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L10 (OO10) pay point 1. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5669.90"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo10-2-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L10 (OO10) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L10 (OO10) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5528.10"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo10-2-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L10 (OO10) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L10 (OO10) pay point 2. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5666.30"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo10-2-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L10 (OO10) point 2",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L10 (OO10) pay point 2. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5808.00"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo10-3-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L10 (OO10) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L10 (OO10) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5660.20"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo10-3-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L10 (OO10) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L10 (OO10) pay point 3. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5801.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo10-3-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L10 (OO10) point 3",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L10 (OO10) pay point 3. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5946.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo10-4-2025-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L10 (OO10) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table74360), L10 (OO10) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2025-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5791.70"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo10-4-2026-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L10 (OO10) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table27241), L10 (OO10) pay point 4. EB12 clauses 2.1 and 2.2.4 apply.",
+      "trigger_on": "2026-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "5936.50"
+      }
+    },
+    {
+      "candidate_id": "qld-hhso-oo10-4-2027-09-01",
+      "classification": "Hospital and Health Service operational, 76-hour fortnight, L10 (OO10) point 4",
+      "source_id": "qld-operational-wage-page",
+      "source_sha256": "1e526299ca058d0a398ee4ee6b611db0a78c7a8fe10533e9266bd362aad01a08",
+      "citation": "Queensland Health (table34618), L10 (OO10) pay point 4. EB12 clauses 2.1 and 2.2.4 apply. Future schedule subject to later applicable adjustments.",
+      "trigger_on": "2027-09-01",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "fortnight": "6084.90"
+      }
+    }
+  ]
+}

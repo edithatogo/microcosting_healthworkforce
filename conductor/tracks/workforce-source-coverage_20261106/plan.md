@@ -2399,3 +2399,35 @@ The source follow-up report now has four editions requiring byte recovery.
 They are the two Queensland Health wage pages, the Tasmanian general
 medical predecessor agreement and the journal's published supplement.
 The retained scope and applicability actions are separate from this count.
+
+
+### Queensland Health support wage schedules — 3 December 2026
+
+The [candidate batch](../../reviews/workforce-qld-support-wage-source-rates.json)
+contains 339 published fortnightly amounts across nine tables. Each September
+2025, 2026 and 2027 column has 43 health-workforce, 30 public-service operational
+and 40 hospital-and-health-service operational rates. It retains the table ID,
+classified pay point, notes and printed date. The two registered fingerprints
+identify the retained extracts of the rendered payable columns. The earlier
+403 responses concerned direct HTML retrieval. All 113 payable rates and notes
+for September 2026 matched the earlier rendered capture. The 2027 amounts
+remain subject to later adjustments.
+
+The ABS released the March 2026 Brisbane all-groups annual CPI of 4.7% on
+29 April. The first 3% agreement increase left a 1.7 percentage-point
+difference. Clauses 18.1–18.4 of HWF EB3 and clauses 2.1.1–2.1.11 of EB12 cap
+the first adjustment at 0.5 percentage points and compound it into later rates
+where eligibility crystallises. The award comparison, qualification and
+progression rules still depend on the declared appointment.
+[ABS March release](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/mar-2026)
+· [HWF EB3](https://www.qirc.qld.gov.au/sites/default/files/2026-01/2026_cb159.pdf)
+· [EB12](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb157.pdf)
+
+A comparison of all 339 published amounts with the corresponding certified
+schedule scaled by `1.035 / 1.03` found 306 within AUD 0.10. Twenty-one
+September 2026 operational rows carry note 2 and differ by up to AUD 21.80
+when rounded to cents. The other 12 differences beyond AUD 0.10 are at most
+AUD 0.15. The batch retains the exact printed amounts and date-specific notes,
+including HWF3.8 Transitionary and the separate 4E increments.
+[Health-workforce wage tables](https://www.health.qld.gov.au/hrpolicies/wage-rates/aboriginal-torres-strait-hw)
+· [Operational wage tables](https://www.health.qld.gov.au/hrpolicies/wage-rates/operational)
