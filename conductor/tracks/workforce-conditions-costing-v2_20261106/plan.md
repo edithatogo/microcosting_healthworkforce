@@ -855,6 +855,23 @@ Each wage candidate ID is unique.
   - [ ] Independently inspect sampled and material numeric/rule citations and full
     release diffs; report source verification separately from model-method acceptance.
 
+
+### Combined source candidates — 3 December 2026
+
+The successor command accepts several explicitly selected wage or allowance
+files. Each source remains a separate fingerprint-bound batch. A repeated
+source and candidate identity fails before publication, while separate sources
+may use the same identity. A single selected file retains the prior output and
+was reproduced byte for byte. Eight focused successor tests passed on Python
+3.15.2, including the Queensland and NT allowance files together and national
+and historical wage files together. An installed wheel outside the checkout
+produced the four-file candidate from the reviewed source root and retained
+workbook. Its data fingerprint is
+`dce76f58edb04f222a5813f006f44b66ae48182b661862ef70c6be5fabee4019`.
+The source distribution contains the Queensland metadata. The command reads
+the three workbook configuration files from the supplied source root.
+[Command and output contract](../../../docs/condition_release_history.md#freeze-the-successor-candidate)
+
 ### Condition and release contract tests — 2 December 2026
 
 Seven regressions exposed unnamed or padded cost keys, an unnamed release,

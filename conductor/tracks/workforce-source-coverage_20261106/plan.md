@@ -884,6 +884,19 @@ eligibility and actual pay periods still require evidence for the individual row
 
 ## Phase 3: Missing jurisdictions and broader public-sector workforce
 
+### Queensland professional-development grid — 3 December 2026
+
+The source candidate retains all nine amounts in HPDO4 clause 6.2.1 and the
+corresponding C42 table. The held agreement and policy hashes matched their
+reviewed editions, and all nine amounts matched both source tables. The 2022
+column predates certification and is comparison-only until its operative
+authority is resolved. The 2023 category C annual basis has a published worked
+example. The other eight annual bases retain the declared shared-table
+interpretation and need applicable case review.
+[Candidate](../../reviews/workforce-qld-hpdo-development-source-rates.json)
+· [Source review](../../reviews/qld-hpdo-current-chain-20261107.md#declared-annual-unit-interpretation-for-the-shared-pda-table)
+
+
 - [~] Task: Acquire ACT, NT and TAS public-sector instrument chains.
   - NT nursing and midwifery: the [OCPE copy of FWC approval 2023 FWCA 2406](https://ocpe.nt.gov.au/__data/assets/pdf_file/0003/1262595/ntps-nurses-and-midwives-2022-2026-enterprise-agreement.PDF)
     identifies AG2023/2310, operation from 9 August 2023, nominal expiry on
