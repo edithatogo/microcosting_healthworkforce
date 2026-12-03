@@ -4,6 +4,7 @@
 import json
 from hashlib import sha256
 from typing import Annotated, Literal, Self
+from urllib.parse import quote as escape_identifier
 lazy from collections.abc import Iterable
 lazy from datetime import date
 lazy from decimal import Decimal
@@ -94,7 +95,10 @@ def published_wage_quote(
         msg = "Quote cannot start before the published pay-period trigger"
         raise ValueError(msg)
     return UnitQuote(
-        quote_id=f"{wage.source_id}:{wage.candidate_id}:{component}:{unit}",
+        quote_id=":".join(
+            escape_identifier(part, safe="")
+            for part in (wage.source_id, wage.candidate_id, component, unit)
+        ),
         component=component,
         unit=unit,
         amount=Decimal(wage.amounts_aud[unit]),

@@ -105,6 +105,21 @@ def test_published_wage_column_is_an_unaccepted_exact_quote() -> None:
         known_from=date(2026, 2, 1),
     )
     assert_that(floor.quote_id != selected.quote_id)
+    embedded_delimiter = published_wage_quote(
+        wage.model_copy(update={"candidate_id": "wage:floor"}),
+        "fortnight",
+        component="salary",
+        period=(date(2026, 1, 15), date(2026, 2, 1)),
+        known_from=date(2026, 2, 1),
+    )
+    delimiter_in_component = published_wage_quote(
+        wage.model_copy(update={"candidate_id": "wage"}),
+        "fortnight",
+        component="floor:salary",
+        period=(date(2026, 1, 15), date(2026, 2, 1)),
+        known_from=date(2026, 2, 1),
+    )
+    assert_that(embedded_delimiter.quote_id != delimiter_in_component.quote_id)
     release_data = {
         "release_id": "reviewed-wage",
         "currency": "AUD",
