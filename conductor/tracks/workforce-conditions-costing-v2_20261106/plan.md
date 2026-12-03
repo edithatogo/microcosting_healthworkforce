@@ -3009,3 +3009,33 @@ boundaries, applicable awards and payment evidence require case inputs.
 
 The two affected test files passed 13 tests. Ruff and basedpyright passed
 on both files.
+
+### Queensland operational floor selection — 3 December 2026
+
+The installed successor exporter read the
+[67 parent-award values](../workforce-source-coverage_20261106/plan.md#queensland-operational-award-floors--3-december-2026)
+from the new source archive and preserved every field. The installed Python
+3.15.2 wheel matched all 102 archived module files byte for byte. The
+candidate data fingerprint is
+`766198e8fd8578ab79a2ca0d20752047f773793770fd421d9a60d9278ebe75d7`.
+Its workbook lineage fingerprint is
+`b77dcf75d3ee61842cd2febe40550912c5a80e948938ac55c9313ac8fe55b95b`.
+
+The existing unit quote CLI applied the EB12 clause 2.2.4 maximum to three
+fictional, separately scoped one-fortnight exposures. Each case used the
+quoted amounts and declared comparable appointment and payroll basis. The
+certified Schedule 1 comparison exercises the award-winning path before
+the employer's published adjustments. The published comparison runs use
+the employer page's observed rates.
+
+| Operational case | Award AUD | Comparator AUD | Selected AUD |
+| --- | ---: | ---: | ---: |
+| Public service Level 4 point 2, certified base comparison | 3,059.00 | 3,030.50 | 3,059.00 |
+| Public service Level 4 point 2, published amount | 3,059.00 | 3,059.00 | 3,059.00 |
+| Hospital and Health Service Level 2 point 1, published amount | 2,497.00 | 2,519.00 | 2,519.00 |
+
+The tied case retained both source quotes and one payable row. The scope
+and corresponding level and pay point remain declared case inputs, including
+the separate EB12 experience increment eligibility. Fourteen affected
+source tests and focused Ruff and basedpyright checks passed.
+[EB12 clause 2.2.4 and Schedule 1](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb157.pdf#page=55)

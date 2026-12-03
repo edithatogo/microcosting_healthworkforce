@@ -91,6 +91,38 @@
       "retrieved_at": "2026-12-03T01:04:31Z",
       "published_on": "2026-04-29",
       "reason": "The annual Brisbane percentage is an input to the first CPI adjustment. Individual entitlement requires separate agreement eligibility."
+    },
+    {
+      "source_id": "qld-qps-officers-award-20260901",
+      "title": "Queensland Public Service Officers and Other Employees Award – State 2015",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2026-09/qld_public_service_010926.pdf",
+      "edition": "1 September 2026 reprint",
+      "jurisdiction": "QLD",
+      "kind": "award reprint",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "686f77130a2ad0301f7dbb9b3bb8869629ae3964a91e00699ff541ad680f7213",
+      "retrieved_at": "2026-12-03T01:26:46Z",
+      "effective_from": "2026-09-01",
+      "reason": "Clause 12.3(d) gives the operational fortnightly award rates. The corresponding award, grade and ordinary hours depend on the appointment.",
+      "approved_on": "2026-09-11"
+    },
+    {
+      "source_id": "qld-state-wage-ruling-20260901",
+      "title": "QIRC State Wage Case 2026 Declaration of General Ruling",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2026-09/2026_b59_b60_declaration_0.pdf",
+      "edition": "B/2026/59 and B/2026/60, delivered 4 September 2026",
+      "jurisdiction": "QLD",
+      "kind": "general ruling",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "bc4ff088b1d553cfee73a32a94bba612f05d931fabeb505409fcfb90f9085ea5",
+      "retrieved_at": "2026-12-03T01:26:47Z",
+      "published_on": "2026-09-04",
+      "effective_from": "2026-09-01",
+      "reason": "Section 1 varies award rates. Use the applicable reprinted wage scale and employee basis to select the payable amount."
     }
   ]
 }

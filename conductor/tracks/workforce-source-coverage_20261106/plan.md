@@ -2431,3 +2431,28 @@ AUD 0.15. The batch retains the exact printed amounts and date-specific notes,
 including HWF3.8 Transitionary and the separate 4E increments.
 [Health-workforce wage tables](https://www.health.qld.gov.au/hrpolicies/wage-rates/aboriginal-torres-strait-hw)
 · [Operational wage tables](https://www.health.qld.gov.au/hrpolicies/wage-rates/operational)
+
+
+### Queensland operational award floors — 3 December 2026
+
+The [selected wage batch](../../reviews/workforce-qld-operational-award-source-rates.json)
+holds all 67 payable fortnightly amounts from clause 12.3(d) of both
+1 September 2026 reprints. The public service award has 28 operational points
+and the hospital and health service award has 39. The reprints are signed
+11 September. The ruling was delivered 4 September with a 1 September
+operative date and gives a 4.75% full-time adult award increase, subject to
+its exceptions. The dates of the instruments and actual appointment inputs
+remain separate.
+[Public service award, pp. 24–25](https://www.qirc.qld.gov.au/sites/default/files/2026-09/qld_public_service_010926.pdf#page=24)
+· [Hospital and health service award, pp. 22–23](https://www.qirc.qld.gov.au/sites/default/files/2026-09/hospital_health_010926.pdf#page=22)
+· [State Wage Case ruling](https://www.qirc.qld.gov.au/sites/default/files/2026-09/2026_b59_b60_declaration_0.pdf)
+
+Of the 70 employer rows for September 2026, 66 have the same printed level
+and numbered pay point in their own award stream. All 20 of these rows with
+note 2 equal the award amounts. The other 46 exceed their corresponding
+award amounts. Four EB12 4E rows have a different label from the award rows.
+The remaining note 2 amount, HHS OO2.4E at AUD 2,732, equals HHS award Level 2
+point 5 numerically. That comparison retains both labels and leaves the
+individual classification and experience progression to the case review.
+[Queensland Health operational rates](https://www.health.qld.gov.au/hrpolicies/wage-rates/operational)
+· [EB12 clauses 2.2 and 13.1](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb157.pdf)
