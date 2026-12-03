@@ -1,0 +1,17 @@
+{
+  "component": "professional-development",
+  "period": {
+    "starts_on": "2023-10-17",
+    "ends_on": "2023-10-31",
+    "full_time_hours": "76",
+    "periods_per_year": "26",
+    "portions": [
+      {
+        "label": "half-pay leave",
+        "hours": "30.4",
+        "accrual_factor": "1",
+        "payment_factor": "0.5"
+      }
+    ]
+  }
+}

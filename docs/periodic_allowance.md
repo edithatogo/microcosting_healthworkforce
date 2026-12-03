@@ -35,6 +35,34 @@ Supply reviewed eligibility, payroll dates, hours and factors. Allocation
 hours may not exceed the specified full-time hours. When combining ledgers,
 count the allowance once.
 
+## Price a reviewed period from JSON
+
+Use `--periodic-allowance` with `--release` or a selected edition from
+`--history`. Provide a component and an explicitly allocated period. The
+output retains the selected condition, release SHA-256, inputs and exact
+accrued and payable amounts.
+
+The Queensland example models an eligible category C health practitioner and
+uses the AUD 1,975 annual amount from the 17 October 2023 column. It applies
+the policy's 30.4/76 hours and assumes 26 equal periods. The fictional period
+classifies all 30.4 hours as half-pay leave. The guideline allows full accrual
+and the policy pays half, giving exact accrued AUD `395/13` and payable
+AUD `395/26`. Keep the allowance separate from the source's leave-loading,
+penalty, overtime and superannuation bases.
+[Agreement, clause 6.2](https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb43.pdf#page=31)
+· [C42, sections 1.1 and 1.4](https://www.health.qld.gov.au/__data/assets/pdf_file/0037/395893/qh-pol-146.pdf)
+· [Guideline, section 4](https://www.health.qld.gov.au/__data/assets/pdf_file/0027/731196/qh-gdl-146-1.pdf#page=5)
+
+```sh
+microcosting-healthworkforce-v2 \
+  --release examples/periodic_allowance/qld-c42-release.json \
+  --periodic-allowance examples/periodic_allowance/qld-c42-half-pay.json \
+  --output qld-c42-result.json
+```
+
+Supply the actual appointment, facility category, eligible hours and payroll
+period before using a release for a real case.
+
 ## Inaccessibility milestones and instalments
 
 Use `price_inaccessibility_first_payment` and
