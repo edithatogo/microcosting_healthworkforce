@@ -1814,6 +1814,52 @@ installs outside the checkout on Python 3.15.2. The local `make all` gate
 passed with 1,094 tests and four optional native-consumer skips.
 [Reproducible replay](../../../tests/test_qld_hp3_replay.py)
 
+## MA000027 rate-date correction and private table intake — 3 December 2026
+
+The held award consolidation has SHA-256
+`0a35755a0bd01020ff71218b29a7c10e6240a4b4cccfd53d0ae3c6967b5dff74`.
+Its clause 17 and AQF health-professional structure were substituted by
+PR814029 from the first full pay period on or after 1 October 2026. The
+previous physiotherapist candidate incorrectly used a July trigger and the
+support-services 1,824-hour progression clause. Its corrected identity and
+the limits of the prior replay are recorded in the
+[package qualification](../../reviews/workforce-package-qualification-20261202.md#published-wage-candidates-and-installed-handoff).
+The employee's payroll calendar, professional experience, classification and
+any retained minimum remain separate review inputs.
+The earlier 540 Schedule C quote artifacts were bounded to the observed
+30 November 2026 day; they did not use the incorrect July trigger.
+The installed highest-quote calculator also compared two fictional one-hour
+transition scenarios under Schedule J.4.3: an assumed translated AUD 34.44
+rate against retained rates of AUD 34.66 and AUD 32.09 selected AUD 34.66
+and AUD 34.44 respectively. Both remained analyst-assumption scenarios; no
+individual's eligibility or translation was inferred.
+
+The existing private CSV importer was used with the held source to prepare
+45 candidate rows and 90 printed weekly/hourly amounts from the nine adult
+ordinary-rate tables in clauses 16.2(a)–(c), 17.1(a)–(e) and 17.2. Two table
+parsers agreed on the cells. Twenty-one support-services rows retain the
+1 July 2026 first-full-period trigger; 24 health-professional rows retain
+the 1 October trigger. Dental and pathology transition rows also retain the
+source's published 31 December table boundary. Every resulting unit quote
+remained unaccepted in the illustrative replay. These rows do not cover junior
+or apprentice rates, penalties, every occupation or actual eligibility.
+A clean installed Python 3.15.2 wheel bound the corrected 12-row national
+candidate and the private 45-row batch as distinct source-hashed inputs in
+one successor candidate. Its data fingerprint is
+`fff8109fb67a33e9e35d1a63d763addda90e01f731a18fe6161946926898c684`.
+The 25 affected candidate and successor tests passed; the changed boundary
+and three affected candidate/successor cases passed again after the final
+citation and fictional source dates were corrected. Direct retrieval of the
+FWC determination PDF returned HTTP 403; the hash-checked Ombudsman award
+consolidation and its published explanatory guidance were used instead.
+
+The full extraction remains private. The
+[Fair Work Ombudsman copyright statement](https://www.fairwork.gov.au/website-information/copyright)
+states non-commercial terms for its licensed materials and excludes
+third-party material; the terms applicable to bulk redistribution of this
+particular consolidated award require separate review. No source document or
+bulk table is included in this repository update.
+
 ## Source-backed quote coverage — 30 November 2026
 
 - [x] Export all 608 quotes from the frozen GHA five-state salary snapshot

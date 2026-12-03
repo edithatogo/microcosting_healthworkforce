@@ -328,10 +328,17 @@ The senior doctor provision retains its own held source and all-purpose
 salary basis separately from the resident wage row.
 
 The optional `progression` section keeps the next named pay point, its
-printed currency columns and the stated hours or continuous-service
-threshold. Review the employee's credited experience or service and
-performance, then supply the actual payroll change date before choosing
-the next quote.
+printed currency columns and any stated hours or continuous-service
+threshold. Some classifications instead depend on qualifications and years
+of professional experience. Review the applicable basis and any retained
+minimum, then supply the actual payroll change date before choosing the
+next quote.
+
+The corrected MA000027 health-professional candidate uses the 1 October 2026
+first-full-period trigger and a new candidate identity. Previously generated
+bundles retain their original input hash and must be re-created from the
+corrected source file when the corrected reference is needed; they are not
+silently replaced.
 [National allowance and progression qualification](../conductor/reviews/workforce-package-qualification-20261202.md#national-award-on-call-quote-qualification)
 
 Resolve the actual legal employer, classification and pay calendar before

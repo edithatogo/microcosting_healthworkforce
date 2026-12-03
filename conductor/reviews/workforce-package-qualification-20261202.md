@@ -706,6 +706,17 @@ The dental-assistant and pathology-collector rows also retain the last
 published day of their transition tables. The PACCT and other-staff hourly
 columns remain separate. The ordinary award figures are inputs to review
 of an applicable appointment and calendar.
+
+On 3 December 2026 the MA000027 physiotherapist candidate was corrected from
+`ma000027-physiotherapist-aqf7-year1-20260701` to
+`ma000027-physiotherapist-aqf7-year1-20261001`. The held consolidation labels
+clause 17 as substituted by PR814029 from the first full pay period on or
+after 1 October 2026. The rates in clause 17.1(c) and the AQF-based
+classification do not establish a July rate. Schedule J.4 also requires
+review of a retained minimum for a person classified on 30 September.
+The earlier input remains reproducible from Git history but must not be used
+as a qualified July wage reference.
+[Fair Work award, clauses 17.1(c) and J.4](https://awards.fairwork.gov.au/MA000027.html)
 [Reviewed award wage rows](workforce-national-award-source-rates.json)
 · [Successor bundle](../../docs/condition_release_history.md#freeze-the-successor-candidate)
 · [Python consumer handoff](../tracks/workforce-modernization_20261106/plan.md#dapane-python-consumer-handoff--15-november-2026)
@@ -727,13 +738,15 @@ Employment Standards reference. The ambulance record also identifies the
 held award's separate 40-hour roster and its leave or accrued-day-off terms.
 [Wage and ordinary-hours records](workforce-national-award-source-rates.json)
 
-The installed Python 3.15.2 replay used a fictional Brisbane fortnight
-to resolve the 1 July trigger to 6 July 2026. It priced four health-service
-and two higher-education cases through the existing exact unit calculator.
-For the physiotherapist, the installed snapshot, split dated events and
-native Dapane gave exactly AUD 1,308.72 for 38 hours. The independent
-weekly figure is AUD 1,308.80. The CLI rejected a 5 July valuation using
-the new quote. The HEW 5.1 ordinary-hour exposures were exactly
+The earlier installed Python 3.15.2 replay used a fictional Brisbane fortnight
+to resolve a 1 July trigger to 6 July 2026 and priced four health-service
+and two higher-education cases. For the physiotherapist it multiplied the
+October AQF rate by 38 hours to obtain AUD 1,308.72, versus the separately
+published weekly amount of AUD 1,308.80. The arithmetic is reproducible,
+but its July date was incorrect and is not a qualified wage example. A
+fictional fortnight beginning 28 September instead selects 12 October as
+the first complete period after the 1 October trigger. The HEW 5.1
+ordinary-hour exposures were exactly
 AUD 1,286.985 for PACCT and AUD 1,287.06 for the listed other day workers.
 Each exposure uses its own source value and declared hours.
 
@@ -866,17 +879,17 @@ recall, salary inclusions and other allowances need scoped evidence.
 
 ### National award pay-point progression
 
-A single installed replay checked four source editions and eight printed
-hourly rates. It gave the three hours-based cases the same fictional
-reviewed daily credits. The 1,786-hour threshold was attained on
-26 November 2026 and the 1,824-hour threshold on 1 December 2026. The
-credited-hours resolver returned no crossing when given only the credits
-before the threshold. Each costing case supplied a separate pay-change
-date for the reviewed appointment scenario.
+An earlier installed replay checked four source editions and eight printed
+hourly rates. It used the same fictional credits for three hours-based cases,
+but incorrectly applied the MA000027 support-services 1,824-hour clause to
+the new health-professional classification. The resolver arithmetic remains
+evidence for the explicitly supplied thresholds, not for that physiotherapist
+progression. The other cited award rules and their hypothetical dates remain
+separately scoped.
 
 | Award and reviewed scope | Progression basis and quoted hourly change |
 | --- | --- |
-| AQF Level 7 physiotherapist | Clause 16.1 specifies 1,824 hours of similar experience for part-time or casual progression and considers acquired and used skills. The two rates are AUD 34.44 and 37.08. [Clauses 16.1 and 16.3(c)](https://awards.fairwork.gov.au/MA000027.html) |
+| AQF Level 7 physiotherapist | From the first full pay period on or after 1 October 2026, clause 17.1(c) distinguishes the first year from the second–third year using years of experience in the profession at Level 1. The stated rates are AUD 34.44 and 37.08. Review the applicable classification, experience and any retained minimum under Schedule J.4. [Clauses 17.1(c), A.2 and J.4](https://awards.fairwork.gov.au/MA000027.html) |
 | Resident medical practitioner | Clause 16.2 uses the same 1,824-hour and skills basis. The two rates are AUD 35.69 and 37.13. [Clauses 16.1(b) and 16.2](https://awards.fairwork.gov.au/MA000031.html) |
 | Level 1 registered nurse outside aged care | Clause 15.2 specifies 1,786 hours of experience for part-time or casual progression and considers skills and practice knowledge. The two rates are AUD 32.09 and 32.75. [Clauses 15.1(c)(i) and 15.2](https://awards.fairwork.gov.au/MA000034.html) |
 | Grade 3 generalist health worker | Clause 12.3 uses 12 months of continuous employment and competency and performance criteria for within-grade levels. The two rates are AUD 32.76 and 34.47. [Clauses 12.3 and 16.1(a)(ii)](https://awards.fairwork.gov.au/MA000115.html) |
