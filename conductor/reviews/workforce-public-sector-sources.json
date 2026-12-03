@@ -480,7 +480,10 @@
       "applicability": "unresolved",
       "sha256": "36deefdc6f5a810fd641ecc45320cdb7d89a12349d879dda50fca41f3094e912",
       "retrieved_at": "2026-12-01T04:26:11Z",
-      "reason": "Confirm the actual RN or midwife appointment, increment and pay period. The approval order, agreement commencement and later interim pay require separate interpretation."
+      "approved_on": "2022-12-01",
+      "effective_from": "2022-12-01",
+      "nominal_expiry": "2025-07-31",
+      "reason": "The approval order (PDF page 1) says the agreement comes into force on 1 December 2022. Clause 1.5.1 (PDF page 6) states effect from 1 October 2022 and nominal expiry on 31 July 2025. Review retrospective treatment, the RN or midwife appointment, increment, pay period and later interim pay."
     },
     {
       "source_id": "tas-nurses-midwives-agreement-2023",
@@ -594,7 +597,10 @@
       "applicability": "unresolved",
       "sha256": "1328d12a620336fbe609e67873b80779fc248a4af7c3ed7073b221f7f3649a25",
       "retrieved_at": "2026-12-01T04:37:48Z",
-      "reason": "Confirm the eligible appointment, employer, year and location. The northern WACHS schedule has distinct coverage.",
+      "approved_on": "2024-11-28",
+      "effective_from": "2024-11-28",
+      "nominal_expiry": "2027-09-02",
+      "reason": "The registration order (PDF page 1) is dated 28 November 2024. Clause 6 (PDF page 7) operates from registration, expires on 2 September 2027 and continues until a new agreement is made. Confirm the eligible appointment, employer, year and location; the northern WACHS schedule has distinct coverage.",
       "supersedes": [
         "wa-health-ama-medical-practitioners-agreement-2022-varied-2024"
       ]
@@ -611,7 +617,10 @@
       "applicability": "unresolved",
       "sha256": "a2ca8e3d80cde7c3c41e45686ad41cb0588eb8aafdf1d61b83d05d6e5dcc3639",
       "retrieved_at": "2026-11-30T16:11:19Z",
-      "reason": "Confirm the named employer, membership or eligibility, actual classification, effective period and applicable exclusions."
+      "approved_on": "2025-02-19",
+      "effective_from": "2025-02-19",
+      "nominal_expiry": "2027-10-11",
+      "reason": "The registration order (PDF page 1) is dated 19 February 2025. Clause 5 (PDF page 11) operates from registration until 11 October 2027 and continues until replaced. Confirm the named employer, membership or eligibility, actual classification, effective period and applicable exclusions."
     },
     {
       "source_id": "qld-general-employees-award-20220901",
