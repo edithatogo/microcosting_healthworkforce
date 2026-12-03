@@ -1,8 +1,11 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Keep Queensland public support references separate from worker eligibility."""
 
+from collections import Counter
+from datetime import date
 from pathlib import Path
 
+from microcosting_healthworkforce.condition_candidates import PublishedWageCandidates
 from microcosting_healthworkforce.source_fine_scopes import (
     FineScopeInventory,
     review_fine_scopes,
@@ -13,7 +16,7 @@ from tests.checks import assert_that
 
 
 def test_qld_support_scope_and_source_evidence_remain_conditional() -> None:
-    """The award streams and incomplete source holdings must stay visible."""
+    """Preserve both award streams and their appointment requirements."""
     reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
     inventory = FineScopeInventory.model_validate_json(
         (reviews / "workforce-qld-support-fine-scopes.json").read_text(),
@@ -70,16 +73,45 @@ def test_qld_support_scope_and_source_evidence_remain_conditional() -> None:
             "qld-hhs-general-award-20260901",
             "qld-hwf-wage-page",
             "qld-operational-wage-page",
+            "qld-brisbane-cpi-mar-2026",
         },
     )
     assert_that(
         all(record.applicability == "unresolved" for record in records.values()),
     )
-    assert_that(
-        {item.source_id for item in records.values() if item.holding == "held"}
-        == {"qld-hwf-eb3", "qld-eb12", "qld-hhs-general-award-20260901"},
-    )
-    for identity in ("qld-hwf-wage-page", "qld-operational-wage-page"):
-        assert_that(records[identity].holding == "referenced_only")
-        assert_that(records[identity].sha256 is None)
+    assert_that(all(item.holding == "held" for item in records.values()))
+    assert_that(records["qld-brisbane-cpi-mar-2026"].published_on == date(2026, 4, 29))
     assert_that(all(item.default_costing == "excluded" for item in decisions.values()))
+
+
+def test_qld_support_wages_keep_dated_amounts_and_award_streams() -> None:
+    """The selected batch retains the payable values and classification notes."""
+    reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
+    sources = SourceRegistry.model_validate_json(
+        (reviews / "workforce-qld-support-sources.json").read_bytes(),
+    )
+    wages = PublishedWageCandidates.model_validate_json(
+        (reviews / "workforce-qld-support-wage-source-rates.json").read_bytes(),
+    )
+    wages.check_sources(sources)
+    assert_that(
+        Counter(
+            (row.candidate_id.split("-")[1], row.trigger_on) for row in wages.records
+        )
+        == {
+            (stream, date(year, 9, 1)): count
+            for stream, count in {"hwf": 43, "qpso": 30, "hhso": 40}.items()
+            for year in (2025, 2026, 2027)
+        },
+    )
+    assert_that(all(row.date_basis == "calendar" for row in wages.records))
+    rows = {row.candidate_id: row for row in wages.records}
+    adult = rows["qld-hwf-1-3-2026-09-01"]
+    assert_that(adult.classification == "HWF1.3" and "note 1" in adult.citation)
+    assert_that(adult.amounts_aud == {"fortnight": "2719.40"})
+    hhs = rows["qld-hhso-oo2-4e-2026-09-01"]
+    qps = rows["qld-qpso-oo2-4e-2026-09-01"]
+    assert_that("76-hour" in hhs.classification and "72.5-hour" in qps.classification)
+    assert_that("note 1, 2" in hhs.citation and "note 1." in qps.citation)
+    assert_that(hhs.amounts_aud == {"fortnight": "2732.00"})
+    assert_that(qps.amounts_aud == {"fortnight": "2712.40"})

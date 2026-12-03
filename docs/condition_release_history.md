@@ -300,6 +300,14 @@ date. Review the appointment and any applicable agreement before accepting
 an award minimum or using the sourced weekend quantities.
 [Queensland award qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#recovered-sources-and-queensland-award-minimums--3-december-2026)
 
+Select the Queensland Health support schedules with
+`--wage-candidates conductor/reviews/workforce-qld-support-wage-source-rates.json`.
+The 339 published fortnightly candidates cover September 2025, 2026 and 2027.
+They retain the 72.5-hour public-service and 76-hour hospital operational
+streams, HWF pay points and date-specific footnotes. Review eligibility, award
+precedence and subsequent adjustments for the declared appointment.
+[Queensland support qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#queensland-health-support-wage-schedules--3-december-2026)
+
 Select the ACT nursing and midwifery schedules with
 `--wage-candidates conductor/reviews/workforce-act-nursing-wage-source-rates.json`.
 The file retains 61 salary rows across the three pay increases after the

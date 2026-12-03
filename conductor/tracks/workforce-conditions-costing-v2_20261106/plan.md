@@ -2987,3 +2987,25 @@ The installed unit quote CLI prices the reviewed fractions `15/304` and
 quantities both total exactly AUD `97305/152` before payroll rounding.
 Use the applicable award and agreement precedence, appointment and actual
 worked intervals when reviewing a real case.
+
+### Queensland Health support wage import and CPI difference — 3 December 2026
+
+The existing successor-bundle CLI loaded all 339 exact rates from the
+[packaged candidate batch](../../reviews/workforce-qld-support-wage-source-rates.json).
+It preserved the workbook lineage fingerprint
+`b77dcf75d3ee61842cd2febe40550912c5a80e948938ac55c9313ac8fe55b95b`.
+The selected data fingerprint is
+`b0bdf95e37e39b9bab487161ac5ef3c39a7f8d45a041f144bc63302d0a6603a0`.
+The archive carried the JSON and source register. The 102 installed Python
+source files matched the archive byte for byte. The exporter ran outside
+the checkout using Python 3.15.2.
+
+The existing settlement calculation compared the published AUD 2,719.40
+with a fictional credit of AUD 2,706.30 for one HWF1.3 fortnight. Its exact
+signed difference was AUD `131/10`. The example declares the covered
+appointment and eligibility. Actual crystallisation and credit, pay-period
+boundaries, applicable awards and payment evidence require case inputs.
+[HWF source reconciliation](../workforce-source-coverage_20261106/plan.md#queensland-health-support-wage-schedules--3-december-2026)
+
+The two affected test files passed 13 tests. Ruff and basedpyright passed
+on both files.
