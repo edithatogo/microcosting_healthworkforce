@@ -896,6 +896,21 @@ the focused candidate and unit-quote tests (42 cases); an independently installe
 wheel also priced a reviewed synthetic quote exactly and preserved the later-source
 retrospective case.
 
+### Calendar-dated wage quote start — 4 December 2026
+
+The published-wage adapter rejects quote intervals starting before a
+calendar-dated wage candidate's stated trigger. Previously, the lower-bound
+check covered first-full-pay-period candidates only. The NT AO3 calendar
+candidate exposed the gap: the installed provider emitted a candidate quote
+for the day before its 17 November 2025 trigger. The trigger remains a source
+boundary, not evidence of an actual appointment or legal applicability; a
+reviewed calendar and any retrospective source terms still require separate
+assessment. Six focused boundary cases and strict typing passed on Python
+3.15.2. A clean installed wheel rejected both a pre-trigger interval and one
+spanning the trigger; a valid quote was byte-identical to the prior installed
+provider. The inspected wheel and source archive included the licence and no
+PDF or workbook payloads.
+
 ### Published wage quote boundary — 4 December 2026
 
 The published-wage adapter rejects a candidate quote extending beyond an

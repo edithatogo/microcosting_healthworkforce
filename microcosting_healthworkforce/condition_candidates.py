@@ -143,8 +143,12 @@ def published_wage_quote(
     if unit not in wage.amounts_aud:
         msg = "Selected wage unit was not published"
         raise ValueError(msg)
-    if wage.date_basis == "first_full_pay_period" and starts_on < wage.trigger_on:
-        msg = "Quote cannot start before the published pay-period trigger"
+    if starts_on < wage.trigger_on:
+        msg = (
+            "Quote cannot start before the published pay-period trigger"
+            if wage.date_basis == "first_full_pay_period"
+            else "Quote cannot start before the published calendar trigger"
+        )
         raise ValueError(msg)
     if (
         wage.last_published_day is not None
