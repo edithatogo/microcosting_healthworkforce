@@ -134,6 +134,23 @@ prove their contents were selected by the workbook, or establish an appointment,
 later variations or redistribution rights. The captured PDFs and page renders
 remain private; no original holding or individual applicability is promoted.
 
+Five further same-named archived copies were captured in 2022–2023 and have
+matching archive payload digests. The [2022 Health Employees award](https://web.archive.org/web/20230602145105id_/https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-state.pdf#page=13)
+states its scope and first-full-pay-period trigger. The [2022 Technical award](https://web.archive.org/web/20230209123245id_/https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-technical.pdf#page=5)
+pages 5–6 reproduce the technician candidate endpoints of AUD 1,154.19 and
+1,831.87 per week. The [2022 Hospital Scientists award](https://web.archive.org/web/20230108161636id_/http://www.health.nsw.gov.au/careers/conditions/Awards/hsu-hospital-scientists.pdf#page=4)
+page 4 states 152 ordinary hours over 28 days for day workers and a separate
+roster-cycle average for shift workers.
+
+The [2022 Staff Specialists award](https://web.archive.org/web/20231107002533id_/https://www.health.nsw.gov.au/careers/conditions/Awards/staff-specialists-award.pdf#page=42)
+page 42 prints AUD 179,078 for Step 1, AUD 220,986 for Step 5 and AUD 241,940
+for Senior, consistent with the earlier gazette comparison. Its November 2023
+capture date does not establish that those rates were operative then or exclude
+later variations. The [2021 Public Hospital Medical Officers award](https://web.archive.org/web/20220125013207id_/https://www.health.nsw.gov.au/careers/conditions/Awards/ph-medical-officers.pdf#page=33)
+is an earlier edition; its 2021 commencement does not establish the applicable
+2022 instrument. These copies preserve the same original-file, eligibility and
+rights limitations as the first batch.
+
 Seven further same-named NSW Health files identify later award editions:
 the 2023 Health Professional and Medical Salaries award; 2025 Health
 Professionals, administrative, Health Employees, technical and Hospital

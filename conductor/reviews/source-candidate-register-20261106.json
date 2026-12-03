@@ -129,6 +129,18 @@
         "status": "unverified",
         "historical_copy_byte_identity": "unknown"
       },
+      "archived_counterparts": [
+        {
+          "archive_uri": "https://web.archive.org/web/20230602145105id_/https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-state.pdf",
+          "captured_at": "2023-06-02T14:51:05Z",
+          "retrieved_at": "2026-12-03T19:26:18Z",
+          "sha256": "0e26262e9e5b78021ae8d1a2b0650f71928753ebc2fdcc8549d9dd2310109c16",
+          "archive_payload_sha1_base32": "5TWL6QRLOKB5FZQWUM3WAV5UGGDHBZRQ",
+          "edition": "Health Employees' (State) Award 2022",
+          "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
@@ -153,6 +165,18 @@
         "status": "unverified",
         "historical_copy_byte_identity": "unknown"
       },
+      "archived_counterparts": [
+        {
+          "archive_uri": "https://web.archive.org/web/20230209123245id_/https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-technical.pdf",
+          "captured_at": "2023-02-09T12:32:45Z",
+          "retrieved_at": "2026-12-03T19:26:18Z",
+          "sha256": "1432ef4436ccde888993110f241d6f06deb4e648582e747bbddeaaeb4a134bba",
+          "archive_payload_sha1_base32": "NDXY6WISYLLB4FTFFZQBVNWLJ5GS2E5I",
+          "edition": "Health Employees' Technical (State) Award 2022",
+          "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
@@ -177,6 +201,18 @@
         "status": "unverified",
         "historical_copy_byte_identity": "unknown"
       },
+      "archived_counterparts": [
+        {
+          "archive_uri": "https://web.archive.org/web/20230108161636id_/http://www.health.nsw.gov.au/careers/conditions/Awards/hsu-hospital-scientists.pdf",
+          "captured_at": "2023-01-08T16:16:36Z",
+          "retrieved_at": "2026-12-03T19:26:18Z",
+          "sha256": "282406690654b3ac52168ab098918e60425bb27b78f9fcdc76111fce0bdb034c",
+          "archive_payload_sha1_base32": "IH4ZYQLTN3XIU6GE5A4USDS7ZY4DY3RF",
+          "edition": "Hospital Scientists (State) Award 2022",
+          "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
@@ -334,6 +370,18 @@
         "historical_copy_byte_identity": "unknown",
         "pdf_structure": "qpdf_warnings"
       },
+      "archived_counterparts": [
+        {
+          "archive_uri": "https://web.archive.org/web/20220125013207id_/https://www.health.nsw.gov.au/careers/conditions/Awards/ph-medical-officers.pdf",
+          "captured_at": "2022-01-25T01:32:07Z",
+          "retrieved_at": "2026-12-03T19:26:19Z",
+          "sha256": "f0913e52766109db8bb6056d1e241f29172841df7163af7045349c2aa08fbd55",
+          "archive_payload_sha1_base32": "ZWNGIQCCYEDOSPEWIKML6EICER62L5NM",
+          "edition": "Public Hospital Medical Officers (State) Award 2021",
+          "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified.",
@@ -383,6 +431,18 @@
         "status": "unverified",
         "historical_copy_byte_identity": "unknown"
       },
+      "archived_counterparts": [
+        {
+          "archive_uri": "https://web.archive.org/web/20231107002533id_/https://www.health.nsw.gov.au/careers/conditions/Awards/staff-specialists-award.pdf",
+          "captured_at": "2023-11-07T00:25:33Z",
+          "retrieved_at": "2026-12-03T19:26:19Z",
+          "sha256": "5b3e2849ac416e5155887de258b88b7100ad1d448815c7b4fa8d4f2a42a3d2ee",
+          "archive_payload_sha1_base32": "TXNG2EYATKRDGGBWXCR7SH4LAVYVF3BS",
+          "edition": "Staff Specialists (State) Award 2022, printed 2022 rates",
+          "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The held official counterpart contains 2023 variations; do not substitute its varied rates for the 2022 source. Its current status and original historical file identity are unverified."

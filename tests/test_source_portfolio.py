@@ -584,7 +584,16 @@ def assert_archived_counterparts_preserved(
         str(row["candidate_id"]): row
         for row in rows.validate_python(register["records"])
     }
-    for candidate_id in ("HIST-001", "HIST-002", "HIST-003"):
+    for candidate_id in (
+        "HIST-001",
+        "HIST-002",
+        "HIST-003",
+        "HIST-004",
+        "HIST-005",
+        "HIST-006",
+        "HIST-014",
+        "HIST-016",
+    ):
         result = next(row for row in historical if row["candidate_id"] == candidate_id)
         assert_that(
             result["archived_counterparts"]
