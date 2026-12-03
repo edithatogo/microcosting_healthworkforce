@@ -53,6 +53,7 @@ def test_compounded_increases_keep_exact_conditional_amounts() -> None:
     )
     assert_that(result.unit == "year")
     assert_that(result.status == "conditional_scenario")
+    assert_that(result.method_id == "capped_index_uplift_v1")
 
 
 @pytest.mark.parametrize(
@@ -107,6 +108,7 @@ def test_cli_binds_input_and_returns_exact_values(
     receipt = json.loads(capsys.readouterr().out)
     assert_that(receipt["request_sha256"] == sha256(SCENARIO).hexdigest())
     assert_that(receipt["result"]["status"] == "conditional_scenario")
+    assert_that(receipt["result"]["method_id"] == "capped_index_uplift_v1")
     assert_that(
         Fraction(receipt["result"]["steps"][-1]["amount"]) == Fraction(1094823, 100),
     )

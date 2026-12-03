@@ -63,6 +63,7 @@ class WageIncreaseResult:
     """Scenario output; it is not an accepted quote or payroll entitlement."""
 
     status: Literal["conditional_scenario"]
+    method_id: Literal["capped_index_uplift_v1"]
     unit: str
     steps: tuple[WageIncreaseRow, ...]
 
@@ -88,7 +89,12 @@ def calculate_wage_increases(request: WageIncreaseScenario) -> WageIncreaseResul
         result = amount * (1 + increase + uplift)
         rows.append(WageIncreaseRow(step, amount, uplift, result))
         amount = result
-    return WageIncreaseResult("conditional_scenario", request.unit, tuple(rows))
+    return WageIncreaseResult(
+        "conditional_scenario",
+        "capped_index_uplift_v1",
+        request.unit,
+        tuple(rows),
+    )
 
 
 @dataclass(frozen=True)

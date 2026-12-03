@@ -241,7 +241,8 @@ python -m microcosting_healthworkforce.wage_increases scenario.json
 ```
 
 The first result is exactly `10350`; the second is `42435/4`. The receipt
-includes the request-byte SHA-256 and each unrounded step. `cpi: null` is an
+includes the request-byte SHA-256, method identifier and each unrounded step.
+`cpi: null` is an
 explicit declaration that no uplift applies to that step; it must not stand for
 an unknown future index. The caller must select the correct index series,
 baseline, eligibility, dates and source evidence. This conditional scenario is
