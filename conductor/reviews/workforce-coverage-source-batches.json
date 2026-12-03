@@ -81,6 +81,10 @@
     "contracted-service-fees": {
       "inventory": "conductor/reviews/workforce-contracted-service-fine-scopes.json",
       "registry": "conductor/reviews/workforce-contracted-service-sources.json"
+    },
+    "dva-treatment": {
+      "inventory": "conductor/reviews/workforce-dva-treatment-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-dva-treatment-sources.json"
     }
   }
 }

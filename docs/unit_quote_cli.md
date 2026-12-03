@@ -407,6 +407,49 @@ for case in dva-community-nursing-synthetic nsw-ohffss-dental-synthetic; do
 done
 ```
 
+## DVA treatment fees
+
+Each fictional case supplies the eligible paid service or component and its date.
+The provider's registration, applicable card, covered service, approval and
+fee terms must be established for an actual case.
+
+| Case | Priced unit | Exact total AUD |
+| --- | --- | ---: |
+| Physiotherapy | One PH10 initial consultation in rooms, GST-free | `771/10` |
+| Dental | One D011 comprehensive examination, exclusive of GST | `1301/20` |
+| Medical | Base fee for one item 23 GP attendance | `1037/20` |
+| Pathology | One item 65060 service billed by an eligible non-GP provider | `33/4` |
+| Pharmacy | One approved 99647N weekly supply and one completed 99648P review | `110` |
+
+The GP case prices the base component. Any Veterans’ Access Payment or other
+loading needs its own eligibility and amount. The pharmacy case uses figures
+from the DVA payment table on its capture date. The page leaves the operative
+start unknown.
+[Physiotherapy, PDF page 3](https://www.dva.gov.au/sites/default/files/2026-07/2026-Physiotherapists.pdf#page=3) ·
+[Dentistry, PDF page 7](https://www.dva.gov.au/sites/default/files/2026-07/2026-Dentists-and-dental-specialists.pdf#page=7) ·
+[GP, PDF page 7](https://www.dva.gov.au/sites/default/files/2026-11/Medical-services-fee-schedules-1-Nov-2026.pdf#page=7) ·
+[Pathology, PDF page 56](https://www.dva.gov.au/sites/default/files/2026-11/Medical-services-fee-schedules-1-Nov-2026.pdf#page=56) ·
+[Pharmacy fee table](https://www.dva.gov.au/providers/information-for-gps-other-primary-care-providers/medicines/help-clients-access-our-medicine-organiser-service#how-providers-are-paid)
+
+The DVA schedule lists Aboriginal and Torres Strait Islander health item 10950
+with the MBS fee and a blank DVA fee field. The eight ambulance links use the
+published provider names. The actual payable DVA fee for item 10950 and the
+applicable ambulance tariffs are open.
+[Item 10950, PDF page 62](https://www.dva.gov.au/sites/default/files/2026-11/Medical-services-fee-schedules-1-Nov-2026.pdf#page=62) ·
+[Ambulance provider list](https://www.dva.gov.au/providers/for-transport-providers#ambulance-services)
+
+```sh
+run=$(mktemp -d)
+sample=examples/dapane/dva-treatment-fees-synthetic.json
+for case in physiotherapy dental medical pathology pharmacy; do
+  jq --arg id "$case" '.[$id].release' "$sample" > "$run/release.json"
+  jq --arg id "$case" '.[$id].request' "$sample" > "$run/request.json"
+  microcosting-healthworkforce-units \
+    --release "$run/release.json" --request "$run/request.json" \
+    --output "$run/$case.json"
+done
+```
+
 ## Output and exact arithmetic
 
 The output envelope carries `schema_version: 1`, explicit `mode`, snapshot

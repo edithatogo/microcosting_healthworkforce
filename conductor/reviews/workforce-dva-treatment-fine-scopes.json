@@ -1,0 +1,1135 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "dva-treatment-physiotherapy-act",
+      "jurisdiction": "ACT",
+      "employer_class": "Eligible registered DVA physiotherapy provider",
+      "occupation": "Physiotherapist Initial Consultation PH10 in rooms",
+      "instrument_family": "DVA physiotherapy PH10 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-physiotherapy-notes",
+        "dva-treatment-physiotherapy-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-dental-act",
+      "jurisdiction": "ACT",
+      "employer_class": "Eligible registered DVA dentist",
+      "occupation": "DVA dentist providing a D011 comprehensive examination",
+      "instrument_family": "DVA dentist D011 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-dental-notes",
+        "dva-treatment-dental-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-gp-act",
+      "jurisdiction": "ACT",
+      "employer_class": "Eligible registered DVA general practitioner",
+      "occupation": "General practitioner providing a covered item 23 attendance",
+      "instrument_family": "DVA GP item 23 base fee and provider terms",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-gp-fee-guidance",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pathology-act",
+      "jurisdiction": "ACT",
+      "employer_class": "DVA pathology service billed by an appropriately qualified practitioner",
+      "occupation": "Approved pathology service item 65060",
+      "instrument_family": "DVA pathology item 65060 diagnostic service fee",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-act",
+      "jurisdiction": "ACT",
+      "employer_class": "Eligible Aboriginal and Torres Strait Islander health practitioner or health worker",
+      "occupation": "Aboriginal and Torres Strait Islander health and wellbeing service item 10950",
+      "instrument_family": "DVA listed Aboriginal and Torres Strait Islander health item 10950",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-mbs-10950"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-act",
+      "jurisdiction": "ACT",
+      "employer_class": "Eligible RPBS claiming pharmacy",
+      "occupation": "Pharmacist providing the DVA Dose Administration Aid service",
+      "instrument_family": "DVA RPBS dose administration aid provider terms and fees",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-dose-administration-aid"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-act",
+      "jurisdiction": "ACT",
+      "employer_class": "Named DVA ambulance provider (ACT Ambulance Service)",
+      "occupation": "Emergency or appropriately arranged non-emergency ambulance service",
+      "instrument_family": "DVA contracted ambulance provider scope",
+      "source_ids": [
+        "dva-treatment-ambulance-arrangements"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-physiotherapy-nsw",
+      "jurisdiction": "NSW",
+      "employer_class": "Eligible registered DVA physiotherapy provider",
+      "occupation": "Physiotherapist Initial Consultation PH10 in rooms",
+      "instrument_family": "DVA physiotherapy PH10 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-physiotherapy-notes",
+        "dva-treatment-physiotherapy-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-dental-nsw",
+      "jurisdiction": "NSW",
+      "employer_class": "Eligible registered DVA dentist",
+      "occupation": "DVA dentist providing a D011 comprehensive examination",
+      "instrument_family": "DVA dentist D011 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-dental-notes",
+        "dva-treatment-dental-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-gp-nsw",
+      "jurisdiction": "NSW",
+      "employer_class": "Eligible registered DVA general practitioner",
+      "occupation": "General practitioner providing a covered item 23 attendance",
+      "instrument_family": "DVA GP item 23 base fee and provider terms",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-gp-fee-guidance",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pathology-nsw",
+      "jurisdiction": "NSW",
+      "employer_class": "DVA pathology service billed by an appropriately qualified practitioner",
+      "occupation": "Approved pathology service item 65060",
+      "instrument_family": "DVA pathology item 65060 diagnostic service fee",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-nsw",
+      "jurisdiction": "NSW",
+      "employer_class": "Eligible Aboriginal and Torres Strait Islander health practitioner or health worker",
+      "occupation": "Aboriginal and Torres Strait Islander health and wellbeing service item 10950",
+      "instrument_family": "DVA listed Aboriginal and Torres Strait Islander health item 10950",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-mbs-10950"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-nsw",
+      "jurisdiction": "NSW",
+      "employer_class": "Eligible RPBS claiming pharmacy",
+      "occupation": "Pharmacist providing the DVA Dose Administration Aid service",
+      "instrument_family": "DVA RPBS dose administration aid provider terms and fees",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-dose-administration-aid"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-nsw",
+      "jurisdiction": "NSW",
+      "employer_class": "Named DVA ambulance provider (NSW Ambulance Service)",
+      "occupation": "Emergency or appropriately arranged non-emergency ambulance service",
+      "instrument_family": "DVA contracted ambulance provider scope",
+      "source_ids": [
+        "dva-treatment-ambulance-arrangements"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-physiotherapy-nt",
+      "jurisdiction": "NT",
+      "employer_class": "Eligible registered DVA physiotherapy provider",
+      "occupation": "Physiotherapist Initial Consultation PH10 in rooms",
+      "instrument_family": "DVA physiotherapy PH10 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-physiotherapy-notes",
+        "dva-treatment-physiotherapy-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-dental-nt",
+      "jurisdiction": "NT",
+      "employer_class": "Eligible registered DVA dentist",
+      "occupation": "DVA dentist providing a D011 comprehensive examination",
+      "instrument_family": "DVA dentist D011 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-dental-notes",
+        "dva-treatment-dental-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-gp-nt",
+      "jurisdiction": "NT",
+      "employer_class": "Eligible registered DVA general practitioner",
+      "occupation": "General practitioner providing a covered item 23 attendance",
+      "instrument_family": "DVA GP item 23 base fee and provider terms",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-gp-fee-guidance",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pathology-nt",
+      "jurisdiction": "NT",
+      "employer_class": "DVA pathology service billed by an appropriately qualified practitioner",
+      "occupation": "Approved pathology service item 65060",
+      "instrument_family": "DVA pathology item 65060 diagnostic service fee",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-nt",
+      "jurisdiction": "NT",
+      "employer_class": "Eligible Aboriginal and Torres Strait Islander health practitioner or health worker",
+      "occupation": "Aboriginal and Torres Strait Islander health and wellbeing service item 10950",
+      "instrument_family": "DVA listed Aboriginal and Torres Strait Islander health item 10950",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-mbs-10950"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-nt",
+      "jurisdiction": "NT",
+      "employer_class": "Eligible RPBS claiming pharmacy",
+      "occupation": "Pharmacist providing the DVA Dose Administration Aid service",
+      "instrument_family": "DVA RPBS dose administration aid provider terms and fees",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-dose-administration-aid"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-nt",
+      "jurisdiction": "NT",
+      "employer_class": "Named DVA ambulance provider (St John Ambulance NT)",
+      "occupation": "Emergency or appropriately arranged non-emergency ambulance service",
+      "instrument_family": "DVA contracted ambulance provider scope",
+      "source_ids": [
+        "dva-treatment-ambulance-arrangements"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-physiotherapy-qld",
+      "jurisdiction": "QLD",
+      "employer_class": "Eligible registered DVA physiotherapy provider",
+      "occupation": "Physiotherapist Initial Consultation PH10 in rooms",
+      "instrument_family": "DVA physiotherapy PH10 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-physiotherapy-notes",
+        "dva-treatment-physiotherapy-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-dental-qld",
+      "jurisdiction": "QLD",
+      "employer_class": "Eligible registered DVA dentist",
+      "occupation": "DVA dentist providing a D011 comprehensive examination",
+      "instrument_family": "DVA dentist D011 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-dental-notes",
+        "dva-treatment-dental-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-gp-qld",
+      "jurisdiction": "QLD",
+      "employer_class": "Eligible registered DVA general practitioner",
+      "occupation": "General practitioner providing a covered item 23 attendance",
+      "instrument_family": "DVA GP item 23 base fee and provider terms",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-gp-fee-guidance",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pathology-qld",
+      "jurisdiction": "QLD",
+      "employer_class": "DVA pathology service billed by an appropriately qualified practitioner",
+      "occupation": "Approved pathology service item 65060",
+      "instrument_family": "DVA pathology item 65060 diagnostic service fee",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-qld",
+      "jurisdiction": "QLD",
+      "employer_class": "Eligible Aboriginal and Torres Strait Islander health practitioner or health worker",
+      "occupation": "Aboriginal and Torres Strait Islander health and wellbeing service item 10950",
+      "instrument_family": "DVA listed Aboriginal and Torres Strait Islander health item 10950",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-mbs-10950"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-qld",
+      "jurisdiction": "QLD",
+      "employer_class": "Eligible RPBS claiming pharmacy",
+      "occupation": "Pharmacist providing the DVA Dose Administration Aid service",
+      "instrument_family": "DVA RPBS dose administration aid provider terms and fees",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-dose-administration-aid"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-qld",
+      "jurisdiction": "QLD",
+      "employer_class": "Named DVA ambulance provider (Queensland Ambulance Service)",
+      "occupation": "Emergency or appropriately arranged non-emergency ambulance service",
+      "instrument_family": "DVA contracted ambulance provider scope",
+      "source_ids": [
+        "dva-treatment-ambulance-arrangements"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-physiotherapy-sa",
+      "jurisdiction": "SA",
+      "employer_class": "Eligible registered DVA physiotherapy provider",
+      "occupation": "Physiotherapist Initial Consultation PH10 in rooms",
+      "instrument_family": "DVA physiotherapy PH10 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-physiotherapy-notes",
+        "dva-treatment-physiotherapy-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-dental-sa",
+      "jurisdiction": "SA",
+      "employer_class": "Eligible registered DVA dentist",
+      "occupation": "DVA dentist providing a D011 comprehensive examination",
+      "instrument_family": "DVA dentist D011 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-dental-notes",
+        "dva-treatment-dental-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-gp-sa",
+      "jurisdiction": "SA",
+      "employer_class": "Eligible registered DVA general practitioner",
+      "occupation": "General practitioner providing a covered item 23 attendance",
+      "instrument_family": "DVA GP item 23 base fee and provider terms",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-gp-fee-guidance",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pathology-sa",
+      "jurisdiction": "SA",
+      "employer_class": "DVA pathology service billed by an appropriately qualified practitioner",
+      "occupation": "Approved pathology service item 65060",
+      "instrument_family": "DVA pathology item 65060 diagnostic service fee",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-sa",
+      "jurisdiction": "SA",
+      "employer_class": "Eligible Aboriginal and Torres Strait Islander health practitioner or health worker",
+      "occupation": "Aboriginal and Torres Strait Islander health and wellbeing service item 10950",
+      "instrument_family": "DVA listed Aboriginal and Torres Strait Islander health item 10950",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-mbs-10950"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-sa",
+      "jurisdiction": "SA",
+      "employer_class": "Eligible RPBS claiming pharmacy",
+      "occupation": "Pharmacist providing the DVA Dose Administration Aid service",
+      "instrument_family": "DVA RPBS dose administration aid provider terms and fees",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-dose-administration-aid"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-sa",
+      "jurisdiction": "SA",
+      "employer_class": "Named DVA ambulance provider (South Australia Ambulance Service)",
+      "occupation": "Emergency or appropriately arranged non-emergency ambulance service",
+      "instrument_family": "DVA contracted ambulance provider scope",
+      "source_ids": [
+        "dva-treatment-ambulance-arrangements"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-physiotherapy-tas",
+      "jurisdiction": "TAS",
+      "employer_class": "Eligible registered DVA physiotherapy provider",
+      "occupation": "Physiotherapist Initial Consultation PH10 in rooms",
+      "instrument_family": "DVA physiotherapy PH10 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-physiotherapy-notes",
+        "dva-treatment-physiotherapy-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-dental-tas",
+      "jurisdiction": "TAS",
+      "employer_class": "Eligible registered DVA dentist",
+      "occupation": "DVA dentist providing a D011 comprehensive examination",
+      "instrument_family": "DVA dentist D011 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-dental-notes",
+        "dva-treatment-dental-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-gp-tas",
+      "jurisdiction": "TAS",
+      "employer_class": "Eligible registered DVA general practitioner",
+      "occupation": "General practitioner providing a covered item 23 attendance",
+      "instrument_family": "DVA GP item 23 base fee and provider terms",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-gp-fee-guidance",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pathology-tas",
+      "jurisdiction": "TAS",
+      "employer_class": "DVA pathology service billed by an appropriately qualified practitioner",
+      "occupation": "Approved pathology service item 65060",
+      "instrument_family": "DVA pathology item 65060 diagnostic service fee",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-tas",
+      "jurisdiction": "TAS",
+      "employer_class": "Eligible Aboriginal and Torres Strait Islander health practitioner or health worker",
+      "occupation": "Aboriginal and Torres Strait Islander health and wellbeing service item 10950",
+      "instrument_family": "DVA listed Aboriginal and Torres Strait Islander health item 10950",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-mbs-10950"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-tas",
+      "jurisdiction": "TAS",
+      "employer_class": "Eligible RPBS claiming pharmacy",
+      "occupation": "Pharmacist providing the DVA Dose Administration Aid service",
+      "instrument_family": "DVA RPBS dose administration aid provider terms and fees",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-dose-administration-aid"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-tas",
+      "jurisdiction": "TAS",
+      "employer_class": "Named DVA ambulance provider (Ambulance Tasmania)",
+      "occupation": "Emergency or appropriately arranged non-emergency ambulance service",
+      "instrument_family": "DVA contracted ambulance provider scope",
+      "source_ids": [
+        "dva-treatment-ambulance-arrangements"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-physiotherapy-vic",
+      "jurisdiction": "VIC",
+      "employer_class": "Eligible registered DVA physiotherapy provider",
+      "occupation": "Physiotherapist Initial Consultation PH10 in rooms",
+      "instrument_family": "DVA physiotherapy PH10 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-physiotherapy-notes",
+        "dva-treatment-physiotherapy-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-dental-vic",
+      "jurisdiction": "VIC",
+      "employer_class": "Eligible registered DVA dentist",
+      "occupation": "DVA dentist providing a D011 comprehensive examination",
+      "instrument_family": "DVA dentist D011 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-dental-notes",
+        "dva-treatment-dental-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-gp-vic",
+      "jurisdiction": "VIC",
+      "employer_class": "Eligible registered DVA general practitioner",
+      "occupation": "General practitioner providing a covered item 23 attendance",
+      "instrument_family": "DVA GP item 23 base fee and provider terms",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-gp-fee-guidance",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pathology-vic",
+      "jurisdiction": "VIC",
+      "employer_class": "DVA pathology service billed by an appropriately qualified practitioner",
+      "occupation": "Approved pathology service item 65060",
+      "instrument_family": "DVA pathology item 65060 diagnostic service fee",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-vic",
+      "jurisdiction": "VIC",
+      "employer_class": "Eligible Aboriginal and Torres Strait Islander health practitioner or health worker",
+      "occupation": "Aboriginal and Torres Strait Islander health and wellbeing service item 10950",
+      "instrument_family": "DVA listed Aboriginal and Torres Strait Islander health item 10950",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-mbs-10950"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-vic",
+      "jurisdiction": "VIC",
+      "employer_class": "Eligible RPBS claiming pharmacy",
+      "occupation": "Pharmacist providing the DVA Dose Administration Aid service",
+      "instrument_family": "DVA RPBS dose administration aid provider terms and fees",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-dose-administration-aid"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-vic",
+      "jurisdiction": "VIC",
+      "employer_class": "Named DVA ambulance provider (Ambulance Victoria)",
+      "occupation": "Emergency or appropriately arranged non-emergency ambulance service",
+      "instrument_family": "DVA contracted ambulance provider scope",
+      "source_ids": [
+        "dva-treatment-ambulance-arrangements"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-physiotherapy-wa",
+      "jurisdiction": "WA",
+      "employer_class": "Eligible registered DVA physiotherapy provider",
+      "occupation": "Physiotherapist Initial Consultation PH10 in rooms",
+      "instrument_family": "DVA physiotherapy PH10 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-physiotherapy-notes",
+        "dva-treatment-physiotherapy-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-dental-wa",
+      "jurisdiction": "WA",
+      "employer_class": "Eligible registered DVA dentist",
+      "occupation": "DVA dentist providing a D011 comprehensive examination",
+      "instrument_family": "DVA dentist D011 provider terms and fees",
+      "source_ids": [
+        "dva-treatment-allied-general-notes",
+        "dva-treatment-dental-notes",
+        "dva-treatment-dental-fees-20260701"
+      ],
+      "effective_from": "2026-07-01"
+    },
+    {
+      "scope_id": "dva-treatment-gp-wa",
+      "jurisdiction": "WA",
+      "employer_class": "Eligible registered DVA general practitioner",
+      "occupation": "General practitioner providing a covered item 23 attendance",
+      "instrument_family": "DVA GP item 23 base fee and provider terms",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-gp-fee-guidance",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pathology-wa",
+      "jurisdiction": "WA",
+      "employer_class": "DVA pathology service billed by an appropriately qualified practitioner",
+      "occupation": "Approved pathology service item 65060",
+      "instrument_family": "DVA pathology item 65060 diagnostic service fee",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-wa",
+      "jurisdiction": "WA",
+      "employer_class": "Eligible Aboriginal and Torres Strait Islander health practitioner or health worker",
+      "occupation": "Aboriginal and Torres Strait Islander health and wellbeing service item 10950",
+      "instrument_family": "DVA listed Aboriginal and Torres Strait Islander health item 10950",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-mbs-10950"
+      ],
+      "effective_from": "2026-11-01"
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-wa",
+      "jurisdiction": "WA",
+      "employer_class": "Eligible RPBS claiming pharmacy",
+      "occupation": "Pharmacist providing the DVA Dose Administration Aid service",
+      "instrument_family": "DVA RPBS dose administration aid provider terms and fees",
+      "source_ids": [
+        "dva-treatment-patient-eligibility",
+        "dva-treatment-dose-administration-aid"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-wa",
+      "jurisdiction": "WA",
+      "employer_class": "Named DVA ambulance provider (St John Ambulance WA)",
+      "occupation": "Emergency or appropriately arranged non-emergency ambulance service",
+      "instrument_family": "DVA contracted ambulance provider scope",
+      "source_ids": [
+        "dva-treatment-ambulance-arrangements"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "dva-treatment-physiotherapy-act",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "allied_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-dental-act",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "dental",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-gp-act",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pathology-act",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "health_science_pathology",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-act",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-act",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "pharmacy",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-act",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "ambulance_paramedic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-physiotherapy-nsw",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "allied_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-dental-nsw",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "dental",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-gp-nsw",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pathology-nsw",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-nsw",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-nsw",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "pharmacy",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-nsw",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "ambulance_paramedic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-physiotherapy-nt",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "allied_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-dental-nt",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "dental",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-gp-nt",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pathology-nt",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "health_science_pathology",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-nt",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-nt",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "pharmacy",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-nt",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "ambulance_paramedic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-physiotherapy-qld",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "allied_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-dental-qld",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "dental",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-gp-qld",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pathology-qld",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "health_science_pathology",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-qld",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-qld",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "pharmacy",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-qld",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-physiotherapy-sa",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "allied_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-dental-sa",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "dental",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-gp-sa",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pathology-sa",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "health_science_pathology",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-sa",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-sa",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "pharmacy",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-sa",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "ambulance_paramedic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-physiotherapy-tas",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "allied_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-dental-tas",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "dental",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-gp-tas",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pathology-tas",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "health_science_pathology",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-tas",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-tas",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "pharmacy",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-tas",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "ambulance_paramedic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-physiotherapy-vic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "allied_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-dental-vic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "dental",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-gp-vic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pathology-vic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "health_science_pathology",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-vic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-vic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-vic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "ambulance_paramedic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-physiotherapy-wa",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "allied_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-dental-wa",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "dental",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-gp-wa",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pathology-wa",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "health_science_pathology",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-wa",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-pharmacy-wa",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "pharmacy",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-ambulance-wa",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "ambulance_paramedic",
+        "sector": "contracted_service"
+      }
+    }
+  ]
+}

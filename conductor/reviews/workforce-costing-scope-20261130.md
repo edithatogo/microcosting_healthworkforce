@@ -16,10 +16,11 @@ A broad target can contain several such scopes. Review these scopes individually
 | Not-for-profit | 96 | 96 | Identify the employing entity and service. Check any tax exemption for its own scope. |
 | Research and academic | 96 | 96 | Identify the appointing university, hospital or institute and the staff stream. |
 | Agency and on-hire | 96 | 96 | Use the agency employment instrument and check the host, placement dates and any protected-pay order. Price the agency fee from its contract. |
-| Contracted service | 96 | 9 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
+| Contracted service | 96 | 64 | Exclude genuine purchased services from employee costing. Price the service from its contract and check employment status and deemed-worker rules. |
 
-The 489 targets with a narrow reference include 480 employment references
-and nine conditional provider-fee links. Each applies to the documented scope.
+A narrow reference is recorded for 544 targets. This includes 480
+employment targets and 64 contracted-service targets. Each reference applies
+to the documented scope.
 Eighty private and not-for-profit links reuse five classification groups from the national
 MA000027 schedule; sixteen reuse one MA000034 nursing reference, and 48 reuse
 three other national award references. Fifty-six medical-practitioner and
@@ -30,8 +31,8 @@ reference. Sixty-four on-hire links reuse existing national award references,
 subject to the specific coverage clauses below. The
 Victorian advertisements below are role comparators, not accepted
 employment costs. The NT nursing reference below has unresolved dates and is
-not an accepted price. The 87 targets without a scoped reference still
-require the applicable purchased-service terms for any resulting cost. The 1,329
+not an accepted price. The 32 targets without a scoped reference still
+require applicable purchased-service terms or an evidence-based exclusion. The 1,329
 previously replayed quote records remain a separate count of source values
 and cases, including the NT general
 professional stream, whose exact occupational subtype must be supplied.
@@ -45,6 +46,17 @@ eligibility, item, claimed or service date, and tax checks required for the
 actual case. All 576 broad default costs remain excluded.
 [Source batches](workforce-coverage-source-batches.json) ·
 [Exact CLI examples](../../docs/unit_quote_cli.md#contracted-service-fees)
+
+### DVA treatment and ambulance — 3 December 2026
+
+Seven DVA service families add 56 links across the eight jurisdictions,
+including a second source route for NSW dental. The links cover physiotherapy,
+dental examinations, GP attendances, pathology, Aboriginal and Torres Strait
+Islander health services, pharmacy dose administration aids and ambulance.
+The 32 contracted-service cells still awaiting a narrow reference are the
+technical and assistant, administrative and managerial, operational and support,
+and research and academic families.
+[Fee examples and source limits](../../docs/unit_quote_cli.md#dva-treatment-fees)
 
 ### Research and university appointments — 2 December 2026
 
