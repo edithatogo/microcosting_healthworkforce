@@ -4,7 +4,7 @@
 import json
 import sys
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -731,3 +731,51 @@ def test_nt_medical_salary_spine_preserves_all_dated_columns() -> None:
             if row.trigger_on >= first_current_salary
         },
     )
+
+
+@pytest.mark.parametrize(
+    ("source_id", "approved", "nominal_expiry"),
+    [
+        (
+            "sa-nursing-midwifery-agreement-2022",
+            date(2022, 12, 1),
+            date(2025, 7, 31),
+        ),
+        (
+            "wa-health-ama-medical-practitioners-agreement-2024",
+            date(2024, 11, 28),
+            date(2027, 9, 2),
+        ),
+        (
+            "wa-health-anf-agreement-2024",
+            date(2025, 2, 19),
+            date(2027, 10, 11),
+        ),
+    ],
+)
+def test_primary_agreement_terms_do_not_establish_applicability(
+    source_id: str,
+    approved: date,
+    nominal_expiry: date,
+) -> None:
+    """Keep order dates and nominal expiry separate from verified coverage."""
+    root = Path(__file__).resolve().parents[1]
+    registry = load_coverage_handoff(root).portfolio.sources
+    record = next(row for row in registry.records if row.source_id == source_id)
+    assert_that(record.approved_on == approved)
+    assert_that(record.effective_from == approved)
+    assert_that(record.nominal_expiry == nominal_expiry)
+    assert_that(record.effective_to is None)
+    assert_that(record.verified_through is None)
+    assert_that(record.applicability == "unresolved")
+    with pytest.raises(ValueError, match="approval postdates"):
+        record.require_published_by(approved - timedelta(days=1))
+    assert_that(record.require_published_by(approved) == record)
+    with pytest.raises(ValueError, match="No verified source coverage"):
+        registry.require_applicable(
+            source_id,
+            approved,
+            record.jurisdiction,
+            "synthetic employer",
+            "synthetic classification",
+        )

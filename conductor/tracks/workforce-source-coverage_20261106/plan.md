@@ -882,6 +882,25 @@ freezes 67 published salary references in one candidate. The November 2022 NSW
 Gazette supplies dated technical and scientific wage tables. Original appointments,
 eligibility and actual pay periods still require evidence for the individual rows.
 
+### Primary agreement terms — 3 December 2026
+
+Three held source editions now record their registration or approval dates and
+nominal terms separately. The SA nursing tribunal order states that the
+agreement comes into force on 1 December 2022; clause 1.5.1 states effect from
+1 October 2022. The nominal expiry is 31 July 2025. Retrospective treatment and
+later pay remain for review. [Order and agreement](https://www.agd.sa.gov.au/industrial-relations/current-agreements/Nursing-midwifery-EA-2022.pdf#page=1)
+
+The WA medical agreement was registered on 28 November 2024 and names
+2 September 2027 as its expiry; it continues until a new agreement is made.
+The WA nursing agreement was registered on 19 February 2025 and names
+11 October 2027 as its expiry; it continues until replaced. [Medical order and
+clause 6](https://pch.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2024.pdf#page=7)
+· [Nursing order and clause 5](https://www.breastscreen.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Nurses-Registered-and-Enrolled-Mental-Health/WA-Health-ANF-Agreement-2024.pdf#page=11)
+
+These dates do not establish an actual appointment, pay point, payroll period
+or later source coverage. Applicability remains unresolved and no exclusive
+end date or verified-through date is inferred from nominal expiry.
+
 ## Phase 3: Missing jurisdictions and broader public-sector workforce
 
 ### Queensland nursing agreement and private wage intake — 3 December 2026
