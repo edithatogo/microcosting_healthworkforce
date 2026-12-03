@@ -4,6 +4,7 @@
 import json
 from hashlib import sha256
 from typing import Annotated, Literal, Self
+lazy from collections.abc import Iterable
 lazy from datetime import date
 lazy from decimal import Decimal
 lazy from fractions import Fraction
@@ -28,6 +29,20 @@ _PublishedAmounts = dict[
     Literal["year", "fortnight", "week", "hour"],
     _PublishedDecimal,
 ]
+
+
+def _check_published_sources(
+    references: Iterable[tuple[str, str]],
+    sources: SourceRegistry,
+) -> None:
+    held = {
+        record.source_id: record.sha256
+        for record in sources.records
+        if record.holding == "held" and record.authority == "primary"
+    }
+    if any(held.get(source_id) != digest for source_id, digest in references):
+        msg = "Published candidate requires its held primary source"
+        raise ValueError(msg)
 
 
 class PublishedWageCandidate(BaseModel):
@@ -256,17 +271,13 @@ class PublishedWageCandidates(BaseModel):
         if len(identities) != len(self.records):
             msg = "Published wage candidate identities must be unique"
             raise ValueError(msg)
-        registry = {record.source_id: record for record in sources.records}
-        for item in (*self.records, *self.on_call):
-            source = registry.get(item.source_id)
-            if (
-                source is None
-                or source.holding != "held"
-                or source.authority != "primary"
-                or source.sha256 != item.source_sha256
-            ):
-                msg = "Published candidate requires its held primary source"
-                raise ValueError(msg)
+        _check_published_sources(
+            (
+                (item.source_id, item.source_sha256)
+                for item in (*self.records, *self.on_call)
+            ),
+            sources,
+        )
 
 
 class CandidateGap(BaseModel):
@@ -278,6 +289,89 @@ class CandidateGap(BaseModel):
     evidence: str = Field(pattern=r"\S")
     reason: str = Field(pattern=r"\S")
     workbook_origin: WorkbookConditionOrigin | None = None
+
+
+class PublishedAllowanceDate(BaseModel):
+    """One shared printed effective-date column."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    trigger_on: date
+    date_basis: Literal["calendar", "first_full_pay_period"]
+    comparison_only: bool = False
+
+
+class PublishedAllowanceRate(BaseModel):
+    """Amounts use the stated denominator and payment basis."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    allowance_id: str = Field(pattern=r"\S")
+    label: str = Field(pattern=r"\S")
+    scope: str = Field(pattern=r"\S")
+    citation: str = Field(pattern=r"\S")
+    unit: Literal["year", "night", "day_or_night"]
+    payment_basis: Literal["fortnightly", "lump_sum", "per_duty", "review_required"]
+    amounts_aud: tuple[_PublishedDecimal, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def check_payment_basis(self) -> Self:
+        """Separate rates per duty from annual rates."""
+        if (self.payment_basis == "per_duty") != (self.unit != "year"):
+            msg = "Published allowance payment basis must match its quoted unit"
+            raise ValueError(msg)
+        return self
+
+
+class PublishedAllowanceSchedule(BaseModel):
+    """A printed grid with one shared date axis."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    schedule_id: str = Field(pattern=r"\S")
+    columns: tuple[PublishedAllowanceDate, ...] = Field(min_length=1)
+    rates: tuple[PublishedAllowanceRate, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def check_grid(self) -> Self:
+        """Keep one amount per ordered effective-date column."""
+        dates = [column.trigger_on for column in self.columns]
+        if dates != sorted(set(dates)):
+            msg = "Published allowance dates must be distinct and increasing"
+            raise ValueError(msg)
+        if any(len(row.amounts_aud) != len(dates) for row in self.rates):
+            msg = "Published allowance rates must match the date columns"
+            raise ValueError(msg)
+        return self
+
+
+class PublishedAllowanceCandidates(BaseModel):
+    """Exact printed schedules and unresolved cross-references for one edition."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    schema_version: Literal[1] = 1
+    status: Literal["candidate"] = "candidate"
+    source_id: str = Field(pattern=r"\S")
+    source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    schedules: tuple[PublishedAllowanceSchedule, ...] = Field(min_length=1)
+    gaps: tuple[CandidateGap, ...] = ()
+
+    @model_validator(mode="after")
+    def check_identities(self) -> Self:
+        """Reject ambiguous schedule, rate and unresolved references."""
+        schedules = [table.schedule_id.casefold() for table in self.schedules]
+        allowances = [
+            row.allowance_id.casefold()
+            for table in self.schedules
+            for row in table.rates
+        ]
+        allowances.extend(gap.condition_id.casefold() for gap in self.gaps)
+        unique_schedules = len(set(schedules)) == len(schedules)
+        if not unique_schedules or len(set(allowances)) != len(allowances):
+            msg = "Published allowance schedule and rate identities must be unique"
+            raise ValueError(msg)
+        return self
+
+    def check_sources(self, sources: SourceRegistry) -> None:
+        """Bind the allowance schedule to its exact held primary edition."""
+        _check_published_sources(((self.source_id, self.source_sha256),), sources)
 
 
 class ConditionCandidateSet(BaseModel):

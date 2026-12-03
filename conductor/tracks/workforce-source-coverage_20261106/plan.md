@@ -2481,3 +2481,28 @@ records identify the same held agreement bytes. The current issuer URL
 returned HTTP 403 during retrieval, so the extraction used the existing
 SHA-256-verified approval copy.
 [Salary and transition clauses, PDF pp. 30–32](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=30)
+
+### Northern Territory medical allowance schedules — 3 December 2026
+
+The held AE534347 agreement supplies **163 printed AUD amounts across 33 rows**
+in Schedule 1.2. The
+[allowance candidate](../../reviews/workforce-nt-medical-allowance-source-rates.json)
+uses three shared date grids for the main allowances, Community Language and
+Professional Development. It records the unit, payment basis, scope and clause
+for each row. The first Professional Development comparison follows the first
+full pay period of 2025. The Community Language rates have their own stated
+calendar dates and refer to NTPS Schedule 11 Part B.
+
+The source registry retains the agreement's 13 October 2026 approval,
+20 October commencement and the separate printed 12 March rate date. The
+retained PDF matches the registered SHA-256. All 15 displayed regional and
+remote combined amounts equal the displayed attraction and retention amounts
+added together. The candidate preserves the printed combined rates and the
+separate fortnightly and lump-sum payment bases.
+
+The meal and First Roster on-call allowances require the applicable
+Commissioner Determination 1. The Professional Development rows record the
+leave quantities. Review clause 36 for the separate reimbursement of up to
+AUD 3,000 and up to five travel days for eligible remote appointments. Actual
+costing requires the applicable paid duty, appointment scope and pay calendar.
+[Schedule 1.2, PDF pp. 139–141](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=139)

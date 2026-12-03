@@ -3098,3 +3098,43 @@ Fifteen focused source and successor checks passed on Python 3.15.2, along
 with Ruff and basedpyright. Actual payroll requires the approved
 appointment, work pattern, dates and treatment of later changes.
 [NT medical agreement, fortnight formula, PDF p. 32](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=32)
+
+### Northern Territory medical allowance candidate — 3 December 2026
+
+The successor export accepts the three
+[Schedule 1.2 allowance grids](../workforce-source-coverage_20261106/plan.md#northern-territory-medical-allowance-schedules--3-december-2026)
+through the existing candidate command. It verifies the source hash and the
+shape of the date grids, retains unresolved rate references and hashes the
+input bytes. Published Schedule 1.1 candidates keep their previous format and
+input bytes. An allowance candidate can accompany the salary candidate.
+
+Use the existing first-full-pay-period selector and exact unit pricing for
+reviewed exposures. Clause 21.9 uses 12/313 of the applicable annual rate
+for a full fortnight of qualifying income-related allowance. Clause 32.5
+pays the reviewed retention lump sum on qualifying completion. Clause 51.9(c)
+uses the applicable rate once for the directed restrictive duty period.
+Appointment eligibility, the twelve-month transition, correctional service
+and leave exclusions require the applicable facts and clause review.
+
+Thirty-two focused source, candidate and successor checks passed on Python
+3.15.2. Ruff and basedpyright passed on the affected code.
+
+The installed Python 3.15.2 wheel exported all 163 allowance amounts and
+147 salary records from the inspected source archive. The prior salary-only
+candidate reproduced byte for byte with its original archive and inputs.
+The new candidate data SHA-256 is
+`0c5699a45adff3f166aa28ec8b5f1a5580bab78cab6c57c037e14d52f7dec020`.
+
+The existing pricing CLI reproduced seven exact amounts for fictional
+level 1 exposures. It used a declared Darwin calendar to resolve the first
+full pay period after 1 January 2027 to **14 January 2027**.
+
+| Fictional exposure | Exact AUD |
+| --- | ---: |
+| Attraction allowance for one eligible fortnight | `182844/313` |
+| Earned retention lump sum | `22852` |
+| Combined allowance for one eligible fortnight | `457068/313` |
+| Telephone advice night duty | `195` |
+| Telephone advice day/night duty | `235` |
+| Combined allowance for the fortnight before the rate change | `457068/313` |
+| Combined allowance at the resolved new rate | `469404/313` |
