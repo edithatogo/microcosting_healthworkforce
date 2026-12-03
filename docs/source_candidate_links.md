@@ -160,7 +160,7 @@ finer targets; a linked cell may still contain unexamined roles.
 ## Freeze the source coverage handoff
 
 The [coverage manifest](../conductor/reviews/workforce-coverage-source-batches.json)
-lists the reviewed screening decisions and the 16 declared source batches.
+lists the reviewed screening decisions and declared source batches.
 For metadata-only changes, point the installed Python 3.15.2 package at the
 checkout. The required Actions job qualifies the extracted source archive.
 
@@ -232,11 +232,13 @@ The held fingerprints group identical bytes across source identities.
 The historical entries retain the exact map labels and available
 identifier corrections. Workbook source-row references retain their cell
 addresses, including the blank NSW administration citation. For the
-Victorian laboratory technician, recover the original employer, grade
-and dated appointment. For the Victorian bioinformatics row, recover
-the dated MCRI salary schedule and the original classification. The
-related advertisements and employer context remain references for
-those investigations. [Source qualification](../conductor/reviews/workforce-package-qualification-20261202.md#source-gap-follow-up)
+Victorian laboratory technician, recover the study's position description,
+its employer and grade, and the dated salary evidence used in the model. For
+the Victorian bioinformatics row, recover the dated MCRI salary schedule and
+the classification used in the model. The related advertisements and employer
+context remain references for those investigations. An individual's appointment
+and eligibility require separate review when costing that person.
+[Source qualification](../conductor/reviews/workforce-package-qualification-20261202.md#source-gap-follow-up)
 
 ## Queensland nursing vehicle costs
 
