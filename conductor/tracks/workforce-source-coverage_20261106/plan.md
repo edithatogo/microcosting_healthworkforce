@@ -809,6 +809,23 @@ The NSW administration row retains its address at `Labour - Prices!D18`
 with a blank source label. Each employer, grade and date still requires
 its own evidence before admission into an accepted costing release.
 
+### Publication dates on held issuer copies — 4 December 2026
+
+Five issuer PDFs matched the hashes already held for six scoped source
+records. Their cover pages state publication on 20 January 2026 for NSW
+bulletin `IB2026_006`, 16 June 2014 for `IB2014_036`, and 10 August 2023,
+9 May 2024 and 2 April 2026 for the three ACT gazettes. The gazette dates
+are publication dates, not the earlier week-beginning dates. The 2014
+bulletin's held copy notes an addition on 28 July 2014; the original-edition
+bytes are not established. The two records for `IB2026_006` retain their
+separate clinical-academic and staff-specialist scopes and one source hash.
+
+The records retain their 2026 retrieval timestamps and unresolved
+applicability. Three focused portfolio checks passed on Python 3.15.2,
+including rejection of cutoffs before publication or capture. These dates
+do not establish an individual appointment, a payroll period or the
+operative date of a condition; all broad default prices remain excluded.
+
 ## Phase 2: Historical source recovery and five-state public baseline
 
 - [~] Task: Recover the original instrument editions and supporting schedules.

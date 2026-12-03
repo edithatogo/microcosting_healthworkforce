@@ -327,7 +327,7 @@
       "source_id": "nsw-health-nursing-research-grade-ib2014-036",
       "title": "NSW Health StaffLink nursing and midwifery classification coding bulletin",
       "uri": "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/IB2014_036.pdf",
-      "edition": "NSW Health Information Bulletin IB2014_036, published 16 June 2014. Refer to section 1.",
+      "edition": "NSW Health Information Bulletin IB2014_036, published 16 June 2014. The held copy notes an addition on 28 July 2014; original-edition bytes are unverified. Refer to section 1.",
       "jurisdiction": "NSW",
       "kind": "public employer classification guidance",
       "holding": "held",
@@ -335,6 +335,7 @@
       "applicability": "unresolved",
       "sha256": "52c0e28f858eaae8e7319aeebe61c315a517316ff8d55de85a8546af0e486fe2",
       "retrieved_at": "2026-12-02T04:27:56Z",
+      "published_on": "2014-06-16",
       "reason": "The bulletin directed services to return staff engaged in research to their original award classification descriptions by 30 June 2014. It documents the historical removal of the research-specific coding suffix. Use the actual classification under the operative award for the valuation period."
     },
     {
@@ -447,6 +448,7 @@
       "applicability": "unresolved",
       "sha256": "9fd51eeeb027c2339993c00c954b7168c79f2da6a67b27b8fffa6f9e70a64657",
       "retrieved_at": "2026-12-02T04:47:59Z",
+      "published_on": "2023-08-10",
       "reason": "Canberra Health Services position 22262 / 02CFO in Neonatology combines clinical research, trial coordination and reporting. It was advertised at Registered Nurse Level 2 with an annual salary range of AUD 100,957–107,000. Review the appointed increment, employment basis, roster and applicable instrument before valuing a specific case."
     },
     {
@@ -839,6 +841,7 @@
       "applicability": "unresolved",
       "sha256": "1b7085992ce1d02fa560263b4fd819f2b0e3d14b82e5f85cd9776522dac806f0",
       "retrieved_at": "2026-12-02T06:06:02Z",
+      "published_on": "2024-05-09",
       "reason": "The historical position 25853 includes clinical supervision of dental students and trainees. The Gazette lists the then advertised salary range and a separate qualification-dependent maximum. The appointed level, terms and any link to later descriptions remain open."
     },
     {

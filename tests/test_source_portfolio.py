@@ -44,6 +44,33 @@ _BASELINE_COUNTS = (
 )
 
 
+def test_issuer_publication_dates_remain_distinct_from_source_capture() -> None:
+    """The printed bulletin and gazette dates do not backdate held copies."""
+    root = Path(__file__).resolve().parents[1]
+    sources = load_coverage_handoff(root).portfolio.sources
+    records = {record.source_id: record for record in sources.records}
+    dates = {
+        "nsw-ib2026-006-staff-specialist-rates": date(2026, 1, 20),
+        "nsw-ib2026-006-clinical-academic-rates": date(2026, 1, 20),
+        "nsw-health-nursing-research-grade-ib2014-036": date(2014, 6, 16),
+        "act-chs-neonatal-research-nurse-02cfo-20230810": date(2023, 8, 10),
+        "act-gazette-clinical-trials-pharmacist-02q3c": date(2026, 4, 2),
+        "act-gazette-dentist-25853-20240509": date(2024, 5, 9),
+    }
+    for identity, published in dates.items():
+        record = records[identity]
+        assert_that(record.published_on == published)
+        assert_that(record.holding == "held" and record.authority == "primary")
+        assert_that(record.applicability == "unresolved")
+        with pytest.raises(ValueError, match="publication postdates"):
+            record.require_published_by(published - timedelta(days=1))
+        with pytest.raises(ValueError, match="retrieval is after"):
+            record.require_retrieved_by(published)
+        assert_that(record.require_published_by(published) is record)
+    old_bulletin = records["nsw-health-nursing-research-grade-ib2014-036"]
+    assert_that("28 July 2014" in old_bulletin.edition)
+
+
 def test_held_public_wages_preserve_trigger_and_column_dates() -> None:
     """Keep each reviewed schedule's distinct dates, pay points and units."""
     root = Path(__file__).resolve().parents[1]
