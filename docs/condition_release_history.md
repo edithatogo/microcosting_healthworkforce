@@ -316,6 +316,17 @@ the cited predecessor basis for medical on-call. Use the existing unit-price
 and retrospective adjustment methods with reviewed quantities and credits.
 [Determination source qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-commissioner-determination-1-of-2026--3-december-2026)
 
+For an assessed NT rural medical fortnight, use `mode: "nt_rural_retention"`
+with the existing `microcosting-healthworkforce-units` command and an accepted
+AUD quote release. Supply the credited service spans, the reviewed due date
+and transition, and the dated duty portions with their shares of a full-time
+fortnight. In the due fortnight supply the reviewed payout share before the
+correctional exclusion and the separate exclusion share. Use the Schedule
+1.2 allowance IDs as quote components and `earned_lump_sum` for the
+retention quote. The result carries the credited service, the selected
+component for each allocation and the exact cost rows.
+[NT transition qualification](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-medical-rural-retention-transition--3-december-2026)
+
 Select the cited Queensland HPDO award minimums with
 `--wage-candidates conductor/reviews/workforce-qld-hpdo-award-source-rates.json`.
 The amounts use the payable fortnightly unit and retain the certified reprint

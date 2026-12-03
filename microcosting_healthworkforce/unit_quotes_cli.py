@@ -22,6 +22,11 @@ from microcosting_healthworkforce.highest_quotes import (
     HighestQuoteRule,
     price_highest_quotes,
 )
+from microcosting_healthworkforce.nt_rural_retention import (
+    NTRuralRetentionRequest,
+    NTRuralRetentionResult,
+    price_nt_rural_retention,
+)
 from microcosting_healthworkforce.sa_remote_contact import (
     SaRemoteContactRequest,
     SaRemoteContactResult,
@@ -80,7 +85,8 @@ type QuoteRequest = Annotated[
     | QuoteEventsRequest
     | QuoteHighestRequest
     | QuoteEb12ExperienceRequest
-    | SaRemoteContactRequest,
+    | SaRemoteContactRequest
+    | NTRuralRetentionRequest,
     Field(discriminator="mode"),
 ]
 
@@ -129,6 +135,17 @@ class Eb12ExperienceRun:
     result: Eb12ExperienceResult
 
 
+@dataclass(frozen=True)
+class NTRuralRetentionRun:
+    """Keep the exact request identity with the assessed retention payments."""
+
+    schema_version: Literal[1]
+    mode: Literal["nt_rural_retention"]
+    as_of: None
+    request_sha256: str
+    result: NTRuralRetentionResult
+
+
 def main(argv: list[str] | None = None) -> int:
     """Validate a request, call the selected calculator and create one new output."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -161,6 +178,18 @@ def main(argv: list[str] | None = None) -> int:
             )
             output_bytes = TypeAdapter(Eb12ExperienceRun).dump_json(
                 experience,
+                indent=2,
+            )
+        elif isinstance(request, NTRuralRetentionRequest):
+            retention = NTRuralRetentionRun(
+                1,
+                request.mode,
+                None,
+                request_sha256,
+                price_nt_rural_retention(release, request),
+            )
+            output_bytes = TypeAdapter(NTRuralRetentionRun).dump_json(
+                retention,
                 indent=2,
             )
         elif isinstance(request, SaRemoteContactRequest):
