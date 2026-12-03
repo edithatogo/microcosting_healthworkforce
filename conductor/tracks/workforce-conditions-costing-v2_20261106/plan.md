@@ -3224,3 +3224,32 @@ The installed Python 3.15.2 wheel reproduced the midnight result byte for
 byte. The successor bundle from the inspected archive matched all 45
 printed amounts, enforced the hourly unit and recorded data SHA-256
 `2646e2f96a31f66bdf12673445edfcd8f44cad7936e42632a1c66ca569002113`.
+
+### NT salary-based overtime — 3 December 2026
+
+Clause 48.15 values the annual salary at `6 / (313 × 38)` per hour.
+The existing units CLI takes the accepted Schedule 1.1 quote and explicit
+annual salary additions qualified under clause 48.6. The same Darwin
+midnight split, date penalties and continuous-attendance caps price the
+annual wage and fixed specialist callback paths. The caller supplies each
+attendance's authorised category. Continuous overtime has no floor,
+separate overtime has one four-hour floor, and qualifying restrictive-duty
+attendance has one three-hour floor. Approved training has its single-time
+basis. Mixed minimums use the declared comparator and retain each cap.
+
+The held Schedule 1.1 source and the actual first full pay period support
+the wage cutover. Workplace attendance and the separate standby payment
+require their own eligibility evidence. Further cases include the clause
+52 emergency travel and separate two-hour guarantee, the Immediate Roster
+standby exclusions and the current First Roster standby amount.
+[NT medical agreement, PDF pp. 61–63 and 68](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=61)
+· [CLI request](../../../docs/unit_quote_cli.md#nt-medical-salary-based-overtime)
+
+Sixty-six focused tests passed on Python 3.15.2. The installed wheel
+reproduced the exact midnight case from the checkout. For the published
+MO1 salary and fictional approved annual addition, the actual hour cost
+`1004997/11894` AUD and the four-hour Saturday minimum cost
+`2297136/5947` AUD. The cutover case used the published `92584` and
+`95084` AUD annual salaries at the fictional January pay-period boundary.
+Seven earlier CLI modes matched the prior wheel byte for byte. All 104
+installed Python modules matched the source and both package archives.

@@ -295,6 +295,41 @@ observations, the worked and payable quantities, and the rule ID.
 Full payroll still requires an accepted hourly rate and evidence of its
 interaction with the other earnings.
 
+## NT medical salary-based overtime
+
+Use `mode: "nt_medical_overtime"` for an assessed series of authorised
+attendances under the 2026–2029 NT medical agreement. Supply the agreement
+`source_sha256`, reviewed Darwin `public_holidays`, `basis` and
+`quantity_kind`. Each attendance supplies a distinct `attendance_id`,
+offset-aware `starts_at` and `ends_at`, and its reviewed `duty`.
+
+| Duty | Payment basis |
+| --- | --- |
+| `continuous` | Actual overtime continuous with ordinary duty |
+| `separate` | Actual overtime with a four-hour minimum |
+| `immediate_roster`, `first_roster`, `clinical_advice` | Required workplace attendance with a three-hour minimum, including qualifying zero-work attendance |
+| `training` | Approved out-of-hours training at single time in a separate series |
+
+Provide an accepted NT AUD quote release and identify the Schedule 1.1
+annual wage by `annual_salary_component`. Supply only distinct, applicable
+annual quotes expressly included in overtime as `annual_salary_additions`.
+Each selected quote has unit `year` and resolved effective dates. The
+conversion uses the selected annual amounts times `6 / (313 × 38)` per
+hour. Specialist First Roster workplace attendance uses
+`nt_specialist_callback`. Report acting specialist appointments in
+`holds_or_acts_as_specialist`.
+
+Ordinary overtime uses 1.5 times the hourly rate on weekdays, twice on
+weekends and 2.5 times on declared public holidays. A midnight crossing
+values actual work on each civil date and applies one eligible minimum at
+the higher rate. Select the reviewed `continuous_comparator` of
+`actual_time` or `one_minimum`. The second method retains one floor at
+the highest rate for the longest eligible guarantee in that comparison.
+The ledger retains actual work, hypothetical gaps and each cap. Review
+authorisation, continuity, any meal interruption disregarded under clause
+48.11, included pay components and the comparator before submitting the
+series. [NT medical agreement, clauses 48 and 51](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=61)
+
 ## Output and exact arithmetic
 
 The output envelope carries `schema_version: 1`, explicit `mode`, snapshot
