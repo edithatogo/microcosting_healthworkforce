@@ -85,7 +85,9 @@ def test_published_wage_column_is_an_unaccepted_exact_quote() -> None:
     assert_that(selected.citation == wage.citation)
     assert_that(selected.source_id == wage.source_id)
     assert_that(selected.source_sha256 == wage.source_sha256)
-    assert_that(selected.quote_id == f"{wage.source_id}:{wage.candidate_id}:fortnight")
+    assert_that(
+        selected.quote_id == f"{wage.source_id}:{wage.candidate_id}:salary:fortnight",
+    )
     annual = published_wage_quote(
         wage,
         "year",
@@ -95,6 +97,14 @@ def test_published_wage_column_is_an_unaccepted_exact_quote() -> None:
     )
     assert_that(annual.amount == Decimal(2700) and annual.unit == "year")
     assert_that(annual.quote_id != selected.quote_id)
+    floor = published_wage_quote(
+        wage,
+        "fortnight",
+        component="award-floor",
+        period=(date(2026, 1, 15), date(2026, 2, 1)),
+        known_from=date(2026, 2, 1),
+    )
+    assert_that(floor.quote_id != selected.quote_id)
     release_data = {
         "release_id": "reviewed-wage",
         "currency": "AUD",
@@ -108,7 +118,10 @@ def test_published_wage_column_is_an_unaccepted_exact_quote() -> None:
     with pytest.raises(ValueError, match="accepted"):
         UnitQuoteRelease.model_validate(release_data)
     accepted = selected.model_copy(update={"status": "accepted"})
-    release = UnitQuoteRelease.model_validate(release_data | {"quotes": (accepted,)})
+    accepted_floor = floor.model_copy(update={"status": "accepted"})
+    release = UnitQuoteRelease.model_validate(
+        release_data | {"quotes": (accepted, accepted_floor)},
+    )
     quantity = QuoteQuantity(
         quantity_id="synthetic-period",
         quote_id=selected.quote_id,

@@ -94,7 +94,7 @@ def published_wage_quote(
         msg = "Quote cannot start before the published pay-period trigger"
         raise ValueError(msg)
     return UnitQuote(
-        quote_id=f"{wage.source_id}:{wage.candidate_id}:{unit}",
+        quote_id=f"{wage.source_id}:{wage.candidate_id}:{component}:{unit}",
         component=component,
         unit=unit,
         amount=Decimal(wage.amounts_aud[unit]),

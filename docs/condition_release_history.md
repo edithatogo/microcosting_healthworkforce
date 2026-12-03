@@ -189,8 +189,11 @@ copy one published column and its source citation into a candidate quote:
 from microcosting_healthworkforce.condition_candidates import published_wage_quote
 
 quote = published_wage_quote(
-    selected_wage, "fortnight", component="salary",
-    period=(effective_from, effective_to), known_from=review_date,
+    selected_wage,
+    "fortnight",
+    component="salary",
+    period=(effective_from, effective_to),
+    known_from=review_date,
 )
 ```
 
