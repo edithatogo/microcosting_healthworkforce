@@ -1,0 +1,37 @@
+{
+  "mode": "sa_recall_vehicle",
+  "agreement_source_id": "sa-2022-agreement-example",
+  "cases": [
+    {
+      "case_id": "fictional-actual-route",
+      "valued_on": "2022-05-01",
+      "rate_quote_id": "fictional-rate-before-july",
+      "actual_shortest_km": "12",
+      "deemed": null,
+      "recall_eligibility_verified": true,
+      "private_vehicle_used": true,
+      "quantity_kind": "analyst_assumption",
+      "evidence_known_on": "2026-12-04",
+      "basis": "Fictional review of an eligible journey without a deemed election"
+    },
+    {
+      "case_id": "fictional-deemed-route",
+      "valued_on": "2022-08-01",
+      "rate_quote_id": "fictional-rate-from-july",
+      "actual_shortest_km": null,
+      "deemed": {
+        "round_trip_km": "17/2",
+        "employer_notified": true,
+        "mutually_agreed": true,
+        "worker_elected": true,
+        "vehicle_declared": true,
+        "left_site_when_recalled": true
+      },
+      "recall_eligibility_verified": true,
+      "private_vehicle_used": true,
+      "quantity_kind": "analyst_assumption",
+      "evidence_known_on": "2026-12-04",
+      "basis": "Fictional reviewed deemed-distance election and off-site recall"
+    }
+  ]
+}
