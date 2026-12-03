@@ -1142,6 +1142,22 @@ declared budget input. The actual date-adjusted fee under clause 17, group selec
 midpoint convention and other employer conditions retain separate review
 requirements. [Hourly availability method](../../../docs/costing_v2_foundation.md#hourly-availability-and-work-from-home)
 
+### DVA published payable services — 3 December 2026
+
+The installed unit-quote path prices selected supervised follow-up services
+and the eligible metropolitan GP access component using the November vendor
+fields and published programme rules. Two coordinated-care cases retain
+the GP and practice nurse basis, the completed 90-day period and its first
+service date separately from the assessed submission date. Each uses a
+declared approved item quantity. Direct Aboriginal and Torres Strait
+Islander health items 10950 and 81300 retain their unresolved DVA fees.
+[Exact cases and source links](../../../docs/unit_quote_cli.md#dva-supervised-follow-up-access-payments-and-coordinated-care)
+
+Forty-four source tests passed on Python 3.15.2. Two XML forms and the
+current workbook reconcile the selected fee cells. Nine new source hashes
+match the held bytes. All 104 runtime modules in the inspected archive match
+the qualified wheel used to replay the four exact totals outside the checkout.
+
 ## Phase 4: Static snapshot and quantity-based microcosting
 
 ### ANU casual clinical support — 2 December 2026

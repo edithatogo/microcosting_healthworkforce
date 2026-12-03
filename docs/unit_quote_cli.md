@@ -450,6 +450,53 @@ for case in physiotherapy dental medical pathology pharmacy; do
 done
 ```
 
+## DVA supervised follow-up, access payments and coordinated care
+
+| Case | Explicitly approved components | Exact total AUD |
+| --- | --- | ---: |
+| Supervised Aboriginal and Torres Strait Islander health services | One item 10987 follow-up and one separate item 10997 visit | `248/5` |
+| GP attendance in Modified Monash Model 1 | One item 23 base fee plus an independently eligible 75870 Veterans’ Access Payment | `391/5` |
+| Coordinated care with a practice nurse | One UP01 enrolment and one UP03 completed-period review | `21071/20` |
+| Coordinated care without a practice nurse | One UP02 enrolment and one UP04 completed-period review | `5641/10` |
+
+The November DVA vendor files give the supervised follow-up base amounts
+as AUD 33.05 and AUD 16.55. The case assumes eligible separate services
+performed by an Aboriginal and Torres Strait Islander health practitioner
+under the billing practitioner's supervision. Item 23 uses its published
+AUD 51.85 base fee. The access payment uses the full AUD 26.35 in the
+scheduled-fee column, as required for the selected incentive. Its eligibility
+and item selection are supplied separately.
+[DVA vendor files](https://www.dva.gov.au/providers/fees-claims/fee-schedules-for-gps-and-specialists#software-vendor-files) ·
+[DVA access payment table](https://www.dva.gov.au/providers/fees-claims/incentive-payments-for-health-providers#veterans-access-payment-vap) ·
+[Item 10987](https://www9.health.gov.au/mbs/fullDisplay.cfm?type=item&q=10987&qt=item) ·
+[Item 10997](https://www9.health.gov.au/mbs/fullDisplay.cfm?type=item&q=10997&qt=item)
+
+The current XML and vendor workbook leave the DVA base-fee field empty
+for 10950 and 81300 and list the MBS amount. The historical XML uses a
+different field layout and has the same empty fields for those two items.
+Its index labels the file as effective 1 July 2026 despite the November
+filename. Use the current November schedule and published incentive terms
+for the selected examples. [Historical vendor index](https://www.dva.gov.au/providers/fees-claims/historical-software-vendor-files)
+
+In each coordinated-care case, 3 August is the first day of the completed
+90-day period and the review's date of service. The published ready
+reckoner's submit-after field is 1 November. The fictional submission uses
+2 November, with approved enrolment and completed review supplied as
+distinct quantities. Supplier eligibility, completion and submission
+evidence are case inputs. [DVA programme and ready reckoner](https://www.dva.gov.au/providers/CVC-program)
+
+```sh
+run=$(mktemp -d)
+sample=examples/dapane/dva-payable-fees-synthetic.json
+for case in supervised-follow-up metro-gp-vap cvc-with-nurse cvc-without-nurse; do
+  jq --arg id "$case" '.[$id].release' "$sample" > "$run/release.json"
+  jq --arg id "$case" '.[$id].request' "$sample" > "$run/request.json"
+  microcosting-healthworkforce-units \
+    --release "$run/release.json" --request "$run/request.json" \
+    --output "$run/$case.json"
+done
+```
+
 ## Output and exact arithmetic
 
 The output envelope carries `schema_version: 1`, explicit `mode`, snapshot
