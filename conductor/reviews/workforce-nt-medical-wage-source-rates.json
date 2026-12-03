@@ -1,0 +1,1905 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "records": [
+    {
+      "candidate_id": "nt-medical-mo1-2025-01-01",
+      "classification": "MO1, Intern (INTERN)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO1, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "90150"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo1-2026-03-12",
+      "classification": "MO1, Intern (INTERN)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO1, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "92584"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo1-2027-01-01",
+      "classification": "MO1, Intern (INTERN)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO1, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "95084"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo1-2028-01-01",
+      "classification": "MO1, Intern (INTERN)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO1, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "97937"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo1-2029-01-01",
+      "classification": "MO1, Intern (INTERN)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO1, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "100875"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo2-2025-01-01",
+      "classification": "MO2, Resident Yr 1 (RES Yr 1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO2, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "102781"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo2-2026-03-12",
+      "classification": "MO2, Resident Yr 1 (RES Yr 1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO2, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "105556"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo2-2027-01-01",
+      "classification": "MO2, Resident Yr 1 (RES Yr 1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO2, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "108406"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo2-2028-01-01",
+      "classification": "MO2, Resident Yr 1 (RES Yr 1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO2, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "111658"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo2-2029-01-01",
+      "classification": "MO2, Resident Yr 1 (RES Yr 1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO2, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "115008"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo3-2025-01-01",
+      "classification": "MO3, Resident Yr 2 (RES Yr 2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO3, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "109661"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo3-2026-03-12",
+      "classification": "MO3, Resident Yr 2 (RES Yr 2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO3, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "112622"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo3-2027-01-01",
+      "classification": "MO3, Resident Yr 2 (RES Yr 2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO3, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "115663"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo3-2028-01-01",
+      "classification": "MO3, Resident Yr 2 (RES Yr 2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO3, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "119133"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo3-2029-01-01",
+      "classification": "MO3, Resident Yr 2 (RES Yr 2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO3, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "122707"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo4-2025-01-01",
+      "classification": "MO4, Resident Yr 3 (RES Yr 3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO4, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "116306"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo4-2026-03-12",
+      "classification": "MO4, Resident Yr 3 (RES Yr 3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO4, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "119446"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo4-2027-01-01",
+      "classification": "MO4, Resident Yr 3 (RES Yr 3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO4, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "122671"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo4-2028-01-01",
+      "classification": "MO4, Resident Yr 3 (RES Yr 3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO4, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "126351"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo4-2029-01-01",
+      "classification": "MO4, Resident Yr 3 (RES Yr 3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO4, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "130142"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo5-2025-01-01",
+      "classification": "MO5, Resident Yr 4, HMO1 (RES Yr 4 - HMO1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO5, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "122264"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo5-2026-03-12",
+      "classification": "MO5, Resident Yr 4, HMO1 (RES Yr 4 - HMO1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO5, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "125565"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo5-2027-01-01",
+      "classification": "MO5, Resident Yr 4, HMO1 (RES Yr 4 - HMO1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO5, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "128955"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo5-2028-01-01",
+      "classification": "MO5, Resident Yr 4, HMO1 (RES Yr 4 - HMO1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO5, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "132824"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo5-2029-01-01",
+      "classification": "MO5, Resident Yr 4, HMO1 (RES Yr 4 - HMO1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO5, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "136809"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo6-2025-01-01",
+      "classification": "MO6, Hospital Medical Officer Yr 2 (HMO2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO6, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "125719"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo6-2026-03-12",
+      "classification": "MO6, Hospital Medical Officer Yr 2 (HMO2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO6, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "129113"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo6-2027-01-01",
+      "classification": "MO6, Hospital Medical Officer Yr 2 (HMO2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO6, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "132599"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo6-2028-01-01",
+      "classification": "MO6, Hospital Medical Officer Yr 2 (HMO2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO6, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "136577"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo6-2029-01-01",
+      "classification": "MO6, Hospital Medical Officer Yr 2 (HMO2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO6, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "140674"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo7-2025-01-01",
+      "classification": "MO7, Hospital Medical Officer Yr 3 (HMO3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO7, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "134332"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo7-2026-03-12",
+      "classification": "MO7, Hospital Medical Officer Yr 3 (HMO3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO7, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "137959"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo7-2027-01-01",
+      "classification": "MO7, Hospital Medical Officer Yr 3 (HMO3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO7, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "141684"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo7-2028-01-01",
+      "classification": "MO7, Hospital Medical Officer Yr 3 (HMO3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO7, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "145935"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo7-2029-01-01",
+      "classification": "MO7, Hospital Medical Officer Yr 3 (HMO3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO7, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "150313"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo8-2025-01-01",
+      "classification": "MO8, Hospital Medical Officer Yr 4 (HMO4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO8, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "143533"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo8-2026-03-12",
+      "classification": "MO8, Hospital Medical Officer Yr 4 (HMO4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO8, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "147408"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo8-2027-01-01",
+      "classification": "MO8, Hospital Medical Officer Yr 4 (HMO4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO8, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "151388"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo8-2028-01-01",
+      "classification": "MO8, Hospital Medical Officer Yr 4 (HMO4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO8, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "155930"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo8-2029-01-01",
+      "classification": "MO8, Hospital Medical Officer Yr 4 (HMO4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO8, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "160608"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo9-2025-01-01",
+      "classification": "MO9, Hospital Medical Officer Yr 5 (HMO5)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO9, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "153362"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo9-2026-03-12",
+      "classification": "MO9, Hospital Medical Officer Yr 5 (HMO5)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO9, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "157503"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo9-2027-01-01",
+      "classification": "MO9, Hospital Medical Officer Yr 5 (HMO5)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO9, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "161756"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo9-2028-01-01",
+      "classification": "MO9, Hospital Medical Officer Yr 5 (HMO5)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO9, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "166609"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo9-2029-01-01",
+      "classification": "MO9, Hospital Medical Officer Yr 5 (HMO5)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO9, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "171607"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo10-2025-01-01",
+      "classification": "MO10, Hospital Medical Officer Yr 6 (HMO6)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO10, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "163871"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo10-2026-03-12",
+      "classification": "MO10, Hospital Medical Officer Yr 6 (HMO6)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO10, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "168296"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo10-2027-01-01",
+      "classification": "MO10, Hospital Medical Officer Yr 6 (HMO6)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO10, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "172840"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo10-2028-01-01",
+      "classification": "MO10, Hospital Medical Officer Yr 6 (HMO6)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO10, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "178025"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo10-2029-01-01",
+      "classification": "MO10, Hospital Medical Officer Yr 6 (HMO6)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO10, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "183366"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo11-2025-01-01",
+      "classification": "MO11, Hospital Medical Officer Yr 7 (HMO7)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO11, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "175104"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo11-2026-03-12",
+      "classification": "MO11, Hospital Medical Officer Yr 7 (HMO7)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO11, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "179832"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo11-2027-01-01",
+      "classification": "MO11, Hospital Medical Officer Yr 7 (HMO7)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO11, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "184687"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo11-2028-01-01",
+      "classification": "MO11, Hospital Medical Officer Yr 7 (HMO7)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO11, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "190228"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo11-2029-01-01",
+      "classification": "MO11, Hospital Medical Officer Yr 7 (HMO7)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO11, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "195935"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo12-2025-01-01",
+      "classification": "MO12, Senior Hospital Medical Officer Year 1 (SHMO1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO12, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "179454"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo12-2026-03-12",
+      "classification": "MO12, Senior Hospital Medical Officer Year 1 (SHMO1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO12, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "184299"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo12-2027-01-01",
+      "classification": "MO12, Senior Hospital Medical Officer Year 1 (SHMO1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO12, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "189275"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo12-2028-01-01",
+      "classification": "MO12, Senior Hospital Medical Officer Year 1 (SHMO1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO12, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "194953"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo12-2029-01-01",
+      "classification": "MO12, Senior Hospital Medical Officer Year 1 (SHMO1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO12, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "200802"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo13-2025-01-01",
+      "classification": "MO13, Senior Hospital Medical Officer Year 2 (SHMO2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO13, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "185256"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo13-2026-03-12",
+      "classification": "MO13, Senior Hospital Medical Officer Year 2 (SHMO2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO13, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "190258"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo13-2027-01-01",
+      "classification": "MO13, Senior Hospital Medical Officer Year 2 (SHMO2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO13, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "195395"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo13-2028-01-01",
+      "classification": "MO13, Senior Hospital Medical Officer Year 2 (SHMO2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO13, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "201257"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-mo13-2029-01-01",
+      "classification": "MO13, Senior Hospital Medical Officer Year 2 (SHMO2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, MO13, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "207295"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt1-2026-03-12",
+      "classification": "VT1, Registrar Yr 1 (REG Yr 1 / RGT1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT1, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date. Review the classification and transition under clause 21.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "125565"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt1-2027-01-01",
+      "classification": "VT1, Registrar Yr 1 (REG Yr 1 / RGT1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT1, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "128955"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt1-2028-01-01",
+      "classification": "VT1, Registrar Yr 1 (REG Yr 1 / RGT1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT1, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "132824"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt1-2029-01-01",
+      "classification": "VT1, Registrar Yr 1 (REG Yr 1 / RGT1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT1, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "136809"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt2-2026-03-12",
+      "classification": "VT2, Registrar Yr 2 (REG Yr 2 * / RGT2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT2, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date. Review the classification and transition under clause 21.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "141316"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt2-2027-01-01",
+      "classification": "VT2, Registrar Yr 2 (REG Yr 2 * / RGT2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT2, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "145132"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt2-2028-01-01",
+      "classification": "VT2, Registrar Yr 2 (REG Yr 2 * / RGT2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT2, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "149486"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt2-2029-01-01",
+      "classification": "VT2, Registrar Yr 2 (REG Yr 2 * / RGT2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT2, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "153971"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt3-2026-03-12",
+      "classification": "VT3, Registrar Yr 3 (REG Yr 3 * / RGT3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT3, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date. Review the classification and transition under clause 21.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "157331"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt3-2027-01-01",
+      "classification": "VT3, Registrar Yr 3 (REG Yr 3 * / RGT3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT3, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "161579"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt3-2028-01-01",
+      "classification": "VT3, Registrar Yr 3 (REG Yr 3 * / RGT3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT3, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "166426"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt3-2029-01-01",
+      "classification": "VT3, Registrar Yr 3 (REG Yr 3 * / RGT3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT3, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "171419"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt4-2026-03-12",
+      "classification": "VT4, Registrar Yr 4 (REG Yr 4 * / RGT4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT4, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date. Review the classification and transition under clause 21.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "163624"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt4-2027-01-01",
+      "classification": "VT4, Registrar Yr 4 (REG Yr 4 * / RGT4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT4, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "168042"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt4-2028-01-01",
+      "classification": "VT4, Registrar Yr 4 (REG Yr 4 * / RGT4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT4, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "173083"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt4-2029-01-01",
+      "classification": "VT4, Registrar Yr 4 (REG Yr 4 * / RGT4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT4, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "178275"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt5-2026-03-12",
+      "classification": "VT5, Registrar Yr 5 (REG Yr 5 *)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT5, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date. Review the classification and transition under clause 21.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "166121"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt5-2027-01-01",
+      "classification": "VT5, Registrar Yr 5 (REG Yr 5 *)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT5, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "170606"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt5-2028-01-01",
+      "classification": "VT5, Registrar Yr 5 (REG Yr 5 *)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT5, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "175724"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt5-2029-01-01",
+      "classification": "VT5, Registrar Yr 5 (REG Yr 5 *)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT5, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "180996"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt6-2026-03-12",
+      "classification": "VT6, Registrar Yr 6 (REG Yr 6 *)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT6, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date. Review the classification and transition under clause 21.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "168618"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt6-2027-01-01",
+      "classification": "VT6, Registrar Yr 6 (REG Yr 6 *)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT6, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "173171"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt6-2028-01-01",
+      "classification": "VT6, Registrar Yr 6 (REG Yr 6 *)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT6, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "178366"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt6-2029-01-01",
+      "classification": "VT6, Registrar Yr 6 (REG Yr 6 *)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT6, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "183717"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt7-2026-03-12",
+      "classification": "VT7, Senior Registrar 1 (SNR REG 1 / SRGT 1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT7, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date. Review the classification and transition under clause 21.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "171116"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt7-2027-01-01",
+      "classification": "VT7, Senior Registrar 1 (SNR REG 1 / SRGT 1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT7, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "175736"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt7-2028-01-01",
+      "classification": "VT7, Senior Registrar 1 (SNR REG 1 / SRGT 1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT7, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "181008"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt7-2029-01-01",
+      "classification": "VT7, Senior Registrar 1 (SNR REG 1 / SRGT 1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT7, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "186438"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt8-2026-03-12",
+      "classification": "VT8, Senior Registrar 2 (SNR REG 2 / SRGT 2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT8, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date. Review the classification and transition under clause 21.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "187061"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt8-2027-01-01",
+      "classification": "VT8, Senior Registrar 2 (SNR REG 2 / SRGT 2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT8, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "192112"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt8-2028-01-01",
+      "classification": "VT8, Senior Registrar 2 (SNR REG 2 / SRGT 2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT8, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "197875"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-vt8-2029-01-01",
+      "classification": "VT8, Senior Registrar 2 (SNR REG 2 / SRGT 2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 137, VT8, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "203811"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-fel-2025-01-01",
+      "classification": "FEL, Fellow",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, FEL, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "197760"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-fel-2026-03-12",
+      "classification": "FEL, Fellow",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, FEL, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "203100"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-fel-2027-01-01",
+      "classification": "FEL, Fellow",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, FEL, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "208584"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-fel-2028-01-01",
+      "classification": "FEL, Fellow",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, FEL, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "214842"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-fel-2029-01-01",
+      "classification": "FEL, Fellow",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, FEL, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "221287"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo1-2025-01-01",
+      "classification": "SMO1, Specialist 1 (SMO1.1 / RG1 / RL3.3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO1, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "213380"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo1-2026-03-12",
+      "classification": "SMO1, Specialist 1 (SMO1.1 / RG1 / RL3.3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO1, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "219141"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo1-2027-01-01",
+      "classification": "SMO1, Specialist 1 (SMO1.1 / RG1 / RL3.3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO1, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "225058"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo1-2028-01-01",
+      "classification": "SMO1, Specialist 1 (SMO1.1 / RG1 / RL3.3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO1, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "231810"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo1-2029-01-01",
+      "classification": "SMO1, Specialist 1 (SMO1.1 / RG1 / RL3.3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO1, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "238764"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo2-2025-01-01",
+      "classification": "SMO2, Specialist 2 (SMO1.2 / RG2 / RL3.4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO2, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "222924"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo2-2026-03-12",
+      "classification": "SMO2, Specialist 2 (SMO1.2 / RG2 / RL3.4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO2, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "228943"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo2-2027-01-01",
+      "classification": "SMO2, Specialist 2 (SMO1.2 / RG2 / RL3.4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO2, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "235124"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo2-2028-01-01",
+      "classification": "SMO2, Specialist 2 (SMO1.2 / RG2 / RL3.4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO2, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "242178"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo2-2029-01-01",
+      "classification": "SMO2, Specialist 2 (SMO1.2 / RG2 / RL3.4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO2, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "249443"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo3-2025-01-01",
+      "classification": "SMO3, Specialist 3 (SMO1.3 / RG3 / RL3.5)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO3, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "232468"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo3-2026-03-12",
+      "classification": "SMO3, Specialist 3 (SMO1.3 / RG3 / RL3.5)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO3, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "238745"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo3-2027-01-01",
+      "classification": "SMO3, Specialist 3 (SMO1.3 / RG3 / RL3.5)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO3, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "245191"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo3-2028-01-01",
+      "classification": "SMO3, Specialist 3 (SMO1.3 / RG3 / RL3.5)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO3, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "252547"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo3-2029-01-01",
+      "classification": "SMO3, Specialist 3 (SMO1.3 / RG3 / RL3.5)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO3, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "260123"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo4-2025-01-01",
+      "classification": "SMO4, Specialist 4 (SMO1.4 / RG4 / RL 4.1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO4, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "242013"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo4-2026-03-12",
+      "classification": "SMO4, Specialist 4 (SMO1.4 / RG4 / RL 4.1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO4, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "248547"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo4-2027-01-01",
+      "classification": "SMO4, Specialist 4 (SMO1.4 / RG4 / RL 4.1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO4, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "255258"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo4-2028-01-01",
+      "classification": "SMO4, Specialist 4 (SMO1.4 / RG4 / RL 4.1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO4, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "262916"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo4-2029-01-01",
+      "classification": "SMO4, Specialist 4 (SMO1.4 / RG4 / RL 4.1)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO4, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "270803"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo5-2025-01-01",
+      "classification": "SMO5, Specialist 5 (SMO1.5 / SRG1 / RL4.2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO5, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "251554"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo5-2026-03-12",
+      "classification": "SMO5, Specialist 5 (SMO1.5 / SRG1 / RL4.2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO5, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "258346"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo5-2027-01-01",
+      "classification": "SMO5, Specialist 5 (SMO1.5 / SRG1 / RL4.2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO5, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "265321"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo5-2028-01-01",
+      "classification": "SMO5, Specialist 5 (SMO1.5 / SRG1 / RL4.2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO5, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "273281"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo5-2029-01-01",
+      "classification": "SMO5, Specialist 5 (SMO1.5 / SRG1 / RL4.2)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO5, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "281479"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo6-2025-01-01",
+      "classification": "SMO6, Specialist 6 (SMO1.6 / SRG2 / RL4.3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO6, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "261100"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo6-2026-03-12",
+      "classification": "SMO6, Specialist 6 (SMO1.6 / SRG2 / RL4.3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO6, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "268150"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo6-2027-01-01",
+      "classification": "SMO6, Specialist 6 (SMO1.6 / SRG2 / RL4.3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO6, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "275390"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo6-2028-01-01",
+      "classification": "SMO6, Specialist 6 (SMO1.6 / SRG2 / RL4.3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO6, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "283652"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo6-2029-01-01",
+      "classification": "SMO6, Specialist 6 (SMO1.6 / SRG2 / RL4.3)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO6, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "292162"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo7-2025-01-01",
+      "classification": "SMO7, Senior Specialist 1 (SMO2.1 / SRG3 / RL4.4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO7, annual salary column for 2025-01-01. Earlier salary comparison column.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "270033"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo7-2026-03-12",
+      "classification": "SMO7, Senior Specialist 1 (SMO2.1 / SRG3 / RL4.4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO7, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "277324"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo7-2027-01-01",
+      "classification": "SMO7, Senior Specialist 1 (SMO2.1 / SRG3 / RL4.4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO7, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "284812"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo7-2028-01-01",
+      "classification": "SMO7, Senior Specialist 1 (SMO2.1 / SRG3 / RL4.4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO7, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "293356"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo7-2029-01-01",
+      "classification": "SMO7, Senior Specialist 1 (SMO2.1 / SRG3 / RL4.4)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO7, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "302157"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo8-2025-01-01",
+      "classification": "SMO8, Senior Specialist 2 (SMO2.2 / SRG4 (NEW)^ / RL4.5 (NEW)^)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO8, annual salary column for 2025-01-01. Earlier salary comparison column. Review the classification and transition under clause 21.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "284367"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo8-2026-03-12",
+      "classification": "SMO8, Senior Specialist 2 (SMO2.2 / SRG4 (NEW)^ / RL4.5 (NEW)^)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO8, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date. Review the classification and transition under clause 21.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "292045"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo8-2027-01-01",
+      "classification": "SMO8, Senior Specialist 2 (SMO2.2 / SRG4 (NEW)^ / RL4.5 (NEW)^)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO8, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "299930"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo8-2028-01-01",
+      "classification": "SMO8, Senior Specialist 2 (SMO2.2 / SRG4 (NEW)^ / RL4.5 (NEW)^)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO8, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "308928"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo8-2029-01-01",
+      "classification": "SMO8, Senior Specialist 2 (SMO2.2 / SRG4 (NEW)^ / RL4.5 (NEW)^)",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO8, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "318196"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo9-2025-01-01",
+      "classification": "SMO9, Senior Specialist 3 (SMO2.3 / SRG5 (NEW)^ / RL4.6 (previous RL5))",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO9, annual salary column for 2025-01-01. Earlier salary comparison column. Review the classification and transition under clause 21.",
+      "trigger_on": "2025-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "298705"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo9-2026-03-12",
+      "classification": "SMO9, Senior Specialist 3 (SMO2.3 / SRG5 (NEW)^ / RL4.6 (previous RL5))",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO9, annual salary column for 2026-03-12. Clause 21.1(a) salary change on the stated date. Review the classification and transition under clause 21.",
+      "trigger_on": "2026-03-12",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "306770"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo9-2027-01-01",
+      "classification": "SMO9, Senior Specialist 3 (SMO2.3 / SRG5 (NEW)^ / RL4.6 (previous RL5))",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO9, annual salary column for 2027-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2027-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "315053"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo9-2028-01-01",
+      "classification": "SMO9, Senior Specialist 3 (SMO2.3 / SRG5 (NEW)^ / RL4.6 (previous RL5))",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO9, annual salary column for 2028-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2028-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "324505"
+      }
+    },
+    {
+      "candidate_id": "nt-medical-smo9-2029-01-01",
+      "classification": "SMO9, Senior Specialist 3 (SMO2.3 / SRG5 (NEW)^ / RL4.6 (previous RL5))",
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+      "citation": "Schedule 1.1, PDF p. 138, SMO9, annual salary column for 2029-01-01. Clause 21.1 first full pay period trigger. Review the classification and transition under clause 21.",
+      "trigger_on": "2029-01-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "334240"
+      }
+    }
+  ],
+  "ordinary_hours": [
+    {
+      "source_id": "nt-medical-2026-schedule-1-1",
+      "wage_candidate_ids": [
+        "nt-medical-mo1-2026-03-12",
+        "nt-medical-mo1-2027-01-01",
+        "nt-medical-mo1-2028-01-01",
+        "nt-medical-mo1-2029-01-01",
+        "nt-medical-mo2-2026-03-12",
+        "nt-medical-mo2-2027-01-01",
+        "nt-medical-mo2-2028-01-01",
+        "nt-medical-mo2-2029-01-01",
+        "nt-medical-mo3-2026-03-12",
+        "nt-medical-mo3-2027-01-01",
+        "nt-medical-mo3-2028-01-01",
+        "nt-medical-mo3-2029-01-01",
+        "nt-medical-mo4-2026-03-12",
+        "nt-medical-mo4-2027-01-01",
+        "nt-medical-mo4-2028-01-01",
+        "nt-medical-mo4-2029-01-01",
+        "nt-medical-mo5-2026-03-12",
+        "nt-medical-mo5-2027-01-01",
+        "nt-medical-mo5-2028-01-01",
+        "nt-medical-mo5-2029-01-01",
+        "nt-medical-mo6-2026-03-12",
+        "nt-medical-mo6-2027-01-01",
+        "nt-medical-mo6-2028-01-01",
+        "nt-medical-mo6-2029-01-01",
+        "nt-medical-mo7-2026-03-12",
+        "nt-medical-mo7-2027-01-01",
+        "nt-medical-mo7-2028-01-01",
+        "nt-medical-mo7-2029-01-01",
+        "nt-medical-mo8-2026-03-12",
+        "nt-medical-mo8-2027-01-01",
+        "nt-medical-mo8-2028-01-01",
+        "nt-medical-mo8-2029-01-01",
+        "nt-medical-mo9-2026-03-12",
+        "nt-medical-mo9-2027-01-01",
+        "nt-medical-mo9-2028-01-01",
+        "nt-medical-mo9-2029-01-01",
+        "nt-medical-mo10-2026-03-12",
+        "nt-medical-mo10-2027-01-01",
+        "nt-medical-mo10-2028-01-01",
+        "nt-medical-mo10-2029-01-01",
+        "nt-medical-mo11-2026-03-12",
+        "nt-medical-mo11-2027-01-01",
+        "nt-medical-mo11-2028-01-01",
+        "nt-medical-mo11-2029-01-01",
+        "nt-medical-mo12-2026-03-12",
+        "nt-medical-mo12-2027-01-01",
+        "nt-medical-mo12-2028-01-01",
+        "nt-medical-mo12-2029-01-01",
+        "nt-medical-mo13-2026-03-12",
+        "nt-medical-mo13-2027-01-01",
+        "nt-medical-mo13-2028-01-01",
+        "nt-medical-mo13-2029-01-01",
+        "nt-medical-vt1-2026-03-12",
+        "nt-medical-vt1-2027-01-01",
+        "nt-medical-vt1-2028-01-01",
+        "nt-medical-vt1-2029-01-01",
+        "nt-medical-vt2-2026-03-12",
+        "nt-medical-vt2-2027-01-01",
+        "nt-medical-vt2-2028-01-01",
+        "nt-medical-vt2-2029-01-01",
+        "nt-medical-vt3-2026-03-12",
+        "nt-medical-vt3-2027-01-01",
+        "nt-medical-vt3-2028-01-01",
+        "nt-medical-vt3-2029-01-01",
+        "nt-medical-vt4-2026-03-12",
+        "nt-medical-vt4-2027-01-01",
+        "nt-medical-vt4-2028-01-01",
+        "nt-medical-vt4-2029-01-01",
+        "nt-medical-vt5-2026-03-12",
+        "nt-medical-vt5-2027-01-01",
+        "nt-medical-vt5-2028-01-01",
+        "nt-medical-vt5-2029-01-01",
+        "nt-medical-vt6-2026-03-12",
+        "nt-medical-vt6-2027-01-01",
+        "nt-medical-vt6-2028-01-01",
+        "nt-medical-vt6-2029-01-01",
+        "nt-medical-vt7-2026-03-12",
+        "nt-medical-vt7-2027-01-01",
+        "nt-medical-vt7-2028-01-01",
+        "nt-medical-vt7-2029-01-01",
+        "nt-medical-vt8-2026-03-12",
+        "nt-medical-vt8-2027-01-01",
+        "nt-medical-vt8-2028-01-01",
+        "nt-medical-vt8-2029-01-01",
+        "nt-medical-fel-2026-03-12",
+        "nt-medical-fel-2027-01-01",
+        "nt-medical-fel-2028-01-01",
+        "nt-medical-fel-2029-01-01",
+        "nt-medical-smo1-2026-03-12",
+        "nt-medical-smo1-2027-01-01",
+        "nt-medical-smo1-2028-01-01",
+        "nt-medical-smo1-2029-01-01",
+        "nt-medical-smo2-2026-03-12",
+        "nt-medical-smo2-2027-01-01",
+        "nt-medical-smo2-2028-01-01",
+        "nt-medical-smo2-2029-01-01",
+        "nt-medical-smo3-2026-03-12",
+        "nt-medical-smo3-2027-01-01",
+        "nt-medical-smo3-2028-01-01",
+        "nt-medical-smo3-2029-01-01",
+        "nt-medical-smo4-2026-03-12",
+        "nt-medical-smo4-2027-01-01",
+        "nt-medical-smo4-2028-01-01",
+        "nt-medical-smo4-2029-01-01",
+        "nt-medical-smo5-2026-03-12",
+        "nt-medical-smo5-2027-01-01",
+        "nt-medical-smo5-2028-01-01",
+        "nt-medical-smo5-2029-01-01",
+        "nt-medical-smo6-2026-03-12",
+        "nt-medical-smo6-2027-01-01",
+        "nt-medical-smo6-2028-01-01",
+        "nt-medical-smo6-2029-01-01",
+        "nt-medical-smo7-2026-03-12",
+        "nt-medical-smo7-2027-01-01",
+        "nt-medical-smo7-2028-01-01",
+        "nt-medical-smo7-2029-01-01",
+        "nt-medical-smo8-2026-03-12",
+        "nt-medical-smo8-2027-01-01",
+        "nt-medical-smo8-2028-01-01",
+        "nt-medical-smo8-2029-01-01",
+        "nt-medical-smo9-2026-03-12",
+        "nt-medical-smo9-2027-01-01",
+        "nt-medical-smo9-2028-01-01",
+        "nt-medical-smo9-2029-01-01"
+      ],
+      "citation": "Clause 47.1(a), PDF p. 57, regular 38 ordinary hours per week or average.",
+      "scope": "Ordinary full-time weekly reference. Review the actual averaging cycle and roster.",
+      "basis": "full_time_ordinary",
+      "minutes_per_week": 2280
+    }
+  ]
+}
