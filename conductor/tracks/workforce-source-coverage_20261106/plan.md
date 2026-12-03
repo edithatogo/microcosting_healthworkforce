@@ -847,6 +847,22 @@ all 576 broad decisions and every other report field were unchanged apart from
 the register fingerprint and the three added counterpart records. The source
 archive contains the updated register and test, but no captured PDF or workbook.
 
+Five further captures add the 2022 Health Employees, Technical, Hospital
+Scientists and Staff Specialists awards and the 2021 Public Hospital Medical
+Officers award. Their catalogue digests, SHA-256 fingerprints and sampled pages
+were checked. The technical endpoints, scientist ordinary-hours clause and
+specialist salary table agree with the earlier gazette comparisons. A 2023
+capture of the specialist PDF prints 2022 rates; the capture date alone does
+not establish which rates applied later. These remain archived counterparts,
+with the original study copies, appointments and reuse rights unresolved.
+[Source comparison](../../reviews/nsw-2022-workbook-source-reconciliation-20261106.md#archived-standalone-award-editions--4-december-2026)
+
+The focused follow-up test, Ruff and strict typing passed on Python 3.15.2.
+The installed provider's follow-up retained all 576 broad decisions and other
+fields; only the register fingerprint and five counterpart records changed.
+The source archive contains the updated register and test, without the captured
+PDFs or a workbook.
+
 - [~] Task: Recover the original instrument editions and supporting schedules.
   - [~] Resolve VIC HPA/MSEBA, grade/reference conflicts and employer-specific
     MCRI bioinformatics applicability; preserve historical/current editions.
