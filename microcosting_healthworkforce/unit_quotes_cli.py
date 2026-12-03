@@ -30,6 +30,9 @@ from microcosting_healthworkforce.nt_rural_retention import (
 from microcosting_healthworkforce.nt_specialist_callback import (
     NTCallbackRequest,
     NTCallbackResult,
+    NTMedicalOvertimeRequest,
+    NTMedicalOvertimeResult,
+    price_nt_medical_overtime,
     price_nt_specialist_callback,
 )
 from microcosting_healthworkforce.sa_remote_contact import (
@@ -92,75 +95,80 @@ type QuoteRequest = Annotated[
     | QuoteEb12ExperienceRequest
     | SaRemoteContactRequest
     | NTRuralRetentionRequest
-    | NTCallbackRequest,
+    | NTCallbackRequest
+    | NTMedicalOvertimeRequest,
     Field(discriminator="mode"),
 ]
 
 
 @dataclass(frozen=True)
-class UnitQuoteRun:
-    """Explicit mode/date and exact request-byte hash beside the shared ledger."""
-
+class _QuoteRun:
     schema_version: Literal[1]
-    mode: Literal["snapshot", "events"]
+    mode: str
     as_of: date | None
     request_sha256: str
+
+
+@dataclass(frozen=True)
+class UnitQuoteRun(_QuoteRun):
+    """Explicit mode/date and exact request-byte hash beside the shared ledger."""
+
+    mode: Literal["snapshot", "events"]
     result: UnitQuoteResult
 
 
 @dataclass(frozen=True)
-class HighestQuoteRun:
+class HighestQuoteRun(_QuoteRun):
     """The input-byte identity and complete highest-comparison result."""
 
-    schema_version: Literal[1]
     mode: Literal["highest"]
     as_of: None
-    request_sha256: str
     result: HighestQuoteResult
 
 
 @dataclass(frozen=True)
-class SaRemoteContactRun:
+class SaRemoteContactRun(_QuoteRun):
     """Keep the exact request-byte identity beside the contact addition ledger."""
 
-    schema_version: Literal[1]
     mode: Literal["sa_remote_contact"]
     as_of: None
-    request_sha256: str
     result: SaRemoteContactResult
 
 
 @dataclass(frozen=True)
-class Eb12ExperienceRun:
+class Eb12ExperienceRun(_QuoteRun):
     """Retain the request-byte identity with the complete progression ledger."""
 
-    schema_version: Literal[1]
     mode: Literal["eb12_experience"]
     as_of: None
-    request_sha256: str
     result: Eb12ExperienceResult
 
 
 @dataclass(frozen=True)
-class NTRuralRetentionRun:
+class NTRuralRetentionRun(_QuoteRun):
     """Keep the exact request identity with the assessed retention payments."""
 
-    schema_version: Literal[1]
     mode: Literal["nt_rural_retention"]
     as_of: None
-    request_sha256: str
     result: NTRuralRetentionResult
 
 
 @dataclass(frozen=True)
-class NTCallbackRun:
+class NTCallbackRun(_QuoteRun):
     """Keep the exact request identity and assessed callback payment."""
 
-    schema_version: Literal[1]
     mode: Literal["nt_specialist_callback"]
     as_of: None
-    request_sha256: str
     result: NTCallbackResult
+
+
+@dataclass(frozen=True)
+class NTMedicalOvertimeRun(_QuoteRun):
+    """Keep the exact request identity and assessed salary-based payment."""
+
+    mode: Literal["nt_medical_overtime"]
+    as_of: None
+    result: NTMedicalOvertimeResult
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -176,57 +184,55 @@ def main(argv: list[str] | None = None) -> int:
         release = UnitQuoteRelease.model_validate_json(release_bytes)
         request = TypeAdapter(QuoteRequest).validate_json(request_bytes)
         request_sha256 = sha256(request_bytes).hexdigest()
+        run: _QuoteRun
         if isinstance(request, QuoteHighestRequest):
-            highest = HighestQuoteRun(
+            run = HighestQuoteRun(
                 1,
                 request.mode,
                 None,
                 request_sha256,
                 price_highest_quotes(request.rule, release, request.cases),
             )
-            output_bytes = TypeAdapter(HighestQuoteRun).dump_json(highest, indent=2)
         elif isinstance(request, QuoteEb12ExperienceRequest):
-            experience = Eb12ExperienceRun(
+            run = Eb12ExperienceRun(
                 1,
                 request.mode,
                 None,
                 request_sha256,
                 price_eb12_experience(release, request.rule, request.cases),
             )
-            output_bytes = TypeAdapter(Eb12ExperienceRun).dump_json(
-                experience,
-                indent=2,
-            )
         elif isinstance(request, NTCallbackRequest):
-            callback = NTCallbackRun(
+            run = NTCallbackRun(
                 1,
                 request.mode,
                 None,
                 request_sha256,
                 price_nt_specialist_callback(release, request),
             )
-            output_bytes = TypeAdapter(NTCallbackRun).dump_json(callback, indent=2)
+        elif isinstance(request, NTMedicalOvertimeRequest):
+            run = NTMedicalOvertimeRun(
+                1,
+                request.mode,
+                None,
+                request_sha256,
+                price_nt_medical_overtime(release, request),
+            )
         elif isinstance(request, NTRuralRetentionRequest):
-            retention = NTRuralRetentionRun(
+            run = NTRuralRetentionRun(
                 1,
                 request.mode,
                 None,
                 request_sha256,
                 price_nt_rural_retention(release, request),
             )
-            output_bytes = TypeAdapter(NTRuralRetentionRun).dump_json(
-                retention,
-                indent=2,
-            )
         elif isinstance(request, SaRemoteContactRequest):
-            contacts = SaRemoteContactRun(
+            run = SaRemoteContactRun(
                 1,
                 request.mode,
                 None,
                 request_sha256,
                 price_sa_remote_contacts(release, request),
             )
-            output_bytes = TypeAdapter(SaRemoteContactRun).dump_json(contacts, indent=2)
         else:
             run = UnitQuoteRun(
                 1,
@@ -235,7 +241,7 @@ def main(argv: list[str] | None = None) -> int:
                 request_sha256,
                 price_units(release, request.quantities),
             )
-            output_bytes = TypeAdapter(UnitQuoteRun).dump_json(run, indent=2)
+        output_bytes = TypeAdapter(type(run)).dump_json(run, indent=2)
     except ValueError as error:
         parser.error(str(error))
     output_bytes += b"\n"
