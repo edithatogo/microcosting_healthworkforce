@@ -920,6 +920,32 @@ annual credit and AUD 76,000 available funding after the ceiling; its declared
 claims cost AUD 2,000, while no claims cost zero. This is arithmetic evidence,
 not an actual entitlement or payment.
 
+### Reviewed reimbursement sub-limits — 4 December 2026
+
+The existing ordered reimbursement ledger accepts explicitly selected
+sub-limits as well as its overall cap. A claim consumes the shared balance and
+each applicable sub-limit once; the result retains the inputs, per-claim costs
+and exact closing sub-limit balances. The same period input works through the
+assignment API and CLI. Requests without sub-limits retain their previous JSON
+shape. Unknown claim IDs, duplicate IDs and overused starting balances are
+rejected.
+
+The held, rescinded NSW bulletin and policy describe a device allocation within
+Level 1 TESL expenses. A fictional review of AUD 4,000 overall headroom and
+AUD 2,000 device headroom prices interleaved course/device/course claims at
+AUD 1,000/2,000/1,000. This is a calculation check, not an appointment,
+approval, payment or conclusion about the device amount's operative start.
+The caller supplies balances and splits periods at changes; the ledger does
+not accrue allocations or grant advances. [Sources and example](../../../docs/condition_release_history.md#reimbursements-with-a-shared-sub-limit)
+
+The affected reimbursement and assignment-request suites passed 53 tests on
+Python 3.15.2; focused Ruff, format and strict type checks passed. The prior
+single-cap ledger JSON was also compared byte for byte. A clean installed wheel
+priced a separate fictional assignment and the same shared-cap interaction at
+AUD 1,010, including AUD 900 in expenses. The wheel and source archive contain
+the reviewed runtime bytes and exclude source PDFs and workbooks. Outgoing-history
+and hosted qualification are separate checkpoints.
+
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Independently inspect sampled and material numeric/rule citations and full
     release diffs; report source verification separately from model-method acceptance.

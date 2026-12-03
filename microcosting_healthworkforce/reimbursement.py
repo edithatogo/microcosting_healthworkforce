@@ -2,7 +2,7 @@
 """Cost approved expense claims within one explicitly reviewed accounting period."""
 
 from calendar import monthrange
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from fractions import Fraction
 from typing import Literal, Self
 lazy from datetime import date
@@ -61,6 +61,28 @@ class ReimbursementClaim(QuoteModel):
     approval_evidence: str
 
 
+class ReimbursementSubcap(QuoteModel):
+    """A reviewed limit shared by explicitly identified claims in this period."""
+
+    subcap_id: str
+    cap: NonnegativeQuantity
+    prior_use: NonnegativeQuantity
+    claim_ids: tuple[str, ...]
+    applicability_evidence: str
+
+    @model_validator(mode="after")
+    def validate_subcap(self) -> Self:
+        """Reject overused limits and ambiguous or blank claim identities."""
+        if (
+            self.prior_use > self.cap
+            or any(not claim_id.strip() for claim_id in self.claim_ids)
+            or len(set(self.claim_ids)) != len(self.claim_ids)
+        ):
+            msg = "Invalid reimbursement subcap or claim identities"
+            raise ValueError(msg)
+        return self
+
+
 class ReimbursementPeriod(QuoteModel):
     """Reviewed claims for one assignment and accounting period."""
 
@@ -71,19 +93,30 @@ class ReimbursementPeriod(QuoteModel):
     prior_use: NonnegativeQuantity
     applicability_evidence: str
     claims: tuple[ReimbursementClaim, ...]
+    subcaps: tuple[ReimbursementSubcap, ...] = Field(
+        default=(),
+        exclude_if=lambda value: not value,
+    )
 
     @model_validator(mode="after")
     def validate_period(self) -> Self:
         """Require a usable cap and unique claims in declared accounting order."""
         dates = [claim.charged_on for claim in self.claims]
+        claim_ids = {claim.claim_id for claim in self.claims}
         if (
             self.starts_on >= self.ends_on
             or self.prior_use > (self.cap if self.cap is not None else 0)
             or any(not self.starts_on <= day < self.ends_on for day in dates)
             or dates != sorted(dates)
-            or len({claim.claim_id for claim in self.claims}) != len(self.claims)
+            or len(claim_ids) != len(self.claims)
+            or len({subcap.subcap_id for subcap in self.subcaps}) != len(self.subcaps)
+            or any(
+                claim_id not in claim_ids
+                for subcap in self.subcaps
+                for claim_id in subcap.claim_ids
+            )
         ):
-            msg = "Invalid reimbursement period, cap consumption or claim order"
+            msg = "Invalid reimbursement period, cap consumption, claim order or subcap"
             raise ValueError(msg)
         return self
 
@@ -98,22 +131,39 @@ class ReimbursementRow:
 
 
 @dataclass(frozen=True)
+class ReimbursementSubcapBalance:
+    """Remaining balance for a reviewed subcap after the ordered claims."""
+
+    subcap_id: str
+    remaining: Fraction
+
+
+def _no_subcap_balances(balances: tuple[ReimbursementSubcapBalance, ...]) -> bool:
+    return not balances
+
+
+@dataclass(frozen=True)
 class ReimbursementLedger:
     """Reviewed accounting period, ordered claim costs and exact total."""
 
     period: ReimbursementPeriod
     rows: tuple[ReimbursementRow, ...]
     total: Fraction
+    subcaps_remaining: tuple[ReimbursementSubcapBalance, ...] = field(
+        default=(),
+        metadata={"exclude_if": _no_subcap_balances},
+    )
 
 
 def cost_reimbursements(
     period: ReimbursementPeriod,
 ) -> tuple[ReimbursementRow, ...]:
-    """Apply the supplied cap to approved expenses in the declared order.
+    """Apply supplied caps to approved expenses in the declared order.
 
     Supply a null cap only for a reviewed uncapped rule.
     The caller determines coverage, proration, eligible costs and the period
-    to charge. A cap alone creates no cost.
+    to charge. Subcaps apply only to their explicitly identified claims.
+    A cap alone creates no cost.
     """
     return build_reimbursement_ledger(period).rows
 
@@ -121,24 +171,44 @@ def cost_reimbursements(
 def build_reimbursement_ledger(period: ReimbursementPeriod) -> ReimbursementLedger:
     """Keep the reviewed period and its applicability evidence with the costs."""
     period = ReimbursementPeriod.model_validate(
-        {**dict(period), "claims": tuple(dict(claim) for claim in period.claims)},
+        {
+            **dict(period),
+            "claims": tuple(dict(claim) for claim in period.claims),
+            "subcaps": tuple(dict(subcap) for subcap in period.subcaps),
+        },
     )
     remaining = (
         None
         if period.cap is None
         else Fraction(period.cap) - Fraction(period.prior_use)
     )
+    subcaps_remaining = {
+        subcap.subcap_id: Fraction(subcap.cap) - Fraction(subcap.prior_use)
+        for subcap in period.subcaps
+    }
     rows: list[ReimbursementRow] = []
     for claim in period.claims:
         cost = Fraction(claim.eligible_amount)
         if remaining is not None:
             cost = min(cost, remaining)
+        applicable = [
+            subcap for subcap in period.subcaps if claim.claim_id in subcap.claim_ids
+        ]
+        for subcap in applicable:
+            cost = min(cost, subcaps_remaining[subcap.subcap_id])
+        if remaining is not None:
             remaining -= cost
+        for subcap in applicable:
+            subcaps_remaining[subcap.subcap_id] -= cost
         rows.append(ReimbursementRow(claim, cost, remaining))
     return ReimbursementLedger(
         period,
         tuple(rows),
         sum((row.cost for row in rows), Fraction(0)),
+        tuple(
+            ReimbursementSubcapBalance(subcap_id, balance)
+            for subcap_id, balance in subcaps_remaining.items()
+        ),
     )
 
 

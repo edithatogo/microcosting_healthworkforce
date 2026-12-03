@@ -15,6 +15,7 @@ from microcosting_healthworkforce.reimbursement import (
     ReimbursementLedger,
     ReimbursementPeriod,
     ReimbursementRecoveryDecision,
+    ReimbursementSubcap,
     build_reimbursement_ledger,
     cost_reimbursements,
     net_leave_scheme_cost,
@@ -67,6 +68,152 @@ def test_reimbursements_cost_only_approved_expenses_within_remaining_cap() -> No
     ):
         with pytest.raises(ValueError, match="Invalid reimbursement period"):
             cost_reimbursements(period.model_copy(update={"claims": invalid}))
+
+
+def test_reimbursement_subcap_shares_the_ordered_overall_balance() -> None:
+    """A device allocation and other claims consume the same TESL balance."""
+    day = date(2023, 5, 1)
+    claims = tuple(
+        ReimbursementClaim(
+            claim_id=identity,
+            charged_on=day,
+            eligible_amount=Decimal(amount),
+            approval_evidence="Fictional approved expense",
+        )
+        for identity, amount in (
+            ("course-before", "1000"),
+            ("device", "2500"),
+            ("course-after", "1500"),
+        )
+    )
+    period = ReimbursementPeriod(
+        currency="AUD",
+        starts_on=day,
+        ends_on=date(2023, 6, 1),
+        cap=Decimal(5000),
+        prior_use=Decimal(1000),
+        applicability_evidence="Fictional reviewed Level 1 TESL balance",
+        claims=claims,
+        subcaps=(
+            ReimbursementSubcap(
+                subcap_id="device",
+                cap=Decimal(2338),
+                prior_use=Decimal(338),
+                claim_ids=("device",),
+                applicability_evidence="Fictional reviewed device allocation",
+            ),
+        ),
+    )
+    ledger = build_reimbursement_ledger(period)
+    assert_that([row.cost for row in ledger.rows] == [1000, 2000, 1000])
+    assert_that([row.remaining for row in ledger.rows] == [3000, 1000, 0])
+    expected_total = Fraction(4000)
+    assert_that(ledger.total == expected_total)
+    assert_that(ledger.subcaps_remaining[0].subcap_id == "device")
+    assert_that(ledger.subcaps_remaining[0].remaining == 0)
+    adapter = TypeAdapter(ReimbursementLedger)
+    assert_that(adapter.validate_json(adapter.dump_json(ledger)) == ledger)
+
+
+def test_reimbursement_overlapping_subcaps_and_uncapped_total_are_exact() -> None:
+    """One claim consumes every explicitly selected limit, without rounding."""
+    day = date(2026, 1, 1)
+    claim = ReimbursementClaim(
+        claim_id="eligible",
+        charged_on=day,
+        eligible_amount=Decimal(100),
+        approval_evidence="Fictional approved claim",
+    )
+    limits = tuple(
+        ReimbursementSubcap(
+            subcap_id=name,
+            cap=cap,
+            prior_use=Decimal(0),
+            claim_ids=("eligible",),
+            applicability_evidence="Fictional reviewed limit",
+        )
+        for name, cap in (("first", Fraction(100, 3)), ("second", Decimal(50)))
+    )
+    period = ReimbursementPeriod(
+        currency="AUD",
+        starts_on=day,
+        ends_on=date(2027, 1, 1),
+        cap=None,
+        prior_use=Decimal(0),
+        applicability_evidence="Fictional reviewed period",
+        claims=(claim,),
+        subcaps=limits,
+    )
+    ledger = build_reimbursement_ledger(period)
+    assert_that(ledger.total == Fraction(100, 3))
+    assert_that(ledger.rows[0].remaining is None)
+    assert_that(
+        [limit.remaining for limit in ledger.subcaps_remaining] == [0, Fraction(50, 3)],
+    )
+
+
+def test_reimbursement_subcap_without_claims_creates_no_cost() -> None:
+    """A supplied available allocation is not itself an expense."""
+    day = date(2026, 1, 1)
+    period = ReimbursementPeriod(
+        currency="AUD",
+        starts_on=day,
+        ends_on=date(2027, 1, 1),
+        cap=Decimal(5000),
+        prior_use=Decimal(0),
+        applicability_evidence="Fictional reviewed period",
+        claims=(),
+        subcaps=(
+            ReimbursementSubcap(
+                subcap_id="device",
+                cap=Decimal(2338),
+                prior_use=Decimal(338),
+                claim_ids=(),
+                applicability_evidence="Fictional reviewed balance",
+            ),
+        ),
+    )
+    ledger = build_reimbursement_ledger(period)
+    available = Fraction(2000)
+    assert_that(ledger.rows == ())
+    assert_that(ledger.total == 0)
+    assert_that(ledger.subcaps_remaining[0].remaining == available)
+
+
+def test_reimbursement_subcaps_reject_invalid_or_unmatched_claims() -> None:
+    """A typo, duplicate or forged negative balance cannot silently bypass a limit."""
+    day = date(2026, 1, 1)
+    claim = ReimbursementClaim(
+        claim_id="eligible",
+        charged_on=day,
+        eligible_amount=Decimal(10),
+        approval_evidence="Fictional approved claim",
+    )
+    limit = ReimbursementSubcap(
+        subcap_id="device",
+        cap=Decimal(10),
+        prior_use=Decimal(5),
+        claim_ids=("eligible",),
+        applicability_evidence="Fictional reviewed limit",
+    )
+    period = ReimbursementPeriod(
+        currency="AUD",
+        starts_on=day,
+        ends_on=date(2027, 1, 1),
+        cap=Decimal(20),
+        prior_use=Decimal(0),
+        applicability_evidence="Fictional reviewed period",
+        claims=(claim,),
+    )
+    for limits in (
+        (limit, limit),
+        (limit.model_copy(update={"claim_ids": ("missing",)}),),
+        (limit.model_copy(update={"claim_ids": (" ",)}),),
+        (limit.model_copy(update={"claim_ids": ("eligible", "eligible")}),),
+        (limit.model_copy(update={"prior_use": Decimal(11)}),),
+    ):
+        with pytest.raises(ValueError, match=r"Invalid reimbursement (period|subcap)"):
+            build_reimbursement_ledger(period.model_copy(update={"subcaps": limits}))
 
 
 def test_carry_uses_reviewed_balances_and_remaining_ceiling() -> None:

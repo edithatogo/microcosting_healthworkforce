@@ -570,3 +570,45 @@ operative dates, part-time fraction, prior balance and any executive exception.
 The existing TESL and reimbursement functions can then value explicitly
 reviewed fictional or actual inputs; the candidate does not do so automatically.
 [Source comparison](../conductor/reviews/nsw-2022-workbook-source-reconciliation-20261106.md#nsw-health-source-counterparts--4-december-2026)
+
+
+## Reimbursements with a shared sub-limit
+
+`ReimbursementPeriod` can include explicitly reviewed `subcaps`. Each subcap
+names its `cap`, `prior_use`, the `claim_ids` to which it applies, and its
+applicability evidence. The existing `build_reimbursement_ledger` and
+`microcosting-healthworkforce-v2 --reimbursements` route apply the overall
+cap and every selected subcap together, in the supplied claim order. Each
+allocated expense reduces each applicable balance once. The result retains the
+original claims and reports the final `subcaps_remaining`; an allocation alone
+is not an expense. Requests without subcaps retain their existing JSON shape.
+
+For example, a fictional reviewed period has AUD 5,000 overall with AUD 1,000
+already used. It has a device subcap of AUD 2,338 with AUD 338 already used.
+Three approved claims, ordered course/device/course for AUD 1,000/2,500/1,500,
+are costed at AUD 1,000/2,000/1,000. Both balances finish at zero. The
+corresponding `subcaps` entry in the period is:
+
+```json
+{
+  "subcap_id": "device",
+  "cap": "2338",
+  "prior_use": "338",
+  "claim_ids": ["device"],
+  "applicability_evidence": "Fictional reviewed device allocation"
+}
+```
+
+The rescinded [NSW 2022 bulletin, PDF page 3](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/IB2022_037.pdf#page=3)
+states an annual device allocation of AUD 2,338 and an accumulated maximum of
+AUD 7,014 over three years. The rescinded [policy, section 5.2, PDF pages 17–18](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2019_043.pdf#page=17)
+places device purchases within Level 1 TESL expenses and describes the annual
+allocation and possible employer-approved advances. These are historical source
+references, not an automatic eligibility determination or a current policy.
+
+The caller must establish the applicable edition, device and appointment,
+review the actual available balances and approvals, and assign each claim to
+the appropriate subcaps. Split the accounting interval whenever an allocation,
+advance, carry or cap changes; the ledger does not accrue or advance funding.
+It does not infer FTE proration, the operative start of the device amount,
+actual expenditure, or whether a purchase is eligible.
