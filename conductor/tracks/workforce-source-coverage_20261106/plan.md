@@ -2484,20 +2484,18 @@ SHA-256-verified approval copy.
 
 ### Northern Territory medical allowance schedules — 3 December 2026
 
-The held AE534347 agreement supplies **163 printed AUD amounts across 33 rows**
-in Schedule 1.2. The
+The initial Schedule 1.2 intake captured **163 printed AUD amounts across
+33 rows** in the held AE534347 agreement. The current
 [allowance candidate](../../reviews/workforce-nt-medical-allowance-source-rates.json)
-uses three shared date grids for the main allowances, Community Language and
-Professional Development. It records the unit, payment basis, scope and clause
-for each row. The first Professional Development comparison follows the first
-full pay period of 2025. The Community Language rates have their own stated
-calendar dates and refer to NTPS Schedule 11 Part B.
+incorporates the signed undertaking below and uses four shared date grids.
+It records the unit, payment basis, scope and clause for each row. The first
+Professional Development comparison follows the first full pay period of
+2025. The Community Language rates have their own stated calendar dates and
+refer to NTPS Schedule 11 Part B.
 
 The source registry retains the agreement's 13 October 2026 approval,
 20 October commencement and the separate printed 12 March rate date. The
-retained PDF matches the registered SHA-256. All 15 displayed regional and
-remote combined amounts equal the displayed attraction and retention amounts
-added together. The candidate preserves the printed combined rates and the
+retained PDF matches the registered SHA-256. The candidate preserves the
 separate fortnightly and lump-sum payment bases.
 
 The meal and First Roster on-call allowances require the applicable
@@ -2545,3 +2543,25 @@ the printed amounts, including the SMO2.1 hourly rate of AUD 147 in the
 12 March 2026 column. The standby allowance has its own determination and
 appointment scope.
 [NT medical agreement, PDF pp. 62–63](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=62)
+
+### Signed NT medical allowance undertaking — 3 December 2026
+
+The approval decision incorporates the 22 September 2026 undertaking as
+agreement terms. A visual readback of Annexure A compared the ten affected
+rows with the earlier page 140 intake. The candidate uses the 20 replacement
+2028 and 2029 amounts at the first full pay periods. Clause 32.6 starts on
+12 March 2026 and has four rate columns. The three 2025 cells are marked
+inapplicable in the undertaking and have no amount in the candidate.
+
+The candidate contains 160 numeric amounts across the same 33 allowances.
+The Senior Rural Medical Practitioner pathway in clause 33.1(b) covers
+RL4.1–RL4.6. The Senior Staff Specialist pathway retains the SMO2.1–SMO2.3
+ratings and the clause 32.3 regional or remote duty requirement. The
+agreement and undertaking share the same held PDF fingerprint.
+[Approval and signed undertaking, PDF pp. 1–4](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=1)
+
+Twenty-seven focused checks passed. The installed successor command
+reproduced all 47 numeric Annexure A cells from the new source archive and
+exported data fingerprint
+`97086d7d702ddff46c6ef4a6f603c753a7115989d62f51773ac468e18afb3a98`.
+The archive's 104 runtime modules matched the previously qualified wheel.
