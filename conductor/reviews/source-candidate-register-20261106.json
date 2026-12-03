@@ -21,6 +21,18 @@
         "status": "unverified",
         "historical_copy_byte_identity": "unknown"
       },
+      "archived_counterparts": [
+        {
+          "archive_uri": "https://web.archive.org/web/20230128205856id_/https://www.health.nsw.gov.au/careers/conditions/Awards/he-profmed-salaries.pdf",
+          "captured_at": "2023-01-28T20:58:56Z",
+          "retrieved_at": "2026-12-03T19:12:02Z",
+          "sha256": "458880a87496871830b90e75f99c11cc69072833b4de444e4ed275dfe801c1d3",
+          "archive_payload_sha1_base32": "TULRWRNGEBGSOU452QKDFWGIN3A5AH24",
+          "edition": "Health Professional and Medical Salaries (State) Award 2022",
+          "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
@@ -45,6 +57,18 @@
         "status": "unverified",
         "historical_copy_byte_identity": "unknown"
       },
+      "archived_counterparts": [
+        {
+          "archive_uri": "https://web.archive.org/web/20220303124334id_/http://www.health.nsw.gov.au/careers/conditions/Awards/health-professional.pdf",
+          "captured_at": "2022-03-03T12:43:34Z",
+          "retrieved_at": "2026-12-03T19:11:58Z",
+          "sha256": "7a07e0ab197802eb6a0bc1162b8f61e46443644f3cbbe3abdf2e26e7dab70892",
+          "archive_payload_sha1_base32": "4QMRDMHBAX3N55O47IYCFJ57QBK4MBON",
+          "edition": "NSW Health Service Health Professionals (State) Award 2021",
+          "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
@@ -69,6 +93,18 @@
         "status": "unverified",
         "historical_copy_byte_identity": "unknown"
       },
+      "archived_counterparts": [
+        {
+          "archive_uri": "https://web.archive.org/web/20230108162155id_/https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-administrative.pdf",
+          "captured_at": "2023-01-08T16:21:55Z",
+          "retrieved_at": "2026-12-03T19:11:58Z",
+          "sha256": "bd59ef2b18aca03ef283ca1a26596247dff93f67faf6753c43233de4cf2fdfde",
+          "archive_payload_sha1_base32": "5KMVZ5T36NZKAL6ZKOV2NDZTQVR7AZ4M",
+          "edition": "Health Employees' Administrative Staff (State) Award 2022",
+          "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."

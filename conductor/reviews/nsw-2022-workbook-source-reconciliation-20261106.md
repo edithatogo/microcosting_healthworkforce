@@ -108,6 +108,32 @@ Those two held counterparts match historical filenames, but their current
 status and original-copy byte identities are unverified. The varied award's
 monetary rates must not replace the 2022 gazette rates above.
 
+### Archived standalone award editions — 4 December 2026
+
+Three Internet Archive captures preserve NSW Health's same-named standalone
+award URLs. The downloaded bytes match the archive catalogue's payload digests;
+their SHA-256 fingerprints and separate capture and retrieval times are in the
+[candidate register](source-candidate-register-20261106.json). The later
+2023–2025 counterparts remain recorded separately.
+
+- The [2022 Health Professional and Medical Salaries award](https://web.archive.org/web/20230128205856id_/https://www.health.nsw.gov.au/careers/conditions/Awards/he-profmed-salaries.pdf)
+  was captured on 28 January 2023. Its pages 4 and 13 show the 1 July 2022
+  first-full-pay-period trigger and the hospital-scientist endpoints
+  AUD 1,292.77 and 2,664.91 per week, consistent with the 2022 gazette.
+- The [2022 Administrative Staff award](https://web.archive.org/web/20230108162155id_/https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-administrative.pdf)
+  was captured on 8 January 2023. Its pages 5–6 reproduce the administration
+  endpoints above in different columns and state the same pay-period trigger.
+- The [2021 Health Professionals award](https://web.archive.org/web/20220303124334id_/http://www.health.nsw.gov.au/careers/conditions/Awards/health-professional.pdf)
+  was captured on 3 March 2022. Its page 5 states its own commencement,
+  covered classifications and County of Yancowinna exclusion. It is a
+  separate instrument from the 2022 Hospital Scientists award.
+
+These standalone copies were captured before the 2025 source-map commit, but
+their identity with the study's original files is unknown. The archive does not
+prove their contents were selected by the workbook, or establish an appointment,
+later variations or redistribution rights. The captured PDFs and page renders
+remain private; no original holding or individual applicability is promoted.
+
 Seven further same-named NSW Health files identify later award editions:
 the 2023 Health Professional and Medical Salaries award; 2025 Health
 Professionals, administrative, Health Employees, technical and Hospital
