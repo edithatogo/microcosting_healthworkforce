@@ -905,6 +905,13 @@ The source distribution contains the Queensland metadata. The command reads
 the three workbook configuration files from the supplied source root.
 [Command and output contract](../../../docs/condition_release_history.md#freeze-the-successor-candidate)
 
+The same installed path now binds three further privately extracted national
+award grids alongside the corrected health-service candidates. Its five input
+batches retain separate source fingerprints and candidate status; the 127 new
+rows were also replayed through the existing weekly and hourly quote adapter.
+The source review retains the dates, classifications and rights limits.
+[National wage-grid qualification](../workforce-source-coverage_20261106/plan.md#national-pharmacy-ambulance-and-aboriginal-health-grids--3-december-2026)
+
 ### Condition and release contract tests — 2 December 2026
 
 Seven regressions exposed unnamed or padded cost keys, an unnamed release,
