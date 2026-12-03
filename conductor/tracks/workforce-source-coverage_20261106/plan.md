@@ -884,6 +884,40 @@ eligibility and actual pay periods still require evidence for the individual row
 
 ## Phase 3: Missing jurisdictions and broader public-sector workforce
 
+### Queensland nursing agreement and private wage intake — 3 December 2026
+
+The held [EB12 certified agreement](https://www.qirc.qld.gov.au/sites/default/files/2025-10/2025_cb126.pdf)
+is now linked alongside the nursing award to the existing conditional Grade 5
+scope. Its hash is recorded in the source registry; the agreement and the
+derived wage grid remain private. The Commission's
+[copyright statement](https://www.qirc.qld.gov.au/copyright) restricts
+redistribution. Direct CLI retrieval of Queensland Health's later wage page
+returned HTTP 403; no later adjusted table is claimed as held.
+The agreement was certified on 29 October 2025 and operates from certification;
+its salary schedule has administrative effect from 1 April 2025. Those dates
+remain distinct from source capture and any individual backpay decision.
+
+Schedule 1's four printed dates produced 384 candidate records and 768 exact
+amounts, with ordinary and casual hourly columns kept separate. An independent
+PDF-layout extraction checked each amount against its row and unit; sampled
+pages were also visually inspected. The December 2027 Grade 6 Band 1 pay-point
+renumbering and the new Grade 5 point are explicit. These are the certified
+table's unadjusted figures, not an accepted current wage: the agreement's CPI
+adjustment, award comparison, classification, appointment and any retrospective
+entitlement remain separate review inputs. The 2027 columns are prospective.
+
+The installed private CSV importer binds each candidate to a held source hash
+and writes the existing candidate format. It does not establish transcription
+correctness or worker coverage. The source and fine-scope metadata remain
+unresolved, and the raw instrument and extracted values are not distributed.
+The Python 3.15.2 wheel reproduced the private candidate byte for byte outside
+the checkout. An installed successor run combined it with the national wage
+candidate in a private extracted source root while retaining both input hashes.
+An explicitly fictional comparison passed one selected unadjusted fortnight
+column through the existing quote calculator exactly; it is not a current
+payroll rate or an individual entitlement.
+Twenty-three focused importer, source-portfolio and successor tests passed.
+
 ### Queensland professional-development grid — 3 December 2026
 
 The source candidate retains all nine amounts in HPDO4 clause 6.2.1 and the

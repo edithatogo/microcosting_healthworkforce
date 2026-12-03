@@ -849,6 +849,10 @@ retains printed calendar dates and fortnight amounts alongside the existing
 first-full-pay-period, weekly, annual and hourly records. The installed
 successor command accepts repeatable explicitly selected wage and allowance
 files, binding their bytes to the held source registry and workbook crosswalk.
+The private CSV importer can prepare another source-bound candidate file from
+one held edition without adding that edition or its extracted values to the
+repository. It checks the source bytes and retains each supplied amount and
+unit; source transcription, eligibility and application dates still need review.
 The published-wage quote adapter copies one selected amount, unit, source hash
 and citation into an unaccepted direct-unit quote without conversion. The caller
 supplies the interval and evidence knowledge date and retains the originating

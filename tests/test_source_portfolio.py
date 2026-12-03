@@ -34,13 +34,13 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 419
-_SOURCE_RECORD_COUNT = 250
+_SOURCE_RECORD_COUNT = 251
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
     648,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    243,
+    244,
 )
 
 
@@ -468,6 +468,24 @@ def test_queensland_workbook_reference_scopes_keep_streams_and_editions() -> Non
     assert_that(reprint.supersedes == (amendment.source_id,))
     assert_that(amendment.effective_from == date(2023, 5, 26))
     assert_that(reprint.sha256 != amendment.sha256 and reprint.uri != amendment.uri)
+
+
+def test_qld_nursing_agreement_is_a_conditional_source_link() -> None:
+    """A held agreement does not establish an individual nurse's applicability."""
+    portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
+    scope = next(
+        item
+        for item in portfolio.inventory.targets
+        if item.scope_id == "qld-public-registered-nurse-grade5"
+    )
+    agreement_id = "qld-nurses-eb12-certified-2025"
+    agreement = next(
+        item for item in portfolio.sources.records if item.source_id == agreement_id
+    )
+    assert_that(agreement_id in scope.source_ids and scope.employer is None)
+    assert_that(agreement.holding == "held" and agreement.authority == "primary")
+    assert_that(agreement.applicability == "unresolved")
+    assert_that(agreement.approved_on == agreement.effective_from == date(2025, 10, 29))
 
 
 def test_sa_casual_consultant_keeps_salary_schemes_separate() -> None:
