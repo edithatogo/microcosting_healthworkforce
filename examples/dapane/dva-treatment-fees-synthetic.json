@@ -1,0 +1,354 @@
+{
+  "physiotherapy": {
+    "release": {
+      "release_id": "dva-treatment-physiotherapy-synthetic",
+      "currency": "AUD",
+      "as_known_on": "2026-12-03",
+      "jurisdiction": "AUS",
+      "employer": "Fictional DVA registered physiotherapy provider",
+      "classification": "DVA room initial physiotherapy attendance",
+      "sources": {
+        "records": [
+          {
+            "source_id": "dva-treatment-physiotherapy-fees-20260701",
+            "title": "DVA Physiotherapists Schedule of Fees",
+            "uri": "https://www.dva.gov.au/sites/default/files/2026-07/2026-Physiotherapists.pdf",
+            "edition": "Effective 1 July 2026, PDF page 3",
+            "jurisdiction": "AUS",
+            "kind": "provider fee schedule",
+            "holding": "held",
+            "authority": "primary",
+            "applicability": "verified",
+            "sha256": "1bc51f539de9036e1bcf06baf2ae9301999cd488b5bce48d757c4808c19cb4e8",
+            "retrieved_at": "2026-12-03T07:09:57Z",
+            "reason": "Fictional accepted service scope for exact pricing of the published fee.",
+            "effective_from": "2026-07-01",
+            "employers": [
+              "Fictional DVA registered physiotherapy provider"
+            ],
+            "classifications": [
+              "DVA room initial physiotherapy attendance"
+            ],
+            "verified_through": "2026-11-17"
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "quote_id": "PH10",
+          "component": "DVA PH10 initial consultation in rooms",
+          "unit": "eligible_room_consultation",
+          "amount": "77.10",
+          "starts_on": "2026-11-16",
+          "ends_on": "2026-11-17",
+          "known_from": "2026-12-03",
+          "source_id": "dva-treatment-physiotherapy-fees-20260701",
+          "source_sha256": "1bc51f539de9036e1bcf06baf2ae9301999cd488b5bce48d757c4808c19cb4e8",
+          "citation": "DVA Physiotherapists Schedule of Fees, 1 July 2026, PDF p. 3, room item PH10.",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request": {
+      "mode": "snapshot",
+      "as_of": "2026-11-16",
+      "quantities": [
+        {
+          "quantity_id": "PH10-quantity",
+          "quote_id": "PH10",
+          "unit": "eligible_room_consultation",
+          "quantity": "1",
+          "valued_on": "2026-11-16",
+          "quantity_kind": "analyst_assumption",
+          "basis": "One explicitly eligible first consultation of a referred treatment cycle. The schedule marks the fee GST-free."
+        }
+      ]
+    }
+  },
+  "dental": {
+    "release": {
+      "release_id": "dva-treatment-dental-synthetic",
+      "currency": "AUD",
+      "as_known_on": "2026-12-03",
+      "jurisdiction": "AUS",
+      "employer": "Fictional DVA registered dentist",
+      "classification": "DVA dentist schedule A comprehensive examination",
+      "sources": {
+        "records": [
+          {
+            "source_id": "dva-treatment-dental-fees-20260701",
+            "title": "DVA Dentists and Dental Specialists Schedule of Fees",
+            "uri": "https://www.dva.gov.au/sites/default/files/2026-07/2026-Dentists-and-dental-specialists.pdf",
+            "edition": "Effective 1 July 2026, PDF page 7",
+            "jurisdiction": "AUS",
+            "kind": "provider fee schedule",
+            "holding": "held",
+            "authority": "primary",
+            "applicability": "verified",
+            "sha256": "715c3042341aa08b4f0c3d301878fa12a08b3f4cd52034a60535c27d2df97406",
+            "retrieved_at": "2026-12-03T07:09:57Z",
+            "reason": "Fictional accepted service scope for exact pricing of the published fee.",
+            "effective_from": "2026-07-01",
+            "employers": [
+              "Fictional DVA registered dentist"
+            ],
+            "classifications": [
+              "DVA dentist schedule A comprehensive examination"
+            ],
+            "verified_through": "2026-11-17"
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "quote_id": "D011",
+          "component": "DVA D011 comprehensive examination",
+          "unit": "eligible_dental_examination",
+          "amount": "65.05",
+          "starts_on": "2026-11-16",
+          "ends_on": "2026-11-17",
+          "known_from": "2026-12-03",
+          "source_id": "dva-treatment-dental-fees-20260701",
+          "source_sha256": "715c3042341aa08b4f0c3d301878fa12a08b3f4cd52034a60535c27d2df97406",
+          "citation": "DVA Dentists and Dental Specialists Schedule of Fees, 1 July 2026, PDF p. 7, D011.",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request": {
+      "mode": "snapshot",
+      "as_of": "2026-11-16",
+      "quantities": [
+        {
+          "quantity_id": "D011-quantity",
+          "quote_id": "D011",
+          "unit": "eligible_dental_examination",
+          "quantity": "1",
+          "valued_on": "2026-11-16",
+          "quantity_kind": "analyst_assumption",
+          "basis": "One eligible examination with the same-provider frequency restriction satisfied. Fee exclusive of GST."
+        }
+      ]
+    }
+  },
+  "medical": {
+    "release": {
+      "release_id": "dva-treatment-medical-synthetic",
+      "currency": "AUD",
+      "as_known_on": "2026-12-03",
+      "jurisdiction": "AUS",
+      "employer": "Fictional DVA eligible GP practice",
+      "classification": "General practitioner item 23 base fee",
+      "sources": {
+        "records": [
+          {
+            "source_id": "dva-treatment-medical-fees-20261101",
+            "title": "DVA Fee Schedules for Medical Services",
+            "uri": "https://www.dva.gov.au/sites/default/files/2026-11/Medical-services-fee-schedules-1-Nov-2026.pdf",
+            "edition": "1 November 2026 edition, GP, Pathology and Other MBS sections",
+            "jurisdiction": "AUS",
+            "kind": "provider fee schedule",
+            "holding": "held",
+            "authority": "primary",
+            "applicability": "verified",
+            "sha256": "9207566053ca6363bb36c77741f5f1698596fe46dd167400fc6028af8b1f9ba7",
+            "retrieved_at": "2026-12-03T07:09:57Z",
+            "reason": "Fictional accepted service scope for exact pricing of the published fee.",
+            "effective_from": "2026-11-01",
+            "employers": [
+              "Fictional DVA eligible GP practice"
+            ],
+            "classifications": [
+              "General practitioner item 23 base fee"
+            ],
+            "verified_through": "2026-11-17"
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "quote_id": "23-base",
+          "component": "DVA GP item 23 base component",
+          "unit": "eligible_gp_attendance",
+          "amount": "51.85",
+          "starts_on": "2026-11-16",
+          "ends_on": "2026-11-17",
+          "known_from": "2026-12-03",
+          "source_id": "dva-treatment-medical-fees-20261101",
+          "source_sha256": "9207566053ca6363bb36c77741f5f1698596fe46dd167400fc6028af8b1f9ba7",
+          "citation": "DVA Fee Schedules for Medical Services, 1 November 2026, PDF p. 7, GP Fee column, item 23.",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request": {
+      "mode": "snapshot",
+      "as_of": "2026-11-16",
+      "quantities": [
+        {
+          "quantity_id": "23-base-quantity",
+          "quote_id": "23-base",
+          "unit": "eligible_gp_attendance",
+          "quantity": "1",
+          "valued_on": "2026-11-16",
+          "quantity_kind": "analyst_assumption",
+          "basis": "One eligible item 23 attendance. The price covers the GP base component only. Any incentive or loading needs separate evidence."
+        }
+      ]
+    }
+  },
+  "pathology": {
+    "release": {
+      "release_id": "dva-treatment-pathology-synthetic",
+      "currency": "AUD",
+      "as_known_on": "2026-12-03",
+      "jurisdiction": "AUS",
+      "employer": "Fictional DVA qualified non-GP pathology provider",
+      "classification": "DVA pathology item 65060",
+      "sources": {
+        "records": [
+          {
+            "source_id": "dva-treatment-medical-fees-20261101",
+            "title": "DVA Fee Schedules for Medical Services",
+            "uri": "https://www.dva.gov.au/sites/default/files/2026-11/Medical-services-fee-schedules-1-Nov-2026.pdf",
+            "edition": "1 November 2026 edition, GP, Pathology and Other MBS sections",
+            "jurisdiction": "AUS",
+            "kind": "provider fee schedule",
+            "holding": "held",
+            "authority": "primary",
+            "applicability": "verified",
+            "sha256": "9207566053ca6363bb36c77741f5f1698596fe46dd167400fc6028af8b1f9ba7",
+            "retrieved_at": "2026-12-03T07:09:57Z",
+            "reason": "Fictional accepted service scope for exact pricing of the published fee.",
+            "effective_from": "2026-11-01",
+            "employers": [
+              "Fictional DVA qualified non-GP pathology provider"
+            ],
+            "classifications": [
+              "DVA pathology item 65060"
+            ],
+            "verified_through": "2026-11-17"
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "quote_id": "65060",
+          "component": "DVA pathology item 65060",
+          "unit": "eligible_pathology_service",
+          "amount": "8.25",
+          "starts_on": "2026-11-16",
+          "ends_on": "2026-11-17",
+          "known_from": "2026-12-03",
+          "source_id": "dva-treatment-medical-fees-20261101",
+          "source_sha256": "9207566053ca6363bb36c77741f5f1698596fe46dd167400fc6028af8b1f9ba7",
+          "citation": "DVA Fee Schedules for Medical Services, 1 November 2026, PDF p. 56, pathology item 65060.",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request": {
+      "mode": "snapshot",
+      "as_of": "2026-11-16",
+      "quantities": [
+        {
+          "quantity_id": "65060-quantity",
+          "quote_id": "65060",
+          "unit": "eligible_pathology_service",
+          "quantity": "1",
+          "valued_on": "2026-11-16",
+          "quantity_kind": "analyst_assumption",
+          "basis": "One eligible pathology service by an appropriately qualified non-GP billing provider."
+        }
+      ]
+    }
+  },
+  "pharmacy": {
+    "release": {
+      "release_id": "dva-treatment-pharmacy-synthetic",
+      "currency": "AUD",
+      "as_known_on": "2026-12-03",
+      "jurisdiction": "AUS",
+      "employer": "Fictional eligible RPBS pharmacy",
+      "classification": "DVA Dose Administration Aid provider",
+      "sources": {
+        "records": [
+          {
+            "source_id": "dva-treatment-dose-administration-aid",
+            "title": "DVA Dose Administration Aid service",
+            "uri": "https://www.dva.gov.au/providers/information-for-gps-other-primary-care-providers/medicines/help-clients-access-our-medicine-organiser-service",
+            "edition": "Provider page last updated 2 July 2024, payment table captured 3 December 2026",
+            "jurisdiction": "AUS",
+            "kind": "RPBS provider fee guidance",
+            "holding": "held",
+            "authority": "primary",
+            "applicability": "verified",
+            "sha256": "90001486e335dc4899578e5109d7a0d8b105d780943bcdab8019c3012195dfe9",
+            "retrieved_at": "2026-12-03T07:09:57Z",
+            "reason": "Fictional accepted service scope for exact pricing of the published fee.",
+            "effective_from": "2026-12-03",
+            "employers": [
+              "Fictional eligible RPBS pharmacy"
+            ],
+            "classifications": [
+              "DVA Dose Administration Aid provider"
+            ],
+            "verified_through": "2026-12-04"
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "quote_id": "99647N",
+          "component": "DVA weekly Dose Administration Aid",
+          "unit": "approved_weekly_pack",
+          "amount": "10.00",
+          "starts_on": "2026-12-03",
+          "ends_on": "2026-12-04",
+          "known_from": "2026-12-03",
+          "source_id": "dva-treatment-dose-administration-aid",
+          "source_sha256": "90001486e335dc4899578e5109d7a0d8b105d780943bcdab8019c3012195dfe9",
+          "citation": "DVA Dose Administration Aid, How providers are paid, item 99647N, captured 3 December 2026.",
+          "status": "accepted"
+        },
+        {
+          "quote_id": "99648P",
+          "component": "DVA six-monthly pharmacy review",
+          "unit": "approved_completed_review",
+          "amount": "100.00",
+          "starts_on": "2026-12-03",
+          "ends_on": "2026-12-04",
+          "known_from": "2026-12-03",
+          "source_id": "dva-treatment-dose-administration-aid",
+          "source_sha256": "90001486e335dc4899578e5109d7a0d8b105d780943bcdab8019c3012195dfe9",
+          "citation": "DVA Dose Administration Aid, How providers are paid, item 99648P, captured 3 December 2026.",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request": {
+      "mode": "snapshot",
+      "as_of": "2026-12-03",
+      "quantities": [
+        {
+          "quantity_id": "99647N-quantity",
+          "quote_id": "99647N",
+          "unit": "approved_weekly_pack",
+          "quantity": "1",
+          "valued_on": "2026-12-03",
+          "quantity_kind": "analyst_assumption",
+          "basis": "One fictional approved weekly supply priced at the captured fee. Quantity covers one supply."
+        },
+        {
+          "quantity_id": "99648P-quantity",
+          "quote_id": "99648P",
+          "unit": "approved_completed_review",
+          "quantity": "1",
+          "valued_on": "2026-12-03",
+          "quantity_kind": "analyst_assumption",
+          "basis": "One separately approved and completed review priced at the captured fee. The source does not date inception of the fee."
+        }
+      ]
+    }
+  }
+}

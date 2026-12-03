@@ -999,6 +999,27 @@ Its 104 runtime modules matched the previously qualified installed wheel byte
 for byte. That wheel reproduced both exact totals outside the checkout on
 Python 3.15.2 using the archive inputs.
 
+### DVA treatment and ambulance — 3 December 2026
+
+A single DVA source batch adds 56 conditional links, of which 55 are first
+references. Eleven held sources support it. The five synthetic cases use the
+same unit-quote entry point as the earlier nursing and NSW dental examples.
+The Aboriginal and Torres Strait Islander health item 10950 needs the payable
+DVA rate for the actual case. The eight named ambulance providers each need
+their own applicable fee terms.
+[Source and example details](../../../docs/unit_quote_cli.md#dva-treatment-fees)
+
+The handoff covers 544 of 576 broad targets with a conditional reference.
+The remaining 32 cells need a source or evidence-based disposition for
+technical and assistant, administrative and managerial, operational and
+support, or research and academic services. Every default cost is excluded.
+[Current coverage review](../../reviews/workforce-costing-scope-20261130.md#dva-treatment-and-ambulance--3-december-2026)
+
+Forty-four focused source tests passed on Python 3.15.2. All eleven registry
+hashes match the held sources. The source archive supplied the handoff and the
+five examples. A previously qualified wheel with the same 104 runtime modules
+priced all five exactly outside the checkout.
+
 ### Research appointment review — 2 December 2026
 
 Nine held university sources add 12 appointment scopes. Four existing public

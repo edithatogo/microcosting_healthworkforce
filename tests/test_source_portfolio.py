@@ -33,14 +33,14 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 315
-_SOURCE_RECORD_COUNT = 224
+_FINE_SCOPE_COUNT = 371
+_SOURCE_RECORD_COUNT = 235
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
-    544,
+    600,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    217,
+    228,
 )
 
 
@@ -550,13 +550,23 @@ def test_source_follow_up_preserves_scope_and_historical_identity(
         for item in contracted
         if item["scoped_reference"] is not None
     }
+    sourced_families = {
+        "aboriginal_torres_strait_islander_health",
+        "allied_health",
+        "ambulance_paramedic",
+        "dental",
+        "health_science_pathology",
+        "medical",
+        "nursing_midwifery",
+        "pharmacy",
+    }
     assert_that(
         contract_references
         == {
-            (jurisdiction, "nursing_midwifery")
+            (jurisdiction, family)
             for jurisdiction in ("ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA")
-        }
-        | {("NSW", "dental")},
+            for family in sourced_families
+        },
     )
     assert_that(
         all(
