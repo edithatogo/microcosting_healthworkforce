@@ -606,6 +606,16 @@ def assert_archived_counterparts_preserved(
         assert_that(result["holding_status"] == "referenced_only_not_held")
         assert_that(result["applicability_status"] == "unresolved")
 
+    related_ids = {"HIST-044", "HIST-045", "HIST-046", "HIST-047", "HIST-061"}
+    for candidate_id in related_ids:
+        result = next(row for row in historical if row["candidate_id"] == candidate_id)
+        assert_that(
+            result["related_archived_editions"]
+            == registered[candidate_id]["related_archived_editions"],
+        )
+        assert_that(result["holding_status"] == "referenced_only_not_held")
+        assert_that(result["applicability_status"] == "unresolved")
+
 
 def test_source_follow_up_preserves_scope_and_historical_identity(
     tmp_path: Path,

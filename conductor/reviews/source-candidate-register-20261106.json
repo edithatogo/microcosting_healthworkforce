@@ -873,6 +873,21 @@
       "verified_official_identifier_title": "Health Professionals and Support Services Award",
       "official_identifier_source": "https://awards.fairwork.gov.au/MA000027.html",
       "industrial_system_if_identifier_verified": "national",
+      "related_archived_editions": [
+        {
+          "source_identifier": "MA000027",
+          "archive_uri": "https://web.archive.org/web/20221021013853id_/https://awardviewer.fwo.gov.au/award/show/MA000027",
+          "captured_at": "2022-10-21T01:38:53Z",
+          "retrieved_at": "2026-12-03T19:46:21Z",
+          "sha256": "c1ce600be96a0469ed5ab5fc00fb9b86c9b36b88c5bc778cc62c53f81e4ebd3c",
+          "archive_payload_sha1_base32": "GJ24JG2JSID2AT2KVMIEKNQTFFDOQBBU",
+          "edition": "Health Professionals and Support Services Award 2020",
+          "amendments_through": "2022-07-15",
+          "last_amendment_reference": "PR743810",
+          "relation_to_historical_reference": "same_identifier_2020_consolidation_not_2010_mapped_file",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [],
       "historical_commit": "b486e6d"
@@ -888,6 +903,21 @@
       "verified_official_identifier_title": "Medical Practitioners Award 2020",
       "official_identifier_source": "https://awards.fairwork.gov.au/MA000031.html",
       "industrial_system_if_identifier_verified": "national",
+      "related_archived_editions": [
+        {
+          "source_identifier": "MA000031",
+          "archive_uri": "https://web.archive.org/web/20221021034427id_/https://awardviewer.fwo.gov.au/award/show/MA000031",
+          "captured_at": "2022-10-21T03:44:27Z",
+          "retrieved_at": "2026-12-03T19:46:23Z",
+          "sha256": "45bb81551f9ea79a17a699401e13ed1bc5975763d49999dc5bbd6463e0d026a7",
+          "archive_payload_sha1_base32": "IGIWYEZYRCIZQ47A5MBBU2U6S7MN5BMV",
+          "edition": "Medical Practitioners Award 2020",
+          "amendments_through": "2022-10-17",
+          "last_amendment_reference": "PR746868",
+          "relation_to_historical_reference": "same_identifier_but_historical_map_title_differs",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "Historical map labels this as Nurses; official identifier contradicts label"
@@ -905,6 +935,21 @@
       "verified_official_identifier_title": "Medical Practitioners Award 2020",
       "official_identifier_source": "https://awards.fairwork.gov.au/MA000031.html",
       "industrial_system_if_identifier_verified": "national",
+      "related_archived_editions": [
+        {
+          "source_identifier": "MA000031",
+          "archive_uri": "https://web.archive.org/web/20221021034427id_/https://awardviewer.fwo.gov.au/award/show/MA000031",
+          "captured_at": "2022-10-21T03:44:27Z",
+          "retrieved_at": "2026-12-03T19:46:23Z",
+          "sha256": "45bb81551f9ea79a17a699401e13ed1bc5975763d49999dc5bbd6463e0d026a7",
+          "archive_payload_sha1_base32": "IGIWYEZYRCIZQ47A5MBBU2U6S7MN5BMV",
+          "edition": "Medical Practitioners Award 2020",
+          "amendments_through": "2022-10-17",
+          "last_amendment_reference": "PR746868",
+          "relation_to_historical_reference": "same_identifier_but_historical_map_title_differs",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "Historical map labels this as Nurses; official identifier contradicts label"
@@ -922,6 +967,21 @@
       "verified_official_identifier_title": "Nurses Award 2020",
       "official_identifier_source": "https://awards.fairwork.gov.au/MA000034.html",
       "industrial_system_if_identifier_verified": "national",
+      "related_archived_editions": [
+        {
+          "source_identifier": "MA000034",
+          "archive_uri": "https://web.archive.org/web/20221007190242id_/https://awardviewer.fwo.gov.au/award/show/MA000034",
+          "captured_at": "2022-10-07T19:02:42Z",
+          "retrieved_at": "2026-12-03T19:47:05Z",
+          "sha256": "b849029b19e67b830cab15b703a8cfc84d69e75075381ffae9d6d2d1aba5a89c",
+          "archive_payload_sha1_base32": "N4VKRQWWJ7XPHPJAGO34LQHLR2C5L7TH",
+          "edition": "Nurses Award 2020",
+          "amendments_through": "2022-07-11",
+          "last_amendment_reference": "PR743421",
+          "relation_to_historical_reference": "same_identifier_but_historical_map_title_differs",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "Historical map labels this as Medical Practitioners; official identifier contradicts label"
@@ -1144,6 +1204,21 @@
       "verified_official_identifier_title": "Health Professionals and Support Services Award",
       "official_identifier_source": "https://awards.fairwork.gov.au/MA000027.html",
       "industrial_system_if_identifier_verified": "national",
+      "related_archived_editions": [
+        {
+          "source_identifier": "MA000027",
+          "archive_uri": "https://web.archive.org/web/20221021013853id_/https://awardviewer.fwo.gov.au/award/show/MA000027",
+          "captured_at": "2022-10-21T01:38:53Z",
+          "retrieved_at": "2026-12-03T19:46:21Z",
+          "sha256": "c1ce600be96a0469ed5ab5fc00fb9b86c9b36b88c5bc778cc62c53f81e4ebd3c",
+          "archive_payload_sha1_base32": "GJ24JG2JSID2AT2KVMIEKNQTFFDOQBBU",
+          "edition": "Health Professionals and Support Services Award 2020",
+          "amendments_through": "2022-07-15",
+          "last_amendment_reference": "PR743810",
+          "relation_to_historical_reference": "same_identifier_2020_consolidation_not_2010_mapped_file",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [],
       "historical_commit": "b486e6d"

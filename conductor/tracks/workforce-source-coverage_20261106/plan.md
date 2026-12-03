@@ -863,6 +863,35 @@ fields; only the register fingerprint and five counterpart records changed.
 The source archive contains the updated register and test, without the captured
 PDFs or a workbook.
 
+### National award archive references — 4 December 2026
+
+Three archived Fair Work award-viewer pages provide related 2022 references:
+the Health Professionals and Support Services Award 2020 includes amendments
+through 15 July 2022; the Medical Practitioners Award 2020 through 17 October
+2022; and the Nurses Award 2020 through 11 July 2022. Each captured HTML
+payload matches its archive catalogue SHA-1 digest; the register also records
+its SHA-256, capture date and retrieval time. The same Medical Practitioners
+reference is linked to the two differently formatted MA000031 filenames, and
+the same health-professionals reference to two source-map entries. The names
+and codes confirm the existing MA000031/MA000034 label reversals.
+
+The two historical health-professionals entries name a 2010 award; these 2020
+consolidations are related references, not recovered copies of those files.
+The original PDF/DOCX bytes, appointment and employer applicability, relevant
+pay-period boundary and reuse rights remain unresolved. A capture date does
+not prove the full instrument chain or current rates. The source register
+retains the original labels and unresolved dispositions.
+[MA000027 capture](https://web.archive.org/web/20221021013853id_/https://awardviewer.fwo.gov.au/award/show/MA000027)
+· [MA000031 capture](https://web.archive.org/web/20221021034427id_/https://awardviewer.fwo.gov.au/award/show/MA000031)
+· [MA000034 capture](https://web.archive.org/web/20221007190242id_/https://awardviewer.fwo.gov.au/award/show/MA000034)
+
+The focused follow-up regression, Ruff and strict typing passed on Python
+3.15.2. A previously qualified installed provider reproduced the updated
+follow-up from the extracted source archive byte for byte. The report retains
+all 576 broad default exclusions; apart from the register fingerprint, the
+only changes are the five related-reference records. The archive contains
+the source metadata and test, but no captured pages, PDFs or workbooks.
+
 - [~] Task: Recover the original instrument editions and supporting schedules.
   - [~] Resolve VIC HPA/MSEBA, grade/reference conflicts and employer-specific
     MCRI bioinformatics applicability; preserve historical/current editions.
@@ -890,8 +919,9 @@ PDFs or a workbook.
   - [x] Resolve the national award identifier reversals and national awards
     filed under state headings. The five historical references keep their
     original filenames, headings and labels. Fair Work identifies the three
-    national awards by code. The underlying archived copies still need
-    recovery. [HPSS MA000027](https://awards.fairwork.gov.au/MA000027.html)
+    national awards by code. The original mapped copies still need recovery;
+    the related 2022 captures above do not establish their identity.
+    [HPSS MA000027](https://awards.fairwork.gov.au/MA000027.html)
     · [Medical Practitioners MA000031](https://awards.fairwork.gov.au/MA000031.html)
     · [Nurses MA000034](https://awards.fairwork.gov.au/MA000034.html)
   - [ ] Record instrument-specific eligibility. Inherited GHA QLD allowance and
