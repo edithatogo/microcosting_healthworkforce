@@ -309,6 +309,13 @@ that require Commissioner Determination 1. Review the appointment, eligible
 quantity and payment basis before admitting a rate to an accepted quote release.
 [Allowance source qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#northern-territory-medical-allowance-schedules--3-december-2026)
 
+Select `--allowance-candidates conductor/reviews/workforce-nt-medical-determination-source-rates.json`
+to freeze the re-issued Determination 1 of 2026 as its own candidate. It
+retains an exact break rate and an exact hourly rate, the 9 April reissue and
+the cited predecessor basis for medical on-call. Use the existing unit-price
+and retrospective adjustment methods with reviewed quantities and credits.
+[Determination source qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-commissioner-determination-1-of-2026--3-december-2026)
+
 Select the cited Queensland HPDO award minimums with
 `--wage-candidates conductor/reviews/workforce-qld-hpdo-award-source-rates.json`.
 The amounts use the payable fortnightly unit and retain the certified reprint

@@ -2506,3 +2506,26 @@ leave quantities. Review clause 36 for the separate reimbursement of up to
 AUD 3,000 and up to five travel days for eligible remote appointments. Actual
 costing requires the applicable paid duty, appointment scope and pay calendar.
 [Schedule 1.2, PDF pp. 139–141](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=139)
+
+### NT Commissioner Determination 1 of 2026 — 3 December 2026
+
+The [determination candidate](../../reviews/workforce-nt-medical-determination-source-rates.json)
+binds the verified reissue to two published amounts. The Commissioner
+signed it on **9 April 2026**. Page 1 provides for the difference between
+reviewed entitlement and credits for eligible work from **1 January through
+8 April 2026**. It also preserves any authorised agency rate that applies to
+the payment.
+
+| Published row | Rate |
+| --- | ---: |
+| Overtime Meal Allowance under By-law 25 | AUD 27.00 per break |
+| Medical Officers on call under the 2022–2025 agreement, clause 48.8(b) | AUD 5.02 per hour |
+
+The successor medical agreement uses the Commissioner's meal rate for the
+eligibility in clauses 38 and 48.13. Its First Roster clause 51.9(b) refers to
+the annual determination through Schedule 1.2. The 2026 determination's
+medical hourly row retains its predecessor-clause citation and a scoped
+follow-up for current appointments. Future amounts require their dated
+determination. The public index returned HTTP 403 over the CLI and the
+retained issuer PDF matched its recorded fingerprint.
+[Re-issued Determination 1, PDF pp. 1–2](https://ocpe.nt.gov.au/__data/assets/pdf_file/0010/1605979/determination1-2026-re-issued-annual-review-allowances.PDF#page=1)

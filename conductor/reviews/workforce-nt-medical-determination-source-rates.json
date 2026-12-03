@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "source_id": "nt-allowances-determination-reissued-held",
+  "source_sha256": "7a57e3845c210e1977c2c4d3b25c6f2504d1206569bff4eb0ccc2b701d9ced08",
+  "schedules": [
+    {
+      "schedule_id": "reissued-determination-1-2026",
+      "columns": [
+        {
+          "trigger_on": "2026-04-09",
+          "date_basis": "calendar",
+          "comparison_only": false
+        }
+      ],
+      "rates": [
+        {
+          "allowance_id": "overtime-meal",
+          "label": "Overtime Meal Allowance",
+          "scope": "By-law 25 rate for a reviewed eligible meal break. The medical agreement has its own eligibility in clauses 38 and 48.13.",
+          "citation": "Re-issued Determination 1 of 2026, PDF p. 2, By-law 25",
+          "unit": "break",
+          "payment_basis": "per_unit",
+          "amounts_aud": [
+            "27.00"
+          ]
+        },
+        {
+          "allowance_id": "medical-first-roster-on-call",
+          "label": "Medical Officers On-call Allowance",
+          "scope": "The published row cites the Medical Officers NTPS 2022–2025 agreement, clause 48.8(b). Review applicable First Roster hours and any authorised agency rate.",
+          "citation": "Re-issued Determination 1 of 2026, PDF p. 2, Medical Officers NTPS 2022–2025 cl 48.8(b)",
+          "unit": "hour",
+          "payment_basis": "per_unit",
+          "amounts_aud": [
+            "5.02"
+          ]
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "condition_id": "first-roster-successor-applicability",
+      "component": "First Roster on-call under the 2026–2029 medical agreement",
+      "evidence": "Medical Officers NTPS 2026–2029 Schedule 1.2 and cl 51.9(b), and re-issued Determination 1 of 2026, PDF p. 2",
+      "reason": "The current Schedule 1.2 refers to the annual determination. The printed 2026 row cites the predecessor clause. Confirm the rate applicable to the current appointment and any agency rate.",
+      "workbook_origin": null
+    }
+  ]
+}
