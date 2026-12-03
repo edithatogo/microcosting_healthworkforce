@@ -26,6 +26,11 @@ from microcosting_healthworkforce.condition_history import (
     ReleaseEdition,
 )
 from microcosting_healthworkforce.conditions import cost_condition_snapshot
+from microcosting_healthworkforce.pay_period_effective import (
+    FirstFullPeriodRule,
+    PeriodCalendar,
+    first_full_period,
+)
 from microcosting_healthworkforce.period_contributions import ContributionPeriod
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.unit_quotes import (
@@ -373,7 +378,7 @@ def test_published_on_call_and_progression_keep_each_award_basis() -> None:
     by_award = {item.source_id[:8]: item for item in batch.progression}
     assert_that(
         {key: item.part_time_or_casual_hours for key, item in by_award.items()}
-        == {"ma000027": 1824, "ma000031": 1824, "ma000034": 1786, "ma000115": None},
+        == {"ma000027": None, "ma000031": 1824, "ma000034": 1786, "ma000115": None},
     )
     assert_that(
         by_award["ma000034"].next_amounts_aud == {"week": "1244.50", "hour": "32.75"},
@@ -390,6 +395,73 @@ def test_published_on_call_and_progression_keep_each_award_basis() -> None:
     malformed = raw.replace(b'"value": "4.38"', b'"value": 4.38')
     with pytest.raises(ValueError, match="valid string"):
         PublishedWageCandidates.model_validate_json(malformed)
+
+
+def test_health_professional_award_uses_october_classification() -> None:
+    """The new AQF rate waits for the first full October pay period."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    batch = PublishedWageCandidates.model_validate_json(
+        (root / "workforce-national-award-source-rates.json").read_bytes(),
+    )
+    wage = next(
+        row for row in batch.records if "physiotherapist-aqf7-year1" in row.candidate_id
+    )
+    assert_that(wage.candidate_id.endswith("20261001"))
+    assert_that(wage.trigger_on == date(2026, 10, 1))
+    assert_that("17.1(c)" in wage.citation)
+    progression = next(
+        item for item in batch.progression if item.source_id == wage.source_id
+    )
+    assert_that(progression.part_time_or_casual_hours is None)
+    assert_that("years of experience" in progression.scope)
+    assert_that("17.1(c)" in progression.next_wage_citation)
+
+    with pytest.raises(ValueError, match="published pay-period trigger"):
+        published_wage_quote(
+            wage,
+            "hour",
+            component="salary",
+            period=(date(2026, 9, 30), date(2026, 10, 1)),
+            known_from=date(2026, 10, 1),
+        )
+    zone = ZoneInfo("Australia/Brisbane")
+    calendar = PeriodCalendar(
+        calendar_id="fictional-fortnight",
+        boundaries=tuple(
+            datetime.fromisoformat(value).replace(tzinfo=zone)
+            for value in ("2026-09-28", "2026-10-12", "2026-10-26")
+        ),
+        complete=True,
+    )
+    rule = FirstFullPeriodRule(
+        rule_id="fictional-october-award-trigger",
+        jurisdiction="QLD",
+        employer="Synthetic employer",
+        classification="Synthetic grade",
+        timezone="Australia/Brisbane",
+        trigger_at=datetime(2026, 10, 1, tzinfo=zone),
+        source_id=wage.source_id,
+        source_sha256=wage.source_sha256,
+        citation="MA000027 clause 17.1, PR814029",
+        reviewed=True,
+    )
+    fictional_source = source(
+        source_id=wage.source_id,
+        sha256=wage.source_sha256,
+        effective_from=date(2026, 10, 1),
+        retrieved_at=datetime(2026, 11, 30, tzinfo=UTC),
+    )
+    fictional_sources = SourceRegistry(records=(fictional_source,))
+    period = first_full_period(rule, calendar, fictional_sources)
+    assert_that(period.effective_date == date(2026, 10, 12))
+    quote = published_wage_quote(
+        wage,
+        "hour",
+        component="salary",
+        period=(period.effective_date, date(2026, 10, 26)),
+        known_from=date(2026, 11, 30),
+    )
+    assert_that(quote.amount == Decimal("34.44") and quote.status == "candidate")
 
 
 def pending(identity: str, kind: str, value: str, unit: str) -> Condition:

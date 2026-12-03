@@ -997,12 +997,13 @@ interactions with recall and allowances already included in salary
 retain their case-specific review requirements.
 
 The [pay-point qualification](../../reviews/workforce-package-qualification-20261202.md#national-award-pay-point-progression)
-replays 1,786- and 1,824-hour thresholds using one reviewed fictional
-credit history and the existing resolver. Exact hourly quotes from four
-held awards price both sides of declared pay changes. The generalist
-health-worker case retains the continuous-employment and performance
-requirements. Verify actual eligibility and the operative pay change
-before selecting the next price.
+replays 1,786- and 1,824-hour thresholds using a fictional credit history.
+The previously included MA000027 physiotherapist hours threshold was incorrect:
+the October 2026 classification uses qualification and years of professional
+experience. Its candidate and citations are corrected, and the earlier replay
+is retained as arithmetic evidence only. The generalist health-worker case
+retains the continuous-employment and performance requirements. Verify actual
+eligibility and the operative pay change before selecting the next price.
 
 An installed successor candidate now carries all 11 reviewed on-call
 terms and four next pay points. It retains the existing wage, ordinary
