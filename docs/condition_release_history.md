@@ -176,6 +176,41 @@ rows. `data.published_wages` carries the selected file's exact SHA-256,
 candidate status and source-linked rows. Each row retains its published
 year, fortnight, week or hour amounts as independent decimal strings.
 
+### Import a private wage table
+
+The installed package can import a caller-prepared UTF-8 CSV from one held
+primary source. Required columns are `candidate_id`, `classification`,
+`citation`, `trigger_on` and `date_basis`; include at least one of `year`,
+`fortnight`, `week` or `hour`. `last_published_day` is optional. Dates are ISO
+dates, and amounts are decimal strings without currency symbols or thousands
+separators. Blank amount cells stay absent. Use separate rows when two amounts
+have the same unit but different bases, such as ordinary and casual hourly pay.
+
+```sh
+python -m microcosting_healthworkforce.wage_csv \
+  --input /private/wages.csv --sources /private/sources.json \
+  --source-id example-source --source-file /private/source.pdf \
+  --output /private/wage-candidates.json
+shasum -a 256 /private/wages.csv /private/sources.json \
+  /private/source.pdf /private/wage-candidates.json
+```
+
+The source registry must identify a held primary edition whose SHA-256 matches
+the supplied file. The command validates all rows and writes a new candidate
+file without replacing an existing file. It retains exact printed values; it
+does not validate the transcription, interpret an agreement, choose a payroll
+date or accept a rate. Retain the source, CSV, hashes and review evidence in
+their authorised location, and check redistribution rights before sharing
+either the source or derived data.
+
+The successor command reads selected candidate files within its supplied
+source root. For private material, use a private extracted source distribution
+containing the matching registry and candidate; retain it outside the public
+checkout. Supply the workbook and configuration inputs separately as described
+below.
+
+### Select a published column
+
 With `date_basis` set to `first_full_pay_period`, the declared trigger is
 the date on or after which the first full pay period must begin. Use
 `calendar` for a stated table or reprint date and cite its basis on the row.

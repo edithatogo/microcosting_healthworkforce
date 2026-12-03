@@ -407,6 +407,23 @@
       "effective_from": "2026-09-01"
     },
     {
+      "source_id": "qld-nurses-eb12-certified-2025",
+      "title": "Nurses and Midwives (Queensland Health and Department of Education) Certified Agreement (EB12) 2025",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2025-10/2025_cb126.pdf",
+      "edition": "Certified Schedule 1 before later CPI adjustments; PDF pages 63–66.",
+      "jurisdiction": "QLD",
+      "kind": "certified agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "703747b8569a1b60c8f06307c25a587663b9f3081d95bcb585d9c1660e06d52f",
+      "retrieved_at": "2026-12-03T09:54:01.636973+00:00",
+      "approved_on": "2025-10-29",
+      "effective_from": "2025-10-29",
+      "nominal_expiry": "2028-03-31",
+      "reason": "Private research copy. Verify current CPI adjustment, applicable award and appointment before accepting a rate; the Commission restricts redistribution."
+    },
+    {
       "source_id": "sa-public-salaried-agreement-2021",
       "title": "South Australian Public Sector Enterprise Agreement: Salaried 2021",
       "uri": "https://www.saet.sa.gov.au/app/uploads/2021/12/SA-Public-Sector-EA-Salaried-2021-ET-21-05787.pdf",
