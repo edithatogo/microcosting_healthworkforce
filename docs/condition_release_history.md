@@ -301,6 +301,14 @@ comparisons. The 38-hour full-time reference links to the current agreement's
 pay-period boundaries before pricing the annual salary.
 [NT medical source qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#northern-territory-medical-salary-spine--3-december-2026)
 
+Add `--allowance-candidates conductor/reviews/workforce-nt-medical-allowance-source-rates.json`
+to the same successor command to include Schedule 1.2. Its 33 rows retain
+three shared date grids, exact amounts and payment bases. The output
+`published_allowances` records the supplied input hash and the two rates
+that require Commissioner Determination 1. Review the appointment, eligible
+quantity and payment basis before admitting a rate to an accepted quote release.
+[Allowance source qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#northern-territory-medical-allowance-schedules--3-december-2026)
+
 Select the cited Queensland HPDO award minimums with
 `--wage-candidates conductor/reviews/workforce-qld-hpdo-award-source-rates.json`.
 The amounts use the payable fortnightly unit and retain the certified reprint

@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "source_id": "nt-medical-2026-schedule-1-2",
+  "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+  "schedules": [
+    {
+      "schedule_id": "salary-linked-rates",
+      "columns": [
+        {
+          "trigger_on": "2025-01-01",
+          "date_basis": "calendar",
+          "comparison_only": true
+        },
+        {
+          "trigger_on": "2026-03-12",
+          "date_basis": "calendar",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2027-01-01",
+          "date_basis": "first_full_pay_period",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2028-01-01",
+          "date_basis": "first_full_pay_period",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2029-01-01",
+          "date_basis": "first_full_pay_period",
+          "comparison_only": false
+        }
+      ],
+      "rates": [
+        {
+          "allowance_id": "pre-eminent",
+          "label": "Pre-eminent Status",
+          "scope": "Eligible specialist or rural medical classification with current CEO approval.",
+          "citation": "Schedule 1.2, PDF p. 139, cl 26",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "11127",
+            "11427",
+            "11736",
+            "12088",
+            "12451"
+          ]
+        },
+        {
+          "allowance_id": "managerial-level-1",
+          "label": "Managerial Level 1",
+          "scope": "Reviewed appointment and responsibilities at managerial Level 1.",
+          "citation": "Schedule 1.2, PDF p. 139, cl 27",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "7419",
+            "7619",
+            "7825",
+            "8060",
+            "8302"
+          ]
+        },
+        {
+          "allowance_id": "managerial-level-2",
+          "label": "Managerial Level 2",
+          "scope": "Reviewed appointment and responsibilities at managerial Level 2.",
+          "citation": "Schedule 1.2, PDF p. 139, cl 27",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "22251",
+            "22852",
+            "23469",
+            "24173",
+            "24898"
+          ]
+        },
+        {
+          "allowance_id": "managerial-level-3",
+          "label": "Managerial Level 3",
+          "scope": "Reviewed appointment and responsibilities at managerial Level 3.",
+          "citation": "Schedule 1.2, PDF p. 139, cl 27",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "29670",
+            "30471",
+            "31294",
+            "32233",
+            "33200"
+          ]
+        },
+        {
+          "allowance_id": "managerial-level-4",
+          "label": "Managerial Level 4",
+          "scope": "Reviewed appointment and responsibilities at managerial Level 4.",
+          "citation": "Schedule 1.2, PDF p. 139, cl 27",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "37087",
+            "38088",
+            "39116",
+            "40289",
+            "41498"
+          ]
+        },
+        {
+          "allowance_id": "registrar-rotation",
+          "label": "Registrar Rotation",
+          "scope": "Qualifying rural rotation in accredited registrar training.",
+          "citation": "Schedule 1.2, PDF p. 139, cl 30",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "14836",
+            "15237",
+            "15648",
+            "16117",
+            "16601"
+          ]
+        },
+        {
+          "allowance_id": "correctional-darwin",
+          "label": "Correctional Centres (Darwin)",
+          "scope": "Full duties of the established, relieving or rotating prison medical officer in Darwin.",
+          "citation": "Schedule 1.2, PDF p. 139, cl 31",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "65578",
+            "67349",
+            "69167",
+            "71242",
+            "73379"
+          ]
+        },
+        {
+          "allowance_id": "correctional-alice-springs",
+          "label": "Correctional Centres (Alice Springs)",
+          "scope": "Full duties of the established, relieving or rotating prison medical officer in Alice Springs.",
+          "citation": "Schedule 1.2, PDF p. 139, cl 31",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "79768",
+            "81922",
+            "84134",
+            "86658",
+            "89258"
+          ]
+        },
+        {
+          "allowance_id": "vocational-rural-generalist-trainee",
+          "label": "Vocational Rural Generalist Trainee",
+          "scope": "Delegate-approved trainee with the required credential and skills in use at an NT hospital.",
+          "citation": "Schedule 1.2, PDF p. 139, cl 35",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "30638",
+            "31465",
+            "32315",
+            "33284",
+            "34283"
+          ]
+        },
+        {
+          "allowance_id": "telephone-advice-night",
+          "label": "Clinical Advice by Telephone (Night)",
+          "scope": "Directed night restriction period including all calls during that period.",
+          "citation": "Schedule 1.2, PDF p. 139, cl 51.9(c)",
+          "unit": "night",
+          "payment_basis": "per_duty",
+          "amounts_aud": [
+            "190.00",
+            "195.00",
+            "200.00",
+            "206.00",
+            "212.00"
+          ]
+        },
+        {
+          "allowance_id": "telephone-advice-day-or-night",
+          "label": "Clinical Advice by Telephone (Day/Night)",
+          "scope": "Directed day/night restriction period including all calls during that period.",
+          "citation": "Schedule 1.2, PDF p. 139, cl 51.9(c)",
+          "unit": "day_or_night",
+          "payment_basis": "per_duty",
+          "amounts_aud": [
+            "229.00",
+            "235.00",
+            "241.00",
+            "248.00",
+            "255.00"
+          ]
+        },
+        {
+          "allowance_id": "second-roster",
+          "label": "Second Roster",
+          "scope": "Specialists on the second roster, including return-to-duty and specified incidental costs.",
+          "citation": "Schedule 1.2, PDF p. 139, cl 51.9(d)",
+          "unit": "year",
+          "payment_basis": "review_required",
+          "amounts_aud": [
+            "42677",
+            "43829",
+            "45012",
+            "46362",
+            "47753"
+          ]
+        },
+        {
+          "allowance_id": "rural-attraction-level-1",
+          "label": "Regional and Remote Attraction (Level 1)",
+          "scope": "Darwin residence and majority regional or remote duties. First twelve months of continuous service.",
+          "citation": "Schedule 1.2, PDF p. 140, cl 32.4",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "14836",
+            "15237",
+            "15648",
+            "16070",
+            "16552"
+          ]
+        },
+        {
+          "allowance_id": "rural-attraction-level-2",
+          "label": "Regional and Remote Attraction (Level 2)",
+          "scope": "Katherine, Alice Springs or Nhulunbuy residence and majority regional or remote duties. First twelve months of continuous service.",
+          "citation": "Schedule 1.2, PDF p. 140, cl 32.4",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "29670",
+            "30471",
+            "31294",
+            "32139",
+            "33103"
+          ]
+        },
+        {
+          "allowance_id": "rural-attraction-level-3",
+          "label": "Regional and Remote Attraction (Level 3)",
+          "scope": "Tennant Creek or remote NT community residence and majority regional or remote duties. First twelve months of continuous service.",
+          "citation": "Schedule 1.2, PDF p. 140, cl 32.4",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "44502",
+            "45704",
+            "46938",
+            "48205",
+            "49651"
+          ]
+        },
+        {
+          "allowance_id": "rural-retention-level-1",
+          "label": "Regional and Remote Retention (Level 1)",
+          "scope": "Darwin residence and majority regional or remote duties. Completion of the qualifying first twelve months, subject to transition rules.",
+          "citation": "Schedule 1.2, PDF p. 140, cl 32.5",
+          "unit": "year",
+          "payment_basis": "lump_sum",
+          "amounts_aud": [
+            "22251",
+            "22852",
+            "23469",
+            "24103",
+            "24826"
+          ]
+        },
+        {
+          "allowance_id": "rural-retention-level-2",
+          "label": "Regional and Remote Retention (Level 2)",
+          "scope": "Katherine, Alice Springs or Nhulunbuy residence and majority regional or remote duties. Completion of the qualifying first twelve months, subject to transition rules.",
+          "citation": "Schedule 1.2, PDF p. 140, cl 32.5",
+          "unit": "year",
+          "payment_basis": "lump_sum",
+          "amounts_aud": [
+            "37087",
+            "38088",
+            "39116",
+            "40172",
+            "41377"
+          ]
+        },
+        {
+          "allowance_id": "rural-retention-level-3",
+          "label": "Regional and Remote Retention (Level 3)",
+          "scope": "Tennant Creek or remote NT community residence and majority regional or remote duties. Completion of the qualifying first twelve months, subject to transition rules.",
+          "citation": "Schedule 1.2, PDF p. 140, cl 32.5",
+          "unit": "year",
+          "payment_basis": "lump_sum",
+          "amounts_aud": [
+            "44502",
+            "45704",
+            "46938",
+            "48205",
+            "49651"
+          ]
+        },
+        {
+          "allowance_id": "rural-combined-level-1",
+          "label": "Regional and Remote Attraction and Retention (Level 1)",
+          "scope": "Darwin residence and majority regional or remote duties. After completion of the qualifying first twelve months, subject to transition rules.",
+          "citation": "Schedule 1.2, PDF p. 140, cl 32.6",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "37087",
+            "38089",
+            "39117",
+            "40173",
+            "41378"
+          ]
+        },
+        {
+          "allowance_id": "rural-combined-level-2",
+          "label": "Regional and Remote Attraction and Retention (Level 2)",
+          "scope": "Katherine, Alice Springs or Nhulunbuy residence and majority regional or remote duties. After completion of the qualifying first twelve months, subject to transition rules.",
+          "citation": "Schedule 1.2, PDF p. 140, cl 32.6",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "66757",
+            "68559",
+            "70410",
+            "72311",
+            "74480"
+          ]
+        },
+        {
+          "allowance_id": "rural-combined-level-3",
+          "label": "Regional and Remote Attraction and Retention (Level 3)",
+          "scope": "Tennant Creek or remote NT community residence and majority regional or remote duties. After completion of the qualifying first twelve months, subject to transition rules.",
+          "citation": "Schedule 1.2, PDF p. 140, cl 32.6",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "89004",
+            "91408",
+            "93876",
+            "96410",
+            "99302"
+          ]
+        },
+        {
+          "allowance_id": "senior-rural",
+          "label": "Senior Rural",
+          "scope": "Eligible Senior Rural Medical Practitioners or Senior Staff Specialists with qualifying duties.",
+          "citation": "Schedule 1.2, PDF p. 140, cl 33",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "29670",
+            "30471",
+            "31294",
+            "32139",
+            "33103"
+          ]
+        }
+      ]
+    },
+    {
+      "schedule_id": "community-language-rates",
+      "columns": [
+        {
+          "trigger_on": "2025-11-17",
+          "date_basis": "calendar",
+          "comparison_only": true
+        },
+        {
+          "trigger_on": "2026-08-13",
+          "date_basis": "calendar",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2027-08-12",
+          "date_basis": "calendar",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2028-08-10",
+          "date_basis": "calendar",
+          "comparison_only": false
+        }
+      ],
+      "rates": [
+        {
+          "allowance_id": "community-language-base",
+          "label": "Community Language (Base)",
+          "scope": "Employer-directed bilingual duties and applicable base tier under clause 39 and NTPS Schedule 11 Part B.",
+          "citation": "Schedule 1.2, PDF p. 140, cl 39",
+          "unit": "year",
+          "payment_basis": "review_required",
+          "amounts_aud": [
+            "1545",
+            "1591",
+            "1647",
+            "1705"
+          ]
+        },
+        {
+          "allowance_id": "community-language-high",
+          "label": "Community Language (High)",
+          "scope": "Employer-directed bilingual duties and applicable high tier under clause 39 and NTPS Schedule 11 Part B.",
+          "citation": "Schedule 1.2, PDF p. 140, cl 39",
+          "unit": "year",
+          "payment_basis": "review_required",
+          "amounts_aud": [
+            "2472",
+            "2546",
+            "2635",
+            "2727"
+          ]
+        }
+      ]
+    },
+    {
+      "schedule_id": "development-rates",
+      "columns": [
+        {
+          "trigger_on": "2025-01-01",
+          "date_basis": "first_full_pay_period",
+          "comparison_only": true
+        },
+        {
+          "trigger_on": "2026-03-12",
+          "date_basis": "calendar",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2027-01-01",
+          "date_basis": "first_full_pay_period",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2028-01-01",
+          "date_basis": "first_full_pay_period",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2029-01-01",
+          "date_basis": "first_full_pay_period",
+          "comparison_only": false
+        }
+      ],
+      "rates": [
+        {
+          "allowance_id": "development-mo1-mo3",
+          "label": "Professional Development (MO1–MO3)",
+          "scope": "MO1–MO3 on qualifying contract. Published leave from 2026-01-01 is 5 days per annum. Review the separate capped reimbursement under clause 36.10.",
+          "citation": "Schedule 1.2, PDF p. 141, cl 36",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "3709",
+            "3809",
+            "3912",
+            "4029",
+            "4150"
+          ]
+        },
+        {
+          "allowance_id": "development-mo4-mo5-hmo1-hmo2",
+          "label": "Professional Development (MO4–MO5 / HMO1–HMO2)",
+          "scope": "MO4–MO5 / HMO1–HMO2 on qualifying contract. Published leave from 2026-01-01 is 5 days per annum. Review the separate capped reimbursement under clause 36.10.",
+          "citation": "Schedule 1.2, PDF p. 141, cl 36",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "7419",
+            "7619",
+            "7825",
+            "8060",
+            "8302"
+          ]
+        },
+        {
+          "allowance_id": "development-reg1-reg6-rgt1-rgt2",
+          "label": "Professional Development (REG1–REG6 / RGT1–RGT2)",
+          "scope": "REG1–REG6 / RGT1–RGT2 on qualifying contract. Published leave from 2026-01-01 is 5 exam days and 5 other days per annum. Review the separate capped reimbursement under clause 36.10.",
+          "citation": "Schedule 1.2, PDF p. 141, cl 36",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "11127",
+            "11427",
+            "11736",
+            "12088",
+            "12451"
+          ]
+        },
+        {
+          "allowance_id": "development-hmo3-hmo6",
+          "label": "Professional Development (HMO3–HMO6)",
+          "scope": "HMO3–HMO6 on qualifying contract. Published leave from 2026-01-01 is 5 days per annum. Review the separate capped reimbursement under clause 36.10.",
+          "citation": "Schedule 1.2, PDF p. 141, cl 36",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "11127",
+            "11427",
+            "11736",
+            "12088",
+            "12451"
+          ]
+        },
+        {
+          "allowance_id": "development-rgt3-rgt4-srgt1-srgt2-sreg1-sreg2",
+          "label": "Professional Development (RGT3–RGT4 / SRGT1–SRGT2 / SREG1–SREG2)",
+          "scope": "RGT3–RGT4 / SRGT1–SRGT2 / SREG1–SREG2 on qualifying contract. Published leave from 2026-01-01 is 5 exam days and 5 other days per annum.",
+          "citation": "Schedule 1.2, PDF p. 141, cl 36",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "14836",
+            "15237",
+            "15648",
+            "16117",
+            "16601"
+          ]
+        },
+        {
+          "allowance_id": "development-shmo1-shmo2-hmo7",
+          "label": "Professional Development (SHMO1–SHMO2 / HMO7)",
+          "scope": "SHMO1–SHMO2 / HMO7 on qualifying contract. Published leave from 2026-01-01 is 5 days per annum.",
+          "citation": "Schedule 1.2, PDF p. 141, cl 36",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "14836",
+            "15237",
+            "15648",
+            "16117",
+            "16601"
+          ]
+        },
+        {
+          "allowance_id": "development-fel1",
+          "label": "Professional Development (FEL1)",
+          "scope": "FEL1 on qualifying contract. Published leave from 2026-01-01 is 10 days per annum.",
+          "citation": "Schedule 1.2, PDF p. 141, cl 36",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "14836",
+            "15237",
+            "15648",
+            "16117",
+            "16601"
+          ]
+        },
+        {
+          "allowance_id": "development-smo1-rl3-rg1-srg1",
+          "label": "Professional Development (SMO1.1–SMO1.6 / RL3.3–RL4.3 / RG1–RG4 / SRG1–SRG2)",
+          "scope": "SMO1.1–SMO1.6 / RL3.3–RL4.3 / RG1–RG4 / SRG1–SRG2 on qualifying contract. Published leave from 2026-01-01 is 10 days per annum.",
+          "citation": "Schedule 1.2, PDF p. 141, cl 36",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "22251",
+            "22852",
+            "23469",
+            "24173",
+            "24898"
+          ]
+        },
+        {
+          "allowance_id": "development-smo2-rl4-srg3",
+          "label": "Professional Development (SMO2.1–SMO2.3 / RL4.4–RL4.6 / SRG3)",
+          "scope": "SMO2.1–SMO2.3 / RL4.4–RL4.6 / SRG3 on qualifying contract. Published leave from 2026-01-01 is 10 days per annum.",
+          "citation": "Schedule 1.2, PDF p. 141, cl 36",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "29670",
+            "30471",
+            "31294",
+            "32233",
+            "33200"
+          ]
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "condition_id": "meal-allowance",
+      "component": "Per-occasion meal allowance",
+      "evidence": "Schedule 1.2, PDF p. 139, cl 38 and 48.13, Commissioner Determination 1",
+      "reason": "Acquire the applicable determination edition and exact rate for the payment date.",
+      "workbook_origin": null
+    },
+    {
+      "condition_id": "first-roster-on-call",
+      "component": "Hourly First Roster on-call allowance",
+      "evidence": "Schedule 1.2, PDF p. 139, cl 51.9(b), Commissioner Determination 1",
+      "reason": "Acquire the applicable determination edition and exact rate for the payment date.",
+      "workbook_origin": null
+    }
+  ]
+}

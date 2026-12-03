@@ -10,6 +10,7 @@ import pytest
 from pydantic import JsonValue, TypeAdapter
 
 from microcosting_healthworkforce.condition_candidates import (
+    PublishedAllowanceCandidates,
     PublishedWageCandidate,
     PublishedWageCandidates,
 )
@@ -77,7 +78,7 @@ def test_successor_bundle_binds_reviewed_data_and_preserves_existing_file(
     assert_that(set(tmp_path.iterdir()) == {output})
 
 
-def test_successor_bundle_binds_selected_calendar_and_pay_period_wages(
+def test_successor_bundle_binds_selected_published_rates(
     tmp_path: Path,
 ) -> None:
     """A reviewed mixed input retains its units, date bases and exact bytes."""
@@ -85,9 +86,13 @@ def test_successor_bundle_binds_selected_calendar_and_pay_period_wages(
     extracted = tmp_path / "archive"
     handoff = load_coverage_handoff(root)
     default_path = "conductor/reviews/workforce-national-award-source-rates.json"
+    allowance_path = (
+        "conductor/reviews/workforce-nt-medical-allowance-source-rates.json"
+    )
     for name in (
         *handoff.input_sha256,
         default_path,
+        allowance_path,
         "data/formulas.json",
         "data/dsa_scenarios.json",
         "data/psa_scenarios.json",
@@ -129,6 +134,8 @@ def test_successor_bundle_binds_selected_calendar_and_pay_period_wages(
             str(root / "data" / "Labour Model - v3, 20240328.xlsx"),
             "--wage-candidates",
             selected,
+            "--allowance-candidates",
+            allowance_path,
             "--output",
             str(output),
         ],
@@ -141,7 +148,23 @@ def test_successor_bundle_binds_selected_calendar_and_pay_period_wages(
         published
         == {**mixed.model_dump(mode="json"), "input_sha256": sha256(raw).hexdigest()},
     )
-    assert_that(bundle["status"] == published["status"] == "candidate")
+    raw_allowances = (extracted / allowance_path).read_bytes()
+    published_allowances = _OBJECT.validate_python(
+        _OBJECT.validate_python(bundle["data"])["published_allowances"],
+    )
+    assert_that(
+        published_allowances
+        == {
+            **_OBJECT.validate_json(raw_allowances),
+            "input_sha256": sha256(raw_allowances).hexdigest(),
+        },
+    )
+    assert_that(
+        bundle["status"]
+        == published["status"]
+        == published_allowances["status"]
+        == "candidate",
+    )
     changes = TypeAdapter(list[str]).validate_python(bundle["change_log"])
     assert_that(
         changes[1:3]
@@ -152,8 +175,27 @@ def test_successor_bundle_binds_selected_calendar_and_pay_period_wages(
     )
 
 
-def test_successor_bundle_rejects_unavailable_explicit_input(tmp_path: Path) -> None:
-    """An invalid explicit wage file cannot silently select the default."""
+def test_allowance_candidates_reject_unbound_amounts() -> None:
+    """A grid cannot lose a column or refer to a different held edition."""
+    root = Path(__file__).resolve().parents[1]
+    path = root / "conductor/reviews/workforce-nt-medical-allowance-source-rates.json"
+    allowances = PublishedAllowanceCandidates.model_validate_json(path.read_bytes())
+    table = allowances.schedules[0]
+    invalid_table = table.model_copy(update={"columns": table.columns[:-1]})
+    invalid = allowances.model_copy(update={"schedules": (invalid_table,)})
+    with pytest.raises(ValueError, match="must match the date columns"):
+        PublishedAllowanceCandidates.model_validate_json(invalid.model_dump_json())
+    mismatched = allowances.model_copy(update={"source_sha256": "0" * 64})
+    with pytest.raises(ValueError, match="requires its held primary source"):
+        mismatched.check_sources(load_coverage_handoff(root).portfolio.sources)
+
+
+@pytest.mark.parametrize("option", ["--wage-candidates", "--allowance-candidates"])
+def test_successor_bundle_rejects_unavailable_explicit_input(
+    tmp_path: Path,
+    option: str,
+) -> None:
+    """An invalid explicit input cannot be silently ignored."""
     root = tmp_path / "root"
     root.mkdir()
     path = tmp_path / "outside.json"
@@ -166,7 +208,7 @@ def test_successor_bundle_rejects_unavailable_explicit_input(tmp_path: Path) -> 
         str(tmp_path / "unused-workbook.xlsx"),
         "--output",
         str(output),
-        "--wage-candidates",
+        option,
     ]
     with pytest.raises(ValueError, match="within the source root"):
         main([*args, str(path)])
