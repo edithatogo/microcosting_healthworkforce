@@ -8,6 +8,7 @@ from fractions import Fraction
 lazy from pathlib import Path
 
 import pytest
+from pydantic import TypeAdapter
 
 from microcosting_healthworkforce.capacity_costing import CapacityScenarioResult
 from microcosting_healthworkforce.condition_history import release_sha256
@@ -19,6 +20,7 @@ from microcosting_healthworkforce.conditions import (
 )
 from microcosting_healthworkforce.conditions_cli import RosterRequest, main
 from microcosting_healthworkforce.costing import Activity
+from microcosting_healthworkforce.periodic_allowance import PeriodicAllowanceCost
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from tests.checks import assert_that
 from tests.test_conditions import condition
@@ -130,6 +132,32 @@ def test_snapshot_cli_preserves_exact_total_and_rejects_invalid_mode(
         main([*args, "--timezone", "UTC"])
     with pytest.raises(SystemExit):
         main([*args, "--activity", "unused.json"])
+
+
+def test_periodic_allowance_cli_keeps_accrual_and_payment_separate(
+    tmp_path: Path,
+) -> None:
+    """Run the sourced worked example through the public JSON mode."""
+    examples = Path(__file__).resolve().parents[1] / "examples" / "periodic_allowance"
+    release_path = examples / "qld-c42-release.json"
+    request_path = examples / "qld-c42-half-pay.json"
+    output = tmp_path / "allowance.json"
+    args = [
+        "--release",
+        str(release_path),
+        "--periodic-allowance",
+        str(request_path),
+        "--output",
+        str(output),
+    ]
+    assert_that(main(args) == 0)
+    result = TypeAdapter(PeriodicAllowanceCost).validate_json(output.read_bytes())
+    reviewed = ConditionRelease.model_validate_json(release_path.read_bytes())
+    assert_that(result.release_sha256 == release_sha256(reviewed))
+    assert_that(result.condition.source_sha256 == reviewed.sources.records[0].sha256)
+    assert_that(result.accrued == Fraction(395, 13))
+    assert_that(result.payable == Fraction(395, 26))
+    assert_that(result.portions[0].portion.label == "half-pay leave")
 
 
 def test_fractional_snapshot_matches_exact_dated_activity(tmp_path: Path) -> None:

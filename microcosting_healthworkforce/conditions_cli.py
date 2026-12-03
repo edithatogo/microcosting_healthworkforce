@@ -57,6 +57,11 @@ from microcosting_healthworkforce.minimum_engagement import (
     MinimumEngagementRule,
     cost_minimum_engagement,
 )
+from microcosting_healthworkforce.periodic_allowance import (
+    AllowancePeriod,
+    PeriodicAllowanceCost,
+    cost_periodic_allowance,
+)
 from microcosting_healthworkforce.roster_costing import (
     OvertimeRule,
     PayPeriod,
@@ -96,6 +101,13 @@ class RosterRequest(QuoteModel):
     )
     activities: tuple[Activity, ...]
     timezone: str
+
+
+class PeriodicAllowanceRequest(QuoteModel):
+    """An allowance component and the reviewed portions of a payroll period."""
+
+    component: str
+    period: AllowancePeriod
 
 
 class MinimumEngagementRequest(QuoteModel):
@@ -327,6 +339,7 @@ def _parser() -> argparse.ArgumentParser:
     inputs.add_argument("--activity", type=Path)
     inputs.add_argument("--activity-receipt", type=Path)
     inputs.add_argument("--roster", type=Path)
+    inputs.add_argument("--periodic-allowance", type=Path)
     inputs.add_argument("--minimum-engagement", type=Path)
     inputs.add_argument("--minimum-tiered", type=Path)
     inputs.add_argument("--snapshot", type=Path)
@@ -517,6 +530,16 @@ def _single_release_output(
                 roster.activities,
                 roster.timezone,
             ).model_dump_json()
+    elif args.periodic_allowance is not None:
+        allowance = PeriodicAllowanceRequest.model_validate_json(
+            args.periodic_allowance.read_bytes(),
+        )
+        allowance_cost = cost_periodic_allowance(
+            release,
+            allowance.component,
+            allowance.period,
+        )
+        encoded = TypeAdapter(PeriodicAllowanceCost).dump_json(allowance_cost).decode()
     elif args.capacity is not None or args.capacity_receipt is not None:
         path = args.capacity if args.capacity is not None else args.capacity_receipt
         request_bytes = path.read_bytes()

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "release_id": "qld-c42-2023-category-c-example-v1",
+  "jurisdiction": "QLD",
+  "employer": "Queensland Health",
+  "classification": "C42 category C health practitioner (fictional case)",
+  "sources": {
+    "records": [
+      {
+        "source_id": "qirc-hpdo4-2023-cb43",
+        "title": "Health Practitioners and Dental Officers (Queensland Health) Certified Agreement No. 4 of 2022",
+        "uri": "https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb43.pdf",
+        "edition": "Certified on 26 May 2023",
+        "jurisdiction": "QLD",
+        "kind": "certified_agreement",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "33cbcde611bdced6eae000cb21417a11960964259eb76bd3e19c9f0265f06b3a",
+        "retrieved_at": "2026-12-03T08:29:53+00:00",
+        "approved_on": "2023-05-26",
+        "effective_from": "2023-05-26",
+        "verified_through": "2023-10-31",
+        "employers": [
+          "Queensland Health"
+        ],
+        "classifications": [
+          "C42 category C health practitioner (fictional case)"
+        ],
+        "reason": "The source covers this declared fictional scope. The 2024 C42 example confirms the annual basis for the 17 October 2023 amount."
+      }
+    ]
+  },
+  "conditions": [
+    {
+      "condition_id": "qld-c42-category-c-2023-example",
+      "kind": "fixed_annual",
+      "component": "professional-development",
+      "value": "1975",
+      "unit": "AUD/year",
+      "effective_from": "2023-10-17",
+      "effective_to": "2023-10-31",
+      "source_id": "qirc-hpdo4-2023-cb43",
+      "source_sha256": "33cbcde611bdced6eae000cb21417a11960964259eb76bd3e19c9f0265f06b3a",
+      "citation": "HPDO4 clause 6.2.1, PDF p. 31, 17 October 2023 all-other-employees amount. HR Policy C42 sections 1.1 and 1.4.",
+      "status": "accepted"
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 include uv.lock
 recursive-include tests *.py
 recursive-include examples/dapane *.json *.sha256
+recursive-include examples/periodic_allowance *.json
 include examples/unit_quotes/release.json examples/unit_quotes/snapshot.json examples/unit_quotes/events.json
 include conductor/reviews/workforce-*-fine-scope*.json
 include conductor/reviews/workforce-*-source*.json

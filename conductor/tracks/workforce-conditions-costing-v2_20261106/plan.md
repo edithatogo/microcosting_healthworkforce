@@ -1626,6 +1626,26 @@ dispositions to the built wheel. The legacy DSA and exploratory PSA use
 their earlier exact replay evidence. Source-specific methods and the final
 release and handoff have their own open checks.
 
+### Queensland development allowance CLI — 3 December 2026
+
+The `--periodic-allowance` mode calls the existing exact periodic allowance
+calculator for a single reviewed release or a selected history edition.
+It retains the source-linked condition, exact release fingerprint, submitted
+period and separate accrued and payable amounts.
+
+The [C42 worked case](../../../docs/periodic_allowance.md#price-a-reviewed-period-from-json)
+uses the 17 October 2023 category C annual amount, the published 30.4/76 hour
+proportion and 26 assumed pay periods. The supplied fictional half-pay leave
+gives exact AUD `395/13` accrued and `395/26` payable. The three official
+source downloads match the hashes in the [source review](../../reviews/qld-hpdo-development-interaction-20261106.md).
+Appointment, facility category and actual pay-period eligibility remain review
+inputs.
+
+The 23 focused CLI and allowance cases passed on Python 3.15.2. The clean
+installed wheel read both examples from the inspected source archive. Direct
+release selection, knowledge-date selection and saved-pin replay gave the
+same exact allowance result. The two history outputs were byte-identical.
+
 ## Phase 7: Installed qualification, source-only integration and handoff
 
 - [x] Task: Run coherent final verification without weakening existing gates.
