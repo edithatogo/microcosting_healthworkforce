@@ -1860,6 +1860,38 @@ third-party material; the terms applicable to bulk redistribution of this
 particular consolidated award require separate review. No source document or
 bulk table is included in this repository update.
 
+## National pharmacy, ambulance and Aboriginal health grids — 3 December 2026
+
+The held [pharmacy](https://awards.fairwork.gov.au/MA000012.html),
+[ambulance](https://awards.fairwork.gov.au/MA000098.html) and
+[Aboriginal health](https://awards.fairwork.gov.au/MA000115.html) award
+editions support 14, 53 and 60 ordinary-rate candidate rows respectively.
+The pharmacy and Aboriginal health tables specify adult rates; the ambulance
+tables include student, trainee, operational and administrative categories.
+Ambulance Years 1–3 are years of service within each classification, not
+three successive calendar years. The Aboriginal health dental classifications
+also require review of the relevant Schedule H translation.
+
+The source clauses identify a first full pay period on or after 1 July 2026.
+Beautiful Soup and libxml2 independently agreed on the selected table cells,
+including the classification headings and 254 printed weekly/hourly amounts.
+The existing private CSV importer bound each batch to its held source hash;
+the three already recorded scoped examples matched the corresponding rows.
+An installed Python 3.15.2 package reproduced every amount as an unaccepted
+candidate quote for a fictional period beginning 6 July, using evidence known
+on 30 November. Actual classification, award coverage and payroll boundaries
+remain separate inputs.
+
+That installed package also bound the 127 new candidates, the earlier 45-row
+MA000027 batch and the 12-row national file to the same retained workbook as
+five distinct inputs. Its successor data fingerprint is
+`198f0d647706ac840a70be7226bb612dae31a0c5a46c1dbd34e9b415b994dad2`.
+The 184 entries include overlapping examples and are not 184 independent
+pay points. All remained candidates. The package's 106 Python modules matched
+the current source byte for byte. The bulk tables and held award bytes remain
+private pending review of their redistribution terms; no actual worker or
+current payroll is implied.
+
 ## Source-backed quote coverage — 30 November 2026
 
 - [x] Export all 608 quotes from the frozen GHA five-state salary snapshot
