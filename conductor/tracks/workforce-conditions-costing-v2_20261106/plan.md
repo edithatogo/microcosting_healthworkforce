@@ -896,6 +896,27 @@ the focused candidate and unit-quote tests (42 cases); an independently installe
 wheel also priced a reviewed synthetic quote exactly and preserved the later-source
 retrospective case.
 
+### Historical national-award wage candidates — 4 December 2026
+
+A private source-linked batch uses the existing wage importer for 128
+ordinary minimum wage rows from 25 matched 2022 determination tables:
+32 health-professionals/support, 42 medical and 54 nursing rows. It retains
+the classification hierarchy, source and row citations, the stated
+first-full-pay-period trigger, and independently printed annual, weekly and
+hourly columns where present. The two nursing entry-qualification rows retain
+their source footnote. Rates are not converted between units or accepted
+as an actual worker's entitlement.
+[Determinations and source limits](../workforce-source-coverage_20261106/plan.md#2022-national-award-wage-determinations--4-december-2026)
+
+An installed Python 3.15.2 provider imported the batch and built a private
+successor candidate using the retained workbook. All rows and source hashes
+matched their extraction traces; the previously qualified workbook lineage
+and all 576 broad default-costing exclusions were unchanged. Three earlier
+fictional two-hour examples match the corresponding rows. The actual employer,
+classification, pay-period boundary, later variations and reuse rights remain
+separate review requirements. This does not complete the source or scientific
+uncertainty phases.
+
 ### NSW TESL funding candidate — 4 December 2026
 
 The successor command accepts separately selected funding candidates. Each
