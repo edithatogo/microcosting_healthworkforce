@@ -33,6 +33,7 @@ from microcosting_healthworkforce.leave_pricing import (
 from microcosting_healthworkforce.reimbursement import (
     ReimbursementClaim,
     ReimbursementPeriod,
+    ReimbursementSubcap,
 )
 from tests.checks import assert_that
 from tests.test_assignment_costing import CHANGE, activity, timeline
@@ -299,6 +300,71 @@ def test_assignment_and_reviewed_expenses_keep_separate_ledgers(
     assert_that(main([*args, "--reimbursements", str(claims_path)]) == 0)
     ledger = json.loads(output.read_bytes())
     assert_that(Fraction(ledger["total"]) == Fraction(110) + expected_expenses)
+
+
+def test_assignment_cli_uses_the_shared_reimbursement_subcap(tmp_path: Path) -> None:
+    """Interleaved approved claims retain the same cap balances in API and CLI."""
+    path = timeline()
+    day = date(2026, 6, 2)
+    claims = tuple(
+        ReimbursementClaim(
+            claim_id=identity,
+            charged_on=day,
+            eligible_amount=Decimal(amount),
+            approval_evidence="Fictional approved expense",
+        )
+        for identity, amount in (
+            ("course-before", "400"),
+            ("device", "500"),
+            ("course-after", "400"),
+        )
+    )
+    period = ReimbursementPeriod(
+        currency="AUD",
+        starts_on=date(2026, 6, 1),
+        ends_on=date(2026, 7, 1),
+        cap=Decimal(1000),
+        prior_use=Decimal(100),
+        applicability_evidence="Fictional reviewed program",
+        claims=claims,
+        subcaps=(
+            ReimbursementSubcap(
+                subcap_id="device",
+                cap=Decimal(300),
+                prior_use=Decimal(50),
+                claim_ids=("device",),
+                applicability_evidence="Fictional reviewed subcap",
+            ),
+        ),
+    )
+    request = AssignmentActivitiesRequest(mode="activities", activities=(activity(),))
+    direct = cost_assignment_with_reimbursements(
+        path,
+        request,
+        period,
+        reviewed_subject_id=path.subject_id,
+    )
+    args, output = files(tmp_path, "activities")
+    claims_path = tmp_path / "claims.json"
+    claims_path.write_text(
+        json.dumps(
+            {
+                "reviewed_subject_id": path.subject_id,
+                "period": period.model_dump(mode="json"),
+            },
+        ),
+    )
+    assert_that(main([*args, "--reimbursements", str(claims_path)]) == 0)
+    actual = json.loads(output.read_bytes())
+    assert_that(
+        [Fraction(row["cost"]) for row in actual["reimbursements"]["rows"]]
+        == [400, 250, 250],
+    )
+    assert_that(actual["reimbursements"]["subcaps_remaining"][0]["remaining"] == "0")
+    assert_that(Fraction(actual["total"]) == direct.total)
+    assert_that(
+        Fraction(actual["reimbursements"]["total"]) == direct.reimbursements.total,
+    )
 
 
 @pytest.mark.parametrize("study_rule", ["nsw-online", "vic-hama-historical"])
