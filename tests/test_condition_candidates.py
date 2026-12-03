@@ -16,8 +16,10 @@ from microcosting_healthworkforce.condition_candidates import (
     CandidateGap,
     CandidateReview,
     ConditionCandidateSet,
+    PublishedWageCandidate,
     PublishedWageCandidates,
     build_condition_subset,
+    published_wage_quote,
 )
 from microcosting_healthworkforce.condition_history import (
     ConditionHistory,
@@ -26,6 +28,11 @@ from microcosting_healthworkforce.condition_history import (
 from microcosting_healthworkforce.conditions import cost_condition_snapshot
 from microcosting_healthworkforce.period_contributions import ContributionPeriod
 from microcosting_healthworkforce.source_registry import SourceRegistry
+from microcosting_healthworkforce.unit_quotes import (
+    QuoteQuantity,
+    UnitQuoteRelease,
+    price_units,
+)
 from tests.checks import assert_that
 from tests.test_conditions import condition
 from tests.test_source_registry import source
@@ -52,6 +59,110 @@ def test_published_wage_candidates_enforce_exact_values_and_held_source() -> Non
     assert_that(malformed != raw)
     with pytest.raises(ValueError, match="valid string"):
         PublishedWageCandidates.model_validate_json(malformed)
+
+
+def test_published_wage_column_is_an_unaccepted_exact_quote() -> None:
+    """Copy one source column and citation; require review before pricing."""
+    wage = PublishedWageCandidate(
+        candidate_id="synthetic-wage",
+        classification="Synthetic grade",
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        citation="Synthetic wage table, row 1",
+        trigger_on=date(2026, 1, 15),
+        date_basis="first_full_pay_period",
+        amounts_aud={"fortnight": "100.01", "year": "2700"},
+    )
+    selected = published_wage_quote(
+        wage,
+        "fortnight",
+        component="salary",
+        period=(date(2026, 1, 15), date(2026, 2, 1)),
+        known_from=date(2026, 2, 1),
+    )
+    assert_that(selected.status == "candidate")
+    assert_that(selected.amount == Decimal("100.01") and selected.unit == "fortnight")
+    assert_that(selected.citation == wage.citation)
+    assert_that(selected.source_id == wage.source_id)
+    assert_that(selected.source_sha256 == wage.source_sha256)
+    assert_that(
+        selected.quote_id == f"{wage.source_id}:{wage.candidate_id}:salary:fortnight",
+    )
+    annual = published_wage_quote(
+        wage,
+        "year",
+        component="salary",
+        period=(date(2026, 1, 15), date(2026, 2, 1)),
+        known_from=date(2026, 2, 1),
+    )
+    assert_that(annual.amount == Decimal(2700) and annual.unit == "year")
+    assert_that(annual.quote_id != selected.quote_id)
+    floor = published_wage_quote(
+        wage,
+        "fortnight",
+        component="award-floor",
+        period=(date(2026, 1, 15), date(2026, 2, 1)),
+        known_from=date(2026, 2, 1),
+    )
+    assert_that(floor.quote_id != selected.quote_id)
+    embedded_delimiter = published_wage_quote(
+        wage.model_copy(update={"candidate_id": "wage:floor"}),
+        "fortnight",
+        component="salary",
+        period=(date(2026, 1, 15), date(2026, 2, 1)),
+        known_from=date(2026, 2, 1),
+    )
+    delimiter_in_component = published_wage_quote(
+        wage.model_copy(update={"candidate_id": "wage"}),
+        "fortnight",
+        component="floor:salary",
+        period=(date(2026, 1, 15), date(2026, 2, 1)),
+        known_from=date(2026, 2, 1),
+    )
+    assert_that(embedded_delimiter.quote_id != delimiter_in_component.quote_id)
+    release_data = {
+        "release_id": "reviewed-wage",
+        "currency": "AUD",
+        "as_known_on": date(2026, 2, 1),
+        "jurisdiction": "QLD",
+        "employer": "Synthetic employer",
+        "classification": "Synthetic grade",
+        "sources": SourceRegistry(records=(source(),)),
+        "quotes": (selected,),
+    }
+    with pytest.raises(ValueError, match="accepted"):
+        UnitQuoteRelease.model_validate(release_data)
+    accepted = selected.model_copy(update={"status": "accepted"})
+    accepted_floor = floor.model_copy(update={"status": "accepted"})
+    release = UnitQuoteRelease.model_validate(
+        release_data | {"quotes": (accepted, accepted_floor)},
+    )
+    quantity = QuoteQuantity(
+        quantity_id="synthetic-period",
+        quote_id=selected.quote_id,
+        unit="fortnight",
+        quantity=Decimal(1),
+        valued_on=date(2026, 1, 15),
+        quantity_kind="analyst_assumption",
+        basis="A reviewed synthetic payroll period",
+    )
+    assert_that(price_units(release, (quantity,)).total == Fraction(10001, 100))
+    with pytest.raises(ValueError, match="published"):
+        published_wage_quote(
+            wage,
+            "hour",
+            component="salary",
+            period=(date(2026, 1, 15), date(2026, 2, 1)),
+            known_from=date(2026, 2, 1),
+        )
+    with pytest.raises(ValueError, match="trigger"):
+        published_wage_quote(
+            wage,
+            "fortnight",
+            component="salary",
+            period=(date(2026, 1, 14), date(2026, 2, 1)),
+            known_from=date(2026, 2, 1),
+        )
 
 
 def test_published_ordinary_hours_stay_with_their_source_and_wage_rows() -> None:

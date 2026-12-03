@@ -182,6 +182,31 @@ the date on or after which the first full pay period must begin. Use
 A last published day records the stated end of the cited table. Actual
 coverage and worker pay periods need their own evidence.
 
+For a selected `PublishedWageCandidate` in `selected_wage`, the library can
+copy one published column and its source citation into a candidate quote:
+
+```python
+from microcosting_healthworkforce.condition_candidates import published_wage_quote
+
+quote = published_wage_quote(
+    selected_wage,
+    "fortnight",
+    component="salary",
+    period=(effective_from, effective_to),
+    known_from=review_date,
+)
+```
+
+The caller supplies a half-open interval and the knowledge date. For a
+first-full-pay-period trigger, the start cannot precede the trigger; use the
+reviewed payroll calendar to establish the actual boundary. Calendar-based
+table dates do not by themselves establish pay applicability. No annual/period
+conversion is performed. Retain the original candidate batch, its fingerprint,
+the appointment and date review evidence: the quote alone does not include the
+candidate's classification, trigger or date basis. The quote starts as
+`candidate` and cannot be priced until explicitly accepted into a release with
+the existing source, scope, hash and knowledge checks.
+
 The optional `ordinary_hours` section records exact minutes per week and
 links each cited basis to wage rows from the same source edition. Several
 rows can share one basis. Higher-education PACCT and other day workers
