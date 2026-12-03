@@ -3291,3 +3291,26 @@ The installed unit-quote CLI applied `12/313` to the corrected level 1
 combined amounts of AUD 40,290 and AUD 41,499. The respective full
 fortnight costs were exactly `483480/313` AUD and `497988/313` AUD.
 [Source and installed evidence](../workforce-source-coverage_20261106/plan.md#signed-nt-medical-allowance-undertaking--3-december-2026)
+
+### NT remote-community excess travel cash — 3 December 2026
+
+The units CLI uses the approved cash alternative in clause 53.2 when the
+reviewed claim cannot access time off in lieu. The input separates time on
+duty spent travelling, excess time outside ordinary duty, and any excess
+time that already attracted another payment. The reviewed pay period
+supplies inclusive starts and exclusive ends.
+
+The calculation evaluates the 30-minute daily and 2.5-hour period
+thresholds on time on duty in travel. It prices the uncompensated excess
+up to five hours per eligible day at the dated single-time salary rate.
+The ledger retains the original quantities and the assessed cash hours.
+[NT medical agreement, PDF pp. 68–69](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=68)
+· [CLI input and output](../../../docs/unit_quote_cli.md#nt-remote-community-excess-travel-cash)
+
+Forty-five focused checks passed on Python 3.15.2. In the fictional
+pay period starting 14 January 2027, 9.75 recorded travel hours gave
+6.25 payable hours after the daily threshold, cap and paid-time
+exclusion. At the published MO1 annual salary of AUD 95,084, the
+installed console returned exact AUD `1782825/5947`. The same console
+matched the prior wheel byte for byte for the other four NT modes.
+All 104 installed runtime modules matched the inspected archives.
