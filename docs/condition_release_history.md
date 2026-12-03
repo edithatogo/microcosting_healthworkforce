@@ -255,10 +255,38 @@ shasum -a 256 "/private/path/workforce-successor-candidate.json"
 Add `--wage-candidates conductor/reviews/workforce-historical-wage-source-rates.json`
 to select the historical reference set for NSW, Queensland, South Australia,
 Victoria and Western Australia. The file is included in the source distribution.
-To freeze a combined edition, append its `records` to the reviewed national wage
-file, retain the national condition sections and select the resulting JSON within
-`--root`. Keep the reviewed input and source editions so its exact fingerprint can
-be reproduced. [Historical qualification](../conductor/reviews/workforce-package-qualification-20261202.md#five-state-historical-salary-references)
+To freeze several reviewed files in one candidate, repeat the corresponding
+option. Supply the national file explicitly if it is needed with another wage
+file. The default national file is selected when no wage option is supplied.
+
+```sh
+/path/to/installed/bin/python -m microcosting_healthworkforce.successor_bundle \
+  --root "/path/to/reviewed-source" \
+  --workbook "/path/to/retained-workbook.xlsx" \
+  --wage-candidates conductor/reviews/workforce-national-award-source-rates.json \
+  --wage-candidates conductor/reviews/workforce-historical-wage-source-rates.json \
+  --allowance-candidates conductor/reviews/workforce-qld-hpdo-development-source-rates.json \
+  --allowance-candidates conductor/reviews/workforce-nt-medical-allowance-source-rates.json \
+  --output "/private/path/combined-candidate.json"
+```
+
+A single selected file retains `published_wages` or `published_allowances`
+and its existing output. Multiple wage files use `published_wage_batches`.
+Multiple allowance files use `published_allowance_batches`. Each list preserves
+the supplied order, each file's content fingerprint and source-linked conditions.
+The same source and candidate identity cannot occur in two batches. Two sources
+may use the same identity because their records remain in separate batches.
+The output is a candidate. Select and review the applicable conditions before
+costing. [Historical wage qualification](../conductor/reviews/workforce-package-qualification-20261202.md#five-state-historical-salary-references)
+
+The Queensland development file records the three category rows and three
+printed date columns from HPDO4 clause 6.2.1. The 2022 column is a comparison
+pending predecessor or retrospective authority. C42 section 1.4 explicitly
+demonstrates the annual basis of the 2023 category C amount. The other eight
+annual units use the shared-table interpretation in the source review. Category
+C is linked to the agreement's all-other-employees row by that table comparison.
+Review the applicable stream, facility, employment, dates and any protected rate.
+[Queensland source review](../conductor/reviews/qld-hpdo-current-chain-20261107.md#declared-annual-unit-interpretation-for-the-shared-pda-table)
 
 Select the Tasmanian medical schedules with
 `--wage-candidates conductor/reviews/workforce-tas-medical-wage-source-rates.json`.

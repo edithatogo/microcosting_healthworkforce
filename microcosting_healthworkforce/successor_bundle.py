@@ -15,6 +15,7 @@ from microcosting_healthworkforce.condition_candidates import (
 from microcosting_healthworkforce.source_coverage_handoff import load_coverage_handoff
 from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
 from microcosting_healthworkforce.workbook_input_lineage import trace_workbook_inputs
+lazy from microcosting_healthworkforce.source_registry import SourceRegistry
 
 _DEFAULT_WAGE_CANDIDATES = Path(
     "conductor/reviews/workforce-national-award-source-rates.json",
@@ -31,23 +32,24 @@ def _canonical_json(value: object) -> bytes:
     ).encode("utf-8")
 
 
-def _read_candidate(
+def _read_candidates(
     root: Path,
-    selected: Path | None,
+    selected: list[Path],
     default: Path | None = None,
-) -> bytes | None:
-    """Read an explicit candidate or an existing optional default in the root."""
-    relative = selected or default
-    if relative is None:
-        return None
+) -> list[bytes]:
+    """Read explicitly selected candidates or the optional default in the root."""
     root = root.resolve()
-    path = (root / relative).resolve()
-    if selected is None and not path.exists():
-        return None
-    if not path.is_relative_to(root):
-        msg = "Published candidates must be within the source root"
-        raise ValueError(msg)
-    return path.read_bytes()
+    paths = selected
+    if not paths and default is not None and (root / default).exists():
+        paths = [default]
+    contents: list[bytes] = []
+    for relative in paths:
+        path = (root / relative).resolve()
+        if not path.is_relative_to(root):
+            msg = "Published candidates must be within the source root"
+            raise ValueError(msg)
+        contents.append(path.read_bytes())
+    return contents
 
 
 def _wage_changes(wage_candidates: PublishedWageCandidates) -> list[str]:
@@ -77,6 +79,37 @@ def _wage_changes(wage_candidates: PublishedWageCandidates) -> list[str]:
     return changes
 
 
+def _wage_batches(
+    inputs: list[bytes],
+    sources: SourceRegistry,
+) -> tuple[list[dict[str, object]], list[str]]:
+    """Bind each wage batch to its held sources and reject repeated rows."""
+    batches: list[dict[str, object]] = []
+    identities: set[tuple[str, str]] = set()
+    changes: list[str] = []
+    for raw in inputs:
+        wage_candidates = PublishedWageCandidates.model_validate_json(raw)
+        wage_candidates.check_sources(sources)
+        batch_ids = {
+            (row.source_id.casefold(), row.candidate_id.casefold())
+            for row in wage_candidates.records
+        }
+        if identities.intersection(batch_ids):
+            msg = "Wage identities must be unique across batches for each source"
+            raise ValueError(msg)
+        identities.update(batch_ids)
+        batches.append(
+            {
+                **wage_candidates.model_dump(mode="json"),
+                "input_sha256": sha256(raw).hexdigest(),
+            },
+        )
+        for change in _wage_changes(wage_candidates):
+            if change not in changes:
+                changes.append(change)
+    return batches, changes
+
+
 def main(argv: list[str] | None = None) -> None:
     """Write one complete candidate without replacing an existing file."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -86,20 +119,24 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument(
         "--wage-candidates",
         type=Path,
-        help="reviewed wage candidate JSON within the source root",
+        action="append",
+        default=[],
+        help="reviewed wage candidate JSON within the source root; repeat",
     )
     parser.add_argument(
         "--allowance-candidates",
         type=Path,
-        help="reviewed allowance schedule JSON within the source root",
+        action="append",
+        default=[],
+        help="reviewed allowance schedule JSON within the source root; repeat",
     )
     args = parser.parse_args(argv)
-    raw_wages = _read_candidate(
+    raw_wages = _read_candidates(
         args.root,
         args.wage_candidates,
         _DEFAULT_WAGE_CANDIDATES,
     )
-    raw_allowances = _read_candidate(args.root, args.allowance_candidates)
+    raw_allowances = _read_candidates(args.root, args.allowance_candidates)
     lineage = trace_workbook_inputs(
         read_workbook_catalog(args.workbook),
         args.root / "data",
@@ -107,28 +144,50 @@ def main(argv: list[str] | None = None) -> None:
     # Reject ambiguous cell addresses before freezing the crosswalk.
     lineage.cells_by_address()
     coverage = load_coverage_handoff(args.root)
-    data = {
+    data: dict[str, object] = {
         "v1_to_v2": asdict(lineage),
         "source_coverage": coverage.payload(),
     }
     changes = ["Bind the historical field dispositions and reviewed source handoff."]
-    if raw_wages is not None:
-        wage_candidates = PublishedWageCandidates.model_validate_json(raw_wages)
-        wage_candidates.check_sources(coverage.portfolio.sources)
-        data["published_wages"] = {
-            **wage_candidates.model_dump(mode="json"),
-            "input_sha256": sha256(raw_wages).hexdigest(),
-        }
-        changes.extend(_wage_changes(wage_candidates))
-    if raw_allowances is not None:
-        allowance_candidates = PublishedAllowanceCandidates.model_validate_json(
-            raw_allowances,
-        )
+    wage_batches, wage_changes = _wage_batches(
+        raw_wages,
+        coverage.portfolio.sources,
+    )
+    changes.extend(wage_changes)
+    if len(wage_batches) == 1:
+        data["published_wages"] = wage_batches[0]
+    elif wage_batches:
+        data["published_wage_batches"] = wage_batches
+
+    allowance_batches: list[dict[str, object]] = []
+    allowance_ids: set[tuple[str, str]] = set()
+    for raw in raw_allowances:
+        allowance_candidates = PublishedAllowanceCandidates.model_validate_json(raw)
         allowance_candidates.check_sources(coverage.portfolio.sources)
-        data["published_allowances"] = {
-            **allowance_candidates.model_dump(mode="json"),
-            "input_sha256": sha256(raw_allowances).hexdigest(),
+        batch_ids = {
+            (allowance_candidates.source_id.casefold(), item.allowance_id.casefold())
+            for schedule in allowance_candidates.schedules
+            for item in schedule.rates
         }
+        batch_ids.update(
+            (allowance_candidates.source_id.casefold(), gap.condition_id.casefold())
+            for gap in allowance_candidates.gaps
+        )
+        if allowance_ids.intersection(batch_ids):
+            msg = "Published allowance identities must be unique across batches"
+            raise ValueError(msg)
+        allowance_ids.update(batch_ids)
+        allowance_batches.append(
+            {
+                **allowance_candidates.model_dump(mode="json"),
+                "input_sha256": sha256(raw).hexdigest(),
+            },
+        )
+    if len(allowance_batches) == 1:
+        data["published_allowances"] = allowance_batches[0]
+    elif allowance_batches:
+        data["published_allowance_batches"] = allowance_batches
+    if allowance_batches:
         changes.append("Bind published allowance grids and unresolved rate references.")
     bundle = {
         "schema_version": 1,

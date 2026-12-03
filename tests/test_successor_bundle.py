@@ -175,6 +175,120 @@ def test_successor_bundle_binds_selected_published_rates(
     )
 
 
+def test_successor_bundle_binds_multiple_source_editions(
+    tmp_path: Path,
+) -> None:
+    """Retain each source, reject duplicates and preserve source namespaces."""
+    root = Path(__file__).resolve().parents[1]
+    extracted = tmp_path / "archive"
+    handoff = load_coverage_handoff(root)
+    qld = "conductor/reviews/workforce-qld-hpdo-development-source-rates.json"
+    nt = "conductor/reviews/workforce-nt-medical-allowance-source-rates.json"
+    national = "conductor/reviews/workforce-national-award-source-rates.json"
+    history = "conductor/reviews/workforce-historical-wage-source-rates.json"
+    for name in (
+        *handoff.input_sha256,
+        national,
+        history,
+        qld,
+        nt,
+        "data/formulas.json",
+        "data/dsa_scenarios.json",
+        "data/psa_scenarios.json",
+    ):
+        destination = extracted / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes((root / name).read_bytes())
+
+    def run(
+        output: Path,
+        wages: tuple[str, ...] = (),
+        allowances: tuple[str, ...] = (),
+    ) -> None:
+        args = [
+            "--root",
+            str(extracted),
+            "--workbook",
+            str(root / "data" / "Labour Model - v3, 20240328.xlsx"),
+            "--output",
+            str(output),
+        ]
+        for value in wages:
+            args.extend(("--wage-candidates", value))
+        for value in allowances:
+            args.extend(("--allowance-candidates", value))
+        main(args)
+
+    output = tmp_path / "combined.json"
+    run(output, (national, history), (qld, nt))
+    bundle = _OBJECT.validate_json(output.read_bytes())
+    data = _OBJECT.validate_python(bundle["data"])
+    assert_that("published_wages" not in data and "published_allowances" not in data)
+    for key, names, model in (
+        ("published_wage_batches", (national, history), PublishedWageCandidates),
+        ("published_allowance_batches", (qld, nt), PublishedAllowanceCandidates),
+    ):
+        batches = TypeAdapter(list[dict[str, JsonValue]]).validate_python(data[key])
+        expected: list[dict[str, JsonValue]] = []
+        for name in names:
+            raw = (extracted / name).read_bytes()
+            expected.append(
+                {
+                    **model.model_validate_json(raw).model_dump(mode="json"),
+                    "input_sha256": sha256(raw).hexdigest(),
+                },
+            )
+        assert_that(batches == expected)
+    data_bytes = json.dumps(
+        data,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    assert_that(bundle["data_release_sha256"] == sha256(data_bytes).hexdigest())
+
+    qld_batch = PublishedAllowanceCandidates.model_validate_json(
+        (extracted / qld).read_bytes(),
+    )
+    assert_that(qld_batch.schedules[0].columns[0].comparison_only)
+    assert_that(
+        [rate.amounts_aud for rate in qld_batch.schedules[0].rates]
+        == [
+            ("2534", "2635", "2714"),
+            ("3169", "3296", "3395"),
+            ("1899", "1975", "2034"),
+        ],
+    )
+    duplicate = tmp_path / "duplicate.json"
+    for wages, allowances in (((national, national), ()), ((), (qld, qld))):
+        with pytest.raises(ValueError, match="unique across batches"):
+            run(duplicate, wages, allowances)
+        assert_that(not duplicate.exists())
+
+    nt_batch = PublishedAllowanceCandidates.model_validate_json(
+        (extracted / nt).read_bytes(),
+    )
+    table = nt_batch.schedules[0]
+    matching_id = table.rates[0].model_copy(
+        update={"allowance_id": qld_batch.schedules[0].rates[0].allowance_id},
+    )
+    table = table.model_copy(update={"rates": (matching_id, *table.rates[1:])})
+    nt_batch = nt_batch.model_copy(
+        update={"schedules": (table, *nt_batch.schedules[1:])},
+    )
+    modified = extracted / "modified-nt.json"
+    modified.write_text(nt_batch.model_dump_json(), encoding="utf-8")
+    run(tmp_path / "different-sources.json", allowances=(qld, modified.name))
+    assert_that((tmp_path / "different-sources.json").exists())
+
+    invalid = nt_batch.model_copy(update={"source_sha256": "0" * 64})
+    modified.write_text(invalid.model_dump_json(), encoding="utf-8")
+    invalid_output = tmp_path / "invalid-source.json"
+    with pytest.raises(ValueError, match="requires its held primary source"):
+        run(invalid_output, allowances=(qld, modified.name))
+    assert_that(not invalid_output.exists())
+
+
 def test_allowance_candidates_reject_unbound_amounts() -> None:
     """A grid cannot lose a column or refer to a different held edition."""
     root = Path(__file__).resolve().parents[1]

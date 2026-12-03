@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "source_id": "qld-health-hpdo-agreement-4-amended-20230801",
+  "source_sha256": "33cbcde611bdced6eae000cb21417a11960964259eb76bd3e19c9f0265f06b3a",
+  "schedules": [
+    {
+      "schedule_id": "qld-hpdo4-professional-development",
+      "columns": [
+        {
+          "trigger_on": "2022-10-17",
+          "date_basis": "calendar",
+          "comparison_only": true
+        },
+        {
+          "trigger_on": "2023-10-17",
+          "date_basis": "calendar",
+          "comparison_only": false
+        },
+        {
+          "trigger_on": "2024-10-17",
+          "date_basis": "calendar",
+          "comparison_only": false
+        }
+      ],
+      "rates": [
+        {
+          "allowance_id": "qld-hpdo-pda-category-a",
+          "label": "Professional development allowance category A",
+          "scope": "Eligible Queensland Health health practitioner or dental officer under HPDO4 clause 6.2 and the facility's stream-specific C42 category. Review appointment, ordinary hours, service, dates and any protected rate. Annual basis for the 2023 category C amount is explicit in C42 section 1.4. The other eight annual units are inferred from the shared table.",
+          "citation": "HPDO4 clause 6.2.1, PDF p. 31; C42 section 1.1, PDF p. 2",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "2534",
+            "2635",
+            "2714"
+          ]
+        },
+        {
+          "allowance_id": "qld-hpdo-pda-category-b",
+          "label": "Professional development allowance category B",
+          "scope": "Eligible Queensland Health health practitioner or dental officer under HPDO4 clause 6.2 and the facility's stream-specific C42 category. Review appointment, ordinary hours, service, dates and any protected rate. Annual basis for the 2023 category C amount is explicit in C42 section 1.4. The other eight annual units are inferred from the shared table.",
+          "citation": "HPDO4 clause 6.2.1, PDF p. 31; C42 section 1.1, PDF p. 2",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "3169",
+            "3296",
+            "3395"
+          ]
+        },
+        {
+          "allowance_id": "qld-hpdo-pda-category-c",
+          "label": "Professional development allowance all other employees (C42 category C)",
+          "scope": "Eligible Queensland Health health practitioner or dental officer under HPDO4 clause 6.2 and the facility's stream-specific C42 category. Review appointment, ordinary hours, service, dates and any protected rate. Annual basis for the 2023 category C amount is explicit in C42 section 1.4. The other eight annual units are inferred from the shared table.",
+          "citation": "HPDO4 clause 6.2.1, PDF p. 31; C42 sections 1.1 and 1.4, PDF pp. 2 and 4",
+          "unit": "year",
+          "payment_basis": "fortnightly",
+          "amounts_aud": [
+            "1899",
+            "1975",
+            "2034"
+          ]
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "condition_id": "qld-hpdo-pda-2022-retrospective-authority",
+      "component": "professional-development",
+      "evidence": "HPDO4 certified 26 May 2023; table starts 17 October 2022",
+      "reason": "Establish the applicable predecessor or retrospective authority before using the 2022 comparison column."
+    },
+    {
+      "condition_id": "qld-hpdo-pda-shared-table-unit-basis",
+      "component": "professional-development",
+      "evidence": "HR Policy C42, 11 October 2024, sections 1.1 and 1.4; SHA-256 d20a16570c0af9d82e5bff961d661a78198c3238a1420101649809fe5c61d770",
+      "reason": "The 2023 category C example states the annual basis. Review the shared-table inference for the other eight values and the applicable edition and category."
+    }
+  ]
+}
