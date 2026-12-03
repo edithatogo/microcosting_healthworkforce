@@ -224,6 +224,37 @@ microcosting-healthworkforce-units \
   --output /tmp/flinders-casual-teaching.json
 ```
 
+### Queensland EB12 experience increment
+
+Use `mode: "eb12_experience"` with a reviewed `rule` and one or more
+dated `cases` for one appointment and work pattern. The agreement source is
+`qld-eb12`, jurisdiction `QLD` and classification `OO2` or `OO3`.
+The release uses the named pay points as its quote components, for example
+`OO2.4` and `OO2.4E`, with the applicable unit, dates, amounts and source
+lineage. Supply the reviewed wage basis for that appointment, including any
+applicable award floor, and the quantity allocated to each valuation date.
+
+Full-time and part-time assessments use 24 completed salary months at the
+top ordinary point. Casual assessments require 24 salary months at the
+declared point, 24 months of continuous service with the same employer, and
+2,400 ordinary hours in that classification. Supply continuous months from
+the reviewed contract history. The review treats a gap between contracts
+as a break when it exceeds three months after excluding public holidays.
+Salary months and hours in the classification are distinct inputs. Each
+case carries the assessment and evidence date and requires complete
+reviewed history.
+[EB12 clause 13.1, PDF p. 47](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb157.pdf#page=47)
+
+The method selects one point for each valuation date and prices it through
+the shared unit-quote calculation. A verified unmet threshold selects the
+declared ordinary point. Missing history or a missing applicable quote
+raises an error. Valuation dates and quantities come from the caller's
+assessment of the applicable pay period. A synthetic public-service OO2
+case with equal half-fortnight exposures before and after its reviewed
+progression uses AUD 2,683.90 and AUD 2,712.40. The exact total is AUD
+`53963/20`.
+[Published operational rates](https://www.health.qld.gov.au/hrpolicies/wage-rates/operational)
+
 ## SA Consultant telephone and telemedicine additions
 
 Use `mode: "sa_remote_contact"` with a complete eligible remote-call or

@@ -1,5 +1,5 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""Price explicit quantities, highest quotes or reviewed SA remote contacts."""
+"""Price explicit quantities and reviewed unit-quote selections."""
 
 import argparse
 from dataclasses import dataclass
@@ -10,6 +10,12 @@ lazy from datetime import date
 
 from pydantic import Field, TypeAdapter, model_validator
 
+from microcosting_healthworkforce.advancement_effective import (
+    Eb12ExperienceCase,
+    Eb12ExperienceResult,
+    Eb12ExperienceRule,
+    price_eb12_experience,
+)
 from microcosting_healthworkforce.highest_quotes import (
     HighestQuoteCase,
     HighestQuoteResult,
@@ -61,10 +67,19 @@ class QuoteHighestRequest(QuoteModel):
     cases: tuple[HighestQuoteCase, ...] = Field(min_length=1)
 
 
+class QuoteEb12ExperienceRequest(QuoteModel):
+    """Reviewed dated quantities and service for one EB12 appointment."""
+
+    mode: Literal["eb12_experience"]
+    rule: Eb12ExperienceRule
+    cases: tuple[Eb12ExperienceCase, ...] = Field(min_length=1)
+
+
 type QuoteRequest = Annotated[
     QuoteSnapshotRequest
     | QuoteEventsRequest
     | QuoteHighestRequest
+    | QuoteEb12ExperienceRequest
     | SaRemoteContactRequest,
     Field(discriminator="mode"),
 ]
@@ -103,6 +118,17 @@ class SaRemoteContactRun:
     result: SaRemoteContactResult
 
 
+@dataclass(frozen=True)
+class Eb12ExperienceRun:
+    """Retain the request-byte identity with the complete progression ledger."""
+
+    schema_version: Literal[1]
+    mode: Literal["eb12_experience"]
+    as_of: None
+    request_sha256: str
+    result: Eb12ExperienceResult
+
+
 def main(argv: list[str] | None = None) -> int:
     """Validate a request, call the selected calculator and create one new output."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -125,6 +151,18 @@ def main(argv: list[str] | None = None) -> int:
                 price_highest_quotes(request.rule, release, request.cases),
             )
             output_bytes = TypeAdapter(HighestQuoteRun).dump_json(highest, indent=2)
+        elif isinstance(request, QuoteEb12ExperienceRequest):
+            experience = Eb12ExperienceRun(
+                1,
+                request.mode,
+                None,
+                request_sha256,
+                price_eb12_experience(release, request.rule, request.cases),
+            )
+            output_bytes = TypeAdapter(Eb12ExperienceRun).dump_json(
+                experience,
+                indent=2,
+            )
         elif isinstance(request, SaRemoteContactRequest):
             contacts = SaRemoteContactRun(
                 1,
