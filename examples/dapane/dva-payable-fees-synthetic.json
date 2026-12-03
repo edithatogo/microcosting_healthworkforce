@@ -246,7 +246,7 @@
           "quantity": "1",
           "valued_on": "2026-08-03",
           "quantity_kind": "analyst_assumption",
-          "basis": "One approved in-person initial enrolment under the relevant practice nurse arrangement."
+          "basis": "One approved in-person initial enrolment with a practice nurse."
         },
         {
           "quantity_id": "UP03-quantity",
@@ -255,7 +255,7 @@
           "quantity": "1",
           "valued_on": "2026-08-03",
           "quantity_kind": "analyst_assumption",
-          "basis": "One approved in-person review after the completed 90-day period. Use day one as the service date."
+          "basis": "One approved in-person review with a practice nurse after the completed 90-day period. Use day one as the service date."
         }
       ]
     },
@@ -342,7 +342,7 @@
           "quantity": "1",
           "valued_on": "2026-08-03",
           "quantity_kind": "analyst_assumption",
-          "basis": "One approved in-person initial enrolment under the relevant practice nurse arrangement."
+          "basis": "One approved in-person initial enrolment without a practice nurse."
         },
         {
           "quantity_id": "UP04-quantity",
@@ -351,7 +351,7 @@
           "quantity": "1",
           "valued_on": "2026-08-03",
           "quantity_kind": "analyst_assumption",
-          "basis": "One approved in-person review after the completed 90-day period. Use day one as the service date."
+          "basis": "One approved in-person review without a practice nurse after the completed 90-day period. Use day one as the service date."
         }
       ]
     },
