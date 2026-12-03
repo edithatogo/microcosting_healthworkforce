@@ -33,14 +33,14 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 403
-_SOURCE_RECORD_COUNT = 241
+_FINE_SCOPE_COUNT = 419
+_SOURCE_RECORD_COUNT = 250
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
-    632,
+    648,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    234,
+    243,
 )
 
 

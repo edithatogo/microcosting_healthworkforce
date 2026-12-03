@@ -1019,6 +1019,17 @@ hashes match the held sources. The source archive supplied the handoff and the
 five examples. A previously qualified wheel with the same 104 runtime modules
 priced all five exactly outside the checkout.
 
+### DVA payable item qualification — 3 December 2026
+
+The current November XML and workbook support published prices for supervised
+items 10987 and 10997 and a separately eligible general practice access
+payment. The coordinated-care table supplies four priced enrolment and
+completed-period items. Sixteen narrower links identify the supervised and
+coordinated-care services across the eight jurisdictions. The vendor check
+retains missing DVA-price fields for 10950 and 81300 and the historical file's
+date-label discrepancy. Applicable ambulance agreement tariffs are still open.
+[Payable item evidence and replay](../../../docs/unit_quote_cli.md#dva-supervised-follow-up-access-payments-and-coordinated-care)
+
 ### Contracted support services and research — 3 December 2026
 
 Six held publications support 32 conditional links across the eight

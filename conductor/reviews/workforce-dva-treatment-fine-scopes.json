@@ -36,7 +36,12 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-gp-fee-guidance",
-        "dva-treatment-medical-fees-20261101"
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-vap-eligibility",
+        "dva-treatment-mbs-75870"
       ],
       "effective_from": "2026-11-01"
     },
@@ -61,7 +66,10 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-medical-fees-20261101",
-        "dva-treatment-mbs-10950"
+        "dva-treatment-mbs-10950",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101"
       ],
       "effective_from": "2026-11-01"
     },
@@ -121,7 +129,12 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-gp-fee-guidance",
-        "dva-treatment-medical-fees-20261101"
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-vap-eligibility",
+        "dva-treatment-mbs-75870"
       ],
       "effective_from": "2026-11-01"
     },
@@ -146,7 +159,10 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-medical-fees-20261101",
-        "dva-treatment-mbs-10950"
+        "dva-treatment-mbs-10950",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101"
       ],
       "effective_from": "2026-11-01"
     },
@@ -206,7 +222,12 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-gp-fee-guidance",
-        "dva-treatment-medical-fees-20261101"
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-vap-eligibility",
+        "dva-treatment-mbs-75870"
       ],
       "effective_from": "2026-11-01"
     },
@@ -231,7 +252,10 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-medical-fees-20261101",
-        "dva-treatment-mbs-10950"
+        "dva-treatment-mbs-10950",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101"
       ],
       "effective_from": "2026-11-01"
     },
@@ -291,7 +315,12 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-gp-fee-guidance",
-        "dva-treatment-medical-fees-20261101"
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-vap-eligibility",
+        "dva-treatment-mbs-75870"
       ],
       "effective_from": "2026-11-01"
     },
@@ -316,7 +345,10 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-medical-fees-20261101",
-        "dva-treatment-mbs-10950"
+        "dva-treatment-mbs-10950",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101"
       ],
       "effective_from": "2026-11-01"
     },
@@ -376,7 +408,12 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-gp-fee-guidance",
-        "dva-treatment-medical-fees-20261101"
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-vap-eligibility",
+        "dva-treatment-mbs-75870"
       ],
       "effective_from": "2026-11-01"
     },
@@ -401,7 +438,10 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-medical-fees-20261101",
-        "dva-treatment-mbs-10950"
+        "dva-treatment-mbs-10950",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101"
       ],
       "effective_from": "2026-11-01"
     },
@@ -461,7 +501,12 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-gp-fee-guidance",
-        "dva-treatment-medical-fees-20261101"
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-vap-eligibility",
+        "dva-treatment-mbs-75870"
       ],
       "effective_from": "2026-11-01"
     },
@@ -486,7 +531,10 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-medical-fees-20261101",
-        "dva-treatment-mbs-10950"
+        "dva-treatment-mbs-10950",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101"
       ],
       "effective_from": "2026-11-01"
     },
@@ -546,7 +594,12 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-gp-fee-guidance",
-        "dva-treatment-medical-fees-20261101"
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-vap-eligibility",
+        "dva-treatment-mbs-75870"
       ],
       "effective_from": "2026-11-01"
     },
@@ -571,7 +624,10 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-medical-fees-20261101",
-        "dva-treatment-mbs-10950"
+        "dva-treatment-mbs-10950",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101"
       ],
       "effective_from": "2026-11-01"
     },
@@ -631,7 +687,12 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-gp-fee-guidance",
-        "dva-treatment-medical-fees-20261101"
+        "dva-treatment-medical-fees-20261101",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-vap-eligibility",
+        "dva-treatment-mbs-75870"
       ],
       "effective_from": "2026-11-01"
     },
@@ -656,7 +717,10 @@
       "source_ids": [
         "dva-treatment-patient-eligibility",
         "dva-treatment-medical-fees-20261101",
-        "dva-treatment-mbs-10950"
+        "dva-treatment-mbs-10950",
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101"
       ],
       "effective_from": "2026-11-01"
     },
@@ -679,6 +743,238 @@
       "instrument_family": "DVA contracted ambulance provider scope",
       "source_ids": [
         "dva-treatment-ambulance-arrangements"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-act",
+      "jurisdiction": "ACT",
+      "employer_class": "Registered DVA billing provider with a supervised Aboriginal and Torres Strait Islander health practitioner",
+      "occupation": "Supervised follow-up after an eligible health check or chronic condition management on behalf of a billing practitioner",
+      "instrument_family": "DVA provider fees for MBS items 10987 and 10997",
+      "effective_from": "2026-11-01",
+      "source_ids": [
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-mbs-10987",
+        "dva-treatment-mbs-10997",
+        "dva-treatment-patient-eligibility"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-act",
+      "jurisdiction": "ACT",
+      "employer_class": "Usual participating DVA GP meeting programme conditions",
+      "occupation": "Approved initial assessment and completed 90-day coordinated care review",
+      "instrument_family": "DVA Coordinated Veterans' Care programme, items UP01 to UP04",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-treatment-cvc-provider-terms-20260701",
+        "dva-treatment-cvc-ready-reckoner-202609",
+        "dva-treatment-medical-fees-20261101"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-nsw",
+      "jurisdiction": "NSW",
+      "employer_class": "Registered DVA billing provider with a supervised Aboriginal and Torres Strait Islander health practitioner",
+      "occupation": "Supervised follow-up after an eligible health check or chronic condition management on behalf of a billing practitioner",
+      "instrument_family": "DVA provider fees for MBS items 10987 and 10997",
+      "effective_from": "2026-11-01",
+      "source_ids": [
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-mbs-10987",
+        "dva-treatment-mbs-10997",
+        "dva-treatment-patient-eligibility"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-nsw",
+      "jurisdiction": "NSW",
+      "employer_class": "Usual participating DVA GP meeting programme conditions",
+      "occupation": "Approved initial assessment and completed 90-day coordinated care review",
+      "instrument_family": "DVA Coordinated Veterans' Care programme, items UP01 to UP04",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-treatment-cvc-provider-terms-20260701",
+        "dva-treatment-cvc-ready-reckoner-202609",
+        "dva-treatment-medical-fees-20261101"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-nt",
+      "jurisdiction": "NT",
+      "employer_class": "Registered DVA billing provider with a supervised Aboriginal and Torres Strait Islander health practitioner",
+      "occupation": "Supervised follow-up after an eligible health check or chronic condition management on behalf of a billing practitioner",
+      "instrument_family": "DVA provider fees for MBS items 10987 and 10997",
+      "effective_from": "2026-11-01",
+      "source_ids": [
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-mbs-10987",
+        "dva-treatment-mbs-10997",
+        "dva-treatment-patient-eligibility"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-nt",
+      "jurisdiction": "NT",
+      "employer_class": "Usual participating DVA GP meeting programme conditions",
+      "occupation": "Approved initial assessment and completed 90-day coordinated care review",
+      "instrument_family": "DVA Coordinated Veterans' Care programme, items UP01 to UP04",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-treatment-cvc-provider-terms-20260701",
+        "dva-treatment-cvc-ready-reckoner-202609",
+        "dva-treatment-medical-fees-20261101"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-qld",
+      "jurisdiction": "QLD",
+      "employer_class": "Registered DVA billing provider with a supervised Aboriginal and Torres Strait Islander health practitioner",
+      "occupation": "Supervised follow-up after an eligible health check or chronic condition management on behalf of a billing practitioner",
+      "instrument_family": "DVA provider fees for MBS items 10987 and 10997",
+      "effective_from": "2026-11-01",
+      "source_ids": [
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-mbs-10987",
+        "dva-treatment-mbs-10997",
+        "dva-treatment-patient-eligibility"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-qld",
+      "jurisdiction": "QLD",
+      "employer_class": "Usual participating DVA GP meeting programme conditions",
+      "occupation": "Approved initial assessment and completed 90-day coordinated care review",
+      "instrument_family": "DVA Coordinated Veterans' Care programme, items UP01 to UP04",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-treatment-cvc-provider-terms-20260701",
+        "dva-treatment-cvc-ready-reckoner-202609",
+        "dva-treatment-medical-fees-20261101"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-sa",
+      "jurisdiction": "SA",
+      "employer_class": "Registered DVA billing provider with a supervised Aboriginal and Torres Strait Islander health practitioner",
+      "occupation": "Supervised follow-up after an eligible health check or chronic condition management on behalf of a billing practitioner",
+      "instrument_family": "DVA provider fees for MBS items 10987 and 10997",
+      "effective_from": "2026-11-01",
+      "source_ids": [
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-mbs-10987",
+        "dva-treatment-mbs-10997",
+        "dva-treatment-patient-eligibility"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-sa",
+      "jurisdiction": "SA",
+      "employer_class": "Usual participating DVA GP meeting programme conditions",
+      "occupation": "Approved initial assessment and completed 90-day coordinated care review",
+      "instrument_family": "DVA Coordinated Veterans' Care programme, items UP01 to UP04",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-treatment-cvc-provider-terms-20260701",
+        "dva-treatment-cvc-ready-reckoner-202609",
+        "dva-treatment-medical-fees-20261101"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-tas",
+      "jurisdiction": "TAS",
+      "employer_class": "Registered DVA billing provider with a supervised Aboriginal and Torres Strait Islander health practitioner",
+      "occupation": "Supervised follow-up after an eligible health check or chronic condition management on behalf of a billing practitioner",
+      "instrument_family": "DVA provider fees for MBS items 10987 and 10997",
+      "effective_from": "2026-11-01",
+      "source_ids": [
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-mbs-10987",
+        "dva-treatment-mbs-10997",
+        "dva-treatment-patient-eligibility"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-tas",
+      "jurisdiction": "TAS",
+      "employer_class": "Usual participating DVA GP meeting programme conditions",
+      "occupation": "Approved initial assessment and completed 90-day coordinated care review",
+      "instrument_family": "DVA Coordinated Veterans' Care programme, items UP01 to UP04",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-treatment-cvc-provider-terms-20260701",
+        "dva-treatment-cvc-ready-reckoner-202609",
+        "dva-treatment-medical-fees-20261101"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-vic",
+      "jurisdiction": "VIC",
+      "employer_class": "Registered DVA billing provider with a supervised Aboriginal and Torres Strait Islander health practitioner",
+      "occupation": "Supervised follow-up after an eligible health check or chronic condition management on behalf of a billing practitioner",
+      "instrument_family": "DVA provider fees for MBS items 10987 and 10997",
+      "effective_from": "2026-11-01",
+      "source_ids": [
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-mbs-10987",
+        "dva-treatment-mbs-10997",
+        "dva-treatment-patient-eligibility"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-vic",
+      "jurisdiction": "VIC",
+      "employer_class": "Usual participating DVA GP meeting programme conditions",
+      "occupation": "Approved initial assessment and completed 90-day coordinated care review",
+      "instrument_family": "DVA Coordinated Veterans' Care programme, items UP01 to UP04",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-treatment-cvc-provider-terms-20260701",
+        "dva-treatment-cvc-ready-reckoner-202609",
+        "dva-treatment-medical-fees-20261101"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-wa",
+      "jurisdiction": "WA",
+      "employer_class": "Registered DVA billing provider with a supervised Aboriginal and Torres Strait Islander health practitioner",
+      "occupation": "Supervised follow-up after an eligible health check or chronic condition management on behalf of a billing practitioner",
+      "instrument_family": "DVA provider fees for MBS items 10987 and 10997",
+      "effective_from": "2026-11-01",
+      "source_ids": [
+        "dva-treatment-medical-vendor-xml-20261101",
+        "dva-treatment-medical-archive-xml-20261101",
+        "dva-treatment-medical-vendor-workbook-20261101",
+        "dva-treatment-mbs-10987",
+        "dva-treatment-mbs-10997",
+        "dva-treatment-patient-eligibility"
+      ]
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-wa",
+      "jurisdiction": "WA",
+      "employer_class": "Usual participating DVA GP meeting programme conditions",
+      "occupation": "Approved initial assessment and completed 90-day coordinated care review",
+      "instrument_family": "DVA Coordinated Veterans' Care programme, items UP01 to UP04",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-treatment-cvc-provider-terms-20260701",
+        "dva-treatment-cvc-ready-reckoner-202609",
+        "dva-treatment-medical-fees-20261101"
       ]
     }
   ],
@@ -1128,6 +1424,134 @@
       "broad": {
         "jurisdiction": "WA",
         "profession_family": "ambulance_paramedic",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-act",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-act",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-nsw",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-nsw",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-nt",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-nt",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-qld",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-qld",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-sa",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-sa",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-tas",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-tas",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-vic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-vic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "medical",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-first-nations-follow-up-wa",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "aboriginal_torres_strait_islander_health",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-treatment-coordinated-care-wa",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "medical",
         "sector": "contracted_service"
       }
     }

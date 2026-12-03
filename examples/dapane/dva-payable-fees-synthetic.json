@@ -1,0 +1,368 @@
+{
+  "supervised-follow-up": {
+    "release": {
+      "release_id": "dva-payable-supervised-follow-up-synthetic",
+      "currency": "AUD",
+      "as_known_on": "2026-12-03",
+      "jurisdiction": "AUS",
+      "employer": "Fictional eligible DVA billing GP",
+      "classification": "DVA supervised Aboriginal and Torres Strait Islander health practitioner services",
+      "sources": {
+        "records": [
+          {
+            "source_id": "dva-treatment-medical-vendor-xml-20261101",
+            "title": "DVA medical fees software vendor XML",
+            "uri": "https://www.dva.gov.au/sites/default/files/2026-11/medical-fees-1-november-2026.XML",
+            "edition": "Effective 1 November 2026, current vendor link",
+            "jurisdiction": "AUS",
+            "kind": "provider fee schedule",
+            "holding": "held",
+            "authority": "primary",
+            "applicability": "verified",
+            "sha256": "7cc48467e4840f20c33407b0f0311af2ceb31fa22d758062e2bdc33f1ea5b026",
+            "retrieved_at": "2026-12-03T07:43:57Z",
+            "reason": "Fictional case with supplied eligibility and price basis from this published schedule.",
+            "effective_from": "2026-11-01",
+            "employers": [
+              "Fictional eligible DVA billing GP"
+            ],
+            "classifications": [
+              "DVA supervised Aboriginal and Torres Strait Islander health practitioner services"
+            ],
+            "verified_through": "2026-11-24"
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "quote_id": "10987",
+          "component": "DVA item 10987 base fee",
+          "unit": "approved_health_check_follow_up",
+          "amount": "33.05",
+          "starts_on": "2026-11-16",
+          "ends_on": "2026-11-17",
+          "known_from": "2026-12-03",
+          "source_id": "dva-treatment-medical-vendor-xml-20261101",
+          "source_sha256": "7cc48467e4840f20c33407b0f0311af2ceb31fa22d758062e2bdc33f1ea5b026",
+          "citation": "DVA medical fees vendor XML, 1 November 2026, item 10987, DVAFee.",
+          "status": "accepted"
+        },
+        {
+          "quote_id": "10997",
+          "component": "DVA item 10997 base fee",
+          "unit": "approved_chronic_condition_follow_up",
+          "amount": "16.55",
+          "starts_on": "2026-11-23",
+          "ends_on": "2026-11-24",
+          "known_from": "2026-12-03",
+          "source_id": "dva-treatment-medical-vendor-xml-20261101",
+          "source_sha256": "7cc48467e4840f20c33407b0f0311af2ceb31fa22d758062e2bdc33f1ea5b026",
+          "citation": "DVA medical fees vendor XML, 1 November 2026, item 10997, DVAFee.",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request": {
+      "mode": "events",
+      "quantities": [
+        {
+          "quantity_id": "10987-quantity",
+          "quote_id": "10987",
+          "unit": "approved_health_check_follow_up",
+          "quantity": "1",
+          "valued_on": "2026-11-16",
+          "quantity_kind": "analyst_assumption",
+          "basis": "One eligible separate post-health-check visit provided by a supervised practitioner on behalf of the billing GP. Base fee only."
+        },
+        {
+          "quantity_id": "10997-quantity",
+          "quote_id": "10997",
+          "unit": "approved_chronic_condition_follow_up",
+          "quantity": "1",
+          "valued_on": "2026-11-23",
+          "quantity_kind": "analyst_assumption",
+          "basis": "One eligible separate chronic-condition management visit under the reviewed plan. Base fee only."
+        }
+      ]
+    }
+  },
+  "metro-gp-vap": {
+    "release": {
+      "release_id": "dva-payable-metro-gp-vap-synthetic",
+      "currency": "AUD",
+      "as_known_on": "2026-12-03",
+      "jurisdiction": "AUS",
+      "employer": "Fictional eligible DVA billing GP",
+      "classification": "DVA face-to-face level B GP attendance with eligible MMM1 VAP",
+      "sources": {
+        "records": [
+          {
+            "source_id": "dva-treatment-medical-vendor-xml-20261101",
+            "title": "DVA medical fees software vendor XML",
+            "uri": "https://www.dva.gov.au/sites/default/files/2026-11/medical-fees-1-november-2026.XML",
+            "edition": "Effective 1 November 2026, current vendor link",
+            "jurisdiction": "AUS",
+            "kind": "provider fee schedule",
+            "holding": "held",
+            "authority": "primary",
+            "applicability": "verified",
+            "sha256": "7cc48467e4840f20c33407b0f0311af2ceb31fa22d758062e2bdc33f1ea5b026",
+            "retrieved_at": "2026-12-03T07:43:57Z",
+            "reason": "Fictional case with supplied eligibility and price basis from this published schedule.",
+            "effective_from": "2026-11-01",
+            "employers": [
+              "Fictional eligible DVA billing GP"
+            ],
+            "classifications": [
+              "DVA face-to-face level B GP attendance with eligible MMM1 VAP"
+            ],
+            "verified_through": "2026-11-17"
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "quote_id": "23-base",
+          "component": "DVA item 23 GP base fee",
+          "unit": "approved_gp_attendance",
+          "amount": "51.85",
+          "starts_on": "2026-11-16",
+          "ends_on": "2026-11-17",
+          "known_from": "2026-12-03",
+          "source_id": "dva-treatment-medical-vendor-xml-20261101",
+          "source_sha256": "7cc48467e4840f20c33407b0f0311af2ceb31fa22d758062e2bdc33f1ea5b026",
+          "citation": "DVA medical fees vendor XML, 1 November 2026, item 23, DVAFee.",
+          "status": "accepted"
+        },
+        {
+          "quote_id": "75870-vap",
+          "component": "DVA MMM1 Veterans' Access Payment",
+          "unit": "approved_vap_component",
+          "amount": "26.35",
+          "starts_on": "2026-11-16",
+          "ends_on": "2026-11-17",
+          "known_from": "2026-12-03",
+          "source_id": "dva-treatment-medical-vendor-xml-20261101",
+          "source_sha256": "7cc48467e4840f20c33407b0f0311af2ceb31fa22d758062e2bdc33f1ea5b026",
+          "citation": "DVA medical fees vendor XML, 1 November 2026, item 75870, ScheduleFee; DVA GP incentive guidance Table 1.",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request": {
+      "mode": "events",
+      "quantities": [
+        {
+          "quantity_id": "23-base-quantity",
+          "quote_id": "23-base",
+          "unit": "approved_gp_attendance",
+          "quantity": "1",
+          "valued_on": "2026-11-16",
+          "quantity_kind": "analyst_assumption",
+          "basis": "One eligible in-person out-of-hospital level B attendance."
+        },
+        {
+          "quantity_id": "75870-vap-quantity",
+          "quote_id": "75870-vap",
+          "unit": "approved_vap_component",
+          "quantity": "1",
+          "valued_on": "2026-11-16",
+          "quantity_kind": "analyst_assumption",
+          "basis": "One separately approved MMM1 VAP for the same attendance. The published VAP basis uses the full MBS fee."
+        }
+      ]
+    }
+  },
+  "cvc-with-nurse": {
+    "release": {
+      "release_id": "dva-payable-cvc-with-nurse-synthetic",
+      "currency": "AUD",
+      "as_known_on": "2026-12-03",
+      "jurisdiction": "AUS",
+      "employer": "Fictional participating DVA usual GP with practice nurse",
+      "classification": "DVA approved coordinated care enrolment and review, usual GP with practice nurse",
+      "sources": {
+        "records": [
+          {
+            "source_id": "dva-treatment-cvc-provider-terms-20260701",
+            "title": "DVA Coordinated Veterans' Care Programme",
+            "uri": "https://www.dva.gov.au/providers/CVC-program",
+            "edition": "Provider page edition of 18 September 2026, amounts effective 1 July 2026",
+            "jurisdiction": "AUS",
+            "kind": "provider claim and fee guidance",
+            "holding": "held",
+            "authority": "primary",
+            "applicability": "verified",
+            "sha256": "823dd4eb0afd302765442edb85a400e0dde2ea006a3e848b34a2db82dc33c0ba",
+            "retrieved_at": "2026-12-03T07:43:57Z",
+            "reason": "Fictional case with supplied eligibility and price basis from this published schedule.",
+            "effective_from": "2026-07-01",
+            "employers": [
+              "Fictional participating DVA usual GP with practice nurse"
+            ],
+            "classifications": [
+              "DVA approved coordinated care enrolment and review, usual GP with practice nurse"
+            ],
+            "verified_through": "2026-08-04"
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "quote_id": "UP01",
+          "component": "DVA initial CVC assessment and enrolment",
+          "unit": "approved_cvc_enrolment",
+          "amount": "515.55",
+          "starts_on": "2026-08-03",
+          "ends_on": "2026-08-04",
+          "known_from": "2026-12-03",
+          "source_id": "dva-treatment-cvc-provider-terms-20260701",
+          "source_sha256": "823dd4eb0afd302765442edb85a400e0dde2ea006a3e848b34a2db82dc33c0ba",
+          "citation": "DVA Coordinated Veterans' Care provider page, payments effective 1 July 2026, item UP01.",
+          "status": "accepted"
+        },
+        {
+          "quote_id": "UP03",
+          "component": "DVA completion of a CVC period",
+          "unit": "approved_completed_90_day_cvc_period",
+          "amount": "538.00",
+          "starts_on": "2026-08-03",
+          "ends_on": "2026-08-04",
+          "known_from": "2026-12-03",
+          "source_id": "dva-treatment-cvc-provider-terms-20260701",
+          "source_sha256": "823dd4eb0afd302765442edb85a400e0dde2ea006a3e848b34a2db82dc33c0ba",
+          "citation": "DVA Coordinated Veterans' Care provider page, payments effective 1 July 2026, item UP03.",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request": {
+      "mode": "events",
+      "quantities": [
+        {
+          "quantity_id": "UP01-quantity",
+          "quote_id": "UP01",
+          "unit": "approved_cvc_enrolment",
+          "quantity": "1",
+          "valued_on": "2026-08-03",
+          "quantity_kind": "analyst_assumption",
+          "basis": "One approved in-person initial enrolment under the relevant practice nurse arrangement."
+        },
+        {
+          "quantity_id": "UP03-quantity",
+          "quote_id": "UP03",
+          "unit": "approved_completed_90_day_cvc_period",
+          "quantity": "1",
+          "valued_on": "2026-08-03",
+          "quantity_kind": "analyst_assumption",
+          "basis": "One approved in-person review after the completed 90-day period. Use day one as the service date."
+        }
+      ]
+    },
+    "review_timing": {
+      "period_start": "2026-08-03",
+      "period_last_day": "2026-10-31",
+      "reckoner_submit_after": "2026-11-01",
+      "fictional_submission_date": "2026-11-02",
+      "source_id": "dva-treatment-cvc-ready-reckoner-202609",
+      "source_sha256": "78dd103c779d35ed761f26e50e59e1303266afdaf806c5be6f34d722f75a1fbb",
+      "citation": "CVC Ready Reckoner Claim Tool, C11 (date of service) and C14 (submit after)."
+    }
+  },
+  "cvc-without-nurse": {
+    "release": {
+      "release_id": "dva-payable-cvc-without-nurse-synthetic",
+      "currency": "AUD",
+      "as_known_on": "2026-12-03",
+      "jurisdiction": "AUS",
+      "employer": "Fictional participating DVA usual GP without practice nurse",
+      "classification": "DVA approved coordinated care enrolment and review, usual GP without practice nurse",
+      "sources": {
+        "records": [
+          {
+            "source_id": "dva-treatment-cvc-provider-terms-20260701",
+            "title": "DVA Coordinated Veterans' Care Programme",
+            "uri": "https://www.dva.gov.au/providers/CVC-program",
+            "edition": "Provider page edition of 18 September 2026, amounts effective 1 July 2026",
+            "jurisdiction": "AUS",
+            "kind": "provider claim and fee guidance",
+            "holding": "held",
+            "authority": "primary",
+            "applicability": "verified",
+            "sha256": "823dd4eb0afd302765442edb85a400e0dde2ea006a3e848b34a2db82dc33c0ba",
+            "retrieved_at": "2026-12-03T07:43:57Z",
+            "reason": "Fictional case with supplied eligibility and price basis from this published schedule.",
+            "effective_from": "2026-07-01",
+            "employers": [
+              "Fictional participating DVA usual GP without practice nurse"
+            ],
+            "classifications": [
+              "DVA approved coordinated care enrolment and review, usual GP without practice nurse"
+            ],
+            "verified_through": "2026-08-04"
+          }
+        ]
+      },
+      "quotes": [
+        {
+          "quote_id": "UP02",
+          "component": "DVA initial CVC assessment and enrolment",
+          "unit": "approved_cvc_enrolment",
+          "amount": "322.30",
+          "starts_on": "2026-08-03",
+          "ends_on": "2026-08-04",
+          "known_from": "2026-12-03",
+          "source_id": "dva-treatment-cvc-provider-terms-20260701",
+          "source_sha256": "823dd4eb0afd302765442edb85a400e0dde2ea006a3e848b34a2db82dc33c0ba",
+          "citation": "DVA Coordinated Veterans' Care provider page, payments effective 1 July 2026, item UP02.",
+          "status": "accepted"
+        },
+        {
+          "quote_id": "UP04",
+          "component": "DVA completion of a CVC period",
+          "unit": "approved_completed_90_day_cvc_period",
+          "amount": "241.80",
+          "starts_on": "2026-08-03",
+          "ends_on": "2026-08-04",
+          "known_from": "2026-12-03",
+          "source_id": "dva-treatment-cvc-provider-terms-20260701",
+          "source_sha256": "823dd4eb0afd302765442edb85a400e0dde2ea006a3e848b34a2db82dc33c0ba",
+          "citation": "DVA Coordinated Veterans' Care provider page, payments effective 1 July 2026, item UP04.",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request": {
+      "mode": "events",
+      "quantities": [
+        {
+          "quantity_id": "UP02-quantity",
+          "quote_id": "UP02",
+          "unit": "approved_cvc_enrolment",
+          "quantity": "1",
+          "valued_on": "2026-08-03",
+          "quantity_kind": "analyst_assumption",
+          "basis": "One approved in-person initial enrolment under the relevant practice nurse arrangement."
+        },
+        {
+          "quantity_id": "UP04-quantity",
+          "quote_id": "UP04",
+          "unit": "approved_completed_90_day_cvc_period",
+          "quantity": "1",
+          "valued_on": "2026-08-03",
+          "quantity_kind": "analyst_assumption",
+          "basis": "One approved in-person review after the completed 90-day period. Use day one as the service date."
+        }
+      ]
+    },
+    "review_timing": {
+      "period_start": "2026-08-03",
+      "period_last_day": "2026-10-31",
+      "reckoner_submit_after": "2026-11-01",
+      "fictional_submission_date": "2026-11-02",
+      "source_id": "dva-treatment-cvc-ready-reckoner-202609",
+      "source_sha256": "78dd103c779d35ed761f26e50e59e1303266afdaf806c5be6f34d722f75a1fbb",
+      "citation": "CVC Ready Reckoner Claim Tool, C11 (date of service) and C14 (submit after)."
+    }
+  }
+}
