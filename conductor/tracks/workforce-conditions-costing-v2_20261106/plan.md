@@ -3162,3 +3162,34 @@ predecessor quote on 20 October 2026. The installed retrospective method
 returned AUD 2.57 from the two fictional credits and rejected transitional
 work dated 9 April. Eighteen affected tests passed alongside Ruff and strict
 basedpyright.
+
+### NT medical rural retention transition — 3 December 2026
+
+The existing units CLI now accepts the `nt_rural_retention` request for a
+reviewed appointment, credited service history and one declared fortnight.
+For ordinary cases it checks the twelve-month anniversary. For clause 32.9
+it uses the reviewed protected due date. It prices attraction before that
+date, the combined allowance from that date and one reviewed lump-sum
+decision in the due fortnight.
+
+Clause 31 and 32.10 correctional service counts toward the milestone.
+Correctional duty replaces the recurring rural amount with the applicable
+clause 31 amount when the full role is eligible. Other correctional duty and
+study or sabbatical leave away from a qualifying location produce excluded
+portions. The lump-sum decision retains the reviewed nominal share and
+subtracts the separately reviewed correctional exclusion. Provide the
+approved share inputs when allocating contracted hours or mixed duties.
+
+The normal fortnight quantity is 12/313 of the annual rate times the
+reviewed full-time-fortnight share. Each paid portion requires one quote
+covering its whole interval. Regional portions split at the switch date,
+and portions at a new effective rate use that rate's quote. Source scope
+and knowledge remain bound to the accepted release.
+
+The fictional protected case credits 365 service days including five
+correctional days. Its exact amounts are AUD 182844/2191 attraction,
+2020470/2191 correctional, 228534/313 combined and 1645344/73 retention
+after the reviewed correctional exclusion. The later fortnight produces
+only the combined allowance. Thirty focused tests passed on Python 3.15.2.
+The installed wheel reproduced the transition output byte for byte.
+[NT medical agreement, PDF pp. 42–44](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=42)
