@@ -101,11 +101,20 @@
       "document_class": "bulletin_or_attachment",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Staff Specialists (State) Award Salary Increases",
+      "official_identifier_source": "https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/IB2022_033.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "1c6b1e0d855b4f5cd1c7edf45605816103fdb8f1e6a5c73e4460e201c45bded7",
+        "retrieved_on": "2026-12-04",
+        "status": "rescinded",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The historical map's broad Health Awards label overstates the scope: this bulletin concerns Staff Specialists.",
+        "A rescinded official counterpart is held; the original historical file's bytes remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -116,11 +125,20 @@
       "document_class": "bulletin_or_attachment",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Staff Specialists’ Training Education and Study Leave - New Funding Entitlement 2022/2023",
+      "official_identifier_source": "https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/IB2022_037.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "7fa3f2d88ed1575a76fd28a18b608280884369a7fac1054f220da357d44673a8",
+        "retrieved_on": "2026-12-04",
+        "status": "rescinded",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The historical map calls this a salary increase; the official bulletin concerns Staff Specialists' training, education and study leave funding.",
+        "A rescinded official counterpart is held; the original historical file's bytes remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
