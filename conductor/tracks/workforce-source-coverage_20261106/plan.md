@@ -901,6 +901,24 @@ These dates do not establish an actual appointment, pay point, payroll period
 or later source coverage. Applicability remains unresolved and no exclusive
 end date or verified-through date is inferred from nominal expiry.
 
+### Victorian agreement terms — 4 December 2026
+
+The Victorian allied health agreement was approved on 11 November 2022 and
+operated from 18 November, with nominal expiry on 28 February 2026. Its clause
+6 continues operation after nominal expiry in accordance with the Act.
+[Decision](https://www.fwc.gov.au/documents/agreements/approved/ae518146.pdf#page=2)
+· [clause 6](https://www.fwc.gov.au/documents/agreements/approved/ae518146.pdf#page=14)
+
+The Victorian public nursing and midwifery agreement was approved on
+8 November 2024 and operated from 15 November, with nominal expiry on
+30 April 2028. Clause 7 continues it until replaced.
+[Decision](https://westernhealth.org.au/sites/default/files/2025-08/Approved%20Nurses%20and%20Midwives%20Agreement%202024-2028.pdf#page=2)
+· [clause 7](https://westernhealth.org.au/sites/default/files/2025-08/Approved%20Nurses%20and%20Midwives%20Agreement%202024-2028.pdf#page=16)
+
+These dates do not identify the original Victorian study appointment or prove
+any individual worker's coverage, pay point, payroll period or later source
+coverage. Neither nominal expiry is an exclusive end date.
+
 ## Phase 3: Missing jurisdictions and broader public-sector workforce
 
 ### Queensland nursing agreement and private wage intake — 3 December 2026

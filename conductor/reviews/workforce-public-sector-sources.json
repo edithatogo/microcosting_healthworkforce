@@ -514,7 +514,10 @@
       "applicability": "unresolved",
       "sha256": "01738ead60df6bab225d0aa57782cbbc95fe76eae283164146cd8080c723e85b",
       "retrieved_at": "2026-11-30T16:12:01Z",
-      "reason": "Confirm the named employer and covered RN appointment. Employment solely or predominantly in public mental-health services has separate coverage."
+      "approved_on": "2024-11-08",
+      "effective_from": "2024-11-15",
+      "nominal_expiry": "2028-04-30",
+      "reason": "The approval decision (PDF pages 1–2) is dated 8 November 2024 and states operation from 15 November 2024. Clause 7 (PDF page 16) states nominal expiry on 30 April 2028 and continuation until replaced. Confirm the named employer and covered RN appointment. Employment solely or predominantly in public mental-health services has separate coverage."
     },
     {
       "source_id": "vic-allied-health-agreement-ae518146",
@@ -528,7 +531,10 @@
       "applicability": "unresolved",
       "sha256": "ad21478cfdc032ded5903603b865b79e156da5f5a9fe186ec06928a60cc2835e",
       "retrieved_at": "2026-11-30T01:08:05Z",
-      "reason": "Confirm employing entity, qualification, grade, increment, transfer provisions and applicable pay period. The published scope does not identify the original Victorian study appointment."
+      "approved_on": "2022-11-11",
+      "effective_from": "2022-11-18",
+      "nominal_expiry": "2026-02-28",
+      "reason": "The approval decision (PDF pages 1–2) is dated 11 November 2022 and states operation from 18 November 2022. Clause 6 (PDF pages 14–15) states nominal expiry on 28 February 2026 and continuation in accordance with the Act. Confirm employing entity, qualification, grade, increment, transfer provisions and applicable pay period. The published scope does not identify the original Victorian study appointment."
     },
     {
       "source_id": "wa-health-ama-medical-practitioners-agreement-2016",
