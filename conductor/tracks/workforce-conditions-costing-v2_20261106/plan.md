@@ -3181,8 +3181,8 @@ subtracts the separately reviewed correctional exclusion. Provide the
 approved share inputs when allocating contracted hours or mixed duties.
 
 The normal fortnight quantity is 12/313 of the annual rate times the
-reviewed full-time-fortnight share. Each paid portion requires one quote
-covering its whole interval. Regional portions split at the switch date,
+reviewed full-time-fortnight share. Each paid portion requires a quote from
+the reviewed Schedule 1.2 edition covering its whole interval. Regional portions split at the switch date,
 and portions at a new effective rate use that rate's quote. Source scope
 and knowledge remain bound to the accepted release.
 
@@ -3190,6 +3190,6 @@ The fictional protected case credits 365 service days including five
 correctional days. Its exact amounts are AUD 182844/2191 attraction,
 2020470/2191 correctional, 228534/313 combined and 1645344/73 retention
 after the reviewed correctional exclusion. The later fortnight produces
-only the combined allowance. Thirty focused tests passed on Python 3.15.2.
+only the combined allowance. Thirty-two focused tests passed on Python 3.15.2.
 The installed wheel reproduced the transition output byte for byte.
 [NT medical agreement, PDF pp. 42–44](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=42)

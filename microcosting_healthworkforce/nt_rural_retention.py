@@ -145,10 +145,17 @@ class NTRuralRetentionRequest(QuoteModel):
     @model_validator(mode="after")
     def check_fortnight(self) -> Self:
         """Conserve the reviewed period and require a decision for its lump sum."""
-        start = datetime.combine(self.fortnight_starts_on, time.min, _DARWIN)
-        end = start + timedelta(days=_FORTNIGHT_DAYS)
+        end_day = self.fortnight_starts_on + timedelta(days=_FORTNIGHT_DAYS)
+        start = datetime.combine(
+            self.fortnight_starts_on,
+            time.min,
+            _DARWIN,
+        ).astimezone(UTC)
+        end = datetime.combine(end_day, time.min, _DARWIN).astimezone(UTC)
         windows = sorted(self.portions, key=lambda item: item.starts_at.astimezone(UTC))
-        if windows[0].starts_at < start or any(part.ends_at > end for part in windows):
+        if windows[0].starts_at.astimezone(UTC) < start or any(
+            part.ends_at.astimezone(UTC) > end for part in windows
+        ):
             msg = "Allowance portions must be within the declared fortnight"
             raise ValueError(msg)
         if any(
@@ -163,7 +170,7 @@ class NTRuralRetentionRequest(QuoteModel):
         ):
             msg = "Use distinct portions within one full-time fortnight's allocation"
             raise ValueError(msg)
-        due_in_period = start.date() <= self.retention_due_on < end.date()
+        due_in_period = self.fortnight_starts_on <= self.retention_due_on < end_day
         if (self.retention is not None) != due_in_period:
             msg = "The due fortnight requires one reviewed lump-sum decision"
             raise ValueError(msg)
@@ -215,12 +222,13 @@ def _quote_id(
             for rate in release.quotes
             if rate.component == component
             and rate.unit == unit
+            and rate.source_id == _SOURCE_ID
             and rate.starts_on <= first <= last < rate.ends_on
         ),
         None,
     )
     if quote is None:
-        msg = f"No applicable {unit} quote covers the whole portion for {component}"
+        msg = f"No Schedule 1.2 {unit} quote covers the whole portion for {component}"
         raise ValueError(msg)
     return quote.quote_id
 

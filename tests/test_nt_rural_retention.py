@@ -2,7 +2,7 @@
 """Qualify NT medical clause 32 selection and its exact unit-pricing path."""
 
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
@@ -325,4 +325,61 @@ def test_nt_rural_retention_requires_a_whole_portion_rate(
         price_nt_rural_retention(
             release.model_copy(update={"quotes": quotes}),
             assessment,
+        )
+
+
+def test_nt_rural_retention_rejects_a_quote_from_another_agreement(
+    release: UnitQuoteRelease,
+    assessment: NTRuralRetentionRequest,
+) -> None:
+    """A matching component label cannot substitute another agreement's value."""
+    other = release.sources.records[0].model_copy(
+        update={"source_id": "other-held-agreement", "sha256": "d" * 64},
+    )
+    quotes = tuple(
+        item.model_copy(
+            update={
+                "source_id": other.source_id,
+                "source_sha256": other.sha256,
+            },
+        )
+        if item.component == "rural-combined-level-1"
+        else item
+        for item in release.quotes
+    )
+    changed = release.model_copy(
+        update={
+            "quotes": quotes,
+            "sources": SourceRegistry(
+                records=(*release.sources.records, other),
+            ),
+        },
+    )
+    with pytest.raises(ValueError, match=r"Schedule 1\.2 year quote"):
+        price_nt_rural_retention(changed, assessment)
+
+
+def test_nt_rural_fortnight_compares_different_offsets(
+    release: UnitQuoteRelease,
+    assessment: NTRuralRetentionRequest,
+) -> None:
+    """Equivalent offsets keep the boundary and an early instant fails."""
+    first = assessment.portions[0]
+    on_boundary = first.model_copy(
+        update={"starts_at": datetime.fromisoformat("2026-11-09T14:30:00+00:00")},
+    )
+    request = assessment.model_copy(
+        update={"portions": (on_boundary, *assessment.portions[1:])},
+    )
+    reviewed_days = 365
+    assert_that(
+        price_nt_rural_retention(release, request).service_days == reviewed_days,
+    )
+    early = on_boundary.model_copy(
+        update={"starts_at": on_boundary.starts_at - timedelta(seconds=1)},
+    )
+    with pytest.raises(ValueError, match="within the declared fortnight"):
+        price_nt_rural_retention(
+            release,
+            request.model_copy(update={"portions": (early, *request.portions[1:])}),
         )
