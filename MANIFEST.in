@@ -1,5 +1,6 @@
 # Project-authored source-review metadata and examples; raw sources stay out.
 include uv.lock
+include data/formulas.json data/dsa_scenarios.json data/psa_scenarios.json
 recursive-include tests *.py
 recursive-include examples/dapane *.json *.sha256
 recursive-include examples/periodic_allowance *.json

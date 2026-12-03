@@ -351,6 +351,8 @@ reviewed release as separate artifacts.
 Run the installed Python 3.15.2 package with the reviewed source checkout and
 the retained original workbook. The checkout supplies the three original
 configurations in `data/` and the files declared by the source coverage manifest.
+The source distribution includes those configuration files and review metadata;
+the original workbook remains a separate input.
 
 ```sh
 /path/to/installed/bin/python -m microcosting_healthworkforce.successor_bundle \
@@ -537,3 +539,34 @@ Keep the file checksum with the input editions and source review evidence.
 The command writes a complete file at a new path for each edition. Apply the
 existing candidate review and release pin to admit verified conditions for a
 specific scope.
+
+## Freeze published funding candidates
+
+Funding allocations and accumulated-balance ceilings are separate from wages,
+allowances and paid expenses. Select the historical NSW TESL reference with:
+
+```sh
+/path/to/installed/bin/python -m microcosting_healthworkforce.successor_bundle \
+  --root "/path/to/reviewed-source" \
+  --workbook "/path/to/retained-workbook.xlsx" \
+  --funding-candidates conductor/reviews/workforce-nsw-tesl-funding-source-candidates.json \
+  --output "/private/path/funding-candidate.json"
+```
+
+Repeat the option to include distinct funding candidates. The
+`published_funding_candidates` list retains each input fingerprint, the annual
+allocation in `AUD/year`, the balance ceiling in `AUD`, the funding period,
+and the separate held primary bulletin and policy hashes. Duplicate identities,
+missing or changed source hashes and periods outside known source intervals are
+rejected. An unknown source boundary remains unknown. Omitting the option adds
+no funding list to an existing candidate output.
+
+The 2022/23 Level 1 reference records an annual full-time allocation of
+AUD 38,000 and a maximum accumulated balance of AUD 76,000. The bulletin was
+published during that financial year and the held bulletin and policy have since
+been rescinded. The candidate is not an accepted rate, an approved claim or
+evidence of cash paid. Review the appointment, private-practice arrangement,
+operative dates, part-time fraction, prior balance and any executive exception.
+The existing TESL and reimbursement functions can then value explicitly
+reviewed fictional or actual inputs; the candidate does not do so automatically.
+[Source comparison](../conductor/reviews/nsw-2022-workbook-source-reconciliation-20261106.md#nsw-health-source-counterparts--4-december-2026)

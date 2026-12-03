@@ -47,6 +47,58 @@ def _check_published_sources(
         raise ValueError(msg)
 
 
+class PublishedFundingCandidate(BaseModel):
+    """A published funding allocation and balance ceiling, not a cash cost."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    schema_version: Literal[1] = 1
+    status: Literal["candidate"] = "candidate"
+    candidate_id: str = Field(pattern=r"\S")
+    scope: str = Field(pattern=r"\S")
+    starts_on: date
+    ends_on: date
+    annual_allocation_aud: _PublishedDecimal
+    allocation_unit: Literal["AUD/year"]
+    accumulation_ceiling_aud: _PublishedDecimal
+    ceiling_unit: Literal["AUD"]
+    source_id: str = Field(pattern=r"\S")
+    source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    citation: str = Field(pattern=r"\S")
+    policy_source_id: str = Field(pattern=r"\S")
+    policy_source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    policy_citation: str = Field(pattern=r"\S")
+    policy_basis: str = Field(pattern=r"\S")
+
+    @model_validator(mode="after")
+    def valid_period(self) -> Self:
+        """Preserve a nonempty funding period without extrapolating it."""
+        if self.ends_on <= self.starts_on:
+            msg = "Published funding period must be nonempty"
+            raise ValueError(msg)
+        return self
+
+    def check_sources(self, sources: SourceRegistry) -> None:
+        """Require the held primary funding and policy editions."""
+        _check_published_sources(
+            (
+                (self.source_id, self.source_sha256),
+                (self.policy_source_id, self.policy_source_sha256),
+            ),
+            sources,
+        )
+        for source in sources.records:
+            if source.source_id not in (self.source_id, self.policy_source_id):
+                continue
+            if (
+                source.effective_from is not None
+                and self.starts_on < source.effective_from
+            ) or (
+                source.effective_to is not None and self.ends_on > source.effective_to
+            ):
+                msg = "Published funding period exceeds its source interval"
+                raise ValueError(msg)
+
+
 class PublishedWageCandidate(BaseModel):
     """One published salary row awaiting appointment and pay-period review."""
 

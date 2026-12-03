@@ -796,6 +796,10 @@ entitlement. Neither match establishes an actual payment or appointment.
 Seven additional same-named NSW files are later 2023–2025 award editions;
 they remain separate from the historical copies and 2022 rates. The Public
 Hospital Medical Officers PDF has retained qpdf linearization warnings.
+The held TESL bulletin and policy are also linked to the three 2022 staff
+specialist review scopes and a separately typed funding candidate. The salary
+grade is distinct from private-practice Level 1; these links do not establish
+eligibility or enable a default price.
 [Source and workbook comparison](../../reviews/nsw-2022-workbook-source-reconciliation-20261106.md#nsw-health-source-counterparts--4-december-2026)
 
 The scope loader now retains the historical workbook addresses alongside
