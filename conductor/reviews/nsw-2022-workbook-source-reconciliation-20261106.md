@@ -108,6 +108,15 @@ Those two held counterparts match historical filenames, but their current
 status and original-copy byte identities are unverified. The varied award's
 monetary rates must not replace the 2022 gazette rates above.
 
+Seven further same-named NSW Health files identify later award editions:
+the 2023 Health Professional and Medical Salaries award; 2025 Health
+Professionals, administrative, Health Employees, technical and Hospital
+Scientists awards; and the 2023 Public Hospital Medical Officers award varied
+in 2024. Their current status and identity with the historical copies remain
+unverified. They do not establish the 2022 rates or appointment applicability.
+The held Medical Officers PDF produced qpdf linearization and hint-table
+warnings; its diagnostics remain with the private source evidence.
+
 The [salary bulletin, PDF page 2](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/IB2022_033.pdf#page=2)
 separately confirms the Staff Specialist 1, Staff Specialist 5 and Senior
 amounts above and the first-full-pay-period trigger. It names a 17.4% special

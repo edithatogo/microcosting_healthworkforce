@@ -793,6 +793,9 @@ and its conflict with the workbook's SS1–SS5 label. It also identifies the
 workbook's 17.4% attraction-and-retention-labelled value as matching a special
 allowance, while the $38,000 development value matches a Level 1 TESL funding
 entitlement. Neither match establishes an actual payment or appointment.
+Seven additional same-named NSW files are later 2023–2025 award editions;
+they remain separate from the historical copies and 2022 rates. The Public
+Hospital Medical Officers PDF has retained qpdf linearization warnings.
 [Source and workbook comparison](../../reviews/nsw-2022-workbook-source-reconciliation-20261106.md#nsw-health-source-counterparts--4-december-2026)
 
 The scope loader now retains the historical workbook addresses alongside
