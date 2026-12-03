@@ -896,6 +896,17 @@ the focused candidate and unit-quote tests (42 cases); an independently installe
 wheel also priced a reviewed synthetic quote exactly and preserved the later-source
 retrospective case.
 
+### Retrospective quote knowledge — 4 December 2026
+
+The direct-unit quote's `known_from` is a caller assertion. A release checks
+the cited source's recorded publication, approval and retrieval against the
+release knowledge cutoff, and may use a later-published source for earlier
+work. It does not establish that the quote was known on the earlier asserted
+date. Retain separate contemporaneous evidence when that claim matters; this
+does not change source applicability or accept an individual's rate. A focused
+Python 3.15.2 check retained the earlier quote and work dates and the exact
+cost when the source was published and held by the later release cutoff.
+
 ### Calendar-dated wage quote start — 4 December 2026
 
 The published-wage adapter rejects quote intervals starting before a
