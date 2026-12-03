@@ -56,9 +56,15 @@ A known zero still produces a ledger row. Missing/empty inputs are rejected.
 A release requires its identity/method, currency, knowledge date, jurisdiction,
 employer/classification scope, source registry and accepted dated quotes. Every
 quote names its source/hash/citation, denominator unit, amount, effective interval
-and evidence knowledge date. Source, status, units, date bounds and duplicate
-quantity/quote checks are the library's existing checks. A schema-valid accepted
-label cannot establish real-world source authority or individual applicability.
+and caller-asserted knowledge date. The release checks the source's recorded
+publication, approval and retrieval against its own knowledge cutoff. It can
+therefore use a later-published source for retrospective work even when the
+quote's asserted `known_from` is earlier. The later publication date alone does
+not establish that the quote was known on the earlier date; retain evidence of
+that claim separately if it matters. Source, status, units, date bounds and
+duplicate quantity/quote checks are the library's existing checks. A schema-valid
+accepted label cannot establish real-world source authority or individual
+applicability.
 
 A highest request has `mode: "highest"`, a reviewed `rule` and nonempty
 `cases`, with one explicit eligibility fact for every declared alternative.

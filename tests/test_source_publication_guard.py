@@ -112,7 +112,19 @@ def test_unit_quote_cannot_use_a_later_published_source() -> None:
     with pytest.raises(ValueError, match="publication postdates"):
         price_units(changed, (quantity(),))
     later = changed.model_copy(update={"as_known_on": date(2026, 3, 1)})
-    assert_that(price_units(later, (quantity(),)).total == Fraction(10001, 100))
+    result = price_units(later, (quantity(),))
+    assert_that(result.total == Fraction(10001, 100))
+    assert_that(result.rows[0].quote.known_from == date(2026, 1, 1))
+    assert_that(result.rows[0].quantity.valued_on == date(2026, 2, 1))
+    assert_that(later_source.published_on == date(2026, 3, 1))
+    retrieved_later = source(
+        published_on=date(2026, 3, 1),
+        retrieved_at=datetime(2026, 3, 1, tzinfo=UTC),
+    )
+    later_copy = later.model_copy(
+        update={"sources": SourceRegistry(records=(retrieved_later,))},
+    )
+    assert_that(price_units(later_copy, (quantity(),)).total == result.total)
 
 
 def test_separate_overtime_rule_source_obeys_release_cutoff() -> None:
