@@ -828,6 +828,25 @@ operative date of a condition; all broad default prices remain excluded.
 
 ## Phase 2: Historical source recovery and five-state public baseline
 
+### NSW standalone historical award captures — 4 December 2026
+
+The source register now retains three Internet Archive counterparts of named
+NSW Health award URLs: the 2022 Health Professional and Medical Salaries and
+Administrative Staff awards, and the 2021 Health Professionals award. The
+retrieved PDFs match their archive catalogue payload digests. Sampled scope,
+pay-period and salary table pages were visually checked against the existing
+gazette comparison. The 2022 salary and administration figures agree with the
+previously qualified gazette references. Capture dates, retrieval times and
+SHA-256 fingerprints remain distinct from the later 2023–2025 counterparts.
+The original study-file byte identities and individual applicability remain
+unresolved. [Source comparison](../../reviews/nsw-2022-workbook-source-reconciliation-20261106.md#archived-standalone-award-editions--4-december-2026)
+
+The focused follow-up test, Ruff and strict typing passed on Python 3.15.2.
+The installed provider reproduced the updated follow-up report byte for byte;
+all 576 broad decisions and every other report field were unchanged apart from
+the register fingerprint and the three added counterpart records. The source
+archive contains the updated register and test, but no captured PDF or workbook.
+
 - [~] Task: Recover the original instrument editions and supporting schedules.
   - [~] Resolve VIC HPA/MSEBA, grade/reference conflicts and employer-specific
     MCRI bioinformatics applicability; preserve historical/current editions.

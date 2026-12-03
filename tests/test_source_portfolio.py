@@ -569,6 +569,35 @@ def test_sa_casual_consultant_keeps_salary_schemes_separate() -> None:
     assert_that(sources[award].applicability == "unresolved")
 
 
+def assert_archived_counterparts_preserved(
+    historical: list[dict[str, JsonValue]],
+    root: Path,
+) -> None:
+    """Keep both dated archive copies and prior counterpart records in the report."""
+    register = TypeAdapter(dict[str, JsonValue]).validate_json(
+        (
+            root / "conductor/reviews/source-candidate-register-20261106.json"
+        ).read_bytes(),
+    )
+    rows = TypeAdapter(list[dict[str, JsonValue]])
+    registered = {
+        str(row["candidate_id"]): row
+        for row in rows.validate_python(register["records"])
+    }
+    for candidate_id in ("HIST-001", "HIST-002", "HIST-003"):
+        result = next(row for row in historical if row["candidate_id"] == candidate_id)
+        assert_that(
+            result["archived_counterparts"]
+            == registered[candidate_id]["archived_counterparts"],
+        )
+        assert_that(
+            result["official_counterpart"]
+            == registered[candidate_id]["official_counterpart"],
+        )
+        assert_that(result["holding_status"] == "referenced_only_not_held")
+        assert_that(result["applicability_status"] == "unresolved")
+
+
 def test_source_follow_up_preserves_scope_and_historical_identity(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -637,6 +666,7 @@ def test_source_follow_up_preserves_scope_and_historical_identity(
     assert_that(len(verified) == directly_verified)
     assert_that(all(row["next_action"] is None for row in verified))
     assert_that(any(row["cell"] == "Labour - Prices!D18" for row in workbook))
+    assert_archived_counterparts_preserved(historical, root)
     historical_wa = next(row for row in historical if row["candidate_id"] == "HIST-069")
     assert_that(
         historical_wa["historical_map_line"]
