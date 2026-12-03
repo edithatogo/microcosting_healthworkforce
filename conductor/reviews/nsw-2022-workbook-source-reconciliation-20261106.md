@@ -89,14 +89,16 @@ records are retained privately in `nsw-2022-admin-specialist-review.json` and
 its sibling files. The original workbook is unchanged; redistribution rights and
 individual source applicability remain unassessed.
 
-### NSW Health bulletin counterparts — 4 December 2026
+### NSW Health source counterparts — 4 December 2026
 
 NSW Health's archive identifies `IB2022_033` as the Staff Specialists salary
 bulletin and `IB2022_037` as the Staff Specialists' training, education and
-study leave (TESL) funding bulletin. The earlier source map described the
-first more broadly and called the second a salary increase. The retained
-official files are rescinded counterparts; their byte identity with the
-original historical copies is unknown. The [candidate register](source-candidate-register-20261106.json)
+study leave (TESL) funding bulletin. The linked [policy directive `PD2019_043`](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2019_043.pdf)
+governs TESL for Staff Specialists. The earlier source map described the first
+bulletin more broadly, called the second a salary increase and labelled the
+policy as recognition of prior service. The retained official files are
+rescinded counterparts; their byte identity with the original historical
+copies is unknown. The [candidate register](source-candidate-register-20261106.json)
 records their distinct titles, links and fingerprints without changing the
 original-copy or applicability status.
 

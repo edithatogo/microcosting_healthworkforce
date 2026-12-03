@@ -209,11 +209,20 @@
       "document_class": "policy",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Training, Education and Study Leave (TESL) for Staff Specialists",
+      "official_identifier_source": "https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2019_043.pdf",
+      "industrial_system_if_identifier_verified": "New South Wales public sector",
+      "official_counterpart": {
+        "sha256": "0c866b202fd5a795b862bb92cec9ce8cac44ca1fd0d0efff2f5ae3e9fd716eb8",
+        "retrieved_on": "2026-12-04",
+        "status": "rescinded",
+        "historical_copy_byte_identity": "unknown"
+      },
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The historical map labels this as recognition of prior service; the official policy concerns Staff Specialists' training, education and study leave.",
+        "A rescinded official counterpart is held; the original historical file's bytes remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
