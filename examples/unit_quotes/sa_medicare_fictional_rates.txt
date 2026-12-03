@@ -1,0 +1,4 @@
+Fictional procedural payment examples; these are not Medicare rates.
+fictional-item-1: AUD 100.00 per item
+fictional-item-2: AUD 80.00 per item
+fictional-item-3: AUD 60.00 per item

@@ -248,6 +248,42 @@ agreement and Award interaction. General use also requires evidence for
 part-quarter rounding, repeats that extend beyond the cutoff, public holidays,
 and the separate Medicare election. [Immediate recall election and interaction](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=27)
 
+### SA Consultant procedural Medicare election
+
+`price_sa_medicare_recall` and CLI mode `sa_medicare_recall` calculate the
+procedural item terms in clause 38.4.1 for one reviewed immediate recall.
+The caller supplies the verified designation, recall authorisation, effective
+Medicare election, item selection and ordering, and a dated source-qualified
+payment quote for each item. The calculator accepts one to three items because
+the clause specifies those positions; it does not infer treatment of later items.
+
+The first item's quoted payment receives a factor of `13/10`; the second and
+third receive `39/40` each. The result retains the original item quantities of
+one, the base quote ledger, the factors and the exact adjusted item amounts.
+An observed item cannot be evidenced before its date, and evidence must be
+known by the release cutoff. The API does not request patient identity or
+clinical records. It retains supplied inputs in its output, so keep sensitive
+data private. It is not a substitute for the agreement's prescribed timesheet.
+
+The [fictional release](../examples/unit_quotes/sa_medicare_release.json),
+[request](../examples/unit_quotes/sa_medicare_request.json) and
+[payment fixture](../examples/unit_quotes/sa_medicare_fictional_rates.txt)
+use item payments of AUD 100, 80 and 60. Their adjusted amounts are 130, 78
+and 58.50, for exact AUD `533/2`. These are not Medicare rates.
+
+```sh
+.venv/bin/microcosting-healthworkforce-units \
+  --release examples/unit_quotes/sa_medicare_release.json \
+  --request examples/unit_quotes/sa_medicare_request.json \
+  --output /private/path/to/sa-medicare-recall-result.json
+```
+
+This is the item-terms calculation, not total recall pay. The applicable
+three-hour minimum, consultation-only pathway, further items, rounding,
+Medicare eligibility and other agreement or Award interactions require separate
+review. Clause 38.5 addresses overlapping recall payments.
+[Signed agreement, clauses 38.4–38.5](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=27)
+
 ### SA Consultant private-vehicle recall travel
 
 `price_sa_recall_vehicle` and CLI mode `sa_recall_vehicle` price reviewed

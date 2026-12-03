@@ -1,0 +1,99 @@
+{
+  "release_id": "fictional-sa-medicare-recall-example",
+  "currency": "AUD",
+  "as_known_on": "2026-12-04",
+  "jurisdiction": "SA",
+  "employer": "Fictional employer",
+  "classification": "Fictional Consultant",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "sa-2022-agreement-example",
+        "title": "SA Health Salaried Medical Officers Enterprise Agreement 2022",
+        "uri": "https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf",
+        "edition": "Clause 39.1.1, PDF page 27",
+        "jurisdiction": "SA",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "13912dc0b0198c72e8a91420ca058abac4dd547a608b220b0417ecea65b8c530",
+        "retrieved_at": "2026-12-04T00:13:46+10:00",
+        "approved_on": "2022-02-02",
+        "effective_from": "2022-02-02",
+        "verified_through": "2023-01-01",
+        "employers": [
+          "Fictional employer"
+        ],
+        "classifications": [
+          "Fictional Consultant"
+        ],
+        "reason": "Fictional scope assumes a covered appointment and recall journeys; the verification horizon is a fixture boundary, not an agreement expiry."
+      },
+      {
+        "source_id": "fictional-procedural-payments",
+        "title": "Fictional procedural payments for a software example",
+        "uri": "https://example.org/fictional-procedural-payments",
+        "edition": "examples/unit_quotes/sa_medicare_fictional_rates.txt",
+        "jurisdiction": "SA",
+        "kind": "synthetic",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "1b58653090864b89c2e1e86e07b5a9c2e5e9bd358791cb14e690f1a36aeae20c",
+        "retrieved_at": "2026-12-04T00:30:20+10:00",
+        "effective_from": "2022-02-02",
+        "verified_through": "2023-01-01",
+        "employers": [
+          "Fictional employer"
+        ],
+        "classifications": [
+          "Fictional Consultant"
+        ],
+        "reason": "Fictional payment evidence; not an actual Medicare rate or eligibility decision."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "fictional-item-1",
+      "component": "fictional-procedural-item-1",
+      "unit": "item",
+      "amount": "100.00",
+      "starts_on": "2022-02-02",
+      "ends_on": "2023-01-01",
+      "known_from": "2026-12-04",
+      "source_id": "fictional-procedural-payments",
+      "source_sha256": "1b58653090864b89c2e1e86e07b5a9c2e5e9bd358791cb14e690f1a36aeae20c",
+      "citation": "Fictional payment fixture, item 1",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "fictional-item-2",
+      "component": "fictional-procedural-item-2",
+      "unit": "item",
+      "amount": "80.00",
+      "starts_on": "2022-02-02",
+      "ends_on": "2023-01-01",
+      "known_from": "2026-12-04",
+      "source_id": "fictional-procedural-payments",
+      "source_sha256": "1b58653090864b89c2e1e86e07b5a9c2e5e9bd358791cb14e690f1a36aeae20c",
+      "citation": "Fictional payment fixture, item 2",
+      "status": "accepted"
+    },
+    {
+      "quote_id": "fictional-item-3",
+      "component": "fictional-procedural-item-3",
+      "unit": "item",
+      "amount": "60.00",
+      "starts_on": "2022-02-02",
+      "ends_on": "2023-01-01",
+      "known_from": "2026-12-04",
+      "source_id": "fictional-procedural-payments",
+      "source_sha256": "1b58653090864b89c2e1e86e07b5a9c2e5e9bd358791cb14e690f1a36aeae20c",
+      "citation": "Fictional payment fixture, item 3",
+      "status": "accepted"
+    }
+  ]
+}

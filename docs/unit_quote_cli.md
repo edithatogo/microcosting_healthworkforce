@@ -10,7 +10,8 @@ command retain their existing behavior.
 
 ## Runnable synthetic examples
 
-The three files in `examples/unit_quotes/` are fictional contract fixtures.
+The baseline release, snapshot and event files in `examples/unit_quotes/` are
+fictional contract fixtures.
 Their source URL, hash, review/applicability labels, wage amounts and employment
 scope are synthetic. They demonstrate schema and arithmetic, not a held instrument
 or real employee entitlement. Keep real instruments and staff data private.
@@ -294,6 +295,13 @@ for telemedicine. The output keeps both price components, the original
 observations, the worked and payable quantities, and the rule ID.
 Full payroll still requires an accepted hourly rate and evidence of its
 interaction with the other earnings.
+
+## SA Consultant procedural Medicare election
+
+Mode `sa_medicare_recall` applies the reviewed procedural item terms while
+retaining the original item quantities and their source-qualified quotes.
+The [fictional example and limits](recall_windows.md#sa-consultant-procedural-medicare-election)
+show the request, exact amounts and unresolved payroll interactions.
 
 ## SA Consultant recall vehicle travel
 

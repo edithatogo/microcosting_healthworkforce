@@ -6,6 +6,8 @@ recursive-include examples/periodic_allowance *.json
 include examples/unit_quotes/release.json examples/unit_quotes/snapshot.json examples/unit_quotes/events.json
 include examples/unit_quotes/sa_recall_vehicle_release.json examples/unit_quotes/sa_recall_vehicle_request.json
 include examples/unit_quotes/sa_recall_vehicle_fictional_rate.txt
+include examples/unit_quotes/sa_medicare_release.json examples/unit_quotes/sa_medicare_request.json
+include examples/unit_quotes/sa_medicare_fictional_rates.txt
 include conductor/reviews/workforce-*-fine-scope*.json
 include conductor/reviews/workforce-*-source*.json
 include conductor/reviews/workforce-qas-instruments.json

@@ -1321,6 +1321,22 @@ recall still require a reviewed case.
 
 ## Phase 5: Effective-dated activity/roster dynamic costing
 
+### SA Consultant procedural Medicare election — 4 December 2026
+
+The clause 38.4.1 path applies the first three procedural item terms to
+explicitly reviewed and ordered, source-qualified payment quotes. It retains
+one actual item per quote separately from the exact `13/10`, `39/40` and
+`39/40` factors. The fictional example totals `533/2` AUD. The result is
+not total recall pay: the three-hour minimum, consultation-only route,
+additional items, eligibility and other payroll interactions remain open.
+[Example and boundaries](../../../docs/recall_windows.md#sa-consultant-procedural-medicare-election)
+
+Ten focused new cases passed on Python 3.15.2. The existing SA recall paths
+and unit-quote CLI also passed their affected checks after dispatch was grouped.
+A clean installed wheel read the fictional example from the source archive and
+returned the same exact amount and item factors. The archive retained its
+fictional inputs and excluded workbooks.
+
 ### SA Consultant recall vehicle travel — 4 December 2026
 
 The private-vehicle recall path selects the mutually deemed return distance
