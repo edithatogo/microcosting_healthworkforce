@@ -34,13 +34,13 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 419
-_SOURCE_RECORD_COUNT = 251
+_SOURCE_RECORD_COUNT = 253
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
     648,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    244,
+    246,
 )
 
 
@@ -486,6 +486,19 @@ def test_qld_nursing_agreement_is_a_conditional_source_link() -> None:
     assert_that(agreement.holding == "held" and agreement.authority == "primary")
     assert_that(agreement.applicability == "unresolved")
     assert_that(agreement.approved_on == agreement.effective_from == date(2025, 10, 29))
+
+
+def test_cpi_series_and_employer_guide_are_not_accepted_employment_sources() -> None:
+    """Holding the guide and the quarterly data does not prove worker scope."""
+    portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
+    sources = {item.source_id: item for item in portfolio.sources.records}
+    guide = sources["qld-nurses-eb12-cua-faq-2025"]
+    series = sources["abs-brisbane-quarterly-cpi-2026-03"]
+    assert_that(guide.kind == "employer explanatory guide")
+    assert_that(series.kind == "official statistical series")
+    assert_that(guide.sha256 != series.sha256)
+    assert_that(all(item.holding == "held" for item in (guide, series)))
+    assert_that(all(item.applicability == "unresolved" for item in (guide, series)))
 
 
 def test_sa_casual_consultant_keeps_salary_schemes_separate() -> None:

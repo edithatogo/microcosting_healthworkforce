@@ -209,6 +209,46 @@ containing the matching registry and candidate; retain it outside the public
 checkout. Supply the workbook and configuration inputs separately as described
 below.
 
+### Compare conditional wage increases
+
+The installed `wage_increases` module calculates a declared sequence from a
+caller-supplied amount **before** the first increase. Each fraction is expressed
+as a decimal fraction, so `0.03` means 3%. A CPI step adds the positive
+difference between the declared annual index change and the wage increase, up
+to the declared cap. It adds that uplift to the original increase before
+subsequent increases are compounded. The calculation retains exact rational
+amounts and does not round.
+
+For example, save this entirely fictional scenario as `scenario.json`:
+
+```json
+{
+  "amount": "10000",
+  "unit": "year",
+  "steps": [
+    {
+      "effective_on": "2025-04-01",
+      "increase_fraction": "0.03",
+      "cpi": {"annual_change_fraction": "0.042", "cap_fraction": "0.005"}
+    },
+    {"effective_on": "2026-04-01", "increase_fraction": "0.025", "cpi": null}
+  ]
+}
+```
+
+```sh
+python -m microcosting_healthworkforce.wage_increases scenario.json
+```
+
+The first result is exactly `10350`; the second is `42435/4`. The receipt
+includes the request-byte SHA-256 and each unrounded step. `cpi: null` is an
+explicit declaration that no uplift applies to that step; it must not stand for
+an unknown future index. The caller must select the correct index series,
+baseline, eligibility, dates and source evidence. This conditional scenario is
+not an accepted quote, a comparison against an award floor, a backpay payment or
+proof of an employee's entitlement. Do not apply the uplift again to a salary
+schedule that already includes it.
+
 ### Select a published column
 
 With `date_basis` set to `first_full_pay_period`, the declared trigger is
