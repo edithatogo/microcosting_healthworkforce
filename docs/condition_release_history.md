@@ -293,6 +293,13 @@ and unit for each amount. Review eligibility and dated applicability before
 accepting an annual salary or undergraduate hourly rate.
 [Held public wage qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#held-public-wage-schedules--3-december-2026)
 
+Select the cited Queensland HPDO award minimums with
+`--wage-candidates conductor/reviews/workforce-qld-hpdo-award-source-rates.json`.
+The amounts use the payable fortnightly unit and retain the certified reprint
+date. Review the appointment and any applicable agreement before accepting
+an award minimum or using the sourced weekend quantities.
+[Queensland award qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#recovered-sources-and-queensland-award-minimums--3-december-2026)
+
 Select the ACT nursing and midwifery schedules with
 `--wage-candidates conductor/reviews/workforce-act-nursing-wage-source-rates.json`.
 The file retains 61 salary rows across the three pay increases after the

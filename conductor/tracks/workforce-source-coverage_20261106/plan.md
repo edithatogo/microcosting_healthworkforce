@@ -2360,3 +2360,42 @@ The 102 installed module files matched the distribution. Eleven focused tests
 passed on Python 3.15.2. Wage input SHA-256
 `0552931ea232cdb532ffc5bd9998758bf86f4e64373f06dee86fab70b98e0a63`.
 [NT fortnight replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-administrative-fortnightly-salary--3-december-2026)
+
+## Recovered sources and Queensland award minimums — 3 December 2026
+
+The registry now records held copies of five linked editions. The Queensland
+Registrar certified the HPDO award reprint on 11 September 2026 with operation
+from 1 September. The Tasmanian Commission's rural medical filing reasons
+record the separate 31 July 2024 approval and retrospective 1 July 2022
+commencement. The Registry retains the 30 December 2024 nominal expiry.
+[Queensland award reprint](https://www.qirc.qld.gov.au/sites/default/files/2026-09/health_practitioners_010926.pdf)
+· [Tasmanian filing reasons, paragraph 7](https://www.tic.tas.gov.au/__data/assets/pdf_file/0003/771438/2024-TASIC-15-T15145-of-2024-Filing-of-the-Rural-Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf#page=4)
+
+Fresh captures of the 2021 VCGS bioinformatics position description, the
+2022 laboratory technician position description and the 2023 MCRI Athena
+SWAN report match the retained copies. These documents establish the specific
+advertised roles and institutional context. The original two Victorian
+study inputs still need their dated source descriptions and wage evidence.
+[2021 position description](https://static.ethicaljobs.com.au/media/1624405276_2j6YL_.pdf)
+· [2022 position description](https://static.ethicaljobs.com.au/media/1656291062_kDFQF_.pdf)
+· [MCRI report](https://sciencegenderequity.org.au/wp-content/uploads/2024/03/Murdoch-Childrens-Research-Institute-Athena-Swan-Bronze-Award-Application.pdf)
+
+The [award wage candidates](../../reviews/workforce-qld-hpdo-award-source-rates.json)
+retain all 39 HP and 22 dental officer fortnightly minimums in clause 12.3.
+The adjacent annual amounts are the award's reference equivalents. The
+candidate file uses the payable fortnightly column and cites the marked
+points and age-based eligibility. The calendar date identifies the reprint.
+An applicable instrument, appointment and actual pay period govern acceptance.
+[Pay table, PDF pp. 16–18](https://www.qirc.qld.gov.au/sites/default/files/2026-09/health_practitioners_010926.pdf#page=16)
+
+The installed exporter read all 61 candidates from the source distribution.
+All 102 installed module files matched the distribution. The five held source
+fingerprints matched the original bytes. Seventeen focused tests passed on
+Python 3.15.2. Wage input SHA-256
+`1f05a1b3b3a12d8062e3e77934e021ee30e51cd501543bee56e1bfab3fbf4ae4`.
+[Weekend pricing replay](../workforce-conditions-costing-v2_20261106/plan.md#queensland-dental-casual-weekend-award-floor--3-december-2026)
+
+The source follow-up report now has four editions requiring byte recovery.
+They are the two Queensland Health wage pages, the Tasmanian general
+medical predecessor agreement and the journal's published supplement.
+The retained scope and applicability actions are separate from this count.
