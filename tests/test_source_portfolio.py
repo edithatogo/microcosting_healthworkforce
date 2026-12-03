@@ -367,7 +367,11 @@ def test_nsw_historical_awards_keep_pay_points_and_operative_dates_separate() ->
     """The historical candidates retain editions and missing worker scope."""
     portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
     administration = ("nsw-health-admin-award-2021", "nsw-health-admin-award-2022")
-    specialist = ("nsw-staff-specialists-award-2022",)
+    specialist = (
+        "nsw-staff-specialists-award-2022",
+        "nsw-ib2022-037-tesl-funding",
+        "nsw-pd2019-043-tesl-policy",
+    )
     expectations = {
         "administrative_managerial": {
             ("Level 1", "1st Year", administration),
@@ -415,6 +419,10 @@ def test_nsw_historical_awards_keep_pay_points_and_operative_dates_separate() ->
     for record in (newer, sources[specialist[0]]):
         assert_that(record.effective_from == date(2022, 7, 1))
         assert_that(record.holding == "held" and record.applicability == "unresolved")
+    for source_id in specialist[1:]:
+        record = sources[source_id]
+        assert_that(record.holding == "held" and record.authority == "primary")
+        assert_that(record.applicability == "unresolved")
 
 
 def test_queensland_workbook_reference_scopes_keep_streams_and_editions() -> None:
