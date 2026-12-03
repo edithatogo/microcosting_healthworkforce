@@ -200,6 +200,38 @@
       "applicability": "unresolved",
       "retrieved_at": "2026-12-02T09:14:13Z",
       "published_on": "2022-11-04"
+    },
+    {
+      "source_id": "nsw-ib2022-037-tesl-funding",
+      "title": "Staff Specialists’ Training Education and Study Leave - New Funding Entitlement 2022/2023",
+      "uri": "https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/IB2022_037.pdf",
+      "edition": "Rescinded IB2022_037, PDF page 2, 2022/23 Level 1 funding and maximum accumulation.",
+      "jurisdiction": "NSW",
+      "kind": "public health funding bulletin",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "7fa3f2d88ed1575a76fd28a18b608280884369a7fac1054f220da357d44673a8",
+      "retrieved_at": "2026-12-03T16:36:48Z",
+      "published_on": "2022-11-04",
+      "effective_from": "2022-07-01",
+      "effective_to": "2023-07-01",
+      "reason": "The financial-year funding figures were published after the year began. Review the appointment, Level 1 private-practice arrangement, dates and actual approved use; the funding entitlement is not expenditure."
+    },
+    {
+      "source_id": "nsw-pd2019-043-tesl-policy",
+      "title": "Training, Education and Study Leave (TESL) for Staff Specialists",
+      "uri": "https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2019_043.pdf",
+      "edition": "Rescinded PD2019_043, section 5.1, PDF pages 15–16.",
+      "jurisdiction": "NSW",
+      "kind": "public health policy directive",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "0c866b202fd5a795b862bb92cec9ce8cac44ca1fd0d0efff2f5ae3e9fd716eb8",
+      "retrieved_at": "2026-12-03T16:45:32Z",
+      "published_on": "2019-09-03",
+      "reason": "The archived policy was rescinded on 16 March 2026. Review the operative edition, covered appointment, part-time allocation, carry balance and any executive exception."
     }
   ]
 }

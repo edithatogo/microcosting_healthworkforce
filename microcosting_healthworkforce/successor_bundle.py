@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 
 from microcosting_healthworkforce.condition_candidates import (
     PublishedAllowanceCandidates,
+    PublishedFundingCandidate,
     PublishedWageCandidates,
 )
 from microcosting_healthworkforce.source_coverage_handoff import load_coverage_handoff
@@ -110,6 +111,30 @@ def _wage_batches(
     return batches, changes
 
 
+def _funding_batches(
+    inputs: list[bytes],
+    sources: SourceRegistry,
+) -> list[dict[str, object]]:
+    """Bind funding allocations without treating them as paid allowances."""
+    batches: list[dict[str, object]] = []
+    identities: set[tuple[str, str]] = set()
+    for raw in inputs:
+        funding = PublishedFundingCandidate.model_validate_json(raw)
+        funding.check_sources(sources)
+        identity = (funding.source_id.casefold(), funding.candidate_id.casefold())
+        if identity in identities:
+            msg = "Published funding identities must be unique across batches"
+            raise ValueError(msg)
+        identities.add(identity)
+        batches.append(
+            {
+                **funding.model_dump(mode="json"),
+                "input_sha256": sha256(raw).hexdigest(),
+            },
+        )
+    return batches
+
+
 def main(argv: list[str] | None = None) -> None:
     """Write one complete candidate without replacing an existing file."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -130,6 +155,13 @@ def main(argv: list[str] | None = None) -> None:
         default=[],
         help="reviewed allowance schedule JSON within the source root; repeat",
     )
+    parser.add_argument(
+        "--funding-candidates",
+        type=Path,
+        action="append",
+        default=[],
+        help="reviewed funding candidate JSON within the source root; repeat",
+    )
     args = parser.parse_args(argv)
     raw_wages = _read_candidates(
         args.root,
@@ -137,6 +169,7 @@ def main(argv: list[str] | None = None) -> None:
         _DEFAULT_WAGE_CANDIDATES,
     )
     raw_allowances = _read_candidates(args.root, args.allowance_candidates)
+    raw_funding = _read_candidates(args.root, args.funding_candidates)
     lineage = trace_workbook_inputs(
         read_workbook_catalog(args.workbook),
         args.root / "data",
@@ -189,6 +222,10 @@ def main(argv: list[str] | None = None) -> None:
         data["published_allowance_batches"] = allowance_batches
     if allowance_batches:
         changes.append("Bind published allowance grids and unresolved rate references.")
+    funding_batches = _funding_batches(raw_funding, coverage.portfolio.sources)
+    if funding_batches:
+        data["published_funding_candidates"] = funding_batches
+        changes.append("Bind published funding allocations and balance ceilings.")
     bundle = {
         "schema_version": 1,
         "status": "candidate",

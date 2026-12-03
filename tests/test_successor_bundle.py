@@ -3,16 +3,23 @@
 
 import json
 from datetime import date
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
-from pydantic import JsonValue, TypeAdapter
+from pydantic import JsonValue, TypeAdapter, ValidationError
 
 from microcosting_healthworkforce.condition_candidates import (
     PublishedAllowanceCandidates,
+    PublishedFundingCandidate,
     PublishedWageCandidate,
     PublishedWageCandidates,
+)
+from microcosting_healthworkforce.reimbursement import (
+    nsw_level_one_tesl_available_funding,
+    nsw_level_one_tesl_funding,
 )
 from microcosting_healthworkforce.source_coverage_handoff import load_coverage_handoff
 from microcosting_healthworkforce.successor_bundle import main
@@ -20,6 +27,35 @@ from microcosting_healthworkforce.workbook_input_lineage import WorkbookInputLin
 from tests.checks import assert_that
 
 _OBJECT = TypeAdapter(dict[str, JsonValue])
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+
+def _check_multiple_funding(
+    extracted: Path,
+    funding: str,
+    output: Path,
+    run: Callable[[Path, tuple[str, ...], tuple[str, ...], tuple[str, ...]], None],
+) -> None:
+    funding_raw = (extracted / funding).read_bytes()
+    candidate = PublishedFundingCandidate.model_validate_json(funding_raw)
+    alternate = extracted / "alternate-funding.json"
+    alternate.write_text(
+        candidate.model_copy(
+            update={"candidate_id": "second-funding"},
+        ).model_dump_json(),
+        encoding="utf-8",
+    )
+    run(output, (), (), (funding, alternate.name))
+    data = _OBJECT.validate_python(_OBJECT.validate_json(output.read_bytes())["data"])
+    rows = TypeAdapter(list[dict[str, JsonValue]]).validate_python(
+        data["published_funding_candidates"],
+    )
+    assert_that(
+        [row["candidate_id"] for row in rows]
+        == [candidate.candidate_id, "second-funding"],
+    )
 
 
 def test_successor_bundle_binds_reviewed_data_and_preserves_existing_file(
@@ -40,6 +76,7 @@ def test_successor_bundle_binds_reviewed_data_and_preserves_existing_file(
     original = output.read_bytes()
     bundle = _OBJECT.validate_json(original)
     data = _OBJECT.validate_python(bundle["data"])
+    assert_that("published_funding_candidates" not in data)
     lineage = TypeAdapter(WorkbookInputLineage).validate_python(data["v1_to_v2"])
     coverage = _OBJECT.validate_python(data["source_coverage"])
     published = _OBJECT.validate_python(data["published_wages"])
@@ -76,6 +113,88 @@ def test_successor_bundle_binds_reviewed_data_and_preserves_existing_file(
         main(args)
     assert_that(output.read_bytes() == original)
     assert_that(set(tmp_path.iterdir()) == {output})
+
+
+def test_successor_bundle_keeps_funding_separate_and_source_bound(
+    tmp_path: Path,
+) -> None:
+    """Freeze funding and its ceiling without turning either into a payment."""
+    root = Path(__file__).resolve().parents[1]
+    relative = "conductor/reviews/workforce-nsw-tesl-funding-source-candidates.json"
+    raw = (root / relative).read_bytes()
+    candidate = PublishedFundingCandidate.model_validate_json(raw)
+    handoff = load_coverage_handoff(root)
+    candidate.check_sources(handoff.portfolio.sources)
+    sources = {item.source_id: item for item in handoff.portfolio.sources.records}
+    assert_that(sources[candidate.source_id].applicability == "unresolved")
+    assert_that(sources[candidate.policy_source_id].applicability == "unresolved")
+    output = tmp_path / "funding.json"
+    args = [
+        "--root",
+        str(root),
+        "--workbook",
+        str(root / "data" / "Labour Model - v3, 20240328.xlsx"),
+        "--funding-candidates",
+        relative,
+        "--output",
+        str(output),
+    ]
+    main(args)
+    data = _OBJECT.validate_python(_OBJECT.validate_json(output.read_bytes())["data"])
+    assert_that(
+        data["published_funding_candidates"]
+        == [
+            {
+                **candidate.model_dump(mode="json"),
+                "input_sha256": sha256(raw).hexdigest(),
+            },
+        ],
+    )
+    assert_that(candidate.status == "candidate")
+    assert_that(candidate.allocation_unit == "AUD/year")
+    assert_that(candidate.ceiling_unit == "AUD")
+    assert_that("published_allowances" not in data)
+    credit = nsw_level_one_tesl_funding(
+        Fraction(candidate.annual_allocation_aud),
+        Fraction(3, 5),
+    )
+    expected_credit = Fraction(22800)
+    expected_ceiling = Fraction(76000)
+    assert_that(credit == expected_credit)
+    assert_that(
+        nsw_level_one_tesl_available_funding(
+            credit,
+            Fraction(55000),
+            accumulation_ceiling=Fraction(candidate.accumulation_ceiling_aud),
+        )
+        == expected_ceiling,
+    )
+    bad_source = candidate.model_copy(update={"policy_source_sha256": "0" * 64})
+    with pytest.raises(ValueError, match="held primary source"):
+        bad_source.check_sources(handoff.portfolio.sources)
+    outside = candidate.model_copy(update={"ends_on": date(2023, 7, 2)})
+    with pytest.raises(ValueError, match="source interval"):
+        outside.check_sources(handoff.portfolio.sources)
+    with pytest.raises(ValueError, match="nonempty"):
+        PublishedFundingCandidate.model_validate(
+            candidate.model_dump() | {"ends_on": candidate.starts_on},
+        )
+    for invalid in (
+        {"status": "accepted"},
+        {"ceiling_unit": "AUD/year"},
+        {"annual_allocation_aud": "NaN"},
+    ):
+        with pytest.raises(ValidationError):
+            PublishedFundingCandidate.model_validate(candidate.model_dump() | invalid)
+    for unit in ("allocation_unit", "ceiling_unit"):
+        missing_unit = candidate.model_dump()
+        del missing_unit[unit]
+        with pytest.raises(ValidationError):
+            PublishedFundingCandidate.model_validate(missing_unit)
+    duplicate = tmp_path / "duplicate.json"
+    with pytest.raises(ValueError, match="unique across batches"):
+        main([*args[:-2], "--funding-candidates", relative, "--output", str(duplicate)])
+    assert_that(not duplicate.exists())
 
 
 def test_successor_bundle_binds_selected_published_rates(
@@ -181,17 +300,18 @@ def test_successor_bundle_binds_multiple_source_editions(
     """Retain each source, reject duplicates and preserve source namespaces."""
     root = Path(__file__).resolve().parents[1]
     extracted = tmp_path / "archive"
-    handoff = load_coverage_handoff(root)
     qld = "conductor/reviews/workforce-qld-hpdo-development-source-rates.json"
     nt = "conductor/reviews/workforce-nt-medical-allowance-source-rates.json"
     national = "conductor/reviews/workforce-national-award-source-rates.json"
     history = "conductor/reviews/workforce-historical-wage-source-rates.json"
+    funding = "conductor/reviews/workforce-nsw-tesl-funding-source-candidates.json"
     for name in (
-        *handoff.input_sha256,
+        *load_coverage_handoff(root).input_sha256,
         national,
         history,
         qld,
         nt,
+        funding,
         "data/formulas.json",
         "data/dsa_scenarios.json",
         "data/psa_scenarios.json",
@@ -204,6 +324,7 @@ def test_successor_bundle_binds_multiple_source_editions(
         output: Path,
         wages: tuple[str, ...] = (),
         allowances: tuple[str, ...] = (),
+        funding_candidates: tuple[str, ...] = (),
     ) -> None:
         args = [
             "--root",
@@ -213,10 +334,13 @@ def test_successor_bundle_binds_multiple_source_editions(
             "--output",
             str(output),
         ]
-        for value in wages:
-            args.extend(("--wage-candidates", value))
-        for value in allowances:
-            args.extend(("--allowance-candidates", value))
+        for option, values in (
+            ("--wage-candidates", wages),
+            ("--allowance-candidates", allowances),
+            ("--funding-candidates", funding_candidates),
+        ):
+            for value in values:
+                args.extend((option, value))
         main(args)
 
     output = tmp_path / "combined.json"
@@ -246,6 +370,8 @@ def test_successor_bundle_binds_multiple_source_editions(
         separators=(",", ":"),
     ).encode("utf-8")
     assert_that(bundle["data_release_sha256"] == sha256(data_bytes).hexdigest())
+
+    _check_multiple_funding(extracted, funding, tmp_path / "two-funding.json", run)
 
     qld_batch = PublishedAllowanceCandidates.model_validate_json(
         (extracted / qld).read_bytes(),

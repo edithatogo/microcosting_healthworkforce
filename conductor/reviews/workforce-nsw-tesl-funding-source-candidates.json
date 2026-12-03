@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "candidate_id": "nsw-level1-tesl-funding-2022-23",
+  "scope": "NSW Staff Specialists with a reviewed Level 1 private-practice arrangement, for the 2022/23 financial year. Salary grade and private-practice level are distinct. Confirm the appointment, funding entitlement, date and approved use before any costing.",
+  "starts_on": "2022-07-01",
+  "ends_on": "2023-07-01",
+  "annual_allocation_aud": "38000",
+  "allocation_unit": "AUD/year",
+  "accumulation_ceiling_aud": "76000",
+  "ceiling_unit": "AUD",
+  "source_id": "nsw-ib2022-037-tesl-funding",
+  "source_sha256": "7fa3f2d88ed1575a76fd28a18b608280884369a7fac1054f220da357d44673a8",
+  "citation": "IB2022_037, PDF page 2, Level 1 allocation and maximum accumulation for year ending 30 June 2023.",
+  "policy_source_id": "nsw-pd2019-043-tesl-policy",
+  "policy_source_sha256": "0c866b202fd5a795b862bb92cec9ce8cac44ca1fd0d0efff2f5ae3e9fd716eb8",
+  "policy_citation": "PD2019_043 section 5.1, PDF pages 15–16.",
+  "policy_basis": "Annual part-time funding is pro rata; the accumulation ceiling is based on the full-time entitlement unless otherwise approved. Funding is an entitlement, not proof of an expense or cash payment."
+}

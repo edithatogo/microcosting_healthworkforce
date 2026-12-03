@@ -896,6 +896,30 @@ the focused candidate and unit-quote tests (42 cases); an independently installe
 wheel also priced a reviewed synthetic quote exactly and preserved the later-source
 retrospective case.
 
+### NSW TESL funding candidate — 4 December 2026
+
+The successor command accepts separately selected funding candidates. Each
+keeps an annual allocation, an accumulated-balance ceiling, explicit units,
+the funding period and separate held primary bulletin and policy fingerprints.
+Source interval mismatches, invalid units and duplicate candidate identities are
+rejected. The output remains a candidate and cannot become an automatic wage,
+allowance or expense. The NSW 2022/23 reference records AUD 38,000 annual
+full-time funding and a separate AUD 76,000 maximum balance. The historical
+bulletin was published during that financial year; appointment applicability,
+knowledge date, approved use and any executive exception remain separate.
+[Funding candidate](../../../docs/condition_release_history.md#freeze-published-funding-candidates)
+
+Six affected successor and source-portfolio tests passed on Python 3.15.2;
+the two funding and multiple-batch cases passed again after extending their
+boundary checks. Ruff, strict typing and actionlint passed. An offline-built
+wheel, installed outside the checkout, and the extracted source archive
+reproduced the reviewed-source candidate JSON byte for byte using the retained
+workbook. The archive includes the three model configurations and excludes
+workbooks and source PDFs. A fictional 3/5 appointment produced AUD 22,800
+annual credit and AUD 76,000 available funding after the ceiling; its declared
+claims cost AUD 2,000, while no claims cost zero. This is arithmetic evidence,
+not an actual entitlement or payment.
+
 - [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [ ] Independently inspect sampled and material numeric/rule citations and full
     release diffs; report source verification separately from model-method acceptance.

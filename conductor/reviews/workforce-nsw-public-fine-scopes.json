@@ -181,7 +181,9 @@
       "pay_point": "1",
       "instrument_family": "Staff Specialists (State) Award",
       "source_ids": [
-        "nsw-staff-specialists-award-2022"
+        "nsw-staff-specialists-award-2022",
+        "nsw-ib2022-037-tesl-funding",
+        "nsw-pd2019-043-tesl-policy"
       ]
     },
     {
@@ -194,7 +196,9 @@
       "pay_point": "5",
       "instrument_family": "Staff Specialists (State) Award",
       "source_ids": [
-        "nsw-staff-specialists-award-2022"
+        "nsw-staff-specialists-award-2022",
+        "nsw-ib2022-037-tesl-funding",
+        "nsw-pd2019-043-tesl-policy"
       ]
     },
     {
@@ -207,7 +211,9 @@
       "pay_point": "Senior",
       "instrument_family": "Staff Specialists (State) Award",
       "source_ids": [
-        "nsw-staff-specialists-award-2022"
+        "nsw-staff-specialists-award-2022",
+        "nsw-ib2022-037-tesl-funding",
+        "nsw-pd2019-043-tesl-policy"
       ]
     }
   ],
