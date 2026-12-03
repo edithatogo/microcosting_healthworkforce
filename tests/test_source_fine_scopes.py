@@ -151,6 +151,9 @@ def test_published_victorian_review_keeps_study_scopes_unresolved() -> None:
     assert_that(
         {record.source_id for record in sources.records if record.holding == "held"}
         == {
+            "mcri-athena-swan-2023",
+            "vcgs-2021-bioinformatics-comparator",
+            "vcgs-2022-technician-comparator",
             "vic-health-allied-admin-agreement-2021-2025",
             "vic-medical-scientists-agreement-2021-2025",
             "vic-medical-specialists-agreement-2022-2026",
