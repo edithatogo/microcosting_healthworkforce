@@ -9,10 +9,10 @@
     "schema_version": 1,
     "records": [
       {
-        "source_id": "sa-2022-agreement-example",
+        "source_id": "sa-2022-consultation-agreement-example",
         "title": "SA Health Salaried Medical Officers Enterprise Agreement 2022",
         "uri": "https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf",
-        "edition": "Clause 39.1.1, PDF page 27",
+        "edition": "Clause 38.4.2 and Schedule 4.4, PDF pages 27 and 51",
         "jurisdiction": "SA",
         "kind": "synthetic",
         "holding": "held",
@@ -29,7 +29,7 @@
         "classifications": [
           "Fictional Consultant"
         ],
-        "reason": "Fictional scope assumes a covered appointment and recall journeys; the verification horizon is a fixture boundary, not an agreement expiry."
+        "reason": "Fictional scope assumes a covered appointment and consultation-only recall; the verification horizon is a fixture boundary, not an agreement expiry."
       },
       {
         "source_id": "fictional-hourly-basis",
@@ -78,7 +78,7 @@
       "quote_id": "schedule-4-4",
       "component": "agreement-schedule-4-4",
       "amount": "38.48",
-      "source_id": "sa-2022-agreement-example",
+      "source_id": "sa-2022-consultation-agreement-example",
       "source_sha256": "13912dc0b0198c72e8a91420ca058abac4dd547a608b220b0417ecea65b8c530",
       "citation": "2022 agreement Schedule 4.4, PDF page 51; step 1-4, reviewed pay-period column"
     }
