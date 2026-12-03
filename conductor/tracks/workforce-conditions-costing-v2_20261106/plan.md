@@ -3039,3 +3039,32 @@ and corresponding level and pay point remain declared case inputs, including
 the separate EB12 experience increment eligibility. Fourteen affected
 source tests and focused Ruff and basedpyright checks passed.
 [EB12 clause 2.2.4 and Schedule 1](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb157.pdf#page=55)
+
+### Queensland EB12 experience increment — 3 December 2026
+
+The installed unit-quote CLI selects the ordinary or 4E pay point for
+each reviewed OO2 and OO3 quantity. One rule models the full-time and
+part-time threshold and the three casual thresholds. The caller supplies
+reviewed continuity after the EB12 contract-break and public-holiday
+qualification, the applicable wage quote and the valuation date. All
+pricing uses the existing exact unit-quote engine.
+[EB12 clause 13.1, PDF p. 47](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb157.pdf#page=47)
+· [CLI inputs](../../../docs/unit_quote_cli.md#queensland-eb12-experience-increment)
+
+A clean wheel on Python 3.15.2 used the held agreement and the exact
+published September 2026 amounts. Each fictional case priced two
+explicit half-fortnight equivalents and selected the ordinary point
+followed by 4E.
+
+| Operational stream | Level | Reviewed work pattern | Exact AUD |
+| --- | ---: | --- | ---: |
+| Queensland Public Service | 2 | Full-time | `53963/20` |
+| Queensland Public Service | 3 | Casual | `28691/10` |
+| Hospital and Health Service | 2 | Part-time | `5425/2` |
+| Hospital and Health Service | 3 | Casual | `14492/5` |
+
+Forty focused checks passed, covering the boundary of each threshold,
+an unavailable applicable quote, incomplete history, evidence dates and
+source admission. The installed wheel matched all 102 source module
+files. The two original snapshot and events fixtures produced
+byte-identical installed outputs.
