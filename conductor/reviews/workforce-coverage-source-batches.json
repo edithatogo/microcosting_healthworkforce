@@ -77,6 +77,10 @@
     "national-award-scopes": {
       "inventory": "conductor/reviews/workforce-national-award-fine-scopes.json",
       "registry": "conductor/reviews/workforce-national-award-sources.json"
+    },
+    "contracted-service-fees": {
+      "inventory": "conductor/reviews/workforce-contracted-service-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-contracted-service-sources.json"
     }
   }
 }

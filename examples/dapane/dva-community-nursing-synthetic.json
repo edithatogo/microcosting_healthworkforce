@@ -1,0 +1,113 @@
+{
+  "release": {
+    "release_id": "dva-community-nursing-synthetic",
+    "currency": "AUD",
+    "as_known_on": "2026-12-03",
+    "jurisdiction": "AUS",
+    "employer": "Fictional DVA contracted community nursing provider",
+    "classification": "DVA community nursing NL03",
+    "sources": {
+      "records": [
+        {
+          "source_id": "dva-contracted-community-nursing-fees-20260701",
+          "title": "DVA Community Nursing Schedule of Fees",
+          "uri": "https://www.dva.gov.au/sites/default/files/2026-06/community-nursing-schedule-of-fees-effective-1-july-2026.pdf",
+          "edition": "28-day claim periods starting from 1 July 2026; Annexure B",
+          "jurisdiction": "AUS",
+          "kind": "contract fee schedule",
+          "holding": "held",
+          "authority": "primary",
+          "applicability": "verified",
+          "sha256": "2e47655ca5cb9628689ebe92c862775a968752088e9f585ed8383e9a1afe54c8",
+          "retrieved_at": "2026-12-03T06:47:46Z",
+          "effective_from": "2026-07-01",
+          "effective_to": "2026-08-01",
+          "reason": "Fictional approved service scope for an exact fee replay.",
+          "employers": [
+            "Fictional DVA contracted community nursing provider"
+          ],
+          "classifications": [
+            "DVA community nursing NL03"
+          ],
+          "verified_through": "2026-08-01"
+        },
+        {
+          "source_id": "dva-contracted-community-nursing-fees-20260801",
+          "title": "DVA Community Nursing Schedule of Fees",
+          "uri": "https://www.dva.gov.au/sites/default/files/2026-07/community-nursing-schedule-of-fees-effective-1august2026.pdf",
+          "edition": "28-day claim periods starting from 1 August 2026; Annexure B",
+          "jurisdiction": "AUS",
+          "kind": "contract fee schedule",
+          "holding": "held",
+          "authority": "primary",
+          "applicability": "verified",
+          "sha256": "c269939f0736005b5be02085ef2855e7ab54a5d70b0438e38136a85b55b91477",
+          "retrieved_at": "2026-12-03T06:47:46Z",
+          "effective_from": "2026-08-01",
+          "supersedes": [
+            "dva-contracted-community-nursing-fees-20260701"
+          ],
+          "reason": "Fictional approved service scope for an exact fee replay.",
+          "employers": [
+            "Fictional DVA contracted community nursing provider"
+          ],
+          "classifications": [
+            "DVA community nursing NL03"
+          ],
+          "verified_through": "2026-08-29"
+        }
+      ]
+    },
+    "quotes": [
+      {
+        "quote_id": "nl03-july-claim",
+        "component": "DVA community nursing NL03",
+        "unit": "claim_period_28_days",
+        "amount": "235.45",
+        "starts_on": "2026-07-31",
+        "ends_on": "2026-08-01",
+        "known_from": "2026-12-03",
+        "source_id": "dva-contracted-community-nursing-fees-20260701",
+        "source_sha256": "2e47655ca5cb9628689ebe92c862775a968752088e9f585ed8383e9a1afe54c8",
+        "citation": "DVA Community Nursing Schedule of Fees, 1 July 2026, PDF p. 1, NL03.",
+        "status": "accepted"
+      },
+      {
+        "quote_id": "nl03-august-claim",
+        "component": "DVA community nursing NL03",
+        "unit": "claim_period_28_days",
+        "amount": "239.60",
+        "starts_on": "2026-08-28",
+        "ends_on": "2026-08-29",
+        "known_from": "2026-12-03",
+        "source_id": "dva-contracted-community-nursing-fees-20260801",
+        "source_sha256": "c269939f0736005b5be02085ef2855e7ab54a5d70b0438e38136a85b55b91477",
+        "citation": "DVA Community Nursing Schedule of Fees, 1 August 2026, PDF p. 1, NL03.",
+        "status": "accepted"
+      }
+    ]
+  },
+  "request": {
+    "mode": "events",
+    "quantities": [
+      {
+        "quantity_id": "nl03-july-claim-quantity",
+        "quote_id": "nl03-july-claim",
+        "unit": "claim_period_28_days",
+        "quantity": "1",
+        "valued_on": "2026-07-31",
+        "quantity_kind": "analyst_assumption",
+        "basis": "Fictional approved claim item, fee exclusive of GST."
+      },
+      {
+        "quantity_id": "nl03-august-claim-quantity",
+        "quote_id": "nl03-august-claim",
+        "unit": "claim_period_28_days",
+        "quantity": "1",
+        "valued_on": "2026-08-28",
+        "quantity_kind": "analyst_assumption",
+        "basis": "Fictional approved claim item, fee exclusive of GST."
+      }
+    ]
+  }
+}

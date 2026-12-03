@@ -977,6 +977,28 @@ need the placement, governing agency instrument and any applicable order.
 Employer agreements and contracted-service prices still require their
 own review.
 
+### Published provider tariffs — 3 December 2026
+
+The contracted-services batch links eight DVA community nursing scopes
+and one NSW dental voucher scope. Both use the installed unit-quote CLI
+with supplied service quantities, the exact fee edition and the applicable
+valuation date. The DVA example values one approved NL03 claim from each
+edition at AUD 475.05 in total. The NSW example values one approved general
+care voucher examination at AUD 61.61. Both examples exclude GST.
+[Sources and exact examples](../../../docs/unit_quote_cli.md#contracted-service-fees)
+
+The candidate handoff covers 489 of 576 broad cells with a conditional
+reference. The remaining 87 contracted-service cells still need an
+applicable service arrangement or a supported disposition. The price for an
+actual service requires its governing provider terms, eligibility, item and
+date. All 576 default costs remain excluded.
+[Coverage review](../../reviews/workforce-costing-scope-20261130.md#contracted-community-nursing-and-dental-services--3-december-2026)
+
+The extracted source archive supplied the source handoff and both fixtures.
+Its 104 runtime modules matched the previously qualified installed wheel byte
+for byte. That wheel reproduced both exact totals outside the checkout on
+Python 3.15.2 using the archive inputs.
+
 ### Research appointment review — 2 December 2026
 
 Nine held university sources add 12 appointment scopes. Four existing public

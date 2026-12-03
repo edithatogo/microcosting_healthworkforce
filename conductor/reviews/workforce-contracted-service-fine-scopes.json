@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "dva-contracted-community-nursing-act",
+      "jurisdiction": "ACT",
+      "employer_class": "DVA contracted Community Nursing provider",
+      "occupation": "Community nursing in an approved DVA episode",
+      "instrument_family": "DVA Community Nursing agreement and annexures",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-contracted-community-nursing-notes-jul-2026",
+        "dva-contracted-community-nursing-fees-20260701",
+        "dva-contracted-community-nursing-fees-20260801"
+      ]
+    },
+    {
+      "scope_id": "dva-contracted-community-nursing-nsw",
+      "jurisdiction": "NSW",
+      "employer_class": "DVA contracted Community Nursing provider",
+      "occupation": "Community nursing in an approved DVA episode",
+      "instrument_family": "DVA Community Nursing agreement and annexures",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-contracted-community-nursing-notes-jul-2026",
+        "dva-contracted-community-nursing-fees-20260701",
+        "dva-contracted-community-nursing-fees-20260801"
+      ]
+    },
+    {
+      "scope_id": "dva-contracted-community-nursing-nt",
+      "jurisdiction": "NT",
+      "employer_class": "DVA contracted Community Nursing provider",
+      "occupation": "Community nursing in an approved DVA episode",
+      "instrument_family": "DVA Community Nursing agreement and annexures",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-contracted-community-nursing-notes-jul-2026",
+        "dva-contracted-community-nursing-fees-20260701",
+        "dva-contracted-community-nursing-fees-20260801"
+      ]
+    },
+    {
+      "scope_id": "dva-contracted-community-nursing-qld",
+      "jurisdiction": "QLD",
+      "employer_class": "DVA contracted Community Nursing provider",
+      "occupation": "Community nursing in an approved DVA episode",
+      "instrument_family": "DVA Community Nursing agreement and annexures",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-contracted-community-nursing-notes-jul-2026",
+        "dva-contracted-community-nursing-fees-20260701",
+        "dva-contracted-community-nursing-fees-20260801"
+      ]
+    },
+    {
+      "scope_id": "dva-contracted-community-nursing-sa",
+      "jurisdiction": "SA",
+      "employer_class": "DVA contracted Community Nursing provider",
+      "occupation": "Community nursing in an approved DVA episode",
+      "instrument_family": "DVA Community Nursing agreement and annexures",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-contracted-community-nursing-notes-jul-2026",
+        "dva-contracted-community-nursing-fees-20260701",
+        "dva-contracted-community-nursing-fees-20260801"
+      ]
+    },
+    {
+      "scope_id": "dva-contracted-community-nursing-tas",
+      "jurisdiction": "TAS",
+      "employer_class": "DVA contracted Community Nursing provider",
+      "occupation": "Community nursing in an approved DVA episode",
+      "instrument_family": "DVA Community Nursing agreement and annexures",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-contracted-community-nursing-notes-jul-2026",
+        "dva-contracted-community-nursing-fees-20260701",
+        "dva-contracted-community-nursing-fees-20260801"
+      ]
+    },
+    {
+      "scope_id": "dva-contracted-community-nursing-vic",
+      "jurisdiction": "VIC",
+      "employer_class": "DVA contracted Community Nursing provider",
+      "occupation": "Community nursing in an approved DVA episode",
+      "instrument_family": "DVA Community Nursing agreement and annexures",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-contracted-community-nursing-notes-jul-2026",
+        "dva-contracted-community-nursing-fees-20260701",
+        "dva-contracted-community-nursing-fees-20260801"
+      ]
+    },
+    {
+      "scope_id": "dva-contracted-community-nursing-wa",
+      "jurisdiction": "WA",
+      "employer_class": "DVA contracted Community Nursing provider",
+      "occupation": "Community nursing in an approved DVA episode",
+      "instrument_family": "DVA Community Nursing agreement and annexures",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "dva-contracted-community-nursing-notes-jul-2026",
+        "dva-contracted-community-nursing-fees-20260701",
+        "dva-contracted-community-nursing-fees-20260801"
+      ]
+    },
+    {
+      "scope_id": "nsw-ohffss-contracted-dental-vouchers",
+      "jurisdiction": "NSW",
+      "employer_class": "NSW OHFFSS enrolled dental business",
+      "occupation": "Registered private dental practitioner under OHFFSS",
+      "instrument_family": "NSW OHFFSS provider terms and authorised voucher",
+      "effective_from": "2026-07-01",
+      "source_ids": [
+        "nsw-ohffss-policy-pd2026-006",
+        "nsw-ohffss-provider-fees-20260701"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "dva-contracted-community-nursing-act",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "nursing_midwifery",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-contracted-community-nursing-nsw",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "nursing_midwifery",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-contracted-community-nursing-nt",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "nursing_midwifery",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-contracted-community-nursing-qld",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "nursing_midwifery",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-contracted-community-nursing-sa",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "nursing_midwifery",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-contracted-community-nursing-tas",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "nursing_midwifery",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-contracted-community-nursing-vic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "nursing_midwifery",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "dva-contracted-community-nursing-wa",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "nursing_midwifery",
+        "sector": "contracted_service"
+      }
+    },
+    {
+      "scope_id": "nsw-ohffss-contracted-dental-vouchers",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "dental",
+        "sector": "contracted_service"
+      }
+    }
+  ]
+}

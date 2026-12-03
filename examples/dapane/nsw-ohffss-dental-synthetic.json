@@ -1,0 +1,65 @@
+{
+  "release": {
+    "release_id": "nsw-ohffss-dental-synthetic",
+    "currency": "AUD",
+    "as_known_on": "2026-12-03",
+    "jurisdiction": "NSW",
+    "employer": "Fictional OHFFSS enrolled NSW dental business",
+    "classification": "OHFFSS 011 general care voucher",
+    "sources": {
+      "records": [
+        {
+          "source_id": "nsw-ohffss-provider-fees-20260701",
+          "title": "NSW Oral Health Fee for Service Scheme Schedule of Fees",
+          "uri": "https://www.health.nsw.gov.au/oralhealth/Factsheets/fee-for-service-scheme-schedule.pdf",
+          "edition": "Effective 1 July 2026; voucher classes and authorised service fees",
+          "jurisdiction": "NSW",
+          "kind": "provider fee schedule",
+          "holding": "held",
+          "authority": "primary",
+          "applicability": "verified",
+          "sha256": "818ed7f7ffbfda3e897a34fced652cf1eb4b7a615a8609387a70cf95f460fe94",
+          "retrieved_at": "2026-12-03T06:49:01Z",
+          "effective_from": "2026-07-01",
+          "reason": "Fictional approved service scope for an exact fee replay.",
+          "employers": [
+            "Fictional OHFFSS enrolled NSW dental business"
+          ],
+          "classifications": [
+            "OHFFSS 011 general care voucher"
+          ],
+          "verified_through": "2026-08-29"
+        }
+      ]
+    },
+    "quotes": [
+      {
+        "quote_id": "general-voucher-examination",
+        "component": "OHFFSS 011 general care voucher",
+        "unit": "authorised_voucher_item",
+        "amount": "61.61",
+        "starts_on": "2026-08-28",
+        "ends_on": "2026-08-29",
+        "known_from": "2026-12-03",
+        "source_id": "nsw-ohffss-provider-fees-20260701",
+        "source_sha256": "818ed7f7ffbfda3e897a34fced652cf1eb4b7a615a8609387a70cf95f460fe94",
+        "citation": "NSW OHFFSS Schedule of Fees, effective 1 July 2026, PDF p. 1, item 011, general care voucher.",
+        "status": "accepted"
+      }
+    ]
+  },
+  "request": {
+    "mode": "events",
+    "quantities": [
+      {
+        "quantity_id": "general-voucher-examination-quantity",
+        "quote_id": "general-voucher-examination",
+        "unit": "authorised_voucher_item",
+        "quantity": "1",
+        "valued_on": "2026-08-28",
+        "quantity_kind": "analyst_assumption",
+        "basis": "Fictional approved claim item, fee exclusive of GST."
+      }
+    ]
+  }
+}
