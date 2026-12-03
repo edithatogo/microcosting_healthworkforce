@@ -1338,6 +1338,8 @@ on Python 3.15.2. An isolated installed wheel ran the fictional request outside
 the checkout and returned the two selected distance bases and exact total
 `403/20` AUD. The fictional rate fixture's hash and the separately held
 agreement hash were checked; neither makes the fictional appointment real.
+The source archive retains the three example files, excludes workbooks and
+passed all 11 private-vehicle cases from its extracted source.
 
 ### SA Consultant regular remote-call and recall
 
