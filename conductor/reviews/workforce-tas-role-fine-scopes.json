@@ -81,9 +81,14 @@
       "employer_class": "Tasmanian Department of Health; individual appointment to be confirmed",
       "occupation": "Intensive Care Paramedic",
       "classification": "Intensive Care Paramedic",
-      "instrument_family": "Ambulance Tasmania Award",
+      "instrument_family": "Ambulance Tasmania Award and Ambulance Tasmania Industrial Agreement 2025",
       "source_ids": [
-        "tas-doh-ic-paramedic-register-2026"
+        "tas-doh-ic-paramedic-register-2026",
+        "tas-ambulance-agreement-2025",
+        "tas-ambulance-agreement-2025-decision",
+        "tas-ambulance-agreement-2025-annexure",
+        "tas-ambulance-award-s004-2026",
+        "tas-ambulance-award-s004-2026-decision"
       ]
     },
     {

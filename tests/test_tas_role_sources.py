@@ -280,3 +280,72 @@ def test_tas_nursing_and_allied_wages_retain_approved_base_columns() -> None:
         (allied, "AHP6-G3-Y2", date(2027, 9, 1)): "214150",
     }
     assert_that({key: salary[key] for key in expected} == expected)
+
+
+def test_tas_ambulance_wages_keep_legacy_increments_and_later_salary_columns() -> None:
+    """Retain the source dates and avoid inferring translated classifications."""
+    root = Path(__file__).resolve().parents[1]
+    portfolio = load_coverage_handoff(root).portfolio
+    agreement = "tas-ambulance-agreement-2025"
+    award = "tas-ambulance-award-s004-2026"
+    role = next(
+        row
+        for row in portfolio.inventory.targets
+        if row.scope_id == "tas-doh-intensive-care-paramedic"
+    )
+    source_ids = {
+        agreement,
+        award,
+        f"{agreement}-decision",
+        f"{agreement}-annexure",
+        f"{award}-decision",
+    }
+    assert_that(source_ids <= set(role.source_ids))
+    sources = {record.source_id: record for record in portfolio.sources.records}
+    assert_that(all(sources[key].applicability == "unresolved" for key in source_ids))
+    assert_that(sources[agreement].effective_from == date(2025, 7, 1))
+    assert_that(sources[agreement].approved_on == date(2026, 8, 11))
+    wages = PublishedWageCandidates.model_validate_json(
+        (
+            root / "conductor/reviews/workforce-tas-ambulance-wage-source-rates.json"
+        ).read_bytes(),
+    )
+    wages.check_sources(portfolio.sources)
+    legacy, current, scheduled = date(2025, 12, 1), date(2026, 12, 1), date(2027, 9, 1)
+    assert_that(
+        Counter(row.trigger_on for row in wages.records)
+        == {
+            legacy: 5,
+            current: 67,
+            scheduled: 67,
+        },
+    )
+    assert_that(
+        all(
+            row.source_id == agreement
+            and row.date_basis == "first_full_pay_period"
+            and row.amounts_aud.keys() == {"year"}
+            for row in wages.records
+        ),
+    )
+    rows = {(row.classification, row.trigger_on): row for row in wages.records}
+    assert_that(len(rows) == len(wages.records))
+    expected = {
+        ("Intensive Care Paramedic 03, pre-registration structure", legacy): "104898",
+        ("Intensive Care Paramedic 01", current): "108766",
+        ("Intensive Care Paramedic 03", current): "114663",
+        ("Paramedic Educator Level 2 Year 2", scheduled): "167782",
+        ("Communication Centre Educator 02", scheduled): "118258",
+        (
+            "Clinical Support Officer, transition row for former increment 04",
+            current,
+        ): "130475",
+    }
+    assert_that({key: rows[key].amounts_aud["year"] for key in expected} == expected)
+    cso = [
+        row
+        for row in wages.records
+        if row.classification.startswith("Clinical Support Officer")
+    ]
+    assert_that(Counter(row.trigger_on for row in cso) == {current: 4, scheduled: 4})
+    assert_that(all("Merged classification cells" in row.citation for row in cso))

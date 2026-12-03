@@ -34,8 +34,8 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 306
-_SOURCE_RECORD_COUNT = 207
-_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 535, 480, _SOURCE_RECORD_COUNT, 196)
+_SOURCE_RECORD_COUNT = 212
+_BASELINE_COUNTS = (_FINE_SCOPE_COUNT, 535, 480, _SOURCE_RECORD_COUNT, 201)
 
 
 def test_historical_wages_bind_held_primary_editions() -> None:

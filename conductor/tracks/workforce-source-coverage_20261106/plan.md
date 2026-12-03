@@ -2292,3 +2292,34 @@ the same held agreement and are reused. The installed exporter read the
 All 102 installed module files matched the distribution. Thirteen
 focused tests passed on Python 3.15.2. The wage input SHA-256 is
 `8b7ada6aa722a765dc743ad51c1be83657ee04a53f5c0f94d6d20fc663627a2f`.
+
+## Tasmanian ambulance wages — 3 December 2026
+
+The [wage candidates](../../reviews/workforce-tas-ambulance-wage-source-rates.json)
+retain 67 printed salary rows for each of the 1 December 2026 and
+1 September 2027 first-full-pay-period triggers. Five 1 December 2025
+amounts retain the former Intensive Care Paramedic increments 03–07.
+Former increments 01 and 02 moved to 03 and 04 at that trigger.
+Clause 8.20(ii) moves 03–07 to revised 01–05 at the first full pay period
+on or after registration. The four new streams also start at the
+registration-triggered period. Table 2 already includes the scheduled
+adjustments. The Clinical Support Officer amounts use the former row
+labels with a review note for the merged classification cells.
+[Filed agreement, clauses 7–8 and Schedule 1](https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/929305/Ambulance-Tasmania-Industrial-Agreement-2025-Redacted.pdf#page=4)
+
+The portfolio links the existing Intensive Care Paramedic scope to five
+held editions. The Commission approved agreement operation from 1 July 2025
+through 30 June 2028, cancelled the 2022 agreement and referred the
+2025 agreement for registration. The award order and variation reasons
+describe some August commencement dates differently. Resolve the
+registration and applicable payroll boundaries for any transition case.
+Other Table 1 rows and registration-triggered salary columns remain to qualify.
+[Filing reasons](https://www.tic.tas.gov.au/__data/assets/pdf_file/0006/929094/2026-TASIC-47-T15376-of-2026-Filing-of-the-Ambulance-Tasmania-Industrial-Agreement-2025.pdf#page=2)
+· [Award variation reasons](https://www.tic.tas.gov.au/__data/assets/pdf_file/0003/929091/2025-TASIC-46-T15375-of-2026-Variation-of-Ambulance-Tasmania-Award.pdf#page=2)
+
+All five held PDFs matched their registry fingerprints. The installed
+exporter read 139 rows from the source distribution outside the checkout.
+All 102 installed module files matched the distribution. Fourteen focused
+tests passed on Python 3.15.2. Wage input SHA-256
+`0ef6e7155bef98172a5e8f11065fc38c8d00cadc27a18494e4bdc67de6b2c509`.
+[Installed fortnight replay](../workforce-conditions-costing-v2_20261106/plan.md#tasmanian-ambulance-fortnightly-salary--3-december-2026)

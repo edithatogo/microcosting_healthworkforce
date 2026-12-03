@@ -2937,3 +2937,18 @@ rounding, with the appointment, eligible work and pay calendar
 supplied by the scenario.
 [Schedule 5 Table 1](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855133/Allied-Health-Professionals-Public-Sector-Union-Wages-Agreement-2025.pdf#page=100)
 · [Ordinary hours clause](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/855133/Allied-Health-Professionals-Public-Sector-Union-Wages-Agreement-2025.pdf#page=12)
+
+### Tasmanian ambulance fortnightly salary — 3 December 2026
+
+The [same wage export](../workforce-source-coverage_20261106/plan.md#tasmanian-ambulance-wages--3-december-2026)
+supplies AUD 108,766 annual salary for revised Intensive Care Paramedic 01.
+The installed first-full-pay-period selector chose 3 December 2026 for a
+declared full-time appointment with fortnight boundaries on 19 November,
+3 December and 17 December. Part II clause 2(a) divides annual salary by
+the 261 weekdays in the 2026–27 financial year and multiplies by ten.
+The installed unit quote CLI gave exactly AUD `1087660/261` for a single
+snapshot and the same total for two dated five-weekday quantities, each
+AUD `543830/261`. This is regular base salary exposure before rounding.
+Confirm actual appointment, roster, payroll calendar and any additional
+pay components for use beyond this example.
+[Award, normal fortnightly salary](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/929248/T15375-No-4-of-2026-Consolidated-Ambulance-Tasmania-Award-S004.pdf#page=15)
