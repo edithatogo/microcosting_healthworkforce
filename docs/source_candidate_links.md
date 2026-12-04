@@ -236,9 +236,10 @@ handoff includes the corresponding source edition in the report.
 It does not establish the bytes of the original historical copy. The Queensland
 general-employees file has a different official award title from the historical
 map's agreement label; the 2023 agreement filename is only a range endpoint.
-Both remain unresolved historical references. The report checks a linked
-source's fingerprint when it is present in the supplied handoff. A link absent
-from a partial handoff is marked `not_in_handoff`, not treated as a match.
+Both remain unresolved historical references. The report compares the linked
+fingerprint with held-source metadata in the supplied handoff; it does not read
+the external document. A link absent from a partial handoff is marked
+`not_in_handoff`, not treated as a match.
 
 Workbook source-row references retain their cell
 addresses, including the blank NSW administration citation. For the

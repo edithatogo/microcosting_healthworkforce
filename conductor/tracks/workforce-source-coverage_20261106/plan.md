@@ -3037,9 +3037,10 @@ every file in that range was held. None of the five links proves the original
 study copy's bytes, worker eligibility or actual applicability. The historic
 references remain unheld and unresolved; no default costing is enabled.
 
-The follow-up checks linked source fingerprints when they are present and
-marks absent links in a partial handoff. Three focused cases passed on Python
-3.15.2, including the mismatch rejection and partial-handoff behavior. A
+The follow-up compares linked fingerprints with source metadata when present
+and marks absent links in a partial handoff; it does not read the PDFs. Three
+focused cases passed on Python 3.15.2, including the mismatch rejection and
+partial-handoff behavior. A
 separately installed wheel produced the same report bytes as the checkout;
 the other 64 historical entries and all source-scope decisions were unchanged.
 The wheel SHA-256 is
