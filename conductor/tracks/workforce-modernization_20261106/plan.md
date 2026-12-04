@@ -498,7 +498,13 @@ The publisher's supplementary Tables S5 and S6 contain the same 180
 displayed means and limits as Tables 5 and 6 of the September 2024
 preprint supplement. The comparison joins the five staffing roles and
 six jurisdiction columns, including ALL. The journal references are on
-PDF pages 14 and 15. [Final journal supplement](https://connectsci.au/ah/article-supplement/233393/pdf/ah24126_ac/)
+PDF pages 14 and 15. A held publisher archive capture now binds that
+comparison to the final PDF SHA-256
+`c56c2f0d1e4ec644ad61ff419e761714e5c8fe730c24e0f65b79c8f2308900b0`.
+Independent Poppler and MuPDF extractions agree on all 60 triplets. The
+private receipt SHA-256 is
+`c138a66e351f90d959563a1fb985130c878840f8b449c92915c479fcd5207557`.
+[Archived final journal supplement](https://web.archive.org/web/20241028033346id_/https://www.publish.csiro.au/ah/acc/AH24126/AH24126_AC.pdf#page=14)
 
 | Journal table | Exact preprint triplets | Exact reconstructed triplets |
 | --- | ---: | ---: |
@@ -523,7 +529,7 @@ overlapped the annual interval. The workbook's row-specific weekly hours
 times 52 fit 34 of 75 statistic pairs. A common 38-hour week fits 70
 pairs. The Queensland pathologist mean and bounds admit disjoint
 denominator ranges, so the three statistics cannot all follow one fixed
-conversion for that row. [Final journal supplement](https://connectsci.au/ah/article-supplement/233393/pdf/ah24126_ac/)
+conversion for that row. [Archived final journal supplement](https://web.archive.org/web/20241028033346id_/https://www.publish.csiro.au/ah/acc/AH24126/AH24126_AC.pdf#page=14)
 
 The original annual replay still needs its actual hours basis and any
 separate simulation and resampling settings. The retained comparison is

@@ -5,11 +5,15 @@
       "source_id": "victorian-workforce-study-table-s2",
       "title": "Published workforce costing study supplementary Table S2",
       "uri": "https://connectsci.au/ah/article-supplement/233393/pdf/ah24126_ac/",
-      "edition": "published supplement",
+      "edition": "published supplement, publisher capture 28 October 2024",
       "jurisdiction": "VIC",
       "kind": "study supplement",
-      "holding": "referenced_only",
-      "reason": "Published model bounds; not the underlying position descriptions or salary schedule."
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "c56c2f0d1e4ec644ad61ff419e761714e5c8fe730c24e0f65b79c8f2308900b0",
+      "retrieved_at": "2026-12-04T02:47:31Z",
+      "reason": "Archived publisher supplement reports model outputs; it does not identify the underlying position descriptions or salary schedule. Review source reuse rights separately."
     },
     {
       "source_id": "vcgs-2022-technician-comparator",

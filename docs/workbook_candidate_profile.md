@@ -342,9 +342,27 @@ values against the report. The DOCX revision listing was empty.
 This is an output comparison at the stated precision, not exact equality of
 the underlying amounts or independent validation of wage schedules. The
 workbook and preprint may share a source. The preprint is a distinct edition
-from the final journal supplement, whose referenced source remains unheld;
-neither the original Victorian position descriptions nor the dated MCRI
-salary schedule was recovered by this comparison.
+from the final journal supplement; neither the original Victorian position
+descriptions nor the dated MCRI salary schedule was recovered by this comparison.
+
+## Compare the final journal component table
+
+The [archived publisher supplement, Table S2](https://web.archive.org/web/20241028033346id_/https://www.publish.csiro.au/ah/acc/AH24126/AH24126_AC.pdf#page=3)
+identifies DOI `10.1071/AH24126`. Its 300 numeric cells match the same pinned
+workbook at whole-dollar half-up precision. The 60 ALL display cells match
+after whitespace and dash normalization; they remain text, not numeric
+observations.
+The final supplement and the version 3 preprint agree for all 360 cells.
+Poppler 26.12.0 supplied cell positions, and an independent MuPDF 1.24.9
+readback agreed on all 360 extracted cells.
+
+The held final PDF SHA-256 is
+`c56c2f0d1e4ec644ad61ff419e761714e5c8fe730c24e0f65b79c8f2308900b0`;
+the private comparison receipt is
+`7c68e7c2492b2d670dbde8b2547430a3321e7e25a9dd0d0578b68ff0da6a6d8f`.
+This verifies displayed model outputs, not the underlying wage authority,
+scientific assumptions or an individual entitlement. Source bytes and extracted
+values remain private pending reuse-rights review.
 
 ## Compare archived component shares
 
