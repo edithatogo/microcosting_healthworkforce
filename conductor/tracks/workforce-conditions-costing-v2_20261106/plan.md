@@ -1505,6 +1505,18 @@ recall still require a reviewed case.
 
 ## Phase 5: Effective-dated activity/roster dynamic costing
 
+### Repeat-recall identity continuity — 4 December 2026
+
+The repeat-recall planner now carries processed event and segment identities
+in its returned history and rejects their reuse in a later batch. Previously,
+the same duplicate was rejected when supplied together but accepted across a
+batch boundary. Existing histories remain usable; identifiers omitted from an
+older or externally supplied history cannot be checked retrospectively. This
+does not choose a recall convention, establish an entitlement or reconcile
+separate histories. The affected synthetic exclusion suite passed on Python
+3.15.2, including both duplicate types and the existing whole-versus-split
+comparison. [History contract](../../../docs/recall_exclusions.md)
+
 ### SA Consultant procedural Medicare election — 4 December 2026
 
 The clause 38.4.1 path applies the first three procedural item terms to
