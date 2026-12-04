@@ -40,8 +40,26 @@ _BASELINE_COUNTS = (
     648,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    253,
+    254,
 )
+
+
+def test_published_workforce_supplement_is_held_without_accepting_wages() -> None:
+    """A published model output does not resolve the underlying wage source."""
+    root = Path(__file__).resolve().parents[1]
+    sources = load_coverage_handoff(root).portfolio.sources
+    record = next(
+        item
+        for item in sources.records
+        if item.source_id == "victorian-workforce-study-table-s2"
+    )
+    assert_that(record.holding == "held" and record.authority == "primary")
+    assert_that(record.applicability == "unresolved")
+    assert_that(record.effective_from is None)
+    assert_that(
+        record.sha256
+        == "c56c2f0d1e4ec644ad61ff419e761714e5c8fe730c24e0f65b79c8f2308900b0",
+    )
 
 
 def test_issuer_publication_dates_remain_distinct_from_source_capture() -> None:

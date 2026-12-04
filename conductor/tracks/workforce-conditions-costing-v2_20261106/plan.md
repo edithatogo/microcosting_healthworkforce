@@ -482,9 +482,11 @@ precision, using decimal half-up on workbook values. Its five `ALL` rows match
 all 60 workbook display cells as text. The 75 salary-bound cells are part of
 the 300, not an additional set. A separate OpenXML and read-only workbook-cell
 readback checked every source value in the private fingerprint-bound report.
-The [comparison and source identities](../../../docs/workbook_candidate_profile.md#compare-preprint-component-amounts)
-do not establish independent source rates, applicable conditions or agreement
-with the unheld final journal supplement.
+The held final journal supplement's Table S2 also matches all 300 numeric cells
+at whole-dollar precision and all 60 ALL display cells after whitespace and
+dash normalization. A separate MuPDF extraction agreed with all 360 PDF cells.
+The [comparisons and source identities](../../../docs/workbook_candidate_profile.md#compare-preprint-component-amounts)
+do not establish independent source rates or applicable conditions.
 
 ### Archived component-share reconciliation — 2 December 2026
 

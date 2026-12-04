@@ -2228,9 +2228,14 @@ output check: its Table 2 matches the workbook's 300 numeric component cells
 at displayed whole-dollar precision and its 60 `ALL` cells as text. The
 [fingerprinted comparison](../../../docs/workbook_candidate_profile.md#compare-preprint-component-amounts)
 does not identify the underlying Victorian employer, position descriptions or
-MCRI schedule. The exact publisher URL for the final journal supplement
-returned HTTP 403 on 4 December 2026; its source record remains referenced-only.
-The preprint and final supplement are distinct editions.
+MCRI schedule. The direct publisher URL returned HTTP 403 on 4 December 2026.
+A held archive capture of the publisher's final supplement
+independently identifies the study DOI and matches the same 300 workbook
+amounts at whole-dollar precision and 60 ALL display cells after whitespace
+and dash normalization. The preprint and final supplement remain distinct
+editions; neither establishes the original salary source or applicability.
+The source PDF remains private pending reuse-rights review.
+[Archived final supplement, Table S2](https://web.archive.org/web/20241028033346id_/https://www.publish.csiro.au/ah/acc/AH24126/AH24126_AC.pdf#page=3)
 
 The [finer scope inventory](../../reviews/workforce-victorian-fine-scopes.json)
 records both labour categories with unknown employment and date dimensions.
