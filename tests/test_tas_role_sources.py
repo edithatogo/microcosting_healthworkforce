@@ -161,6 +161,26 @@ def test_tas_register_links_roles_without_assuming_a_worker_or_pay_point() -> No
     )
     assert_that(predecessor.authority == "primary")
     assert_that(predecessor.applicability == "unresolved")
+    earlier = next(
+        record
+        for record in sources.records
+        if record.source_id == "tas-salaried-medical-2019"
+    )
+    decision = next(
+        record
+        for record in sources.records
+        if record.source_id == "tas-salaried-medical-2019-decision"
+    )
+    assert_that(predecessor.supersedes == (earlier.source_id,))
+    assert_that(earlier.approved_on == decision.approved_on == date(2020, 12, 23))
+    assert_that(
+        earlier.sha256
+        == "ebf6390b358b6245f6a4f13ea150e9316be3f89237e9648f20512950a56a78bd",
+    )
+    assert_that(
+        decision.sha256
+        == "c4fef8dff7b707e7de90bffd339d45f64350888627071c92421e1b2088cbc380",
+    )
     assert_that(
         all(decision.default_costing == "excluded" for decision in decisions.values()),
     )
@@ -185,6 +205,7 @@ def test_tas_medical_wages_preserve_distinct_schedules_and_triggers() -> None:
             "tas-medical-2022",
             "tas-medical-2025",
             "tas-medical-2025-decision",
+            "tas-salaried-medical-2019",
         ),
     }
     for scope, chain in expected_chains.items():
