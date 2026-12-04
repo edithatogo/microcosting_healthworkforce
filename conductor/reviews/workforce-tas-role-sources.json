@@ -252,7 +252,44 @@
       "retrieved_at": "2026-12-04T00:08:48Z",
       "effective_from": "2022-08-01",
       "nominal_expiry": "2025-08-01",
+      "supersedes": [
+        "tas-salaried-medical-2019"
+      ],
       "reason": "An Internet Archive capture of the filed agreement is held privately and Schedule 1 was compared with the later reprint. Confirm appointment, classification, actual pay period, later variations and reuse rights before use."
+    },
+    {
+      "source_id": "tas-salaried-medical-2019",
+      "title": "Salaried Medical Practitioners (Tasmanian State Service) Agreement 2019",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0004/598054/T14815-of-2020-Salaried-Medical-Practitioners-Agreement-2019.pdf",
+      "edition": "T14815 of 2020, filed agreement",
+      "jurisdiction": "TAS",
+      "kind": "filed agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "ebf6390b358b6245f6a4f13ea150e9316be3f89237e9648f20512950a56a78bd",
+      "retrieved_at": "2026-12-04T00:41:37Z",
+      "approved_on": "2020-12-23",
+      "effective_from": "2019-08-01",
+      "nominal_expiry": "2022-08-01",
+      "reason": "Internet Archive capture of the filed agreement. Confirm appointment, historical classification, actual pay period, later variations and reuse rights before use."
+    },
+    {
+      "source_id": "tas-salaried-medical-2019-decision",
+      "title": "Approval of the Salaried Medical Practitioners Agreement 2019",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0005/598046/T14815-of-2020-s552-Decision-Salaried-Medical-Practitioners-Agreement-2019.pdf",
+      "edition": "T14815 of 2020, decision",
+      "jurisdiction": "TAS",
+      "kind": "commission approval decision",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "c4fef8dff7b707e7de90bffd339d45f64350888627071c92421e1b2088cbc380",
+      "retrieved_at": "2026-12-04T00:52:32Z",
+      "approved_on": "2020-12-23",
+      "effective_from": "2019-08-01",
+      "nominal_expiry": "2022-08-01",
+      "reason": "Internet Archive capture of the Commission decision records approval, the stated term and first-full-pay-period increases. It does not determine an individual appointment or payroll boundary."
     },
     {
       "source_id": "tas-ambulance-agreement-2025",

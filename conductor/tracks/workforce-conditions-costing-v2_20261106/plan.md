@@ -963,14 +963,18 @@ uncertainty phases.
 
 ### Tasmanian medical predecessor candidates — 4 December 2026
 
-The installed Python 3.15.2 wage importer created 70 private source-linked
-annual candidates from the 2022 general medical agreement: 35 each for the
-2023 and 2025 first-full-pay-period triggers. The 2025 classifications and
-amounts matched the later agreement's reprint row by row; the 2023 amounts
-also matched the agreement's stated 3% increase to the 2025 column after
-whole-dollar rounding. That arithmetic check is not independent source or
-payroll evidence. Two quotes with hypothetical payroll boundaries remained
-candidates, and the release constructor rejected their unaccepted status.
+The installed Python 3.15.2 wage importer created 178 private source-linked
+annual candidates from the general medical agreement chain. The held 2019
+agreement supplies 36 historical classifications for each of the 2020, 2021
+and 2022 first-full-pay-period triggers; the held 2022 agreement supplies 35
+each for 2023 and 2025. Twenty-nine 2022 amounts match corresponding rows in
+the later agreement's transition column; seven older classifications remain
+distinct. The 2025 classifications and amounts match the 2025 agreement's
+reprint row by row. The printed annual increases also reconcile the adjacent
+2020–2022 columns and the 2023–2025 columns under whole-dollar rounding.
+These arithmetic checks are not independent payroll evidence. Two later
+quotes with hypothetical payroll boundaries remained candidates, and the
+release constructor rejected their unaccepted status.
 
 The source-bound successor candidate retained the previously qualified
 workbook lineage and all 576 broad default-costing exclusions. No payroll date,
@@ -979,7 +983,8 @@ remain private pending reuse-rights review. For the preceding source-holding
 change, seven focused source and bundle checks passed: six initially and the
 remaining check after updating the held-source fingerprint count. The installed
 import and successor checks used the same source fingerprint recorded in the
-registry.
+registry. Eight focused source and bundle checks passed after adding the 2019
+agreement and decision to that registry.
 [Predecessor and source limits](../workforce-source-coverage_20261106/plan.md#tasmanian-medical-wage-schedules--3-december-2026)
 
 ### NSW TESL funding candidate — 4 December 2026

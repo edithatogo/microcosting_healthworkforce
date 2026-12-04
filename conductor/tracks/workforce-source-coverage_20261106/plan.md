@@ -2550,11 +2550,24 @@ The same schedule also prints a July 2023 base-salary column for these 35
 classifications. Each 2025 amount matches the 2023 amount increased by 3%
 and rounded to whole dollars. This is an arithmetic consistency check within
 the agreement, not an independent source or a payroll determination. Clause 7
-uses a first-full-pay-period trigger for each increase. The 2022 comparison
-column is not admitted on this basis; its predecessor authority needs review.
+uses a first-full-pay-period trigger for each increase.
 [2022 general agreement](https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/738865/Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf)
 · [Archived filed copy, Schedule 1](https://web.archive.org/web/20240323235300id_/https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/738865/Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf#page=15)
 · [Filing reasons, PDF page 4](https://www.tic.tas.gov.au/__data/assets/pdf_file/0008/739115/2023-TASICFB3-T115094-of-2023-s552-Decision-Filing-of-the-Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf#page=4)
+
+The predecessor's held 2019 agreement and its Commission decision confirm
+the 1 July 2022 first-full-pay-period trigger and the earlier classification
+schedule. Twenty-nine corresponding amounts match the 2022 agreement's
+transition column; seven additional historical classifications remain
+separate. The 2019 schedule also supplies 2020 and 2021 columns for all 36
+historical classifications. Their stated annual increases match the printed
+amounts under whole-dollar rounding. This comparison does not establish an
+individual classification transition or actual payroll period. The Commission
+decision records approval on 23 December 2020; the agreement's stated term
+and any later variations remain distinct from that approval date. Captured
+source files and derived rates remain private pending reuse-rights review.
+[Archived 2019 agreement, Schedule 1](https://web.archive.org/web/20210403032618id_/https://www.tic.tas.gov.au/__data/assets/pdf_file/0004/598054/T14815-of-2020-Salaried-Medical-Practitioners-Agreement-2019.pdf#page=9)
+· [Archived approval decision](https://web.archive.org/web/20210316050422id_/https://www.tic.tas.gov.au/__data/assets/pdf_file/0005/598046/T14815-of-2020-s552-Decision-Salaried-Medical-Practitioners-Agreement-2019.pdf)
 
 The two existing scope links are for the Tasmanian public medical target.
 The separately held predecessor candidates bind to the 2022 agreement's
