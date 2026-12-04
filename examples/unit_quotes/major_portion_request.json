@@ -1,0 +1,49 @@
+{
+  "mode": "started_major_portion",
+  "rule": {
+    "rule_id": "synthetic-exclusive-policy",
+    "component": "oncall_saturday",
+    "unit": "oncall_24_hours",
+    "quantum": "P1D",
+    "method": "ceil_grouped_elapsed_units_v1",
+    "grouping_basis": "Fictional continuous on-call period",
+    "interpretation_kind": "source_reviewed",
+    "interpretation_basis": "Fictional elapsed 24-hour quantum and major-day review",
+    "local_timezone": "Australia/Sydney",
+    "source_id": "synthetic-award-1",
+    "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "citation": "Synthetic alternative rule",
+    "reviewed": true,
+    "effective_from": "2026-05-15",
+    "effective_to": "2026-11-08",
+    "as_known_on": "2026-11-07",
+    "jurisdiction": "QLD",
+    "employer": "Synthetic employer",
+    "classification": "Synthetic grade"
+  },
+  "windows": [
+    {
+      "starts_at": "2026-07-10T12:00:00Z",
+      "ends_at": "2026-07-10T20:00:00Z",
+      "window_id": "w1",
+      "resource_id": "worker-a",
+      "valued_on": "2026-07-11",
+      "quote_id": "nurse-saturday-2026",
+      "intervals": [
+        {
+          "starts_at": "2026-07-10T12:00:00Z",
+          "ends_at": "2026-07-10T20:00:00Z",
+          "interval_id": "on-call"
+        }
+      ],
+      "no_exposure_confirmed": false,
+      "eligibility_verified": true,
+      "history_complete": true,
+      "input_kind": "analyst_assumption",
+      "basis": "Fictional continuous on-call period; Saturday quote independently reviewed",
+      "evidence_id": "group-evidence",
+      "evidence_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "known_on": "2026-11-07"
+    }
+  ]
+}

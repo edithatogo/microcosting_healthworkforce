@@ -59,6 +59,12 @@ from microcosting_healthworkforce.sa_remote_contact import (
     SaRemoteContactResult,
     price_sa_remote_contacts,
 )
+from microcosting_healthworkforce.started_units import (
+    MajorPortionResult,
+    StartedUnitRule,
+    StartedUnitWindow,
+    price_major_portion_units,
+)
 from microcosting_healthworkforce.unit_quotes import (
     QuoteModel,
     QuoteQuantity,
@@ -107,11 +113,20 @@ class QuoteEb12ExperienceRequest(QuoteModel):
     cases: tuple[Eb12ExperienceCase, ...] = Field(min_length=1)
 
 
+class QuoteMajorPortionRequest(QuoteModel):
+    """Continuous reviewed groups with a checked major local-day selection."""
+
+    mode: Literal["started_major_portion"]
+    rule: StartedUnitRule
+    windows: tuple[StartedUnitWindow, ...] = Field(min_length=1)
+
+
 type QuoteRequest = Annotated[
     QuoteSnapshotRequest
     | QuoteEventsRequest
     | QuoteHighestRequest
     | QuoteEb12ExperienceRequest
+    | QuoteMajorPortionRequest
     | SaRemoteContactRequest
     | SaRecallVehicleRequest
     | SaMedicareRecallRequest
@@ -184,6 +199,15 @@ class Eb12ExperienceRun(_QuoteRun):
     mode: Literal["eb12_experience"]
     as_of: None
     result: Eb12ExperienceResult
+
+
+@dataclass(frozen=True)
+class MajorPortionRun(_QuoteRun):
+    """Retain request identity, local-day evidence and exact started-unit prices."""
+
+    mode: Literal["started_major_portion"]
+    as_of: None
+    result: MajorPortionResult
 
 
 @dataclass(frozen=True)
@@ -331,6 +355,14 @@ def main(argv: list[str] | None = None) -> int:
                 None,
                 request_sha256,
                 price_eb12_experience(release, request.rule, request.cases),
+            )
+        elif isinstance(request, QuoteMajorPortionRequest):
+            run = MajorPortionRun(
+                1,
+                request.mode,
+                None,
+                request_sha256,
+                price_major_portion_units(request.rule, release, request.windows),
             )
         elif isinstance(request, NTCallbackRequest):
             run = NTCallbackRun(

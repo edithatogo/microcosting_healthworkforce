@@ -1,0 +1,55 @@
+{
+  "release_id": "synthetic-major-portion",
+  "method_id": "direct_unit_quote_v1",
+  "currency": "AUD",
+  "as_known_on": "2026-11-07",
+  "jurisdiction": "QLD",
+  "employer": "Synthetic employer",
+  "classification": "Synthetic grade",
+  "sources": {
+    "schema_version": 1,
+    "records": [
+      {
+        "source_id": "synthetic-award-1",
+        "title": "Synthetic test instrument",
+        "uri": "https://example.org/instrument",
+        "edition": "test-1",
+        "jurisdiction": "QLD",
+        "kind": "agreement",
+        "holding": "held",
+        "authority": "primary",
+        "applicability": "verified",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "retrieved_at": "2026-01-01T00:00:00Z",
+        "published_on": null,
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "verified_through": "2027-01-01",
+        "nominal_expiry": null,
+        "employers": [
+          "Synthetic employer"
+        ],
+        "classifications": [
+          "Synthetic grade"
+        ],
+        "supersedes": [],
+        "reason": ""
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "quote_id": "nurse-saturday-2026",
+      "component": "oncall_saturday",
+      "unit": "oncall_24_hours",
+      "amount": "43.17",
+      "starts_on": "2026-07-10",
+      "ends_on": "2026-11-08",
+      "known_from": "2026-01-01",
+      "source_id": "synthetic-award-1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "citation": "Synthetic each-occasion price",
+      "status": "accepted"
+    }
+  ]
+}
