@@ -963,17 +963,23 @@ uncertainty phases.
 
 ### Tasmanian medical predecessor candidates — 4 December 2026
 
-The existing installed Python 3.15.2 wage importer accepted 35 private
-source-linked annual candidates from the 2022 general medical agreement.
-Their classifications, amounts and first-full-pay-period triggers matched the
-later agreement's reprint row by row. The source-bound successor candidate
-retained the previously qualified workbook lineage and all 576 broad
-default-costing exclusions. It remains a candidate; no payroll date, worker
-eligibility or rate has been accepted. The source and derived values remain
-private pending reuse-rights review. Seven focused source and bundle checks
-passed: six initially and the remaining check after updating the held-source
-fingerprint count. The installed import and successor checks used the same
-source fingerprint recorded in the registry.
+The installed Python 3.15.2 wage importer created 70 private source-linked
+annual candidates from the 2022 general medical agreement: 35 each for the
+2023 and 2025 first-full-pay-period triggers. The 2025 classifications and
+amounts matched the later agreement's reprint row by row; the 2023 amounts
+also matched the agreement's stated 3% increase to the 2025 column after
+whole-dollar rounding. That arithmetic check is not independent source or
+payroll evidence. Two quotes with hypothetical payroll boundaries remained
+candidates, and the release constructor rejected their unaccepted status.
+
+The source-bound successor candidate retained the previously qualified
+workbook lineage and all 576 broad default-costing exclusions. No payroll date,
+worker eligibility or rate has been accepted. Source and derived values
+remain private pending reuse-rights review. For the preceding source-holding
+change, seven focused source and bundle checks passed: six initially and the
+remaining check after updating the held-source fingerprint count. The installed
+import and successor checks used the same source fingerprint recorded in the
+registry.
 [Predecessor and source limits](../workforce-source-coverage_20261106/plan.md#tasmanian-medical-wage-schedules--3-december-2026)
 
 ### NSW TESL funding candidate — 4 December 2026
