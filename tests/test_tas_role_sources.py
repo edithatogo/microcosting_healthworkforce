@@ -151,16 +151,16 @@ def test_tas_register_links_roles_without_assuming_a_worker_or_pay_point() -> No
     assert_that(oral.instrument_family is None)
     assert_that(oral.source_ids == ("tas-doh-oral-health-register-2026",))
     assert_that(all(record.applicability == "unresolved" for record in sources.records))
-    assert_that(
-        {
-            record.source_id: record.holding
-            for record in sources.records
-            if record.holding != "held"
-        }
-        == {
-            "tas-medical-2022": "referenced_only",
-        },
+    assert_that(all(record.holding == "held" for record in sources.records))
+    predecessor = next(
+        record for record in sources.records if record.source_id == "tas-medical-2022"
     )
+    assert_that(
+        predecessor.sha256
+        == "6d0febe3874af93a9b09d89dcccf0479ce146f82f72645fc5e42e26d49434026",
+    )
+    assert_that(predecessor.authority == "primary")
+    assert_that(predecessor.applicability == "unresolved")
     assert_that(
         all(decision.default_costing == "excluded" for decision in decisions.values()),
     )
