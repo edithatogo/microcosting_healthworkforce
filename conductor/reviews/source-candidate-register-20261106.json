@@ -474,12 +474,21 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Queensland Public Health Sector Certified Agreement (No. 11) 2022",
+      "official_identifier_source": "https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb41.pdf",
+      "industrial_system_if_identifier_verified": "Queensland public sector",
+      "related_held_sources": [
+        {
+          "source_id": "qld-health-eb11-administrative-2022",
+          "sha256": "e19751bdfcf5d5626cbb6f1d98f6a47bb49f1e81beb3916755664cd21b028651",
+          "relation": "range_endpoint_filename",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
-        "Pattern/range: do not invent or count unenumerated files as held"
+        "Pattern/range: do not invent or count unenumerated files as held",
+        "The held official edition matches the range endpoint filename, not proof that the historical copy existed or had the same bytes."
       ],
       "historical_commit": "b486e6d"
     },
@@ -491,9 +500,17 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Health Practitioners and Dental Officers (Queensland Health) Award – State 2015",
+      "official_identifier_source": "https://www.qirc.qld.gov.au/sites/default/files/2022-09/health_practitioners_010922.pdf",
+      "industrial_system_if_identifier_verified": "Queensland public sector",
+      "related_held_sources": [
+        {
+          "source_id": "qld-hpdo-award-reprint-20220901",
+          "sha256": "9f3297aba197f31e6143bcfce32ed56e66f6785bceb3dd850e34af28b0012b62",
+          "relation": "matching_official_filename_and_title",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [],
       "historical_commit": "b486e6d"
@@ -506,11 +523,21 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Hospital and Health Service General Employees (Queensland Health) Award – State 2015",
+      "official_identifier_source": "https://www.qirc.qld.gov.au/sites/default/files/2022-09/hospital_health_010922.pdf",
+      "industrial_system_if_identifier_verified": "Queensland public sector",
+      "related_held_sources": [
+        {
+          "source_id": "qld-general-employees-award-20220901",
+          "sha256": "736701e22426547ce901ce1e341c67d27b17d17c394ed475d98a4e04615d24e8",
+          "relation": "matching_official_filename_conflicting_title",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The held official award title differs from the historical map's certified agreement label; the historical copy's identity remains unknown."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -536,9 +563,17 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Medical Officers (Queensland Health) Award – State 2015",
+      "official_identifier_source": "https://www.qirc.qld.gov.au/sites/default/files/2022-09/medical_officers_010922.pdf",
+      "industrial_system_if_identifier_verified": "Queensland public sector",
+      "related_held_sources": [
+        {
+          "source_id": "qld-medical-officers-award-20220901",
+          "sha256": "01c43d5264cce81d3e5e898a1c93025cb805748539a3bf8c8415b3e5140cf68e",
+          "relation": "matching_official_filename_and_title",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [],
       "historical_commit": "b486e6d"
@@ -1343,9 +1378,17 @@
       "verified_official_identifier_title": "WA Health System - Medical Practitioners - AMA Industrial Agreement 2016",
       "official_identifier_source": "https://www.wairc.wa.gov.au/resources/agreements?id=WAH020",
       "industrial_system_if_identifier_verified": "Western Australian public sector",
+      "related_held_sources": [
+        {
+          "source_id": "wa-health-ama-medical-practitioners-agreement-2016",
+          "sha256": "04077e96f5690c25210de97fae3597529c7a63e69fe914cbcb13de8c22ace9f5",
+          "relation": "matching_official_filename",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
-        "The Commission register matches the historical filename. Recover the archived copy and original appointment separately."
+        "The held Commission edition matches the historical filename; the original historical bytes and appointment remain unverified."
       ],
       "historical_commit": "b486e6d"
     }

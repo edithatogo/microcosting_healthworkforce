@@ -33,6 +33,15 @@ _HOLDING_ACTIONS = {
 }
 
 
+class _HeldSourceLink(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+
+    source_id: str = Field(pattern=r"\S")
+    sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    relation: str = Field(pattern=r"\S")
+    historical_copy_byte_identity: Literal["unknown"]
+
+
 class _HistoricalReference(BaseModel):
     model_config = ConfigDict(extra="allow", strict=True, frozen=True)
 
@@ -41,6 +50,7 @@ class _HistoricalReference(BaseModel):
     holding_status: str = Field(pattern=r"\S")
     applicability_status: str = Field(pattern=r"\S")
     official_identifier_source: str | None
+    related_held_sources: tuple[_HeldSourceLink, ...] = ()
 
 
 class _HistoricalRegister(BaseModel):
@@ -50,7 +60,10 @@ class _HistoricalRegister(BaseModel):
     records: tuple[_HistoricalReference, ...]
 
 
-def _historical_instruments(data: bytes) -> list[dict[str, object]]:
+def _historical_instruments(
+    data: bytes,
+    sources: tuple[SourceRecord, ...],
+) -> list[dict[str, object]]:
     register = _HistoricalRegister.model_validate_json(data)
     if register.candidate_entries != len(register.records) or len(
         {item.candidate_id.casefold() for item in register.records},
@@ -58,7 +71,29 @@ def _historical_instruments(data: bytes) -> list[dict[str, object]]:
         msg = "Historical register count and unique candidate identities must agree"
         raise ValueError(msg)
     rows: list[dict[str, object]] = []
+    sources_by_id = {source.source_id: source for source in sources}
     for item in register.records:
+        checked_links: list[dict[str, object]] = []
+        for link in item.related_held_sources:
+            source = sources_by_id.get(link.source_id)
+            if source is not None and (
+                source.holding != "held" or source.sha256 != link.sha256
+            ):
+                msg = "Historical links require a matching held source and fingerprint"
+                raise ValueError(msg)
+            status = "matched" if source is not None else "not_in_handoff"
+            checked_links.append(
+                {
+                    "source_id": link.source_id,
+                    "sha256": link.sha256,
+                    "relation": link.relation,
+                    "historical_copy_byte_identity": link.historical_copy_byte_identity,
+                    "handoff_status": status,
+                },
+            )
+        row = item.model_dump(mode="json", exclude_unset=True)
+        if item.related_held_sources:
+            row["related_held_sources"] = checked_links
         owner = "source_reviewer"
         if item.document_class == "private_correspondence_reference":
             owner = "evidence_custodian"
@@ -71,7 +106,7 @@ def _historical_instruments(data: bytes) -> list[dict[str, object]]:
             action = "Identify and recover the exact edition cited in the source map."
         rows.append(
             {
-                **item.model_dump(mode="json"),
+                **row,
                 "priority": "historical",
                 "owner_role": owner,
                 "next_action": action,
@@ -224,7 +259,10 @@ def build_source_follow_up(
         "fine_scopes": fine,
         "source_editions": _source_editions(handoff, priorities),
         "held_fingerprints": handoff.portfolio.held_fingerprints,
-        "historical_instruments": _historical_instruments(historical_data),
+        "historical_instruments": _historical_instruments(
+            historical_data,
+            handoff.portfolio.sources.records,
+        ),
         "workbook_references": [
             {
                 "cell": address,

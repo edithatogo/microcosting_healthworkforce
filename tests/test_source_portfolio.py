@@ -635,6 +635,39 @@ def assert_archived_counterparts_preserved(
         assert_that(result["applicability_status"] == "unresolved")
 
 
+def assert_held_historical_links(
+    historical: list[dict[str, JsonValue]],
+    sources: list[dict[str, JsonValue]],
+) -> None:
+    """Match held counterparts without accepting the original copy or scope."""
+    rows = TypeAdapter(list[dict[str, JsonValue]])
+    linked_ids = {
+        "HIST-018": "qld-health-eb11-administrative-2022",
+        "HIST-019": "qld-hpdo-award-reprint-20220901",
+        "HIST-020": "qld-general-employees-award-20220901",
+        "HIST-022": "qld-medical-officers-award-20220901",
+        "HIST-069": "wa-health-ama-medical-practitioners-agreement-2016",
+    }
+    source_by_id = {str(row["source_id"]): row for row in sources}
+    for candidate_id, source_id in linked_ids.items():
+        historical_row = next(
+            row for row in historical if row["candidate_id"] == candidate_id
+        )
+        links = rows.validate_python(historical_row["related_held_sources"])
+        assert_that(len(links) == 1 and links[0]["source_id"] == source_id)
+        held = source_by_id[source_id]
+        assert_that(links[0]["sha256"] == held["sha256"] and held["holding"] == "held")
+        assert_that(links[0]["handoff_status"] == "matched")
+        assert_that(links[0]["historical_copy_byte_identity"] == "unknown")
+        assert_that(historical_row["holding_status"] == "referenced_only_not_held")
+        assert_that(historical_row["applicability_status"] == "unresolved")
+    general = next(row for row in historical if row["candidate_id"] == "HIST-020")
+    assert_that("Certified Agreement" in str(general["historical_map_line"]))
+    assert_that("Award" in str(general["verified_official_identifier_title"]))
+    issues = TypeAdapter(list[str]).validate_python(general["issues"])
+    assert_that(any("differs" in issue for issue in issues))
+
+
 def test_source_follow_up_preserves_scope_and_historical_identity(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -704,6 +737,7 @@ def test_source_follow_up_preserves_scope_and_historical_identity(
     assert_that(all(row["next_action"] is None for row in verified))
     assert_that(any(row["cell"] == "Labour - Prices!D18" for row in workbook))
     assert_archived_counterparts_preserved(historical, root)
+    assert_held_historical_links(historical, sources)
     historical_wa = next(row for row in historical if row["candidate_id"] == "HIST-069")
     assert_that(
         historical_wa["historical_map_line"]
@@ -734,6 +768,22 @@ def test_source_follow_up_preserves_scope_and_historical_identity(
             for row in pattern_rows
         ),
     )
+
+
+def test_historical_links_require_matching_held_source(
+    tmp_path: Path,
+) -> None:
+    """A stale fingerprint cannot claim a matching held source."""
+    root = Path(__file__).resolve().parents[1]
+    relative = Path("conductor/reviews/source-candidate-register-20261106.json")
+    data = (root / relative).read_text(encoding="utf-8")
+    original = "9f3297aba197f31e6143bcfce32ed56e66f6785bceb3dd850e34af28b0012b62"
+    assert_that(original in data)
+    copy = tmp_path / relative
+    copy.parent.mkdir(parents=True)
+    copy.write_text(data.replace(original, "0" * 64, 1), encoding="utf-8")
+    with pytest.raises(ValueError, match="matching held source"):
+        build_source_follow_up(load_coverage_handoff(root), tmp_path)
 
 
 def test_source_follow_up_retains_access_failure_and_conflict() -> None:
@@ -778,6 +828,14 @@ def test_source_follow_up_retains_access_failure_and_conflict() -> None:
         portfolio,
     )
     result = build_source_follow_up(handoff, root)
+    historical = TypeAdapter(list[dict[str, JsonValue]]).validate_json(
+        json.dumps(result["historical_instruments"]),
+    )
+    hpdo = next(row for row in historical if row["candidate_id"] == "HIST-019")
+    links = TypeAdapter(list[dict[str, JsonValue]]).validate_python(
+        hpdo["related_held_sources"],
+    )
+    assert_that(links[0]["handoff_status"] == "not_in_handoff")
     rows = TypeAdapter(list[dict[str, JsonValue]]).validate_json(
         json.dumps(result["source_editions"]),
     )
