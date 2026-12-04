@@ -28,6 +28,7 @@ from tests.checks import assert_that
 
 _OBJECT = TypeAdapter(dict[str, JsonValue])
 
+
 if TYPE_CHECKING:
     from collections.abc import Callable
 
@@ -240,7 +241,12 @@ def test_successor_bundle_binds_selected_published_rates(
         date_basis="calendar",
         amounts_aud={"fortnight": "1250.07", "year": "30000.00"},
     )
-    mixed = national.model_copy(update={"records": (*national.records, comparison)})
+    first_period = comparison.model_copy(
+        update={"candidate_id": "test-first-period", "date_basis": "first_pay_period"},
+    )
+    mixed = national.model_copy(
+        update={"records": (*national.records, comparison, first_period)},
+    )
     selected = "mixed-source-wages.json"
     raw = mixed.model_dump_json(indent=2).encode("utf-8")
     (extracted / selected).write_bytes(raw)
@@ -286,9 +292,10 @@ def test_successor_bundle_binds_selected_published_rates(
     )
     changes = TypeAdapter(list[str]).validate_python(bundle["change_log"])
     assert_that(
-        changes[1:3]
+        changes[1:4]
         == [
             "Bind published wage candidates and their pay-period triggers.",
+            "Bind published wage candidates with pay-period wording awaiting review.",
             "Bind published wage candidates and their stated calendar dates.",
         ],
     )

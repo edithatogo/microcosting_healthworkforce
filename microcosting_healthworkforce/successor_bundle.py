@@ -61,6 +61,10 @@ def _wage_changes(wage_candidates: PublishedWageCandidates) -> list[str]:
         changes.append(
             "Bind published wage candidates and their pay-period triggers.",
         )
+    if "first_pay_period" in date_bases:
+        changes.append(
+            "Bind published wage candidates with pay-period wording awaiting review.",
+        )
     if "calendar" in date_bases:
         changes.append(
             "Bind published wage candidates and their stated calendar dates.",

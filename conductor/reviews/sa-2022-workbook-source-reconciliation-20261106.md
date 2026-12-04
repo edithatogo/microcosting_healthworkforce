@@ -33,6 +33,43 @@ yet been visually qualified; the medical row remains open. Source reuse rights,
 actual employer, appointment, pay cycle and successor instruments remain
 unresolved. No current-pay or accepted-entitlement claim is made.
 
+## Salaried interim award editions recovered — 4 December 2026
+
+The workbook also names the S.A. Public Sector Salaried Employees Interim
+Award. A complete [archive capture](https://web.archive.org/web/20210316122149id_/https://www.saet.sa.gov.au/app/uploads/2020/05/427P-Award-June-2020.pdf)
+matches the historical June 2020 filename and the archive's SHA-1 digest; its
+SHA-256 is `6493c42b68e66dee494ea2b527038ef864842e2c21845e8d8d273a066a58789e`.
+The original study copy is absent, so its byte identity is unknown. Separate
+official catalogue files are held for [June 2022](https://www.saet.sa.gov.au/app/uploads/2022/06/427p.pdf)
+and [June 2023](https://www.saet.sa.gov.au/app/uploads/2023/06/427p-Award-June-2023.pdf).
+Their SHA-256 values are respectively
+`fb28213a643ad15d67f5785d41336dc853c902077e837df70ec44b314aa9ddac`
+and `6354b1c0dcaea852c5c2f9fddeeebc2027ed50980287b4953805c22cb4ce30b3`.
+The original 2022 file has PDF linearization warnings; a separate repaired
+copy passed `qpdf --check` and produced identical layout text. The original
+bytes remain the registered source.
+
+The salary schedules on PDF pages 77–80 state the first pay period on or after
+1 July 2019, 2021 and 2022 respectively. These are schedule triggers, not
+blanket effective dates for the consolidated awards. The printed wording does
+not explicitly say *first full* pay period. None of the six workbook endpoints
+for the technical, administrative and professional rows exactly matched a
+printed amount in the corresponding checked stream tables of these editions.
+The private, hash-bound comparison is not evidence of the study's source,
+classification, calculation or any employee's applicability. Award minimums
+must not be substituted for an agreement rate without review. Source reuse
+rights and the actual payroll boundary remain open.
+
+The 2022-trigger schedule from the June 2023 file was imported privately as
+125 unaccepted annual award-minimum candidates across administrative,
+operational, technical and professional streams, including management and
+junior rows. Independent `pdftotext` and MuPDF extractions agreed on each
+row's page, classification label, printed order and amount. Junior restrictions
+and the printed professional entry-point labels are retained. Ordered rates
+are not asserted to be appointment steps. The source, extracted values and
+receipts remain private pending reuse-rights review; import does not establish
+worker eligibility, a payroll boundary or an agreement wage.
+
 ## Salaried medical-officer agreement edition and salary basis
 
 The earlier note that an SA Health 2022 agreement was retrieved requires a

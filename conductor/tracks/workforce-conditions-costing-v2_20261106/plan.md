@@ -3706,3 +3706,17 @@ The wheel SHA-256 is
 Fifty-three focused started-unit and CLI checks passed on Python 3.15.2;
 the strengthened exact boundary case also passed. The installed changed
 modules matched the wheel and source. [Usage and limits](../../../docs/started_units.md#checked-major-portion-date)
+
+### First-pay-period wording — 4 December 2026
+
+Published wage candidates can retain a first-pay-period trigger separately
+from first-full-pay-period wording. A source-bound caller review of the
+interpretation and actual payroll boundary is required to create a candidate
+quote from the former. This preserves the original candidate and leaves
+applicability, acceptance and source reuse to their existing review steps.
+Focused candidate, importer, successor and source-follow-up checks passed on
+Python 3.15.2. The separately installed wheel has SHA-256
+`f1e29bf533478eb05a1658b14030c9006f64619a0f10f54f61f7e7bb051c9438`;
+its private successor handoff matched the checkout byte for byte and kept all
+125 award rows unaccepted. The wheel contains no workbook, PDF or private
+candidate file. Hosted checks remain separate.

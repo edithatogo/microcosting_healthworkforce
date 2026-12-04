@@ -109,7 +109,7 @@ class PublishedWageCandidate(BaseModel):
     source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     citation: str = Field(pattern=r"\S")
     trigger_on: date
-    date_basis: Literal["first_full_pay_period", "calendar"]
+    date_basis: Literal["first_full_pay_period", "first_pay_period", "calendar"]
     last_published_day: date | None = None
     amounts_aud: _PublishedAmounts = Field(min_length=1)
 
@@ -124,29 +124,72 @@ class PublishedWageCandidate(BaseModel):
             raise ValueError(msg)
         return self
 
+    def sha256(self) -> str:
+        """Fingerprint the complete published row and its source identity."""
+        content = json.dumps(
+            self.model_dump(mode="json"),
+            sort_keys=True,
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        return sha256(content.encode("utf-8")).hexdigest()
 
-def published_wage_quote(
+
+class ReviewedWageStart(BaseModel):
+    """Caller-reviewed interpretation and payroll boundary for one wage row."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    candidate_id: str = Field(pattern=r"\S")
+    candidate_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    effective_on: date
+    reviewed_on: date
+    evidence: str = Field(pattern=r"\S")
+    reviewed: Literal[True]
+
+
+def published_wage_quote(  # noqa: PLR0913 - Preserve existing keyword callers.
     wage: PublishedWageCandidate,
     unit: Literal["year", "fortnight", "week", "hour"],
     *,
     component: str,
     period: tuple[date, date],
     known_from: date,
+    pay_period_review: ReviewedWageStart | None = None,
 ) -> UnitQuote:
     """Copy a published column to an unaccepted quote without conversion.
 
     The caller supplies reviewed dates and must retain the originating wage
-    candidate and its pay-period evidence separately.
+    candidate and its pay-period evidence separately. An unspecific first-pay-
+    period trigger additionally requires a source-bound review of its boundary.
     """
     wage = PublishedWageCandidate.model_validate(wage.model_dump())
     starts_on, ends_on = period
     if unit not in wage.amounts_aud:
         msg = "Selected wage unit was not published"
         raise ValueError(msg)
+    if wage.date_basis == "first_pay_period":
+        if pay_period_review is None:
+            msg = "A reviewed pay-period interpretation and boundary are required"
+            raise ValueError(msg)
+        pay_period_review = ReviewedWageStart.model_validate(
+            pay_period_review.model_dump(),
+        )
+        if (
+            pay_period_review.candidate_id != wage.candidate_id
+            or pay_period_review.candidate_sha256 != wage.sha256()
+            or pay_period_review.effective_on < wage.trigger_on
+            or starts_on < pay_period_review.effective_on
+            or known_from < pay_period_review.reviewed_on
+        ):
+            msg = "Reviewed pay-period boundary does not match the wage or interval"
+            raise ValueError(msg)
+    elif pay_period_review is not None:
+        msg = "A pay-period review is only used with first-pay-period wording"
+        raise ValueError(msg)
     if starts_on < wage.trigger_on:
         msg = (
             "Quote cannot start before the published pay-period trigger"
-            if wage.date_basis == "first_full_pay_period"
+            if wage.date_basis in {"first_full_pay_period", "first_pay_period"}
             else "Quote cannot start before the published calendar trigger"
         )
         raise ValueError(msg)

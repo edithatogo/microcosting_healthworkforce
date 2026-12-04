@@ -34,13 +34,13 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 419
-_SOURCE_RECORD_COUNT = 259
+_SOURCE_RECORD_COUNT = 262
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
     648,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    254,
+    257,
 )
 
 
@@ -661,6 +661,24 @@ def assert_held_historical_links(
         assert_that(links[0]["historical_copy_byte_identity"] == "unknown")
         assert_that(historical_row["holding_status"] == "referenced_only_not_held")
         assert_that(historical_row["applicability_status"] == "unresolved")
+    sa = next(row for row in historical if row["candidate_id"] == "HIST-036")
+    links = rows.validate_python(sa["related_held_sources"])
+    expected = {
+        "sa-salaried-interim-award-2020-archive": "1 July 2019",
+        "sa-salaried-interim-award-2022-catalogue": "1 July 2021",
+        "sa-salaried-interim-award-2023-catalogue": "1 July 2022",
+    }
+    assert_that({str(link["source_id"]) for link in links} == set(expected))
+    for link in links:
+        held = source_by_id[str(link["source_id"])]
+        assert_that(link["sha256"] == held["sha256"] and held["holding"] == "held")
+        assert_that(link["handoff_status"] == "matched")
+        assert_that(link["historical_copy_byte_identity"] == "unknown")
+        assert_that(held["applicability"] == "unresolved")
+        assert_that(expected[str(link["source_id"])] in str(held["edition"]))
+    assert_that(sa["holding_status"] == "referenced_only_not_held")
+    assert_that(sa["applicability_status"] == "unresolved")
+    assert_that("427P-Award-June-2020.pdf" in str(sa["historical_map_line"]))
     general = next(row for row in historical if row["candidate_id"] == "HIST-020")
     assert_that("Certified Agreement" in str(general["historical_map_line"]))
     assert_that("Award" in str(general["verified_official_identifier_title"]))

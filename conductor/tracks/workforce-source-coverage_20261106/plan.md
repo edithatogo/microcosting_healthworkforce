@@ -3045,3 +3045,16 @@ separately installed wheel produced the same report bytes as the checkout;
 the other 64 historical entries and all source-scope decisions were unchanged.
 The wheel SHA-256 is
 `1f540cc9b197f80121be7c2236e0cf1cc60f74584ce993afa37ec18bda63e191`.
+
+### SA salaried interim award editions — 4 December 2026
+
+The historical June 2020 filename now has a complete hash-verified archive
+counterpart, and two later tribunal catalogue editions are held. The original
+study bytes, classification, source reuse rights and individual applicability
+remain unresolved. The three salary schedules state first-pay-period triggers
+in 2019, 2021 and 2022; none of six workbook endpoints exactly matches an
+amount in the checked corresponding stream tables. The comparison and PDF
+qualification limits are recorded in the [SA reconciliation](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md).
+The 2022-trigger award schedule was imported privately as 125 unaccepted
+minimum-rate candidates. Two PDF readers agreed on their page, classification,
+printed order and amount; reuse rights and worker applicability remain open.
