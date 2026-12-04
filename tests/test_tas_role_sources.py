@@ -186,6 +186,30 @@ def test_tas_register_links_roles_without_assuming_a_worker_or_pay_point() -> No
     )
 
 
+def test_tas_medical_2017_holds_sources_without_resolving_payroll_dates() -> None:
+    """The approval trigger and disputed relationship are not actual dates."""
+    reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
+    sources = SourceRegistry.model_validate_json(
+        (reviews / "workforce-tas-role-sources.json").read_text(),
+    )
+    by_id = {record.source_id: record for record in sources.records}
+    earliest = by_id["tas-salaried-medical-2017"]
+    decision = by_id["tas-salaried-medical-2017-decision"]
+    assert_that(earliest.approved_on == decision.approved_on == date(2017, 12, 22))
+    assert_that(earliest.nominal_expiry == date(2019, 7, 31))
+    assert_that(decision.nominal_expiry == earliest.nominal_expiry)
+    assert_that(earliest.effective_from is None and decision.effective_from is None)
+    assert_that(by_id["tas-salaried-medical-2019"].supersedes == ())
+    assert_that(
+        earliest.sha256
+        == "07cc71af866b70859603fc3f77f14f3409e678c28259ed947771d3f058bc2089",
+    )
+    assert_that(
+        decision.sha256
+        == "b292b963a28fc4e73bbbcf4510f9f8e0acbae5f6e6efa36169d83c8b7dcb61cb",
+    )
+
+
 def test_tas_medical_wages_preserve_distinct_schedules_and_triggers() -> None:
     """Retain the published rows and keep predecessor comparisons out of export."""
     root = Path(__file__).resolve().parents[1]
