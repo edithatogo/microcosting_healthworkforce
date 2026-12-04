@@ -136,6 +136,40 @@ def test_complete_history_carry_over_matches_one_batch_and_event_order() -> None
     assert_that(whole.next_history == second.next_history)
 
 
+@pytest.mark.parametrize("duplicate", ["event", "segment"])
+def test_carried_history_rejects_reused_event_or_segment_identity(
+    duplicate: str,
+) -> None:
+    """Batching cannot make a previously processed identity unique again."""
+    first_event = episode("first", 0, 5)
+    later_event = episode("later", 120, 125)
+    if duplicate == "event":
+        later_event = replace(later_event, event_id=first_event.event_id)
+    else:
+        later_event = replace(
+            later_event,
+            segments=(
+                replace(
+                    later_event.segments[0],
+                    segment_id=first_event.segments[0].segment_id,
+                ),
+            ),
+        )
+    first = partition_repeat_recalls(
+        (first_event,),
+        timedelta(hours=1),
+        history(),
+        METHOD,
+    )
+    with pytest.raises(ValueError, match="unique"):
+        partition_repeat_recalls(
+            (later_event,),
+            timedelta(hours=1),
+            first.next_history,
+            METHOD,
+        )
+
+
 def test_prior_recall_from_previous_observation_period() -> None:
     """An attested prior commencement clips the first event of a new batch."""
     prior = replace(history(), previous_commencement=START - timedelta(minutes=30))
@@ -201,6 +235,8 @@ def test_missing_history_bad_clock_and_allocation_fail() -> None:
         replace(history(), previous_commencement=START),
         replace(history(), observed_from=START.replace(tzinfo=None)),
         replace(history(), allocation_id="other"),
+        replace(history(), processed_event_ids=("duplicate", "duplicate")),
+        replace(history(), processed_segment_ids=(" ",)),
     ):
         with pytest.raises(ValueError, match=r"history|timezone|allocation"):
             partition_repeat_recalls(

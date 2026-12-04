@@ -22,12 +22,19 @@ do not reset the elapsed-time clock.
 The result retains every original interval, its first eligible instant (or an
 explicit fully excluded result), excluded/eligible microseconds and the prior
 clock. `next_history` carries the latest commencement and an observation
-boundary at the end of all processed actual intervals. Reusing that history for
-the next batch gives the same exclusions as processing the batches together.
+boundary at the end of all processed actual intervals. It also carries the
+event and segment IDs processed by the planner; reusing one of those IDs in a
+later batch is rejected. Reusing that history for the next batch gives the same
+exclusions as processing the batches together.
 Episodes must be sequential, including their commencement-to-final-segment
 envelopes: interleaved episodes are rejected even when actual segments do not
 overlap. Duplicate IDs/clocks, overlapping actual work/travel, missing history, naive or
 nonpositive intervals and mismatched allocations fail explicitly.
+
+Existing or externally supplied histories may not contain earlier processed
+IDs. They remain usable, but duplicate detection cannot cover those omitted
+records. The caller must retain and supply complete history and reconcile
+separately created histories; this planner is not a shared ledger or lock.
 
 For example, with a synthetic one-hour exclusion, a prior recall commencing at
 10:00 and a repeat commencing at 10:50 can have outbound travel 10:50–10:55,

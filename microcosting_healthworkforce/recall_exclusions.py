@@ -4,7 +4,7 @@
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
-from typing import Literal
+from typing import Literal, cast
 
 from microcosting_healthworkforce.costing import (
     Activity,
@@ -36,7 +36,7 @@ class RecallEpisode:
 
 @dataclass(frozen=True)
 class RecallHistory:
-    """An explicitly complete observation boundary and latest earlier clock."""
+    """An observation boundary, prior clock and processed recall identities."""
 
     allocation_id: str
     observed_from: datetime
@@ -44,6 +44,8 @@ class RecallHistory:
     complete: bool
     method: str | None = None
     exclusion: timedelta | None = None
+    processed_event_ids: tuple[str, ...] = ()
+    processed_segment_ids: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -112,6 +114,19 @@ def _micros(value: timedelta) -> int:
     return (value.days * 86400 + value.seconds) * 1000000 + value.microseconds
 
 
+def _seen_ids(values: object) -> set[str]:
+    if not isinstance(values, tuple):
+        msg = "Recall history requires unique nonblank processed identities"
+        raise TypeError(msg)
+    seen: set[str] = set()
+    for identity in cast("tuple[object, ...]", values):
+        if not isinstance(identity, str) or not identity.strip() or identity in seen:
+            msg = "Recall history requires unique nonblank processed identities"
+            raise ValueError(msg)
+        seen.add(identity)
+    return seen
+
+
 def _ordered(
     episodes: tuple[RecallEpisode, ...],
     history: RecallHistory,
@@ -125,8 +140,8 @@ def _ordered(
     ):
         msg = "Prior recall history must precede the observation boundary"
         raise ValueError(msg)
-    event_ids: set[str] = set()
-    segment_ids: set[str] = set()
+    event_ids = _seen_ids(history.processed_event_ids)
+    segment_ids = _seen_ids(history.processed_segment_ids)
     clocks: set[datetime] = set()
     intervals: list[tuple[datetime, datetime]] = []
     for episode in episodes:
@@ -191,6 +206,7 @@ def partition_repeat_recalls(
     The rolling method resets on every episode. The first-commencement
     method keeps its anchor until a call starts at or after the cutoff. Its
     history previous_commencement field carries that anchor between batches.
+    Processed event and segment identities are carried between batches too.
     Intervals are half open and use UTC elapsed time. Commencement is
     caller-supplied, at or before its episode's work/travel. The caller separately
     qualifies this convention and its applicability; no minimum is inferred.
@@ -240,6 +256,12 @@ def partition_repeat_recalls(
         complete=True,
         method=method if ordered else history.method,
         exclusion=exclusion if ordered else history.exclusion,
+        processed_event_ids=history.processed_event_ids
+        + tuple(recall.episode.event_id for recall in recalls),
+        processed_segment_ids=history.processed_segment_ids
+        + tuple(
+            part.original.segment_id for recall in recalls for part in recall.segments
+        ),
     )
     return RecallExclusionPlan(method, exclusion, history, tuple(recalls), next_history)
 
