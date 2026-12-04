@@ -877,6 +877,12 @@ hourly and 24-hour units and two separate percentage bases. Roster
 eligibility, period grouping across dates, ties and interactions with
 recall, salary inclusions and other allowances need scoped evidence.
 
+The checked major-portion helper now verifies the selected local date for a
+continuous period when one day contains strictly more than half its elapsed
+time. It reuses the started-unit pricer and keeps the selected quote and day
+category as reviewed inputs. Ties, periods without a strict majority and
+other rule interactions remain separate. [Usage](../../docs/started_units.md#checked-major-portion-date)
+
 ### National award pay-point progression
 
 An earlier installed replay checked four source editions and eight printed

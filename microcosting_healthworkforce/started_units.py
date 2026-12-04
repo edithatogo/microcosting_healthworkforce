@@ -2,7 +2,7 @@
 """Exact started-unit quantities for explicitly reviewed exposure groups."""
 
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from itertools import pairwise
 from typing import Literal, Self
@@ -160,6 +160,31 @@ class StartedUnitResult:
     prices: UnitQuoteResult
 
 
+@dataclass(frozen=True)
+class LocalDayPortion:
+    """Exact elapsed exposure allocated to one local calendar day."""
+
+    day: date
+    microseconds: int
+
+
+@dataclass(frozen=True)
+class MajorPortionSelection:
+    """A checked valuation date and its complete local-day evidence."""
+
+    window_id: str
+    day: date
+    portions: tuple[LocalDayPortion, ...]
+
+
+@dataclass(frozen=True)
+class MajorPortionResult:
+    """Keep the day decisions beside the existing source-qualified unit prices."""
+
+    selections: tuple[MajorPortionSelection, ...]
+    started: StartedUnitResult
+
+
 def price_started_units(
     rule: StartedUnitRule,
     release: UnitQuoteRelease,
@@ -281,3 +306,56 @@ def price_started_units(
         scenario,
         price_units(release, tuple(priced)),
     )
+
+
+def price_major_portion_units(
+    rule: StartedUnitRule,
+    release: UnitQuoteRelease,
+    windows: tuple[StartedUnitWindow, ...],
+) -> MajorPortionResult:
+    """Check a strict-majority local date and reuse the grouped unit pricer.
+
+    Each reviewed group must be continuously exposed throughout its window.
+    The caller selects the quote and reviews the applicable day category,
+    grouping and elapsed-time interpretation. Ties and periods with no single
+    day holding more than half the elapsed time require separate review.
+    """
+    started = price_started_units(rule, release, windows)
+    zone = ZoneInfo(started.rule.local_timezone)
+    selections: list[MajorPortionSelection] = []
+    for quantity in started.quantities:
+        window = quantity.window
+        intervals = sorted(window.intervals, key=lambda item: item.starts_at)
+        if (
+            not intervals
+            or intervals[0].starts_at != window.starts_at
+            or intervals[-1].ends_at != window.ends_at
+            or any(
+                left.ends_at != right.starts_at for left, right in pairwise(intervals)
+            )
+        ):
+            msg = "Major-portion selection requires continuous exposure"
+            raise ValueError(msg)
+        cursor = window.starts_at
+        portions: list[LocalDayPortion] = []
+        while cursor < window.ends_at:
+            day = cursor.astimezone(zone).date()
+            midnight = datetime.combine(day + timedelta(days=1), time.min, zone)
+            next_day = midnight.astimezone(UTC)
+            if next_day <= cursor:
+                msg = "Timezone produces an unsupported calendar transition"
+                raise ValueError(msg)
+            end = min(window.ends_at, next_day)
+            portions.append(LocalDayPortion(day, _micros(end - cursor)))
+            cursor = end
+        major = max(portions, key=lambda item: item.microseconds)
+        if 2 * major.microseconds <= quantity.exposure_microseconds:
+            msg = "No single local day has a strict major portion of the exposure"
+            raise ValueError(msg)
+        if window.valued_on != major.day:
+            msg = "Selected valuation date does not match the major portion"
+            raise ValueError(msg)
+        selections.append(
+            MajorPortionSelection(window.window_id, major.day, tuple(portions)),
+        )
+    return MajorPortionResult(tuple(selections), started)

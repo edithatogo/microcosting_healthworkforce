@@ -4,6 +4,9 @@
 `microcosting_healthworkforce.unit_quotes.price_units` and
 `highest_quotes.price_highest_quotes` calculators using JSON files. It requires an explicit
 accepted `UnitQuoteRelease`, a request with an explicit mode and a new output path.
+The `started_major_portion` mode also checks a reviewed continuous group's
+major local day and delegates to the existing started-unit pricer. See the
+[grouped allowance example](started_units.md#checked-major-portion-date).
 It does not select a source, infer eligibility, convert pay units or calculate
 wages from a roster. The default workforce command and the condition-based v2
 command retain their existing behavior.
@@ -523,13 +526,14 @@ done
 ## Output and exact arithmetic
 
 The output envelope carries `schema_version: 1`, explicit `mode`, snapshot
-`as_of` (null for events, highest comparisons and remote contacts), `request_sha256` of the exact
-request-file bytes and `result`. The pricing ledger retains the release identity and normalized release
+`as_of` (null for other modes), `request_sha256` of the exact request-file bytes
+and `result`. The pricing ledger retains the release identity and normalized release
 hash, method, currency, knowledge date, each original quantity and selected quote,
 source hashes/citations, exact row costs and total. Fractions are JSON strings;
 use `Fraction(value)` when consuming a rational total. For highest mode, the
 pricing ledger is nested under `result.prices`; selections and the scenario
-flag are retained alongside it. Do not parse them as floats
+flag are retained alongside it. Major-portion mode keeps the started-unit
+ledger under `result.started.prices`. Do not parse totals as floats
 or infer a currency-rounding or cents-allocation policy.
 
 The request-byte hash changes with file formatting; the release hash represents
@@ -547,10 +551,11 @@ compatibility, DSA and explicitly exploratory PSA. Use
 condition-based paid hours at a date, or `--activity ... --timezone ...` for a
 timed activity split at effective condition/local-day boundaries.
 
-Use the unit command for already selected, unit-matched quantities at explicit
-valuation dates. It does not allocate a quantity spanning a price change, derive
-resource hours from timestamps, apply overtime/recall/leave rules, select component
-inclusions or combine ledgers automatically. A timed roster or stateful rule must
+Use the unit command for selected, unit-matched quantities at explicit valuation
+dates or a documented supported mode. It does not allocate a quantity spanning a
+price change, infer resource hours from an ordinary roster, infer unreviewed
+overtime/recall/leave rules, select component inclusions or combine ledgers
+automatically. A timed roster or stateful rule must
 first be evaluated by the relevant supported library method with complete history.
 Review duplicate economic costs, allowance inclusion and paid/productive capacity
 before combining outputs. PSA remains a separate uncertainty layer.

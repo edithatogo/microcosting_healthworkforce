@@ -1,7 +1,7 @@
 # Grouped started-unit allowances
 
-`price_started_units` in `src.started_units` sums declared exposure intervals and
-rounds up once per explicitly reviewed group. A positive fraction of a quantum
+`price_started_units` in `microcosting_healthworkforce.started_units` sums declared
+exposure intervals and rounds up once per explicitly reviewed group. A positive fraction of a quantum
 costs one unit; an exact boundary does not add another. Physical exposure,
 payable units and the ceiling increment remain separate in the result. The
 increment does not invent worked or rostered time.
@@ -38,3 +38,36 @@ minimum guarantee, rolling cap, geographical/cohort inference, cross-call
 history check or automatic combination with salary/on-costs. Public tests use
 fictional policy and prices. Actual worker eligibility, source exceptions and
 grouping interpretation require separate qualification.
+
+## Checked major-portion date
+
+`price_major_portion_units` reuses the same pricer and checks that each
+continuous, fully evidenced window's selected valuation date contains more
+than half of its exact elapsed exposure. The result retains the elapsed
+microseconds for each local calendar day. Adjacent fragments count together;
+gaps, a tie or a period with no strict majority are rejected. Daylight-saving
+changes use elapsed UTC time and local calendar boundaries.
+
+The caller still selects the applicable quote and reviews its day category,
+including public holidays and non-rostered days, the grouping, the 24-hour
+interpretation and the appointment. A tie or other unresolved interpretation can
+be handled through `price_started_units` only after separate review. The helper
+does not decide whether a payment is owed or combine it with recall or salary.
+The [Nurses Award clause 17.2(a)](https://awards.fairwork.gov.au/MA000034.html)
+is one source that uses a major-portion day for an on-call period.
+
+The fictional CLI fixture uses a 24-hour quantum and a separately selected
+Saturday quote. Its two Friday hours and six Saturday hours produce one unit,
+exactly AUD `4317/100`. Its source identity, eligibility and roster are
+synthetic; the amount is the separately recorded 2026 Saturday example.
+
+```sh
+uv run --locked microcosting-healthworkforce-units \
+  --release examples/unit_quotes/major_portion_release.json \
+  --request examples/unit_quotes/major_portion_request.json \
+  --output /tmp/major-portion-result.json
+```
+
+Choose a new output path. `result.selections` records the checked dates and
+`result.started` contains the unchanged started-unit and price ledgers. A
+request with a different valuation date fails before output creation.

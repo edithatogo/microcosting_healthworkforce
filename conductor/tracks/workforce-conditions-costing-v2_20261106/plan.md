@@ -3683,3 +3683,26 @@ after expiry. With separately reviewed historical salary, divisor and derived
 sources, its static and dynamic calculations both returned exact AUD 105.
 The three changed installed modules matched the wheel and checkout; the wheel
 SHA-256 is `ff514fcaf8969b86ee951c48c5db8c91add2d873d462a545520887264014e934`.
+
+### Checked on-call major-portion dates — 4 December 2026
+
+The grouped started-unit calculator now checks the selected local date for a
+continuous reviewed period when one date contains strictly more than half of
+its elapsed exposure. It retains exact microseconds by date and delegates unit
+rounding and source-qualified pricing to the existing calculator. Ties, gaps
+and periods without a strict majority fail for separate review. The caller
+still selects the quote, holiday/non-rostered category, grouping and applicable
+appointment; no recall or salary interaction is inferred.
+
+The held Nurses Award edition matched SHA-256
+`7f8a0c3732106698bdb60d7f0586c71396d135c8ffc90a00c3f487f6100cc18f`.
+Clause 17.2(a) specifies the major-portion day and a 24-hour or part-period
+amount. For a fictional eligible Friday 22:00–Saturday 06:00 case with the
+reviewed Saturday quote, the installed API and CLI returned one unit at exact
+AUD `4317/100`; a two-period series returned `4317/50`. The source, day
+category, pay period and appointment must be reviewed for an actual case.
+The wheel SHA-256 is
+`c332ca44cf0f9815e0c9eedba0f79b2aa3125c88c1e122b7de14ccd7678c98c5`.
+Fifty-three focused started-unit and CLI checks passed on Python 3.15.2;
+the strengthened exact boundary case also passed. The installed changed
+modules matched the wheel and source. [Usage and limits](../../../docs/started_units.md#checked-major-portion-date)
