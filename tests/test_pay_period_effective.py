@@ -232,6 +232,79 @@ def test_retrospective_authority_cannot_bypass_source_scope_or_hash() -> None:
         )
 
 
+def test_historical_period_can_be_reviewed_after_authority_expires() -> None:
+    """A later knowledge cutoff does not extend or invalidate an old instrument."""
+    prior_source = source().model_copy(
+        update={
+            "effective_from": date(2024, 1, 26),
+            "effective_to": date(2025, 1, 1),
+            "verified_through": date(2025, 1, 1),
+            "retrieved_at": datetime(2024, 2, 1, tzinfo=UTC),
+        },
+    )
+    sources = SourceRegistry(records=(prior_source,))
+    periods = PeriodCalendar(
+        calendar_id="historical",
+        boundaries=tuple(datetime(2023, 6, day, tzinfo=UTC) for day in (1, 15, 29)),
+        complete=True,
+    )
+    authority = RetrospectiveAuthority(
+        entitlement_from=date(2023, 6, 1),
+        entitlement_to=date(2023, 7, 1),
+        known_from=date(2024, 1, 26),
+        as_known_at=date(2026, 12, 4),
+        citation="synthetic retrospective clause",
+        reviewed=True,
+    )
+    reviewed = rule(datetime(2023, 6, 3, tzinfo=UTC)).model_copy(
+        update={"retrospective": authority},
+    )
+    result = first_full_period(reviewed, periods, sources)
+    assert_that(result.effective_date == date(2023, 6, 15))
+    assert_that(result.rule.retrospective == authority)
+
+    with pytest.raises(ValueError, match="retrieval"):
+        first_full_period(
+            reviewed.model_copy(
+                update={
+                    "retrospective": authority.model_copy(
+                        update={"as_known_at": date(2024, 1, 31)},
+                    ),
+                },
+            ),
+            periods,
+            sources,
+        )
+    with pytest.raises(ValueError, match="hash"):
+        first_full_period(
+            reviewed.model_copy(update={"source_sha256": "b" * 64}),
+            periods,
+            sources,
+        )
+    after_expiry = PeriodCalendar(
+        calendar_id="after-expiry",
+        boundaries=tuple(datetime(2025, 1, day, tzinfo=UTC) for day in (1, 15, 29)),
+        complete=True,
+    )
+    expired_rule = reviewed.model_copy(
+        update={"trigger_at": datetime(2025, 1, 3, tzinfo=UTC)},
+    )
+    with pytest.raises(ValueError, match="coverage"):
+        first_full_period(expired_rule, after_expiry, sources)
+    with pytest.raises(ValueError, match="coverage"):
+        first_full_period(
+            reviewed.model_copy(
+                update={
+                    "retrospective": authority.model_copy(
+                        update={"known_from": date(2025, 1, 1)},
+                    ),
+                },
+            ),
+            periods,
+            sources,
+        )
+
+
 def test_resolved_payroll_start_gates_new_overtime_ceiling() -> None:
     """The new ceiling starts at the resolved period, after the trigger date."""
     prices = release()

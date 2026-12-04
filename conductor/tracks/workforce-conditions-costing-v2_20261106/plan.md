@@ -3662,3 +3662,24 @@ exclusion. At the published MO1 annual salary of AUD 95,084, the
 installed console returned exact AUD `1782825/5947`. The same console
 matched the prior wheel byte for byte for the other four NT modes.
 All 104 installed runtime modules matched the inspected archives.
+
+### Historical retrospective review after supersession — 4 December 2026
+
+The first-full-pay-period resolver, condition and payroll-divisor references,
+and derived rules now separate a source's operative scope at its reviewed
+retrospective authority date from the later knowledge cutoff. A historical
+instrument may have ended before the review. Each source still needs verified
+scope and a matching hash, any recorded publication by the authority date,
+retrieval by the cutoff and a reviewed interval covering earlier entitlement
+dates. Dates at or after the authority date retain ordinary source coverage.
+The caller must review later variations and the actual appointment; the
+calculation does not establish legal effect or payment timing.
+
+Fifty-one focused pay-period, condition, divisor, derived-rule, publication
+and retrieval checks passed on Python 3.15.2. A separately installed wheel
+resolved a fictional June 2023 period at a December 2026 review and rejected
+late retrieval, wrong hash or scope, an uncovered retrospective date and work
+after expiry. With separately reviewed historical salary, divisor and derived
+sources, its static and dynamic calculations both returned exact AUD 105.
+The three changed installed modules matched the wheel and checkout; the wheel
+SHA-256 is `ff514fcaf8969b86ee951c48c5db8c91add2d873d462a545520887264014e934`.

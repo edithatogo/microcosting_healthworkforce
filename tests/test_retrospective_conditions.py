@@ -14,6 +14,8 @@ from microcosting_healthworkforce.condition_history import (
 )
 from microcosting_healthworkforce.conditions import (
     ConditionRelease,
+    PayrollDivisorEvidence,
+    PayrollSalaryDivisor,
     cost_condition_activity,
     cost_condition_snapshot,
 )
@@ -73,6 +75,66 @@ def test_reviewed_retroactive_snapshot_and_activity_agree() -> None:
     )
     assert_that(snapshot.total == Decimal(100))
     assert_that(snapshot.conditions[0].retrospective is not None)
+
+
+def test_historical_conditions_and_divisor_allow_a_later_review() -> None:
+    """Expired source editions remain usable for their reviewed past entitlement."""
+    original = retrospective_release()
+    authority = original.conditions[0].retrospective
+    if authority is None:
+        msg = "Test requires retrospective authority"
+        raise ValueError(msg)
+    authority = authority.model_copy(update={"as_known_at": date(2026, 12, 4)})
+    expiry = {"effective_to": date(2026, 6, 1), "verified_through": date(2026, 6, 1)}
+    divisor_source = source(
+        source_id="synthetic-divisor-award",
+        sha256="b" * 64,
+        **expiry,
+    )
+    divisor = PayrollSalaryDivisor(
+        numerator=2000,
+        denominator=1,
+        sources=(
+            PayrollDivisorEvidence(
+                source_id=divisor_source.source_id,
+                source_sha256="b" * 64,
+                citation="synthetic payroll divisor",
+                retrospective=authority,
+            ),
+        ),
+    )
+    common = {"effective_to": date(2026, 1, 1), "retrospective": authority}
+    conditions = (
+        original.conditions[0].model_copy(
+            update=common | {"payroll_salary_divisor": divisor},
+        ),
+        original.conditions[1].model_copy(update=common),
+    )
+    data = original.model_dump() | {
+        "as_known_at": authority.as_known_at,
+        "sources": SourceRegistry(records=(source(**expiry), divisor_source)),
+        "conditions": conditions,
+    }
+    historical = ConditionRelease.model_validate(data)
+    start = datetime(2025, 7, 1, 9, tzinfo=UTC)
+    activity = Activity(
+        activity_id="shift",
+        resource_id="worker",
+        starts_at=start,
+        ends_at=start + timedelta(hours=2),
+        resources=Decimal(1),
+    )
+    snapshot = cost_condition_snapshot(historical, start.date(), Decimal(2))
+    dynamic = cost_condition_activity(historical, activity, "UTC")
+    assert_that(snapshot.total == Decimal(100))
+    assert_that(dynamic.total == Decimal(100))
+
+    late_divisor = divisor_source.model_copy(
+        update={"retrieved_at": datetime(2026, 12, 5, tzinfo=UTC)},
+    )
+    late_sources = SourceRegistry(records=(source(**expiry), late_divisor))
+    with pytest.raises(ValueError, match="retrieval"):
+        ConditionRelease.model_validate(data | {"sources": late_sources})
 
 
 def test_retroactive_scope_hash_and_knowledge_fail_closed() -> None:

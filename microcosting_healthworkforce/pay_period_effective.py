@@ -144,18 +144,17 @@ def first_full_period(
     evidence = rule.retrospective
     knowledge_cutoff = evidence.as_known_at if evidence is not None else None
     if evidence is not None:
-        for known_date in (evidence.known_from, evidence.as_known_at):
-            source = sources.require_applicable(
-                rule.source_id,
-                known_date,
-                rule.jurisdiction,
-                rule.employer,
-                rule.classification,
-            ).require_published_by(evidence.known_from)
-            source.require_retrieved_by(evidence.as_known_at)
-            if source.sha256 != rule.source_sha256:
-                msg = "Pay-period rule source hash mismatch"
-                raise ValueError(msg)
+        source = sources.require_applicable(
+            rule.source_id,
+            evidence.known_from,
+            rule.jurisdiction,
+            rule.employer,
+            rule.classification,
+        ).require_published_by(evidence.known_from)
+        source.require_retrieved_by(evidence.as_known_at)
+        if source.sha256 != rule.source_sha256:
+            msg = "Pay-period rule source hash mismatch"
+            raise ValueError(msg)
     for day in (trigger.astimezone(zone).date(), start.astimezone(zone).date()):
         if evidence is not None and day < evidence.known_from:
             if not evidence.entitlement_from <= day < evidence.entitlement_to:

@@ -52,7 +52,9 @@ The same publication and retrieval checks apply to separately sourced rules
 and quotations when their calculation declares a knowledge cutoff. A
 retrospective authority's source must also have been published by its asserted
 `known_from` date, when that publication date is recorded; its held copy must
-have been retrieved by the later review cutoff. Combined availability costing
+have been retrieved by the later review cutoff. A historical source must cover
+its authority and applicable entitlement dates, but need not remain operative
+at the later review. Review subsequent instrument changes separately. Combined availability costing
 checks ordinary-rate sources against the quotation's cutoff, even if the
 ordinary release has no cutoff of its own. The older `CostRelease` interface
 has no knowledge cutoff, so none is inferred for it.

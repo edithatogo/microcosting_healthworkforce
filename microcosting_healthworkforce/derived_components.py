@@ -128,7 +128,7 @@ def _require_rule_source(
         if release.as_known_at is None or authority.as_known_at != release.as_known_at:
             msg = "Derived retrospective rule requires the release knowledge date"
             raise ValueError(msg)
-        dates += (authority.known_from, authority.as_known_at)
+        dates += (authority.known_from,)
     for day in dates:
         if authority is not None and day < authority.known_from:
             if not authority.entitlement_from <= day < authority.entitlement_to:
