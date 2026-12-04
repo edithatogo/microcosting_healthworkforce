@@ -18,6 +18,7 @@ from microcosting_healthworkforce.condition_candidates import (
     ConditionCandidateSet,
     PublishedWageCandidate,
     PublishedWageCandidates,
+    ReviewedWageStart,
     build_condition_subset,
     published_wage_quote,
 )
@@ -35,6 +36,7 @@ from microcosting_healthworkforce.period_contributions import ContributionPeriod
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.unit_quotes import (
     QuoteQuantity,
+    UnitQuote,
     UnitQuoteRelease,
     price_units,
 )
@@ -44,6 +46,68 @@ from tests.test_source_registry import source
 
 if TYPE_CHECKING:
     from microcosting_healthworkforce.conditions import Condition
+
+
+def test_first_pay_period_wording_needs_a_bound_review() -> None:
+    """Preserve an unspecific trigger until its payroll boundary is reviewed."""
+    wage = PublishedWageCandidate(
+        candidate_id="synthetic-first-period",
+        classification="Synthetic grade",
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        citation="Synthetic award minimum, table 1",
+        trigger_on=date(2022, 7, 1),
+        date_basis="first_pay_period",
+        amounts_aud={"year": "12345.67"},
+    )
+
+    def select(
+        review: ReviewedWageStart | None,
+        candidate: PublishedWageCandidate = wage,
+    ) -> UnitQuote:
+        return published_wage_quote(
+            candidate,
+            "year",
+            component="award-floor",
+            period=(date(2022, 7, 7), date(2022, 7, 21)),
+            known_from=date(2022, 7, 21),
+            pay_period_review=review,
+        )
+
+    with pytest.raises(ValueError, match="reviewed pay-period"):
+        select(None)
+    review = ReviewedWageStart(
+        candidate_id=wage.candidate_id,
+        candidate_sha256=wage.sha256(),
+        effective_on=date(2022, 7, 7),
+        reviewed_on=date(2022, 7, 21),
+        evidence="Fictional reviewed interpretation and payroll calendar",
+        reviewed=True,
+    )
+    quote = select(review)
+    assert_that(quote.status == "candidate" and quote.amount == Decimal("12345.67"))
+    assert_that(quote.starts_on == review.effective_on)
+    for update, message in (
+        ({"candidate_id": "another"}, "does not match"),
+        ({"candidate_sha256": "b" * 64}, "does not match"),
+        ({"effective_on": date(2022, 6, 30)}, "does not match"),
+        ({"effective_on": date(2022, 7, 8)}, "does not match"),
+        ({"reviewed_on": date(2022, 7, 22)}, "does not match"),
+        ({"evidence": " "}, "String should match pattern"),
+        ({"reviewed": False}, "Input should be True"),
+    ):
+        with pytest.raises(ValueError, match=message):
+            select(review.model_copy(update=update))
+    for update in (
+        {"source_id": "another"},
+        {"source_sha256": "b" * 64},
+        {"classification": "Another grade"},
+        {"amounts_aud": {"year": "12345.68"}},
+    ):
+        with pytest.raises(ValueError, match="does not match"):
+            select(review, wage.model_copy(update=update))
+    with pytest.raises(ValueError, match="only used with first-pay-period"):
+        select(review, wage.model_copy(update={"date_basis": "calendar"}))
 
 
 def test_published_wage_candidates_enforce_exact_values_and_held_source() -> None:

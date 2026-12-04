@@ -2,6 +2,48 @@
   "schema_version": 1,
   "records": [
     {
+      "source_id": "sa-salaried-interim-award-2020-archive",
+      "title": "S.A. Public Sector Salaried Employees Interim Award",
+      "uri": "https://web.archive.org/web/20210316122149id_/https://www.saet.sa.gov.au/app/uploads/2020/05/427P-Award-June-2020.pdf",
+      "edition": "Archive capture 16 March 2021 of the June 2020 filename; salary schedule on PDF pages 77–80 states first pay period on or after 1 July 2019.",
+      "jurisdiction": "SA",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "6493c42b68e66dee494ea2b527038ef864842e2c21845e8d8d273a066a58789e",
+      "retrieved_at": "2026-12-04T07:22:53.209260Z",
+      "reason": "The archive capture matches the historical filename, but the study copy's bytes, appointment and payroll interpretation remain unknown."
+    },
+    {
+      "source_id": "sa-salaried-interim-award-2022-catalogue",
+      "title": "S.A. Public Sector Salaried Employees Interim Award",
+      "uri": "https://www.saet.sa.gov.au/app/uploads/2022/06/427p.pdf",
+      "edition": "June 2022 catalogue file; salary schedule on PDF pages 77–80 states first pay period on or after 1 July 2021.",
+      "jurisdiction": "SA",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "fb28213a643ad15d67f5785d41336dc853c902077e837df70ec44b314aa9ddac",
+      "retrieved_at": "2026-12-04T07:16:42.947241Z",
+      "reason": "The held file has PDF linearization warnings; a separately repaired copy passed validation and yielded identical extracted layout text. Study identity, appointment and payroll interpretation remain unknown."
+    },
+    {
+      "source_id": "sa-salaried-interim-award-2023-catalogue",
+      "title": "S.A. Public Sector Salaried Employees Interim Award",
+      "uri": "https://www.saet.sa.gov.au/app/uploads/2023/06/427p-Award-June-2023.pdf",
+      "edition": "June 2023 catalogue file; salary schedule on PDF pages 77–80 states first pay period on or after 1 July 2022.",
+      "jurisdiction": "SA",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "6354b1c0dcaea852c5c2f9fddeeebc2027ed50980287b4953805c22cb4ce30b3",
+      "retrieved_at": "2026-12-04T07:16:43.345176Z",
+      "reason": "The schedule contains award minimums; its trigger, worker coverage and relationship to the study require review."
+    },
+    {
       "source_id": "nsw-pd2019-055-clinical-academics",
       "title": "Clinical Academics Employed in the NSW Health Service",
       "uri": "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2019_055.pdf",

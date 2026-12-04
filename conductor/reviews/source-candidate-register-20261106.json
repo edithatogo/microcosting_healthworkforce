@@ -783,11 +783,45 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "S.A. Public Sector Salaried Employees Interim Award",
+      "official_identifier_source": "https://web.archive.org/web/20210316122149id_/https://www.saet.sa.gov.au/app/uploads/2020/05/427P-Award-June-2020.pdf",
+      "industrial_system_if_identifier_verified": "South Australian public sector",
+      "archived_counterparts": [
+        {
+          "archive_uri": "https://web.archive.org/web/20210316122149id_/https://www.saet.sa.gov.au/app/uploads/2020/05/427P-Award-June-2020.pdf",
+          "captured_at": "2021-03-16T12:21:49Z",
+          "retrieved_at": "2026-12-04T07:22:53.209260Z",
+          "sha256": "6493c42b68e66dee494ea2b527038ef864842e2c21845e8d8d273a066a58789e",
+          "archive_payload_sha1_base32": "TNJFQVIK2FGRYPVOEWXVFTFKTIZ4IP54",
+          "edition": "June 2020 filename; 1 July 2019 salary schedule trigger",
+          "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
+      "related_held_sources": [
+        {
+          "source_id": "sa-salaried-interim-award-2020-archive",
+          "sha256": "6493c42b68e66dee494ea2b527038ef864842e2c21845e8d8d273a066a58789e",
+          "relation": "historical_filename_archive",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "sa-salaried-interim-award-2022-catalogue",
+          "sha256": "fb28213a643ad15d67f5785d41336dc853c902077e837df70ec44b314aa9ddac",
+          "relation": "same_award_later_catalogue_edition",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "sa-salaried-interim-award-2023-catalogue",
+          "sha256": "6354b1c0dcaea852c5c2f9fddeeebc2027ed50980287b4953805c22cb4ce30b3",
+          "relation": "same_award_later_catalogue_edition",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The archived file has the historical filename but the original study bytes and worker applicability remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {

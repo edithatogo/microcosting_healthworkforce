@@ -99,3 +99,19 @@ def test_import_rejects_ambiguous_or_unqualified_rows(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError, match="primary source"):
         import_wages(CSV, secondary, "synthetic-award-1", held)
+
+
+def test_import_keeps_first_pay_period_distinct(tmp_path: Path) -> None:
+    """Import source wording without silently turning it into a full period."""
+    held = tmp_path / "source.bin"
+    held.write_bytes(b"fictional wage instrument")
+    registry = SourceRegistry(
+        records=(source(sha256=sha256(held.read_bytes()).hexdigest()),),
+    )
+    raw = CSV.replace(b",calendar,2700,", b",first_pay_period,2700,", 1)
+    batch = import_wages(raw, registry, "synthetic-award-1", held)
+    assert_that(batch.records[0].date_basis == "first_pay_period")
+    assert_that(batch.records[1].date_basis == "calendar")
+    assert_that(
+        PublishedWageCandidates.model_validate_json(batch.model_dump_json()) == batch,
+    )

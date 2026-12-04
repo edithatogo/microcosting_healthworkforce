@@ -256,7 +256,9 @@ schedule that already includes it.
 
 With `date_basis` set to `first_full_pay_period`, the declared trigger is
 the date on or after which the first full pay period must begin. Use
-`calendar` for a stated table or reprint date and cite its basis on the row.
+`first_pay_period` when the source says first pay period on or after a date
+without specifying a full period. Use `calendar` for a stated table or reprint
+date and cite its basis on the row.
 A last published day records the stated end of the cited table. Actual
 coverage and worker pay periods need their own evidence.
 
@@ -288,6 +290,40 @@ evidence: the quote alone does not include the candidate's classification,
 trigger, last published day or date basis. The quote starts as
 `candidate` and cannot be priced until explicitly accepted into a release with
 the existing source, scope, hash and knowledge checks.
+
+For `first_pay_period`, conversion also requires a `ReviewedWageStart` supplied
+as `pay_period_review`. Bind it to the candidate ID and its `sha256()`; the
+fingerprint includes the source ID, source SHA-256 and complete published row.
+Provide the reviewed `effective_on` and `reviewed_on` dates, a nonblank
+reference to the interpretation and payroll evidence, and `reviewed=True`.
+The boundary cannot
+precede the trigger or follow the quote start; the quote's knowledge date cannot
+precede the review date. Retain this review separately
+with the original candidate: the quote does not embed it. This records a caller's
+review; it does not verify an award's interpretation, a payroll calendar or a
+worker's entitlement. It does not automatically treat the wording as a first
+full pay period.
+
+```python
+from microcosting_healthworkforce.condition_candidates import ReviewedWageStart
+
+review = ReviewedWageStart(
+    candidate_id=selected_wage.candidate_id,
+    candidate_sha256=selected_wage.sha256(),
+    effective_on=reviewed_boundary,
+    reviewed_on=review_date,
+    evidence="Reference to the retained interpretation and payroll review",
+    reviewed=True,
+)
+quote = published_wage_quote(
+    selected_wage,
+    "year",
+    component="award-floor",
+    period=(reviewed_boundary, effective_to),
+    known_from=review_date,
+    pay_period_review=review,
+)
+```
 
 The optional `ordinary_hours` section records exact minutes per week and
 links each cited basis to wage rows from the same source edition. Several
