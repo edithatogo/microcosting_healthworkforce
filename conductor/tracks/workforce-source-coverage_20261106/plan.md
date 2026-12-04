@@ -2545,6 +2545,13 @@ this comparison. Source bytes and derived rates remain private pending
 reuse-rights review; appointment, classification, actual pay period and later
 variations remain unresolved. This agreement is separate from the rural
 medical agreement and does not identify the original study's inputs.
+
+The same schedule also prints a July 2023 base-salary column for these 35
+classifications. Each 2025 amount matches the 2023 amount increased by 3%
+and rounded to whole dollars. This is an arithmetic consistency check within
+the agreement, not an independent source or a payroll determination. Clause 7
+uses a first-full-pay-period trigger for each increase. The 2022 comparison
+column is not admitted on this basis; its predecessor authority needs review.
 [2022 general agreement](https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/738865/Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf)
 · [Archived filed copy, Schedule 1](https://web.archive.org/web/20240323235300id_/https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/738865/Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf#page=15)
 · [Filing reasons, PDF page 4](https://www.tic.tas.gov.au/__data/assets/pdf_file/0008/739115/2023-TASICFB3-T115094-of-2023-s552-Decision-Filing-of-the-Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf#page=4)
