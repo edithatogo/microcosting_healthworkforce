@@ -332,7 +332,7 @@ class ConditionRelease(BaseModel):
             ):
                 msg = "Date outside reviewed retrospective entitlement interval"
                 raise ValueError(msg)
-            dates += (authority.known_from, self.as_known_at)
+            dates += (authority.known_from,)
         for when in dates:
             if authority is not None and when < authority.known_from:
                 if not authority.entitlement_from <= when < authority.entitlement_to:
