@@ -292,6 +292,38 @@
       "reason": "Internet Archive capture of the Commission decision records approval, the stated term and first-full-pay-period increases. It does not determine an individual appointment or payroll boundary."
     },
     {
+      "source_id": "tas-salaried-medical-2017",
+      "title": "Salaried Medical Practitioners (Tasmanian State Service) Agreement 2017",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0017/402335/T14573-of-2017-Salaried-Medical-Practitioners-TSS-Agreement-2017.pdf",
+      "edition": "T14573 of 2017, filed agreement",
+      "jurisdiction": "TAS",
+      "kind": "filed agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "07cc71af866b70859603fc3f77f14f3409e678c28259ed947771d3f058bc2089",
+      "retrieved_at": "2026-12-04T02:02:18Z",
+      "approved_on": "2017-12-22",
+      "nominal_expiry": "2019-07-31",
+      "reason": "Internet Archive capture of the filed agreement. The 2019 agreement names this predecessor, but its decision names a 2019 cancellation. Review the relationship wording, actual pay periods, classification, variations and reuse rights."
+    },
+    {
+      "source_id": "tas-salaried-medical-2017-decision",
+      "title": "Approval of the Salaried Medical Practitioners Agreement 2017",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/word_doc/0018/402336/T14573-of-2017-Tas-salaried-Med-Pract-2017-Industrial-Agreement.doc",
+      "edition": "T14573 of 2017, decision",
+      "jurisdiction": "TAS",
+      "kind": "commission approval decision",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "b292b963a28fc4e73bbbcf4510f9f8e0acbae5f6e6efa36169d83c8b7dcb61cb",
+      "retrieved_at": "2026-12-04T02:04:59Z",
+      "approved_on": "2017-12-22",
+      "nominal_expiry": "2019-07-31",
+      "reason": "Internet Archive capture of the decision. Its operative trigger and clause 6 amendment differ from the captured agreement wording; resolve the relationship to the 2009 agreement and actual pay periods before use."
+    },
+    {
       "source_id": "tas-ambulance-agreement-2025",
       "title": "Ambulance Tasmania Industrial Agreement 2025",
       "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/929305/Ambulance-Tasmania-Industrial-Agreement-2025-Redacted.pdf",

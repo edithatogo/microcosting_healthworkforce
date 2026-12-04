@@ -34,13 +34,13 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 419
-_SOURCE_RECORD_COUNT = 257
+_SOURCE_RECORD_COUNT = 259
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
     648,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    251,
+    253,
 )
 
 

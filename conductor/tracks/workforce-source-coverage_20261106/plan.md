@@ -2589,6 +2589,28 @@ actual pay period, pro-rata fraction and later variations require review.
 [Archived 2019 agreement, Schedule 2](https://web.archive.org/web/20210403032618id_/https://www.tic.tas.gov.au/__data/assets/pdf_file/0004/598054/T14815-of-2020-Salaried-Medical-Practitioners-Agreement-2019.pdf#page=11)
 · [Archived 2022 agreement, Schedule 2](https://web.archive.org/web/20240323235300id_/https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/738865/Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf#page=18)
 
+The held 2017 general agreement's Schedule 2 prints all six July 2019
+allowance amounts also shown in the 2019 agreement. Five corresponding
+descriptions align; the other Level 10–13 row is labelled Senior Medical
+Practitioners in 2017 and Career Medical Officers in 2019. A numerical match
+does not establish a classification transition. The 2017 schedule separately
+prints a January 2016 column, retained only for comparison pending review of
+its predecessor authority.
+
+The 2017 approval decision states a first-full-pay-period trigger on or after
+19 December 2017. The captured agreement instead refers to the first full pay
+period on or after registration, with separate dates for its salary and
+allowance increases. The decision also records a clause 6 amendment referring
+to the 2009 agreement; the captured agreement's clause 6 refers only to the
+award. The 2019 agreement names the 2017 agreement as the one it replaces,
+whereas the 2020 approval decision refers to cancelling a 2019 agreement. The
+source register retains the documents without asserting a resolved relationship
+or actual payroll start. Appointment, classification, pay period, variations
+and reuse rights remain open.
+[Archived 2017 agreement, clauses 5–6](https://web.archive.org/web/20180320114247id_/https://www.tic.tas.gov.au/__data/assets/pdf_file/0017/402335/T14573-of-2017-Salaried-Medical-Practitioners-TSS-Agreement-2017.pdf#page=3)
+· [Schedule 2](https://web.archive.org/web/20180320114247id_/https://www.tic.tas.gov.au/__data/assets/pdf_file/0017/402335/T14573-of-2017-Salaried-Medical-Practitioners-TSS-Agreement-2017.pdf#page=10)
+· [Archived 2017 approval decision](https://web.archive.org/web/20180320114317id_/https://www.tic.tas.gov.au/__data/assets/word_doc/0018/402336/T14573-of-2017-Tas-salaried-Med-Pract-2017-Industrial-Agreement.doc)
+
 The two existing scope links are for the Tasmanian public medical target.
 The separately held predecessor candidates bind to the 2022 agreement's
 SHA-256 and use the existing successor bundle interface. All 576 broad

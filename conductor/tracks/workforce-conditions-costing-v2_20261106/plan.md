@@ -1005,6 +1005,17 @@ worker, actual pay-period boundary, pro-rata fraction, entitlement or accepted
 release was selected. Retaining these candidates required no new calculator.
 [Source and applicability limits](../workforce-source-coverage_20261106/plan.md#tasmanian-medical-wage-schedules--3-december-2026)
 
+The held 2017 agreement adds a private six-row, 24-amount allowance candidate
+to the same successor interface. Its January 2016 column is comparison-only.
+All six July 2019 amounts agree with the later schedule, while one underlying
+classification label differs. The later agreement's July 2019 column remains
+comparison-only; neither match resolves a person's classification or payroll
+period. The expanded candidate retains 20 allowance rows and 72 printed
+amounts, the earlier 178 wage candidates, workbook lineage and all 576 broad
+default exclusions. Its source and derived values remain private pending
+reuse-rights review. The differing agreement and decision wording remains an
+explicit gap, and no condition or release has been accepted.
+
 ### NSW TESL funding candidate — 4 December 2026
 
 The successor command accepts separately selected funding candidates. Each
