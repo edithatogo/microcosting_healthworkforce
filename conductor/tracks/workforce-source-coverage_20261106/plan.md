@@ -2535,24 +2535,31 @@ actual pay period and any later instrument before costing.
 · [General agreement decision, paragraphs 9–11](https://www.tic.tas.gov.au/__data/assets/pdf_file/0008/855080/2026-TASIC-23-T15338-of-2026-Filing-of-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=4)
 
 Schedule 1 also reprints 35 January 2025 amounts from before the agreement's
-operative date. The earlier reasons confirm a first-full-pay-period trigger
-on or after 1 January 2025 under the predecessor. The 35 comparison figures
-stay in source review pending capture and row-by-row verification of the
-predecessor schedule. The original agreement link returned HTTP 403 through
-the CLI and the internal browser did not return a file.
+operative date. A held Internet Archive capture of the 2022 predecessor's
+Schedule 1 matches all 35 reprinted classifications and amounts. Clause 7 and
+the schedule state a first-full-pay-period trigger on or after 1 January 2025.
+The archive capture was retrieved on 4 December 2026; its PDF fingerprint is
+recorded in the source registry. The direct issuer link returned HTTP 403.
+Rows marked "Remove" and the later agreement's new Level 4A are not part of
+this comparison. Source bytes and derived rates remain private pending
+reuse-rights review; appointment, classification, actual pay period and later
+variations remain unresolved. This agreement is separate from the rural
+medical agreement and does not identify the original study's inputs.
 [2022 general agreement](https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/738865/Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf)
+· [Archived filed copy, Schedule 1](https://web.archive.org/web/20240323235300id_/https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/738865/Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf#page=15)
 · [Filing reasons, PDF page 4](https://www.tic.tas.gov.au/__data/assets/pdf_file/0008/739115/2023-TASICFB3-T115094-of-2023-s552-Decision-Filing-of-the-Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf#page=4)
 
-The two additional scope links are both for the existing Tasmanian public
-medical target. Each wage row binds to the held agreement's SHA-256 and uses
-the existing successor bundle interface. All 576 broad targets remain excluded
-from default costing.
+The two existing scope links are for the Tasmanian public medical target.
+The separately held predecessor candidates bind to the 2022 agreement's
+SHA-256 and use the existing successor bundle interface. All 576 broad
+targets remain excluded from default costing.
 
-Twelve focused source tests passed on Python 3.15.2. The existing installed
-exporter ran outside the checkout against the built source distribution and
-exported the 40 wage candidates. Its 102 installed Python modules matched the
-distribution. Five held PDF hashes matched the registry. The wage input
-SHA-256 is `bc90fe2e2cc74bc54f4cc6e74a056ff968d5f44094ff99d1a8c3501c708ebd99`.
+For the earlier 2025 scope work, twelve focused source tests passed on Python
+3.15.2. The existing installed exporter ran outside the checkout against the
+built source distribution and exported 40 wage candidates. Its 102 installed
+Python modules matched the distribution. Five held PDF hashes matched the
+registry. The wage input SHA-256 is
+`bc90fe2e2cc74bc54f4cc6e74a056ff968d5f44094ff99d1a8c3501c708ebd99`.
 
 ## ACT nursing and midwifery wages — 3 December 2026
 

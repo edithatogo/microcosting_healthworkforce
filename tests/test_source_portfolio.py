@@ -40,7 +40,7 @@ _BASELINE_COUNTS = (
     648,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    248,
+    249,
 )
 
 

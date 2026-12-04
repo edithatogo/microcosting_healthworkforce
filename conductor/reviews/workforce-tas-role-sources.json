@@ -245,12 +245,14 @@
       "edition": "[2023] TASICFB 3",
       "jurisdiction": "TAS",
       "kind": "filed agreement",
-      "holding": "referenced_only",
+      "holding": "held",
       "authority": "primary",
       "applicability": "unresolved",
+      "sha256": "6d0febe3874af93a9b09d89dcccf0479ce146f82f72645fc5e42e26d49434026",
+      "retrieved_at": "2026-12-04T00:08:48Z",
       "effective_from": "2022-08-01",
       "nominal_expiry": "2025-08-01",
-      "reason": "T15338 records that this is the predecessor. The earlier reasons identify the January 2025 wage trigger. Capture the filed Schedule 1 and compare the individual rows before making them available for costing review."
+      "reason": "An Internet Archive capture of the filed agreement is held privately and Schedule 1 was compared with the later reprint. Confirm appointment, classification, actual pay period, later variations and reuse rights before use."
     },
     {
       "source_id": "tas-ambulance-agreement-2025",
