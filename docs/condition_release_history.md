@@ -316,8 +316,11 @@ review = ReviewedWageStart(
     reviewed=True,
 )
 quote = published_wage_quote(
-    selected_wage, "year", component="award-floor",
-    period=(reviewed_boundary, effective_to), known_from=review_date,
+    selected_wage,
+    "year",
+    component="award-floor",
+    period=(reviewed_boundary, effective_to),
+    known_from=review_date,
     pay_period_review=review,
 )
 ```
