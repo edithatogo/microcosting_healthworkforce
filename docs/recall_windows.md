@@ -360,6 +360,53 @@ this private-vehicle mileage ledger. The caller must reconcile separate claims
 and retain evidence of the applicable rate and actual appointment.
 [Signed agreement, clause 39.1](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=27)
 
+### SA Consultant recall parking
+
+The existing uncapped reimbursement path can price a necessary parking expense
+after the caller reviews the covered Consultant, recall, expense and source
+applicability. It retains parking separately from the assignment's labour
+ledger. The generic path records the supplied evidence; it does not itself
+decide whether the agreement or the expense applies.
+[Clause 39.1.4](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=27)
+
+For a fictional reviewed subject, `parking.json` can contain:
+
+```json
+{
+  "reviewed_subject_id": "fictional-consultant",
+  "period": {
+    "currency": "AUD",
+    "starts_on": "2022-06-01",
+    "ends_on": "2022-07-01",
+    "cap": null,
+    "prior_use": "0",
+    "applicability_evidence": "Fictional consultant, recall, necessity and agreement applicability explicitly reviewed",
+    "claims": [
+      {
+        "claim_id": "fictional-necessary-parking",
+        "charged_on": "2022-06-02",
+        "eligible_amount": "17.25",
+        "approval_evidence": "Fictional reviewed necessary parking receipt following recall"
+      }
+    ]
+  }
+}
+```
+
+With a reviewed [activity request and timeline](assignment_costing.md#explicit-json-requests-and-cli)
+for that same subject, run:
+
+```sh
+microcosting-healthworkforce-v2 --timeline timeline.json \
+  --assignment-request activity.json --reimbursements parking.json \
+  --output result.json
+```
+
+In the qualified fictional example, AUD 110 of assignment activity and
+AUD 17.25 of approved parking total exactly AUD 127.25. An empty claims list
+adds nothing. Taxi expenses, government-vehicle costs and the full recall
+payroll remain separate calculations.
+
 ## ACT nursing workplace and remote recall
 
 The ACT nursing agreement provides a three-hour minimum for an eligible

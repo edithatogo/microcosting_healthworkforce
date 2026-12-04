@@ -1507,7 +1507,7 @@ the unit-quote ledger for separately selected, source-qualified kilometre
 rates. The [fictional CLI example](../../../docs/recall_windows.md#sa-consultant-private-vehicle-recall-travel)
 exercises actual and deemed journeys across a rate change. It does not use
 real HR Manual rates or establish a worker's entitlement. Taxis, government
-vehicles, necessary parking and full payroll remain separate work.
+vehicles, parking and full payroll remain separate from the mileage ledger.
 
 Forty focused private-vehicle, remote-contact and unit-quote CLI cases passed
 on Python 3.15.2. An isolated installed wheel ran the fictional request outside
@@ -1516,6 +1516,21 @@ the checkout and returned the two selected distance bases and exact total
 agreement hash were checked; neither makes the fictional appointment real.
 The source archive retains the three example files, excludes workbooks and
 passed all 11 private-vehicle cases from its extracted source.
+
+### SA Consultant recall parking — 4 December 2026
+
+The existing uncapped reimbursement ledger can price an explicitly reviewed
+necessary parking expense associated with a Consultant's recall journey.
+An installed Python 3.15.2 fictional example priced AUD 110 of assignment
+activity and AUD 17.25 of approved parking for exactly AUD 127.25; an empty
+claim left the assignment at AUD 110. The installed API and assignment CLI
+returned identical ledgers. No new calculation mode is needed.
+
+The caller must establish the covered appointment, recall, necessary expense,
+approval and source applicability. The generic reimbursement ledger records
+those reviewed inputs; it does not itself determine eligibility under clause
+39.1.4. Taxi paid by the employer, government-vehicle costs and full payroll
+remain separate. [Parking example](../../../docs/recall_windows.md#sa-consultant-recall-parking)
 
 ### SA Consultant regular remote-call and recall
 
