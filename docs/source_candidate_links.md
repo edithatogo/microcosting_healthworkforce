@@ -230,7 +230,17 @@ at their recorded scope. A separate appointment can still need review.
 The held fingerprints group identical bytes across source identities.
 
 The historical entries retain the exact map labels and available
-identifier corrections. Workbook source-row references retain their cell
+identifier corrections. A `related_held_sources` entry links a historical
+filename lead to an existing source-edition ID and SHA-256. The complete
+handoff includes the corresponding source edition in the report.
+It does not establish the bytes of the original historical copy. The Queensland
+general-employees file has a different official award title from the historical
+map's agreement label; the 2023 agreement filename is only a range endpoint.
+Both remain unresolved historical references. The report checks a linked
+source's fingerprint when it is present in the supplied handoff. A link absent
+from a partial handoff is marked `not_in_handoff`, not treated as a match.
+
+Workbook source-row references retain their cell
 addresses, including the blank NSW administration citation. For the
 Victorian laboratory technician, recover the study's position description,
 its employer and grade, and the dated salary evidence used in the model. For

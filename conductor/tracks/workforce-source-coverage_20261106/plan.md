@@ -3019,3 +3019,28 @@ reproduced all 47 numeric Annexure A cells from the new source archive and
 exported data fingerprint
 `97086d7d702ddff46c6ef4a6f603c753a7115989d62f51773ac468e18afb3a98`.
 The archive's 104 runtime modules matched the previously qualified wheel.
+
+### Held counterparts for historical filename leads — 4 December 2026
+
+The [historical register](../../reviews/source-candidate-register-20261106.json)
+now links five filename leads to existing held Commission source identities
+and their SHA-256 fingerprints: Queensland's
+2023 agreement endpoint and three 2022 award reprints, and Western Australia's
+2016 medical-practitioners agreement. The five private PDF fingerprints match
+their source records. The original map wording is retained.
+
+The held `hospital_health_010922.pdf` is a General Employees Award reprint;
+the historical map calls that filename a certified agreement. The official
+file's title and this discrepancy are recorded separately. The agreement
+filename `2023_cb41.pdf` is an endpoint of a mapped range, not proof that
+every file in that range was held. None of the five links proves the original
+study copy's bytes, worker eligibility or actual applicability. The historic
+references remain unheld and unresolved; no default costing is enabled.
+
+The follow-up checks linked source fingerprints when they are present and
+marks absent links in a partial handoff. Three focused cases passed on Python
+3.15.2, including the mismatch rejection and partial-handoff behavior. A
+separately installed wheel produced the same report bytes as the checkout;
+the other 64 historical entries and all source-scope decisions were unchanged.
+The wheel SHA-256 is
+`1f540cc9b197f80121be7c2236e0cf1cc60f74584ce993afa37ec18bda63e191`.
