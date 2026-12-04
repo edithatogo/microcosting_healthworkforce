@@ -2569,6 +2569,26 @@ source files and derived rates remain private pending reuse-rights review.
 [Archived 2019 agreement, Schedule 1](https://web.archive.org/web/20210403032618id_/https://www.tic.tas.gov.au/__data/assets/pdf_file/0004/598054/T14815-of-2020-Salaried-Medical-Practitioners-Agreement-2019.pdf#page=9)
 · [Archived approval decision](https://web.archive.org/web/20210316050422id_/https://www.tic.tas.gov.au/__data/assets/pdf_file/0005/598046/T14815-of-2020-s552-Decision-Salaried-Medical-Practitioners-Agreement-2019.pdf)
 
+The held general medical agreements also contain Schedule 2 allowance tables.
+The 2019 schedule has five continuing professional development (CPD) rows and
+a separate specialist communication row; the latter is paid in lieu of a
+mobile telephone. The 2022 schedule has eight CPD rows, distinguishing career
+medical officers employed at registration from those commencing afterwards.
+Both schedules describe annual pro-rata equivalents paid fortnightly, with
+dates of effect based on the first full pay period on or after each trigger.
+Five overlapping 2022 CPD comparison values agree across the schedules; three
+comparison cells in the later schedule are blank. This comparison does not
+establish an individual's classification transition or entitlement.
+
+The July 2019 column is retained for comparison only, pending review of its
+predecessor authority. The printed 2021 senior-registrar CPD amount differs by
+one dollar from a simple rounded 2.3% increase; the printed amount is retained
+and its basis remains unresolved. Source copies and derived amounts remain
+private pending reuse-rights review. The employer, appointment, registration,
+actual pay period, pro-rata fraction and later variations require review.
+[Archived 2019 agreement, Schedule 2](https://web.archive.org/web/20210403032618id_/https://www.tic.tas.gov.au/__data/assets/pdf_file/0004/598054/T14815-of-2020-Salaried-Medical-Practitioners-Agreement-2019.pdf#page=11)
+· [Archived 2022 agreement, Schedule 2](https://web.archive.org/web/20240323235300id_/https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/738865/Medical-Practitioners-Tasmanian-State-Service-Agreement-2022.pdf#page=18)
+
 The two existing scope links are for the Tasmanian public medical target.
 The separately held predecessor candidates bind to the 2022 agreement's
 SHA-256 and use the existing successor bundle interface. All 576 broad

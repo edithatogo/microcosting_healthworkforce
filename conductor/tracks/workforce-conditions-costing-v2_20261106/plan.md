@@ -987,6 +987,24 @@ registry. Eight focused source and bundle checks passed after adding the 2019
 agreement and decision to that registry.
 [Predecessor and source limits](../workforce-source-coverage_20261106/plan.md#tasmanian-medical-wage-schedules--3-december-2026)
 
+### Tasmanian medical allowance candidates — 4 December 2026
+
+The existing installed allowance candidate and successor interfaces retained
+48 printed amounts across 14 rows from the held 2019 and 2022 general medical
+agreements. They preserve the annual pro-rata, fortnightly payment basis and
+first-full-pay-period triggers, as well as the later career-medical-officer
+registration distinction. The July 2019 columns are comparison-only, and the
+printed 2021 senior-registrar discrepancy remains an explicit review gap.
+Five overlapping 2022 comparison amounts agree across the schedules; that
+does not resolve individual classification or transition terms.
+
+The private successor candidate retained the 178 wage candidates, workbook
+lineage and all 576 broad default-costing exclusions unchanged. The source
+copies and allowance amounts remain private pending reuse-rights review; no
+worker, actual pay-period boundary, pro-rata fraction, entitlement or accepted
+release was selected. Retaining these candidates required no new calculator.
+[Source and applicability limits](../workforce-source-coverage_20261106/plan.md#tasmanian-medical-wage-schedules--3-december-2026)
+
 ### NSW TESL funding candidate — 4 December 2026
 
 The successor command accepts separately selected funding candidates. Each
