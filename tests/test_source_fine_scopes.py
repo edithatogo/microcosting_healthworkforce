@@ -157,6 +157,7 @@ def test_published_victorian_review_keeps_study_scopes_unresolved() -> None:
             "vic-health-allied-admin-agreement-2021-2025",
             "vic-medical-scientists-agreement-2021-2025",
             "vic-medical-specialists-agreement-2022-2026",
+            "victorian-workforce-study-table-s2",
         },
     )
     assert_that(
