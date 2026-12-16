@@ -46,6 +46,23 @@
       "reason": "The listed disciplines and recruitment pools do not establish individual classification, appointment or salary."
     },
     {
+      "source_id": "wa-pacts-2018-agreement",
+      "title": "WA Health System - HSUWA - PACTS Industrial Agreement 2018",
+      "uri": "https://downloads.wairc.wa.gov.au/agreements/wah024.pdf",
+      "edition": "2018 WAIRC 00749 with correcting order 2018 WAIRC 00852",
+      "jurisdiction": "WA",
+      "kind": "registered industrial agreement with correction",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "ef1cd4ef794b5e4b2be16a55554c8f13c603836c8c6acccd64173ef480bf4812",
+      "retrieved_at": "2026-12-16T20:40:57Z",
+      "effective_from": "2018-09-18",
+      "effective_to": "2020-12-30",
+      "nominal_expiry": "2020-06-30",
+      "reason": "The register records replacement on 30 December 2020. Apply the three 2018 salary amendments on PDF page 2 when comparing Schedules 1 and 2. Registration, individual employment and eligibility require separate review."
+    },
+    {
       "source_id": "wa-pacts-2020-agreement",
       "title": "WA Health System - HSUWA - PACTS Industrial Agreement 2020",
       "uri": "https://downloads.wairc.wa.gov.au/agreements/wah028.pdf",
@@ -60,7 +77,10 @@
       "effective_from": "2020-12-30",
       "effective_to": "2022-12-16",
       "nominal_expiry": "2022-06-30",
-      "reason": "The register records replacement on 16 December 2022. The 2021 salary column supplies the selected existing rates shown in the later edition. Employer, appointment, classification and valuation date must be established separately."
+      "supersedes": [
+        "wa-pacts-2018-agreement"
+      ],
+      "reason": "The register records replacement on 16 December 2022. The P-1.1 comparison with 2019 and the G-1/2.7 comparison with the next edition differ. Employer, appointment, classification and valuation date must be established separately."
     },
     {
       "source_id": "wa-pacts-2022-agreement",

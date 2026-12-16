@@ -3090,3 +3090,40 @@ Three focused source follow-up tests passed on Python 3.15.2. The installed
 report retains 419 fine scopes and references for all 576 screening cells.
 All 576 remain excluded from default costing. The links do not establish
 study-copy identity, reuse rights or individual coverage.
+
+### WA PACTS predecessor and salary corrections — 17 December 2026
+
+The [WAIRC register](https://www.wairc.wa.gov.au/resources/agreements?id=WAH024)
+records registration on 18 September 2018 and replacement on 30 December
+2020. Clause 6 gives a nominal expiry of 30 June 2020. HIST-067 now links
+the four editions in order. Its original study copy remains unverified.
+
+The [2018 agreement and correcting order](https://downloads.wairc.wa.gov.au/agreements/wah024.pdf#page=2)
+contain three amendments to the 2018 column. The private comparison retains
+the printed entries for G-9.2, P-1.3 and P-6.1 and applies the replacements
+from Table One of 2018 WAIRC 00852. OCR of the rendered pages matched all 207
+amounts on PDF pages 123–126 and the three correction pairs. All 138 dated
+increases then agreed with the 2018 and 2019 headings.
+
+Of the 69 final 2019 values, 68 match the existing-rate column in the
+[2020 agreement](https://downloads.wairc.wa.gov.au/agreements/wah028.pdf#page=154).
+For P-1.1, the 2020 dated figure agrees with the preceding dated figure plus
+the stated increase. Its comparison column is two dollars lower than the
+2019 figure. Retain both printed values. The separate G-1/2.7 difference
+between 2021 and the next agreement remains unresolved. Neither discrepancy
+authorises changing a published value.
+
+The installed package rejected all 138 unreviewed quotes for accepted use.
+A fictional full-time replay matched static and dated one-hour prices for
+all 138 entries and 69 within-edition changes. It applied the later of
+registration and the salary date under the selected scenario, using the
+38-hour average in clause 15.1(b) and the divisor in clause 18.8(b)–(c).
+Individual coverage and retrospective payments still require review.
+
+Four focused portfolio tests passed on Python 3.15.2. The installed
+successor linked 606 dated candidates across four WA editions, including
+335 within-edition changes in the combined replays. The earlier three
+batches, workbook crosswalk and all 576 default exclusions were unchanged.
+The review matched 47 input fingerprints and 20 source links for 14 of
+69 historical leads. The candidate data SHA-256 is
+`ce819c858a22f7ab6a1c1eb613430b041291082b98adffb7ccd9a54689310f4a`.

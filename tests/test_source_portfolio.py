@@ -34,13 +34,13 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 419
-_SOURCE_RECORD_COUNT = 262
+_SOURCE_RECORD_COUNT = 263
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
     648,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    257,
+    258,
 )
 
 
@@ -328,9 +328,15 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
             for award in national_awards
         ),
     )
-    previous = sources["wa-pacts-2020-agreement"]
-    historical = sources["wa-pacts-2022-agreement"]
-    successor = sources["wa-pacts-2024-agreement"]
+    first, previous, historical, successor = (
+        sources[f"wa-pacts-{year}-agreement"] for year in (2018, 2020, 2022, 2024)
+    )
+    assert_that(
+        (first.effective_from, first.nominal_expiry, first.effective_to)
+        == (date(2018, 9, 18), date(2020, 6, 30), date(2020, 12, 30)),
+    )
+    assert_that(first.holding == "held" and first.applicability == "unresolved")
+    assert_that(first.effective_to == previous.effective_from)
     assert_that(
         previous.effective_to == historical.effective_from == date(2022, 12, 16),
     )
@@ -339,11 +345,16 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
     )
     assert_that(
         portfolio.related_source_chain("wa-pacts-2022-workbook-medical-scientist")
-        == (previous.source_id, historical.source_id),
+        == (first.source_id, previous.source_id, historical.source_id),
     )
     assert_that(
         portfolio.related_source_chain("wa-pacts-medical-scientist")
-        == (previous.source_id, historical.source_id, successor.source_id),
+        == (
+            first.source_id,
+            previous.source_id,
+            historical.source_id,
+            successor.source_id,
+        ),
     )
     nt_research_nurse = portfolio.targets_for(
         GapTarget("NT", "nursing_midwifery", "research_academic"),
@@ -662,6 +673,7 @@ def assert_held_historical_links(
             "wa-health-ama-medical-practitioners-agreement-2022-varied-2024",
         ),
         "HIST-067": (
+            "wa-pacts-2018-agreement",
             "wa-pacts-2020-agreement",
             "wa-pacts-2022-agreement",
             "wa-pacts-2024-agreement",
@@ -705,7 +717,15 @@ def assert_held_historical_links(
     )
     for candidate_id, relations in (
         ("HIST-063", ["registration_order", "later_variation"]),
-        ("HIST-067", ["predecessor", "registered_agreement_counterpart", "successor"]),
+        (
+            "HIST-067",
+            [
+                "predecessor",
+                "predecessor",
+                "registered_agreement_counterpart",
+                "successor",
+            ],
+        ),
     ):
         links = rows.validate_python(references[candidate_id]["related_held_sources"])
         assert_that([link["relation"] for link in links] == relations)
