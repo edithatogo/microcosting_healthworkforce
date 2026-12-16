@@ -151,9 +151,9 @@ parity, the conditional precision diagnostic or the migration closure:
 
 - [ ] Establish an uncertainty specification and evidence for the
   superannuation and allowance distributions, their units, periods and eligibility.
-- [ ] Resolve productive-time semantics and support, including values above one;
+- [~] Resolve productive-time semantics and support, including values above one;
   version any scientifically justified model change rather than silently clipping.
-- [ ] Establish or elicit dependence and the appropriate common versus
+- [~] Establish or elicit dependence and the appropriate common versus
   role-specific uncertainty structure.
 - [ ] Define the target estimand and support any FTE, workload or other weights;
   the legacy result is an equal-weight 25-row basket.
@@ -185,6 +185,43 @@ parity, the conditional precision diagnostic or the migration closure:
   - [x] Keep scientific reference and prior/dependence approval blockers explicit.
 - [x] Task: Verify common-draw numerical parity and independent model evidence.
 - [ ] Task: Phase verification and checkpoint under canonical workflow.
+
+### Productive time and shared draws — 17 December 2026
+
+The workbook run now records aggregate counts from costed draws in
+`psa_provenance.json` even when raw draws are off. Review values outside
+(0, 1], baseline zero allowances replaced by positive draws and the number
+of distinct baseline superannuation rates before interpreting an interval.
+
+For the fixed 25-row basket at `cb3d5a3`, the independent exploratory inputs
+in `data/psa_scenarios.json` give productive time a first-order share of
+97.97% of the variance of the equal-row mean. Half the uniform distribution
+lies above one. Each positive allowance draw replaces 16 baseline zeros.
+A baseline zero alone cannot distinguish ineligibility from missing data.
+
+For each of the three parameters, compare sharing across all rows, within
+role, within jurisdiction or independently by row. Keep the marginals and
+weights fixed. For a uniform divisor on [a, b], the reciprocal has first
+moment log(b/a)/(b-a) and second moment 1/(ab). Sum the pairwise covariances
+of row costs and divide by the squared row count. Independent numerical
+integration of the installed formula engine at 128 combinations per row
+agreed with all 64 standard deviations to within one millionth of a dollar.
+
+The expected mean stays fixed. As a percentage of the standard deviation
+with all draws shared, sharing all three parameters within role gives 53.1%,
+within jurisdiction 44.8% and independently by row 23.9%. Changing only
+productive time to independent row draws gives 27.6%.
+
+On Python 3.15.2, 44 focused tests passed. A clean installed wheel reproduced
+the three archived draws and the cost CSV byte for byte using seed 77. One
+draw exceeded one, all three allowances were positive and the baseline had
+two distinct superannuation rates. A simulated plotting failure left the
+prior outputs intact and omitted draw statistics from the failure receipt.
+
+Next establish whether productive time represents an absolute fraction or a
+relative multiplier, identify its sharing unit and confirm allowance eligibility.
+The comparisons leave the distributions, weighting, original annual
+reproduction and scientific acceptance open.
 
 ### Optional caller-weighted aggregation — 1 December 2026
 

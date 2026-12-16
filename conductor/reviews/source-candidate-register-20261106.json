@@ -1449,6 +1449,12 @@
       "industrial_system_if_identifier_verified": "Western Australian public sector",
       "related_held_sources": [
         {
+          "source_id": "wa-pacts-2018-agreement",
+          "sha256": "ef1cd4ef794b5e4b2be16a55554c8f13c603836c8c6acccd64173ef480bf4812",
+          "relation": "predecessor",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
           "source_id": "wa-pacts-2020-agreement",
           "sha256": "a3c9853d73e6f9b13644210724fffb1854823e781d7d22955c073326583f2a1c",
           "relation": "predecessor",

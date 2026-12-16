@@ -3792,3 +3792,20 @@ binds the three candidate batches to the workbook crosswalk and source handoff.
 The PDFs, transcriptions and fictional calculation receipts remain private.
 These checks do not establish a real appointment, backpay, allowances or
 permission to redistribute the salary tables.
+
+### WA PACTS on-call recall transitions — 17 December 2026
+
+For the [2024 on-call example](../../../docs/recall_windows.md#wa-pacts-2024-on-call-recalls),
+the caller identifies attendance completing the original remote matter or a
+new workplace recall. The derived minima feed the existing anchored planner
+and dated prices. No rule activates from a job title or salary row. Other
+editions, travel, normal-duty limits, real payroll and eligibility remain
+outside this example.
+
+On Python 3.15.2 the four affected test files passed 45 cases. The remaining
+optional consumer case passed separately with the retained Dapane 0.1.0
+wheel. A clean installed Workforce wheel outside the checkout matched 19
+two-call prices across a rate change and rejected five late continuations.
+A four-call example retained 40 worked and 275 paid minutes, including five
+minutes of work beyond a replacement minimum. The wheel and source archive
+matched all 108 Python modules and excluded the private PDFs and workbooks.

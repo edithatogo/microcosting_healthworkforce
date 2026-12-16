@@ -4,7 +4,8 @@
 import json
 import logging
 import tempfile
-from contextlib import ExitStack
+from collections import Counter
+from contextlib import nullcontext
 from hashlib import file_digest, sha256
 from importlib.metadata import version
 from io import BytesIO
@@ -20,12 +21,14 @@ import polars as pl
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
+    from typing import TextIO
 
     from pandera.api.polars.types import PolarsData
 
     from microcosting_healthworkforce.contracts import DSAScenario, FormulaDocument
 
 from microcosting_healthworkforce import config
+from microcosting_healthworkforce.contracts import parameter_mapping
 from microcosting_healthworkforce.dsa_analysis import (
     apply_dsa_scenario,
     load_dsa_scenarios,
@@ -354,6 +357,7 @@ class WorkforceRun:
                 receipt["status"] = "failed"
                 receipt["error_type"] = type(error).__name__
                 receipt.pop("draws_file", None)
+                receipt.pop("draw_application", None)
                 for name in ("draws_jsonl", "results_csv", "histogram_png"):
                     hashes.pop(name, None)
                 failure = stage / "psa_failure.json"
@@ -387,6 +391,44 @@ class WorkforceRun:
             receipt["weight_basis"] = weight_basis
         return row_weights, weight_basis
 
+    def _psa_recorder(
+        self,
+        counts: Counter[str],
+        stream: TextIO | None,
+    ) -> Callable[[int, Mapping[str, float]], None]:
+        """Summarize costed draws even when the raw archive is disabled."""
+        mapping = parameter_mapping(self.formulas)
+        time = mapping.get("productive_time_factor")
+        allowance = mapping.get("professional_development_allowance")
+        rate = mapping.get("super_rate")
+
+        def record(iteration: int, values: Mapping[str, float]) -> None:
+            if time is not None and time in values:
+                counts["productive_time_above_one_draws"] += int(values[time] > 1)
+                counts["productive_time_nonpositive_draws"] += int(
+                    values[time] <= 0,
+                )
+            if allowance is not None and allowance in values:
+                counts["allowance_positive_draws"] += int(values[allowance] > 0)
+                if iteration == 1 and self.frame[allowance].dtype.is_numeric():
+                    counts["allowance_zero_baseline_rows"] = int(
+                        self.frame[allowance].eq(0).sum(),
+                    )
+            if (
+                iteration == 1
+                and rate is not None
+                and rate in values
+                and self.frame[rate].dtype.is_numeric()
+            ):
+                counts["distinct_baseline_super_rates"] = (
+                    self.frame[rate].drop_nulls().n_unique()
+                )
+            if stream is not None:
+                row = {"iteration": iteration, "values_by_column": dict(values)}
+                stream.write(json.dumps(row, allow_nan=False) + "\n")
+
+        return record
+
     def _stage_psa(
         self,
         stage: Path,
@@ -407,29 +449,29 @@ class WorkforceRun:
         row_weights, weight_basis = self._psa_weights(receipt, hashes)
 
         draft = stage / "draws.jsonl"
-        record: Callable[[int, Mapping[str, float]], None] | None = None
-        with ExitStack() as stack:
-            if getattr(self.args, "record_psa_draws", False):
-                stream = stack.enter_context(draft.open("x", encoding="utf-8"))
-
-                def write_draw(iteration: int, values: Mapping[str, float]) -> None:
-                    row = {"iteration": iteration, "values_by_column": dict(values)}
-                    stream.write(json.dumps(row, allow_nan=False) + "\n")
-
-                record = write_draw
+        counts: Counter[str] = Counter()
+        archive_draws = getattr(self.args, "record_psa_draws", False)
+        with (
+            draft.open("x", encoding="utf-8") if archive_draws else nullcontext()
+        ) as stream:
             simulations = run_psa_analysis(
                 self.frame,
                 dict(self.formulas),
                 apply_formulas,
                 scenarios,
                 spec.iterations,
-                record_draw=record,
+                record_draw=self._psa_recorder(counts, stream),
                 seed=spec.seed,
                 row_weights=row_weights,
                 weight_basis=weight_basis,
             )
 
         psa = PSA_SCHEMA.validate(simulations)
+        receipt["draw_application"] = {
+            "parameter_sampling": "independent",
+            "sharing": "common_across_rows",
+            **counts,
+        }
         report_psa_results(psa)
         results = stage / "psa_results.csv"
         psa.write_csv(results)
