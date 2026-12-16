@@ -642,44 +642,74 @@ def assert_held_historical_links(
     """Match held counterparts without accepting the original copy or scope."""
     rows = TypeAdapter(list[dict[str, JsonValue]])
     linked_ids = {
-        "HIST-018": "qld-health-eb11-administrative-2022",
-        "HIST-019": "qld-hpdo-award-reprint-20220901",
-        "HIST-020": "qld-general-employees-award-20220901",
-        "HIST-022": "qld-medical-officers-award-20220901",
-        "HIST-069": "wa-health-ama-medical-practitioners-agreement-2016",
+        "HIST-002": ("nsw-health-professional-award-2025",),
+        "HIST-008": ("nsw-ib2022-037-tesl-funding",),
+        "HIST-013": ("nsw-pd2019-043-tesl-policy",),
+        "HIST-018": ("qld-health-eb11-administrative-2022",),
+        "HIST-019": ("qld-hpdo-award-reprint-20220901",),
+        "HIST-020": ("qld-general-employees-award-20220901",),
+        "HIST-022": ("qld-medical-officers-award-20220901",),
+        "HIST-033": ("sa-health-salaried-medical-officers-agreement-2022",),
+        "HIST-036": (
+            "sa-salaried-interim-award-2020-archive",
+            "sa-salaried-interim-award-2022-catalogue",
+            "sa-salaried-interim-award-2023-catalogue",
+        ),
+        "HIST-050": ("vic-medical-specialists-agreement-2022-2026",),
+        "HIST-062": ("vic-medical-scientists-agreement-2021-2025",),
+        "HIST-063": (
+            "wa-health-ama-medical-practitioners-agreement-2022-registration",
+            "wa-health-ama-medical-practitioners-agreement-2022-varied-2024",
+        ),
+        "HIST-067": (
+            "wa-pacts-2020-agreement",
+            "wa-pacts-2022-agreement",
+            "wa-pacts-2024-agreement",
+        ),
+        "HIST-069": ("wa-health-ama-medical-practitioners-agreement-2016",),
     }
     source_by_id = {str(row["source_id"]): row for row in sources}
-    for candidate_id, source_id in linked_ids.items():
-        historical_row = next(
-            row for row in historical if row["candidate_id"] == candidate_id
-        )
-        links = rows.validate_python(historical_row["related_held_sources"])
-        assert_that(len(links) == 1 and links[0]["source_id"] == source_id)
-        held = source_by_id[source_id]
-        assert_that(links[0]["sha256"] == held["sha256"] and held["holding"] == "held")
-        assert_that(links[0]["handoff_status"] == "matched")
-        assert_that(links[0]["historical_copy_byte_identity"] == "unknown")
-        assert_that(historical_row["holding_status"] == "referenced_only_not_held")
-        assert_that(historical_row["applicability_status"] == "unresolved")
-    sa = next(row for row in historical if row["candidate_id"] == "HIST-036")
-    links = rows.validate_python(sa["related_held_sources"])
-    expected = {
-        "sa-salaried-interim-award-2020-archive": "1 July 2019",
-        "sa-salaried-interim-award-2022-catalogue": "1 July 2021",
-        "sa-salaried-interim-award-2023-catalogue": "1 July 2022",
-    }
-    assert_that({str(link["source_id"]) for link in links} == set(expected))
-    for link in links:
-        held = source_by_id[str(link["source_id"])]
-        assert_that(link["sha256"] == held["sha256"] and held["holding"] == "held")
-        assert_that(link["handoff_status"] == "matched")
-        assert_that(link["historical_copy_byte_identity"] == "unknown")
-        assert_that(held["applicability"] == "unresolved")
-        assert_that(expected[str(link["source_id"])] in str(held["edition"]))
-    assert_that(sa["holding_status"] == "referenced_only_not_held")
-    assert_that(sa["applicability_status"] == "unresolved")
+    references = {str(row["candidate_id"]): row for row in historical}
+    for candidate_id, source_ids in linked_ids.items():
+        reference = references[candidate_id]
+        assert_that(reference["holding_status"] == "referenced_only_not_held")
+        assert_that(reference["applicability_status"] == "unresolved")
+        links = rows.validate_python(reference["related_held_sources"])
+        for link, source_id in zip(links, source_ids, strict=True):
+            held = source_by_id[source_id]
+            assert_that(link["source_id"] == source_id)
+            assert_that(link["sha256"] == held["sha256"] and held["holding"] == "held")
+            assert_that(link["handoff_status"] == "matched")
+            assert_that(link["historical_copy_byte_identity"] == "unknown")
+            assert_that(held["applicability"] == "unresolved")
+            if "official_counterpart" in reference:
+                official = TypeAdapter(dict[str, JsonValue]).validate_python(
+                    reference["official_counterpart"],
+                )
+                assert_that(official["sha256"] == held["sha256"])
+                assert_that(reference["official_identifier_source"] == held["uri"])
+    for source_id, trigger in zip(
+        linked_ids["HIST-036"],
+        ("1 July 2019", "1 July 2021", "1 July 2022"),
+        strict=True,
+    ):
+        assert_that(trigger in str(source_by_id[source_id]["edition"]))
+    sa = references["HIST-036"]
     assert_that("427P-Award-June-2020.pdf" in str(sa["historical_map_line"]))
-    general = next(row for row in historical if row["candidate_id"] == "HIST-020")
+    disputed = references["HIST-062"]
+    assert_that(disputed["historical_jurisdiction_heading"] == "WA")
+    assert_that(disputed["verified_official_identifier_title"] is None)
+    assert_that(
+        rows.validate_python(disputed["related_held_sources"])[0]["relation"]
+        == "possible_counterpart_different_jurisdiction",
+    )
+    for candidate_id, relations in (
+        ("HIST-063", ["registration_order", "later_variation"]),
+        ("HIST-067", ["predecessor", "registered_agreement_counterpart", "successor"]),
+    ):
+        links = rows.validate_python(references[candidate_id]["related_held_sources"])
+        assert_that([link["relation"] for link in links] == relations)
+    general = references["HIST-020"]
     assert_that("Certified Agreement" in str(general["historical_map_line"]))
     assert_that("Award" in str(general["verified_official_identifier_title"]))
     issues = TypeAdapter(list[str]).validate_python(general["issues"])

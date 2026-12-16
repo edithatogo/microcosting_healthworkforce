@@ -69,6 +69,14 @@
           "historical_copy_byte_identity": "unknown"
         }
       ],
+      "related_held_sources": [
+        {
+          "source_id": "nsw-health-professional-award-2025",
+          "sha256": "3d53e404cc458cc513dfc0cf9bc5d1c0147072ca15aff09f6f095b01c3b5c16f",
+          "relation": "later_official_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
@@ -260,6 +268,14 @@
         "status": "rescinded",
         "historical_copy_byte_identity": "unknown"
       },
+      "related_held_sources": [
+        {
+          "source_id": "nsw-ib2022-037-tesl-funding",
+          "sha256": "7fa3f2d88ed1575a76fd28a18b608280884369a7fac1054f220da357d44673a8",
+          "relation": "rescinded_official_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The historical map calls this a salary increase; the official bulletin concerns Staff Specialists' training, education and study leave funding.",
@@ -344,6 +360,14 @@
         "status": "rescinded",
         "historical_copy_byte_identity": "unknown"
       },
+      "related_held_sources": [
+        {
+          "source_id": "nsw-pd2019-043-tesl-policy",
+          "sha256": "0c866b202fd5a795b862bb92cec9ce8cac44ca1fd0d0efff2f5ae3e9fd716eb8",
+          "relation": "rescinded_official_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The historical map labels this as recognition of prior service; the official policy concerns Staff Specialists' training, education and study leave.",
@@ -739,6 +763,14 @@
       "verified_official_identifier_title": "SA Health Salaried Medical Officers Enterprise Agreement 2022",
       "official_identifier_source": "https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf",
       "industrial_system_if_identifier_verified": "South Australian public sector",
+      "related_held_sources": [
+        {
+          "source_id": "sa-health-salaried-medical-officers-agreement-2022",
+          "sha256": "13912dc0b0198c72e8a91420ca058abac4dd547a608b220b0417ecea65b8c530",
+          "relation": "signed_agreement_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "SAET publishes the signed 2022 counterpart. The original archived file and the workbook calculation behind its salary literals remain unverified."
@@ -1095,11 +1127,21 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Medical Specialists (Victorian Public Health Sector) (AMA Victoria/ASMOF) (Single Interest Employers) Enterprise Agreement 2022–2026",
+      "official_identifier_source": "https://amavic.com.au/media/rppjzdei/amavic_medical-specialists-enterprise-agreement-2022-2026.pdf",
+      "industrial_system_if_identifier_verified": "Victorian public health sector",
+      "related_held_sources": [
+        {
+          "source_id": "vic-medical-specialists-agreement-2022-2026",
+          "sha256": "4e5eae6493b54a74fff53a21270bda0d76bbe21890035a0163610c456f62f727",
+          "relation": "title_and_period_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The held 2022 FWCA 3771 agreement matches the named parties and period. The original study file and appointment remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -1303,9 +1345,18 @@
       "verified_official_identifier_title": null,
       "official_identifier_source": null,
       "industrial_system_if_identifier_verified": null,
+      "related_held_sources": [
+        {
+          "source_id": "vic-medical-scientists-agreement-2021-2025",
+          "sha256": "184c2235b2550194a316521ef919ef1415ea9dba6f3003d7dab3ed28127dfde0",
+          "relation": "possible_counterpart_different_jurisdiction",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
-        "State attribution requires verification; VPS title may refer to a Victorian instrument"
+        "State attribution requires verification; VPS title may refer to a Victorian instrument",
+        "The held 2022 FWCA 4030 agreement covers the Victorian public sector. The WA heading is retained and the original file is unidentified."
       ],
       "historical_commit": "b486e6d"
     },
@@ -1320,6 +1371,20 @@
       "verified_official_identifier_title": "WA Health System - Medical Practitioners - AMA Industrial Agreement 2022",
       "official_identifier_source": "https://www.wairc.wa.gov.au/resources/agreements?id=WAH033",
       "industrial_system_if_identifier_verified": "Western Australian public sector",
+      "related_held_sources": [
+        {
+          "source_id": "wa-health-ama-medical-practitioners-agreement-2022-registration",
+          "sha256": "e15642cfd9d6e5feeabae89fb58b670b516b3a993a3ab8f7e0828c2514822e5f",
+          "relation": "registration_order",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "wa-health-ama-medical-practitioners-agreement-2022-varied-2024",
+          "sha256": "9f8075a5df9ae1a67fa2cbf1a6ada1aa21860148b651a4a1bbb060d65f5e27d0",
+          "relation": "later_variation",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The Commission supplies the original registration order and the agreement varied in March 2024. The exact archived copy remains unresolved."
@@ -1379,11 +1444,33 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "WA Health System - HSUWA - PACTS Industrial Agreement 2022",
+      "official_identifier_source": "https://downloads.wairc.wa.gov.au/agreements/wah036.pdf",
+      "industrial_system_if_identifier_verified": "Western Australian public sector",
+      "related_held_sources": [
+        {
+          "source_id": "wa-pacts-2020-agreement",
+          "sha256": "a3c9853d73e6f9b13644210724fffb1854823e781d7d22955c073326583f2a1c",
+          "relation": "predecessor",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "wa-pacts-2022-agreement",
+          "sha256": "1eef47a45950617e88992b2eba84f6a32cf97e4cc8e9fd0fbec1e76414adfff7",
+          "relation": "registered_agreement_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "wa-pacts-2024-agreement",
+          "sha256": "f789fc7dd8e6184ebdbe34ea16b55a998fa9e3d2a8b547fb8b922846cba1d985",
+          "relation": "successor",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The registered 2022 agreement sits between the corrected 2020 and 2024 editions. The original study file, pay point and eligibility remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
