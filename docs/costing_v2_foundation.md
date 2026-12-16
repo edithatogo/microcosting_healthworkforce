@@ -90,10 +90,11 @@ empty lead list are neither proof of coverage nor proof an instrument is absent.
 
 `src.conditions.ConditionRelease` stores explicitly reviewed, dated conditions
 with source hashes and citations. `annual_salary_components_v1` divides annual
-salary and fixed annual components by explicitly supplied annual paid hours unless
-an explicit payroll salary divisor supplies the salary basis, and applies each
-specified fraction to salary only. It does not infer which fractions
-share a base, derive annual hours from weekly hours, or calculate leave coverage.
+salary and fixed annual components by the supplied annual paid hours by
+default. An explicit payroll salary divisor changes the salary basis.
+Each specified salary fraction applies to salary only. The method does not
+infer which fractions share a base, derive annual hours from weekly hours,
+or calculate leave coverage.
 `cost_condition_activity` applies those dated conditions to an activity by local
 calendar day, using actual elapsed time and retaining condition identities in
 each segment. Release citations provide the provenance of each identity. Callers
@@ -109,6 +110,21 @@ retrospective authority. The release checks each source's stated scope and
 knowledge dates. A source-less divisor continues to use the enclosing salary
 condition's source; its historical serialized form and release fingerprint are
 unchanged. The checks do not derive the divisor or establish that an award applies.
+
+For a `fixed_annual` allowance that follows the salary conversion rule, set
+`"allowance_divisor": "payroll_salary"` on that condition and cite the rule.
+The snapshot and activity commands then use the active salary's exact divisor
+on each priced date. Pricing fails if the selected divisor is missing.
+Unselected allowances still use paid hours. Capacity continues to use paid
+hours for all components. The separate [periodic allowance](periodic_allowance.md)
+calculation uses its own declared period count. Count a payment only once.
+
+For example, suppose the annual allowance is 5.15% of a reference grade
+paying AUD 80,000. Supply `"value": "4120"` with `"unit": "AUD/year"` even if
+the worker earns a different salary. With a salary divisor of 5,947/3, the
+allowance contributes exactly 12,360/5,947 AUD per hour. A salary fraction
+would instead use the worker's own salary. The caller supplies eligibility,
+the dated reference amount and its calculation evidence.
 
 The [synthetic NSW dental example](../examples/dapane/nsw-dental-divisor-synthetic-release.json)
 combines a full-time-equivalent annual salary with separate salary, weekly-rate

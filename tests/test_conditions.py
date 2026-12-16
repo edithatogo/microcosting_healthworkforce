@@ -418,3 +418,72 @@ def test_payroll_divisor_keeps_payroll_and_capacity_bases_separate() -> None:
     assert_that(payroll["salary"] == Fraction(300000, 5947))
     capacity = exact_hourly_components(release, day, use_payroll_basis=False)
     assert_that(capacity["salary"] * 1976 == salary.value)
+
+
+def test_fixed_allowance_can_follow_the_dated_payroll_divisor() -> None:
+    """Only the named allowance follows a change in the salary divisor."""
+    salary = condition("first", "salary", "100000", "AUD/year")
+    change = date(2026, 6, 2)
+    first = Condition.model_validate(
+        salary.model_dump()
+        | {
+            "effective_to": change,
+            "payroll_salary_divisor": {"numerator": 5947, "denominator": 3},
+        },
+    )
+    second = Condition.model_validate(
+        salary.model_dump()
+        | {
+            "condition_id": "second",
+            "effective_from": change,
+            "payroll_salary_divisor": {"numerator": 2500, "denominator": 1},
+        },
+    )
+    fixed = condition("fixed", "fixed_annual", "2000", "AUD/year")
+    annual = condition("training", "fixed_annual", "4000", "AUD/year")
+    selected = Condition.model_validate(
+        annual.model_dump() | {"allowance_divisor": "payroll_salary"},
+    )
+    hours = condition("hours", "paid_hours", "2000", "hours/year")
+    release = ConditionRelease(
+        release_id="synthetic-allowance",
+        jurisdiction="QLD",
+        employer="Synthetic employer",
+        classification="Synthetic grade",
+        sources=SourceRegistry(records=(source(),)),
+        conditions=(first, second, hours, fixed, selected),
+    )
+    original = release.model_copy(
+        update={"conditions": (first, second, hours, fixed, annual)},
+    )
+    assert_that("allowance_divisor" not in original.model_dump_json())
+    assert_that(release_sha256(release) != release_sha256(original))
+    start = datetime(2026, 6, 1, 23, tzinfo=UTC)
+    shift = Activity(
+        activity_id="shift",
+        resource_id="worker",
+        starts_at=start,
+        ends_at=start + timedelta(hours=2),
+        resources=Decimal(1),
+    )
+    snapshot = cost_condition_snapshot(release, start.date(), Decimal(1))
+    dynamic = cost_condition_activity(release, shift, "UTC")
+    before = Fraction(104000 * 3, 5947) + 1
+    after = Fraction(104000, 2500) + 1
+    for result, expected in ((snapshot, before), (dynamic, before + after)):
+        assert_that(
+            Fraction(result.exact_total_numerator, result.exact_total_denominator)
+            == expected,
+        )
+    capacity = exact_hourly_components(release, change, use_payroll_basis=False)
+    assert_that(capacity == {"first": 50, "fixed": 1, "training": 2})
+    missing = second.model_copy(update={"payroll_salary_divisor": None})
+    incomplete = release.model_copy(
+        update={"conditions": (first, missing, hours, fixed, selected)},
+    )
+    with pytest.raises(ValueError, match="requires a payroll salary divisor"):
+        cost_condition_activity(incomplete, shift, "UTC")
+    with pytest.raises(ValueError, match="fixed annual"):
+        Condition.model_validate(
+            hours.model_dump() | {"allowance_divisor": "payroll_salary"},
+        )
