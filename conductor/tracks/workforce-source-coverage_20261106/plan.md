@@ -3059,3 +3059,34 @@ The 2019-, 2021- and 2022-trigger award schedules were imported privately as
 three batches of 125 unaccepted minimum-rate candidates. Two PDF readers
 agreed on their page, classification, printed order and amount; reuse rights,
 the original study-copy identity and worker applicability remain open.
+
+### Historical source links and WA salary schedules — 17 December 2026
+
+Eight more entries in the [historical register](../../reviews/source-candidate-register-20261106.json)
+now link to eleven held files. Their bytes matched the registered SHA-256
+values. The installed follow-up report matched 19 links across 14 of the
+69 historical entries and verified all 47 input fingerprints. Original map
+labels, paths, jurisdiction headings and applicability decisions are unchanged.
+
+- HIST-002, 008 and 013 link to the later NSW professional award and two
+  rescinded TESL documents. The latter two concern funding and leave.
+- HIST-033 links to the signed SA medical agreement. HIST-050 links to the
+  Victorian specialist agreement with the matching parties and period.
+- HIST-062 remains under WA. The possible counterpart, [2022 FWCA 4030](https://moynehealth.vic.gov.au/wp-content/uploads/2023/07/2021-2025-Medical-Scientists-Pharmacists-and-Psychologists-Victorian-Public-Sector-Single-Interest-Employers-Enterprise-Agr.pdf#page=1),
+  identifies Victoria. The original file still needs identification.
+- HIST-063 separates the WA medical registration order from the later
+  variation. HIST-067 links the corrected 2020, registered 2022 and
+  succeeding 2024 PACTS agreements in order.
+
+The [private schedule replay](../workforce-conditions-costing-v2_20261106/plan.md#wa-pacts-schedules-13--17-december-2026)
+identified a discrepancy for G-1/2.7. In the 2022 agreement, 68 of 69
+existing rates agree with the 2021 column of the corrected predecessor.
+The correcting order on PDF page 4 addresses another amount. Retain both
+printed amounts pending source clarification. The next comparison matched
+all 64 continuing classifications and the five junior comparison values in
+clause 21.10. The junior transition requires separate review at registration.
+
+Three focused source follow-up tests passed on Python 3.15.2. The installed
+report retains 419 fine scopes and references for all 576 screening cells.
+All 576 remain excluded from default costing. The links do not establish
+study-copy identity, reuse rights or individual coverage.

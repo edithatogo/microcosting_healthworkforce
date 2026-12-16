@@ -3720,3 +3720,41 @@ Python 3.15.2. The separately installed wheel has SHA-256
 its private successor handoff matched the checkout byte for byte and kept all
 125 award rows unaccepted. The wheel contains no workbook, PDF or private
 candidate file. Hosted checks remain separate.
+
+### WA PACTS schedules 1–3 — 17 December 2026
+
+The installed wage importer and successor command preserved 468 dated
+annual salary candidates across the general, professional and senior officer
+divisions. Each batch links full-time ordinary hours to its own rows.
+The schedules give 1 July column dates. Eligibility at registration,
+retrospective payment, classification and actual hours require separate review.
+
+| Agreement and PDF pages | Dated columns | Rows per column | Candidates | Hours and salary clauses |
+| --- | --- | ---: | ---: | --- |
+| [Corrected 2020](https://downloads.wairc.wa.gov.au/agreements/wah028.pdf#page=152), 152–155 | 2020, 2021 | 69 | 138 | 15.1(b), 18.1–2, 18.8(b)–(c) |
+| [2022](https://downloads.wairc.wa.gov.au/agreements/wah036.pdf#page=148), 148–151 | 2022, 2023 | 69 | 138 | 16.1(b), 20.1–2, 20.8(b)–(c) |
+| [2024](https://fsfhg.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Salaried-officers/WA-HEALTH-SYSTEM---HSUWA---PACTS-INDUSTRIAL-AGREEMENT-2024.pdf#page=158), 158–160 | 2024, 2025, 2026 | 64 | 192 | 16.1(b), 21.1–2, 21.8(b)–(c) |
+
+Poppler and MuPDF agreed on page, row label, order and printed values.
+The nine earlier WA PACTS references matched. The 2024 issuer file matched
+the registered hash but produced optional-content and linearization warnings.
+OCR of the rendered schedules and clause 21.10 matched all 266 amounts on
+those four pages, including existing-rate columns. The five junior rows on
+page 54 are transition evidence only. Existing-rate comparisons are excluded
+from the dated candidates. Rendered pages 152 and 148 of the earlier editions
+confirmed the [G-1/2.7 discrepancy](../workforce-source-coverage_20261106/plan.md#historical-source-links-and-wa-salary-schedules--17-december-2026).
+
+A clean Python 3.15.2 install run from outside the checkout rejected all
+468 candidate quotes for use in accepted releases. A separate fictional
+full-time scenario used periods from registration or the later column date.
+For each row a one-hour snapshot and dated activity matched the exact annual
+amount times 12 divided by 313 and 76. All 266 within-edition changes matched
+a half hour on either side of Perth midnight, including both condition IDs.
+The 38-hour average week and assumed 52 weeks describe nominal hours only.
+
+Private successor data SHA-256
+`a517e35538004dd6673e51cce6c82076f3ec1635bea9dc141d88a1c719f48984`
+binds the three candidate batches to the workbook crosswalk and source handoff.
+The PDFs, transcriptions and fictional calculation receipts remain private.
+These checks do not establish a real appointment, backpay, allowances or
+permission to redistribute the salary tables.
