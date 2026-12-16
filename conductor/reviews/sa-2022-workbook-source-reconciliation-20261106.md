@@ -70,6 +70,16 @@ are not asserted to be appointment steps. The source, extracted values and
 receipts remain private pending reuse-rights review; import does not establish
 worker eligibility, a payroll boundary or an agreement wage.
 
+The same private import was then applied to the 2019- and 2021-trigger
+schedules: each produced 125 unaccepted rows. Poppler and MuPDF agreed on
+the page, classification label, printed order and amount of every row.
+The installed successor handoff retained three separate source-bound batches
+of 125 rows each; its private SHA-256 is
+`66ad1d2b8e53aa2f0c5d71600c6dd938c2fbeba09f25b3f8ad4eeafd75978198`.
+Import does not resolve the archived file's identity with the study copy,
+the 2022 catalogue PDF's linearization warnings, worker applicability,
+payroll interpretation or reuse rights.
+
 ## Salaried medical-officer agreement edition and salary basis
 
 The earlier note that an SA Health 2022 agreement was retrieved requires a

@@ -3055,6 +3055,7 @@ remain unresolved. The three salary schedules state first-pay-period triggers
 in 2019, 2021 and 2022; none of six workbook endpoints exactly matches an
 amount in the checked corresponding stream tables. The comparison and PDF
 qualification limits are recorded in the [SA reconciliation](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md).
-The 2022-trigger award schedule was imported privately as 125 unaccepted
-minimum-rate candidates. Two PDF readers agreed on their page, classification,
-printed order and amount; reuse rights and worker applicability remain open.
+The 2019-, 2021- and 2022-trigger award schedules were imported privately as
+three batches of 125 unaccepted minimum-rate candidates. Two PDF readers
+agreed on their page, classification, printed order and amount; reuse rights,
+the original study-copy identity and worker applicability remain open.
