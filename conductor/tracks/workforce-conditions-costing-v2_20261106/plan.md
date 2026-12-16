@@ -2441,6 +2441,40 @@ uses paid hours. At that checkpoint capped overtime rejected the separate
 payroll basis; the Phase 5 update describes the later review-bound support.
 Existing release hashes omit the new field when absent.
 
+### Annual allowances using the salary divisor — 17 December 2026
+
+An explicitly selected [fixed annual allowance](../../../docs/costing_v2_foundation.md)
+can now use the active payroll salary divisor for a snapshot or dated activity.
+This supports a reference amount based on a different grade. The condition
+carries the reviewed annual value and its source. Each priced date requires
+the selected salary divisor. Other fixed allowances and capacity calculations
+retain paid hours. Older releases omit the new field and retain their hashes.
+
+The WA medical terminology example assumes a fictional eligible G-1/2.1
+appointment. The annual amount uses 5.15% of G-2.2 in the same dated column.
+The four registration dates bound the examples. No appointment, backpay,
+increment, pay calendar or rounding rule is inferred.
+
+| Agreement and PDF pages | Clauses | Columns checked | Conversion tested |
+| --- | --- | --- | --- |
+| [2018](https://downloads.wairc.wa.gov.au/agreements/wah024.pdf#page=43), 43 and 123 | 18.7–18.9 | 2018, 2019 | Fortnight |
+| [2020](https://downloads.wairc.wa.gov.au/agreements/wah028.pdf#page=55), 55–56 and 152 | 18.7–18.9 | 2020, 2021 | Fortnight |
+| [2022](https://downloads.wairc.wa.gov.au/agreements/wah036.pdf#page=49), 49–50 and 148 | 20.7–20.9 | 2022, 2023 | Fortnight and hour |
+| [2024](https://fsfhg.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Salaried-officers/WA-HEALTH-SYSTEM---HSUWA---PACTS-INDUSTRIAL-AGREEMENT-2024.pdf#page=53), 53–54 and 158 | 21.7–21.9 | 2024–2026 | Fortnight and hour |
+
+The rendered clauses confirmed the distinction. The earlier general conversion
+clauses specify fortnightly or daily rates. Keep their hourly conversion open
+for review. The later clauses specify fortnightly or hourly rates.
+
+A clean Python 3.15.2 wheel outside the checkout matched all nine full
+fortnights at 12/313 of the annual amount. For the five later columns, the
+snapshot and one-hour activity matched the exact combined salary and allowance
+at 1/76 of the fortnight. Three activities spanning a July change matched
+half an hour at each rate with both condition identities. The period and
+hourly ledgers are alternative checks on the same allowance. The 74 focused
+tests also covered a changed or missing divisor, release identity and annual
+capacity. No source candidate was approved for default costing.
+
 ## NT nursing pay-point progression
 
 [Clause 23 of the approved agreement](https://ocpe.nt.gov.au/__data/assets/pdf_file/0003/1262595/ntps-nurses-and-midwives-2022-2026-enterprise-agreement.PDF)

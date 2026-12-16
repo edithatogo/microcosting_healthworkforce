@@ -141,6 +141,10 @@ class Condition(BaseModel):
     included_components: tuple[str, ...] = ()
     workbook_origin: WorkbookConditionOrigin | None = None
     payroll_salary_divisor: PayrollSalaryDivisor | None = None
+    allowance_divisor: Literal["payroll_salary"] | None = Field(
+        default=None,
+        exclude_if=_is_none,
+    )
     employment_basis: OptionalEmploymentBasis = None
 
     @model_validator(mode="after")
@@ -169,6 +173,9 @@ class Condition(BaseModel):
         }
         if self.payroll_salary_divisor is not None and self.kind != "salary":
             msg = "Payroll divisor requires a salary condition"
+            raise ValueError(msg)
+        if self.allowance_divisor is not None and self.kind != "fixed_annual":
+            msg = "An allowance divisor requires a fixed annual condition"
             raise ValueError(msg)
         if self.unit != units[self.kind]:
             msg = "Condition unit does not match its rule kind"
@@ -433,7 +440,13 @@ def _condition_rates_at(
     components = {salaries[0].component: salary / salary_hours}
     for item in current:
         if item.kind == "fixed_annual":
-            components[item.component] = Fraction(item.value) / annual_hours
+            basis = annual_hours
+            if use_payroll_basis and item.allowance_divisor == "payroll_salary":
+                if divisor is None:
+                    msg = "The fixed annual allowance requires a payroll salary divisor"
+                    raise ValueError(msg)
+                basis = salary_hours
+            components[item.component] = Fraction(item.value) / basis
         elif item.kind == "salary_fraction":
             components[item.component] = salary * Fraction(item.value) / salary_hours
     return current, components
