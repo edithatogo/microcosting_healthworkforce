@@ -206,6 +206,16 @@ recalculated workbook's source bytes, the prepared table, formula definitions,
 scenario file and results. Keep the provenance file with the corresponding
 private inputs and use the recorded package versions when comparing runs.
 
+The `draw_application` summary describes independent parameter sampling with
+one value per target column shared across all workforce rows each iteration.
+For sampled columns it counts productive-time draws above one or at or below
+zero, and positive professional development allowance draws. It also counts
+baseline rows with zero allowance and distinct nonmissing superannuation rates
+when the corresponding numeric columns are sampled. For example, three positive
+draws and two zero rows mean that each draw replaced both zeros. These counts
+include rows with zero aggregation weight. They leave the inputs and draws
+unchanged and imply no judgement about eligibility.
+
 Use `--run-psa --record-psa-draws` to save the sampled input values by iteration
 and target column. The local JSONL archive is owner-readable and writable,
 and its filename and SHA-256 are recorded in the successful run's provenance.

@@ -122,6 +122,7 @@ def test_invalid_scenario_fails_before_output(
     if entrypoint == "runner":
         failure = json.loads((tmp_path / "psa_failure.json").read_text())
         assert_that(failure["status"] == "failed")
+        assert_that("draw_application" not in failure)
         assert_that(
             failure["sha256"]["scenario_file"]
             == sha256((tmp_path / "scenarios.json").read_bytes()).hexdigest(),
@@ -183,6 +184,13 @@ def test_api_and_runner_agree_on_seeded_valid_model(
     assert_that(api.equals(runner))
     receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
     assert_that(receipt["qualification"] == "exploratory")
+    assert_that(
+        receipt["draw_application"]
+        == {
+            "parameter_sampling": "independent",
+            "sharing": "common_across_rows",
+        },
+    )
     assert_that(receipt["seed"] == simulation["seed"])
     assert_that(receipt["iterations"] == runner.height)
     assert_that(receipt["workforce_rows"] == simulation["frame"].height)
@@ -193,6 +201,54 @@ def test_api_and_runner_agree_on_seeded_valid_model(
     ):
         expected_digest = sha256((tmp_path / name).read_bytes()).hexdigest()
         assert_that(receipt["sha256"][field] == expected_digest)
+
+
+def test_workbook_reports_sampled_columns_without_retaining_draws(
+    simulation: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """Count draws separately from baseline rows under custom column bindings."""
+    mapping = {
+        "productive_time_factor": "time",
+        "professional_development_allowance": "training",
+        "super_rate": "rate",
+    }
+    simulation["frame"] = pl.DataFrame(
+        {"time": [1.0, 1.0], "training": [0.0, 5.0], "rate": [0.1, 0.2]},
+    )
+    formula = simulation["formulas"]["formulas"][0]
+    formula.update(parameters=list(mapping), expression=" + ".join(mapping))
+    simulation["formulas"]["outputs"][0]["parameter_mapping"] = mapping
+    simulation["seed"] = 14  # Two above one, one negative and one in (0, 1].
+    simulation["iterations"] = 4
+    simulation["scenarios"] = [
+        {
+            "parameter_to_vary": name,
+            "distribution": {"type": "normal", "mean": mean, "std_dev": deviation},
+        }
+        for name, (mean, deviation) in zip(
+            mapping,
+            [(1.0, 1.0), (2.0, 0.0), (0.1, 0.0)],
+            strict=True,
+        )
+    ]
+    result = execute("runner", simulation, tmp_path)
+    assert_that(result.equals(execute("api", simulation, tmp_path)))
+    receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
+    assert_that(
+        receipt["draw_application"]
+        == {
+            "parameter_sampling": "independent",
+            "sharing": "common_across_rows",
+            "productive_time_above_one_draws": 2,
+            "productive_time_nonpositive_draws": 1,
+            "allowance_positive_draws": 4,
+            "allowance_zero_baseline_rows": 1,
+            "distinct_baseline_super_rates": 2,
+        },
+    )
+    assert_that("draws_file" not in receipt)
+    assert_that(not list(tmp_path.glob("*.jsonl")))
 
 
 def test_builtin_psa_reuses_a_plan_per_declared_model(
