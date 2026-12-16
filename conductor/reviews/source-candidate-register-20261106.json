@@ -33,6 +33,14 @@
           "historical_copy_byte_identity": "unknown"
         }
       ],
+      "related_held_sources": [
+        {
+          "source_id": "nsw-professional-salaries-2022-archive",
+          "sha256": "458880a87496871830b90e75f99c11cc69072833b4de444e4ed275dfe801c1d3",
+          "relation": "historical_filename_archive",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
@@ -75,6 +83,12 @@
           "sha256": "3d53e404cc458cc513dfc0cf9bc5d1c0147072ca15aff09f6f095b01c3b5c16f",
           "relation": "later_official_counterpart",
           "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "nsw-health-professionals-2021-archive",
+          "sha256": "7a07e0ab197802eb6a0bc1162b8f61e46443644f3cbbe3abdf2e26e7dab70892",
+          "relation": "historical_filename_archive",
+          "historical_copy_byte_identity": "unknown"
         }
       ],
       "applicability_status": "unresolved",
@@ -110,6 +124,14 @@
           "archive_payload_sha1_base32": "5KMVZ5T36NZKAL6ZKOV2NDZTQVR7AZ4M",
           "edition": "Health Employees' Administrative Staff (State) Award 2022",
           "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
+      "related_held_sources": [
+        {
+          "source_id": "nsw-admin-2022-archive",
+          "sha256": "bd59ef2b18aca03ef283ca1a26596247dff93f67faf6753c43233de4cf2fdfde",
+          "relation": "historical_filename_archive",
           "historical_copy_byte_identity": "unknown"
         }
       ],
@@ -149,6 +171,14 @@
           "historical_copy_byte_identity": "unknown"
         }
       ],
+      "related_held_sources": [
+        {
+          "source_id": "nsw-employees-2022-archive",
+          "sha256": "0e26262e9e5b78021ae8d1a2b0650f71928753ebc2fdcc8549d9dd2310109c16",
+          "relation": "historical_filename_archive",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
@@ -182,6 +212,14 @@
           "archive_payload_sha1_base32": "NDXY6WISYLLB4FTFFZQBVNWLJ5GS2E5I",
           "edition": "Health Employees' Technical (State) Award 2022",
           "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
+      "related_held_sources": [
+        {
+          "source_id": "nsw-technical-2022-archive",
+          "sha256": "1432ef4436ccde888993110f241d6f06deb4e648582e747bbddeaaeb4a134bba",
+          "relation": "historical_filename_archive",
           "historical_copy_byte_identity": "unknown"
         }
       ],
@@ -221,6 +259,14 @@
           "historical_copy_byte_identity": "unknown"
         }
       ],
+      "related_held_sources": [
+        {
+          "source_id": "nsw-hospital-scientists-2022-archive",
+          "sha256": "282406690654b3ac52168ab098918e60425bb27b78f9fcdc76111fce0bdb034c",
+          "relation": "historical_filename_archive",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified."
@@ -244,6 +290,14 @@
         "status": "rescinded",
         "historical_copy_byte_identity": "unknown"
       },
+      "related_held_sources": [
+        {
+          "source_id": "nsw-ib2022-033-specialist-salaries",
+          "sha256": "1c6b1e0d855b4f5cd1c7edf45605816103fdb8f1e6a5c73e4460e201c45bded7",
+          "relation": "rescinded_official_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The historical map's broad Health Awards label overstates the scope: this bulletin concerns Staff Specialists.",
@@ -406,6 +460,14 @@
           "historical_copy_byte_identity": "unknown"
         }
       ],
+      "related_held_sources": [
+        {
+          "source_id": "nsw-medical-officers-2021-archive",
+          "sha256": "f0913e52766109db8bb6056d1e241f29172841df7163af7045349c2aa08fbd55",
+          "relation": "historical_filename_archive",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "The held official counterpart is a later edition; its current status and the original historical file identity remain unverified.",
@@ -431,6 +493,14 @@
         "status": "unverified",
         "historical_copy_byte_identity": "unknown"
       },
+      "related_held_sources": [
+        {
+          "source_id": "nsw-specialist-determination-2015",
+          "sha256": "f6f181cb17a9db9ce93bb1f08858cd2b6eaa11176ff15606a5f43a8810956956",
+          "relation": "official_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
       "issues": [
         "An official 2015 counterpart is held; its current status and the original historical file's bytes remain unverified."
@@ -464,6 +534,14 @@
           "archive_payload_sha1_base32": "TXNG2EYATKRDGGBWXCR7SH4LAVYVF3BS",
           "edition": "Staff Specialists (State) Award 2022, printed 2022 rates",
           "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
+      "related_held_sources": [
+        {
+          "source_id": "nsw-staff-specialists-2022-archive",
+          "sha256": "5b3e2849ac416e5155887de258b88b7100ad1d448815c7b4fa8d4f2a42a3d2ee",
+          "relation": "historical_filename_archive",
           "historical_copy_byte_identity": "unknown"
         }
       ],

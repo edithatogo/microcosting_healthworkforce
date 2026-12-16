@@ -33,14 +33,14 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 419
-_SOURCE_RECORD_COUNT = 263
+_FINE_SCOPE_COUNT = 425
+_SOURCE_RECORD_COUNT = 273
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
-    648,
+    654,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    258,
+    268,
 )
 
 
@@ -422,11 +422,18 @@ def test_held_act_and_nsw_pay_tables_extend_conditional_public_scopes() -> None:
 def test_nsw_historical_awards_keep_pay_points_and_operative_dates_separate() -> None:
     """The historical candidates retain editions and missing worker scope."""
     portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
-    administration = ("nsw-health-admin-award-2021", "nsw-health-admin-award-2022")
+    administration = (
+        "nsw-health-admin-award-2021",
+        "nsw-health-admin-award-2022",
+        "nsw-admin-2022-archive",
+    )
     specialist = (
         "nsw-staff-specialists-award-2022",
         "nsw-ib2022-037-tesl-funding",
         "nsw-pd2019-043-tesl-policy",
+        "nsw-ib2022-033-specialist-salaries",
+        "nsw-specialist-determination-2015",
+        "nsw-staff-specialists-2022-archive",
     )
     expectations = {
         "administrative_managerial": {
@@ -469,16 +476,55 @@ def test_nsw_historical_awards_keep_pay_points_and_operative_dates_separate() ->
             ),
         )
     sources = {record.source_id: record for record in portfolio.sources.records}
-    earlier, newer = (sources[key] for key in administration)
+    earlier, newer, archived = (sources[key] for key in administration)
+    assert_that(newer.sha256 != archived.sha256)
     assert_that(newer.supersedes == (earlier.source_id,))
     assert_that(earlier.nominal_expiry == newer.effective_from == date(2022, 7, 1))
     for record in (newer, sources[specialist[0]]):
         assert_that(record.effective_from == date(2022, 7, 1))
         assert_that(record.holding == "held" and record.applicability == "unresolved")
-    for source_id in specialist[1:]:
+    for source_id in specialist[1:-1]:
         record = sources[source_id]
         assert_that(record.holding == "held" and record.authority == "primary")
         assert_that(record.applicability == "unresolved")
+
+
+def test_nsw_science_pay_points_keep_their_distinct_instruments() -> None:
+    """Preserve pay points, staff transfer restrictions and unresolved eligibility."""
+    portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
+    gazette = "nsw-industrial-gazette-2022-11-04"
+    technical = (gazette, "nsw-technical-2022-archive")
+    transferred = (gazette, "nsw-professional-salaries-2022-archive")
+    scientist = (*transferred, "nsw-hospital-scientists-2022-archive")
+    expected = {
+        "technical_assistant": {
+            ("Technical Officer Grade 1", "1st Year", technical),
+            ("Senior Technical Officer", "3rd Year", technical),
+        },
+        "health_science_pathology": {
+            ("Hospital Scientist (Scientific Officer)", "1st Year", scientist),
+            (
+                "Senior or Chief Hospital Scientist (Senior Scientific Officer)",
+                "8th Year",
+                scientist,
+            ),
+            ("Transferred staff Grade 1", "1st Year", transferred),
+            ("Transferred staff Grade 3", "3rd Year", transferred),
+        },
+    }
+    for family, points in expected.items():
+        targets = portfolio.targets_for(GapTarget("NSW", family, "public"))
+        historical = [t for t in targets if t.scope_id.startswith("nsw-2022-")]
+        assert_that(
+            {(t.classification, t.pay_point, t.source_ids) for t in historical}
+            == points,
+        )
+        for target in historical:
+            assert_that(target.employer is None and target.effective_from is None)
+            if target.source_ids == transferred:
+                assert_that(
+                    "Division of Analytical Laboratories" in str(target.occupation),
+                )
 
 
 def test_queensland_workbook_reference_scopes_keep_streams_and_editions() -> None:
@@ -653,9 +699,21 @@ def assert_held_historical_links(
     """Match held counterparts without accepting the original copy or scope."""
     rows = TypeAdapter(list[dict[str, JsonValue]])
     linked_ids = {
-        "HIST-002": ("nsw-health-professional-award-2025",),
+        "HIST-001": ("nsw-professional-salaries-2022-archive",),
+        "HIST-002": (
+            "nsw-health-professional-award-2025",
+            "nsw-health-professionals-2021-archive",
+        ),
+        "HIST-003": ("nsw-admin-2022-archive",),
+        "HIST-004": ("nsw-employees-2022-archive",),
+        "HIST-005": ("nsw-technical-2022-archive",),
+        "HIST-006": ("nsw-hospital-scientists-2022-archive",),
+        "HIST-007": ("nsw-ib2022-033-specialist-salaries",),
         "HIST-008": ("nsw-ib2022-037-tesl-funding",),
         "HIST-013": ("nsw-pd2019-043-tesl-policy",),
+        "HIST-014": ("nsw-medical-officers-2021-archive",),
+        "HIST-015": ("nsw-specialist-determination-2015",),
+        "HIST-016": ("nsw-staff-specialists-2022-archive",),
         "HIST-018": ("qld-health-eb11-administrative-2022",),
         "HIST-019": ("qld-hpdo-award-reprint-20220901",),
         "HIST-020": ("qld-general-employees-award-20220901",),
@@ -694,7 +752,15 @@ def assert_held_historical_links(
             assert_that(link["handoff_status"] == "matched")
             assert_that(link["historical_copy_byte_identity"] == "unknown")
             assert_that(held["applicability"] == "unresolved")
-            if "official_counterpart" in reference:
+            if link["relation"] == "historical_filename_archive":
+                (archive,) = rows.validate_python(reference["archived_counterparts"])
+                assert_that(archive["sha256"] == held["sha256"])
+                assert_that(archive["archive_uri"] == held["uri"])
+                assert_that(archive["retrieved_at"] == held["retrieved_at"])
+                if source_id.startswith("nsw-"):
+                    assert_that(held["authority"] == "unverified")
+                    assert_that(held["effective_from"] is None)
+            elif "official_counterpart" in reference:
                 official = TypeAdapter(dict[str, JsonValue]).validate_python(
                     reference["official_counterpart"],
                 )
