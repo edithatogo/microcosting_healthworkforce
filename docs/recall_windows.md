@@ -445,3 +445,44 @@ in clause 79.2. It assumes complete call and roster history and stays within
 one Sunday. Other cases may need the daily overtime tiers, pay-period
 aggregation and rounding, actual allowance bases, or separate emergency-duty
 conditions.
+
+## WA PACTS 2024 on-call recalls
+
+For a reviewed on-call case under
+[clauses 19.9–19.11, PDF pages 42–45](https://fsfhg.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Salaried-officers/WA-HEALTH-SYSTEM---HSUWA---PACTS-INDUSTRIAL-AGREEMENT-2024.pdf#page=42),
+supply `PactsRecall` events with explicit work intervals and one of three
+relationships. The caller must establish which matter required attendance.
+
+| Kind | Effect on payment |
+| --- | --- |
+| `remote` | Open a one-hour minimum outside an active guarantee. Within one, count only actual work that extends past it. |
+| `complete_remote` | Attend for the opening remote matter within its hour. Replace that hour with three hours from the original start. |
+| `new_workplace` | Start a fresh three hours at attendance, ending any prior guarantee at that instant. |
+
+Pass the same complete event set to both functions. The effective minimum
+for a superseded call can be shorter than its original guarantee. Recalculate
+it when a call changes.
+
+```python
+from microcosting_healthworkforce.recall_costing import cost_recall_windows
+from microcosting_healthworkforce.recall_windows import pacts_on_call_minima
+
+minima = pacts_on_call_minima(events, complete_history=True)
+result = cost_recall_windows(
+    release, "staff", events, minima, "anchored_first_recall_v1"
+)
+```
+
+In the [fictional example](../tests/test_recall_costing.py), remote work
+starts at 11:00 and 11:20. Attendance at 11:30 to complete the opening
+matter pays through 14:00. A new matter instead pays the first 30 minutes
+and a fresh minimum through 14:30. At supplied hourly prices of 50 before
+noon and 70 thereafter, the totals are 190 and 225. Both cases contain
+30 minutes of work.
+
+Use only for eligible, non-overlapping on-call work clear of normal duty,
+with no hospital accommodation exception. Starts exactly at a boundary
+fall outside the prior guarantee. Defer ambiguous links, travel, normal-duty
+cutoffs and other editions for separate review. Supply applicable overtime
+rates separately. Exclude paid windows from any associated hourly standby
+roster [before pricing it](exclusive_quotes.md#price-an-hourly-roster-around-paid-recall).

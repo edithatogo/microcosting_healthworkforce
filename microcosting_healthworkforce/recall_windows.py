@@ -7,6 +7,7 @@ from itertools import pairwise
 from typing import Literal
 lazy from collections.abc import Iterable, Iterator, Mapping
 
+type PactsRecallKind = Literal["remote", "complete_remote", "new_workplace"]
 type RecallMinimum = timedelta | Mapping[str, timedelta]
 
 
@@ -18,6 +19,13 @@ class RecallEvent:
     allocation_id: str
     starts_at: datetime
     ends_at: datetime
+
+
+@dataclass(frozen=True)
+class PactsRecall(RecallEvent):
+    """A reviewed on-call event under the 2024 WA PACTS agreement."""
+
+    kind: PactsRecallKind
 
 
 @dataclass(frozen=True)
@@ -110,7 +118,7 @@ def _micros(value: timedelta) -> int:
     return (value.days * 86400 + value.seconds) * 1000000 + value.microseconds
 
 
-def _ordered_events(events: tuple[RecallEvent, ...]) -> list[RecallEvent]:
+def _ordered_events[E: RecallEvent](events: tuple[E, ...]) -> list[E]:
     seen: set[str] = set()
     allocation: str | None = None
     for event in events:
@@ -132,7 +140,58 @@ def _ordered_events(events: tuple[RecallEvent, ...]) -> list[RecallEvent]:
         if event.ends_at.astimezone(UTC) <= event.starts_at.astimezone(UTC):
             msg = "Recall work interval must be positive"
             raise ValueError(msg)
-    return sorted(events, key=lambda e: e.starts_at.astimezone(UTC))
+    ordered = sorted(events, key=lambda e: e.starts_at.astimezone(UTC))
+    if any(
+        following.starts_at.astimezone(UTC) < prior.ends_at.astimezone(UTC)
+        for prior, following in pairwise(ordered)
+    ):
+        msg = "Recall work intervals overlap"
+        raise ValueError(msg)
+    return ordered
+
+
+def pacts_on_call_minima(
+    events: tuple[PactsRecall, ...],
+    *,
+    complete_history: bool,
+) -> dict[str, timedelta]:
+    """Derive effective anchored minima for reviewed WA PACTS 2024 calls.
+
+    Select clauses 19.10 and 19.11 for eligible on-call work away from normal
+    duty. The caller identifies attendance to complete the opening remote
+    matter. New workplace recalls cut short the prior guarantee.
+    """
+    if complete_history is not True:
+        msg = "PACTS planning requires complete qualifying history"
+        raise ValueError(msg)
+    remote = timedelta(hours=1)
+    workplace = timedelta(hours=3)
+    minima: dict[str, timedelta] = {}
+    anchor: PactsRecall | None = None
+    for event in _ordered_events(events):
+        if event.kind not in ("remote", "complete_remote", "new_workplace"):
+            msg = "Unknown PACTS recall kind"
+            raise ValueError(msg)
+        starts = event.starts_at.astimezone(UTC)
+        minima[event.event_id] = remote if event.kind == "remote" else workplace
+        if anchor is not None:
+            elapsed = starts - anchor.starts_at.astimezone(UTC)
+            duration = minima[anchor.event_id]
+            if elapsed < duration:
+                if event.kind == "remote":
+                    continue
+                if event.kind == "new_workplace":
+                    minima[anchor.event_id] = elapsed
+                elif duration == remote:
+                    minima[anchor.event_id] = workplace
+                    continue
+        if event.kind == "complete_remote":
+            msg = (
+                "Attendance to complete a remote matter requires an open remote minimum"
+            )
+            raise ValueError(msg)
+        anchor = event
+    return minima
 
 
 def plan_recall_windows(
@@ -164,19 +223,13 @@ def plan_recall_windows(
         msg = "Supply one positive minimum per recall event"
         raise ValueError(msg)
     groups: list[list[RecallEvent]] = []
-    prior_end: datetime | None = None
     window_end: datetime | None = None
     for event in ordered:
         start = event.starts_at.astimezone(UTC)
-        end = event.ends_at.astimezone(UTC)
-        if prior_end is not None and start < prior_end:
-            msg = "Recall work intervals overlap"
-            raise ValueError(msg)
         if window_end is None or start >= window_end:
             groups.append([])
             window_end = start + minima[event.event_id]
         groups[-1].append(event)
-        prior_end = end
     result: list[RecallWindow] = []
     for group in groups:
         start = group[0].starts_at.astimezone(UTC)
@@ -223,12 +276,6 @@ def _rolling_decisions(
     use_call_start: bool = False,
 ) -> list[RollingRecallDecision]:
     """Select by the stated clock, returning decisions in work order."""
-    if any(
-        following.starts_at.astimezone(UTC) < prior.ends_at.astimezone(UTC)
-        for prior, following in pairwise(ordered)
-    ):
-        msg = "Recall work intervals overlap"
-        raise ValueError(msg)
     timed = [
         (
             _call_start(event) if use_call_start else event.starts_at.astimezone(UTC),
