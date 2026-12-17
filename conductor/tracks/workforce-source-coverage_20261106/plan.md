@@ -3864,3 +3864,28 @@ The installed check matched 268 of 300 files. One of the 576 broad
 categories changed from no file matched to some files matched. The
 other 575 stayed unchanged. All 576 remain excluded by default. The
 479 finer scopes, 708 links and 307 source identities are unchanged.
+
+### NT dental assistant qualification and salary points — 18 December 2026
+
+- [x] Link one [NT Health day-worker role](../../reviews/workforce-nt-public-role-fine-scopes.json)
+  to public dental and technical assistant work in `ee62dab`. Retain
+  the existing [agreement](../../reviews/workforce-nt-public-role-sources.json)
+  and all 28 published T1 amounts.
+
+Two extractions of the same [NTPS agreement](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=181)
+agreed on the salary grid and relevant provisions. Review Schedule 3
+coverage on PDF page 165, qualification on page 172, ordinary time on
+page 177 and advancement on page 181. Use the Schedule 11 Part A
+table on page 238. The full-time Department of Health appointment
+requires United Workers Union membership or eligibility. Confirm the
+appointment, ordinary increment, recognition of experience and any
+equivalent qualification, pay dates and subsequent adjustments.
+
+The installed comparison found 480 detailed scopes, 710 links and
+307 source identities. Of 300 distinct files, 268 matched. Public NT
+dental moved from no matched file to partial coverage. The oral health
+therapist register is still missing. NT technical assistant remains
+partial pending the pharmacy determination. Across the 576 broad
+categories, 542 had every linked file, 12 had some and 22 had none.
+All remain excluded by default. No new salary row or worker decision
+was needed for this [cost comparison](../../../docs/unit_quote_cli.md#nt-dental-assistant-progression).

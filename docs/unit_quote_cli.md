@@ -1040,3 +1040,78 @@ The gross entitlement is separate from any payment. Both `payment`
 and `claim` are null. Do not add penalties again. Assess leave-period
 payments, termination and automatic cash-out separately under the
 [dated rules](../conductor/tracks/workforce-source-coverage_20261106/plan.md#january-nt-recreation-sources--18-december-2026).
+
+## NT dental assistant progression
+
+Use `nt_dental` for reviewed ordinary minutes of a full-time NT Health
+dental assistant on the Schedule 3 day-worker pattern. Check
+[coverage and the underlying agreement](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-dental-assistant-qualification-and-salary-points--18-december-2026)
+first. Supply an accepted NT release in AUD with classification
+`Dental Assistant T1`, unit `year` and a component from `T1.1` to `T1.7`
+for each required point. The release must verify the employer and
+classification against the cited agreement. A candidate alone cannot
+supply this approval.
+
+Use one case per date and assessment. Enter the ordinary increment
+already established under clause 36 as `baseline_point`. Use whole
+completed years of recognised service. Confirm recognition of experience
+and equivalent qualifications by the Commissioner or delegate.
+
+- `certificate` means the Dental Assistants’ Association of Australia
+  Certificate of Proficiency. This or a `recognised_equivalent` sets a
+  minimum of point 3, rising to 5 after two recognised post-qualification
+  years.
+- With `none`, five recognised years also give a minimum of point 3.
+  Advancement past point 5 requires a qualification.
+- Keep a higher valid baseline. Review any move to T2 separately.
+
+Check the actual pay calendar. Keep each quote inside one printed
+column, using exclusive end dates. For ordinary work the first column
+begins on 6 February 2026. The next starts are 13 August 2026,
+12 August 2027 and 10 August 2028. Review later changes including the
+2028 CPI adjustment before use. Split minutes at any change. The annual
+salary contributes 12/313 per fortnight of 4,410 ordinary minutes under
+clause 35.5 and Schedule 3 clause 11.2(c). Price back pay, penalties,
+allowances and on-costs separately.
+
+This fictional retrospective request assumes the fifth recognised year
+was completed on the date of a salary change. Use it with the matching
+reviewed release and a new output path. The two 405-minute days select
+T1.1 at AUD 62,094 and T1.3 at AUD 66,575. Together they cost exactly
+6,948,126/15,337 AUD before rounding.
+
+```json
+{
+  "mode": "nt_dental",
+  "appointment_evidence": "Fictional covered Schedule 3 appointment",
+  "calendar_evidence": "Printed periods for illustration, assumes unchanged CPI column",
+  "cases": [
+    {
+      "quantity_id": "part000",
+      "valued_on": "2026-08-12",
+      "ordinary_minutes": 405,
+      "quantity_kind": "analyst_assumption",
+      "baseline_point": 1,
+      "credential": "none",
+      "recognised_years": 4,
+      "post_qualification_years": 0,
+      "evidence_id": "Fictional separate assessment",
+      "reviewed": true,
+      "known_on": "2028-12-31"
+    },
+    {
+      "quantity_id": "part001",
+      "valued_on": "2026-08-13",
+      "ordinary_minutes": 405,
+      "quantity_kind": "analyst_assumption",
+      "baseline_point": 1,
+      "credential": "none",
+      "recognised_years": 5,
+      "post_qualification_years": 0,
+      "evidence_id": "Fictional separate assessment",
+      "reviewed": true,
+      "known_on": "2028-12-31"
+    }
+  ]
+}
+```

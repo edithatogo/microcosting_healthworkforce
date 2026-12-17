@@ -4466,3 +4466,29 @@ Dapane 0.1.0 matched exactly on one 12/313 quantity and two dated
 attempts failed. The 96 period reviews using unresolved employment
 scopes also failed. These checks exclude premiums, cash timing,
 individual eligibility and any later adjustment.
+
+### NT dental assistant advancement and ordinary time — 18 December 2026
+
+- [x] Price dated full-time dental assistant minutes under Schedule 3
+  in `ee62dab`. The [installed command](../../../docs/unit_quote_cli.md#nt-dental-assistant-progression)
+  retains each reviewed assessment and reuses the annual salary quotes.
+
+After reproducing the missing scope and calculator, 98 focused tests
+passed on Python 3.15.2. Ruff, strict typing and Bandit passed. A stale
+wheel was detected before replay and discarded from qualification.
+The fresh installation matched all 119 Python modules. Full and
+file-matched exports retained every price and the workbook lineage.
+The selection still excludes 147 wages and 42 allowances for AE534347.
+
+In a fictional review, the installed CLI, Workforce API and Dapane
+0.1.0 matched exact independent amounts for seven points in each of
+four columns, both as a single fortnight and two dated half-fortnights.
+The checks used separate Dapane exports by price year. All 24 service
+and qualification examples and both sides of the August 2026 change
+matched. The calculator rejected 28 altered prices, eight unqualified
+advancements and three intervals crossing a salary boundary. Release
+creation also rejected the unresolved appointment.
+
+Check [source coverage](../workforce-source-coverage_20261106/plan.md#nt-dental-assistant-qualification-and-salary-points--18-december-2026)
+before any real use. The exercise assumes the printed future columns
+hold and excludes back pay, later adjustments and individual eligibility.
