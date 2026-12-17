@@ -862,6 +862,16 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] Cover declarative rule interactions, caps, exclusions and unsupported rules;
     no arbitrary code/eval from documents or uploaded configuration.
 - [~] Task: Re-extract relevant verified source batches from the acquisition track.
+  - [x] Apply the [QAS holiday and weekend provisions](../../../docs/unit_quote_cli.md#queensland-ambulance-holiday-calendar)
+    to non-casual ordinary day work. On 17 December 2026 the focused
+    selection passed 57 tests. All 32 QAS costing tests passed together
+    after consolidating the fixtures. The installed Python 3.15.2 API
+    and CLI matched 14 independent comparisons across the seven increments
+    and both leave arrangements. Six unsupported requests wrote no output.
+    The 21 ordinary CLI receipts from 8ca28f9 stayed byte-identical.
+    Casual holiday rates and minima under clauses 42 and 51 still need
+    an authoritative interpretation. Split holiday duties remain outside
+    this calculation.
   - [x] Qualify [QAS ordinary fortnights](../../../docs/unit_quote_cli.md#queensland-ambulance-ordinary-fortnights)
     on 17 December 2026. Fifty focused tests passed on Python 3.15.2,
     including exact accrual, part-time elections, separate casual minimums,

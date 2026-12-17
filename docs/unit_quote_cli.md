@@ -279,18 +279,70 @@ roster approval and any overtime before pricing.
 | `part_time` | Positive regular hours below 76. Use `written_additional: true` only for separately agreed ordinary engagements bringing the total to at most 76 |
 | `casual` | Minimum two hours per engagement, weekday ×5/4, Saturday ×15/8, Sunday ×2 without further loading |
 
-For non-casual cases use weekdays and engagements of at least two hours.
+Without the optional calendar, use non-casual weekday engagements of at
+least two hours.
 The [agreement](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb140.pdf#page=23)
 sets the roster and accrual rules in clauses 27–28 (PDF pp. 23–24) and
 employment rules in clauses 40–42 (pp. 30–32). See also clauses 26.1,
 26.10–11 (pp. 15, 17–18) and [award clauses 8.2–8.3](https://www.qirc.qld.gov.au/sites/default/files/2026-09/ambulance_service_010926.pdf#page=9)
 (pp. 9–10). For casual Saturdays, agreement clauses 4.2 and 42.3(a) apply
 the multiplier to the loaded rate despite the award's different treatment.
-The calculator rejects public holidays pending reconciliation of clauses
-42.2(c), 42.3(i) and [51](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb140.pdf#page=37).
 Leave, accrued-time drawdown, allowances, other appointments, on-costs,
 overtime, longer averaging cycles and pay progression remain outside this
 calculation. Never add its base pay a second time to another ledger.
+
+### Queensland Ambulance holiday calendar
+
+For a reviewed non-casual appointment, supply one `calendar` for the series.
+Confirm each duty's local date, the employee's actual receipt of the extra
+leave under clause 49.3, the work district and whether another show day
+was already paid that year. Exclude substituted days, leave, missed duties,
+transfers and work outside ordinary hours. Do not infer leave status from
+the shifts in one fortnight.
+
+The [synthetic Noosa request](../examples/dapane/qas-acp-holiday-request.json)
+uses the same wage window with an updated knowledge date for the five
+[calendar sources](../conductor/reviews/workforce-qas-holiday-sources.json).
+Keep the original reference intact and create a separate release.
+
+```sh
+run=$(mktemp -d)
+jq '.release_id = "synthetic-qas-calendar-20261217" | .as_known_on = "2026-12-17"' \
+  examples/dapane/qas-acp-qualified-release.json > "$run/release.json"
+microcosting-healthworkforce-units --release "$run/release.json" \
+  --request examples/dapane/qas-acp-holiday-request.json --output "$run/result.json"
+jq '.result.ledger.total' "$run/result.json"
+```
+
+The two hours on Noosa Show Day attract a four-hour minimum. The six
+hours on the King's Birthday use actual time. Without extra leave the
+combined amount is `(4 + 6) × 5/2 × 3582/76 = 44775/38` AUD. With
+`additional_leave_49_3` true the factor is 3/2 and the total is
+`26865/38` AUD. Both rates include base pay. Only actual attendance
+contributes to the ordinary hours limits. The holiday minimum affects
+payable hours. Saturday and Sunday ordinary work outside a holiday pays
+3/2 and 2 times base respectively, with the existing two-hour threshold
+for non-casual engagements.
+
+[Agreement clauses 49.3 and 51.3–7](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb140.pdf#page=37)
+and [award clauses 23.2–3](https://www.qirc.qld.gov.au/sites/default/files/2026-09/ambulance_service_010926.pdf#page=33)
+support the two leave cases. The [state calendar](https://www.qld.gov.au/recreation/travel/holidays/public)
+lists 5 October 2026. A false flag on that date fails even without the
+calendar. Use `no_show_in_window` only after ruling out a local show holiday.
+Use the gazetted boundaries for other `show_district` values.
+
+| Show date in 2026 | District selection |
+| --- | --- |
+| 9 September | `barcaldine_township`, `jericho_township`, `aramac_township`, `isisford_or_yaraka` |
+| 11 September | `noosa_shire`, `quilpie_shire` |
+| 18 September | `torres_shire`, `torres_strait_island_excluding_cairns` |
+| 25 September | `northern_peninsula_area` |
+| 3 November | `collinsville_gazetted_district` within the boundary on Gazette p. 235 |
+
+The calculation rejects a second paid show day and any split holiday
+duty. Casual holiday work remains unresolved. Clauses 42.2(c) and 42.3(i)
+specify a casual rate while clause 51.3 has a different rate and minimum.
+Obtain the authoritative interpretation before applying either to a casual.
 
 ### Queensland EB12 experience increment
 

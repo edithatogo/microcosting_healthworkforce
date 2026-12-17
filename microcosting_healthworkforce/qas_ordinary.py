@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import date, time, timedelta
 from fractions import Fraction
 from itertools import pairwise
-from typing import Literal
+from typing import Annotated, Literal
 from zoneinfo import ZoneInfo
 
 from pydantic import Field
@@ -38,6 +38,47 @@ _RATES = {
 type Pattern = Literal["full_time_40", "requested_38", "part_time", "casual"]
 
 
+# Queensland Government Gazette vol. 400 p.235 and vol. 401 pp.133, 237, 548.
+# Only show days within the held wage window. A locality is a reviewed input.
+type ShowDistrict = Literal[
+    "no_show_in_window",
+    "barcaldine_township",
+    "jericho_township",
+    "aramac_township",
+    "isisford_or_yaraka",
+    "noosa_shire",
+    "quilpie_shire",
+    "torres_shire",
+    "torres_strait_island_excluding_cairns",
+    "northern_peninsula_area",
+    "collinsville_gazetted_district",
+]
+_SHOW_DAYS: dict[ShowDistrict, date | None] = {
+    "no_show_in_window": None,
+    "barcaldine_township": date(2026, 9, 9),
+    "jericho_township": date(2026, 9, 9),
+    "aramac_township": date(2026, 9, 9),
+    "isisford_or_yaraka": date(2026, 9, 9),
+    "noosa_shire": date(2026, 9, 11),
+    "quilpie_shire": date(2026, 9, 11),
+    "torres_shire": date(2026, 9, 18),
+    "torres_strait_island_excluding_cairns": date(2026, 9, 18),
+    "northern_peninsula_area": date(2026, 9, 25),
+    "collinsville_gazetted_district": date(2026, 11, 3),
+}
+_SOVEREIGN_BIRTHDAY = date(2026, 10, 5)
+_CALENDAR_HELD = date(2026, 12, 17)
+_CALENDAR_SHA = "764749529eeca8fc485fd0d3aaea2c9686ad8dfe80f3586ff7ef0836bb2d16d4"
+
+
+class QasCalendar(QuoteModel):
+    """One reviewed location, show payment history and clause 49.3 leave status."""
+
+    show_district: ShowDistrict
+    show_day_already_paid: bool
+    additional_leave_49_3: bool
+
+
 class QasEngagement(TimedExposure):
     """Separate continuous attendance, with reviewed local holiday status."""
 
@@ -61,6 +102,7 @@ class QasOrdinaryRequest(QuoteModel):
     basis: str
     quote_id: str
     periods: tuple[QasFortnight, ...] = Field(min_length=1)
+    calendar: QasCalendar | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 @dataclass(frozen=True)
@@ -88,6 +130,10 @@ class QasOrdinaryResult:
     classification: str
     periods: tuple[QasPeriod, ...]
     ledger: UnitQuoteResult
+    calendar: Annotated[QasCalendar | None, Field(exclude_if=lambda v: v is None)] = (
+        None
+    )
+    calendar_sha256: Annotated[str | None, Field(exclude_if=lambda v: v is None)] = None
 
 
 def _reference(release: UnitQuoteRelease, quote_id: str) -> UnitQuote:
@@ -145,12 +191,69 @@ def _accrual(pattern: Pattern, worked: Fraction, additional: Fraction) -> Fracti
     return Fraction(0)
 
 
-def _period(period: QasFortnight, quote: UnitQuote) -> QasPeriod:
+def _check_holiday(
+    day: date,
+    shift: QasEngagement,
+    calendar: QasCalendar | None,
+) -> None:
+    birthday = day == _SOVEREIGN_BIRTHDAY
+    if calendar is None:
+        if shift.public_holiday or birthday:
+            msg = "Public holiday work requires a reviewed QAS calendar"
+            raise ValueError(msg)
+        return
+    show = day == _SHOW_DAYS[calendar.show_district]
+    if shift.public_holiday != (birthday or show):
+        msg = "Public holiday flag disagrees with the reviewed date and district"
+        raise ValueError(msg)
+    if show and calendar.show_day_already_paid:
+        msg = "A prior show day payment requires separate review under clause 51.7"
+        raise ValueError(msg)
+
+
+def _payment_hours(
+    pattern: Pattern,
+    shift: QasEngagement,
+    day: date,
+    hours: Fraction,
+    calendar: QasCalendar | None,
+) -> tuple[Fraction, Fraction, Fraction]:
+    """Separate the minimum base, casual loading and incremental penalty."""
+    casual = pattern == "casual"
+    _check_holiday(day, shift, calendar)
+    if calendar and shift.public_holiday:
+        if casual:
+            msg = "Public holiday work for casuals requires review of clauses 42 and 51"
+            raise ValueError(msg)
+        # Clauses 51.3 and 51.4 include base pay. Do not add it twice.
+        paid = max(Fraction(4), hours)
+        premium = Fraction(1, 2) if calendar.additional_leave_49_3 else Fraction(3, 2)
+        return paid, Fraction(0), paid * premium
+
+    if not casual and (
+        hours < _MINIMUM or (not calendar and day.weekday() >= _SATURDAY)
+    ):
+        msg = "Use ordinary weekdays of at least two hours or review weekend terms"
+        raise ValueError(msg)
+    # Clauses 26.10 and 42.3. Saturday multiplies the loaded casual rate.
+    paid = max(Fraction(_MINIMUM), hours)
+    if day.weekday() == _SUNDAY:
+        return paid, Fraction(0), paid
+    loading = paid / 4 if casual else Fraction(0)
+    penalty = (paid + loading) / 2 if day.weekday() == _SATURDAY else Fraction(0)
+    return paid, loading, penalty
+
+
+def _period(
+    period: QasFortnight,
+    quote: UnitQuote,
+    calendar: QasCalendar | None,
+) -> QasPeriod:
     if not quote.starts_on <= period.starts_on <= quote.ends_on - _FORTNIGHT:
         msg = "Whole fortnight must fall inside the selected reference"
         raise ValueError(msg)
     worked = additional = paid = loading = penalty = Fraction(0)
-    previous = None
+    previous = previous_day = None
     for shift in period.engagements:
         hours = _day_hours(period, shift)
         day = shift.starts_at.astimezone(_ZONE).date()
@@ -158,30 +261,23 @@ def _period(period: QasFortnight, quote: UnitQuote) -> QasPeriod:
             msg = "Separate engagements must be ordered with a positive gap"
             raise ValueError(msg)
         previous = shift.ends_at
-        # Keep agreement 42.2(c) and 51.3-8 for separate holiday review.
-        if shift.public_holiday:
-            msg = "Public holiday rates and minimums require separate review"
+        if shift.public_holiday and previous_day == day:
+            msg = "Split holiday duties need separate review of the four-hour minimum"
             raise ValueError(msg)
+        previous_day = day
         worked += hours
         if shift.written_additional:
             additional += hours
-        if period.pattern != "casual":
-            if day.weekday() >= _SATURDAY or hours < _MINIMUM:
-                msg = (
-                    "Non-casual scope requires ordinary weekdays of at least two hours"
-                )
-                raise ValueError(msg)
-            paid += hours
-            continue
-        # Agreement 4.2, 42.2(c) and 42.3. Saturday multiplies the loaded rate.
-        base = max(Fraction(_MINIMUM), hours)
+        base, load, premium = _payment_hours(
+            period.pattern,
+            shift,
+            day,
+            hours,
+            calendar,
+        )
         paid += base
-        if day.weekday() == _SUNDAY:
-            penalty += base
-        else:
-            loading += base / 4
-            if day.weekday() == _SATURDAY:
-                penalty += (base + base / 4) / 2
+        loading += load
+        penalty += premium
     accrued = _accrual(period.pattern, worked, additional)
     return QasPeriod(
         period.starts_on,
@@ -204,7 +300,18 @@ def price_qas_ordinary(
     release = UnitQuoteRelease.model_validate(release.model_dump())
     request = QasOrdinaryRequest.model_validate(request.model_dump())
     quote = _reference(release, request.quote_id)
-    periods = tuple(_period(p, quote) for p in request.periods)
+    calendar = request.calendar
+    if calendar and release.as_known_on < _CALENDAR_HELD:
+        msg = "Release knowledge predates the held holiday calendar"
+        raise ValueError(msg)
+    if (
+        calendar
+        and calendar.additional_leave_49_3
+        and any(p.pattern == "casual" for p in request.periods)
+    ):
+        msg = "Casuals cannot receive the additional clause 49.3 leave"
+        raise ValueError(msg)
+    periods = tuple(_period(p, quote, calendar) for p in request.periods)
     for earlier, later in pairwise(periods):
         if earlier.ends_on > later.starts_on:
             msg = "Fortnights must be ordered and disjoint"
@@ -231,10 +338,12 @@ def price_qas_ordinary(
         for p in periods
     )
     return QasOrdinaryResult(
-        "qas_acp_ordinary_20260901_v1",
+        "qas_acp_calendar_20261217_v1" if calendar else "qas_acp_ordinary_20260901_v1",
         _AGREEMENT_SHA,
         _AWARD_SHA,
         release.classification,
         periods,
         price_units(release, quantities),
+        calendar,
+        _CALENDAR_SHA if calendar else None,
     )
