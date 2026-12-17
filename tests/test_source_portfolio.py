@@ -35,13 +35,19 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 470
-_SOURCE_RECORD_COUNT = 297
+_SOURCE_RECORD_COUNT = 301
+_SA_MEDICAL_REVISIONS = (
+    "sa-medical-officers-award-swc-2022",
+    "sa-medical-officers-award-swc-2023",
+    "sa-medical-officers-award-swc-2024",
+    "sa-medical-officers-award-swc-2025",
+)
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
     699,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    290,
+    294,
 )
 
 
@@ -722,7 +728,7 @@ def test_sa_casual_consultant_keeps_salary_schemes_separate() -> None:
     assert_that(
         all(
             scope.pay_point == "Step 2 hourly rate reference under clause 7.3"
-            and scope.source_ids == (agreement, original, award)
+            and scope.source_ids == (agreement, original, *_SA_MEDICAL_REVISIONS, award)
             and scope.employer is None
             and scope.employment_type == "casual"
             for scope in scopes
@@ -732,6 +738,9 @@ def test_sa_casual_consultant_keeps_salary_schemes_separate() -> None:
     assert_that(sources[agreement].effective_from == date(2022, 2, 2))
     assert_that(sources[agreement].nominal_expiry == date(2025, 2, 2))
     assert_that(sources[original].applicability == "unresolved")
+    for source_id, year in zip(_SA_MEDICAL_REVISIONS, range(2022, 2026), strict=True):
+        assert_that(f"1 July {year}" in sources[source_id].edition)
+        assert_that(sources[source_id].applicability == "unresolved")
     assert_that(sources[award].applicability == "unresolved")
 
 
@@ -815,7 +824,11 @@ def assert_held_historical_links(
             "sa-medical-scientists-nov-2020",
             "sa-medical-scientists-may-2021",
         ),
-        "HIST-035": ("sa-medical-officers-award-may-2022",),
+        "HIST-035": (
+            "sa-medical-officers-award-may-2022",
+            *_SA_MEDICAL_REVISIONS,
+            "sa-medical-officers-award-2026-consolidation",
+        ),
         "HIST-036": (
             "sa-salaried-interim-award-2020-archive",
             "sa-salaried-interim-award-2022-catalogue",

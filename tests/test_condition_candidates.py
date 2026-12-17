@@ -6,7 +6,7 @@ from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -189,7 +189,10 @@ def test_published_allowance_quote() -> None:
         )
 
 
-def test_allowance_first_pay_period_requires_the_reviewed_grid_and_column() -> None:
+@pytest.mark.parametrize("duty_unit", ["night", "night_or_part_day"])
+def test_allowance_first_pay_period_requires_the_reviewed_grid_and_column(
+    duty_unit: Literal["night", "night_or_part_day"],
+) -> None:
     """A reviewed start for a measured rate cannot be reused after a revision."""
     trigger = date(2022, 7, 1)
     start = date(2022, 7, 7)
@@ -200,7 +203,7 @@ def test_allowance_first_pay_period_requires_the_reviewed_grid_and_column() -> N
         label="Fictional on-call",
         citation="Clause 5",
         scope="Rostered nights",
-        unit="night",
+        unit=duty_unit,
         payment_basis="per_duty",
         amounts_aud=("12.30", "13.50"),
     )
@@ -243,7 +246,7 @@ def test_allowance_first_pay_period_requires_the_reviewed_grid_and_column() -> N
 
     actual = quote(review)
     assert_that(actual.status == "candidate" and actual.amount == Decimal("12.30"))
-    assert_that(actual.starts_on == start and actual.unit == "night")
+    assert_that(actual.starts_on == start and actual.unit == duty_unit)
     assert_that("2022-07-07" in actual.citation)
     later = (change + timedelta(days=5), known)
     current = review.model_copy(update={"trigger_on": change, "effective_on": later[0]})
@@ -721,6 +724,48 @@ def test_published_wage_candidates_enforce_exact_values_and_held_source() -> Non
     assert_that(malformed != raw)
     with pytest.raises(ValueError, match="valid string"):
         PublishedWageCandidates.model_validate_json(malformed)
+
+
+def test_casual_wage_preserves_first_and_subsequent_units() -> None:
+    """The two published columns do not establish a general hourly price."""
+    row = PublishedWageCandidate(
+        candidate_id="fictional-casual",
+        classification="Fictional grade",
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        citation="Example table",
+        trigger_on=date(2026, 1, 1),
+        date_basis="calendar",
+        amounts_aud={"first_hour": "77.11", "subsequent_half_hour": "31.22"},
+    )
+    period = (row.trigger_on, date(2026, 2, 1))
+    first = published_wage_quote(
+        row,
+        "first_hour",
+        component="casual",
+        period=period,
+        known_from=period[1],
+    )
+    later = published_wage_quote(
+        row,
+        "subsequent_half_hour",
+        component="casual",
+        period=period,
+        known_from=period[1],
+    )
+    assert_that(first.amount == Decimal("77.11") and first.unit == "first_hour")
+    assert_that(
+        later.amount == Decimal("31.22") and later.unit == "subsequent_half_hour",
+    )
+    assert_that(first.quote_id != later.quote_id)
+    with pytest.raises(ValueError, match="not published"):
+        published_wage_quote(
+            row,
+            "hour",
+            component="casual",
+            period=period,
+            known_from=period[1],
+        )
 
 
 def test_published_wage_column_is_an_unaccepted_exact_quote() -> None:

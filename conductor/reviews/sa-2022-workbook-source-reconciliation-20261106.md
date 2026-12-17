@@ -244,3 +244,30 @@ The November review ET-25-02349 changes scope and other clauses.
 Keep both editions and verify coverage at the relevant appointment
 date before selecting a price. Neither copy establishes the study
 worker's classification.
+
+## Medical officer award prices by pay period — 18 December 2026
+
+Schedule 1, Parts VI and VII on PDF page 41 list these AUD unit prices.
+Use the first pay period starting on or after the trigger. The date on
+the cover can be several months later. The casual columns are for a
+Consultant. The remote call columns apply to the separate appointments
+and duties in clauses 5.5.2.2 and 5.5.2.3.
+
+| Award copy | Trigger | First hour | Each later half hour | Night or part day | Full day |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [May 2022](https://web.archive.org/web/20221018160829id_/https://www.saet.sa.gov.au/app/uploads/2022/05/394p-Award-May-2022.pdf#page=41) | 1 July 2021 | 96.80 | 40.70 | 25.25 | 40.10 |
+| [May 2023](https://web.archive.org/web/20231020173130id_/https://www.saet.sa.gov.au/app/uploads/2023/05/394p-Award-May-2023.pdf#page=41) | 1 July 2022 | 101.80 | 42.80 | 26.55 | 42.20 |
+| [July 2023](https://web.archive.org/web/20240317222142id_/https://www.saet.sa.gov.au/app/uploads/2024/02/394p-July-2023.pdf#page=41) | 1 July 2023 | 107.70 | 45.30 | 28.10 | 44.65 |
+| [July 2024](https://web.archive.org/web/20250316013353id_/https://www.saet.sa.gov.au/app/uploads/2024/12/394p-July-2024.pdf#page=41) | 1 July 2024 | 111.70 | 47.00 | 29.15 | 46.30 |
+| [July 2025](https://web.archive.org/web/20251127043024id_/https://www.saet.sa.gov.au/app/uploads/2025/08/394p.pdf#page=41) | 1 July 2025 | 115.60 | 48.60 | 30.15 | 47.90 |
+| [October 2026](https://www.saet.sa.gov.au/app/uploads/2026/10/0394p.pdf#page=41) | 1 July 2026 | 121.10 | 50.90 | 31.60 | 50.20 |
+
+Check the appointment and any overriding agreement before selecting
+a table. The consultant agreement example above uses its own Step 2
+calculation. Combining that loading or minimum with Part VII would
+mix two pricing rules.
+
+Across the six editions, none of the 270 annual minima on PDF pages
+38–41 equals either salary in `V14` and `X14` on the two pricing sheets.
+The comparisons leave both the original calculation and the identity of
+the study copy open.

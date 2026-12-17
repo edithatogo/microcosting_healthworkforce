@@ -4299,3 +4299,25 @@ The successor export has 3,529 wages and 196 allowances. Of the 83
 costing files, 82 matched, covering 3,382 wages and 154 allowances.
 The remaining 147 wages and 42 allowances still need the original NT
 medical agreement. Matching source files leaves applicability open.
+
+### SA medical officer award editions — 18 December 2026
+
+- [x] Qualify the published units and review restrictions against six Schedule 1 editions.
+
+The installed export added 225 annual minima to the 45 already held,
+18 casual rows with two rates each, 12 remote call rates and 30 annual
+allowances for review. [Pricing units](../../../docs/condition_release_history.md#medical-officer-award-units)
+preserve the first hour, later half hours and remote call duties.
+All 30 annual allowances refused direct pricing.
+
+For each of 318 quotable amounts, the installed CLI priced two units
+at a snapshot and one unit on each of two dates. Dapane 0.1.0 agreed
+on 954 line costs, dates and units and all 12 totals. The check rejected
+636 missing or stale start reviews and six unresolved employment scopes.
+These are independent fictional quantities, without automatic eligibility,
+partial-hour rounding or agreement adjustments.
+
+Of 88 costing files, 87 matched, covering 3,625 of 3,772 wage rows
+and 196 of 238 allowance rows. The other 147 wages and 42 allowances
+still need the original NT medical agreement. Source matching does
+not establish entitlement.
