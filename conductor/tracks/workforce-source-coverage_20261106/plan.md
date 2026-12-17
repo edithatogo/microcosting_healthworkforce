@@ -3157,3 +3157,52 @@ across 11 review scopes. The three specialist prices also matched the salary
 bulletin. The combined inventory contains 425 review scopes and 273 source
 records. All 576 broad default exclusions and 25 workbook references remain
 unchanged. No PDF or workbook is distributed.
+
+### NT medical meal rate for the successor agreement — 17 December 2026
+
+The Schedule 1.2 reference `meal-allowance` resolves to the 2026 reissue's
+`overtime-meal` row for reviewed occasions from 20 October to 31 December
+2026 without an agency override. The [agreement](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=51)
+supplies the conditions on PDF pages 51 and 62 and the rate reference on
+page 139. The [reissue](../../reviews/workforce-nt-medical-determination-source-rates.json)
+supplies AUD 27 per break. The method checks both source fingerprints and
+requires separate verified coverage for the appointment. The agreement's
+four timing paths and the weekend or holiday overtime provision share
+one price and one occasion identity.
+
+Both candidate files matched the verified combined export byte hashes.
+The earlier Schedule 1.2 export predates the signed rural correction. Its
+two external references match the current file. The new method leaves the
+original references in the versioned inputs. Only the meal reference has
+a reviewed successor pricing path for this interval. The First Roster
+predecessor citation, actual appointment, overrides and future determinations
+remain separate decisions. No new payroll evidence was acquired.
+
+[Method and qualification](../workforce-conditions-costing-v2_20261106/plan.md#nt-medical-meal-occasions--17-december-2026)
+
+### Queensland Ambulance qualified ACP increments — 17 December 2026
+
+- [x] Trace all seven Level 2 Band 2 increments to the September 2026
+  source chain and check that the existing example retains its scope.
+
+The [qualified ACP inventory](../../reviews/workforce-qas-acp-qualified-fine-scope.json)
+now links Level 2 Band 2 Increments 1–7 to the [QAS agreement](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb140.pdf#page=53),
+the [September award](https://www.qirc.qld.gov.au/sites/default/files/2026-09/ambulance_service_010926.pdf#page=17)
+and the [updated salary schedule](https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0034/484918/Schedule-1-Updated-Wage-rates-2026.pdf).
+Schedule 3 distinguishes the two Band 1 internship steps from qualified
+practice at Band 2, including its senior increments. An increment number
+alone cannot determine the corresponding award point. Check recognised
+service, advancement evidence and classification against the award.
+
+All three held PDFs matched their registered fingerprints. Across both
+pages of the updated schedule, the private intake retained 50 increments
+on three dates and 300 printed amounts. Each annual reference agreed with
+the rounded conversion in the table note. The annual column stays separate
+from fortnightly pay. Review commencement, retrospective authority and later
+CPI updates for each date. Only Increment 1 retains a synthetic reference.
+Actual employment type, work pattern and end date remain open for all seven.
+
+The installed follow-up report contains 431 scopes and 660 links. The
+six new scopes link to the same Queensland public ambulance cell. Its
+default remains excluded, as do all other broad screens.
+[Cost comparisons](../workforce-conditions-costing-v2_20261106/plan.md#queensland-ambulance-base-rate-comparisons--17-december-2026)
