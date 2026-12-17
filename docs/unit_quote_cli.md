@@ -7,8 +7,8 @@ accepted `UnitQuoteRelease`, a request with an explicit mode and a new output pa
 The `started_major_portion` mode also checks a reviewed continuous group's
 major local day and delegates to the existing started-unit pricer. See the
 [grouped allowance example](started_units.md#checked-major-portion-date).
-It does not select a source, infer eligibility, convert pay units or calculate
-wages from a roster. The default workforce command and the condition-based v2
+Callers select the source and review eligibility. Only the specific modes
+below interpret hours or rates under their stated assumptions. The default workforce command and the condition-based v2
 command retain their existing behavior.
 
 ## Runnable synthetic examples
@@ -233,6 +233,64 @@ microcosting-healthworkforce-units \
   --request examples/dapane/sa-flinders-schedule5-casual-teaching-synthetic-events.json \
   --output /tmp/flinders-casual-teaching.json
 ```
+
+### Queensland Ambulance ordinary fortnights
+
+Use `qas_ordinary` for one fictional qualified Advanced Care Paramedic (ACP)
+appointment. The packaged example prices one hour on Friday, three on Saturday
+and two on Sunday. Run it from the extracted source distribution or checkout
+with the installed CLI and an unused output path.
+
+```sh
+microcosting-healthworkforce-units \
+  --release examples/dapane/qas-acp-qualified-release.json \
+  --request examples/dapane/qas-acp-ordinary-request.json \
+  --output qas-result.json
+```
+
+The Friday minimum gives two payable hours. The three engagements cost
+`(2 × 5/4 + 3 × 15/8 + 2 × 2) × 3582/76 = 173727/304` AUD. The result
+keeps the exact fraction in `result.ledger.total`. Each `result.periods`
+entry separates attendance, additional ordinary hours already included in
+attendance, paid base hours, noncash time credits and the ordinary-rate
+equivalent of loading and penalties. Only the last two components and paid
+base hours enter the ledger. One period is a snapshot. Supply ordered,
+non-overlapping periods for a dated series on the same rate. The API is
+`microcosting_healthworkforce.qas_ordinary.price_qas_ordinary(release, request)`.
+
+Use the [updated Schedule 1](https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0034/484918/Schedule-1-Updated-Wage-rates-2026.pdf#page=1)
+fortnight column for Level 2 Band 2 Increments 1–7. The example release
+covers Increment 1 only. Each other increment requires a separately scoped
+reference with its own ID, exact classification, source and accepted price.
+The whole fortnight must fit its quote and the review window from 1 September
+through 1 December 2026 inclusive. The annual column cannot fund a roster.
+
+The caller confirms complete ordinary daytime work with no aggregated
+allowance via `review` and documents the assumptions in `basis`. Enter separate
+continuous engagements in chronological order with aware timestamps and a
+reviewed `public_holiday` flag. The supported window is 08:00–18:00 Brisbane
+time. It is a costing limit. Determine holiday status, eligibility, breaks,
+roster approval and any overtime before pricing.
+
+| Pattern | Supported case |
+| --- | --- |
+| `full_time_40` | 80 hours over the fortnight, 76 paid and four credited |
+| `requested_38` | Approved 76-hour fortnight, 76 paid and none credited |
+| `part_time` | Positive regular hours below 76. Use `written_additional: true` only for separately agreed ordinary engagements bringing the total to at most 76 |
+| `casual` | Minimum two hours per engagement, weekday ×5/4, Saturday ×15/8, Sunday ×2 without further loading |
+
+For non-casual cases use weekdays and engagements of at least two hours.
+The [agreement](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb140.pdf#page=23)
+sets the roster and accrual rules in clauses 27–28 (PDF pp. 23–24) and
+employment rules in clauses 40–42 (pp. 30–32). See also clauses 26.1,
+26.10–11 (pp. 15, 17–18) and [award clauses 8.2–8.3](https://www.qirc.qld.gov.au/sites/default/files/2026-09/ambulance_service_010926.pdf#page=9)
+(pp. 9–10). For casual Saturdays, agreement clauses 4.2 and 42.3(a) apply
+the multiplier to the loaded rate despite the award's different treatment.
+The calculator rejects public holidays pending reconciliation of clauses
+42.2(c), 42.3(i) and [51](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb140.pdf#page=37).
+Leave, accrued-time drawdown, allowances, other appointments, on-costs,
+overtime, longer averaging cycles and pay progression remain outside this
+calculation. Never add its base pay a second time to another ledger.
 
 ### Queensland EB12 experience increment
 
