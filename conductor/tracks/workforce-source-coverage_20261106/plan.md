@@ -953,7 +953,7 @@ records the candidate extraction and its limits.
     [Queensland replay](../../reviews/qld-eb11-workbook-reconciliation-20261106.md#installed-2022-column-replay)
   - [~] Resolve WA salaried-officer editions/grades, PACTS/HSU and medical
     agreements, arrangements and supplementary rules.
-- [ ] Task: Qualify each source chain and exact applicable scope.
+- [~] Task: Qualify each source chain and exact applicable scope.
   - [ ] Retrieve primary instruments, approval/commencement evidence, variations
     and wage schedules through supported official routes; retain byte hashes,
     retrieval/access history, terms and source lineage privately.
@@ -965,8 +965,16 @@ records the candidate extraction and its limits.
     [HPSS MA000027](https://awards.fairwork.gov.au/MA000027.html)
     · [Medical Practitioners MA000031](https://awards.fairwork.gov.au/MA000031.html)
     · [Nurses MA000034](https://awards.fairwork.gov.au/MA000034.html)
-  - [ ] Record instrument-specific eligibility. Inherited GHA QLD allowance and
+  - [~] Record instrument-specific eligibility. Inherited GHA QLD allowance and
     WA Arrangement A evidence cannot be treated as universal role entitlements.
+    - [x] Check the QLD R22–R25 and WA R32 eligibility questions against
+      the retained HPDO3 and [registered WA text](../../../docs/condition_release_history.md#registered-wa-agreement-and-queensland-role-checks).
+      The November GHA public evidence and role review retained identical
+      PDF bytes for both instruments. The workbook hashes differed. Only
+      the five role and jurisdiction labels, allowance inputs and paired
+      salary endpoints were reconciled against the role review. The WA
+      comparison also checked K32 against both editions. The study copy,
+      appointments, categories, elections and pay dates remain unverified.
   - [x] Hand the first frozen verified batch to the extraction track; retain
     unresolved items as explicit gaps and do not wait for nationwide completion
     before delivering a genuinely qualified subset.
@@ -1019,11 +1027,12 @@ unresolved. [Commission register](https://www.wairc.wa.gov.au/resources/agreemen
 
 The [WA pathologist comparison](../../reviews/workforce-package-qualification-20261202.md#wa-pathologist-arrangement-a-salary-and-development-allowance)
 links the 2016, 2022 and 2024 medical practitioner agreements. The 2022
-registration order and March 2024 varied edition are held separately. A
-new fine scope reproduces the two historical salary endpoints, the
-development allowance and the ordinary full-time hours in row 32. The
-original study appointment, pay point and Arrangement A election
-remain open.
+order, registered text and March 2024 variation have separate fingerprints.
+The installed source archive links all three to HIST-063, preserving the
+unknown historical file identity. The handoff verified 47 metadata hashes,
+278 source records, 273 held fingerprints, 431 narrower scopes and 660
+links. The study appointment, pay point and private practice basis remain
+open.
 
 The [five-state historical wage batch](../../reviews/workforce-package-qualification-20261202.md#five-state-historical-salary-references)
 freezes 67 published salary references in one candidate. The November 2022 NSW

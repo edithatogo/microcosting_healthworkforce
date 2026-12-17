@@ -125,9 +125,16 @@ _PATHOLOGISTS = (
         "WA",
         "paid_allowance",
         Fraction(28909),
-        "Confirm original edition, practitioner appointment, Arrangement A election, "
-        "fraction and actual pay period.",
+        "Confirm employer, appointment, fraction and pay period. Check any alternative "
+        "arrangement and establish Arrangement A by election or verified no election "
+        "under clause 27(13). Missing records cannot establish either basis.",
         (
+            _Edition(
+                "wa-health-ama-medical-practitioners-agreement-2022-registered",
+                "b5875a85dce3b21fde75f23950fd122356ec1a67bcbc5fdeeb9fcd0957d0de16",
+                "Registered text, clauses 27(10)-(14) and 30(6)(a), PDF pp. 30-31 "
+                "and 36. Arrangement A, first pay period on or after 1 July 2022.",
+            ),
             _Edition(
                 "wa-health-ama-medical-practitioners-agreement-2022-varied-2024",
                 "9f8075a5df9ae1a67fa2cbf1a6ada1aa21860148b651a4a1bbb060d65f5e27d0",
@@ -140,11 +147,29 @@ _PATHOLOGISTS = (
 
 
 _OTHER_ROLES = PRICE_ROLES[:-1]
+_QLD_SCOPE = {
+    "Lab technician": (
+        "Distinguish a medical laboratory technician from a clinical assistant "
+        "using duties, qualifications and the employment stream."
+    ),
+    "Medical scientist": (
+        "Check the HP2 to HP3 classification against the employer and actual duties."
+    ),
+    "Admin staff": (
+        "Establish the stream and duties. An administration title alone does "
+        "not establish practitioner coverage."
+    ),
+    "Bioinformatics staff": (
+        "Identify the bioinformatics appointment and distinguish practitioner, "
+        "professional and technical streams."
+    ),
+}
 _HPDO3 = _Edition(
     "qld-health-hpdo-agreement-3-2019",
     "4c75a431aa7b47f9f15ff99a8cecaae11824c7a03c6b63d1de4c4925266c62f0",
     "Clause 64, PDF pp. 25 and 26. Other eligible practitioners and dental "
-    "officers from 17 April 2022. Clause 69 covers a separate incentive.",
+    "officers from 17 April 2022. Clause 69 on PDF pp. 27 and 28 covers a separate "
+    "clinical assistant incentive.",
 )
 
 
@@ -159,9 +184,9 @@ def _references() -> tuple[_Reference, ...]:
                     last.jurisdiction,
                     "allowance_table",
                     Fraction(1826),
-                    "Verify practitioner or dental officer appointment, discipline, "
-                    "dated C42 category, unit, hours, service and protected amount. "
-                    "The General Employees award citation alone cannot do this.",
+                    f"{_QLD_SCOPE[role]} Verify practitioner or dental officer "
+                    "coverage, the dated C42 category, unit, hours, service and "
+                    "protected amount. A matching figure alone cannot establish these.",
                     (_HPDO3,),
                     role,
                 )

@@ -648,7 +648,27 @@
       "retrieved_at": "2026-12-02T19:11:09Z",
       "approved_on": "2022-09-02",
       "effective_from": "2022-09-02",
-      "reason": "The order registers and names the 2022 agreement as the replacement of the 2016 agreement. Obtain the original attachment for original-edition byte comparison."
+      "reason": "The order registers and names the 2022 agreement as the replacement of the 2016 agreement. The separate WA Health PDF contains the registration order and agreement. The historical study file remains unidentified."
+    },
+    {
+      "source_id": "wa-health-ama-medical-practitioners-agreement-2022-registered",
+      "title": "WA Health System - Medical Practitioners - AMA Industrial Agreement 2022 (as registered)",
+      "uri": "https://healthywa.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2022-PSAAG-052022.pdf",
+      "edition": "2022 WAIRC 00646, PSAAG 5/2022. WA Health copy with registration order, PDF pp. 1-2. Clauses 3, 6, 22(2)(a), 27(10)-(14), 30(6)-(8) and Schedule 1 Table 2 on PDF pp. 6, 7, 23, 30-31, 36 and 77.",
+      "jurisdiction": "WA",
+      "kind": "registered agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "b5875a85dce3b21fde75f23950fd122356ec1a67bcbc5fdeeb9fcd0957d0de16",
+      "retrieved_at": "2026-11-05T21:51:44.363123Z",
+      "approved_on": "2022-09-02",
+      "effective_from": "2022-09-02",
+      "nominal_expiry": "2024-09-02",
+      "supersedes": [
+        "wa-health-ama-medical-practitioners-agreement-2016"
+      ],
+      "reason": "WA Health counterpart of HIST-063. The July 2022 columns predate registration. Check the covered employer, appointment, pay point, period and any other arrangement. Under clause 27(13) verified absence of an A or B election differs from a missing record. Check the March 2024 variation for later use. The study copy is unidentified."
     },
     {
       "source_id": "wa-health-ama-medical-practitioners-agreement-2022-varied-2024",
@@ -667,7 +687,7 @@
       "effective_to": "2024-11-28",
       "nominal_expiry": "2024-09-02",
       "supersedes": [
-        "wa-health-ama-medical-practitioners-agreement-2016"
+        "wa-health-ama-medical-practitioners-agreement-2022-registered"
       ],
       "reason": "The varied agreement retains the July 2022 consultant salary and development allowance amounts. Appointment, senior practitioner pay point, Arrangement A and pay period require individual evidence."
     },

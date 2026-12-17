@@ -468,7 +468,7 @@ in AUD per year.
 | R14 SA | 26,000 | 22,000 | [Annual expense cap](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=29) for a non-casual consultant with at least five nominal half days per week, including any applicable FBT |
 | R20 NSW | 38,000 | 38,000 | [Full-time Level 1 study funding for 2022/23](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/IB2022_037.pdf#page=2) requires the [private-practice arrangement](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2019_043.pdf#page=15) to be established separately from salary grade |
 | R26 QLD | 21,500 | 21,500 | Fortnightly allowance for eligible officers under [MOCA5](https://www.qirc.qld.gov.au/sites/default/files/2020_cb43.pdf#page=22) and [MOCA6](https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb53.pdf#page=33), counted once |
-| R32 WA | 28,909 | 28,909 | [Arrangement A allowance](https://downloads.wairc.wa.gov.au/agreements/wah033.pdf#page=38) paid pro rata fortnightly under the July 2022 column of the agreement as varied in 2024 |
+| R32 WA | 28,909 | 28,909 | [Arrangement A allowance](#registered-wa-agreement-and-queensland-role-checks) in both the registered and varied texts, counted once |
 
 The SA workbook exceeds this annual cap by AUD 4,000. A smaller appointment
 has a lower cap. A two-year balance requires its own evidence. The basis
@@ -495,6 +495,41 @@ The other 20 rows have no comparable annual reference. Their
 - The 16 other cells record zero. Their `unassessed` result retains that
   input with a null reference. The workbook alone cannot tell us whether
   the worker was ineligible, received nothing or lacked a recorded amount.
+
+### Registered WA agreement and Queensland role checks
+
+For WA row 32 the [registered agreement](https://healthywa.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2022-PSAAG-052022.pdf#page=1)
+includes the registration order dated 2 September 2022. The July 2022 column
+is a table label. Establish the applicable appointment and pay period before
+using it. The [March 2024 variation](https://downloads.wairc.wa.gov.au/agreements/wah033.pdf#page=1)
+has a separate fingerprint. Both copies support these comparisons.
+
+| Workbook cell | Value | Registered PDF page | Varied PDF page |
+| --- | ---: | ---: | ---: |
+| K32, average ordinary hours per week | 40 | 23 | 25 |
+| V32, consultant year 1, AUD/year | 297,757 | 77 | 79 |
+| X32, consultant year 9, AUD/year | 386,515 | 77 | 79 |
+| R32, professional development, AUD/year | 28,909 | 36 | 38 |
+
+Check the employer, consultant grade, fraction and any alternative terms.
+[Clause 27(13)](https://healthywa.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Doctors/Medical-practitioners-AMA-industrial-agreement-2022-PSAAG-052022.pdf#page=31)
+addresses a verified absence of either election. An incomplete study file
+leaves that fact unknown. For an eligible Arrangement A case, clause 30(6)
+sets pro rata fortnightly payments from the first pay period on or after
+the stated date. Count the allowance once across both editions. Review
+overlapping funding and the separate Arrangement B provisions before
+assigning a cost. The historical filename alone cannot identify the file
+used in the study.
+
+For R22–R25, the [HPDO3 table and conditions](https://www.qirc.qld.gov.au/sites/default/files/2020_cb55.pdf#page=25)
+require separate evidence of stream, appointment, C42 category, hours,
+service and any protected amount. Check the technician's duties against the
+laboratory and assistant streams. Check the scientist's HP2–3 entry against
+the appointment. Administration and bioinformatics have no grade in these
+rows. Each needs its own classification evidence. The four equal inputs
+remain numeric comparisons only.
+
+### Historical wage candidates
 
 Add `--wage-candidates conductor/reviews/workforce-historical-wage-source-rates.json`
 to select the historical reference set for NSW, Queensland, South Australia,
