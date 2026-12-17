@@ -424,6 +424,23 @@ a snapshot or activity. The helper checks competing rows within the
 supplied batch. Confirm external variations, coverage and the employer's
 actual pay calendar separately. It does not award overtime or back pay.
 
+### Use a financial-year weekday count
+
+For a [Tasmanian ambulance salary](../conductor/tracks/workforce-source-coverage_20261106/plan.md#tasmanian-ambulance-salary-divisor--18-december-2026),
+use the [fortnightly salary steps](#review-a-fortnightly-salary) with
+`annual_share="ten_weekdays"` and `sources=(award,)` on
+`FortnightlySalaryBasis`. Build `award` as a `PayrollDivisorEvidence`
+from `microcosting_healthworkforce.conditions` with the held award's
+`source_id`, `source_sha256` and clause citation. The agreement still
+supplies the annual salary. Include both records in the registry.
+
+Count every Monday through Friday from 1 July to 30 June. Each complete
+fortnight receives ten days' share of the annual salary. When 1 July
+is a payroll boundary, review each returned salary condition separately
+and keep the original weekday counts in the citations. If a fortnight
+straddles 1 July, the helper stops for a separate review of that period.
+Check the paid hours and employment basis independently.
+
 ### Review a calendar allowance for a snapshot or dated events
 
 Use `published_allowance_quote` for a duty or measured unit with a printed
