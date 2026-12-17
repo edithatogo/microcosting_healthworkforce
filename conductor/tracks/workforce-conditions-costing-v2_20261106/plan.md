@@ -862,6 +862,18 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] Cover declarative rule interactions, caps, exclusions and unsupported rules;
     no arbitrary code/eval from documents or uploaded configuration.
 - [~] Task: Re-extract relevant verified source batches from the acquisition track.
+  - [x] Compare the [five historical pathologist development cells](../../../docs/condition_release_history.md#freeze-the-successor-candidate)
+    with dated sources. On 17 December 2026 the source review checked the
+    extracted tables and the scanned SA clauses against PDF page 29. Four
+    amounts match. SA exceeds the annual cap by AUD 4,000. The original SA
+    calculation and individual eligibility remain open.
+    The three affected test files passed 38 tests. After CLI cleanup and
+    adding fractional-cent rejection, both affected bundle files passed 15
+    tests. An isolated Python 3.15.2 installation used the extracted source
+    distribution and retained workbook. The comparison bound seven primary
+    editions and preserved the previous 25 wage, four allowance and one
+    funding batches, 576 screening decisions, 431 scopes, 660 links and
+    workbook lineage. No comparison authorises a payment or PSA prior.
   - [ ] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.

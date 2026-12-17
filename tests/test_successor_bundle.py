@@ -77,6 +77,7 @@ def test_successor_bundle_binds_reviewed_data_and_preserves_existing_file(
     original = output.read_bytes()
     bundle = _OBJECT.validate_json(original)
     data = _OBJECT.validate_python(bundle["data"])
+    assert_that("development_crosswalk" not in data)
     assert_that("published_funding_candidates" not in data)
     lineage = TypeAdapter(WorkbookInputLineage).validate_python(data["v1_to_v2"])
     coverage = _OBJECT.validate_python(data["source_coverage"])

@@ -417,6 +417,43 @@
       ]
     },
     {
+      "source_id": "qld-medical-officers-agreement-5-reprint-2020",
+      "title": "Medical Officers' (Queensland Health) Certified Agreement (No. 5) 2018",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2020_cb43.pdf",
+      "edition": "CB/2020/43, reprint as varied. Clause 7.5.2 and annual table on PDF pages 22 and 42.",
+      "jurisdiction": "QLD",
+      "kind": "certified agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "d7eb84f4170e2654a8bef74c23f8704a2557b0608d6cb1350b99c1967c43e4c6",
+      "retrieved_at": "2026-12-17T02:31:32Z",
+      "reason": "Check employer, SMO, MSPP or MOPP appointment and pay period. The 1 July 2020 allowance column precedes nominal expiry. The MOCA6 certificate on PDF page 1 records termination on 2 June 2023.",
+      "effective_from": "2020-06-22",
+      "effective_to": "2023-06-02",
+      "nominal_expiry": "2022-06-30"
+    },
+    {
+      "source_id": "qld-medical-officers-agreement-6-2022",
+      "title": "Medical Officers' (Queensland Health) Certified Agreement (No. 6) 2022",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb53.pdf",
+      "edition": "CB/2023/53, certificate on PDF page 1. Clause 7.6.2 and table 1.5 on PDF pages 33 and 59.",
+      "jurisdiction": "QLD",
+      "kind": "certified agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "2d4aaf2e5c9f4c0693df5e2dfedb11310cb13c410c3a2d6a0bf800659eb6c86b",
+      "retrieved_at": "2026-12-17T02:31:32Z",
+      "reason": "The 1 July 2022 allowance column precedes certification. Resolve employer, appointment category, coverage, award interaction and any retrospective adjustment before using a pay period.",
+      "approved_on": "2023-06-02",
+      "effective_from": "2023-06-02",
+      "nominal_expiry": "2025-06-30",
+      "supersedes": [
+        "qld-medical-officers-agreement-5-reprint-2020"
+      ]
+    },
+    {
       "source_id": "qld-medical-officers-award-20230301",
       "title": "Medical Officers (Queensland Health) Award – State 2015",
       "uri": "https://www.qirc.qld.gov.au/sites/default/files/2023-03/medical_officers_010323.pdf",

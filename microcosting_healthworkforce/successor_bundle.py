@@ -15,6 +15,7 @@ from microcosting_healthworkforce.condition_candidates import (
 )
 from microcosting_healthworkforce.source_coverage_handoff import load_coverage_handoff
 from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
+from microcosting_healthworkforce.workbook_development import review_development
 from microcosting_healthworkforce.workbook_input_lineage import trace_workbook_inputs
 lazy from microcosting_healthworkforce.source_registry import SourceRegistry
 
@@ -139,34 +140,30 @@ def _funding_batches(
     return batches
 
 
-def main(argv: list[str] | None = None) -> None:
-    """Write one complete candidate without replacing an existing file."""
+def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--workbook", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    for kind in ("wage", "allowance", "funding"):
+        parser.add_argument(
+            f"--{kind}-candidates",
+            type=Path,
+            action="append",
+            default=[],
+            help=f"reviewed {kind} candidate JSON within the source root (repeatable)",
+        )
     parser.add_argument(
-        "--wage-candidates",
-        type=Path,
-        action="append",
-        default=[],
-        help="reviewed wage candidate JSON within the source root; repeat",
+        "--development-crosswalk",
+        action="store_true",
+        help="compare historical pathologist development amounts without pricing",
     )
-    parser.add_argument(
-        "--allowance-candidates",
-        type=Path,
-        action="append",
-        default=[],
-        help="reviewed allowance schedule JSON within the source root; repeat",
-    )
-    parser.add_argument(
-        "--funding-candidates",
-        type=Path,
-        action="append",
-        default=[],
-        help="reviewed funding candidate JSON within the source root; repeat",
-    )
-    args = parser.parse_args(argv)
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Write one complete candidate without replacing an existing file."""
+    args = _parse_args(argv)
     raw_wages = _read_candidates(
         args.root,
         args.wage_candidates,
@@ -174,10 +171,8 @@ def main(argv: list[str] | None = None) -> None:
     )
     raw_allowances = _read_candidates(args.root, args.allowance_candidates)
     raw_funding = _read_candidates(args.root, args.funding_candidates)
-    lineage = trace_workbook_inputs(
-        read_workbook_catalog(args.workbook),
-        args.root / "data",
-    )
+    catalog = read_workbook_catalog(args.workbook)
+    lineage = trace_workbook_inputs(catalog, args.root / "data")
     # Reject ambiguous cell addresses before freezing the crosswalk.
     lineage.cells_by_address()
     coverage = load_coverage_handoff(args.root)
@@ -186,6 +181,12 @@ def main(argv: list[str] | None = None) -> None:
         "source_coverage": coverage.payload(),
     }
     changes = ["Bind the historical field dispositions and reviewed source handoff."]
+    if args.development_crosswalk:
+        data["development_crosswalk"] = review_development(
+            catalog,
+            coverage.portfolio.sources,
+        )
+        changes.append("Compare pathologist development inputs with dated references.")
     wage_batches, wage_changes = _wage_batches(
         raw_wages,
         coverage.portfolio.sources,
