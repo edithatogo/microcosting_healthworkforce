@@ -1533,15 +1533,25 @@ still need the specific appointment, classification and dated instruments.
     covering 233 of 278 source IDs. The 42 files absent from this inventory
     affected 44 fine scopes. No original file was replaced. Both existing
     reports matched the prior wheel byte for byte.
+  - [x] Recover nine distinct registered files from public archive
+    captures on 17 December 2026. The Tasmanian medical, rural medical,
+    ambulance and nursing agreements and the NT nursing agreement account
+    for 433 wage rows. Four Tasmanian filing documents also matched.
+    Compare each capture with the archive catalogue, decompress if
+    needed, then check the original PDF against its registered SHA-256.
+    Two captures of one medical agreement count once. The installed
+    file check now matches 240 of 273 files and 242 of 278 source IDs.
+    It exits 1 because 33 files are still absent, affecting 40 fine
+    scopes. The private inventory retains the individual retrievals.
   - [~] Recover the remaining editions and qualify applicability. Across
-    17 rate files, the missing originals affect 580 of 1,963 wage rows
-    and 44 of 47 allowance rows. Prioritise the NT medical agreement
-    (147 wage and 42 allowance rows), the Tasmanian ambulance agreement
-    (185 wage rows) and NT nursing agreement (168 wage rows). The other
-    four files are the Tasmanian nursing, medical and rural medical
-    agreements and the NT allowance determination. All 67 historical
-    wage rows had matching registered source files. The two Victorian
-    study appointments and all 576 default exclusions remain unchanged.
+    17 published rate files the verified originals cover 1,816 of 1,963
+    wage rows, including all 67 historical rows, and 3 of 47 allowance
+    rows. Two NT files account for the remaining rate rows. AE534347
+    covers 147 wage and 42 allowance rows. Re-issued Determination 1
+    covers two allowances. The archived determination returned a missing
+    capture page. Retain the extracts separately and check the registered
+    originals before claiming file coverage. The two Victorian study
+    appointments remain unresolved. All 576 default exclusions stand.
   - [x] Validate register/link/hash consistency and focused/full code gates, inspect
     package contents where changed, and reuse unchanged workbook/native receipts.
   - [x] Use integration preflight, whole outgoing-range privacy scans and exact-head
@@ -2649,6 +2659,15 @@ employees covered at registration. Verify the appointment, registration,
 actual pay period and any later instrument before costing.
 [General agreement, Schedule 1](https://www.tic.tas.gov.au/__data/assets/pdf_file/0008/855341/Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=17)
 · [General agreement decision, paragraphs 9–11](https://www.tic.tas.gov.au/__data/assets/pdf_file/0008/855080/2026-TASIC-23-T15338-of-2026-Filing-of-Medical-Practitioners-Tasmanian-State-Service-Agreement-2025.pdf#page=4)
+
+On 17 December 2026 a page-by-page check of the recovered originals
+matched all 36 annual amounts on pages 17–18 and both rural hourly
+amounts on page 5. Senior Career Medical Officer Level 1 and Specialist
+Level 8 each print one dollar below a whole-dollar projection of the
+previous figure at 3 percent. Keep the printed values. Level 4A has a
+blank predecessor cell. Clause 9.12 limits that classification to new
+appointments after registration. Its development allowance remains open.
+[Allowance review](../workforce-conditions-costing-v2_20261106/plan.md#tasmanian-medical-allowance-review--17-december-2026)
 
 Schedule 1 also reprints 35 January 2025 amounts from before the agreement's
 operative date. A held Internet Archive capture of the 2022 predecessor's

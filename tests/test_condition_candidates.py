@@ -16,10 +16,15 @@ from microcosting_healthworkforce.condition_candidates import (
     CandidateGap,
     CandidateReview,
     ConditionCandidateSet,
+    PublishedAllowanceCandidates,
+    PublishedAllowanceDate,
+    PublishedAllowanceRate,
+    PublishedAllowanceSchedule,
     PublishedWageCandidate,
     PublishedWageCandidates,
     ReviewedWageStart,
     build_condition_subset,
+    first_full_allowance_candidate,
     published_wage_quote,
     review_first_full_wage_start,
 )
@@ -35,6 +40,7 @@ from microcosting_healthworkforce.pay_period_effective import (
     first_full_period,
 )
 from microcosting_healthworkforce.period_contributions import ContributionPeriod
+from microcosting_healthworkforce.periodic_allowance import cost_periodic_allowance
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.unit_quotes import (
     QuoteQuantity,
@@ -44,10 +50,190 @@ from microcosting_healthworkforce.unit_quotes import (
 )
 from tests.checks import assert_that
 from tests.test_conditions import condition
+from tests.test_periodic_allowance import period as allowance_period
+from tests.test_periodic_allowance import portion
 from tests.test_source_registry import source
 
 if TYPE_CHECKING:
     from microcosting_healthworkforce.conditions import Condition
+
+
+def test_first_full_allowance_candidate() -> None:
+    """Select one printed rate without granting a payment or losing its gaps."""
+    zone = ZoneInfo("Australia/Brisbane")
+    rule = FirstFullPeriodRule(
+        rule_id="training-a",
+        jurisdiction="QLD",
+        employer="Synthetic employer",
+        classification="Synthetic grade",
+        timezone=zone.key,
+        trigger_at=datetime(2026, 5, 28, tzinfo=zone),
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        citation="Synthetic reviewed grade and date",
+        reviewed=True,
+    )
+    calendar = PeriodCalendar(
+        calendar_id="payroll",
+        boundaries=tuple(
+            datetime(2026, m, d, tzinfo=zone) for m, d in ((5, 18), (6, 1), (6, 15))
+        ),
+        complete=True,
+    )
+    rate = PublishedAllowanceRate(
+        allowance_id="training-a",
+        label="Training",
+        scope="Eligible grade A",
+        citation="Table 4",
+        unit="year",
+        payment_basis="fortnightly",
+        amounts_aud=("1820", "1975.25"),
+    )
+    first = PublishedAllowanceDate(
+        trigger_on=date(2026, 1, 1),
+        date_basis="first_full_pay_period",
+        comparison_only=True,
+    )
+    current = PublishedAllowanceDate(
+        trigger_on=rule.trigger_at.date(),
+        date_basis="first_full_pay_period",
+    )
+    schedule = PublishedAllowanceSchedule(
+        schedule_id="training",
+        columns=(first, current),
+        rates=(
+            rate.model_copy(
+                update={"allowance_id": "training-b", "amounts_aud": ("10", "20")},
+            ),
+            rate,
+        ),
+    )
+    grid = PublishedAllowanceCandidates(
+        source_id=rule.source_id,
+        source_sha256=rule.source_sha256,
+        schedules=(schedule,),
+        gaps=(
+            CandidateGap(
+                condition_id="other",
+                component="Other grade",
+                evidence="Table 4",
+                reason="Grade unspecified",
+            ),
+        ),
+    )
+    registry = SourceRegistry(records=(source(),))
+
+    def select(
+        batch: PublishedAllowanceCandidates = grid,
+        trigger: FirstFullPeriodRule = rule,
+        dates: PeriodCalendar = calendar,
+        sources: SourceRegistry = registry,
+    ) -> ConditionCandidateSet:
+        return first_full_allowance_candidate(
+            batch,
+            component="training",
+            rule=trigger,
+            calendar=dates,
+            sources=sources,
+        )
+
+    candidate = select()
+    (item,) = candidate.conditions
+    assert_that(candidate.gaps == grid.gaps and item.status == "candidate")
+    assert_that(
+        item.condition_id == rate.allowance_id and item.value == Decimal("1975.25"),
+    )
+    assert_that(item.unit == "AUD/year" and item.kind == "fixed_annual")
+    assert_that(
+        item.effective_from == date(2026, 6, 1)
+        and item.effective_to == date(2026, 6, 15),
+    )
+    assert_that(rate.scope in item.citation and rule.citation in item.citation)
+    decisions = CandidateReview(
+        candidate_sha256=candidate.sha256(),
+        release_id="reviewed",
+        knowledge_date=date(2026, 7, 1),
+        decisions=(
+            CandidateDecision(
+                condition_id="training-a",
+                accepted=True,
+                evidence="Synthetic eligibility",
+            ),
+            CandidateDecision(
+                condition_id="other",
+                accepted=False,
+                evidence="Unresolved",
+            ),
+        ),
+    )
+    release, _ = build_condition_subset(candidate, decisions)
+    result = cost_periodic_allowance(
+        release,
+        "training",
+        allowance_period(portion("ordinary", "38", "1", "1")),
+    )
+    assert_that(result.payable == Fraction("1975.25") / 52)
+    changed = select(dates=calendar.model_copy(update={"calendar_id": "other"}))
+    with pytest.raises(ValueError, match="candidate hash"):
+        build_condition_subset(changed, decisions)
+
+    for invalid in (
+        {"rule_id": "missing"},
+        {"source_id": "other"},
+        {"source_sha256": "b" * 64},
+        {"trigger_at": rule.trigger_at.replace(hour=1)},
+        {"trigger_at": rule.trigger_at.replace(day=27)},
+        {"trigger_at": datetime(2026, 1, 1, tzinfo=zone)},
+    ):
+        with pytest.raises(ValueError, match="allowance"):
+            select(trigger=rule.model_copy(update=invalid))
+    for rejected in (
+        schedule.model_copy(
+            update={
+                "columns": (
+                    first,
+                    current.model_copy(update={"date_basis": "calendar"}),
+                ),
+            },
+        ),
+        schedule.model_copy(
+            update={"rates": (rate.model_copy(update={"payment_basis": "lump_sum"}),)},
+        ),
+    ):
+        with pytest.raises(ValueError, match="allowance"):
+            select(batch=grid.model_copy(update={"schedules": (rejected,)}))
+    with pytest.raises(ValueError, match="verified source"):
+        select(trigger=rule.model_copy(update={"classification": "other"}))
+    with pytest.raises(ValueError, match="held primary"):
+        select(batch=grid.model_copy(update={"source_sha256": "b" * 64}))
+    for end in (
+        datetime(2026, 6, 8, tzinfo=zone),
+        datetime(2026, 6, 15, 1, tzinfo=zone),
+    ):
+        with pytest.raises(ValueError, match="fortnight"):
+            select(
+                dates=calendar.model_copy(
+                    update={"boundaries": (*calendar.boundaries[:-1], end)},
+                ),
+            )
+    # A newer trigger can land on the same boundary or split a fortnight.
+    for later in (
+        PublishedAllowanceDate(
+            trigger_on=date(2026, 6, 1),
+            date_basis="first_full_pay_period",
+        ),
+        PublishedAllowanceDate(trigger_on=date(2026, 6, 14), date_basis="calendar"),
+    ):
+        overlap = schedule.model_copy(update={"columns": (current, later)})
+        with pytest.raises(ValueError, match="later column"):
+            select(batch=grid.model_copy(update={"schedules": (overlap,)}))
+    cut = SourceRegistry(records=(source(verified_through=date(2026, 6, 8)),))
+    truncated = select(sources=cut)
+    with pytest.raises(ValueError, match="verified source"):
+        build_condition_subset(
+            truncated,
+            decisions.model_copy(update={"candidate_sha256": truncated.sha256()}),
+        )
 
 
 def test_review_first_full_wage_start() -> None:

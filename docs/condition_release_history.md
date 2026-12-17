@@ -373,6 +373,41 @@ The [NT nursing comparison](../conductor/tracks/workforce-source-coverage_202611
 shows why the actual payroll calendar matters. Do not apply this helper to
 a fixed calendar date or to ambiguous first-pay-period wording.
 
+### Review the first fortnight of an annual allowance
+
+Use this helper when a published annual amount is paid fortnightly and
+starts in the first full pay period on or after a stated date. Check the
+appointment against the row's scope. Set the reviewed rule's `rule_id` to
+the exact `allowance_id`, cite that review and use the printed trigger at
+payroll-local midnight. Supply the same source ID and SHA-256 as the grid.
+
+```python
+from microcosting_healthworkforce.condition_candidates import (
+    first_full_allowance_candidate,
+)
+
+intake = first_full_allowance_candidate(
+    grid,
+    component="professional_development",
+    rule=reviewed_rule,
+    calendar=payroll_calendar,
+    sources=applicable_sources,
+)
+```
+
+The result contains one candidate for the first complete local fortnight
+and keeps all the grid's unresolved questions. It rejects comparison
+columns, lump sums, unsupported dates and a rate superseded during that
+fortnight. Retain the grid, rule and calendar with the intake. The grid
+and resolved period fingerprints bind the review to these inputs.
+
+Follow the [candidate review](#review-candidate-conditions) for this intake.
+Release validation checks source coverage through the last included day.
+Only after acceptance can `cost_periodic_allowance` allocate the annual
+amount using the supplied hours, accrual, payment factors and divisor.
+Never count the same allowance in both an hourly price and a separate
+payment. Later periods require their own effective-date evidence.
+
 ### Other published conditions
 
 The optional `ordinary_hours` section records exact minutes per week and
@@ -573,8 +608,9 @@ The file includes four dated rural hourly amounts and 36 annual entries from
 the general medical agreement. The rural rates include the specified leave
 allowance. For the general agreement, check the covered appointment and clause
 7.2 at registration. Level 4A applies to new appointments after registration.
-The January 2025 comparison column stays with the source evidence until the
-predecessor's original salary schedule is verified.
+All 35 January 2025 comparison amounts match the predecessor schedule.
+The published wage file keeps the 2026 column. The professional development
+schedule does not identify a Level 4A rate.
 [Tasmanian qualification](../conductor/tracks/workforce-source-coverage_20261106/plan.md#tasmanian-medical-wage-schedules--3-december-2026)
 
 Select the reviewed Tasmanian nursing and allied-health schedules with

@@ -2,7 +2,7 @@
 """Bind reviewed candidate conditions to an accepted costing release."""
 
 import json
-from datetime import time
+from datetime import time, timedelta
 from hashlib import sha256
 from typing import Annotated, Literal, Self
 from urllib.parse import quote as escape_identifier
@@ -631,6 +631,94 @@ class ConditionCandidateSet(BaseModel):
             separators=(",", ":"),
         )
         return sha256(content.encode("utf-8")).hexdigest()
+
+
+def first_full_allowance_candidate(
+    grid: PublishedAllowanceCandidates,
+    *,
+    component: str,
+    rule: FirstFullPeriodRule,
+    calendar: PeriodCalendar,
+    sources: SourceRegistry,
+) -> ConditionCandidateSet:
+    """Carry one reviewed grid cell into the first complete fortnight.
+
+    The reviewer names the allowance row in rule_id and supplies the scope,
+    calendar and evidence. No pro-rating or eligibility inference occurs here.
+    """
+    grid = PublishedAllowanceCandidates.model_validate(grid.model_dump())
+    grid.check_sources(sources)
+    rule = FirstFullPeriodRule.model_validate(rule.model_dump())
+    zone = ZoneInfo(rule.timezone)
+    trigger = rule.trigger_at.astimezone(zone)
+    if (
+        rule.source_id != grid.source_id
+        or rule.source_sha256 != grid.source_sha256
+        or trigger.time() != time.min
+    ):
+        msg = "The allowance rule must match the source and local midnight"
+        raise ValueError(msg)
+    # Row IDs are unique across the edition. Dates are unique within a grid.
+    selected = next(
+        (
+            (table, rate, amount)
+            for table in grid.schedules
+            for rate in table.rates
+            if rate.allowance_id == rule.rule_id and rate.payment_basis == "fortnightly"
+            for column, amount in zip(table.columns, rate.amounts_aud, strict=True)
+            if column.trigger_on == trigger.date()
+            and column.date_basis == "first_full_pay_period"
+            and not column.comparison_only
+        ),
+        None,
+    )
+    if selected is None:
+        msg = "No eligible annual allowance row and first-full-period column"
+        raise ValueError(msg)
+    table, rate, amount = selected
+    period = first_full_period(rule, calendar, sources)
+    start = period.starts_at.astimezone(zone)
+    end = period.ends_at.astimezone(zone)
+    if start.time() != time.min or end != start + timedelta(weeks=2):
+        msg = "Expected a complete payroll-local fortnight starting at midnight"
+        raise ValueError(msg)
+    # A later full-period trigger starts no earlier than the next boundary,
+    # unless it falls on or before this start. Calendar changes can split it.
+    if any(
+        not col.comparison_only
+        and trigger.date() < col.trigger_on < end.date()
+        and (col.date_basis == "calendar" or col.trigger_on <= start.date())
+        for col in table.columns
+    ):
+        msg = "A later column also applies in the selected fortnight"
+        raise ValueError(msg)
+    digest = sha256(period.model_dump_json().encode()).hexdigest()
+    condition = Condition(
+        condition_id=rate.allowance_id,
+        component=component,
+        kind="fixed_annual",
+        unit="AUD/year",
+        value=Decimal(amount),
+        effective_from=start.date(),
+        effective_to=end.date(),
+        source_id=grid.source_id,
+        source_sha256=grid.source_sha256,
+        citation=(
+            f"{rate.label} ({rate.scope}), {rate.citation}. "
+            f"Trigger {trigger.date()}, {rule.citation}. Period SHA-256 {digest}"
+        ),
+        retrospective=rule.retrospective,
+        status="candidate",
+    )
+    return ConditionCandidateSet(
+        candidate_id=sha256(grid.model_dump_json().encode()).hexdigest(),
+        jurisdiction=rule.jurisdiction,
+        employer=rule.employer,
+        classification=rule.classification,
+        sources=sources,
+        conditions=(condition,),
+        gaps=grid.gaps,
+    )
 
 
 class CandidateDecision(BaseModel):

@@ -862,6 +862,14 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] Cover declarative rule interactions, caps, exclusions and unsupported rules;
     no arbitrary code/eval from documents or uploaded configuration.
 - [~] Task: Re-extract relevant verified source batches from the acquisition track.
+  - [x] Carry a [published annual allowance](../../../docs/condition_release_history.md#review-the-first-fortnight-of-an-annual-allowance)
+    into the first full fortnight with a reviewed rule and calendar.
+    The candidate keeps the exact annual amount and all gaps. On
+    17 December 2026, 25 candidate tests and 24 calendar and periodic
+    allowance tests passed. A regression first reproduced selection of
+    a stale rate. A newer column taking effect in the same fortnight
+    now prevents that selection. The [installed check](#tasmanian-medical-allowance-review--17-december-2026)
+    covered all four private Tasmanian medical schedules.
   - [x] Bind [first full pay periods](../../../docs/condition_release_history.md#bind-a-first-full-pay-period-to-a-wage)
     to optional wage reviews. On 17 December 2026 the two affected suites
     passed 33 tests. In a clean Python 3.15.2 install, all 114 fictional
@@ -1103,6 +1111,32 @@ amounts, the earlier 178 wage candidates, workbook lineage and all 576 broad
 default exclusions. Its source and derived values remain private pending
 reuse-rights review. The differing agreement and decision wording remains an
 explicit gap, and no condition or release has been accepted.
+
+### Tasmanian medical allowance review — 17 December 2026
+
+The private 2025 candidate adds eight annual pro-rata rows with fortnightly
+payment under clause 7.4 and Schedule 2, PDF pages 4 and 19. All eight
+July 2025 comparison amounts match the 2022 schedule. The July 2026
+column has a first-full-period trigger. Keep the two career medical
+officer cohorts separate at 19 December 2023. Schedule 2 does not name
+Level 4A. The new wage level confers no automatic allowance mapping.
+[Agreement and source limits](../workforce-source-coverage_20261106/plan.md#tasmanian-medical-wage-schedules--3-december-2026)
+
+The isolated Python 3.15.2 wheel and extracted archive matched all 113
+runtime files. With fictional scope and calendars, 68 of the four
+editions' 88 amounts reproduced the exact half-time payment using 26
+periods per year. The other 20 comparison amounts were rejected. No
+selection succeeded with the actual unresolved sources. The assumptions
+exercise the calculation only. Retain the source copies, grids and
+receipts privately.
+
+The combined successor candidate preserves 28 wage batches with 3,281
+rows and 3,651 amounts, one funding batch, both 25-row workbook comparisons
+and all 576 default exclusions. Eight allowance batches now hold 75 rows
+and 304 amounts. Original files match 3,134 wage and 31 allowance rows
+in this combined selection. The outstanding original files for these
+rates are the NT medical agreement and allowance determination. Actual
+coverage, payroll periods and release acceptance remain separate checks.
 
 ### NSW TESL funding candidate — 4 December 2026
 
