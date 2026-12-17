@@ -862,6 +862,13 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] Cover declarative rule interactions, caps, exclusions and unsupported rules;
     no arbitrary code/eval from documents or uploaded configuration.
 - [~] Task: Re-extract relevant verified source batches from the acquisition track.
+  - [x] Bind [first full pay periods](../../../docs/condition_release_history.md#bind-a-first-full-pay-period-to-a-wage)
+    to optional wage reviews. On 17 December 2026 the two affected suites
+    passed 33 tests. In a clean Python 3.15.2 install, all 114 fictional
+    wage rows across three calendars selected the expected boundaries
+    and rejected starts one day early. The 342 corresponding attempts
+    with unresolved NT sources were rejected, as were all 54 calendar rows.
+    No amount, instrument or commencement was accepted for real payroll.
   - [x] Bind the [column J comparisons](../../reviews/psa-prior-provenance-20261106.md#historical-superannuation-comparison--17-december-2026)
     to the candidate with `--superannuation-crosswalk`. On 17 December
     2026, 35 focused tests passed across the two comparisons, profile and

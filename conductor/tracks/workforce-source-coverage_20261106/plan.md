@@ -1125,6 +1125,9 @@ interpretation and need applicable case review.
 
 
 - [~] Task: Acquire ACT, NT and TAS public-sector instrument chains.
+  - [x] Compare the [NT nursing dates](#payroll-calendar-comparison--17-december-2026)
+    across three possible fortnight cycles. Preserve the separate fixed
+    dates and keep the actual payroll anchor and successor approval open.
   - NT nursing and midwifery: the [OCPE copy of FWC approval 2023 FWCA 2406](https://ocpe.nt.gov.au/__data/assets/pdf_file/0003/1262595/ntps-nurses-and-midwives-2022-2026-enterprise-agreement.PDF)
     identifies AG2023/2310, operation from 9 August 2023, nominal expiry on
     9 August 2026 and an attached employer undertaking that forms part of the
@@ -1782,6 +1785,42 @@ still links the 2022–2026 nursing agreement, as checked on 1 December.
 Keep the held edition as a reference and record later operability as
 unresolved pending a dated Commission register check. Nominal expiry alone
 does not establish a replacement or a termination.
+
+### Payroll calendar comparison — 17 December 2026
+
+The [held wage candidates](../../reviews/workforce-held-public-wage-source-rates.json)
+contain 168 NT nursing rows. Keep all 42 fixed 2022 dates separate.
+For 2023–25, four undergraduate rows per year have calendar dates in the
+[separate undertaking](https://ocpe.nt.gov.au/__data/assets/pdf_file/0003/1262595/ntps-nurses-and-midwives-2022-2026-enterprise-agreement.PDF#page=122).
+The remaining 38 per year use the first full pay period starting on or
+after 9 August. All 114 retain both conflicting column labels.
+
+Apply that trigger to three fictional, uninterrupted fourteen-day cycles
+at Darwin midnight. Each starts one fortnight before its first displayed
+boundary. The installed resolver produced the following dates.
+
+| Calendar hypothesis | August 2023 | August 2024 | August 2025 |
+| --- | ---: | ---: | ---: |
+| Thursday cycle matching the salary undertaking | 17 | 15 | 14 |
+| Other Thursday cycle | 10 | 22 | 21 |
+| Tuesday cycle matching Schedule 3 | 22 | 20 | 19 |
+
+The [OCPE general conditions](https://ocpe.nt.gov.au/employment-terms-and-conditions/general-employment-conditions)
+describe fortnightly pay from Thursday to Wednesday. That favours the
+undertaking dates over the Tuesday labels but cannot choose between the
+two Thursday cycles for a particular nursing appointment. Verify one
+actual payroll boundary, continuity, applicable instrument and employer
+before using a date. Do not infer a cash settlement date.
+
+Comparing the [26 November offer's current column](https://ocpe.nt.gov.au/employment-terms-and-conditions/current-enterprise-agreements/enterprise-agreement-negotiations/ntps-nurses-and-midwives-enterprise-agreement/bulletin-7)
+with the 2025 agreement amounts for Nurse 2.1–2.8 and 3.1 gives eight
+matches. The sole difference is AUD 814 at 2.1. The offer's AUD 81,479
+also appears at Nurse 1.6 in the agreement. That coincidence does not
+explain the discrepancy. [Bulletin 13](https://ocpe.nt.gov.au/employment-terms-and-conditions/current-enterprise-agreements/enterprise-agreement-negotiations/ntps-nurses-and-midwives-enterprise-agreement/bulletin-13)
+sets the ballot deadline at 10 am on 17 December. A ballot result and
+Commission approval remain unverified. The public index and bulletins
+were readable in search results. Direct requests returned HTTP 403.
+No proposal or calendar was added to accepted costing.
 
 ### Budget template applicability
 
