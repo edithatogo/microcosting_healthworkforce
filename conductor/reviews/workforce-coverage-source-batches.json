@@ -23,6 +23,10 @@
         "examples/dapane/qas-night-reference-release.json"
       ]
     },
+    "qld-ambulance-roles": {
+      "inventory": "conductor/reviews/workforce-qas-role-fine-scopes.json",
+      "registry": "conductor/reviews/workforce-qas-instruments.json"
+    },
     "qld-support": {
       "inventory": "conductor/reviews/workforce-qld-support-fine-scopes.json",
       "registry": "conductor/reviews/workforce-qld-support-sources.json"

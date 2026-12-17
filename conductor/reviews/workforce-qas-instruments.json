@@ -32,6 +32,24 @@
       "published_on": "2026-09-11",
       "effective_from": "2026-09-01",
       "reason": "Award reprint and coverage route; actual appointment and instrument precedence remain unassessed."
+    },
+    {
+      "source_id": "qas-2026-cpi-schedule-1-role-review",
+      "title": "QASCA 2025 Schedule 1 updated wage rates",
+      "uri": "https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0034/484918/Schedule-1-Updated-Wage-rates-2026.pdf",
+      "edition": "2026 CPI-updated schedule, captured 2026-12-01",
+      "jurisdiction": "QLD",
+      "kind": "published_wage_reference",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "ac20c39fbb9e8a9ee4316b18e1da940e6cdcc2362c457b0056257c587fe47395",
+      "retrieved_at": "2026-12-01T10:14:43.654517Z",
+      "effective_from": "2026-09-01",
+      "employers": [
+        "Queensland Ambulance Service"
+      ],
+      "reason": "September 2026 role and pay point review. Check appointment, qualifications, service, award floor and later adjustments before pricing."
     }
   ]
 }
