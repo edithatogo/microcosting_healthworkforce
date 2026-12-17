@@ -34,7 +34,7 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 479
+_FINE_SCOPE_COUNT = 480
 _SOURCE_RECORD_COUNT = 307
 _NSW_LAB_AWARDS = (
     "nsw-professional-salaries-2021-archive",
@@ -55,7 +55,7 @@ _SA_MEDICAL_REVISIONS = (
 )
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
-    708,
+    710,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
     300,
@@ -157,7 +157,14 @@ def test_nt_technical_grades_are_separate_from_market_allowance() -> None:
     root = Path(__file__).resolve().parents[1]
     handoff = load_coverage_handoff(root)
     target = GapTarget("NT", "technical_assistant", "public")
-    (scope,) = handoff.portfolio.targets_for(target)
+    technical = handoff.portfolio.targets_for(target)
+    (scope,) = (t for t in technical if t.occupation == "Pharmacy Technician")
+    dental = handoff.portfolio.targets_for(GapTarget("NT", "dental", "public"))
+    (assistant,) = (t for t in technical if t in dental)
+    assert_that(assistant.scope_id == "nt-health-dental-assistant-technical-1")
+    assert_that(assistant.classification == "Dental Assistant T1")
+    assert_that(assistant.pay_point is None)
+    assert_that(assistant.source_ids == ("nt-general-2025-2029-schedule-11",))
     agreement = "nt-general-2025-2029-schedule-11"
     amendment = "nt-ocpe-determination-1020-2026-amendment"
     assert_that(scope.source_ids == (amendment, agreement))

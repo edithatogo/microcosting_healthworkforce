@@ -42,6 +42,20 @@
         "nt-ocpe-determination-1020-2026-amendment",
         "nt-general-2025-2029-schedule-11"
       ]
+    },
+    {
+      "scope_id": "nt-health-dental-assistant-technical-1",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "Department of Health, United Workers Union member or eligible for membership",
+      "occupation": "Dental Assistant",
+      "classification": "Dental Assistant T1",
+      "employment_type": "Full time",
+      "work_pattern": "Day worker, 36.75 ordinary hours per week",
+      "instrument_family": "NTPS 2025–2029, Schedule 3 and Schedule 11 Part A",
+      "source_ids": [
+        "nt-general-2025-2029-schedule-11"
+      ]
     }
   ],
   "links": [
@@ -63,6 +77,22 @@
     },
     {
       "scope_id": "nt-health-technical-stream-pharmacy-technician",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nt-health-dental-assistant-technical-1",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "dental",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nt-health-dental-assistant-technical-1",
       "broad": {
         "jurisdiction": "NT",
         "profession_family": "technical_assistant",
