@@ -3831,3 +3831,22 @@ Duplicate windows, an agency override, a different quote and a January 2027
 date produced no output. The wheel and source archive matched the two
 runtime modules and contained no source PDFs or spreadsheets. Earlier
 annual PSA inputs and individual employee entitlements remain unverified.
+
+### Queensland Ambulance base rate comparisons — 17 December 2026
+
+The [September 2026 review](../workforce-source-coverage_20261106/plan.md#queensland-ambulance-qualified-acp-increments--17-december-2026)
+compared each qualified Level 2 Band 2 increment with each of the three
+qualified Advanced Care Paramedic award points. These 21 hypothetical
+pairings test the clause 5.3 floor under alternative classification
+assumptions. The existing highest-quote method selected one agreement
+amount in every case, AUD 72–769 higher per fortnight. The installed
+units CLI reproduced the closest comparison, AUD 3,582 against AUD 3,510.
+The internship steps stay outside the comparison pending an award mapping.
+
+The installed CSV importer retained 150 dated salary rows as private
+candidates. The combined successor has 3,266 rows and 3,621 unit prices
+across 25 wage batches. The complete data comparison preserved the earlier
+prices, workbook crosswalk, source records, 576 screening decisions and
+all unrelated scopes. Three focused checks passed on Python 3.15.2 and
+the installed wheel retained the same runtime files. No real appointment,
+progression decision or automatic award correspondence was established.

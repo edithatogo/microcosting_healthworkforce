@@ -42,13 +42,44 @@ def test_qas_reference_stays_scoped_and_prices_explicit_units() -> None:
         reviews / "workforce-costing-scope-20261130.csv",
     )
     report = review_fine_scopes(decisions, inventory, registry)
+    expected = {
+        f"qas-acp-qualified-level2-band2-increment{i}-20260901": f"Increment {i}"
+        for i in range(1, 8)
+    }
+    assert_that(report.scope_ids == tuple(expected))
     assert_that(
-        report.scope_ids == ("qas-acp-qualified-level2-band2-increment1-20260901",),
+        {target.scope_id: target.pay_point for target in inventory.targets} == expected,
     )
-    target = inventory.targets[0]
-    assert_that(target.employment_type is None)
-    assert_that(target.effective_to is None)
-    assert_that("employment_type" in report.missing_dimensions[target.scope_id])
+    assert_that(
+        {link.broad for link in inventory.links}
+        == {GapTarget("QLD", "ambulance_paramedic", "public")},
+    )
+    for target in inventory.targets:
+        assert_that(target.classification == "Level 2 Band 2")
+        assert_that(target.occupation == "qualified advanced care paramedic")
+        assert_that(target.employer == "Queensland Ambulance Service")
+        assert_that(target.effective_from == date(2026, 9, 1))
+        assert_that(
+            target.source_ids
+            == (
+                "qas-2025-certified-agreement",
+                "qas-2016-award-20260901-reprint",
+                "qas-2026-cpi-updated-wage-schedule",
+            ),
+        )
+        assert_that(
+            set(report.missing_dimensions[target.scope_id])
+            == {
+                "employment_type",
+                "work_pattern",
+                "effective_to",
+            },
+        )
+    assert_that(
+        release.classification
+        == "ACP Level 2 Band 2 Increment 1 (published reference only)",
+    )
+    assert_that(release.sources.records[0].classifications == (release.classification,))
     assert_that(
         decisions[GapTarget("QLD", "ambulance_paramedic", "public")].default_costing
         == "excluded",

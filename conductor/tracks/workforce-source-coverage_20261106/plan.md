@@ -3179,3 +3179,30 @@ predecessor citation, actual appointment, overrides and future determinations
 remain separate decisions. No new payroll evidence was acquired.
 
 [Method and qualification](../workforce-conditions-costing-v2_20261106/plan.md#nt-medical-meal-occasions--17-december-2026)
+
+### Queensland Ambulance qualified ACP increments — 17 December 2026
+
+- [x] Trace all seven Level 2 Band 2 increments to the September 2026
+  source chain and check that the existing example retains its scope.
+
+The [qualified ACP inventory](../../reviews/workforce-qas-acp-qualified-fine-scope.json)
+now links Level 2 Band 2 Increments 1–7 to the [QAS agreement](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb140.pdf#page=53),
+the [September award](https://www.qirc.qld.gov.au/sites/default/files/2026-09/ambulance_service_010926.pdf#page=17)
+and the [updated salary schedule](https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0034/484918/Schedule-1-Updated-Wage-rates-2026.pdf).
+Schedule 3 distinguishes the two Band 1 internship steps from qualified
+practice at Band 2, including its senior increments. An increment number
+alone cannot determine the corresponding award point. Check recognised
+service, advancement evidence and classification against the award.
+
+All three held PDFs matched their registered fingerprints. Across both
+pages of the updated schedule, the private intake retained 50 increments
+on three dates and 300 printed amounts. Each annual reference agreed with
+the rounded conversion in the table note. The annual column stays separate
+from fortnightly pay. Review commencement, retrospective authority and later
+CPI updates for each date. Only Increment 1 retains a synthetic reference.
+Actual employment type, work pattern and end date remain open for all seven.
+
+The installed follow-up report contains 431 scopes and 660 links. The
+six new scopes link to the same Queensland public ambulance cell. Its
+default remains excluded, as do all other broad screens.
+[Cost comparisons](../workforce-conditions-costing-v2_20261106/plan.md#queensland-ambulance-base-rate-comparisons--17-december-2026)
