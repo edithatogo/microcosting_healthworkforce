@@ -1,5 +1,5 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""NTPS annual references, a single development claim and electricity subsidy."""
+"""NTPS annual references, expenses and recreation leave loading."""
 
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -26,7 +26,12 @@ lazy from microcosting_healthworkforce.source_registry import SourceRecord
 
 _AGREEMENT = "nt-general-2025-2029-schedule-11"
 _RATES = "nt-allowances-determination-reissued-held"
+_PRIOR = "nt-general-ae515498-loading"
+_BENCHMARK = "abs-nt-a85005414w-may-2025"
+_JANUARY = date(2026, 1, 1)
 _EDITIONS = {
+    _PRIOR: "8be8063622f008de821b2bfdf81f425815a85f67563a6d38e86c3eb0a701a33e",
+    _BENCHMARK: "f8b66678dcb48a9ace5d64f223f4f84c84bbcdc9fd18555964021c47326d5ffe",
     _AGREEMENT: "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
     _RATES: "7a57e3845c210e1977c2c4d3b25c6f2504d1206569bff4eb0ccc2b701d9ced08",
 }
@@ -43,6 +48,8 @@ _ANNUAL_AUD = {
     "nt-2026-development-lower": 1000,
     "nt-2026-development-upper": 2000,
     "nt-2026-preserved-nta": 960,
+    # AE515498 cl 88.1 and ABS Table 13G, May 2025, Data1!D72.
+    "nt-2026-recreation-loading": 1811,
 }
 type _Verified = Annotated[
     Literal[True],
@@ -119,14 +126,45 @@ class NTPreserved(QuoteModel):
         return "nt-2026-preserved-nta"
 
 
+class NTRecreation(QuoteModel):
+    """Gross January entitlement from a reviewed prior-year value in AUD."""
+
+    kind: Literal["recreation"]
+    prior_leave_value: NonnegativeQuantity
+    accrual_evidence: str
+    shiftworker: StrictBool
+    shift_penalties: NonnegativeQuantity | None
+
+    @model_validator(mode="after")
+    def shift_record(self) -> Self:
+        """Require a penalty value for shiftworkers, even if zero."""
+        if self.shiftworker != (self.shift_penalties is not None):
+            msg = "Supply reviewed shift penalties for shiftworkers only"
+            raise ValueError(msg)
+        return self
+
+    @property
+    def component(self) -> str:
+        """The benchmark limits one entitlement, independently of cash-out."""
+        return "nt-2026-recreation-loading"
+
+    def entitlement(self, ceiling: Fraction) -> Fraction:
+        """Compare penalties with the clause 88.1 ceiling."""
+        if self.shift_penalties is not None and self.shift_penalties > ceiling:
+            return Fraction(self.shift_penalties)
+        return min(Fraction(self.prior_leave_value) * Fraction(7, 40), ceiling)
+
+
 class NTAnnualRequest(QuoteModel):
-    """Use reviewed facts for one case after the reissue and before the next year."""
+    """Use reviewed facts for one dated case in 2026."""
 
     mode: Literal["nt_annual"]
     as_of: date
     eligibility_evidence: str
     no_agency_override: _Verified
-    case: NTElectricity | NTDevelopment | NTPreserved = Field(discriminator="kind")
+    case: NTElectricity | NTDevelopment | NTPreserved | NTRecreation = Field(
+        discriminator="kind",
+    )
 
     @property
     def last_day(self) -> date:
@@ -147,23 +185,32 @@ class NTAnnualResult:
     quote: UnitQuote
     payment: Fraction | None
     claim: ReimbursementLedger | None
+    loading_entitlement: Annotated[
+        Fraction | None,
+        Field(exclude_if=lambda v: v is None),
+    ] = None
 
 
 def _annual_quote(
     release: UnitQuoteRelease,
     request: NTAnnualRequest,
 ) -> tuple[SourceRecord, UnitQuote]:
-    if (
-        release.jurisdiction != "NT"
-        or release.currency != "AUD"
-        or not _SIGNED <= request.as_of < _NEXT_YEAR
-        or request.last_day >= _NEXT_YEAR
-    ):
-        msg = "Expected an NT annual review within the 2026 reissue window in AUD"
+    if release.jurisdiction != "NT" or release.currency != "AUD":
+        msg = "Expected an NT annual review in AUD"
         raise ValueError(msg)
+    if isinstance(request.case, NTRecreation):
+        if request.as_of != _JANUARY:
+            msg = "This loading requires 1 January 2026"
+            raise ValueError(msg)
+        rule, prices = _PRIOR, _BENCHMARK
+    else:
+        if not _SIGNED <= request.as_of <= request.last_day < _NEXT_YEAR:
+            msg = "Expected an NT annual review within the 2026 reissue window"
+            raise ValueError(msg)
+        rule, prices = _AGREEMENT, _RATES
     editions: dict[str, SourceRecord] = {}
-    for key, expected in _EDITIONS.items():
-        for day in (request.as_of, request.last_day):
+    for key in (rule, prices):
+        for day in dict.fromkeys((request.as_of, request.last_day)):
             record = release.sources.require_applicable(
                 key,
                 day,
@@ -173,7 +220,7 @@ def _annual_quote(
             )
             record.require_published_by(release.as_known_on)
             record.require_retrieved_by(release.as_known_on)
-            if record.authority != "primary" or record.sha256 != expected:
+            if record.authority != "primary" or record.sha256 != _EDITIONS[key]:
                 msg = "NT annual review requires both primary editions"
                 raise ValueError(msg)
             editions[key] = record
@@ -181,12 +228,12 @@ def _annual_quote(
         if (
             q.component == request.case.component
             and q.amount == _ANNUAL_AUD[q.component]
-            and q.source_id == _RATES
+            and q.source_id == prices
             and q.unit == "year"
             and q.starts_on <= request.as_of
             and request.last_day < q.ends_on
         ):
-            return editions[_AGREEMENT], q
+            return editions[rule], q
     msg = "No reviewed annual quote covers the selected case and dates"
     raise ValueError(msg)
 
@@ -253,4 +300,5 @@ def price_nt_annual(
         quote,
         payment,
         claim,
+        case.entitlement(amount) if isinstance(case, NTRecreation) else None,
     )

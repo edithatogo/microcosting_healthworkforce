@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "nt-general-ae515498-loading",
+      "title": "Northern Territory Public Sector 2021–2025 Enterprise Agreement",
+      "uri": "https://web.archive.org/web/20250312174341id_/https://ocpe.nt.gov.au/__data/assets/pdf_file/0004/513193/ntps-2021-2025-enterprise-agreement.pdf",
+      "edition": "AE515498 with PR739920 correction. PDF pp. 2–4, 20, 73, 85–86. Clauses 7.3, 76 and 88.",
+      "jurisdiction": "NT",
+      "kind": "enterprise agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "8be8063622f008de821b2bfdf81f425815a85f67563a6d38e86c3eb0a701a33e",
+      "retrieved_at": "2026-12-17T19:37:35Z",
+      "approved_on": "2022-03-31",
+      "effective_from": "2022-04-07",
+      "nominal_expiry": "2025-08-10",
+      "reason": "Verify continued coverage at 1 January 2026, any variation, the appointment, applicable schedule and the clause 76 interaction."
+    },
+    {
+      "source_id": "abs-nt-a85005414w-may-2025",
+      "title": "Average Weekly Earnings, Australia, May 2025",
+      "uri": "https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/average-weekly-earnings-australia/may-2025/63020013G.xlsx",
+      "edition": "ABS 6302.0 Table 13G, Data1!D72. Original NT male total earnings A85005414W, May 2025.",
+      "jurisdiction": "NT",
+      "kind": "statistical benchmark",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "f8b66678dcb48a9ace5d64f223f4f84c84bbcdc9fd18555964021c47326d5ffe",
+      "retrieved_at": "2026-12-17T19:35:00Z",
+      "published_on": "2025-08-14",
+      "reason": "Only a benchmark for clause 88.1. Verify the applicable reference date and covered appointment before quoting a ceiling."
+    }
+  ]
+}
