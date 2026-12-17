@@ -1080,3 +1080,80 @@ and `day` for a full day under clause 5.5.2.3. Check the listed roles,
 site, qualifications and roster. Keep annual qualification and
 management allowances under `review_required`. They cannot be quoted
 as measured duties.
+
+### SA annual allowances and continuous duty
+
+Use the v2 conditions CLI after [reviewing the medical award](../conductor/tracks/workforce-source-coverage_20261106/plan.md#sa-medical-officer-allowance-criteria--18-december-2026).
+This path prices one full-time appointment over one interval. The
+published grid stays under review. Never copy its prices directly into
+a duty ledger.
+
+```sh
+microcosting-healthworkforce-v2 --release reviewed.json --sa-medical case.json --output priced.json
+```
+
+Supply a dated SA release with verified employer and classification,
+`employment_basis` of `full_time` with `fte` equal to one, and a single
+award edition from the [source register](../conductor/reviews/workforce-public-sector-sources.json).
+Use the unbundled individual `salary` in AUD/year and `hours` of kind
+`paid_hours` in hours/year. Add exactly one `fixed_annual` condition
+named `management` or `qualification` when applicable. Use the same
+source and half-open dates throughout. Review the first fortnight
+beginning on or after 1 July. Split the release at a change of salary,
+eligibility, duties or edition.
+
+The fictional `case.json` below uses Senior Consultant Level 5 under
+`sa-medical-officers-award-2026-consolidation` from 6 July up to but
+excluding 20 July 2026. The inputs are AUD 155,379 salary, AUD 8,008
+management allowance and 1,976 assumed annual paid hours.
+
+```json
+{
+  "first_period": "2026-07-06",
+  "period_evidence": "Fictional Monday cycle",
+  "appointment_evidence": "Fictional full-time role, agreement and salary review",
+  "allowance": {
+    "kind": "management",
+    "band": "small-unit",
+    "appointed_on": "2026-07-06",
+    "clinical_and_management_evidence": "Fictional active practice and appointment criteria"
+  },
+  "continuous_duty": {
+    "basis": "night_and_weekend",
+    "joint_decision_on": "2026-07-05",
+    "service_and_review_evidence": "Fictional joint review of regular essential clinical service",
+    "on_call_or_recall": false
+  },
+  "work": {
+    "as_of": "2026-07-06",
+    "hours": "8"
+  }
+}
+```
+
+The exact eight-hour cost is AUD 3431127/4940. The separately reported
+`calculation.duty_fortnight` of AUD 490161/1565 is the full instalment.
+The exposure already includes the duty fraction. Adding the instalment
+would count that work twice. For elapsed time, replace `work` with one
+ordinary activity object. The calculation splits at Adelaide midnight.
+
+- **Management** accepts `small-unit`, `large-unit`, `division` or
+  `clinical-director`. The last band also needs `director` with
+  `indexed_minimum_aud`, `operating_budget_aud`, `budgeted_fte` and
+  `strategy_and_reporting_evidence`. Review the actual duties and use a
+  new appointment after five years.
+- **Qualification** uses `kind` of `qualification`, `passed_on`,
+  `certified_from`, `recognition` and `recognition_on`. Use `granted`
+  for recognition already obtained or `pending_practical_time` for the
+  final twelve months before the expected recognition date. Exclude
+  Senior Registrars and set `continuous_duty` to null.
+- **Continuous duty** accepts `night_and_weekend`,
+  `exceptionally_long_hours` or `both`. Supply a joint decision before
+  the interval and review regular essential care and competing payments.
+  Set `allowance` to null for duty alone or `continuous_duty` to null
+  for an annual allowance alone.
+
+The salary check tests the declared grade minimum. It cannot decide
+progression, agreement priority, agency eligibility or real payroll dates.
+Part-time and casual terms, mixed intervals, bundled pay and alternate
+payroll divisors need separate review.

@@ -4418,3 +4418,22 @@ API and CLI, including penalties below, equal to and above the ceiling.
 The eleven previous CLI receipts matched byte for byte. The unresolved
 register could not supply a price. No roster history, prior disbursement
 or employer coverage was inferred.
+
+### SA medical officer allowance interactions — 18 December 2026
+
+- [x] Apply the [SA annual rules](../../../docs/condition_release_history.md#sa-annual-allowances-and-continuous-duty)
+  to a reviewed snapshot or timed activity. Commit `6614121` uses
+  the existing derived cost ledger for both. The 5% duty basis includes
+  salary and any managerial amount. Apply 12/313 only to the annual
+  duty amount to report a separate fortnightly reference.
+
+The initial CLI request failed as unsupported. A further regression
+showed that a group minimum could admit a lower salary step. The
+implementation now checks the [declared grade](../workforce-source-coverage_20261106/plan.md#sa-medical-officer-allowance-criteria--18-december-2026).
+On Python 3.15.2, 26 affected tests, Ruff, strict typing and Bandit
+passed. A clean wheel matched all 30 previous eight-hour comparisons
+as snapshots and as overnight activities. All 24 separate duty
+instalments matched. The installed CLI preserved 30 exact results
+and their request and release identities. All 78 grade floors passed.
+Underpayments of one cent, 30 changed prices and 30 unreviewed scopes
+were rejected. Actual applicability and leave pricing remain separate.
