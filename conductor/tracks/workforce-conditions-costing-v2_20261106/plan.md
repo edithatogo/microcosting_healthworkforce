@@ -4445,3 +4445,24 @@ last day of February for non-leap anniversaries. All seven focused tests
 passed. The rebuilt wheel reproduced the 30 earlier results and the
 installed CLI accepted both leap-day cases. This convention still needs
 review for any particular employment decision.
+
+### NT technical fortnightly salaries — 18 December 2026
+
+- [x] Price the [technical salary scale](../workforce-source-coverage_20261106/plan.md#nt-technical-salary-sources--18-december-2026)
+  in `dcfe0ce` using the existing [wage input](../../../docs/condition_release_history.md#nt-technical-salary-comparison).
+
+Two focused tests initially failed. After the data change the 44
+portfolio and standby tests passed on CPython 3.15.2. Ruff and strict
+typing passed. The clean installed runtime matched the new wheel’s
+118 modules. The successor ran against the new source archive. The
+full export held 4,166 wage and 243 allowance rows. The selection with
+91 matching documents held 4,019 and 201. Every previous row and the
+workbook lineage matched the prior export. The 147 wages and 42
+allowance rows still outside that selection require AE534347.
+
+In a fictional period for each of 128 annual prices, Workforce and
+Dapane 0.1.0 matched exactly on one 12/313 quantity and two dated
+6/313 quantities. All 128 premature prices and 128 unverified release
+attempts failed. The 96 period reviews using unresolved employment
+scopes also failed. These checks exclude premiums, cash timing,
+individual eligibility and any later adjustment.

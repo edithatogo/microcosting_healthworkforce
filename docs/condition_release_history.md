@@ -1162,3 +1162,25 @@ The salary check tests the declared grade minimum. It cannot decide
 progression, agreement priority, agency eligibility or real payroll dates.
 Part-time and casual terms, mixed intervals, bundled pay and alternate
 payroll divisors need separate review.
+
+### NT technical salary comparison
+
+Use the [combined wage file](../conductor/reviews/workforce-held-public-wage-source-rates.json)
+and [NT public role sources](../conductor/reviews/workforce-nt-public-role-sources.json).
+Review the designation and salary point independently. Schedule 11
+lists trainee prices directly. Do not derive them by rounding a T2
+salary or infer a pharmacy technician’s classification from the job title.
+
+[Clauses 35.3–35.8](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=39)
+separate the 17 November 2025 salary date from eligibility at agreement
+commencement on 6 February 2026. Supply the actual payroll calendar
+for the first full pay period on or after 10 August in 2026–2028.
+The columns show 13, 12 and 10 August respectively. Check any later
+Darwin CPI adjustment for the final column.
+
+For example, `nt-schedule-11-t1-salary-row-1-2026-08-10` has an
+annual amount of AUD 63,957. With a reviewed 13 August start, one
+ordinary fortnight gives AUD 767484/313 before rounding. Use the
+[existing fortnightly method](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-administrative-fortnightly-salary--3-december-2026).
+Check ordinary hours, part-time status, shiftworker additions and
+the separate market allowance before applying any employee cost.
