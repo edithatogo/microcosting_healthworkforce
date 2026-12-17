@@ -562,7 +562,10 @@ allowance = WeeklyQualificationAllowance(
     year_in_receipt=3,
 )
 decision, result = price_progression_week(
-    release, barrier, request, {3: "step-three", 4: "step-four"},
+    release,
+    barrier,
+    request,
+    {3: "step-three", 4: "step-four"},
     allowance=allowance,
 )
 ```
