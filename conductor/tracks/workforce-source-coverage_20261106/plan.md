@@ -3567,3 +3567,26 @@ page 61) supplies an overtime divisor. Check ordinary hours under clause
 55 (PDF page 46) separately. Review the 44-hour ambulance roster terms
 before using its base column. All six source scopes remain unresolved
 for actual appointments.
+
+### Tasmanian ambulance salary divisor — 18 December 2026
+
+- [x] Check the agreement and award separately for the two scheduled
+  columns and distinguish former classifications and registration dates.
+
+The [agreement and filing record](#tasmanian-ambulance-wages--3-december-2026)
+give 67 salary points for each of the December 2026 and September 2027
+triggers. The agreement sets the annual amounts. Part II clause 2(a)
+of the consolidated award (PDF page 15) converts each to a fortnight
+using ten times the annual amount divided by the financial year's
+Monday-to-Friday count. A weekday public holiday still counts. Keep
+the award digest and clause alongside the agreement evidence.
+
+The [installed replay](../workforce-conditions-costing-v2_20261106/plan.md#salary-across-financial-years--18-december-2026)
+used both held files. All 134 scheduled amounts failed the unresolved
+appointment check. With only the agreement treated as applicable, all
+67 synthetic reviews still failed on award coverage. Keep the 51 earlier
+December 2025 entries separate, including the five former Intensive
+Care Paramedic increments. The current award alone cannot establish
+the earlier basis. Confirm registration, the relevant August variation
+date, actual payroll boundaries and classification before applying any
+translation or rate to a person.

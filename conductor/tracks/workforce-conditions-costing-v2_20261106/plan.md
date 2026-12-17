@@ -4117,3 +4117,24 @@ each side of local midnight. The installed CLI matched the snapshot and
 activity results for one example per agreement. All 385 attempts with
 the unresolved register were refused. The successor export matched the
 prior bytes. The fictional reviews establish arithmetic only.
+
+### Salary across financial years — 18 December 2026
+
+- [x] Bind a separate award to the salary divisor and check a change in
+  the financial-year weekday count at a fortnight boundary.
+
+The [two Tasmanian ambulance sources](../workforce-source-coverage_20261106/plan.md#tasmanian-ambulance-salary-divisor--18-december-2026)
+exercise the [financial-year option](../../../docs/condition_release_history.md#use-a-financial-year-weekday-count).
+The installed wheel used a fictional Hobart fortnight beginning
+3 December 2026. On 1 July 2027 the divisor changed from 261 to 262
+weekdays. The next salary began on 9 September 2027. Across 67 pay
+points, all 201 full-fortnight results matched an independent monthly
+calendar count. All 134 two-hour activities spanning the two changes
+matched one hour at each applicable rate.
+
+For Intensive Care Paramedic 01 the installed CLI reproduced
+AUD `1087660/261`, `1087660/262` and `1117570/262` and both activity
+receipts. The 76-hour comparison and 1,976 paid hours per year are
+illustrative. Actual roster, coverage and loadings remain open.
+The 385 fixed-share ACT results, 270 transitions and their saved
+reviews and CLI receipts retained their previous values and hashes.

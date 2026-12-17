@@ -2,7 +2,7 @@
 """Review held candidate values and unresolved gaps into a pinned release."""
 
 import json
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
@@ -37,7 +37,10 @@ from microcosting_healthworkforce.condition_history import (
     ConditionHistory,
     ReleaseEdition,
 )
-from microcosting_healthworkforce.conditions import cost_condition_snapshot
+from microcosting_healthworkforce.conditions import (
+    PayrollDivisorEvidence,
+    cost_condition_snapshot,
+)
 from microcosting_healthworkforce.pay_period_effective import (
     FirstFullPeriodRule,
     PeriodCalendar,
@@ -1622,3 +1625,128 @@ def test_first_salary_fortnight_keeps_the_reviewed_divisor() -> None:
     ):
         with pytest.raises(ValueError, match="competing"):
             select(other=(later.model_copy(update=change),))
+
+
+def test_ten_weekday_pay_keeps_the_award_and_each_financial_year() -> None:
+    """Retain both authorities and price the 261-to-262-weekday change."""
+    zone = ZoneInfo("Australia/Hobart")
+    rule = FirstFullPeriodRule(
+        rule_id="salary",
+        jurisdiction="TAS",
+        employer="Synthetic employer",
+        classification="Synthetic grade",
+        timezone=zone.key,
+        trigger_at=datetime(2027, 6, 15, tzinfo=zone),
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        citation="Synthetic wage start",
+        reviewed=True,
+    )
+    wage = PublishedWageCandidate(
+        candidate_id=rule.rule_id,
+        classification=rule.classification,
+        source_id=rule.source_id,
+        source_sha256=rule.source_sha256,
+        citation="Fictional salary",
+        trigger_on=date(2027, 6, 15),
+        date_basis="first_full_pay_period",
+        amounts_aud={"year": "108766"},
+    )
+    boundaries = tuple(
+        datetime(2027, m, d, tzinfo=zone) for m, d in ((6, 3), (6, 17), (7, 1), (7, 15))
+    )
+    calendar = PeriodCalendar(
+        calendar_id="fictional",
+        boundaries=boundaries,
+        complete=True,
+    )
+    award = PayrollDivisorEvidence(
+        source_id="separate-award",
+        source_sha256="b" * 64,
+        citation="Fictional annual conversion",
+    )
+    salary_source = source(jurisdiction="TAS", verified_through=date(2027, 8, 1))
+    divisor_source = salary_source.model_copy(
+        update={"source_id": award.source_id, "sha256": award.source_sha256},
+    )
+    sources = SourceRegistry(records=(salary_source, divisor_source))
+    basis = FortnightlySalaryBasis(
+        full_time_minutes_per_week=2280,
+        annual_share="ten_weekdays",
+        citation="Synthetic hours",
+        sources=(award,),
+    )
+
+    def select(
+        dates: PeriodCalendar = calendar,
+        registry: SourceRegistry = sources,
+        conversion: FortnightlySalaryBasis = basis,
+    ) -> ConditionCandidateSet:
+        return fortnightly_salary_candidate(
+            PublishedWageCandidates(records=(wage,)),
+            rule=rule,
+            calendar=dates,
+            sources=registry,
+            basis=conversion,
+        )
+
+    draft = select()
+    first, second = draft.conditions
+    assert_that(first.effective_to == second.effective_from == date(2027, 7, 1))
+    assert_that(first.condition_id != second.condition_id)
+    assert_that("10/261 weekdays" in first.citation)
+    assert_that("10/262 weekdays" in second.citation)
+    assert_that(
+        FortnightlySalaryBasis.model_validate_json(basis.model_dump_json()) == basis,
+    )
+    for item in draft.conditions:
+        assert_that(
+            item.payroll_salary_divisor is not None
+            and item.payroll_salary_divisor.sources == (award,),
+        )
+    capacity = pending("hours", "paid_hours", "1976", "hours/year").model_copy(
+        update={
+            "effective_from": first.effective_from,
+            "effective_to": second.effective_to,
+        },
+    )
+    intake = draft.model_copy(update={"conditions": (*draft.conditions, capacity)})
+    decisions = CandidateReview(
+        candidate_sha256=intake.sha256(),
+        release_id="fictional",
+        knowledge_date=date(2027, 7, 1),
+        decisions=tuple(
+            CandidateDecision(
+                condition_id=c.condition_id,
+                accepted=True,
+                evidence="Test",
+            )
+            for c in intake.conditions
+        ),
+    )
+    release, _ = build_condition_subset(intake, decisions)
+    for day, count in ((date(2027, 6, 30), 261), (date(2027, 7, 1), 262)):
+        result = cost_condition_snapshot(release, day, Decimal(76))
+        assert_that(
+            Fraction(result.exact_total_numerator, result.exact_total_denominator)
+            == Fraction(1087660, count),
+        )
+    shifted = tuple(boundary + timedelta(days=1) for boundary in boundaries)
+    with pytest.raises(ValueError, match="financial year"):
+        select(dates=calendar.model_copy(update={"boundaries": shifted}))
+    with pytest.raises(ValueError, match="source"):
+        select(conversion=basis.model_copy(update={"sources": ()}))
+    with pytest.raises(ValueError, match="held primary"):
+        select(registry=SourceRegistry(records=(salary_source,)))
+    short = divisor_source.model_copy(update={"verified_through": date(2027, 7, 1)})
+    expired = select(registry=SourceRegistry(records=(salary_source, short)))
+    with pytest.raises(ValueError, match="verified source"):
+        build_condition_subset(
+            expired,
+            decisions.model_copy(
+                update={
+                    "candidate_sha256": expired.sha256(),
+                    "decisions": decisions.decisions[:2],
+                },
+            ),
+        )

@@ -2,6 +2,7 @@
 """Bind reviewed candidate conditions to an accepted costing release."""
 
 import json
+from calendar import JULY, SATURDAY
 from datetime import time, timedelta
 from hashlib import sha256
 from itertools import pairwise
@@ -20,6 +21,7 @@ from microcosting_healthworkforce.conditions import (
     Condition,
     ConditionRelease,
     OptionalEmploymentBasis,
+    PayrollDivisorEvidence,
     PayrollSalaryDivisor,
     WorkbookConditionOrigin,
 )
@@ -743,8 +745,39 @@ class FortnightlySalaryBasis(BaseModel):
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     full_time_minutes_per_week: int = Field(gt=0, le=7 * 24 * 60)
-    annual_share: Fraction = Field(gt=0, le=1)
+    annual_share: Annotated[Fraction, Field(gt=0, le=1)] | Literal["ten_weekdays"]
+    sources: tuple[PayrollDivisorEvidence, ...] = Field(
+        default=(),
+        exclude_if=lambda refs: not refs,
+    )
     citation: str = Field(pattern=r"\S")
+
+
+def _salary_shares(
+    basis: FortnightlySalaryBasis,
+    start: date,
+    end: date,
+) -> Iterable[tuple[date, date, Fraction, str]]:
+    """Split only on reviewed fortnight boundaries when the July year changes."""
+    if isinstance(basis.annual_share, Fraction):
+        yield start, end, basis.annual_share, str(basis.annual_share)
+        return
+    if not basis.sources:
+        msg = "The ten-weekday calculation requires a divisor source"
+        raise ValueError(msg)
+    while start < end:
+        july = date(start.year - int(start.month < JULY), JULY, 1)
+        following = july.replace(year=july.year + 1)
+        stop = min(end, following)
+        if (stop - start).days % 14:
+            msg = "Review a fortnight crossing the financial year separately"
+            raise ValueError(msg)
+        weekdays = sum(
+            (july.weekday() + offset) % 7 < SATURDAY
+            for offset in range((following - july).days)
+        )
+        yield start, stop, Fraction(10, weekdays), f"10/{weekdays} weekdays"
+        start = stop
 
 
 def fortnightly_salary_candidate(
@@ -791,37 +824,48 @@ def fortnightly_salary_candidate(
     ):
         msg = "The reviewed week conflicts with published full-time hours"
         raise ValueError(msg)
-    divisor = Fraction(2 * minutes, 60) / basis.annual_share
-    digest = sha256(period.model_dump_json().encode()).hexdigest()
-    salary = Condition(
-        condition_id=wage.candidate_id,
-        component="salary",
-        kind="salary",
-        unit="AUD/year",
-        value=Decimal(wage.amounts_aud["year"]),
-        effective_from=start,
-        effective_to=end,
-        source_id=wage.source_id,
-        source_sha256=wage.source_sha256,
-        citation=(
-            f"{wage.citation} Trigger {wage.trigger_on}, {rule.citation}. "
-            f"{basis.citation} {minutes} minutes/week, {basis.annual_share} "
-            f"of annual pay per fortnight. Period SHA-256 {digest}"
-        ),
-        payroll_salary_divisor=PayrollSalaryDivisor(
-            numerator=divisor.numerator,
-            denominator=divisor.denominator,
-        ),
-        retrospective=rule.retrospective,
-        status="candidate",
+    _check_published_sources(
+        ((ref.source_id, ref.source_sha256) for ref in basis.sources),
+        sources,
     )
+    digest = sha256(period.model_dump_json().encode()).hexdigest()
+    conditions: list[Condition] = []
+    for left, right, share, factor in _salary_shares(basis, start, end):
+        divisor = Fraction(2 * minutes, 60) / share
+        conditions.append(
+            Condition(
+                condition_id=wage.candidate_id
+                if left == start
+                else f"{wage.candidate_id}:{left}",
+                component="salary",
+                kind="salary",
+                unit="AUD/year",
+                value=Decimal(wage.amounts_aud["year"]),
+                effective_from=left,
+                effective_to=right,
+                source_id=wage.source_id,
+                source_sha256=wage.source_sha256,
+                citation=(
+                    f"{wage.citation} Trigger {wage.trigger_on}, {rule.citation}. "
+                    f"{basis.citation} {minutes} minutes/week, {factor} "
+                    f"of annual pay per fortnight. Period SHA-256 {digest}"
+                ),
+                payroll_salary_divisor=PayrollSalaryDivisor(
+                    numerator=divisor.numerator,
+                    denominator=divisor.denominator,
+                    sources=basis.sources,
+                ),
+                retrospective=rule.retrospective,
+                status="candidate",
+            ),
+        )
     return ConditionCandidateSet(
         candidate_id=sha256(raw).hexdigest(),
         jurisdiction=rule.jurisdiction,
         employer=rule.employer,
         classification=rule.classification,
         sources=sources,
-        conditions=(salary,),
+        conditions=tuple(conditions),
     )
 
 
