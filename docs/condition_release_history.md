@@ -541,6 +541,45 @@ overlap with other payments before accepting a quote in a scoped
 or `events` for dated quantities. It prices the supplied quantities only.
 [Source and period checks](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-allowance-determination-and-nursing-rates--18-december-2026)
 
+### Check progression and a weekly qualification allowance
+
+Use `price_progression_week` when you have reviewed a service-year
+barrier and a separate weekly allowance. Supply the wage quote IDs
+for the chosen classification, the proposed year in the request and,
+when required, the year of the rate actually in receipt. The allowance
+must have its own quote ID, distinct from every wage in the mapping.
+
+```python
+from microcosting_healthworkforce.qualification_progression import (
+    WeeklyQualificationAllowance,
+    price_progression_week,
+)
+
+allowance = WeeklyQualificationAllowance(
+    quote_id="training-supplement",
+    accepted_codes=frozenset({"fictional-training"}),
+    minimum_year_in_receipt=4,
+    year_in_receipt=3,
+)
+decision, result = price_progression_week(
+    release,
+    barrier,
+    request,
+    {3: "step-three", 4: "step-four"},
+    allowance=allowance,
+)
+```
+
+In this fictional example a qualifying request for year four can
+advance while the rate in receipt is still year three. The result
+prices one week at the proposed step and omits the supplement.
+`decision.allowance_year_met` is false. Check
+`decision.allowance_qualification_met` separately. Both properties
+return `None` if the caller supplied no allowance rule. A rule with no
+minimum year passes the year check. A missing required year or a blocked
+advance raises an error. Keep the decision with the result to retain
+the allowance terms even when no allowance line was priced.
+
 ### Review the first fortnight of an annual allowance
 
 Use this helper when a published annual amount is paid fortnightly and

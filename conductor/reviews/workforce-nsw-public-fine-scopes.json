@@ -481,6 +481,27 @@
         "nsw-irc-770-c9901",
         "nsw-health-professional-salaries-award-2025"
       ]
+    },
+    {
+      "scope_id": "nsw-lab-series-principal",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Principal Hospital Scientist",
+      "classification": "Principal Hospital Scientist (Principal Scientific Officer)",
+      "pay_point": "Years 1 to 10 per week",
+      "instrument_family": "NSW health salary awards, Table 1, 2021–2026 pay triggers",
+      "source_ids": [
+        "nsw-professional-salaries-2021-archive",
+        "nsw-professional-salaries-2022-archive",
+        "nsw-professional-salaries-2023-archive",
+        "nsw-professional-salaries-2024-archive",
+        "nsw-irc-770-c9400",
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-irc-770-c9688",
+        "nsw-irc-770-c9901",
+        "nsw-health-professional-salaries-award-2025"
+      ]
     }
   ],
   "links": [
@@ -718,6 +739,14 @@
     },
     {
       "scope_id": "nsw-lab-series-senior",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-lab-series-principal",
       "broad": {
         "jurisdiction": "NSW",
         "profession_family": "health_science_pathology",
