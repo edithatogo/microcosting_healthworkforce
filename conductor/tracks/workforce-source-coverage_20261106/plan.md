@@ -3779,8 +3779,31 @@ The checked source hashes are the two registry editions used in the
 | Electricity | Clause 45, pp. 51–52. Check locality, metering, charges and the alternative dependant or work-pattern criteria. Review service exclusions and contributory treatment. Part C lists expense allowances. Clause 35.5 on p. 39 does not by itself establish their divisor. |
 | Preserved reference | Clause 54.1, p. 57 and Schedule 11 Part D from p. 246. Review receipt from 29 May 2018, continuity, annual review and By-laws 26 and 49. An earlier commencement requires its own table. |
 
-- [ ] Reconcile the By-law 5 recreation loading reference with the
-  controlling edition and the applicable May earnings ceiling. Clause
-  86.1 on p. 86 also needs prior accrual and any shift penalty alternative.
-  Keep the annual amount out of flat payments. None of these comparisons
-  verifies an employee's appointment or a payroll calendar.
+- [x] Check the [January benchmark](#january-nt-recreation-sources--18-december-2026)
+  separately from the later clause 86.1 and the agency review.
+
+### January NT recreation sources — 18 December 2026
+
+- [x] Reconcile the general NTPS clause 88.1 calculation with the May
+  2025 earnings benchmark and the reissued schedule.
+- [ ] Check continued operation, variations, the appointment and applicable
+  schedule for any actual use. Keep other By-law 5 cohorts under review.
+
+The [FWC register, PDF p. 125](https://web.archive.org/web/20240118175052id_/https://www.fwc.gov.au/documents/agreements/resources/agreements2022.pdf#page=125)
+identifies AE515498 and PR739920. The [corrected agreement](https://web.archive.org/web/20250312174341id_/https://ocpe.nt.gov.au/__data/assets/pdf_file/0004/513193/ntps-2021-2025-enterprise-agreement.pdf#page=85)
+records operation from 7 April 2022 and nominal expiry on 10 August
+2025 (PDF pp. 2–4). The successor began on 6 February 2026.
+Neither nominal expiry nor the successor verifies the intervening
+January appointment. For the general agreement case, clause 7.3
+(p. 20) excludes a separate By-law 5 calculation.
+
+The [ABS May 2025 workbook](https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/average-weekly-earnings-australia/may-2025/63020013G.xlsx),
+Table 13G, Data1!D72, original NT male total earnings A85005414W,
+gives AUD 1,811. This matches the amount printed on p. 2 of the
+reissue. The adjacent full-time adult total is a different series.
+Use the earnings observation directly for clause 88.1 (p. 85).
+Cap 17.5% of prior-year accrued leave value at that amount. Substitute
+shift penalties only if they exceed the ceiling. Review clause 76
+(p. 73) and clauses 88.2–88.3 (p. 86) separately for any payment.
+The [source register](../../reviews/workforce-nt-recreation-sources.json)
+pins both inputs and leaves the candidate grid unchanged.
