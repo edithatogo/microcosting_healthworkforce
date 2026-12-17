@@ -892,3 +892,153 @@ def test_sharing_requires_supported_parameters_and_row_aware_sampler(
     first["parameter_to_vary"] = "salary"
     with pytest.raises(ValueError, match="Unsupported PSA sharing"):
         execute("api", scoped, tmp_path)
+
+
+@pytest.fixture
+def paired(simulation: dict[str, Any]) -> dict[str, Any]:
+    """Pair two different marginal families with a third, unpaired draw."""
+    simulation["frame"] = simulation["frame"].with_columns(
+        pl.col("salary").alias("pay"),
+        pl.lit(0.0).alias("bonus"),
+    )
+    mapping = {"salary": "pay", "rate": "rate", "bonus": "bonus"}
+    simulation["formulas"]["formulas"][0].update(
+        parameters=list(mapping),
+        expression="salary * (1 + rate) + bonus",
+    )
+    simulation["formulas"]["outputs"][0]["parameter_mapping"] = mapping
+    simulation["iterations"] = 9
+    simulation["record_psa_draws"] = True
+    simulation["scenarios"][0]["distribution"]["std_dev"] = 0.1
+    simulation["scenarios"].extend(
+        [
+            {
+                "parameter_to_vary": "salary",
+                "distribution": {"type": "uniform", "min": 100.0, "max": 200.0},
+                "rank_pairing": {
+                    "version": 1,
+                    "period": "Y0",
+                    "basis": "Synthetic stress comparison",
+                    "directions": {"rate": "reverse"},
+                },
+            },
+            {
+                "parameter_to_vary": "bonus",
+                "distribution": {"type": "gamma", "shape": 2.0, "scale": 3.0},
+            },
+        ],
+    )
+    return simulation
+
+
+@pytest.mark.parametrize("direction", ["same", "reverse"])
+def test_empirical_pairing_preserves_seeded_values_and_costs(
+    paired: dict[str, Any],
+    tmp_path: Path,
+    direction: str,
+) -> None:
+    """Compare paired and untouched values with the original NumPy stream."""
+    pairing = paired["scenarios"][1]["rank_pairing"]
+    pairing["directions"]["rate"] = direction
+    rng = default_rng(paired["seed"])
+    base = [
+        (rng.normal(1.0, 0.1), rng.uniform(100, 200), rng.gamma(2, 3))
+        for _ in range(paired["iterations"])
+    ]
+    api = execute("api", paired, tmp_path)
+    assert_that(api.equals(execute("runner", paired, tmp_path)))
+    receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
+    info = receipt["draw_application"]
+    assert_that(info["parameter_sampling"] == "empirical_rank_pairing")
+    assert_that(info["rank_pairing"] == {"salary": pairing})
+    assert_that(info["independent_iterations"] is False)
+    archive = (tmp_path / receipt["draws_file"]).read_text().splitlines()
+    draws = [json.loads(s)["values_by_column"] for s in archive]
+    assert_that([d["pay"] for d in draws] == [b[1] for b in base])
+    assert_that([d["bonus"] for d in draws] == [b[2] for b in base])
+    by_pay = sorted(draws, key=lambda row: row["pay"])
+    rates = sorted((b[0] for b in base), reverse=direction == "reverse")
+    assert_that([d["rate"] for d in by_pay] == rates)
+    expected = [d["pay"] * (1 + d["rate"]) + d["bonus"] for d in draws]
+    assert_that(api["mean_cost"].to_list() == pytest.approx(expected, rel=1e-15))
+
+
+@pytest.mark.parametrize("target", ["salary", "missing"])
+def test_bad_rank_reference_preserves_results(
+    paired: dict[str, Any],
+    tmp_path: Path,
+    target: str,
+) -> None:
+    """Reject self-pairing and undeclared targets before replacing any output."""
+    paired["scenarios"][1]["rank_pairing"]["directions"] = {target: "same"}
+    results = tmp_path / "psa_results.csv"
+    results.write_text("prior")
+    with pytest.raises(ValueError, match="rank pairing"):
+        execute("runner", paired, tmp_path)
+    assert_that(results.read_text() == "prior")
+    assert_that(not list(tmp_path.glob("psa_draws-*.jsonl")))
+
+
+def test_rank_pairing_rejects_ambiguous_or_constant_draws(
+    paired: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """Require one anchor and actual variation in each participating column."""
+    scenarios = paired["scenarios"]
+    scenarios[0]["rank_pairing"] = scenarios[1]["rank_pairing"]
+    with pytest.raises(ValueError, match="one rank pairing"):
+        execute("api", paired, tmp_path)
+    del scenarios[0]["rank_pairing"]
+    scenarios[0]["distribution"]["std_dev"] = 0.0
+    with pytest.raises(ValueError, match="distinct"):
+        execute("api", paired, tmp_path)
+
+
+def test_rank_pairing_preserves_iteration_order_for_ties(
+    paired: dict[str, Any],
+) -> None:
+    """Pair two columns in opposite directions without shuffling the anchor."""
+    paired["scenarios"][1]["rank_pairing"]["directions"]["bonus"] = "same"
+    rows = [(1.0, 20.0, 6.0), (2.0, 10.0, 5.0), (3.0, 20.0, 4.0)]
+    with patch(
+        "microcosting_healthworkforce.psa_simulation.sample_distribution",
+        side_effect=[v for row in rows for v in row],
+    ):
+        draws = list(
+            parameter_draws(
+                paired["scenarios"],
+                parameter_mapping(paired["formulas"]),
+                set(paired["frame"].columns),
+                SimulationSpec(iterations=len(rows), seed=0),
+            ),
+        )
+    assert_that(
+        [tuple(s.values()) for s in draws]
+        == [
+            (2.0, 20.0, 5.0),
+            (3.0, 10.0, 4.0),
+            (1.0, 20.0, 6.0),
+        ],
+    )
+
+
+@pytest.mark.parametrize("participant", [0, 1])
+def test_rank_pairing_rejects_grouped_participants_before_sampling(
+    scoped: dict[str, Any],
+    tmp_path: Path,
+    participant: int,
+) -> None:
+    """A group-specific column has no single value per iteration to rank."""
+    scoped["scenarios"][0]["rank_pairing"] = {
+        "version": 1,
+        "period": "synthetic year",
+        "basis": "Assumed dependence",
+        "directions": {"professional_development_allowance": "same"},
+    }
+    scoped["scenarios"][participant]["sharing"] = sharing("row")
+    with patch(
+        "microcosting_healthworkforce.psa_simulation.sample_distribution",
+    ) as sample:
+        with pytest.raises(ValueError, match="declared common"):
+            execute("api", scoped, tmp_path)
+        sample.assert_not_called()

@@ -362,6 +362,42 @@ provenance. The published workforce analysis describes gamma fitting and
 bootstrap intervals. The original fit inputs, weighting and resampling settings
 are needed to reproduce those tables. [Published methods and results](https://www.medrxiv.org/content/10.1101/2024.04.09.24305541v3.full.pdf)
 
+### Rank pairing
+
+To compare dependence assumptions with exactly the same sampled values,
+add this field to the `productive_time_factor` entry in a copy of
+`data/psa_scenarios.json`. Pass the copy with `--psa-scenarios` and keep the
+seed, scenario order, distributions and iteration count fixed.
+
+```json
+{
+  "rank_pairing": {
+    "version": 1,
+    "period": "Year 0",
+    "basis": "Illustrative stress comparison only",
+    "directions": {
+      "super_rate": "same",
+      "professional_development_allowance": "reverse"
+    }
+  }
+}
+```
+
+In this example the lowest productive-time draw gets the lowest
+superannuation rate and the highest development allowance. The runner
+preserves the original iteration order, breaks reference ties by iteration
+and leaves all other parameters alone. Use parameter names from the
+scenario, even when input columns have different names. Specify one
+reference and at least one other sampled parameter. Each participant
+needs common sharing and at least two distinct sampled values.
+
+Only this mode buffers the sampled parameter rows before costing.
+`draw_application` records the pairing and marks iterations as dependent.
+Use the result to compare scenario percentiles. The binomial precision
+diagnostic assumes independent iterations and does not apply here. Pairing
+does not estimate correlations or establish a plausible joint model.
+Omit `rank_pairing` for the original independent draws.
+
 ## Static and dynamic microcosting
 
 The original command preserves the legacy workbook model. The separate

@@ -3,6 +3,7 @@
 
 import json
 import math
+from operator import itemgetter
 from typing import Annotated, Literal, Self, TypedDict, Unpack
 lazy from collections.abc import Callable, Iterator
 
@@ -211,13 +212,43 @@ class DrawSharing(DrawApplication):
         return tuple(keys)
 
 
+class RankPairing(DrawApplication):
+    """Reorder existing common draws against one reference parameter."""
+
+    directions: dict[str, Literal["same", "reverse"]] = Field(min_length=1)
+
+    def reorder(
+        self,
+        reference: str,
+        mapping: dict[str, str],
+        samples: list[dict[str, float]],
+    ) -> None:
+        """Keep iteration order and use original iteration to break rank ties."""
+        key = mapping[reference]
+        order = sorted(samples, key=itemgetter(key))
+        message = "PSA rank pairing requires distinct values for each parameter"
+        if order[0][key] == order[-1][key]:
+            raise ValueError(message)
+        for name, direction in self.directions.items():
+            column = mapping[name]
+            values = sorted(
+                (row[column] for row in samples),
+                reverse=direction == "reverse",
+            )
+            if values[0] == values[-1]:
+                raise ValueError(message)
+            for row, value in zip(order, values, strict=True):
+                row[column] = value
+
+
 class PSAScenario(StrictPSAModel):
-    """Name one independently drawn parameter in the declared source order."""
+    """Name one sampled parameter in the declared source order."""
 
     parameter_to_vary: str = Field(min_length=1)
     distribution: Distribution
     application: DrawScope | ProductiveTime | Literal["all"] = "all"
     sharing: DrawSharing | Literal["common"] = "common"
+    rank_pairing: RankPairing | None = None
 
     @model_validator(mode="after")
     def validate_scope(self) -> Self:
@@ -303,11 +334,39 @@ def parameter_draws(
         raise ValueError(message)
     handlers = DRAW_CALLBACKS.validate_python(callbacks)
     plan = _draw_plan(declared, targets, columns, handlers, spec.seed)
-    for _ in range(spec.iterations):
-        yield {
-            key: sample_distribution(distribution, rng)
-            for key, distribution, rng in plan
-        }
+    draws = (
+        {key: sample_distribution(distribution, rng) for key, distribution, rng in plan}
+        for _ in range(spec.iterations)
+    )
+    yield from _apply_pairing(declared, mapping, draws)
+
+
+def _apply_pairing(
+    declared: list[PSAScenario],
+    mapping: dict[str, str],
+    draws: Iterator[dict[str, float]],
+) -> Iterator[dict[str, float]]:
+    """Only the explicit sensitivity comparison needs the whole sample."""
+    requests = [
+        (s.parameter_to_vary, s.rank_pairing)
+        for s in declared
+        if s.rank_pairing is not None
+    ]
+    if not requests:
+        yield from draws
+        return
+    if len(requests) != 1:
+        message = "Specify only one rank pairing per PSA run"
+        raise ValueError(message)
+    reference, pairing = requests[0]
+    common = {s.parameter_to_vary for s in declared if s.sharing == "common"}
+    members = {reference, *pairing.directions}
+    if reference in pairing.directions or not members <= common:
+        message = "PSA rank pairing requires distinct, declared common parameters"
+        raise ValueError(message)
+    samples = list(draws)
+    pairing.reorder(reference, mapping, samples)
+    yield from samples
 
 
 def _draw_plan(
