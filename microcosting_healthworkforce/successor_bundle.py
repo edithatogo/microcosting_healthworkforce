@@ -17,6 +17,7 @@ from microcosting_healthworkforce.source_coverage_handoff import load_coverage_h
 from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
 from microcosting_healthworkforce.workbook_development import review_development
 from microcosting_healthworkforce.workbook_input_lineage import trace_workbook_inputs
+from microcosting_healthworkforce.workbook_superannuation import review_superannuation
 lazy from microcosting_healthworkforce.source_registry import SourceRegistry
 
 _DEFAULT_WAGE_CANDIDATES = Path(
@@ -116,6 +117,38 @@ def _wage_batches(
     return batches, changes
 
 
+def _allowance_batches(
+    inputs: list[bytes],
+    sources: SourceRegistry,
+) -> list[dict[str, object]]:
+    """Bind allowance batches without repeated rate or gap identities."""
+    allowance_batches: list[dict[str, object]] = []
+    allowance_ids: set[tuple[str, str]] = set()
+    for raw in inputs:
+        allowance_candidates = PublishedAllowanceCandidates.model_validate_json(raw)
+        allowance_candidates.check_sources(sources)
+        batch_ids = {
+            (allowance_candidates.source_id.casefold(), item.allowance_id.casefold())
+            for schedule in allowance_candidates.schedules
+            for item in schedule.rates
+        }
+        batch_ids.update(
+            (allowance_candidates.source_id.casefold(), gap.condition_id.casefold())
+            for gap in allowance_candidates.gaps
+        )
+        if allowance_ids.intersection(batch_ids):
+            msg = "Published allowance identities must be unique across batches"
+            raise ValueError(msg)
+        allowance_ids.update(batch_ids)
+        allowance_batches.append(
+            {
+                **allowance_candidates.model_dump(mode="json"),
+                "input_sha256": sha256(raw).hexdigest(),
+            },
+        )
+    return allowance_batches
+
+
 def _funding_batches(
     inputs: list[bytes],
     sources: SourceRegistry,
@@ -158,6 +191,11 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         action="store_true",
         help="review historical development inputs without pricing",
     )
+    parser.add_argument(
+        "--superannuation-crosswalk",
+        action="store_true",
+        help="compare historical contribution rates without assigning eligibility",
+    )
     return parser.parse_args(argv)
 
 
@@ -181,6 +219,13 @@ def main(argv: list[str] | None = None) -> None:
         "source_coverage": coverage.payload(),
     }
     changes = ["Bind the historical field dispositions and reviewed source handoff."]
+    if args.superannuation_crosswalk:
+        registry = Path("conductor/reviews/workforce-historical-super-sources.json")
+        (sources,) = _read_candidates(args.root, [registry])
+        data["superannuation_crosswalk"] = review_superannuation(catalog, sources)
+        changes.append(
+            "Compare historical contribution rates on separate earnings bases.",
+        )
     if args.development_crosswalk:
         data["development_crosswalk"] = review_development(
             catalog,
@@ -197,30 +242,7 @@ def main(argv: list[str] | None = None) -> None:
     elif wage_batches:
         data["published_wage_batches"] = wage_batches
 
-    allowance_batches: list[dict[str, object]] = []
-    allowance_ids: set[tuple[str, str]] = set()
-    for raw in raw_allowances:
-        allowance_candidates = PublishedAllowanceCandidates.model_validate_json(raw)
-        allowance_candidates.check_sources(coverage.portfolio.sources)
-        batch_ids = {
-            (allowance_candidates.source_id.casefold(), item.allowance_id.casefold())
-            for schedule in allowance_candidates.schedules
-            for item in schedule.rates
-        }
-        batch_ids.update(
-            (allowance_candidates.source_id.casefold(), gap.condition_id.casefold())
-            for gap in allowance_candidates.gaps
-        )
-        if allowance_ids.intersection(batch_ids):
-            msg = "Published allowance identities must be unique across batches"
-            raise ValueError(msg)
-        allowance_ids.update(batch_ids)
-        allowance_batches.append(
-            {
-                **allowance_candidates.model_dump(mode="json"),
-                "input_sha256": sha256(raw).hexdigest(),
-            },
-        )
+    allowance_batches = _allowance_batches(raw_allowances, coverage.portfolio.sources)
     if len(allowance_batches) == 1:
         data["published_allowances"] = allowance_batches[0]
     elif allowance_batches:

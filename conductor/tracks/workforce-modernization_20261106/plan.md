@@ -151,6 +151,12 @@ parity, the conditional precision diagnostic or the migration closure:
 
 - [~] Establish an uncertainty specification and evidence for the
   superannuation and allowance distributions, their units, periods and eligibility.
+  - [x] Compare [all 25 workbook rates](../../reviews/psa-prior-provenance-20261106.md#reproduce-the-queensland-sensitivity)
+    with the common draw. Retaining J22–J26 increases the expected annual
+    mean by AUD 511.95 under the exploratory assumptions. The installed
+    wheel matched all three retained seed-77 draws and the independent
+    differences using the saved prepared input. Scientific qualification
+    and recovery of the original annual run remain open.
 - [~] Resolve productive-time semantics and support, including values above one;
   version any scientifically justified model change rather than silently clipping.
 - [~] Establish or elicit dependence and the appropriate common versus

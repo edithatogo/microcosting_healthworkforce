@@ -11,7 +11,10 @@ from microcosting_healthworkforce.reimbursement import (
     sa_consultant_development_caps,
     vic_specialist_cme_annual_cap,
 )
-from microcosting_healthworkforce.workbook_profile import load_candidate_profile
+from microcosting_healthworkforce.workbook_profile import (
+    PRICE_ROLES,
+    load_candidate_profile,
+)
 lazy from microcosting_healthworkforce.source_registry import SourceRegistry
 lazy from microcosting_healthworkforce.workbook_catalog import WorkbookCatalog
 
@@ -37,7 +40,7 @@ class _Reference:
     amount: Fraction | None
     evidence_needed: str
     sources: tuple[_Edition, ...]
-    personnel: str = "Pathologists"
+    personnel: str = PRICE_ROLES[-1]
 
 
 _PATHOLOGISTS = (
@@ -136,12 +139,7 @@ _PATHOLOGISTS = (
 )
 
 
-_OTHER_ROLES = (
-    "Lab technician",
-    "Medical scientist",
-    "Admin staff",
-    "Bioinformatics staff",
-)
+_OTHER_ROLES = PRICE_ROLES[:-1]
 _HPDO3 = _Edition(
     "qld-health-hpdo-agreement-3-2019",
     "4c75a431aa7b47f9f15ff99a8cecaae11824c7a03c6b63d1de4c4925266c62f0",

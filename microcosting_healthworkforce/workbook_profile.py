@@ -19,6 +19,15 @@ if TYPE_CHECKING:
     from microcosting_healthworkforce.workbook_catalog import WorkbookCatalog
 
 
+PRICE_ROLES = (
+    "Lab technician",
+    "Medical scientist",
+    "Admin staff",
+    "Bioinformatics staff",
+    "Pathologists",
+)
+
+
 @dataclass(frozen=True)
 class RegionCoverage:
     """Connect one physical region to its candidate section identities."""

@@ -913,6 +913,11 @@ reuse-rights review. The [costing handoff](../workforce-conditions-costing-v2_20
 records the candidate extraction and its limits.
 
 - [~] Task: Recover the original instrument editions and supporting schedules.
+  - [x] Distinguish [eight held historical sources](../../reviews/workforce-historical-super-sources.json)
+    for column J. Verify both general rates and quarterly caps, the
+    Queensland transition, the prior-year top-up target and the later
+    recurring rate. The comparison registry is separate from the wage
+    inventory. All employer and scheme assignments remain open.
   - [x] Link the [September 2021 medical award](https://www.qirc.qld.gov.au/sites/default/files/medical_officers_010921.pdf#page=20)
     and the two medical agreements to the [three staff specialist comparisons](../../reviews/qld-eb11-workbook-reconciliation-20261106.md#staff-specialist-pay-points-and-award-floors).
     The inventory now holds 277 source records and 272 distinct fingerprints.
