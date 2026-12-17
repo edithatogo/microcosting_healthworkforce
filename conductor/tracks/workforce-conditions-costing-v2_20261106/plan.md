@@ -4386,3 +4386,21 @@ The private candidate now holds 4,038 wage and 243 allowance rows.
 The 91 matched files cover 3,891 wages and 201 allowances. The original
 NT agreement still accounts for the other 147 wages and 42 allowances.
 [Review and pricing example](../../../docs/condition_release_history.md#check-progression-and-a-weekly-qualification-allowance)
+
+### NT annual allowance costing — 18 December 2026
+
+- [x] Bind the reissue to the
+  [agreement provisions](../workforce-source-coverage_20261106/plan.md#nt-annual-allowance-sources--18-december-2026).
+  Commit `44ca961` adds the [annual allowance mode](../../../docs/unit_quote_cli.md#nt-annual-allowances)
+  for one reviewed NTPS case. It keeps annual references separate from
+  electricity payments and a claim with an airfare limit.
+
+Two regressions first admitted a numeric confirmation and a mispriced
+quote. Both now fail closed. The three affected suites passed 54 tests
+on Python 3.15.2, with Ruff, strict type checks and the commit hooks.
+An isolated wheel outside the checkout matched 32 fictional electricity
+cases, 15 single-claim cases and one preserved reference. The installed
+CLI agreed on one case for each of the eleven rates. All eleven attempts
+to use the actual unresolved scopes were rejected. The source grid
+remains under review. Advances, multi-year claims, payroll contributions,
+agency overrides and the separate leave loading require their own evidence.

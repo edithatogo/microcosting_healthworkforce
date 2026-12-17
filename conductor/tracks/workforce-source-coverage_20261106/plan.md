@@ -3755,3 +3755,32 @@ The additional principal scope brings the inventory to 479 scopes and 708
 links. Of 300 files, 268 matched. The same 40 detailed scopes still lack
 one or more files. Keep employee eligibility and equivalence decisions open.
 See the [conditional price checks](../workforce-conditions-costing-v2_20261106/plan.md#senior-and-principal-scientist-progression--18-december-2026).
+
+### NT annual allowance sources — 18 December 2026
+
+- [x] Match eleven annual amounts to the agreement's separate timing
+  and eligibility provisions. Source commit `44ca961` checks both editions.
+
+On 18 December 2026 a second extraction of the
+[reissued determination, PDF pages 3–4](https://ocpe.nt.gov.au/__data/assets/pdf_file/0010/1605979/determination1-2026-re-issued-annual-review-allowances.PDF#page=3)
+matched all eight electricity bands, both NTPS development amounts and
+the preserved annual reference. The first page reserves authorised agency
+rates. Earlier payments from 1 January through 8 April require a separate
+credit reconciliation. Retain the schedule's approval and date evidence.
+
+The references below are PDF pages of the
+[NTPS 2025–29 agreement](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf).
+The checked source hashes are the two registry editions used in the
+[units CLI](../../../docs/unit_quote_cli.md#nt-annual-allowances).
+
+| Record | Evidence and remaining review |
+| --- | --- |
+| Development | Clause 38.3, pp. 44–46 and Schedule 11 Part C, p. 245. Confirm professional stream, service at 1 January, contracted share, annual claim history, approval and supporting expenditure. Apply the conference airfare limit inside the annual limit. |
+| Electricity | Clause 45, pp. 51–52. Check locality, metering, charges and the alternative dependant or work-pattern criteria. Review service exclusions and contributory treatment. Part C lists expense allowances. Clause 35.5 on p. 39 does not by itself establish their divisor. |
+| Preserved reference | Clause 54.1, p. 57 and Schedule 11 Part D from p. 246. Review receipt from 29 May 2018, continuity, annual review and By-laws 26 and 49. An earlier commencement requires its own table. |
+
+- [ ] Reconcile the By-law 5 recreation loading reference with the
+  controlling edition and the applicable May earnings ceiling. Clause
+  86.1 on p. 86 also needs prior accrual and any shift penalty alternative.
+  Keep the annual amount out of flat payments. None of these comparisons
+  verifies an employee's appointment or a payroll calendar.
