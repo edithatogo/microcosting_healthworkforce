@@ -3537,3 +3537,33 @@ Keep all 16 rows for comparison only. Resolve these differences first.
 - Review clause 46 for non-casual status, approval, leave, higher duties,
   part-time hours and the mutually exclusive AHP3 categories. Check the
   dates against commencement and the pay calendar before use.
+
+### ACT fortnightly salary review — 18 December 2026
+
+- [x] Check the conversion clauses and the salary handoff for the six
+  registered ACT nursing and other occupational agreements.
+
+The [nursing and midwifery agreement](#act-nursing-and-midwifery-wages--3-december-2026)
+gives the annual share in clause 12.3.1 on PDF page 19. For the
+[five other agreements](#registered-act-role-wages--3-december-2026),
+clause C3.3.1 gives the same fraction. The table identifies the pages in
+the six files matched to the registered SHA-256 values.
+
+| ACT agreement | Conversion page | Salary sequences | Annual amounts |
+| --- | ---: | ---: | ---: |
+| Nursing and midwifery | 19 | 61 | 183 |
+| Health professional | 50 | 26 | 78 |
+| Technical and other professionals | 49 | 5 | 20 |
+| Support services | 51 | 7 | 28 |
+| Administrative and related classifications | 46 | 12 | 60 |
+| Ambulance service | 46 | 4 | 16 |
+| Total | | 115 | 385 |
+
+Each full fortnight uses 12/313 of annual pay. The
+[installed comparison](../workforce-conditions-costing-v2_20261106/plan.md#first-full-salary-fortnight--18-december-2026)
+used 76 fictional hours to isolate the conversion. Ordinary hours depend
+on the position and roster. In particular, nursing clause 79.5 (PDF
+page 61) supplies an overtime divisor. Check ordinary hours under clause
+55 (PDF page 46) separately. Review the 44-hour ambulance roster terms
+before using its base column. All six source scopes remain unresolved
+for actual appointments.

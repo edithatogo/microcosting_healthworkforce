@@ -4,6 +4,7 @@
 import json
 from datetime import time, timedelta
 from hashlib import sha256
+from itertools import pairwise
 from typing import Annotated, Literal, Self
 from urllib.parse import quote as escape_identifier
 from zoneinfo import ZoneInfo
@@ -19,11 +20,13 @@ from microcosting_healthworkforce.conditions import (
     Condition,
     ConditionRelease,
     OptionalEmploymentBasis,
+    PayrollSalaryDivisor,
     WorkbookConditionOrigin,
 )
 from microcosting_healthworkforce.pay_period_effective import (
     FirstFullPeriodRule,
     PeriodCalendar,
+    ResolvedPeriod,
     first_full_period,
 )
 from microcosting_healthworkforce.unit_quotes import UnitQuote
@@ -154,17 +157,12 @@ class ReviewedWageStart(BaseModel):
     reviewed: Literal[True]
 
 
-def review_first_full_wage_start(
+def _first_wage_period(
     wage: PublishedWageCandidate,
-    *,
     rule: FirstFullPeriodRule,
     calendar: PeriodCalendar,
     sources: SourceRegistry,
-    reviewed_on: date,
-) -> ReviewedWageStart:
-    """Resolve a date-only wage without inferring an employer's pay cycle."""
-    wage = PublishedWageCandidate.model_validate(wage.model_dump())
-    rule = FirstFullPeriodRule.model_validate(rule.model_dump())
+) -> ResolvedPeriod:
     zone = ZoneInfo(rule.timezone)
     trigger = rule.trigger_at.astimezone(zone)
     if (
@@ -184,6 +182,21 @@ def review_first_full_wage_start(
     if wage.last_published_day and period.effective_date > wage.last_published_day:
         msg = "The first full pay period starts after the table ends"
         raise ValueError(msg)
+    return period
+
+
+def review_first_full_wage_start(
+    wage: PublishedWageCandidate,
+    *,
+    rule: FirstFullPeriodRule,
+    calendar: PeriodCalendar,
+    sources: SourceRegistry,
+    reviewed_on: date,
+) -> ReviewedWageStart:
+    """Resolve a date-only wage without inferring an employer's pay cycle."""
+    wage = PublishedWageCandidate.model_validate(wage.model_dump())
+    rule = FirstFullPeriodRule.model_validate(rule.model_dump())
+    period = _first_wage_period(wage, rule, calendar, sources)
     if rule.retrospective and rule.retrospective.as_known_at > reviewed_on:
         msg = "Retrospective knowledge postdates the wage review"
         raise ValueError(msg)
@@ -704,6 +717,114 @@ class ConditionCandidateSet(BaseModel):
         return sha256(content.encode("utf-8")).hexdigest()
 
 
+def _local_fortnights(
+    period: ResolvedPeriod,
+    *,
+    through_calendar: bool = False,
+) -> tuple[date, date]:
+    boundaries = (period.starts_at, period.ends_at)
+    if through_calendar:
+        supplied = period.calendar.boundaries
+        first = supplied.index(period.starts_at)
+        # A missing boundary around the trigger would delay the increase.
+        if period.rule.trigger_at < period.starts_at:
+            first -= 1
+        boundaries = supplied[first:]
+    zone = ZoneInfo(period.rule.timezone)
+    for start, end in pairwise(stop.astimezone(zone) for stop in boundaries):
+        if start.time() != time.min or end != start + timedelta(weeks=2):
+            msg = "Expected a complete payroll-local fortnight starting at midnight"
+            raise ValueError(msg)
+    return period.effective_date, boundaries[-1].astimezone(zone).date()
+
+
+class FortnightlySalaryBasis(BaseModel):
+    """Reviewed full-time week and share of annual pay for a complete fortnight."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    full_time_minutes_per_week: int = Field(gt=0, le=7 * 24 * 60)
+    annual_share: Fraction = Field(gt=0, le=1)
+    citation: str = Field(pattern=r"\S")
+
+
+def fortnightly_salary_candidate(
+    batch: PublishedWageCandidates,
+    *,
+    rule: FirstFullPeriodRule,
+    calendar: PeriodCalendar,
+    sources: SourceRegistry,
+    basis: FortnightlySalaryBasis,
+) -> ConditionCandidateSet:
+    """Bind annual pay from the first full period to the last supplied boundary."""
+    # Nested allowance fractions have a JSON string representation.
+    raw = batch.model_dump_json().encode()
+    batch = PublishedWageCandidates.model_validate_json(raw)
+    batch.check_sources(sources)
+    rule = FirstFullPeriodRule.model_validate(rule.model_dump())
+    basis = FortnightlySalaryBasis.model_validate(dict(basis))
+    wage = next((r for r in batch.records if r.candidate_id == rule.rule_id), None)
+    if wage is None or "year" not in wage.amounts_aud:
+        msg = "Expected a published annual salary matching the rule ID"
+        raise ValueError(msg)
+    period = _first_wage_period(wage, rule, calendar, sources)
+    start, end = _local_fortnights(period, through_calendar=True)
+    if wage.last_published_day and wage.last_published_day < end - timedelta(days=1):
+        msg = "The salary table ends before the last supplied boundary"
+        raise ValueError(msg)
+    last_start = end - timedelta(weeks=2)
+    if any(
+        r.candidate_id != wage.candidate_id
+        and r.source_id == wage.source_id
+        and r.classification == wage.classification
+        and wage.trigger_on <= r.trigger_on < end
+        and (r.date_basis != "first_full_pay_period" or r.trigger_on <= last_start)
+        for r in batch.records
+    ):
+        msg = "A competing salary row may apply within this calendar"
+        raise ValueError(msg)
+    minutes = basis.full_time_minutes_per_week
+    if any(
+        row.basis == "full_time_ordinary"
+        and wage.candidate_id in row.wage_candidate_ids
+        and row.minutes_per_week != minutes
+        for row in batch.ordinary_hours
+    ):
+        msg = "The reviewed week conflicts with published full-time hours"
+        raise ValueError(msg)
+    divisor = Fraction(2 * minutes, 60) / basis.annual_share
+    digest = sha256(period.model_dump_json().encode()).hexdigest()
+    salary = Condition(
+        condition_id=wage.candidate_id,
+        component="salary",
+        kind="salary",
+        unit="AUD/year",
+        value=Decimal(wage.amounts_aud["year"]),
+        effective_from=start,
+        effective_to=end,
+        source_id=wage.source_id,
+        source_sha256=wage.source_sha256,
+        citation=(
+            f"{wage.citation} Trigger {wage.trigger_on}, {rule.citation}. "
+            f"{basis.citation} {minutes} minutes/week, {basis.annual_share} "
+            f"of annual pay per fortnight. Period SHA-256 {digest}"
+        ),
+        payroll_salary_divisor=PayrollSalaryDivisor(
+            numerator=divisor.numerator,
+            denominator=divisor.denominator,
+        ),
+        retrospective=rule.retrospective,
+        status="candidate",
+    )
+    return ConditionCandidateSet(
+        candidate_id=sha256(raw).hexdigest(),
+        jurisdiction=rule.jurisdiction,
+        employer=rule.employer,
+        classification=rule.classification,
+        sources=sources,
+        conditions=(salary,),
+    )
+
+
 def first_full_allowance_candidate(
     grid: PublishedAllowanceCandidates,
     *,
@@ -748,17 +869,13 @@ def first_full_allowance_candidate(
         raise ValueError(msg)
     table, rate, amount = selected
     period = first_full_period(rule, calendar, sources)
-    start = period.starts_at.astimezone(zone)
-    end = period.ends_at.astimezone(zone)
-    if start.time() != time.min or end != start + timedelta(weeks=2):
-        msg = "Expected a complete payroll-local fortnight starting at midnight"
-        raise ValueError(msg)
+    start, end = _local_fortnights(period)
     # A later full-period trigger starts no earlier than the next boundary,
     # unless it falls on or before this start. Calendar changes can split it.
     if any(
         not col.comparison_only
-        and trigger.date() < col.trigger_on < end.date()
-        and (col.date_basis == "calendar" or col.trigger_on <= start.date())
+        and trigger.date() < col.trigger_on < end
+        and (col.date_basis == "calendar" or col.trigger_on <= start)
         for col in table.columns
     ):
         msg = "A later column also applies in the selected fortnight"
@@ -770,8 +887,8 @@ def first_full_allowance_candidate(
         kind="fixed_annual",
         unit="AUD/year",
         value=Decimal(amount),
-        effective_from=start.date(),
-        effective_to=end.date(),
+        effective_from=start,
+        effective_to=end,
         source_id=grid.source_id,
         source_sha256=grid.source_sha256,
         citation=(

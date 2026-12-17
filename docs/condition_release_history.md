@@ -373,6 +373,57 @@ The [NT nursing comparison](../conductor/tracks/workforce-source-coverage_202611
 shows why the actual payroll calendar matters. Do not apply this helper to
 a fixed calendar date or to ambiguous first-pay-period wording.
 
+### Review a fortnightly salary
+
+Use this path for a published annual salary starting in the first full
+pay period. Set the reviewed rule's `rule_id` to the wage candidate ID.
+Supply the whole wage batch and the applicable registry. Include the
+boundary at or before the trigger and every payroll-local midnight
+boundary through the **exclusive end** of the reviewed interval. End
+the calendar at the next salary change or earlier. Start a new review
+if the pay basis changes.
+
+The [ACT comparison](../conductor/tracks/workforce-source-coverage_20261106/plan.md#act-fortnightly-salary-review--18-december-2026)
+uses the following annual share. The 38-hour week is fictional.
+Supply the full-time reference for the position even for a part-time
+employee. Record the applicable provisions in the basis citation.
+
+```python
+from fractions import Fraction
+
+from microcosting_healthworkforce.condition_candidates import (
+    ConditionCandidateSet,
+    FortnightlySalaryBasis,
+    fortnightly_salary_candidate,
+)
+
+salary = fortnightly_salary_candidate(
+    wage_batch,
+    rule=reviewed_rule,
+    calendar=payroll_calendar,
+    sources=applicable_sources,
+    basis=FortnightlySalaryBasis(
+        full_time_minutes_per_week=2280,
+        annual_share=Fraction(12, 313),
+        citation="ACT nursing clause 12.3.1 and fictional 38-hour week",
+    ),
+)
+intake = ConditionCandidateSet.model_validate(
+    salary.model_dump() | {"conditions": (*salary.conditions, paid_hours_candidate)}
+)
+```
+
+Supply a separate `paid_hours` candidate covering the same dates for
+annual capacity. The salary divisor is full-time fortnight hours divided
+by the annual share. Thus 76 hours cost exactly 12/313 of the salary
+before any further components. Use the actual paid quantity for a shorter
+shift. Keep the printed salary, calendar, rule and basis with the review.
+
+[Review the combined intake](#review-candidate-conditions) before using
+a snapshot or activity. The helper checks competing rows within the
+supplied batch. Confirm external variations, coverage and the employer's
+actual pay calendar separately. It does not award overtime or back pay.
+
 ### Review a calendar allowance for a snapshot or dated events
 
 Use `published_allowance_quote` for a duty or measured unit with a printed
