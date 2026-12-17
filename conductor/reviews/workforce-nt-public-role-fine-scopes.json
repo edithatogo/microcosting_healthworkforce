@@ -30,6 +30,18 @@
         "nt-health-sao2-coding-361693",
         "nt-general-2025-2029-schedule-11"
       ]
+    },
+    {
+      "scope_id": "nt-health-technical-stream-pharmacy-technician",
+      "jurisdiction": "NT",
+      "industrial_system": "Northern Territory public sector",
+      "employer_class": "NT Department of Health technical-stream appointment",
+      "occupation": "Pharmacy Technician",
+      "instrument_family": "Amended Determination 1020 of 2026 and NTPS 2025–2029 Enterprise Agreement",
+      "source_ids": [
+        "nt-ocpe-determination-1020-2026-amendment",
+        "nt-general-2025-2029-schedule-11"
+      ]
     }
   ],
   "links": [
@@ -46,6 +58,14 @@
       "broad": {
         "jurisdiction": "NT",
         "profession_family": "administrative_managerial",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nt-health-technical-stream-pharmacy-technician",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "technical_assistant",
         "sector": "public"
       }
     }

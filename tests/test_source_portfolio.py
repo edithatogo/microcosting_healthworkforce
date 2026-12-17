@@ -118,7 +118,7 @@ def test_held_public_wages_preserve_trigger_and_column_dates() -> None:
         Counter(row.source_id for row in wages.records)
         == {
             "tas-ambulance-agreement-2025": 46,
-            "nt-general-2025-2029-schedule-11": 132,
+            "nt-general-2025-2029-schedule-11": 260,
             "nt-ahp-2025-2029-approved-agreement": 124,
             "nt-nurses-midwives-agreement-2022-2026": 168,
         },
@@ -150,6 +150,59 @@ def test_held_public_wages_preserve_trigger_and_column_dates() -> None:
         "tas-ambulance-clinical-support-officer-03-pre-registration-structure-2025-12-01"
     ]
     assert_that(cso.amounts_aud == {"year": "124747"} and "7.2 and 7.3" in cso.citation)
+
+
+def test_nt_technical_grades_are_separate_from_market_allowance() -> None:
+    """The general salary scale cannot identify a technician's grade or premium."""
+    root = Path(__file__).resolve().parents[1]
+    handoff = load_coverage_handoff(root)
+    target = GapTarget("NT", "technical_assistant", "public")
+    (scope,) = handoff.portfolio.targets_for(target)
+    agreement = "nt-general-2025-2029-schedule-11"
+    amendment = "nt-ocpe-determination-1020-2026-amendment"
+    assert_that(scope.source_ids == (amendment, agreement))
+    assert_that(scope.classification is None)
+    assert_that(handoff.decisions[target].default_costing == "excluded")
+    sources = {r.source_id: r for r in handoff.portfolio.sources.records}
+    assert_that(all(sources[k].applicability == "unresolved" for k in scope.source_ids))
+    path = root / "conductor/reviews/workforce-held-public-wage-source-rates.json"
+    wages = PublishedWageCandidates.model_validate_json(path.read_bytes())
+    technical = {
+        row.candidate_id: row
+        for row in wages.records
+        if row.candidate_id.startswith("nt-schedule-11-t")
+    }
+    assert_that(
+        Counter(row.trigger_on for row in technical.values())
+        == dict.fromkeys(
+            (
+                date(2025, 11, 17),
+                date(2026, 8, 10),
+                date(2027, 8, 10),
+                date(2028, 8, 10),
+            ),
+            32,
+        ),
+    )
+    assert_that(
+        all(
+            row.source_id == agreement
+            and row.source_sha256 == sources[agreement].sha256
+            and "PDF p. 238" in row.citation
+            for row in technical.values()
+        ),
+    )
+    first = technical["nt-schedule-11-t1-salary-row-1-2025-11-17"]
+    trainee = technical["nt-schedule-11-trainee-87-t2-salary-row-1-2026-08-10"]
+    last = technical["nt-schedule-11-t6-salary-row-3-2028-08-10"]
+    assert_that(
+        first.date_basis == "calendar" and first.amounts_aud == {"year": "62094"},
+    )
+    assert_that(trainee.date_basis == "first_full_pay_period")
+    assert_that(
+        trainee.amounts_aud == {"year": "63497"} and "2026-08-13" in trainee.citation,
+    )
+    assert_that(last.amounts_aud == {"year": "135059"} and "CPI" in last.citation)
 
 
 def test_historical_wages_bind_held_primary_editions() -> None:
