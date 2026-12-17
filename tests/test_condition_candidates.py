@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from microcosting_healthworkforce.condition_candidates import (
+    CalendarSalaryRule,
     CandidateDecision,
     CandidateGap,
     CandidateReview,
@@ -41,8 +42,10 @@ from microcosting_healthworkforce.condition_history import (
 )
 from microcosting_healthworkforce.conditions import (
     PayrollDivisorEvidence,
+    cost_condition_activity,
     cost_condition_snapshot,
 )
+from microcosting_healthworkforce.costing import Activity
 from microcosting_healthworkforce.pay_period_effective import (
     FirstFullPeriodRule,
     PeriodCalendar,
@@ -2113,3 +2116,205 @@ def test_full_period_measured_allowance() -> None:
     with pytest.raises(ValueError, match="postdates"):
         quote(trigger=later, known=start)
     assert_that(quote(trigger=later).amount == price.amount)
+
+
+def test_calendar_salary_to_next_full_fortnight() -> None:
+    """Keep the printed date even when the next raise waits for payday."""
+    zone = ZoneInfo("Australia/Brisbane")
+    wages = PublishedWageCandidate(
+        candidate_id="fixed",
+        classification="Synthetic grade",
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        citation="Synthetic annual rate",
+        trigger_on=date(2025, 12, 21),
+        date_basis="calendar",
+        amounts_aud={"year": "80000.45"},
+    )
+    later = wages.model_copy(
+        update={
+            "candidate_id": "increase",
+            "trigger_on": date(2026, 1, 9),
+            "date_basis": "first_full_pay_period",
+            "amounts_aud": {"year": "83000"},
+        },
+    )
+    dates = PeriodCalendar(
+        calendar_id="synthetic-2026",
+        boundaries=tuple(datetime(2026, 1, d, tzinfo=zone) for d in (1, 15, 29)),
+        complete=True,
+    )
+    increase = FirstFullPeriodRule(
+        rule_id=later.candidate_id,
+        jurisdiction="QLD",
+        employer="Synthetic employer",
+        classification=later.classification,
+        timezone=zone.key,
+        trigger_at=datetime(2026, 1, 9, tzinfo=zone),
+        source_id=later.source_id,
+        source_sha256=later.source_sha256,
+        citation="Fictional increase",
+        reviewed=True,
+    )
+    backdated = RetrospectiveAuthority(
+        entitlement_from=wages.trigger_on,
+        entitlement_to=date(2026, 1, 1),
+        known_from=date(2026, 1, 1),
+        as_known_at=date(2026, 2, 1),
+        citation="Synthetic retrospective authority",
+        reviewed=True,
+    )
+    rule = CalendarSalaryRule(
+        rule_id=wages.candidate_id,
+        wage_sha256=wages.sha256(),
+        jurisdiction=increase.jurisdiction,
+        employer=increase.employer,
+        starts_on=wages.trigger_on,
+        ends_on=date(2026, 1, 15),
+        citation="Fixed commencement",
+        retrospective=backdated,
+        next_rule=increase,
+        reviewed=True,
+    )
+    basis = FortnightlySalaryBasis(
+        full_time_minutes_per_week=2280,
+        annual_share=Fraction(12, 313),
+        citation="Synthetic conversion",
+    )
+
+    def select(
+        start: CalendarSalaryRule = rule,
+        table: tuple[PublishedWageCandidate, ...] = (wages, later),
+        calendar: PeriodCalendar | None = dates,
+        conversion: FortnightlySalaryBasis = basis,
+    ) -> ConditionCandidateSet:
+        return fortnightly_salary_candidate(
+            PublishedWageCandidates(records=table),
+            rule=start,
+            calendar=calendar,
+            sources=SourceRegistry(records=(source(),)),
+            basis=conversion,
+        )
+
+    draft = select()
+    (item,) = draft.conditions
+    assert_that(item.effective_from == wages.trigger_on)
+    assert_that(item.effective_to == rule.ends_on)
+    assert_that(item.status == "candidate" and item.retrospective == backdated)
+    assert_that(item.value == Decimal("80000.45"))
+    raised = fortnightly_salary_candidate(
+        PublishedWageCandidates(records=(wages, later)),
+        rule=increase,
+        calendar=dates,
+        sources=draft.sources,
+        basis=basis,
+    )
+    check_salary_transition(draft, raised, backdated, zone)
+    changed = dates.model_copy(update={"calendar_id": "different"})
+    assert_that(draft.sha256() != select(calendar=changed).sha256())
+    plain = rule.model_copy(update={"next_rule": None, "ends_on": later.trigger_on})
+    assert_that(
+        select(plain, calendar=None).conditions[0].effective_to == later.trigger_on,
+    )
+    with pytest.raises(ValueError, match="calendar"):
+        select(plain)
+    with pytest.raises(ValueError, match="calendar"):
+        select(calendar=None)
+    for invalid in (
+        {"starts_on": wages.trigger_on - timedelta(days=1)},
+        {"starts_on": rule.ends_on},
+        {"wage_sha256": later.sha256()},
+        {"next_rule": None},
+        {"next_rule": increase.model_copy(update={"employer": "Other"})},
+        {"ends_on": rule.ends_on + timedelta(days=1)},
+    ):
+        with pytest.raises(ValueError, match=r"calendar|increase"):
+            select(rule.model_copy(update=invalid))
+    with pytest.raises(ValueError, match="verified source"):
+        select(rule.model_copy(update={"retrospective": None}))
+    with pytest.raises(ValueError, match="entitlement"):
+        select(
+            rule.model_copy(
+                update={
+                    "retrospective": backdated.model_copy(
+                        update={"entitlement_to": date(2025, 12, 31)},
+                    ),
+                },
+            ),
+        )
+    with pytest.raises(ValueError, match="competing"):
+        select(table=(wages, later, later.model_copy(update={"candidate_id": "dup"})))
+    with pytest.raises(ValueError, match="competing"):
+        select(table=(wages, later.model_copy(update={"date_basis": "calendar"})))
+    with pytest.raises(ValueError, match="share"):
+        select(conversion=basis.model_copy(update={"annual_share": "ten_weekdays"}))
+    with pytest.raises(ValueError, match="same start date"):
+        select(table=(wages, wages.model_copy(update={"candidate_id": "copy"})))
+    with pytest.raises(ValueError, match="requires a calendar"):
+        fortnightly_salary_candidate(
+            PublishedWageCandidates(records=(later,)),
+            rule=increase,
+            sources=SourceRegistry(records=(source(),)),
+            basis=basis,
+        )
+    future = backdated.model_copy(update={"as_known_at": date(2026, 3, 1)})
+    with pytest.raises(ValueError, match="same retrospective knowledge date"):
+        select(
+            rule.model_copy(
+                update={
+                    "next_rule": increase.model_copy(update={"retrospective": future}),
+                },
+            ),
+        )
+
+
+def check_salary_transition(
+    draft: ConditionCandidateSet,
+    raised: ConditionCandidateSet,
+    backdated: RetrospectiveAuthority,
+    zone: ZoneInfo,
+) -> None:
+    """Price the printed date and both sides of the first increase exactly."""
+    hours = pending("hours", "paid_hours", "1976", "hours/year").model_copy(
+        update={
+            "effective_from": backdated.entitlement_from,
+            "effective_to": raised.conditions[0].effective_to,
+            "retrospective": backdated,
+        },
+    )
+    items = (*draft.conditions, *raised.conditions, hours)
+    intake = draft.model_copy(update={"conditions": items})
+    decisions = CandidateReview(
+        candidate_sha256=intake.sha256(),
+        release_id="synthetic-fixed",
+        knowledge_date=backdated.as_known_at,
+        decisions=tuple(
+            CandidateDecision(
+                condition_id=item.condition_id,
+                accepted=True,
+                evidence="Synthetic only",
+            )
+            for item in items
+        ),
+    )
+    release, _ = build_condition_subset(intake, decisions)
+    before = cost_condition_snapshot(release, backdated.entitlement_from, Decimal(76))
+    assert_that(
+        Fraction(before.exact_total_numerator, before.exact_total_denominator)
+        == Fraction("80000.45") * 12 / 313,
+    )
+    activity = Activity(
+        activity_id="across-midnight",
+        resource_id="synthetic",
+        starts_at=datetime(2026, 1, 14, 23, tzinfo=zone),
+        ends_at=datetime(2026, 1, 15, 1, tzinfo=zone),
+        resources=Decimal(1),
+    )
+    result = cost_condition_activity(release, activity, zone.key)
+    left, right = result.segments
+    change = datetime(2026, 1, 15, tzinfo=zone)
+    assert_that(left.ends_at == right.starts_at == change)
+    assert_that(
+        Fraction(result.exact_total_numerator, result.exact_total_denominator)
+        == (Fraction("80000.45") + 83000) * 12 / (313 * 76),
+    )

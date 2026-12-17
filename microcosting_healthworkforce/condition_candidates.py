@@ -29,6 +29,7 @@ from microcosting_healthworkforce.pay_period_effective import (
     FirstFullPeriodRule,
     PeriodCalendar,
     ResolvedPeriod,
+    RetrospectiveAuthority,
     first_full_period,
 )
 from microcosting_healthworkforce.unit_quotes import UnitQuote
@@ -954,48 +955,181 @@ def _salary_basis_citation(
     return basis.citation
 
 
+class CalendarSalaryRule(BaseModel):
+    """A reviewed part of a fixed-date salary column, with an exclusive end."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    rule_id: str = Field(pattern=r"\S")
+    wage_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    jurisdiction: str = Field(pattern=r"\S")
+    employer: str = Field(pattern=r"\S")
+    starts_on: date
+    ends_on: date
+    citation: str = Field(pattern=r"\S")
+    reviewed: Literal[True]
+    retrospective: RetrospectiveAuthority | None = None
+    next_rule: FirstFullPeriodRule | None = None
+
+
+def _calendar_salary_scope(
+    wage: PublishedWageCandidate,
+    rule: CalendarSalaryRule,
+    sources: SourceRegistry,
+) -> None:
+    """Check the printed row and any earlier service before pricing it."""
+    start, end = rule.starts_on, rule.ends_on
+    if (
+        wage.date_basis != "calendar"
+        or rule.wage_sha256 != wage.sha256()
+        or not wage.trigger_on <= start < end
+    ):
+        msg = "Expected the matching calendar salary and a valid interval"
+        raise ValueError(msg)
+    authority = rule.retrospective
+    days = {start, end - timedelta(days=1)}
+    if authority is not None:
+        known = authority.known_from
+        if start < known and (
+            start < authority.entitlement_from
+            or min(end, known) > authority.entitlement_to
+        ):
+            msg = "Date outside reviewed retrospective entitlement interval"
+            raise ValueError(msg)
+        days = {known, *(day for day in days if day >= known)}
+    for day in days:
+        record = sources.require_applicable(
+            wage.source_id,
+            day,
+            rule.jurisdiction,
+            rule.employer,
+            wage.classification,
+        )
+        if authority is not None:
+            record.require_published_by(authority.known_from)
+            record.require_retrieved_by(authority.as_known_at)
+
+
+def _calendar_salary_digest(
+    rule: CalendarSalaryRule,
+    calendar: PeriodCalendar | None,
+    competing: list[PublishedWageCandidate],
+    sources: SourceRegistry,
+) -> str:
+    """Require a resolved increase if an interval extends past its trigger."""
+    digest = sha256(rule.model_dump_json().encode())
+    increase = rule.next_rule
+    if not competing and increase is None and calendar is None:
+        return digest.hexdigest()
+    if len(competing) != 1 or competing[0].date_basis != "first_full_pay_period":
+        msg = "Unexpected calendar evidence or competing salary rows"
+        raise ValueError(msg)
+    if (
+        calendar is None
+        or increase is None
+        or increase.rule_id != competing[0].candidate_id
+        or increase.jurisdiction != rule.jurisdiction
+        or increase.employer != rule.employer
+        or "year" not in competing[0].amounts_aud
+    ):
+        msg = "Supply a matching next increase and payroll calendar"
+        raise ValueError(msg)
+    if increase.retrospective and (
+        not rule.retrospective
+        or increase.retrospective.as_known_at != rule.retrospective.as_known_at
+    ):
+        msg = "The next increase requires the same retrospective knowledge date"
+        raise ValueError(msg)
+    period = _first_wage_period(competing[0], increase, calendar, sources)
+    change, _ = _local_fortnights(period, through_calendar=True)
+    if rule.ends_on > change:
+        msg = "The calendar salary extends beyond the next increase"
+        raise ValueError(msg)
+    digest.update(period.model_dump_json().encode())
+    return digest.hexdigest()
+
+
+def _other_salary_rows(
+    batch: PublishedWageCandidates,
+    wage: PublishedWageCandidate,
+    end: date,
+) -> list[PublishedWageCandidate]:
+    """Check the table limit and find subsequent or conflicting triggers."""
+    if wage.last_published_day and wage.last_published_day < end - timedelta(days=1):
+        msg = "The salary table ends before the last supplied boundary"
+        raise ValueError(msg)
+    return [
+        r
+        for r in batch.records
+        if r.candidate_id != wage.candidate_id
+        and r.source_id == wage.source_id
+        and r.classification == wage.classification
+        and wage.trigger_on <= r.trigger_on < end
+    ]
+
+
+def _salary_interval(
+    batch: PublishedWageCandidates,
+    wage: PublishedWageCandidate,
+    rule: FirstFullPeriodRule | CalendarSalaryRule,
+    calendar: PeriodCalendar | None,
+    sources: SourceRegistry,
+) -> tuple[date, date, str]:
+    if isinstance(rule, CalendarSalaryRule):
+        _calendar_salary_scope(wage, rule, sources)
+        rows = _other_salary_rows(batch, wage, rule.ends_on)
+        if any(row.trigger_on == wage.trigger_on for row in rows):
+            msg = "A competing salary row has the same start date"
+            raise ValueError(msg)
+        digest = _calendar_salary_digest(rule, calendar, rows, sources)
+        return rule.starts_on, rule.ends_on, digest
+    if calendar is None:
+        msg = "A first full pay period requires a calendar"
+        raise ValueError(msg)
+    period = _first_wage_period(wage, rule, calendar, sources)
+    start, end = _local_fortnights(period, through_calendar=True)
+    last_start = end - timedelta(weeks=2)
+    if any(
+        r.date_basis != "first_full_pay_period" or r.trigger_on <= last_start
+        for r in _other_salary_rows(batch, wage, end)
+    ):
+        msg = "A competing salary row may apply within this calendar"
+        raise ValueError(msg)
+    return start, end, sha256(period.model_dump_json().encode()).hexdigest()
+
+
 def fortnightly_salary_candidate(
     batch: PublishedWageCandidates,
     *,
-    rule: FirstFullPeriodRule,
-    calendar: PeriodCalendar,
+    rule: FirstFullPeriodRule | CalendarSalaryRule,
+    calendar: PeriodCalendar | None = None,
     sources: SourceRegistry,
     basis: FortnightlySalaryBasis,
 ) -> ConditionCandidateSet:
-    """Bind annual pay from the first full period to the last supplied boundary."""
+    """Apply a reviewed fortnightly conversion over the salary's dated interval."""
     # Nested allowance fractions have a JSON string representation.
     raw = batch.model_dump_json().encode()
     batch = PublishedWageCandidates.model_validate_json(raw)
     batch.check_sources(sources)
-    rule = FirstFullPeriodRule.model_validate(rule.model_dump())
+    if isinstance(rule, CalendarSalaryRule):
+        rule = CalendarSalaryRule.model_validate(rule.model_dump())
+        sources = SourceRegistry.model_validate(sources.model_dump())
+    else:
+        rule = FirstFullPeriodRule.model_validate(rule.model_dump())
     basis = FortnightlySalaryBasis.model_validate(dict(basis))
     wage = next((r for r in batch.records if r.candidate_id == rule.rule_id), None)
     if wage is None or "year" not in wage.amounts_aud:
         msg = "Expected a published annual salary matching the rule ID"
         raise ValueError(msg)
-    period = _first_wage_period(wage, rule, calendar, sources)
-    start, end = _local_fortnights(period, through_calendar=True)
-    if wage.last_published_day and wage.last_published_day < end - timedelta(days=1):
-        msg = "The salary table ends before the last supplied boundary"
+    if isinstance(rule, CalendarSalaryRule) and basis.annual_share == "ten_weekdays":
+        msg = "A calendar salary requires a fixed fortnightly share"
         raise ValueError(msg)
-    last_start = end - timedelta(weeks=2)
-    if any(
-        r.candidate_id != wage.candidate_id
-        and r.source_id == wage.source_id
-        and r.classification == wage.classification
-        and wage.trigger_on <= r.trigger_on < end
-        and (r.date_basis != "first_full_pay_period" or r.trigger_on <= last_start)
-        for r in batch.records
-    ):
-        msg = "A competing salary row may apply within this calendar"
-        raise ValueError(msg)
+    start, end, digest = _salary_interval(batch, wage, rule, calendar, sources)
     minutes = basis.full_time_minutes_per_week
     citation = _salary_basis_citation(batch, wage.candidate_id, basis)
     _check_published_sources(
         ((ref.source_id, ref.source_sha256) for ref in basis.sources),
         sources,
     )
-    digest = sha256(period.model_dump_json().encode()).hexdigest()
     conditions: list[Condition] = []
     for left, right, share, factor in _salary_shares(basis, start, end):
         divisor = Fraction(2 * minutes, 60) / share
@@ -1030,7 +1164,7 @@ def fortnightly_salary_candidate(
         candidate_id=sha256(raw).hexdigest(),
         jurisdiction=rule.jurisdiction,
         employer=rule.employer,
-        classification=rule.classification,
+        classification=wage.classification,
         sources=sources,
         conditions=tuple(conditions),
     )

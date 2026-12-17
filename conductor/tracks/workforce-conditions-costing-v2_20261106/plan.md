@@ -4522,3 +4522,27 @@ bundle still lacks AE534347 for 147 wages and 42 allowances. No salary
 amount, eligibility decision or default changed. See the
 [source review](../workforce-source-coverage_20261106/plan.md#nt-nursing-and-practitioner-salary-basis--18-december-2026)
 before resolving the calendar or individual appointment.
+
+### Fixed salary dates and the next increase — 18 December 2026
+
+- [x] Check the 2022 nursing salaries and the transition to the first full pay period in 2023. `ce7b3b94f2cd`
+
+The [fixed salary rule](../../../docs/condition_release_history.md#start-a-salary-on-a-fixed-date)
+binds the printed row by hash and reuses the existing exact conversion.
+A later first-full-period trigger within the interval requires the next
+rule and payroll calendar. Review the [source dates](../workforce-source-coverage_20261106/plan.md#fixed-salary-dates-and-the-next-increase--18-december-2026)
+and retrospective authority separately.
+
+A clean Python 3.15.2 wheel replayed the 34 fixed points up to
+17 August or 22 August 2023 in two fictional calendars. All 68 new
+snapshots and 68 two-hour activities spanning the first change matched
+independent fractions. All 557 previous results were unchanged. The
+combined comparison covered 396 snapshots and 297 activities. For
+Nurse 4 point 4.1 both calendars gave AUD 1,358,628/313 for 76 hours
+at the earlier rate and AUD 689,505/5,947 for one hour either side of
+the increase. The installed CLI reproduced all four example results.
+
+For every new interval the helper refused unverified sources, missing
+or incomplete retrospective cover, a missing next rule, an extra day
+at the old price and conflicting hours or shares. The 68 focused tests
+passed. All real appointments and salary releases remain unapproved.

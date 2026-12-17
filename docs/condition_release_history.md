@@ -436,6 +436,51 @@ a snapshot or activity. The helper checks competing rows within the
 supplied batch. Confirm external variations, coverage and the employer's
 actual pay calendar separately. It does not award overtime or back pay.
 
+### Start a salary on a fixed date
+
+Use `CalendarSalaryRule` with the same `fortnightly_salary_candidate`
+function when a salary column takes effect on a stated date. Retain the
+whole batch. Bind the review to the printed row using its ID and hash.
+The start is inclusive and the end exclusive. The salary uses a fixed
+share per fortnight even when the dated interval covers part of a pay
+period. Supply paid hours separately, as above.
+
+If the interval extends past the next first-full-period trigger, supply
+the next row's reviewed rule and complete calendar. The old salary can
+continue only until the resolved increase. For example, given a fixed
+row, its retrospective authority and a subsequent reviewed increase:
+
+```python
+from microcosting_healthworkforce.condition_candidates import CalendarSalaryRule
+
+fixed = CalendarSalaryRule(
+    rule_id=row.candidate_id,
+    wage_sha256=row.sha256(),
+    jurisdiction=increase.jurisdiction,
+    employer=increase.employer,
+    starts_on=row.trigger_on,
+    ends_on=change_date,
+    citation=row.citation,
+    retrospective=authority,
+    next_rule=increase,
+    reviewed=True,
+)
+earlier = fortnightly_salary_candidate(
+    wage_batch,
+    rule=fixed,
+    calendar=payroll_calendar,
+    sources=applicable_sources,
+    basis=conversion,
+)
+```
+
+Omit both `next_rule` and `calendar` when the interval ends by the
+next trigger. Service before the source became operative requires
+reviewed retrospective coverage and a matching release knowledge date.
+A fixed column cannot use the financial-year weekday conversion.
+See the [NT nursing comparison](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#fixed-salary-dates-and-the-next-increase--18-december-2026)
+for an example of pricing across the change.
+
 ### Use a financial-year weekday count
 
 For a [Tasmanian ambulance salary](../conductor/tracks/workforce-source-coverage_20261106/plan.md#tasmanian-ambulance-salary-divisor--18-december-2026),
