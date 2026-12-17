@@ -590,3 +590,135 @@ def test_scoped_draw_retains_sampler_precision(scoped: dict[str, Any]) -> None:
     )
     expected = (0.105987398133 + frame["rate"][1] + frame["rate"][2]) / 3
     assert_that(result["mean_cost"].item() == pytest.approx(expected, abs=1e-15))
+
+
+@pytest.fixture
+def productivity(simulation: dict[str, Any]) -> dict[str, Any]:
+    """Cost two rows with distinct productive fractions and a common draw."""
+    mapping = {"salary": "salary", "productive_time_factor": "time"}
+    simulation["formulas"]["formulas"][0].update(
+        parameters=list(mapping),
+        expression="salary / productive_time_factor",
+    )
+    simulation["formulas"]["outputs"][0]["parameter_mapping"] = mapping
+    simulation["frame"] = pl.DataFrame({"salary": [100, 200], "time": [0.5, 0.8]})
+    simulation["scenarios"] = [
+        {
+            "parameter_to_vary": "productive_time_factor",
+            "distribution": {"type": "uniform", "min": 1.01, "max": 1.25},
+            "application": {
+                "version": 1,
+                "period": "Synthetic year",
+                "basis": "Test assumption",
+                "mode": "baseline_multiplier",
+            },
+        },
+    ]
+    simulation["iterations"] = 3
+    simulation["record_psa_draws"] = True
+    return simulation
+
+
+def test_productive_time_multiplier_preserves_rows_and_raw_draws(
+    productivity: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """Scale the initial values each time, preserving the raw sampled factor."""
+    runner = execute("runner", productivity, tmp_path)
+    assert_that(execute("api", productivity, tmp_path).equals(runner))
+    factors = default_rng(productivity["seed"]).uniform(1.01, 1.25, 3)
+    expected = [(100 / (0.5 * f) + 200 / (0.8 * f)) / 2 for f in factors]
+    assert_that(runner["mean_cost"].to_list() == pytest.approx(expected, rel=1e-15))
+    receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
+    application = receipt["draw_application"]
+    assert_that(
+        application["productive_time"] == productivity["scenarios"][0]["application"],
+    )
+    assert_that(
+        application["productive_time_multiplier_above_one_draws"]
+        == productivity["iterations"],
+    )
+    assert_that("productive_time_above_one_draws" not in application)
+    archive = (tmp_path / receipt["draws_file"]).read_text()
+    assert_that(
+        [json.loads(s)["values_by_column"]["time"] for s in archive.splitlines()]
+        == factors.tolist(),
+    )
+
+
+def test_explicit_absolute_fraction_replaces_baselines(
+    productivity: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """The boundary at one is valid and the supplied fractions are replaced."""
+    scenario = productivity["scenarios"][0]
+    scenario["application"]["mode"] = "absolute_fraction"
+    scenario["distribution"] = {"type": "normal", "mean": 1, "std_dev": 0}
+    result = execute("runner", productivity, tmp_path)
+    assert_that(result["mean_cost"].to_list() == [150.0] * 3)
+    receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
+    assert_that(
+        receipt["draw_application"]["productive_time"] == scenario["application"],
+    )
+    assert_that(receipt["draw_application"]["productive_time_above_one_draws"] == 0)
+
+
+@pytest.mark.parametrize(
+    "distribution",
+    [
+        {"type": "uniform", "min": 0.95, "max": 1.05},
+        {"type": "normal", "mean": 0.5, "std_dev": 0.01},
+        {"type": "gamma", "shape": 2, "scale": 0.1},
+        {"type": "triangular", "min": 0, "mode": 0.5, "max": 1},
+    ],
+)
+def test_fraction_checks_support_before_sampling(
+    productivity: dict[str, Any],
+    distribution: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """A plausible first draw cannot qualify invalid distribution support."""
+    scenario = productivity["scenarios"][0]
+    scenario["application"]["mode"] = "absolute_fraction"
+    scenario["distribution"] = distribution
+    with (
+        patch(
+            "microcosting_healthworkforce.psa_simulation.sample_distribution",
+        ) as draw,
+        pytest.raises(ValueError, match="productive time"),
+    ):
+        execute("api", productivity, tmp_path)
+    draw.assert_not_called()
+
+
+@pytest.mark.parametrize("baseline", [1, 0, -1, 1.01, float("nan"), None, "0.8"])
+def test_multiplier_requires_compatible_baselines(
+    productivity: dict[str, Any],
+    baseline: object,
+    tmp_path: Path,
+) -> None:
+    """Even one unsupported row prevents a multiplier run."""
+    productivity["frame"] = productivity["frame"].with_columns(
+        pl.Series("time", [baseline, 0.8], strict=False),
+    )
+    with pytest.raises(ValueError, match="productive time"):
+        execute("api", productivity, tmp_path)
+
+
+def test_time_application_requires_matching_calculation(
+    productivity: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """Reject callers or parameters that would lose the intended units."""
+    with pytest.raises(ValueError, match="row-aware"):
+        next(
+            parameter_draws(
+                productivity["scenarios"],
+                parameter_mapping(productivity["formulas"]),
+                set(productivity["frame"].columns),
+                SimulationSpec(iterations=1, seed=77),
+            ),
+        )
+    productivity["scenarios"][0]["parameter_to_vary"] = "salary"
+    with pytest.raises(ValueError, match="productive_time_factor"):
+        execute("api", productivity, tmp_path)

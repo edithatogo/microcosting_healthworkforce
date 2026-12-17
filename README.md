@@ -239,7 +239,7 @@ annual allowance draw in this scenario.
 ]
 ```
 
-Version 1 accepts `super_rate` as a fraction and
+Version 1 row selection accepts `super_rate` as a fraction and
 `professional_development_allowance` in AUD per year. Give the valuation
 period, the source or assumption for eligibility, and one exact decision per
 jurisdiction and personnel type, including rows with zero aggregation weight.
@@ -252,6 +252,39 @@ and the aggregation weights are independent of these decisions. The receipt
 records the scope, unit, period, basis and row counts for each scoped parameter.
 The zero-allowance and distinct-rate diagnostics count only rows receiving
 the corresponding draw. Keep the hashed scenario file for exact row decisions.
+
+For `productive_time_factor`, use a version 1 `application` to specify how
+the shared draw relates to each row's prepared fraction. For example, this
+synthetic scenario scales each baseline independently of previous iterations.
+
+```json
+[
+  {
+    "parameter_to_vary": "productive_time_factor",
+    "distribution": {"type": "uniform", "min": 0.95, "max": 1.0},
+    "application": {
+      "version": 1,
+      "period": "Synthetic year 1",
+      "basis": "Illustrative reduction in productive hours",
+      "mode": "baseline_multiplier"
+    }
+  }
+]
+```
+
+With a baseline of 0.8, a draw of 0.95 gives 0.76 in `baseline_multiplier`
+mode and 0.95 in `absolute_fraction` mode. Both require all possible resulting
+fractions to be greater than zero and at most one. Multiplication also requires
+valid baseline fractions for every row. A multiplier of 1.05 works at 0.8
+but fails at the workbook baseline of 1. The check runs before sampling and
+accepts bounded uniform and triangular distributions or a constant normal
+draw with zero standard deviation. It never clips a draw.
+
+The receipt records the declaration under `draw_application.productive_time`.
+The draw archive contains the sampled number. In multiplier mode,
+`productive_time_multiplier_above_one_draws` counts multipliers above one.
+Omitting the declaration preserves the original exploratory replacement rule,
+including its historical values above one.
 
 Use `--run-psa --record-psa-draws` to save the sampled input values by iteration
 and target column. The local JSONL archive is owner-readable and writable,

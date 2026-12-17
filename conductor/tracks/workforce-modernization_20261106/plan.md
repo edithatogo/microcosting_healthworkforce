@@ -159,6 +159,23 @@ parity, the conditional precision diagnostic or the migration closure:
     and recovery of the original annual run remain open.
 - [~] Resolve productive-time semantics and support, including values above one;
   version any scientifically justified model change rather than silently clipping.
+  - [x] Implement and compare opt-in absolute fractions and baseline
+    multipliers using the [version 1 scenario format](../../../README.md).
+    On 17 December, 88 focused PSA tests passed on Python 3.15.2. A clean
+    installed wheel reproduced all three seed-77 draws, the CSV bytes and
+    the diagnostic counts from the retained 25-row prepared table. At the
+    workbook's unit baselines both modes produced identical results with
+    illustrative uniform support from 0.95 to 1.00. Both rejected the
+    historical upper bound of 1.05 before sampling and kept the previous
+    successful outputs. Leaving the mode unspecified retains the historical
+    scenario, including its one draw above one in this replay.
+
+    With synthetic baselines from 0.75 to 0.85, a multiplier of 1.05
+    stays within one. All 12 means across the four explicit comparisons
+    matched independent row calculations at relative tolerance 1e-15.
+    Unit baselines alone cannot distinguish the two interpretations.
+    Scientific selection of the mode, distribution and sharing unit and
+    reproduction of the published annual analysis remain open.
 - [~] Establish or elicit dependence and the appropriate common versus
   role-specific uncertainty structure.
 - [~] Define the target estimand and support any FTE, workload or other weights;
