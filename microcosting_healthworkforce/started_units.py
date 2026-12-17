@@ -129,6 +129,21 @@ class StartedUnitWindow(TimedExposure):
             raise ValueError(msg)
         return self
 
+    def checked_intervals(self) -> tuple[ExposureInterval, ...]:
+        """Order required intervals and exclude duplicate or overlapping use."""
+        intervals = tuple(sorted(self.intervals, key=lambda i: i.starts_at))
+        if (
+            len({i.interval_id for i in intervals}) != len(intervals)
+            or any(
+                not self.starts_at <= i.starts_at < i.ends_at <= self.ends_at
+                for i in intervals
+            )
+            or any(b.starts_at < a.ends_at for a, b in pairwise(intervals))
+        ):
+            msg = "Exposure intervals require unique IDs, containment and no overlap"
+            raise ValueError(msg)
+        return intervals
+
 
 @dataclass(frozen=True)
 class StartedUnitQuantity:
@@ -183,6 +198,14 @@ class MajorPortionResult:
 
     selections: tuple[MajorPortionSelection, ...]
     started: StartedUnitResult
+
+
+def started_unit_count(elapsed: int, quantum: int) -> int:
+    """Round one nonnegative elapsed group up to a positive unit size."""
+    if elapsed < 0 or quantum <= 0:
+        msg = "Expected nonnegative elapsed time and a positive quantum"
+        raise ValueError(msg)
+    return (elapsed + quantum - 1) // quantum
 
 
 def price_started_units(
@@ -271,19 +294,9 @@ def price_started_units(
         ):
             msg = "Selected quote must match component/unit and cover the whole group"
             raise ValueError(msg)
-        intervals = tuple(sorted(window.intervals, key=lambda i: i.starts_at))
-        if (
-            len({i.interval_id for i in intervals}) != len(intervals)
-            or any(
-                not window.starts_at <= i.starts_at < i.ends_at <= window.ends_at
-                for i in intervals
-            )
-            or any(b.starts_at < a.ends_at for a, b in pairwise(intervals))
-        ):
-            msg = "Exposure intervals require unique IDs, containment and no overlap"
-            raise ValueError(msg)
+        intervals = window.checked_intervals()
         elapsed = sum(_micros(i.ends_at - i.starts_at) for i in intervals)
-        units = (elapsed + quantum - 1) // quantum
+        units = started_unit_count(elapsed, quantum)
         quantities.append(StartedUnitQuantity(window, elapsed, quantum, units))
         assumed = rule.interpretation_kind == "analyst_assumption" or (
             window.input_kind == "analyst_assumption"
@@ -306,6 +319,26 @@ def price_started_units(
         scenario,
         price_units(release, tuple(priced)),
     )
+
+
+def local_day_portions(
+    exposure: TimedExposure,
+    zone: ZoneInfo,
+) -> tuple[LocalDayPortion, ...]:
+    """Split a UTC exposure at local midnights without rounding."""
+    cursor = exposure.starts_at
+    portions: list[LocalDayPortion] = []
+    while cursor < exposure.ends_at:
+        day = cursor.astimezone(zone).date()
+        midnight = datetime.combine(day + timedelta(days=1), time.min, zone)
+        next_day = midnight.astimezone(UTC)
+        if next_day <= cursor:
+            msg = "Timezone produces an unsupported calendar transition"
+            raise ValueError(msg)
+        end = min(exposure.ends_at, next_day)
+        portions.append(LocalDayPortion(day, _micros(end - cursor)))
+        cursor = end
+    return tuple(portions)
 
 
 def price_major_portion_units(
@@ -336,18 +369,7 @@ def price_major_portion_units(
         ):
             msg = "Major-portion selection requires continuous exposure"
             raise ValueError(msg)
-        cursor = window.starts_at
-        portions: list[LocalDayPortion] = []
-        while cursor < window.ends_at:
-            day = cursor.astimezone(zone).date()
-            midnight = datetime.combine(day + timedelta(days=1), time.min, zone)
-            next_day = midnight.astimezone(UTC)
-            if next_day <= cursor:
-                msg = "Timezone produces an unsupported calendar transition"
-                raise ValueError(msg)
-            end = min(window.ends_at, next_day)
-            portions.append(LocalDayPortion(day, _micros(end - cursor)))
-            cursor = end
+        portions = local_day_portions(window, zone)
         major = max(portions, key=lambda item: item.microseconds)
         if 2 * major.microseconds <= quantity.exposure_microseconds:
             msg = "No single local day has a strict major portion of the exposure"
@@ -356,6 +378,6 @@ def price_major_portion_units(
             msg = "Selected valuation date does not match the major portion"
             raise ValueError(msg)
         selections.append(
-            MajorPortionSelection(window.window_id, major.day, tuple(portions)),
+            MajorPortionSelection(window.window_id, major.day, portions),
         )
     return MajorPortionResult(tuple(selections), started)

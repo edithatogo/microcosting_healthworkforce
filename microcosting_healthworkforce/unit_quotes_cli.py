@@ -61,6 +61,11 @@ from microcosting_healthworkforce.qas_ordinary import (
     price_qas_night_coverage,
     price_qas_ordinary,
 )
+from microcosting_healthworkforce.sa_first_aid import (
+    SaFirstAidRequest,
+    SaFirstAidResult,
+    price_sa_first_aid,
+)
 from microcosting_healthworkforce.sa_medicare_recall import (
     SaMedicareRecallRequest,
     SaMedicareRecallResult,
@@ -146,6 +151,7 @@ type QuoteRequest = Annotated[
     | QuoteHighestRequest
     | QuoteEb12ExperienceRequest
     | QuoteMajorPortionRequest
+    | SaFirstAidRequest
     | SaRemoteContactRequest
     | SaRecallVehicleRequest
     | SaMedicareRecallRequest
@@ -202,6 +208,15 @@ class HighestQuoteRun(_QuoteRun):
     mode: Literal["highest"]
     as_of: None
     result: HighestQuoteResult
+
+
+@dataclass(frozen=True)
+class SaFirstAidRun(_QuoteRun):
+    """Bind the exact input to the selected weekly or hourly allowance."""
+
+    mode: Literal["sa_first_aid"]
+    as_of: None
+    result: SaFirstAidResult
 
 
 @dataclass(frozen=True)
@@ -397,9 +412,20 @@ def _qas_run(
 
 def _sa_run(
     release: UnitQuoteRelease,
-    request: SaRecallVehicleRequest | SaMedicareRecallRequest | SaRemoteContactRequest,
+    request: SaFirstAidRequest
+    | SaRecallVehicleRequest
+    | SaMedicareRecallRequest
+    | SaRemoteContactRequest,
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, SaFirstAidRequest):
+        return SaFirstAidRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_sa_first_aid(release, request),
+        )
     if isinstance(request, SaRecallVehicleRequest):
         return SaRecallVehicleRun(
             1,
@@ -495,7 +521,12 @@ def main(argv: list[str] | None = None) -> int:
             )
         elif isinstance(
             request,
-            (SaRecallVehicleRequest, SaMedicareRecallRequest, SaRemoteContactRequest),
+            (
+                SaFirstAidRequest,
+                SaRecallVehicleRequest,
+                SaMedicareRecallRequest,
+                SaRemoteContactRequest,
+            ),
         ):
             run = _sa_run(release, request, request_sha256)
         else:

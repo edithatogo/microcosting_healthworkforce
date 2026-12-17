@@ -196,3 +196,28 @@ on or after 1 July 2020. The two meal amounts in clause 5.3.1 keep their
 19 December 2019 trigger across all three editions and the April 2022
 copy. Neither salary schedule reproduces V11 or X11. The worker's
 classification, applicable agreement and actual pay dates remain open.
+
+## First aid allowance comparison — 18 December 2026
+
+Page 8, clause 5.3.2.4, uses the same three-day threshold in the five
+[earlier](#earlier-scientist-schedules--18-december-2026) and
+[later](#dated-scientist-and-medical-officer-awards--18-december-2026)
+price schedules. The two prices are alternatives. The application checks
+the name and file digest of the selected award edition. Prices still
+come from the reviewed release.
+
+| Award copy | Weekly AUD | AUD per hour or part |
+| --- | ---: | ---: |
+| June 2020 | 16.90 | 0.46 |
+| May 2021 | 17.20 | 0.47 |
+| April 2022 | 17.65 | 0.48 |
+| July 2023 | 18.55 | 0.50 |
+| November 2025 | 21.05 | 0.57 |
+
+Each pair matched its retained PDF and candidate grid. The copy date
+does not determine the start of pay. The appointment, actual first pay
+period and required availability still need review. Clause 5.3.2.4
+leaves the grouping of separate part-hours unresolved in this reading.
+The [unit quote interface](../../docs/unit_quote_cli.md#sa-medical-scientist-first-aid)
+therefore records the hourly grouping as a scenario. Training and
+certificate reimbursements in clauses 5.3.2.1–3 are outside this rule.

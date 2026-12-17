@@ -4257,3 +4257,23 @@ the previous native comparison for one oversized component. Its annual
 minimum had a concise component at creation. No binding renamed it.
 These checks qualify transport under fictional usage and payroll dates.
 Employer applicability and the missing NT medical source remain open.
+
+### SA medical scientists first aid — 18 December 2026
+
+- [x] Check the weekly and hourly alternatives against the five held schedules.
+
+All ten [weekly and hourly prices](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#first-aid-allowance-comparison--18-december-2026)
+matched page 8 in their respective editions. The
+[unit quote CLI](../../../docs/unit_quote_cli.md#sa-medical-scientist-first-aid)
+checks one complete local week, the selected edition and the number of
+distinct days of required availability. It applies either one weekly
+charge or the explicitly grouped started hours. It retains part-hour
+grouping as an assumption.
+
+On Python 3.15.2, 57 focused tests passed. The installed wheel matched
+the source tree and source distribution across 116 Python modules.
+Outside the checkout, all 15 fictional cases matched the selected price
+times the expected quantity and the native Dapane 0.1.0 valuation. The
+API rejected the alternative price in all 15 cases. The documented
+two-day example also returned exactly AUD 1.14. No employee, payroll
+calendar or allowance eligibility was established.
