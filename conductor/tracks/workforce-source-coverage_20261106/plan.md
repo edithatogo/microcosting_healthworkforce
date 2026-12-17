@@ -3914,3 +3914,21 @@ Confirm the original notice, appointment, pay point, dates and applicable
 instrument before using the [salary comparison](../../../docs/condition_release_history.md#review-a-fortnightly-salary).
 Check the undertaking against the employer calendar and any replacement
 agreement. The comparison establishes neither coverage nor back pay.
+
+### Fixed salary dates and the next increase — 18 December 2026
+
+- [x] Check the 2022 nursing salaries and the transition to the first full pay period in 2023. `ce7b3b94f2cd`
+
+The held AE520978 approval records operation from 9 August 2023.
+Clause 19.1(a) on PDF page 23 fixes the first salary increase at
+9 August 2022. Clause 19.1(b) uses the first full pay period on or
+after 9 August 2023 for the next increase. Both text extractions
+confirmed these distinct triggers. Schedule 3 Table 1 and the
+undertaking agree on the 2022 date. The 2023 column dates differ.
+
+The [installed comparison](../workforce-conditions-costing-v2_20261106/plan.md#fixed-salary-dates-and-the-next-increase--18-december-2026)
+used fictional review evidence for the earlier service and kept the
+34 numbered points separate. It makes no decision about advancement,
+back pay, the actual roster or precedence of the calendar dates.
+The source inventory, matched files and unresolved appointments
+remain as recorded in the preceding review.
