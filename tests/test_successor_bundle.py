@@ -568,6 +568,9 @@ def test_file_report_traces_unlinked_rates_and_both_funding_documents(
     wages = uses["nt-medical-2026-schedule-1-1"]["wages"]
     expected = 147
     assert_that(len(wages) == expected)
+    assert_that(
+        uses["ma000031-official-award-source-20261201"]["on_call"] == ["2/2", "2/3"],
+    )
     funding_id = "nsw-level1-tesl-funding-2022-23"
     assert_that(uses["nsw-ib2022-037-tesl-funding"]["funding"] == [funding_id])
     assert_that(uses["nsw-pd2019-043-tesl-policy"]["funding_policy"] == [funding_id])
@@ -607,3 +610,35 @@ def test_selected_files_share_bytes_and_exclude_unused_editions(tmp_path: Path) 
     files.include(source(source_id="wage", sha256=other), "rates")
     with pytest.raises(ValueError, match="Conflicting source editions"):
         files.report(index)
+
+
+def test_on_call_source_required_even_without_a_wage_link(tmp_path: Path) -> None:
+    """A verified wage file alone cannot cover an independent on-call term."""
+    root = Path(__file__).resolve().parents[1]
+    path = root / "conductor/reviews/workforce-national-award-source-rates.json"
+    national = PublishedWageCandidates.model_validate_json(path.read_bytes())
+    term = next(rule for rule in national.on_call if not rule.wage_candidate_ids)
+    wage = next(row for row in national.records if row.source_id != term.source_id)
+    digest = sha256(b"wage").hexdigest()
+    batch = PublishedWageCandidates(
+        records=(wage.model_copy(update={"source_sha256": digest}),),
+        on_call=(term,),
+    )
+    registry = SourceRegistry(
+        records=(
+            source(source_id=wage.source_id, sha256=digest),
+            source(source_id=term.source_id, sha256=term.source_sha256),
+        ),
+    )
+    batch.check_sources(registry)
+    files = CandidateSourceFiles(registry)
+    files.wages(batch, batch_number=1)
+    index = tmp_path / "index.csv"
+    index.write_text(f"expected_sha256,verified_path\n{digest},wage.pdf\n")
+    (tmp_path / "wage.pdf").write_bytes(b"wage")
+    report = files.report(index)
+    assert_that(report["status"] == "incomplete_cost_sources")
+    assert_that(
+        report["file_status"]
+        == {digest: "matched", term.source_sha256: "not_supplied"},
+    )

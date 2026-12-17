@@ -33,10 +33,12 @@ class CandidateSourceFiles:
         self.extra.append(source)
         self.link(source.source_id, "superannuation", kind)
 
-    def wages(self, batch: PublishedWageCandidates) -> None:
-        """Conditions share their wage source except the embedded federal terms."""
+    def wages(self, batch: PublishedWageCandidates, batch_number: int) -> None:
+        """Include independent on-call provisions and embedded federal terms."""
         for row in batch.records:
             self.link(row.source_id, "wages", row.candidate_id)
+        for position, rule in enumerate(batch.on_call, start=1):
+            self.link(rule.source_id, "on_call", f"{batch_number}/{position}")
         if batch.superannuation is not None:
             terms = batch.superannuation.commonwealth
             self.include(terms.rates_source, "rates")

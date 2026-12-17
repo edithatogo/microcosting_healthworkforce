@@ -251,8 +251,9 @@ before using the report. For each ID in `uses`, look up its digest in
 `source_sha256` and that digest in `file_status`. The lists identify wage
 and allowance rows, funding and policy references, development cells and
 superannuation sources. An allowance with several date columns counts as
-one row. Wage conditions share the linked wage source. A missing file
-can affect a rate even when no occupation links to it.
+one row. Each `on_call` entry gives the wage batch and provision positions,
+both starting at one. For example, `2/3` means the third provision in the
+second wage batch. Its source is checked even without a linked wage row.
 
 Exit 0 and `cost_sources_matched` mean the selected source files matched.
 Exit 1 and `incomplete_cost_sources` mean at least one was missing,

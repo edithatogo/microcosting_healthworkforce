@@ -98,7 +98,7 @@ def _wage_batches(
     batches: list[dict[str, object]] = []
     identities: set[tuple[str, str]] = set()
     changes: list[str] = []
-    for raw in inputs:
+    for batch_number, raw in enumerate(inputs, start=1):
         wage_candidates = PublishedWageCandidates.model_validate_json(raw)
         wage_candidates.check_sources(files.registry)
         batch_ids = {
@@ -109,7 +109,7 @@ def _wage_batches(
             msg = "Wage identities must be unique across batches for each source"
             raise ValueError(msg)
         identities.update(batch_ids)
-        files.wages(wage_candidates)
+        files.wages(wage_candidates, batch_number)
         batches.append(
             {
                 **wage_candidates.model_dump(mode="json"),
