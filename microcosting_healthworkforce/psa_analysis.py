@@ -18,6 +18,7 @@ from microcosting_healthworkforce.numeric import numeric
 from microcosting_healthworkforce.psa_simulation import (
     Distribution,
     DrawScope,
+    DrawSharing,
     ProductiveTime,
     SimulationSpec,
     StrictPSAModel,
@@ -91,6 +92,7 @@ class PSAOptions(TypedDict):
     record_draw: NotRequired[Callable[[int, Mapping[str, float]], None] | None]
     record_scope: NotRequired[Callable[[str, DrawScope, pl.Series], None]]
     record_time: NotRequired[Callable[[ProductiveTime], None]]
+    record_sharing: NotRequired[Callable[[str, DrawSharing, tuple[str, ...]], None]]
     record_weights: NotRequired[Callable[[PSAWeighting], None]]
     row_weights: NotRequired[pl.DataFrame | None]
     weight_basis: NotRequired[str | None]
@@ -152,16 +154,16 @@ def _sample_inputs(
         if "record_time" in settings:
             settings["record_time"](application)
 
-    def apply_draw(column: str, value: float) -> pl.Expr:
-        if column == scaled_column:
-            return pl.col(column).cast(pl.Float64) * pl.lit(value, dtype=pl.Float64)
-        if column in masks:
-            return (
-                pl.when(masks[column])
-                .then(pl.lit(value, dtype=pl.Float64))
-                .otherwise(pl.col(column))
-            )
-        return pl.lit(value)
+    groups: dict[str, tuple[str | None, ...]] = {}
+
+    def prepare_sharing(name: str, sharing: DrawSharing) -> tuple[str, ...]:
+        column = param_to_col_map[name]
+        labels = sharing.keys(base_inputs, column, masks.get(column))
+        groups[column] = labels
+        keys = tuple(sorted({label for label in labels if label is not None}))
+        if "record_sharing" in settings:
+            settings["record_sharing"](name, sharing, keys)
+        return keys
 
     draws = parameter_draws(
         scenarios,
@@ -170,15 +172,45 @@ def _sample_inputs(
         spec,
         on_scope=prepare_scope,
         on_time=prepare_time,
+        on_sharing=prepare_sharing,
     )
+    targets: list[str] = []
     for sampled in draws:
-        yield (
-            base_inputs.with_columns(
-                apply_draw(column, value).alias(column)
-                for column, value in sampled.items()
-            ),
-            sampled,
+        if not targets:
+            targets = [key for key in sampled if key in base_inputs]
+            targets.extend(groups)
+        replacements = (
+            _draw_column(
+                column,
+                sampled,
+                groups.get(column),
+                masks.get(column),
+                scaled_column=scaled_column,
+            )
+            for column in targets
         )
+        yield base_inputs.with_columns(replacements), sampled
+
+
+def _draw_column(
+    column: str,
+    sampled: dict[str, float],
+    labels: tuple[str | None, ...] | None,
+    mask: pl.Series | None,
+    *,
+    scaled_column: str | None,
+) -> pl.Expr:
+    """Apply a scalar or a row-aligned draw with the same baseline semantics."""
+    if labels is None:
+        draw = pl.lit(sampled[column], dtype=pl.Float64)
+    else:
+        values = [sampled[key] if key is not None else None for key in labels]
+        draw = pl.lit(pl.Series(values, dtype=pl.Float64))
+    if column == scaled_column:
+        draw = pl.col(column).cast(pl.Float64) * draw
+    if mask is not None:
+        draw = pl.when(mask).then(draw).otherwise(pl.col(column))
+    return draw.alias(column)
 
 
 def run_psa_analysis(

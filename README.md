@@ -246,15 +246,15 @@ jurisdiction and personnel type, including rows with zero aggregation weight.
 At least one row must receive the draw. A baseline decision keeps that row's
 prepared input, including any zero. A zero alone never establishes eligibility.
 
-Each parameter without an `application` still applies to all rows. Within each
-iteration, selected rows share one draw per parameter. The sequence of draws
-and the aggregation weights are independent of these decisions. The receipt
+Each parameter without an `application` still applies to all rows. By default,
+selected rows share one draw per parameter in each iteration. With this
+default, row selection preserves the draw sequence and weights. The receipt
 records the scope, unit, period, basis and row counts for each scoped parameter.
 The zero-allowance and distinct-rate diagnostics count only rows receiving
 the corresponding draw. Keep the hashed scenario file for exact row decisions.
 
 For `productive_time_factor`, use a version 1 `application` to specify how
-the shared draw relates to each row's prepared fraction. For example, this
+the draw relates to each row's prepared fraction. For example, this
 synthetic scenario scales each baseline independently of previous iterations.
 
 ```json
@@ -285,6 +285,50 @@ The draw archive contains the sampled number. In multiplier mode,
 `productive_time_multiplier_above_one_draws` counts multipliers above one.
 Omitting the declaration preserves the original exploratory replacement rule,
 including its historical values above one.
+
+To compare how sharing affects uncertainty, add a `sharing` field alongside
+`distribution` for `productive_time_factor`, `super_rate` or
+`professional_development_allowance`. For example, this scenario samples
+one productive fraction per jurisdiction in each iteration.
+
+```json
+[
+  {
+    "parameter_to_vary": "productive_time_factor",
+    "distribution": {"type": "uniform", "min": 0.95, "max": 1.0},
+    "application": {
+      "version": 1, "period": "Synthetic year 1",
+      "basis": "Illustrative fraction", "mode": "absolute_fraction"
+    },
+    "sharing": {
+      "version": 1, "period": "Synthetic year 1",
+      "basis": "Compare states under the same marginal distribution",
+      "by": "jurisdiction"
+    }
+  }
+]
+```
+
+Use `jurisdiction`, `personnel_type` or `row` for independent draws across
+states, roles or distinct state and role pairs. All require both identity
+columns and a unique pair per row. A group draws once if any row in it is
+selected, even if its weight is zero. Baseline rows retain their inputs.
+Omit `sharing` or use `"common"` for one shared value. Changing sharing
+alone leaves the distribution, units and weights unchanged.
+
+The receipt lists each grouped parameter, rationale and group count under
+`draw_application.groups`. Diagnostics count sampled values. The API
+`record_draw` callback and optional archive keep ordinary column keys for
+common draws. A grouped key is a compact JSON array encoded as a string,
+such as `["time","jurisdiction","A"]`. A row key ends with both identity
+labels, jurisdiction first. Keep these records private.
+
+In sorted key order the first group uses the original draw. Additional
+groups use the NumPy child stream spawned at that parameter's position
+in the scenario list. Reordering workforce rows preserves the draws.
+Changing the groups of one parameter preserves the other parameters'
+streams. Changing which groups are active can reassign draws within that
+parameter. These comparisons are exploratory.
 
 Use `--run-psa --record-psa-draws` to save the sampled input values by iteration
 and target column. The local JSONL archive is owner-readable and writable,
