@@ -4096,3 +4096,24 @@ of agreement and week across midnight. Both hourly CLI results matched
 the previous bytes. The CLI rejected three cases missing the selected
 unit. These checks establish arithmetic only. Confirm the appointment,
 effective salary, eligibility and ceiling before pricing real work.
+
+### First full salary fortnight — 18 December 2026
+
+- [x] Carry the published annual wage, first full pay period and reviewed
+  conversion into a salary candidate for static and dated costing.
+
+The [salary intake](../../../docs/condition_release_history.md#review-a-fortnightly-salary)
+retains the annual amount through the last complete fortnight supplied.
+It checks the boundary before a mid-period trigger, later boundaries,
+the printed end and competing columns. An omitted boundary previously
+delayed the synthetic increase by two weeks. The new check rejects it.
+
+Against base `58a8ace`, 71 affected tests passed on Python 3.15.2,
+including a fortnight across the Sydney clock change. In a clean install
+the [ACT comparisons](../workforce-source-coverage_20261106/plan.md#act-fortnightly-salary-review--18-december-2026)
+matched the earlier independent results at all 385 starts and all 270
+changes within 115 salary sequences. Each change covered one hour on
+each side of local midnight. The installed CLI matched the snapshot and
+activity results for one example per agreement. All 385 attempts with
+the unresolved register were refused. The successor export matched the
+prior bytes. The fictional reviews establish arithmetic only.

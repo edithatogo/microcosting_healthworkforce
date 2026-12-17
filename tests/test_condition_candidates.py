@@ -16,15 +16,19 @@ from microcosting_healthworkforce.condition_candidates import (
     CandidateGap,
     CandidateReview,
     ConditionCandidateSet,
+    FortnightlySalaryBasis,
     PublishedAllowanceCandidates,
     PublishedAllowanceDate,
     PublishedAllowanceRate,
     PublishedAllowanceSchedule,
+    PublishedLeaveLoading,
+    PublishedOrdinaryHours,
     PublishedWageCandidate,
     PublishedWageCandidates,
     ReviewedWageStart,
     build_condition_subset,
     first_full_allowance_candidate,
+    fortnightly_salary_candidate,
     published_allowance_quote,
     published_wage_quote,
     review_first_full_wage_start,
@@ -1458,3 +1462,163 @@ def test_rejected_candidate_source_does_not_change_accepted_cutoff(
     assert_that(
         tuple(item.condition_id for item in result.conditions) == ("salary", "hours"),
     )
+
+
+def test_first_salary_fortnight_keeps_the_reviewed_divisor() -> None:
+    """The first local fortnight spans a clock change, not 336 elapsed hours."""
+    zone = ZoneInfo("Australia/Sydney")
+    rule = FirstFullPeriodRule(
+        rule_id="salary",
+        jurisdiction="ACT",
+        employer="Synthetic employer",
+        classification="Synthetic grade",
+        timezone=zone.key,
+        trigger_at=datetime(2026, 3, 21, tzinfo=zone),
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        citation="Synthetic first full period",
+        reviewed=True,
+    )
+    calendar = PeriodCalendar(
+        calendar_id="fictional",
+        boundaries=tuple(
+            datetime(2026, m, d, tzinfo=zone) for m, d in ((3, 12), (3, 26), (4, 9))
+        ),
+        complete=True,
+    )
+    basis = FortnightlySalaryBasis(
+        full_time_minutes_per_week=2205,
+        annual_share=Fraction(12, 313),
+        citation="Synthetic conversion and week",
+    )
+    wage = PublishedWageCandidate(
+        candidate_id=rule.rule_id,
+        classification=rule.classification,
+        source_id=rule.source_id,
+        source_sha256=rule.source_sha256,
+        citation="Fictional salary table",
+        trigger_on=date(2026, 3, 21),
+        date_basis="first_full_pay_period",
+        amounts_aud={"year": "77999.55"},
+    )
+    sources = SourceRegistry(records=(source(jurisdiction="ACT"),))
+
+    hours_rule = PublishedOrdinaryHours(
+        source_id=wage.source_id,
+        wage_candidate_ids=(wage.candidate_id,),
+        minutes_per_week=2205,
+        basis="full_time_ordinary",
+        scope="Fictional appointment",
+        citation="Synthetic week",
+    )
+    loading = PublishedLeaveLoading(
+        source_id=wage.source_id,
+        wage_candidate_ids=(wage.candidate_id,),
+        rate=Fraction(7, 40),
+        basis="ordinary_pay",
+        scope="Separate leave review",
+        citation="Synthetic loading",
+    )
+
+    def select(
+        row: PublishedWageCandidate = wage,
+        *,
+        other: tuple[PublishedWageCandidate, ...] = (),
+        dates: PeriodCalendar = calendar,
+        conversion: FortnightlySalaryBasis = basis,
+    ) -> ConditionCandidateSet:
+        return fortnightly_salary_candidate(
+            PublishedWageCandidates(
+                records=(row, *other),
+                ordinary_hours=(hours_rule,),
+                leave_loading=(loading,),
+            ),
+            rule=rule,
+            calendar=dates,
+            sources=sources,
+            basis=conversion,
+        )
+
+    draft = select()
+    (item,) = draft.conditions
+    assert_that(item.status == "candidate" and item.kind == "salary")
+    assert_that(item.value == Decimal("77999.55"))
+    assert_that(item.effective_from == date(2026, 3, 26))
+    assert_that(item.effective_to == date(2026, 4, 9))
+    for marker in (rule.citation, wage.citation, basis.citation, "12/313", "2205"):
+        assert_that(marker in item.citation)
+    hours = pending("hours", "paid_hours", "1911", "hours/year")
+    intake = draft.model_copy(update={"conditions": (item, hours)})
+    decisions = review(intake)
+    decisions = decisions.model_copy(update={"decisions": decisions.decisions[:2]})
+    release, _ = build_condition_subset(intake, decisions)
+    result = cost_condition_snapshot(release, item.effective_from, Decimal("73.5"))
+    assert_that(
+        Fraction(result.exact_total_numerator, result.exact_total_denominator)
+        == Fraction("77999.55") * 12 / 313,
+    )
+    changed = select(dates=calendar.model_copy(update={"calendar_id": "different"}))
+    assert_that(changed.sha256() != draft.sha256())
+
+    for invalid in (
+        {"candidate_id": "another"},
+        {"amounts_aud": {"week": "1500"}},
+        {"classification": "other"},
+        {"date_basis": "calendar"},
+        {"last_published_day": date(2026, 4, 7)},
+    ):
+        with pytest.raises(ValueError, match=r"salary|wage|table"):
+            select(wage.model_copy(update=invalid))
+    for invalid in (
+        {"full_time_minutes_per_week": True},
+        {"annual_share": Fraction(0)},
+        {"annual_share": Fraction(2)},
+        {"citation": " "},
+    ):
+        with pytest.raises(ValueError, match="FortnightlySalaryBasis"):
+            select(conversion=basis.model_copy(update=invalid))
+    with pytest.raises(ValueError, match="full-time hours"):
+        select(conversion=basis.model_copy(update={"full_time_minutes_per_week": 2280}))
+    later = wage.model_copy(
+        update={"candidate_id": "later", "trigger_on": date(2026, 3, 27)},
+    )
+    select(other=(later,))
+    with pytest.raises(ValueError, match="fortnight"):
+        select(
+            dates=calendar.model_copy(
+                update={
+                    "boundaries": (
+                        datetime(2026, 2, 26, tzinfo=zone),
+                        *calendar.boundaries[1:],
+                    ),
+                },
+            ),
+        )
+    # The next full-period trigger can wait until the following boundary.
+    longer = calendar.model_copy(
+        update={
+            "boundaries": (*calendar.boundaries, datetime(2026, 4, 23, tzinfo=zone)),
+        },
+    )
+    assert_that(select(dates=longer).conditions[0].effective_to == date(2026, 4, 23))
+    with pytest.raises(ValueError, match="competing"):
+        select(dates=longer, other=(later,))
+    with pytest.raises(ValueError, match="fortnight"):
+        select(
+            dates=longer.model_copy(
+                update={
+                    "boundaries": (
+                        *longer.boundaries,
+                        datetime(2026, 5, 21, tzinfo=zone),
+                    ),
+                },
+            ),
+        )
+    for change in (
+        {"trigger_on": item.effective_from},
+        {"trigger_on": wage.trigger_on},
+        {"date_basis": "calendar"},
+        {"date_basis": "first_pay_period"},
+    ):
+        with pytest.raises(ValueError, match="competing"):
+            select(other=(later.model_copy(update=change),))
