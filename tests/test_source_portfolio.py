@@ -5,6 +5,7 @@ import json
 import sys
 from collections import Counter
 from datetime import date, timedelta
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
@@ -1240,3 +1241,111 @@ def test_primary_agreement_terms_do_not_establish_applicability(
             "synthetic employer",
             "synthetic classification",
         )
+
+
+def test_review_held_files_checks_bytes_and_ancestors(tmp_path: Path) -> None:
+    """One file can support two records while a previous edition is missing."""
+    broad = GapTarget("QLD", "nursing", "public")
+    decisions = {broad: ScopeDecision("route", "source", "reason", None, "scope")}
+    digest = sha256(b"current").hexdigest()
+    old = sha256(b"earlier").hexdigest()
+    sources = SourceRegistry(
+        records=(
+            source(source_id="old", sha256=old),
+            source(source_id="new", sha256=digest, supersedes=("old",)),
+            source(source_id="other", sha256=digest),
+        ),
+    )
+    target = FineScope(scope_id="example", jurisdiction="QLD", source_ids=("new",))
+    inventory = FineScopeInventory(
+        targets=(target,),
+        links=(FineScopeLink(scope_id="example", broad=broad),),
+    )
+    handoff = SourceCoverageHandoff(
+        {},
+        decisions,
+        summarize_scope_review(decisions),
+        review_fine_scope_batches(decisions, {"sample": (inventory, sources)}),
+    )
+    index = tmp_path / "index.csv"
+    no_sources = review_fine_scope_batches(
+        decisions,
+        {
+            "empty": (
+                FineScopeInventory(targets=(), links=()),
+                SourceRegistry(records=()),
+            ),
+        },
+    )
+    with pytest.raises(ValueError, match="No held editions"):
+        SourceCoverageHandoff({}, decisions, handoff.summary, no_sources).verify_files(
+            index,
+        )
+    private = tmp_path / "private,source.pdf"
+    private.write_bytes(b"current")
+    header = "expected_sha256,verified_path\n"
+    current = f'{digest},"{private}"\n'
+    index.write_text(header + current)
+    report = handoff.verify_files(index)
+    assert_that(report["file_status"] == {old: "not_supplied", digest: "matched"})
+    assert_that(report["affected_scopes"] == {"example": ("old",)})
+    assert_that(
+        report["held_fingerprints"] == {old: ("old",), digest: ("new", "other")},
+    )
+    assert_that(str(private) not in json.dumps(report))
+    earlier = tmp_path / "previous.pdf"
+    index.write_text(header + current + f"{old},{earlier.name}\n")
+    assert_that(
+        handoff.verify_files(index)["file_status"]
+        == {old: "unreadable", digest: "matched"},
+    )
+    earlier.write_bytes(b"changed")
+    assert_that(
+        handoff.verify_files(index)["file_status"]
+        == {old: "mismatch", digest: "matched"},
+    )
+    earlier.write_bytes(b"earlier")
+    complete = handoff.verify_files(index)
+    assert_that(complete["status"] == "all_held_files_matched")
+    assert_that(complete["affected_scopes"] == {})
+    for bad in (
+        header + current * 2,
+        header + "unknown,x",
+        "expected_sha256\n",
+        header + digest,
+    ):
+        index.write_text(bad)
+        with pytest.raises(ValueError, match="Source file index"):
+            handoff.verify_files(index)
+
+
+def test_cli_reports_incomplete_files_without_overwriting(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The byte check is opt-in and writes its gaps before failing."""
+    root = Path(__file__).resolve().parents[1]
+    index = tmp_path / "index.csv"
+    index.write_text("expected_sha256,verified_path\n")
+    output = tmp_path / "audit.json"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "handoff",
+            "--root",
+            str(root),
+            "--verify-files",
+            str(index),
+            "--output",
+            str(output),
+        ],
+    )
+    with pytest.raises(SystemExit) as exc:
+        main()
+    assert_that(exc.value.code == 1)
+    document = TypeAdapter(dict[str, JsonValue]).validate_json(output.read_bytes())
+    assert_that(document["status"] == "incomplete_held_files")
+    assert_that(document["input_sha256"] == load_coverage_handoff(root).input_sha256)
+    with pytest.raises(FileExistsError):
+        main()
