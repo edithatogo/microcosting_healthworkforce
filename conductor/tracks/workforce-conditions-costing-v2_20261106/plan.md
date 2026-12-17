@@ -862,6 +862,8 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] Cover declarative rule interactions, caps, exclusions and unsupported rules;
     no arbitrary code/eval from documents or uploaded configuration.
 - [~] Task: Re-extract relevant verified source batches from the acquisition track.
+  - [x] Check the [NT nursing schedules](#calendar-allowance-quotes--18-december-2026)
+    and bind calendar-dated allowances to unit quotes.
   - [x] Carry a [published annual allowance](../../../docs/condition_release_history.md#review-the-first-fortnight-of-an-annual-allowance)
     into the first full fortnight with a reviewed rule and calendar.
     The candidate keeps the exact annual amount and all gaps. On
@@ -4010,3 +4012,27 @@ Of the wage rows, 3,134 had matching original files. Of the allowance
 rows, 31 did. The two missing NT documents require original-file checks
 before qualification. The retained 38-hour comparison covers 124 wage
 rows and excludes 23 earlier comparison rows.
+
+### Calendar allowance quotes — 18 December 2026
+
+- [x] Use the [existing unit pricing path](../../../docs/condition_release_history.md#review-a-calendar-allowance-for-a-snapshot-or-dated-events)
+  for measured and per-duty calendar rates. Preserve the printed units,
+  source, date and candidate status across a change in prices.
+
+The clean Python 3.15.2 installation reproduced the prior successor
+candidate byte for byte. The [separate NT comparison](../workforce-source-coverage_20261106/plan.md#nt-allowance-determination-and-nursing-rates--18-december-2026)
+adds five historical nursing rows and five determination rows in private
+batches. The expanded selection has 3,281 wage and 85 allowance rows.
+Of these, 3,134 wage and 43 allowance rows have matching source files,
+including comparison rows. Three whole batches remain outside that
+subset pending the NT medical agreement. Neither selection confers
+employee eligibility.
+
+All 64 focused tests passed. The installed helper retained the two
+medical and five nursing units and amounts. It rejected 15 historical
+comparison cells and seven premature starts. All seven quotes were
+ineligible for release, including when a supplied status alone was
+changed. With a fictional verified source, the installed API and CLI
+agreed exactly on AUD 13.245 for a single duty and AUD 23.475 for two
+hourly quantities on opposite sides of a price change. No real payment
+or retrospective adjustment was selected.

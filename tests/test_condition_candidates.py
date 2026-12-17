@@ -25,6 +25,7 @@ from microcosting_healthworkforce.condition_candidates import (
     ReviewedWageStart,
     build_condition_subset,
     first_full_allowance_candidate,
+    published_allowance_quote,
     published_wage_quote,
     review_first_full_wage_start,
 )
@@ -56,6 +57,128 @@ from tests.test_source_registry import source
 
 if TYPE_CHECKING:
     from microcosting_healthworkforce.conditions import Condition
+
+
+def test_published_allowance_quote() -> None:
+    """Keep the priced duty, effective column and admission decision separate."""
+    sources = SourceRegistry(records=(source(),))
+    first = date(2026, 1, 1)
+    change = date(2026, 2, 1)
+    end = date(2026, 3, 1)
+    rate = PublishedAllowanceRate(
+        allowance_id="duty:one",
+        label="Synthetic duty",
+        scope="Reviewed roster",
+        citation="Table 2",
+        unit="hour",
+        payment_basis="per_unit",
+        amounts_aud=("1.125", "2.01"),
+    )
+    duty = rate.model_copy(
+        update={
+            "allowance_id": "extended",
+            "unit": "day_and_night",
+            "payment_basis": "per_duty",
+            "amounts_aud": ("15", "16"),
+        },
+    )
+    day = PublishedAllowanceDate(trigger_on=first, date_basis="calendar")
+    later = PublishedAllowanceDate(trigger_on=change, date_basis="calendar")
+    table = PublishedAllowanceSchedule(
+        schedule_id="synthetic",
+        columns=(day, later),
+        rates=(rate, duty),
+    )
+    grid = PublishedAllowanceCandidates(
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        schedules=(table,),
+    )
+
+    def select(
+        row: str = rate.allowance_id,
+        period: tuple[date, date] = (first, change),
+        batch: PublishedAllowanceCandidates = grid,
+    ) -> UnitQuote:
+        return published_allowance_quote(
+            batch,
+            row,
+            period=period,
+            known_from=end,
+            sources=sources,
+        )
+
+    before = select(period=(date(2026, 1, 30), change))
+    after = select(period=(change, end))
+    full = select("extended")
+    assert_that(before.status == "candidate" and after.component == rate.allowance_id)
+    assert_that(before.amount == Decimal("1.125") and after.amount == Decimal("2.01"))
+    assert_that(before.quote_id != after.quote_id and before.unit == "hour")
+    assert_that(before.source_sha256 == grid.source_sha256)
+    assert_that("Table 2" in before.citation and "2026-01-01" in before.citation)
+    assert_that(full.unit == "day_and_night" and full.amount == Decimal(15))
+    with pytest.raises(ValueError, match="calendar"):
+        select(period=(first, end))
+    with pytest.raises(ValueError, match="calendar"):
+        select(period=(date(2025, 12, 31), first))
+    with pytest.raises(ValueError, match="calendar"):
+        select("unknown")
+    with pytest.raises(ValueError, match="held primary"):
+        select(batch=grid.model_copy(update={"source_sha256": "b" * 64}))
+    for column in (
+        later.model_copy(update={"comparison_only": True}),
+        later.model_copy(update={"date_basis": "first_full_pay_period"}),
+    ):
+        edited = table.model_copy(update={"columns": (day, column)})
+        with pytest.raises(ValueError, match="calendar"):
+            select(
+                period=(change, end),
+                batch=grid.model_copy(update={"schedules": (edited,)}),
+            )
+    annual = rate.model_copy(update={"unit": "year", "payment_basis": "fortnightly"})
+    edited = table.model_copy(update={"rates": (annual,)})
+    with pytest.raises(ValueError, match="calendar"):
+        select(batch=grid.model_copy(update={"schedules": (edited,)}))
+    with pytest.raises(ValueError, match="payment basis"):
+        PublishedAllowanceRate.model_validate(
+            {**duty.model_dump(), "payment_basis": "per_unit"},
+        )
+
+    def release(*quotes: UnitQuote) -> UnitQuoteRelease:
+        return UnitQuoteRelease(
+            release_id="synthetic-prices",
+            currency="AUD",
+            as_known_on=end,
+            jurisdiction="QLD",
+            employer="Synthetic employer",
+            classification="Synthetic grade",
+            sources=sources,
+            quotes=quotes,
+        )
+
+    with pytest.raises(ValueError, match="accepted"):
+        release(before)
+    reviewed = release(
+        *(q.model_copy(update={"status": "accepted"}) for q in (before, after, full)),
+    )
+    quantities = tuple(
+        QuoteQuantity(
+            quantity_id=q.quote_id,
+            quote_id=q.quote_id,
+            unit=q.unit,
+            quantity=Decimal(1),
+            valued_on=q.starts_on,
+            quantity_kind="analyst_assumption",
+            basis="Synthetic example",
+        )
+        for q in reviewed.quotes
+    )
+    assert_that(price_units(reviewed, quantities).total == Fraction(18135, 1000))
+    with pytest.raises(ValueError, match="denominator"):
+        price_units(
+            reviewed,
+            (quantities[-1].model_copy(update={"unit": "day_or_night"}),),
+        )
 
 
 def test_first_full_allowance_candidate() -> None:

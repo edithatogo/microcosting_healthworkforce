@@ -511,7 +511,7 @@ class PublishedAllowanceRate(BaseModel):
     label: str = Field(pattern=r"\S")
     scope: str = Field(pattern=r"\S")
     citation: str = Field(pattern=r"\S")
-    unit: Literal["year", "night", "day_or_night", "break", "hour"]
+    unit: Literal["year", "night", "day_or_night", "day_and_night", "break", "hour"]
     payment_basis: Literal[
         "fortnightly",
         "lump_sum",
@@ -528,6 +528,7 @@ class PublishedAllowanceRate(BaseModel):
             "year": ("fortnightly", "lump_sum", "review_required"),
             "night": ("per_duty",),
             "day_or_night": ("per_duty",),
+            "day_and_night": ("per_duty",),
             "break": ("per_unit",),
             "hour": ("per_unit",),
         }
@@ -588,6 +589,62 @@ class PublishedAllowanceCandidates(BaseModel):
     def check_sources(self, sources: SourceRegistry) -> None:
         """Bind the allowance schedule to its exact held primary edition."""
         _check_published_sources(((self.source_id, self.source_sha256),), sources)
+
+
+def published_allowance_quote(
+    grid: PublishedAllowanceCandidates,
+    allowance_id: str,
+    *,
+    period: tuple[date, date],
+    known_from: date,
+    sources: SourceRegistry,
+) -> UnitQuote:
+    """Copy one calendar rate into a candidate quote for a reviewed interval.
+
+    Never carry a price into another column, infer a payroll boundary or
+    convert annual payments to units. Retain the source grid for review.
+    """
+    grid = PublishedAllowanceCandidates.model_validate(grid.model_dump())
+    grid.check_sources(sources)
+    start, end = period
+    # Row IDs are unique across the edition and columns are strictly ordered.
+    selected = next(
+        (
+            (table, rate, i)
+            for table in grid.schedules
+            for rate in table.rates
+            if rate.allowance_id == allowance_id
+            and rate.payment_basis in {"per_unit", "per_duty"}
+            for i, column in enumerate(table.columns)
+            if column.date_basis == "calendar"
+            and not column.comparison_only
+            and column.trigger_on <= start
+            and (i + 1 == len(table.columns) or end <= table.columns[i + 1].trigger_on)
+        ),
+        None,
+    )
+    if selected is None:
+        msg = "Expected one calendar column covering the duty or measured allowance"
+        raise ValueError(msg)
+    table, rate, index = selected
+    identity = ("allowance", grid.source_id, allowance_id, rate.unit, start.isoformat())
+    return UnitQuote(
+        quote_id=":".join(escape_identifier(part, safe="") for part in identity),
+        component=allowance_id,
+        unit=rate.unit,
+        amount=Decimal(rate.amounts_aud[index]),
+        starts_on=start,
+        ends_on=end,
+        known_from=known_from,
+        source_id=grid.source_id,
+        source_sha256=grid.source_sha256,
+        citation=(
+            f"{rate.label} ({rate.scope}), {rate.citation}. "
+            f"{table.schedule_id}, {table.columns[index].trigger_on}, "
+            f"{rate.payment_basis}"
+        ),
+        status="candidate",
+    )
 
 
 class ConditionCandidateSet(BaseModel):

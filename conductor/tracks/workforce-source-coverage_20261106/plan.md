@@ -3413,3 +3413,33 @@ The full register still lacks 33 of 273 files. Its scope and file reports
 matched the prior release byte for byte. The candidate check also covers
 ten superannuation documents registered separately. All ten matched.
 No worker eligibility or default exclusion changed.
+
+### NT allowance determination and nursing rates — 18 December 2026
+
+- [x] Recover the registered reissue and check its two medical references
+  and five nursing on-call rates against the corresponding schedules.
+
+The [standard archive capture](https://web.archive.org/web/20261207214027/https://ocpe.nt.gov.au/__data/assets/pdf_file/0010/1605979/determination1-2026-re-issued-annual-review-allowances.PDF)
+matched the archive digest and the registered SHA-256 for
+`nt-allowances-determination-reissued-held`. The signed page reads 9 April
+2026. OCR misread the handwritten day. Page 2 confirms the meal rate per
+break and the medical on-call rate per hour. The latter cites the earlier
+medical agreement. Its use under the successor remains unresolved. For
+1 January through 8 April, retain the difference review and check prior
+payments and any authorised agency rates.
+
+Page 3 lists three general nursing alternatives and two hourly rates for
+operating theatre staff at Katherine and Gove District Hospitals.
+[AE520978, clause 50.8 and Schedule 3 Table 4](https://ocpe.nt.gov.au/media/documents/nt-public-sector-employment-information-about-ntps-employment/information-about-ntps-employment/ntps-nurses-and-midwives-2022-2026-enterprise-agreement.PDF#page=52)
+distinguishes a period between shifts from a day and a night covering 24
+hours. Table 4 on PDF page 116 has three earlier numeric columns. Retain
+all 15 amounts for comparison only. The later CPI references supply no
+printed rate. Review the operative instrument, written direction, grade,
+readiness, site, holiday boundaries and competing payments for each case.
+
+The installed register check now matches 241 of 273 fingerprints and
+245 of 280 source IDs. The remaining 32 files affect 40 detailed scopes.
+The original costing selection matches 74 of 75 files. The missing
+[NT medical agreement AE534347](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf)
+accounts for 147 wage rows and 42 allowance rows. All 576 default pricing
+exclusions remain in force.
