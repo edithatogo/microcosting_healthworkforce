@@ -39,3 +39,59 @@ a target for the actual decision before using the verdict.
 The original Workforce annual PSA still requires its original run and settings.
 The published hourly replay, conditional precision calculation and this utility
 do not establish the annual replay or approve any uncertainty distribution.
+
+## Check both endpoints across runs
+
+With [rank pairing](../README.md#rank-pairing), sorting one parameter
+against another links iterations within a run. Repeat the entire simulation
+with independent seeds. Keep the input data, model, weights, draw count
+and pairing rule fixed. Choose the reference endpoints and tolerance
+before running the check. Use independent numerical references for the
+same assumptions. Estimating the references from the runs under test
+can understate their errors.
+
+Pass each seed with its own `mean_cost` column. This example uses a
+uniform distribution on 0 to 1,000 with known endpoints of 25 and 975.
+
+```python
+from random import Random
+
+from microcosting_healthworkforce.psa_precision import assess_repeated_tails
+
+
+def simulate(seed):
+    rng = Random(seed)
+    return [rng.uniform(0, 1000) for _ in range(1000)]
+
+
+result = assess_repeated_tails(
+    ((seed, simulate(seed)) for seed in range(100)),
+    reference=(25.0, 975.0),
+    absolute_error_target=50.0,
+    assume_iid_runs=True,
+)
+print(result.error_bound, result.meets_target)
+```
+
+The check linearly interpolates the 2.5th and 97.5th percentiles separately
+in each run. It keeps the larger absolute difference from the two references.
+A run counts towards `runs_within_target` only when both endpoints meet the
+limit. Runs must have distinct nonnegative integer seeds and equal lengths
+of at least two. Distinct seeds alone cannot prove independence.
+
+The question is whether at least 95% of fresh runs would meet the limit.
+The function takes a one-sided 95% upper confidence bound for the 95th
+percentile of the run errors. For `n` runs, choose the smallest one-based
+rank `k` such that the probability of at least `k` successes in
+`Binomial(n, 0.95)` is at most 0.05. In 100 runs that gives rank 99, the
+second largest error. Ties can make the bound conservative.
+
+- `True` means the bound is at or below the target.
+- `False` means the runs did not establish that precision.
+- With 2 to 58 runs there is no finite bound. Both `error_bound` and
+  `meets_target` are `None`.
+
+The bound applies jointly to both endpoints for one configuration.
+It excludes error in the reference calculation. A comparison across
+many configurations needs a separate assessment, for example by taking
+the largest error across all configurations for each independent seed.
