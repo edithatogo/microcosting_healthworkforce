@@ -531,8 +531,20 @@ class WorkforceRun:
                     f"productive_time_{suffix}",
                 )
         common = "common_across_selected_rows" if scopes else "common_across_rows"
+        pairing = {
+            row["parameter_to_vary"]: row["rank_pairing"]
+            for row in scenarios
+            if row.get("rank_pairing") is not None
+        }
         receipt["draw_application"] = {
-            "parameter_sampling": "independent",
+            "parameter_sampling": "empirical_rank_pairing"
+            if pairing
+            else "independent",
+            **(
+                {"rank_pairing": pairing, "independent_iterations": False}
+                if pairing
+                else {}
+            ),
             "sharing": "by_parameter" if groups else common,
             **({"scopes": scopes} if scopes else {}),
             **({"groups": declarations} if groups else {}),

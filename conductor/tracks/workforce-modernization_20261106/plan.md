@@ -178,6 +178,29 @@ parity, the conditional precision diagnostic or the migration closure:
     reproduction of the published annual analysis remain open.
 - [~] Establish or elicit dependence and the appropriate common versus
   role-specific uncertainty structure.
+  - [x] Compare common parameter ranks while preserving the sampled values,
+    recording the assumption and keeping independent sampling as the default.
+
+    On 18 December 2026, the [scenario option](../../../README.md#rank-pairing)
+    reordered existing common draws without changing their values. The
+    clean Python 3.15.2 installation reproduced both independent seed-77
+    draw archives and cost CSVs byte for byte. The runner used the retained
+    25-row preparation. This check did not recalculate the workbook.
+
+    Across two productive-time supports, four rank combinations and six
+    weighting choices, all 816 annual means from 17 iterations per case
+    agreed with a separate calculation within AUD 0.000000001. Eight
+    installed runner cases matched the API draws and results.
+
+    The private comparison used 65,536 seeded draws per combination.
+    Both interval endpoints were within AUD 50 of the corresponding
+    numerical estimates across the 48 cases. For the equal-row legacy
+    basket, aligning both inputs with productive time gave a 95% interval
+    width of AUD 23,061. Reversing both gave AUD 35,931. These are stress
+    cases. The comparison cannot select a dependence model or reproduce
+    the original annual run. Ranked iterations are dependent, so do not
+    use the independent-draw precision diagnostic.
+
   - [x] Reproduce the sharing comparisons with the installed calculation.
     From the `a97c031` baseline, the [PSA scenario](../../../README.md)
     can group any of the three exploratory draws by jurisdiction, personnel
