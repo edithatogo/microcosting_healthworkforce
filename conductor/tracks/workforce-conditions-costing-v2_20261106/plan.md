@@ -4237,3 +4237,23 @@ The combined export contains 3,471 wages and 188 allowances. The 80
 matching source files cover 3,324 wages and 146 allowances. The NT
 medical agreement remains outstanding. The 115 runtime modules and
 workbook lineage match the previous release candidate.
+
+### Dapane identifiers for source-backed prices — 18 December 2026
+
+- [x] Qualify long source identities for snapshot and dated quantities.
+
+The adapter now offers explicit digest IDs for long quote and quantity
+keys. It retains full provider IDs and rejects invalid native fields,
+including oversized components, before evaluation. The existing public
+example still matches its pinned digest.
+
+On Python 3.15.2, 72 targeted tests passed with Dapane installed.
+Outside the checkout, the Workforce wheel and Dapane 0.1.0 matched all
+216 snapshot lines and 432 dated lines from the two South Australian
+replays. This covered exact quantities, amounts, units, dates, component
+bindings and all 18 totals. Of 216 original quote IDs, 164 exceeded
+128 UTF-8 bytes. The replay used the same separate synthetic quote as
+the previous native comparison for one oversized component. Its annual
+minimum had a concise component at creation. No binding renamed it.
+These checks qualify transport under fictional usage and payroll dates.
+Employer applicability and the missing NT medical source remain open.

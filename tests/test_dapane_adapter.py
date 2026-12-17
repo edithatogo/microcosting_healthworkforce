@@ -17,6 +17,7 @@ from pydantic import TypeAdapter
 from microcosting_healthworkforce.dapane_adapter import (
     DapaneQuoteBinding,
     build_dapane_request,
+    dapane_identifier,
     evaluate_dapane,
     export_dapane_quotes,
     load_dapane_quotes_json,
@@ -231,6 +232,80 @@ def test_duplicate_or_empty_binding_ids_are_rejected() -> None:
     for bindings in ((), (binding, binding)):
         with pytest.raises(ValueError, match="unique"):
             export_dapane_quotes(public_release(), bindings)
+
+
+def test_long_provider_id_survives_a_bounded_binding() -> None:
+    """The artifact retains the full key even when the native quote ID is short."""
+    prefix = "é" * 64
+    original = prefix + "a"
+    short = dapane_identifier(original)
+    assert_that(dapane_identifier(prefix) == prefix)
+    assert_that(short == "sha256:" + sha256(original.encode()).hexdigest())
+    assert_that(short != dapane_identifier(prefix + "b"))
+    release = public_release()
+    quote = release.quotes[0].model_copy(update={"quote_id": original})
+    binding = public_bindings()[1].model_copy(
+        update={"provider_quote_id": original, "quote_id": short},
+    )
+    result = export_dapane_quotes(
+        release.model_copy(update={"quotes": (quote,)}),
+        (binding,),
+    )
+    assert_that(
+        cast("list[JsonObject]", result["bindings"])[0]["provider_quote_id"]
+        == original,
+    )
+    quantity = exposure().model_copy(update={"quote_id": short})
+    request = build_dapane_request(
+        json.dumps(result),
+        (quantity,),
+        expected_sha256=cast("str", result["artifact_sha256"]),
+        run_id="bounded",
+        knowledge_cutoff=quantity.valued_on,
+    )
+    assert_that(cast("list[JsonObject]", request["usage"])[0]["quote_id"] == short)
+
+
+@pytest.mark.parametrize("value", ["", " padded", "a\nb", "x" * 129 + "\x80"])
+def test_invalid_identifier_cannot_be_hidden_by_a_digest(value: str) -> None:
+    """Malformed inputs fail even when the result could fit after hashing."""
+    with pytest.raises(ValueError, match="identifier"):
+        dapane_identifier(value)
+
+
+def test_quantity_aliases_require_explicit_unique_ids() -> None:
+    """A literal ID and an alias must never silently merge two uses."""
+    long_id = "a" * 129
+    item = exposure().model_copy(update={"quantity_id": long_id})
+    alias = item.model_copy(update={"quantity_id": dapane_identifier(long_id)})
+    for quantities, reason in (((item,), "quantity_id"), ((alias, alias), "unique")):
+        with pytest.raises(ValueError, match=reason):
+            build_dapane_request(
+                json.dumps(artifact()),
+                quantities,
+                expected_sha256=_PIN,
+                run_id="quantities",
+                knowledge_cutoff=item.valued_on,
+            )
+
+
+def test_native_limits_apply_to_exported_ids_and_components() -> None:
+    """An unusable binding must fail before the caller pins the artifact."""
+    release = public_release()
+    binding = public_bindings()[0]
+    oversized = "é" * 64 + "a"
+    for field in ("quote_id", "target", "unit"):
+        with pytest.raises(ValueError, match=field):
+            export_dapane_quotes(
+                release,
+                (binding.model_copy(update={field: oversized}),),
+            )
+    quote = release.quotes[0].model_copy(update={"component": oversized})
+    with pytest.raises(ValueError, match="component"):
+        export_dapane_quotes(
+            release.model_copy(update={"quotes": (quote,)}),
+            (binding.model_copy(update={"components": (oversized,)}),),
+        )
 
 
 def test_transport_exact_exposure_and_knowledge_boundary() -> None:
