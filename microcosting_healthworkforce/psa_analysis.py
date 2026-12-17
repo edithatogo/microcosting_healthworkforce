@@ -7,7 +7,7 @@ import logging
 from hashlib import sha256
 from pathlib import Path
 from typing import Any, NotRequired, TypedDict, Unpack, cast
-lazy from collections.abc import Callable, Mapping
+lazy from collections.abc import Callable, Iterator, Mapping
 
 import polars as pl
 from pydantic import ConfigDict, Field, TypeAdapter, with_config
@@ -16,7 +16,9 @@ from microcosting_healthworkforce.contracts import parameter_mapping
 from microcosting_healthworkforce.formula_engine import apply_formulas, prepare_formulas
 from microcosting_healthworkforce.numeric import numeric
 from microcosting_healthworkforce.psa_simulation import (
+    Distribution,
     DrawScope,
+    ProductiveTime,
     SimulationSpec,
     StrictPSAModel,
     complete_mean_cost,
@@ -88,6 +90,7 @@ class PSAOptions(TypedDict):
     seed: NotRequired[int]
     record_draw: NotRequired[Callable[[int, Mapping[str, float]], None] | None]
     record_scope: NotRequired[Callable[[str, DrawScope, pl.Series], None]]
+    record_time: NotRequired[Callable[[ProductiveTime], None]]
     record_weights: NotRequired[Callable[[PSAWeighting], None]]
     row_weights: NotRequired[pl.DataFrame | None]
     weight_basis: NotRequired[str | None]
@@ -121,6 +124,63 @@ def _aggregation_weights(
     return normalized
 
 
+def _sample_inputs(
+    base_inputs: pl.DataFrame,
+    param_to_col_map: dict[str, str],
+    scenarios: list[dict[str, Any]],
+    spec: SimulationSpec,
+    settings: PSAOptions,
+) -> Iterator[tuple[pl.DataFrame, dict[str, float]]]:
+    """Apply each raw draw to the same prepared inputs and retain it for audit."""
+    masks: dict[str, pl.Series] = {}
+
+    def prepare_scope(name: str, scope: DrawScope) -> None:
+        column = param_to_col_map[name]
+        mask = scope.mask(base_inputs, column)
+        masks[column] = mask
+        if "record_scope" in settings:
+            settings["record_scope"](name, scope, mask.clone())
+
+    scaled_column: str | None = None
+
+    def prepare_time(application: ProductiveTime, distribution: Distribution) -> None:
+        nonlocal scaled_column
+        column = param_to_col_map["productive_time_factor"]
+        application.check_support(distribution, base_inputs[column])
+        if application.mode == "baseline_multiplier":
+            scaled_column = column
+        if "record_time" in settings:
+            settings["record_time"](application)
+
+    def apply_draw(column: str, value: float) -> pl.Expr:
+        if column == scaled_column:
+            return pl.col(column).cast(pl.Float64) * pl.lit(value, dtype=pl.Float64)
+        if column in masks:
+            return (
+                pl.when(masks[column])
+                .then(pl.lit(value, dtype=pl.Float64))
+                .otherwise(pl.col(column))
+            )
+        return pl.lit(value)
+
+    draws = parameter_draws(
+        scenarios,
+        param_to_col_map,
+        set(base_inputs.columns),
+        spec,
+        on_scope=prepare_scope,
+        on_time=prepare_time,
+    )
+    for sampled in draws:
+        yield (
+            base_inputs.with_columns(
+                apply_draw(column, value).alias(column)
+                for column, value in sampled.items()
+            ),
+            sampled,
+        )
+
+
 def run_psa_analysis(
     base_case_df: pl.DataFrame,
     formulas_data: dict[str, Any],
@@ -148,37 +208,11 @@ def run_psa_analysis(
     keys = [key for key in ("Jurisdiction", "Personnel type") if key in base_inputs]
     expected_identity = base_inputs.select(keys) if keys else None
     normalized_weights = _aggregation_weights(expected_identity, settings)
-    masks: dict[str, pl.Series] = {}
-
-    def prepare_scope(name: str, scope: DrawScope) -> None:
-        column = param_to_col_map[name]
-        mask = scope.mask(base_inputs, column)
-        masks[column] = mask
-        if "record_scope" in settings:
-            settings["record_scope"](name, scope, mask.clone())
-
-    draws = parameter_draws(
-        scenarios,
-        param_to_col_map,
-        set(base_inputs.columns),
-        spec,
-        on_scope=prepare_scope,
-    )
+    draws = _sample_inputs(base_inputs, param_to_col_map, scenarios, spec, settings)
     prepared: Callable[[pl.DataFrame], pl.DataFrame] | None = None
-    for i, sampled in enumerate(draws, start=1):
+    for i, (iter_df, sampled) in enumerate(draws, start=1):
         if i % 100 == 0:
             logger.info("Running iteration %s/%s...", i, iterations)
-        iter_df = base_inputs.with_columns(
-            (
-                pl.when(masks[column])
-                .then(pl.lit(value, dtype=pl.Float64))
-                .otherwise(pl.col(column))
-                if column in masks
-                else pl.lit(value)
-            ).alias(column)
-            for column, value in sampled.items()
-        )
-
         if calculation_pipeline is apply_formulas:
             if prepared is None:
                 prepared = prepare_formulas(iter_df, formulas_data)

@@ -2,7 +2,7 @@
 """Shared finite, ordered sampling contracts for workforce PSA entry points."""
 
 import math
-from typing import Annotated, Literal, Self
+from typing import Annotated, Literal, Self, TypedDict, Unpack
 lazy from collections.abc import Callable, Iterator
 
 import numpy as np
@@ -13,6 +13,7 @@ from pydantic import (
     FiniteFloat,
     TypeAdapter,
     model_validator,
+    with_config,
 )
 lazy import polars as pl
 
@@ -98,12 +99,52 @@ class RowDecision(StrictPSAModel):
     action: Literal["draw", "baseline"]
 
 
-class DrawScope(StrictPSAModel):
-    """Declare who receives the shared draw and why."""
+class DrawApplication(StrictPSAModel):
+    """Bind an explicit interpretation to its period and rationale."""
 
     version: int = Field(ge=1, le=1)
     period: str = Field(pattern=r"\S")
     basis: str = Field(pattern=r"\S")
+
+
+class ProductiveTime(DrawApplication):
+    """Apply a shared draw as a fraction or a change to each prepared fraction."""
+
+    mode: Literal["absolute_fraction", "baseline_multiplier"]
+
+    def check_support(self, distribution: Distribution, baseline: pl.Series) -> None:
+        """Check every possible effective fraction before starting a run."""
+        if isinstance(distribution, UniformDistribution | TriangularDistribution):
+            lower, upper = distribution.lower, distribution.upper
+        elif isinstance(distribution, NormalDistribution) and distribution.std_dev == 0:
+            lower = upper = distribution.mean
+        else:
+            message = "Explicit productive time requires bounded support"
+            raise ValueError(message)
+
+        if self.mode == "baseline_multiplier":
+            message = "Baseline productive time must be a fraction in (0, 1]"
+            if (
+                not baseline.dtype.is_numeric()
+                or baseline.is_empty()
+                or baseline.null_count()
+            ):
+                raise ValueError(message)
+            fractions = baseline.cast(pl.Float64)
+            if not fractions.is_between(0, 1, closed="right").all():
+                raise ValueError(message)
+            lower *= numeric(fractions.min())
+            upper *= numeric(fractions.max())
+        if not 0 < lower <= upper <= 1:
+            message = (
+                "Effective productive time must stay in (0, 1] over the full support"
+            )
+            raise ValueError(message)
+
+
+class DrawScope(DrawApplication):
+    """Declare who receives the shared draw and why."""
+
     rows: list[RowDecision] = Field(min_length=1)
 
     def mask(self, frame: pl.DataFrame, column: str) -> pl.Series:
@@ -145,7 +186,7 @@ class PSAScenario(StrictPSAModel):
 
     parameter_to_vary: str = Field(min_length=1)
     distribution: Distribution
-    application: DrawScope | Literal["all"] = "all"
+    application: DrawScope | ProductiveTime | Literal["all"] = "all"
 
     @model_validator(mode="after")
     def validate_scope(self) -> Self:
@@ -155,6 +196,12 @@ class PSAScenario(StrictPSAModel):
             and self.parameter_to_vary not in SCOPE_UNITS
         ):
             message = "Unsupported PSA scope parameter"
+            raise ValueError(message)
+        if (
+            isinstance(self.application, ProductiveTime)
+            and self.parameter_to_vary != "productive_time_factor"
+        ):
+            message = "Explicit productive time requires productive_time_factor"
             raise ValueError(message)
         return self
 
@@ -184,13 +231,23 @@ def sample_distribution(distribution: Distribution, rng: np.random.Generator) ->
     return value
 
 
+@with_config(ConfigDict(strict=True, extra="forbid"))
+class DrawCallbacks(TypedDict, total=False):
+    """Prepare each explicitly declared application before the first draw."""
+
+    on_scope: Callable[[str, DrawScope], None] | None
+    on_time: Callable[[ProductiveTime, Distribution], None] | None
+
+
+DRAW_CALLBACKS = TypeAdapter(DrawCallbacks)
+
+
 def parameter_draws(
     scenarios: object,
     mapping: dict[str, str],
     columns: set[str],
     spec: SimulationSpec,
-    *,
-    on_scope: Callable[[str, DrawScope], None] | None = None,
+    **callbacks: Unpack[DrawCallbacks],
 ) -> Iterator[dict[str, float]]:
     """Validate the entire joint specification before yielding ordered draws."""
     declared = SCENARIO_ADAPTER.validate_python(scenarios)
@@ -205,12 +262,20 @@ def parameter_draws(
     if len(set(targets)) != len(targets) or set(targets) - columns:
         message = "PSA target columns must exist and be unambiguous"
         raise ValueError(message)
+    handlers = DRAW_CALLBACKS.validate_python(callbacks)
+    on_scope = handlers.get("on_scope")
+    on_time = handlers.get("on_time")
     for scenario in declared:
         if isinstance(scenario.application, DrawScope):
             if on_scope is None:
                 message = "PSA scope requires a row-aware calculation"
                 raise ValueError(message)
             on_scope(scenario.parameter_to_vary, scenario.application)
+        elif isinstance(scenario.application, ProductiveTime):
+            if on_time is None:
+                message = "Explicit productive time requires a row-aware calculation"
+                raise ValueError(message)
+            on_time(scenario.application, scenario.distribution)
     rng = np.random.default_rng(spec.seed)
     for _ in range(spec.iterations):
         yield {

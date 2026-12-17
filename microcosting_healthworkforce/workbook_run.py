@@ -49,6 +49,7 @@ from microcosting_healthworkforce.psa_analysis import (
 from microcosting_healthworkforce.psa_simulation import (
     SCOPE_UNITS,
     DrawScope,
+    ProductiveTime,
     SimulationSpec,
 )
 from microcosting_healthworkforce.rate_converter import convert_annual_cost_to_rates
@@ -482,6 +483,11 @@ class WorkforceRun:
                 "baseline_rows": self.frame.height - selected,
             }
 
+        time_application: dict[str, object] = {}
+
+        def record_time(application: ProductiveTime) -> None:
+            time_application.update(application.model_dump())
+
         draft = stage / "draws.jsonl"
         counts: Counter[str] = Counter()
         archive_draws = getattr(self.args, "record_psa_draws", False)
@@ -495,6 +501,7 @@ class WorkforceRun:
                 scenarios,
                 spec.iterations,
                 record_scope=record_scope,
+                record_time=record_time,
                 record_weights=record_weights,
                 record_draw=self._psa_recorder(masks, counts, stream),
                 seed=spec.seed,
@@ -503,14 +510,31 @@ class WorkforceRun:
             )
 
         psa = PSA_SCHEMA.validate(simulations)
+        if time_application.get("mode") == "baseline_multiplier":
+            for suffix in ("above_one_draws", "nonpositive_draws"):
+                counts[f"productive_time_multiplier_{suffix}"] = counts.pop(
+                    f"productive_time_{suffix}",
+                )
         receipt["draw_application"] = {
             "parameter_sampling": "independent",
             "sharing": "common_across_selected_rows"
             if scopes
             else "common_across_rows",
             **({"scopes": scopes} if scopes else {}),
+            **({"productive_time": time_application} if time_application else {}),
             **counts,
         }
+        self._publish_psa(stage, receipt, hashes, psa)
+
+    def _publish_psa(
+        self,
+        stage: Path,
+        receipt: dict[str, object],
+        hashes: dict[str, str | None],
+        psa: pl.DataFrame,
+    ) -> None:
+        """Finalize the staged results and publish their provenance last."""
+        draft = stage / "draws.jsonl"
         report_psa_results(psa)
         results = stage / "psa_results.csv"
         psa.write_csv(results)
