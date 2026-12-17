@@ -1150,6 +1150,15 @@ interpretation and need applicable case review.
   - [ ] Distinguish agreement approval, conditions commencement, wage-effective
     and first-full-pay-period dates, including retrospective pay/backpay evidence.
 - [~] Task: Fill profession and employment-basis gaps across all eight jurisdictions.
+  - [x] Check the [state and district calendar](../../reviews/workforce-qas-holiday-sources.json)
+    for ordinary QAS work from 1 September through 1 December 2026. On
+    17 December the review verified five held files against the installed
+    source distribution. Queensland's statewide table gives 5 October.
+    Gazette volume 400 p. 235 and volume 401 pp. 133, 237 and 548 establish
+    the ten district selections, including Jericho, the Northern Peninsula
+    Area and Aramac. The live show index had a future modification date.
+    Only the gazettes supply the district dates. Duty location, prior
+    payment, roster and leave status require individual review.
   - [x] Bind [QAS qualified ACP roster cases](../../../docs/unit_quote_cli.md#queensland-ambulance-ordinary-fortnights)
     to the held agreement, September 2026 award and updated Schedule 1.
     On 17 December 2026 all three PDF fingerprints matched. Each of the

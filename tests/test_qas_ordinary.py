@@ -12,9 +12,11 @@ from pydantic import TypeAdapter
 
 from microcosting_healthworkforce.qas_ordinary import (
     Pattern,
+    QasCalendar,
     QasEngagement,
     QasFortnight,
     QasOrdinaryRequest,
+    ShowDistrict,
     price_qas_ordinary,
 )
 from microcosting_healthworkforce.source_registry import SourceRegistry
@@ -215,3 +217,153 @@ def test_exact_last_fortnight_and_fractional_minute() -> None:
     result = price_qas_ordinary(_release(), _request(period))
     assert_that(result.ledger.total == _RATE * Fraction(25, 12))
     assert_that(result.periods[0].ends_on == date(2026, 12, 2))
+
+
+_HELD = date(2026, 12, 17)
+
+
+def _rates() -> UnitQuoteRelease:
+    return _release().model_copy(
+        update={"release_id": "synthetic-qas-calendar-20261217", "as_known_on": _HELD},
+    )
+
+
+def _example() -> QasOrdinaryRequest:
+    raw = (_ROOT / "examples/dapane/qas-acp-holiday-request.json").read_bytes()
+    return QasOrdinaryRequest.model_validate_json(raw)
+
+
+def test_holiday_example(tmp_path: Path) -> None:
+    """A short show day earns the minimum. The longer state holiday pays all hours."""
+    request = _example()
+    raw = request.model_dump_json()
+    args, output = inputs(tmp_path, raw, _rates())
+    assert_that(main(args) == 0)
+    run = TypeAdapter(QasOrdinaryRun).validate_json(output.read_bytes())
+    result = run.result
+    assert_that(run.request_sha256 == sha256(raw.encode()).hexdigest())
+    assert_that(result == price_qas_ordinary(_rates(), request))
+    assert_that(result.calendar == request.calendar)
+    assert_that(result.rule_id == "qas_acp_calendar_20261217_v1")
+    registry = (
+        _ROOT / "conductor/reviews/workforce-qas-holiday-sources.json"
+    ).read_bytes()
+    assert_that(result.calendar_sha256 == sha256(registry).hexdigest())
+    for source in SourceRegistry.model_validate_json(registry).records:
+        source.require_retrieved_by(_HELD).require_published_by(_HELD)
+    show, state = result.periods
+    assert_that(
+        (show.worked_hours, show.paid_hours, show.penalty_equivalent_hours)
+        == (2, 4, 6),
+    )
+    assert_that(
+        (state.worked_hours, state.paid_hours, state.penalty_equivalent_hours)
+        == (6, 6, 9),
+    )
+    assert_that([row.cost for row in result.ledger.rows] == [_RATE * 10, _RATE * 15])
+    assert_that(result.ledger.total == _RATE * 25)
+
+
+def _calendar(
+    district: ShowDistrict = "noosa_shire",
+    *,
+    extra: bool = False,
+) -> QasCalendar:
+    return QasCalendar(
+        show_district=district,
+        show_day_already_paid=False,
+        additional_leave_49_3=extra,
+    )
+
+
+@pytest.mark.parametrize(
+    ("district", "offset"),
+    [
+        ("barcaldine_township", 2),
+        ("jericho_township", 2),
+        ("aramac_township", 2),
+        ("isisford_or_yaraka", 2),
+        ("noosa_shire", 4),
+        ("quilpie_shire", 4),
+        ("torres_shire", 11),
+        ("torres_strait_island_excluding_cairns", 11),
+        ("northern_peninsula_area", 18),
+        ("collinsville_gazetted_district", 57),
+    ],
+)
+def test_gazetted_show_days(district: ShowDistrict, offset: int) -> None:
+    """Check each Brisbane date across the UTC boundary."""
+    shift = _shift(offset, 61, holiday=True)
+    period = _period(shift, pattern="part_time").model_copy(
+        update={"starts_on": date(2026, 9, 7) + timedelta(days=(offset // 14) * 14)},
+    )
+    request = _request(period).model_copy(
+        update={"calendar": _calendar(district, extra=True)},
+    )
+    result = price_qas_ordinary(_rates(), request)
+    assert_that(result.ledger.total == _RATE * 6)
+    assert_that(result.periods[0].worked_hours == Fraction(61, 60))
+    assert_that(result.periods[0].paid_hours == Fraction(4))
+
+
+def test_leave_and_weekend_rates_are_inclusive() -> None:
+    """Do not pay the ordinary portion twice or cash out accrued time."""
+    # Ten 8h days including a single Saturday, Sunday and public holiday.
+    days = (28, 29, 30, 31, 33, 34, 36, 37, 38, 39)
+    roster = _period(
+        *(_shift(day, holiday=day == days[0]) for day in days),
+        pattern="full_time_40",
+    ).model_copy(update={"starts_on": date(2026, 10, 5)})
+    req = _request(roster).model_copy(update={"calendar": _calendar(extra=True)})
+    result = price_qas_ordinary(_rates(), req)
+    row = result.periods[0]
+    assert_that((row.worked_hours, row.paid_hours, row.accrued_hours) == (80, 76, 4))
+    assert_that(row.loading_equivalent_hours == 0)
+    assert_that(result.ledger.total == _RATE * (76 + 4 + 4 + 8))
+
+
+def test_holiday_reviews_are_required() -> None:
+    """Check district, previous payments and dates."""
+    example = _example()
+    with pytest.raises(ValueError, match="knowledge"):
+        price_qas_ordinary(_release(), example)
+    for update, msg in [
+        ({"show_district": "no_show_in_window"}, "date and district"),
+        ({"show_day_already_paid": True}, "prior show day"),
+    ]:
+        amended = _calendar().model_copy(update=update)
+        with pytest.raises(ValueError, match=msg):
+            price_qas_ordinary(
+                _rates(),
+                example.model_copy(update={"calendar": amended}),
+            )
+    missed = _request(_period(_shift(4), pattern="part_time"))
+    with pytest.raises(ValueError, match="date and district"):
+        price_qas_ordinary(
+            _rates(),
+            missed.model_copy(update={"calendar": _calendar()}),
+        )
+    elsewhere = missed.model_copy(update={"calendar": _calendar("no_show_in_window")})
+    assert_that(price_qas_ordinary(_rates(), elsewhere).ledger.total == _RATE * 8)
+    state = example.periods[1].model_copy(update={"engagements": (_shift(28),)})
+    with pytest.raises(ValueError, match="reviewed QAS calendar"):
+        price_qas_ordinary(_release(), _request(state))
+
+
+def test_split_and_casual_holiday_fail_closed() -> None:
+    """Keep ambiguous minima out of the shared ordinary quote ledger."""
+    first = _shift(4, 120, holiday=True)
+    later = first.model_copy(
+        update={
+            "starts_at": first.starts_at + timedelta(hours=4),
+            "ends_at": first.ends_at + timedelta(hours=4),
+        },
+    )
+    for period, calendar, msg in [
+        (_period(first, later, pattern="part_time"), _calendar(), "Split holiday"),
+        (_period(first), _calendar(), "clauses 42 and 51"),
+        (_period(first), _calendar(extra=True), "additional clause"),
+    ]:
+        request = _request(period).model_copy(update={"calendar": calendar})
+        with pytest.raises(ValueError, match=msg):
+            price_qas_ordinary(_rates(), request)

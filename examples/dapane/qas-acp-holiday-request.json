@@ -1,0 +1,35 @@
+{
+  "mode": "qas_ordinary",
+  "review": "complete_day_rosters_no_aggregation",
+  "basis": "Fictional Noosa part-time appointment. Ordinary day shifts, no substituted days or prior show payment. Standard leave reviewed separately.",
+  "quote_id": "qas-acp-qualified-fortnight-20260901",
+  "calendar": {
+    "show_district": "noosa_shire",
+    "show_day_already_paid": false,
+    "additional_leave_49_3": false
+  },
+  "periods": [
+    {
+      "starts_on": "2026-09-07",
+      "pattern": "part_time",
+      "engagements": [
+        {
+          "starts_at": "2026-09-11T08:00:00+10:00",
+          "ends_at": "2026-09-11T10:00:00+10:00",
+          "public_holiday": true
+        }
+      ]
+    },
+    {
+      "starts_on": "2026-10-05",
+      "pattern": "part_time",
+      "engagements": [
+        {
+          "starts_at": "2026-10-05T08:00:00+10:00",
+          "ends_at": "2026-10-05T14:00:00+10:00",
+          "public_holiday": true
+        }
+      ]
+    }
+  ]
+}

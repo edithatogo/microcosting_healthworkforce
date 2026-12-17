@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_id": "qld-2026-holiday-state",
+      "title": "Queensland public holidays",
+      "uri": "https://www.qld.gov.au/recreation/travel/holidays/public",
+      "edition": "2026 state table, modified 16 January 2026",
+      "jurisdiction": "QLD",
+      "kind": "state holiday calendar",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "930b6ac243810d86a2458d11b718b5d67267ac0ac85b28966199dd439808dd34",
+      "retrieved_at": "2026-12-17T03:37:39.666137+00:00",
+      "reason": "King’s Birthday falls on 5 October 2026. Check substitutions separately. The actual duty location and coverage require review."
+    },
+    {
+      "source_id": "qld-2026-holiday-october",
+      "title": "Queensland Government Gazette 400 no. 37",
+      "uri": "https://www.publications.qld.gov.au/ckan-publications-attachments-prod/resources/c3758fe4-a4ce-4dfb-9d6e-fe1385bf15cf/17.10.25-combined.pdf?ETag=a8d30d89985b29d8dc1bc0446d7ff42f",
+      "edition": "17 October 2025, pp. 233–235 (PDF p. 35)",
+      "jurisdiction": "QLD",
+      "kind": "show holiday notice",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "ce76892096806e9c9bcf01256834c34cd2adb960ddbd59ff30ca91763bd5689f",
+      "retrieved_at": "2026-12-17T03:37:40.805375+00:00",
+      "reason": "Show holidays for Barcaldine township, Isisford and Yaraka, Noosa, Quilpie, Torres, Torres Strait Island region excluding Cairns and the specified Collinsville district. The actual duty location and coverage require review.",
+      "published_on": "2025-10-17"
+    },
+    {
+      "source_id": "qld-2026-holiday-january",
+      "title": "Queensland Government Gazette 401 no. 13",
+      "uri": "https://www.publications.qld.gov.au/dataset/3215b7d7-b199-463f-83c0-870ff46a0b9c/resource/47e3b68b-f87f-4d3f-8491-9e15767387aa/download/30.01.26-combined.pdf",
+      "edition": "30 January 2026, p. 133 (PDF p. 27)",
+      "jurisdiction": "QLD",
+      "kind": "show holiday notice",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "784ab30f55f78c8bd32229db68e9005e6d1ab14ca6211a63e16078d6e188de72",
+      "retrieved_at": "2026-12-17T03:38:44.434161+00:00",
+      "reason": "9 September 2026 for Jericho township. The actual duty location and coverage require review.",
+      "published_on": "2026-01-30"
+    },
+    {
+      "source_id": "qld-2026-holiday-february",
+      "title": "Queensland Government Gazette 401 no. 22",
+      "uri": "https://www.publications.qld.gov.au/dataset/0b95fdb8-d4ec-4d79-a5c3-c27897a66ed1/resource/b8914ea6-38e4-4f43-81cd-eff532449ab6/download/20.02.26-combined.pdf",
+      "edition": "20 February 2026, p. 237 (PDF p. 29)",
+      "jurisdiction": "QLD",
+      "kind": "show holiday notice",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "f7082a403bfe231754693c6ffb728b3138de35d7482143df2d28c4fa76a37a01",
+      "retrieved_at": "2026-12-17T03:38:45.643360+00:00",
+      "reason": "25 September 2026 for Northern Peninsula Area Region. The actual duty location and coverage require review.",
+      "published_on": "2026-02-20"
+    },
+    {
+      "source_id": "qld-2026-holiday-april",
+      "title": "Queensland Government Gazette 401 no. 52",
+      "uri": "https://www.publications.qld.gov.au/dataset/9c9280b9-2dce-43df-8bc4-b85ae3cb6e34/resource/ddcc6946-16dd-4aeb-b9a2-58d872bc4356/download/02.04.26-combined.pdf",
+      "edition": "2 April 2026, p. 548 (PDF p. 38)",
+      "jurisdiction": "QLD",
+      "kind": "show holiday notice",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "f3d33138daf89f5ba4a3d17b00423e7af268132481e6dbd9b0854b6777eed222",
+      "retrieved_at": "2026-12-17T03:38:48.728441+00:00",
+      "reason": "9 September 2026 for Aramac township. The actual duty location and coverage require review.",
+      "published_on": "2026-04-02"
+    }
+  ]
+}
