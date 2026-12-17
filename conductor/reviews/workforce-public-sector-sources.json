@@ -454,7 +454,7 @@
       "applicability": "unresolved",
       "sha256": "5b2a24d570ad29ee75fe781aff6a781d2de2970bc08d175170a6e3764726db60",
       "retrieved_at": "2026-12-02T01:15:49Z",
-      "reason": "The temporary full-time research position is classified Nurse Level 4. The annual salary range is AUD 123,717–134,257 within a separate remuneration range. Appointment, pay point and the applicable nursing instrument remain open."
+      "reason": "The recorded temporary full-time Nurse Level 4 salary range of AUD 123,717–134,257 matches the 2025 Nurse 4 endpoints in AE520978. The remuneration package is separate. Recheck the original notice, appointment, pay point, applicable instrument and payroll dates."
     },
     {
       "source_id": "nt-health-paramedic-incentives-guide",
@@ -549,7 +549,7 @@
       "source_id": "nt-nurses-midwives-agreement-2022-2026",
       "title": "Northern Territory Public Sector Nurses and Midwives 2022–2026 Enterprise Agreement",
       "uri": "https://ocpe.nt.gov.au/media/documents/nt-public-sector-employment-information-about-ntps-employment/information-about-ntps-employment/ntps-nurses-and-midwives-2022-2026-enterprise-agreement.PDF",
-      "edition": "AE520978, [2023] FWCA 2406. Schedule 3 Table 1 and attached salary-date undertaking, PDF pages 114 and 120.",
+      "edition": "AE520978, [2023] FWCA 2406. Clauses 19, 23 and 39, Schedule 1 clause 1.2.6, Schedule 3 Table 1 and salary-date undertaking, PDF pages 23–25, 39, 107, 114–115 and 120–121.",
       "jurisdiction": "NT",
       "kind": "approved agreement and undertaking",
       "holding": "held",
@@ -557,7 +557,7 @@
       "applicability": "unresolved",
       "sha256": "e6d3b786f641f33dbb043efc8bae07bd07b1a3c0bab8eef0fb1fea5cf335d20d",
       "retrieved_at": "2026-11-06T13:43:18Z",
-      "reason": "The table and undertaking show the same selected Nurse 2 amounts with different column dates. Resolve their precedence, the actual payroll calendar and any successor instrument before admitting a rate.",
+      "reason": "The table and undertaking show the same selected Nurse 2 amounts with different column dates. Resolve their precedence, the actual payroll calendar and any successor instrument before admitting a rate. Schedule 1 includes research in the Nurse 4 specialist description. Confirm the employment basis and individual increment.",
       "approved_on": "2023-08-02",
       "effective_from": "2023-08-09",
       "nominal_expiry": "2026-08-09"

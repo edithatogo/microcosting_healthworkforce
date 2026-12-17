@@ -5,6 +5,7 @@ import json
 import sys
 from collections import Counter
 from datetime import date, timedelta
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 
@@ -1558,3 +1559,49 @@ def test_cli_reports_incomplete_files_without_overwriting(
     assert_that(document["input_sha256"] == load_coverage_handoff(root).input_sha256)
     with pytest.raises(FileExistsError):
         main()
+
+
+def test_nt_research_nursing_and_practitioner_pay_bases() -> None:
+    """Preserve the research reference and the published annual share."""
+    root = Path(__file__).resolve().parents[1]
+    portfolio = load_coverage_handoff(root).portfolio
+    (scope,) = portfolio.targets_for(GapTarget("NT", "research_academic", "public"))
+    nurse = "nt-nurses-midwives-agreement-2022-2026"
+    assert_that(scope.source_ids == ("nt-health-nurse-research-362395", nurse))
+    assert_that(scope.pay_point is None)
+    assert_that(
+        scope
+        in portfolio.targets_for(
+            GapTarget("NT", "nursing_midwifery", "research_academic"),
+        ),
+    )
+    path = root / "conductor/reviews/workforce-held-public-wage-source-rates.json"
+    batch = PublishedWageCandidates.model_validate_json(path.read_bytes())
+    hours = {item.source_id: item for item in batch.ordinary_hours}
+    practitioner = "nt-ahp-2025-2029-approved-agreement"
+    numbered = {
+        w.candidate_id
+        for w in batch.records
+        if w.source_id == nurse and ", point " in w.classification
+    }
+    assert_that(set(hours[nurse].wage_candidate_ids) == numbered)
+    for name, count in ((nurse, 136), (practitioner, 124)):
+        rule = hours[name]
+        assert_that(len(rule.wage_candidate_ids) == count)
+        assert_that(rule.minutes_per_week == 38 * 60)
+        assert_that(rule.fortnightly_share == Fraction(12, 313))
+    with pytest.raises(ValueError, match="full-time hours"):
+        PublishedWageCandidates(
+            records=batch.records,
+            ordinary_hours=(
+                hours[nurse].model_copy(update={"basis": "nes_reference"}),
+            ),
+        )
+    advertised = [
+        w.amounts_aud["year"]
+        for w in batch.records
+        if w.source_id == nurse
+        and w.classification.startswith("Nurse 4,")
+        and w.trigger_on == date(2025, 8, 9)
+    ]
+    assert_that(advertised == ["123717", "128048", "132915", "134257"])

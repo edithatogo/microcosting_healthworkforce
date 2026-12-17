@@ -1774,6 +1774,7 @@ def test_first_salary_fortnight_keeps_the_reviewed_divisor() -> None:
         basis="full_time_ordinary",
         scope="Fictional appointment",
         citation="Synthetic week",
+        fortnightly_share=Fraction(12, 313),
     )
     loading = PublishedLeaveLoading(
         source_id=wage.source_id,
@@ -1790,11 +1791,12 @@ def test_first_salary_fortnight_keeps_the_reviewed_divisor() -> None:
         other: tuple[PublishedWageCandidate, ...] = (),
         dates: PeriodCalendar = calendar,
         conversion: FortnightlySalaryBasis = basis,
+        terms: PublishedOrdinaryHours = hours_rule,
     ) -> ConditionCandidateSet:
         return fortnightly_salary_candidate(
             PublishedWageCandidates(
                 records=(row, *other),
-                ordinary_hours=(hours_rule,),
+                ordinary_hours=(terms,),
                 leave_loading=(loading,),
             ),
             rule=rule,
@@ -1809,7 +1811,14 @@ def test_first_salary_fortnight_keeps_the_reviewed_divisor() -> None:
     assert_that(item.value == Decimal("77999.55"))
     assert_that(item.effective_from == date(2026, 3, 26))
     assert_that(item.effective_to == date(2026, 4, 9))
-    for marker in (rule.citation, wage.citation, basis.citation, "12/313", "2205"):
+    for marker in (
+        rule.citation,
+        wage.citation,
+        basis.citation,
+        hours_rule.citation,
+        "12/313",
+        "2205",
+    ):
         assert_that(marker in item.citation)
     hours = pending("hours", "paid_hours", "1911", "hours/year")
     intake = draft.model_copy(update={"conditions": (item, hours)})
@@ -1821,6 +1830,11 @@ def test_first_salary_fortnight_keeps_the_reviewed_divisor() -> None:
         Fraction(result.exact_total_numerator, result.exact_total_denominator)
         == Fraction("77999.55") * 12 / 313,
     )
+    with pytest.raises(ValueError, match="annual salaries"):
+        select(wage.model_copy(update={"amounts_aud": {"week": "1500"}}))
+    for share in (Fraction(1, 26), "ten_weekdays"):
+        with pytest.raises(ValueError, match="fortnightly share"):
+            select(conversion=basis.model_copy(update={"annual_share": share}))
     changed = select(dates=calendar.model_copy(update={"calendar_id": "different"}))
     assert_that(changed.sha256() != draft.sha256())
 
@@ -1832,7 +1846,10 @@ def test_first_salary_fortnight_keeps_the_reviewed_divisor() -> None:
         {"last_published_day": date(2026, 4, 7)},
     ):
         with pytest.raises(ValueError, match=r"salary|wage|table"):
-            select(wage.model_copy(update=invalid))
+            select(
+                wage.model_copy(update=invalid),
+                terms=hours_rule.model_copy(update={"fortnightly_share": None}),
+            )
     for invalid in (
         {"full_time_minutes_per_week": True},
         {"annual_share": Fraction(0)},
