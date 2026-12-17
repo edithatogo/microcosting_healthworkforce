@@ -25,6 +25,7 @@ from microcosting_healthworkforce.condition_candidates import (
     PublishedOrdinaryHours,
     PublishedWageCandidate,
     PublishedWageCandidates,
+    ReviewedAllowanceStart,
     ReviewedWageStart,
     build_condition_subset,
     first_full_allowance_candidate,
@@ -186,6 +187,97 @@ def test_published_allowance_quote() -> None:
             reviewed,
             (quantities[-1].model_copy(update={"unit": "day_or_night"}),),
         )
+
+
+def test_allowance_first_pay_period_requires_the_reviewed_grid_and_column() -> None:
+    """A reviewed start for a measured rate cannot be reused after a revision."""
+    trigger = date(2022, 7, 1)
+    start = date(2022, 7, 7)
+    change = date(2023, 7, 1)
+    known = date(2023, 7, 12)
+    row = PublishedAllowanceRate(
+        allowance_id="on-call",
+        label="Fictional on-call",
+        citation="Clause 5",
+        scope="Rostered nights",
+        unit="night",
+        payment_basis="per_duty",
+        amounts_aud=("12.30", "13.50"),
+    )
+    table = PublishedAllowanceSchedule(
+        schedule_id="duties",
+        columns=(
+            PublishedAllowanceDate(trigger_on=trigger, date_basis="first_pay_period"),
+            PublishedAllowanceDate(trigger_on=change, date_basis="first_pay_period"),
+        ),
+        rates=(row,),
+    )
+    grid = PublishedAllowanceCandidates(
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        schedules=(table,),
+    )
+    review = ReviewedAllowanceStart(
+        candidate_id=row.allowance_id,
+        candidate_sha256=grid.sha256(),
+        trigger_on=trigger,
+        effective_on=start,
+        reviewed_on=known,
+        reviewed=True,
+        evidence="Fictional Thursday payroll",
+    )
+
+    def quote(
+        boundary: ReviewedAllowanceStart | None,
+        period: tuple[date, date] = (start, change),
+        batch: PublishedAllowanceCandidates = grid,
+    ) -> UnitQuote:
+        return published_allowance_quote(
+            batch,
+            row.allowance_id,
+            sources=SourceRegistry(records=(source(),)),
+            period=period,
+            known_from=known,
+            pay_period_review=boundary,
+        )
+
+    actual = quote(review)
+    assert_that(actual.status == "candidate" and actual.amount == Decimal("12.30"))
+    assert_that(actual.starts_on == start and actual.unit == "night")
+    assert_that("2022-07-07" in actual.citation)
+    later = (change + timedelta(days=5), known)
+    current = review.model_copy(update={"trigger_on": change, "effective_on": later[0]})
+    assert_that(quote(current, later).amount == Decimal("13.50"))
+    with pytest.raises(ValueError, match="review"):
+        quote(None)
+    with pytest.raises(ValueError, match="column"):
+        quote(review, (start, later[0]))
+    with pytest.raises(ValueError, match="trigger"):
+        quote(review, later)
+    revised = row.model_copy(update={"amounts_aud": ("12.35", "13.50")})
+    changed = table.model_copy(update={"rates": (revised,)})
+    with pytest.raises(ValueError, match="boundary"):
+        quote(review, batch=grid.model_copy(update={"schedules": (changed,)}))
+    for column in (
+        table.columns[0].model_copy(update={"comparison_only": True}),
+        PublishedAllowanceDate(trigger_on=trigger, date_basis="calendar"),
+        PublishedAllowanceDate(trigger_on=trigger, date_basis="first_full_pay_period"),
+    ):
+        other = table.model_copy(update={"columns": (column, table.columns[1])})
+        blocked = grid.model_copy(update={"schedules": (other,)})
+        bound = review.model_copy(update={"candidate_sha256": blocked.sha256()})
+        with pytest.raises(ValueError, match="calendar"):
+            quote(bound, batch=blocked)
+    for update in (
+        {"effective_on": start + timedelta(days=1)},
+        {"effective_on": trigger - timedelta(days=1)},
+        {"candidate_id": "another-duty"},
+        {"reviewed_on": known + timedelta(days=1)},
+        {"evidence": " "},
+        {"reviewed": False},
+    ):
+        with pytest.raises(ValueError, match=r"boundary|evidence|reviewed"):
+            quote(review.model_copy(update=update))
 
 
 @pytest.mark.parametrize(
@@ -407,6 +499,10 @@ def test_first_full_allowance_candidate() -> None:
             date_basis="first_full_pay_period",
         ),
         PublishedAllowanceDate(trigger_on=date(2026, 6, 14), date_basis="calendar"),
+        PublishedAllowanceDate(
+            trigger_on=date(2026, 6, 14),
+            date_basis="first_pay_period",
+        ),
     ):
         overlap = schedule.model_copy(update={"columns": (current, later)})
         with pytest.raises(ValueError, match="later column"):

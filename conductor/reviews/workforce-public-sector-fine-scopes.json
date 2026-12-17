@@ -371,7 +371,10 @@
       "classification": "MeS1",
       "instrument_family": "South Australian Public Sector Enterprise Agreement: Salaried 2021",
       "source_ids": [
-        "sa-public-salaried-agreement-2021"
+        "sa-public-salaried-agreement-2021",
+        "sa-medical-scientists-swc-2021",
+        "sa-medical-scientists-swc-2022",
+        "sa-medical-scientists-nov-2025"
       ],
       "pay_point": "3 year degree"
     },
@@ -384,7 +387,8 @@
       "classification": "Consultant",
       "instrument_family": "SA Health Salaried Medical Officers Enterprise Agreement 2022, Schedule 1 general public-sector salary-sacrifice basis",
       "source_ids": [
-        "sa-health-salaried-medical-officers-agreement-2022"
+        "sa-health-salaried-medical-officers-agreement-2022",
+        "sa-medical-officers-award-may-2022"
       ],
       "pay_point": "1"
     },
@@ -401,6 +405,7 @@
       "effective_from": "2022-02-02",
       "source_ids": [
         "sa-health-salaried-medical-officers-agreement-2022",
+        "sa-medical-officers-award-may-2022",
         "sa-medical-officers-award-2026-consolidation"
       ]
     },
@@ -417,6 +422,7 @@
       "effective_from": "2022-02-02",
       "source_ids": [
         "sa-health-salaried-medical-officers-agreement-2022",
+        "sa-medical-officers-award-may-2022",
         "sa-medical-officers-award-2026-consolidation"
       ]
     },

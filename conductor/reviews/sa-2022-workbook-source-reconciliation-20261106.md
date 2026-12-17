@@ -28,8 +28,8 @@ agreement salary or infer that either applies to a particular employee.
 The agreement, award, page renders and a private structured cell comparison
 `sa-salaried-2021-workbook-review.json` are retained with their hashes. The
 original workbook is unchanged. The SA Health salaried medical officers 2022
-agreement was also retrieved as a scanned PDF, but its salary schedule has not
-yet been visually qualified; the medical row remains open. Source reuse rights,
+agreement was also retrieved as a scanned PDF. The initial review left the
+medical schedule open. See the consultant comparisons below. Source reuse rights,
 actual employer, appointment, pay cycle and successor instruments remain
 unresolved. No current-pay or accepted-entitlement claim is made.
 
@@ -149,3 +149,31 @@ literals remains unresolved. The eight salaried-agreement comparisons
 above have no common scaling factor that reproduces every workbook
 amount under nearest-dollar rounding. [Signed Schedule 1](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=44)
 · [Award clause 4.3.3.2](https://www.saet.sa.gov.au/app/uploads/2026/10/0394p.pdf#page=12)
+
+## Dated scientist and medical officer awards — 18 December 2026
+
+The [April 2022 scientist edition](https://web.archive.org/web/20221018160447id_/https://www.saet.sa.gov.au/app/uploads/2022/05/279p-Award-April-2022.pdf)
+records the 2021 State Wage Case named in HIST-038. The
+[July 2023 copy](https://web.archive.org/web/20231020173014id_/https://www.saet.sa.gov.au/app/uploads/2023/07/279p-Award-July-2023.pdf)
+matches the SHA-256 recorded above. Its original linearization warnings
+remain in the receipt. A validation copy passed `qpdf --check` with
+identical layout text. The [November 2025 edition](https://www.saet.sa.gov.au/app/uploads/2025/11/279p.pdf)
+also contains later changes. All three registered hashes cover the
+unaltered files. The study copy of HIST-038 remains unidentified.
+
+Schedule 4 (PDF p. 38) gives annual minimums from the first pay period
+starting on or after 1 July in 2021, 2022 and 2025 respectively. Check
+coverage under clauses 1.3 and 1.5, excellence under 5.1.2 and Schedule 2,
+and working arrangements under 6.1. Check the agreement's clauses 3.2
+and 3.3 before selecting an instrument. The MeS table in Schedule 1.11
+of the agreement uses a separate August **first full** period. The MS
+and MeS labels alone cannot select the step or an annual conversion.
+
+The [May 2022 medical officer edition](https://web.archive.org/web/20221018160829id_/https://www.saet.sa.gov.au/app/uploads/2022/05/394p-Award-May-2022.pdf)
+matches the filename in HIST-035. The original study bytes remain unknown.
+Schedule 1 (PDF pp. 38–41) has a July 2021 trigger. Part III requires a
+separate assessment for Level 9. Clause 1.6 uses a weekly equivalent
+including an applicable qualification allowance and 38 hours. Clause
+4.3.3.2 concerns continuous duty. It does not establish a general conversion
+for the consultant workbook row. Keep the agreement's casual Step 2
+reference separate from these minima and the award's own casual table.
