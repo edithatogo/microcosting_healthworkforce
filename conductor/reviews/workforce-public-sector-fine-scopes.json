@@ -330,7 +330,9 @@
       "instrument_family": "Medical Officers (Queensland Health) Award – State 2015",
       "source_ids": [
         "qld-medical-officers-award-20220901",
-        "qld-medical-officers-award-20230301"
+        "qld-medical-officers-award-20230301",
+        "qld-medical-officers-agreement-5-reprint-2020",
+        "qld-medical-officers-agreement-6-2022"
       ],
       "pay_point": "MO1-1"
     },
@@ -658,7 +660,9 @@
       "instrument_family": "Medical Officers (Queensland Health) Award – State 2015",
       "source_ids": [
         "qld-medical-officers-award-20220901",
-        "qld-medical-officers-award-20230301"
+        "qld-medical-officers-award-20230301",
+        "qld-medical-officers-agreement-5-reprint-2020",
+        "qld-medical-officers-agreement-6-2022"
       ]
     },
     {
@@ -672,7 +676,9 @@
       "instrument_family": "Medical Officers (Queensland Health) Award – State 2015",
       "source_ids": [
         "qld-medical-officers-award-20220901",
-        "qld-medical-officers-award-20230301"
+        "qld-medical-officers-award-20230301",
+        "qld-medical-officers-agreement-5-reprint-2020",
+        "qld-medical-officers-agreement-6-2022"
       ]
     }
   ],

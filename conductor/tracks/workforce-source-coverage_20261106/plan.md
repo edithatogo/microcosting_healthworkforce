@@ -913,6 +913,10 @@ reuse-rights review. The [costing handoff](../workforce-conditions-costing-v2_20
 records the candidate extraction and its limits.
 
 - [~] Task: Recover the original instrument editions and supporting schedules.
+  - [x] Link the [September 2021 medical award](https://www.qirc.qld.gov.au/sites/default/files/medical_officers_010921.pdf#page=20)
+    and the two medical agreements to the [three staff specialist comparisons](../../reviews/qld-eb11-workbook-reconciliation-20261106.md#staff-specialist-pay-points-and-award-floors).
+    The inventory now holds 277 source records and 272 distinct fingerprints.
+    Keep the two L18 streams separate and the historical L27 label unresolved.
   - [x] Verify [HPDO3 clause 64](https://www.qirc.qld.gov.au/sites/default/files/2020_cb55.pdf#page=25)
     and the [HPDO4 replacement date](https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb43.pdf#page=2).
     The prior agreement operated from 18 August 2020. Its nominal expiry

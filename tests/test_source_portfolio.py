@@ -34,13 +34,13 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 431
-_SOURCE_RECORD_COUNT = 276
+_SOURCE_RECORD_COUNT = 277
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
     660,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    271,
+    272,
 )
 
 
@@ -583,6 +583,42 @@ def test_queensland_workbook_reference_scopes_keep_streams_and_editions() -> Non
     assert_that(amendment.supersedes == (previous.source_id,))
     assert_that(previous.applicability == "unresolved")
     assert_that(reprint.sha256 != amendment.sha256 and reprint.uri != amendment.uri)
+
+
+def test_qld_medical_grade_source_chains() -> None:
+    """Three staff specialist comparisons keep award and agreement histories."""
+    portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
+    records = {r.source_id: r for r in portfolio.sources.records}
+    prior = records["qld-medical-officers-award-20210901"]
+    assert_that(prior.effective_from == date(2021, 9, 1))
+    assert_that(
+        prior.sha256
+        == "0f5983116322e7b7c10e6383e738d9aa9474e728c0c5c2c482ac31f5b91cb4f2",
+    )
+    award = records["qld-medical-officers-award-20220901"]
+    assert_that(award.supersedes == (prior.source_id,))
+    chain = {
+        prior.source_id,
+        award.source_id,
+        "qld-medical-officers-award-20230301",
+        "qld-medical-officers-agreement-5-reprint-2020",
+        "qld-medical-officers-agreement-6-2022",
+    }
+    assert_that(all(records[key].applicability == "unresolved" for key in chain))
+    points = {
+        "qld-public-medical-officer-l18-mo1-1": ("L18", "MO1-1"),
+        "qld-2022-medical-l27-mo2-3": ("L27", "MO2-3"),
+        "qld-2022-medical-l29-mo4-1": ("L29", "MO4-1"),
+    }
+    scopes = {
+        t.scope_id: t
+        for t in portfolio.targets_for(GapTarget("QLD", "medical", "public"))
+    }
+    for identity, grade in points.items():
+        scope = scopes[identity]
+        assert_that((scope.classification, scope.pay_point) == grade)
+        assert_that(set(portfolio.related_source_chain(identity)) == chain)
+    assert_that(scopes["qld-2022-medical-l18-c2-1"].pay_point == "C2-1")
 
 
 def test_qld_nursing_agreement_is_a_conditional_source_link() -> None:
