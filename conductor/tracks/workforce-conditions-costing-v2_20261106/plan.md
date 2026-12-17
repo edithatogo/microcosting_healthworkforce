@@ -4342,3 +4342,28 @@ contains 3,831 of 3,978 wage rows and 201 of 243 allowance rows. All 91
 files in that subset matched. The full set still needs the original NT
 agreement for 147 wages and 42 allowances. The workbook crosswalk retained
 405 variants, 21 fields and both 25-row schedules.
+
+### Senior and principal scientist progression — 18 December 2026
+
+- [x] Separate advancement from the weekly qualification allowance.
+  Refuse another mapped wage as an allowance. Keep the reviewed year
+  and credential outcomes even if no allowance line is priced.
+
+The [private source comparison](../workforce-source-coverage_20261106/plan.md#nsw-principal-hospital-scientists--18-december-2026)
+used the first gated step of four for senior and five for principal
+scientists. Each scenario supplied its own credential mapping. The
+senior allowance also checked the year of the rate in receipt. The
+principal comparison used no minimum year for that allowance.
+
+Under fictional appointment and pay dates the installed Python 3.15.2
+wheel rejected 132 of 444 proposals at the advancement barrier. Of
+312 priced proposals, 114 included the allowance. The 24 CLI runs used
+a one-week snapshot and two dated weeks for each role and July column.
+Dapane 0.1.0 matched all 1,278 costs exactly. The 12 attempts with the
+unresolved source records failed the employee scope check. These checks
+do not decide actual service, credentials or appointment coverage.
+
+The private candidate now holds 4,038 wage and 243 allowance rows.
+The 91 matched files cover 3,891 wages and 201 allowances. The original
+NT agreement still accounts for the other 147 wages and 42 allowances.
+[Review and pricing example](../../../docs/condition_release_history.md#check-progression-and-a-weekly-qualification-allowance)

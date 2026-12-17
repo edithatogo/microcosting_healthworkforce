@@ -1,7 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Validate a proposed pay point against a reviewed qualification barrier."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 lazy from collections.abc import Mapping
 lazy from datetime import date
@@ -54,6 +54,23 @@ class ProgressionDecision:
     request: ProgressionRequest
     source: SourceRecord
     permitted: bool
+    allowance: WeeklyQualificationAllowance | None = None
+
+    @property
+    def allowance_year_met(self) -> bool | None:
+        """Compare the rate in receipt separately from the proposed year."""
+        if self.allowance is None:
+            return None
+        minimum = self.allowance.minimum_year_in_receipt
+        year = self.allowance.year_in_receipt
+        return minimum is None or (year is not None and year >= minimum)
+
+    @property
+    def allowance_qualification_met(self) -> bool | None:
+        """Report the separate allowance test only when a rule was supplied."""
+        if self.allowance is None:
+            return None
+        return bool(self.request.qualification_codes & self.allowance.accepted_codes)
 
 
 def assess_progression(
@@ -139,7 +156,7 @@ def price_progression_week(
     quantities = [quantity]
     if allowance is not None:
         allowance = WeeklyQualificationAllowance.model_validate(allowance.model_dump())
-        if allowance.quote_id == quote_id or any(
+        if allowance.quote_id in quotes_by_year.values() or any(
             not code.strip() for code in allowance.accepted_codes
         ):
             msg = "Allowance requires a distinct quote and nonblank qualification codes"
@@ -150,14 +167,8 @@ def price_progression_week(
         ):
             msg = "Allowance requires the reviewed service year in receipt"
             raise ValueError(msg)
-        meets_year = allowance.minimum_year_in_receipt is None or (
-            allowance.year_in_receipt is not None
-            and allowance.year_in_receipt >= allowance.minimum_year_in_receipt
-        )
-        if (
-            meets_year
-            and decision.request.qualification_codes & allowance.accepted_codes
-        ):
+        decision = replace(decision, allowance=allowance)
+        if decision.allowance_year_met and decision.allowance_qualification_met:
             quantities.append(
                 quantity.model_copy(
                     update={

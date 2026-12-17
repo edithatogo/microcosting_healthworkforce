@@ -3730,3 +3730,28 @@ of 307 source IDs. Eight additional scopes bring the inventory to 478
 with 707 links. The same 32 missing files affect 40 scopes. All 576 broad
 combinations still default to exclusion. Transfer status, appointments,
 progression, allowance qualifications and actual pay dates remain open.
+
+### NSW principal hospital scientists — 18 December 2026
+
+- [x] Trace the ten principal pay points and compare the advancement
+  and allowance provisions across all six July triggers.
+
+The private comparison used the same [nine source records](../../reviews/workforce-nsw-public-sources.json)
+as the senior scale. Poppler and MuPDF agreed on all 100 printed principal
+amounts including repeated columns. After matching the date headers,
+60 distinct weekly amounts remained. The three Commission texts agreed
+with the corresponding archived NSW Health tables. Keep the earlier
+previous-rate comparison column out of the 2021 selection.
+
+| July column | Principal scale in Table 1 | PDF pages checked |
+| --- | --- | --- |
+| 2021 | C9400 and archive | 12 |
+| 2022 | Gazette volume 393 and archived NSW Health copy | 141 and 13–14 respectively |
+| 2023 | C9688 and archive | 12–13 |
+| 2024 | C9901 and archive | 14 |
+| 2025 and 2026 | C10093 | 12–13 |
+
+The additional principal scope brings the inventory to 479 scopes and 708
+links. Of 300 files, 268 matched. The same 40 detailed scopes still lack
+one or more files. Keep employee eligibility and equivalence decisions open.
+See the [conditional price checks](../workforce-conditions-costing-v2_20261106/plan.md#senior-and-principal-scientist-progression--18-december-2026).

@@ -34,7 +34,7 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 478
+_FINE_SCOPE_COUNT = 479
 _SOURCE_RECORD_COUNT = 307
 _NSW_LAB_AWARDS = (
     "nsw-professional-salaries-2021-archive",
@@ -55,7 +55,7 @@ _SA_MEDICAL_REVISIONS = (
 )
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
-    707,
+    708,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
     300,
@@ -541,6 +541,10 @@ def test_nsw_lab_series_preserve_groups_and_periods() -> None:
         ("Transferred staff Grade 5", "Years 1 to 2 per annum"),
         ("Part-Time Graduate Analyst", "Per hour"),
         ("Hospital Scientist (Scientific Officer)", "Years 1 to 8 per week"),
+        (
+            "Principal Hospital Scientist (Principal Scientific Officer)",
+            "Years 1 to 10 per week",
+        ),
         (
             "Senior or Chief Hospital Scientist (Senior Scientific Officer)",
             "Years 1 to 8 per week",
