@@ -862,6 +862,25 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] Cover declarative rule interactions, caps, exclusions and unsupported rules;
     no arbitrary code/eval from documents or uploaded configuration.
 - [~] Task: Re-extract relevant verified source batches from the acquisition track.
+  - [x] Carry [calendar-dated annual allowances](../../../docs/condition_release_history.md#select-an-annual-allowance-by-calendar-date)
+    into periodic costing. Commit `bb86a28` shares column selection with
+    direct prices and keeps the annual basis and unresolved questions.
+    On 18 December 2026 the candidate and periodic allowance suites passed
+    57 tests on Python 3.15.2. Ruff and strict type checks passed.
+    All 78 direct allowance cells in the file-matched selection kept their
+    identifiers, amounts, dates and units. All 293 excluded cells stayed
+    outside direct pricing.
+
+    All nine [Queensland development amounts](../../reviews/qld-hpdo-current-chain-20261107.md#declared-annual-unit-interpretation-for-the-shared-pda-table)
+    matched the agreement on page 31 and C42 on page 2. The installed CLI
+    reproduced six fictional half-pay leave cases at 30.4 of 76 hours
+    with 26 assumed fortnights. Only category C in 2023 has an explicit
+    annual worked example. The other five use the shared-table assumption.
+    The installed API matched three separate rate changes with 15.2 hours
+    on either side of 17 October 2024. The three unsplit periods, three
+    historical comparisons and six attempts using unresolved employment
+    coverage failed as expected. Category D, appointment eligibility and
+    actual payroll dates remain separate.
   - [x] Check the [NT nursing schedules](#calendar-allowance-quotes--18-december-2026)
     and bind calendar-dated allowances to unit quotes.
   - [x] Carry a [published annual allowance](../../../docs/condition_release_history.md#review-the-first-fortnight-of-an-annual-allowance)
