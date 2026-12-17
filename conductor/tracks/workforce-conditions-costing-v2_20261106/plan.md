@@ -3991,3 +3991,22 @@ retained their output bytes using the respective knowledge dates.
 The candidate preserved all 3,281 wage rows, 75 allowance rows, funding,
 both workbook crosswalks and workbook lineage. No payroll appointment
 or payment was authorised.
+
+### Verify selected costing inputs — 17 December 2026
+
+- [x] Bind private file checks to the exact successor data and workbook
+  lineage without changing candidate or payment status.
+
+The [source check](../../../docs/source_candidate_links.md#check-the-files-used-by-a-costing-candidate)
+uses the same validated wage, allowance, funding and crosswalk inputs as
+the successor export. It reports missing files by source and row without
+publishing amounts, private paths or a new costing release.
+
+On Python 3.15.2, 15 focused tests passed. A clean installation matched
+the independent file trace for 3,281 wage rows, 75 allowance rows, both
+references for the funding allocation, 12 development citations and ten
+superannuation sources. The combined candidate remained byte-identical.
+Of the wage rows, 3,134 had matching original files. Of the allowance
+rows, 31 did. The two missing NT documents require original-file checks
+before qualification. The retained 38-hour comparison covers 124 wage
+rows and excludes 23 earlier comparison rows.
