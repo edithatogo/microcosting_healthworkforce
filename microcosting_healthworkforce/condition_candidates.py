@@ -2,9 +2,11 @@
 """Bind reviewed candidate conditions to an accepted costing release."""
 
 import json
+from datetime import time
 from hashlib import sha256
 from typing import Annotated, Literal, Self
 from urllib.parse import quote as escape_identifier
+from zoneinfo import ZoneInfo
 lazy from collections.abc import Iterable
 lazy from datetime import date
 lazy from decimal import Decimal
@@ -18,6 +20,11 @@ from microcosting_healthworkforce.conditions import (
     ConditionRelease,
     OptionalEmploymentBasis,
     WorkbookConditionOrigin,
+)
+from microcosting_healthworkforce.pay_period_effective import (
+    FirstFullPeriodRule,
+    PeriodCalendar,
+    first_full_period,
 )
 from microcosting_healthworkforce.unit_quotes import UnitQuote
 lazy from microcosting_healthworkforce.source_registry import SourceRegistry
@@ -147,6 +154,55 @@ class ReviewedWageStart(BaseModel):
     reviewed: Literal[True]
 
 
+def review_first_full_wage_start(
+    wage: PublishedWageCandidate,
+    *,
+    rule: FirstFullPeriodRule,
+    calendar: PeriodCalendar,
+    sources: SourceRegistry,
+    reviewed_on: date,
+) -> ReviewedWageStart:
+    """Resolve a date-only wage without inferring an employer's pay cycle."""
+    wage = PublishedWageCandidate.model_validate(wage.model_dump())
+    rule = FirstFullPeriodRule.model_validate(rule.model_dump())
+    zone = ZoneInfo(rule.timezone)
+    trigger = rule.trigger_at.astimezone(zone)
+    if (
+        wage.date_basis != "first_full_pay_period"
+        or wage.classification != rule.classification
+        or wage.source_id != rule.source_id
+        or wage.source_sha256 != rule.source_sha256
+        or wage.trigger_on != trigger.date()
+        or trigger.time() != time.min
+    ):
+        msg = "The full pay period rule must match the wage and local date"
+        raise ValueError(msg)
+    period = first_full_period(rule, calendar, sources)
+    if period.starts_at.astimezone(zone).time() != time.min:
+        msg = "A date-only wage requires a payroll-local midnight start"
+        raise ValueError(msg)
+    if wage.last_published_day and period.effective_date > wage.last_published_day:
+        msg = "The first full pay period starts after the table ends"
+        raise ValueError(msg)
+    if rule.retrospective and rule.retrospective.as_known_at > reviewed_on:
+        msg = "Retrospective knowledge postdates the wage review"
+        raise ValueError(msg)
+    source = next(s for s in sources.records if s.source_id == wage.source_id)
+    source.require_published_by(reviewed_on).require_retrieved_by(reviewed_on)
+    digest = sha256(period.model_dump_json().encode()).hexdigest()
+    return ReviewedWageStart(
+        candidate_id=wage.candidate_id,
+        candidate_sha256=wage.sha256(),
+        effective_on=period.effective_date,
+        reviewed_on=reviewed_on,
+        evidence=(
+            f"Rule {rule.rule_id}, calendar {calendar.calendar_id}, "
+            f"resolved period SHA-256 {digest}"
+        ),
+        reviewed=True,
+    )
+
+
 def published_wage_quote(  # noqa: PLR0913 - Preserve existing keyword callers.
     wage: PublishedWageCandidate,
     unit: Literal["year", "fortnight", "week", "hour"],
@@ -160,16 +216,20 @@ def published_wage_quote(  # noqa: PLR0913 - Preserve existing keyword callers.
 
     The caller supplies reviewed dates and must retain the originating wage
     candidate and its pay-period evidence separately. An unspecific first-pay-
-    period trigger additionally requires a source-bound review of its boundary.
+    period trigger requires a source-bound review of its boundary. A full
+    period trigger can use one to enforce the selected payroll start.
     """
     wage = PublishedWageCandidate.model_validate(wage.model_dump())
     starts_on, ends_on = period
     if unit not in wage.amounts_aud:
         msg = "Selected wage unit was not published"
         raise ValueError(msg)
-    if wage.date_basis == "first_pay_period":
-        if pay_period_review is None:
-            msg = "A reviewed pay-period interpretation and boundary are required"
+    if wage.date_basis == "first_pay_period" and pay_period_review is None:
+        msg = "A reviewed pay-period interpretation and boundary are required"
+        raise ValueError(msg)
+    if pay_period_review is not None:
+        if wage.date_basis == "calendar":
+            msg = "A pay-period review is only used with first-pay-period triggers"
             raise ValueError(msg)
         pay_period_review = ReviewedWageStart.model_validate(
             pay_period_review.model_dump(),
@@ -183,9 +243,6 @@ def published_wage_quote(  # noqa: PLR0913 - Preserve existing keyword callers.
         ):
             msg = "Reviewed pay-period boundary does not match the wage or interval"
             raise ValueError(msg)
-    elif pay_period_review is not None:
-        msg = "A pay-period review is only used with first-pay-period wording"
-        raise ValueError(msg)
     if starts_on < wage.trigger_on:
         msg = (
             "Quote cannot start before the published pay-period trigger"

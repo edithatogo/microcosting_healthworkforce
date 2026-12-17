@@ -21,6 +21,7 @@ from microcosting_healthworkforce.condition_candidates import (
     ReviewedWageStart,
     build_condition_subset,
     published_wage_quote,
+    review_first_full_wage_start,
 )
 from microcosting_healthworkforce.condition_history import (
     ConditionHistory,
@@ -30,6 +31,7 @@ from microcosting_healthworkforce.conditions import cost_condition_snapshot
 from microcosting_healthworkforce.pay_period_effective import (
     FirstFullPeriodRule,
     PeriodCalendar,
+    RetrospectiveAuthority,
     first_full_period,
 )
 from microcosting_healthworkforce.period_contributions import ContributionPeriod
@@ -46,6 +48,131 @@ from tests.test_source_registry import source
 
 if TYPE_CHECKING:
     from microcosting_healthworkforce.conditions import Condition
+
+
+def test_review_first_full_wage_start() -> None:
+    """Bind the full boundary to this wage and retain the original trigger."""
+    zone = ZoneInfo("Australia/Darwin")
+    rule = FirstFullPeriodRule(
+        rule_id="fictional-august",
+        jurisdiction="NT",
+        employer="Synthetic employer",
+        classification="Synthetic grade",
+        timezone=zone.key,
+        trigger_at=datetime(2025, 8, 9, tzinfo=zone),
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        citation="Synthetic trigger",
+        reviewed=True,
+    )
+    calendar = PeriodCalendar(
+        calendar_id="synthetic-fortnight",
+        boundaries=tuple(
+            datetime(2025, m, d, tzinfo=zone) for m, d in ((7, 31), (8, 14), (8, 28))
+        ),
+        complete=True,
+    )
+    wage = PublishedWageCandidate(
+        candidate_id="synthetic-full",
+        classification=rule.classification,
+        source_id=rule.source_id,
+        source_sha256=rule.source_sha256,
+        citation=rule.citation,
+        trigger_on=date(2025, 8, 9),
+        date_basis="first_full_pay_period",
+        amounts_aud={"year": "82000"},
+    )
+    record = source(jurisdiction="NT", effective_from=date(2025, 8, 1))
+    sources = SourceRegistry(records=(record,))
+    when = date(2026, 1, 1)
+
+    def resolve(
+        candidate: PublishedWageCandidate = wage,
+        trigger: FirstFullPeriodRule = rule,
+        dates: PeriodCalendar = calendar,
+        reviewed: date = when,
+    ) -> ReviewedWageStart:
+        return review_first_full_wage_start(
+            candidate,
+            rule=trigger,
+            calendar=dates,
+            sources=sources,
+            reviewed_on=reviewed,
+        )
+
+    review = resolve()
+    assert_that(review.effective_on == date(2025, 8, 14))
+    assert_that(
+        review.candidate_sha256 == wage.sha256()
+        and calendar.calendar_id in review.evidence,
+    )
+    last = datetime(2025, 8, 29, tzinfo=zone)
+    other = calendar.model_copy(
+        update={
+            "boundaries": (*calendar.boundaries[:2], last),
+        },
+    )
+    assert_that(resolve(dates=other).evidence != review.evidence)
+
+    def quote(start: date, candidate: PublishedWageCandidate = wage) -> UnitQuote:
+        return published_wage_quote(
+            candidate,
+            "year",
+            component="salary",
+            period=(start, date(2025, 8, 28)),
+            known_from=when,
+            pay_period_review=review,
+        )
+
+    current = quote(review.effective_on)
+    assert_that(current.amount == Decimal(82000) and current.status == "candidate")
+    with pytest.raises(ValueError, match="does not match"):
+        quote(date(2025, 8, 13))
+    with pytest.raises(ValueError, match="does not match"):
+        quote(
+            review.effective_on,
+            wage.model_copy(update={"amounts_aud": {"year": "82001"}}),
+        )
+    for update in (
+        {"source_id": "wrong"},
+        {"classification": "other"},
+        {"source_sha256": "b" * 64},
+        {"date_basis": "calendar"},
+        {"date_basis": "first_pay_period"},
+        {"trigger_on": date(2025, 8, 8)},
+    ):
+        with pytest.raises(ValueError, match="full pay period"):
+            resolve(wage.model_copy(update=update))
+    with pytest.raises(ValueError, match="retrieval"):
+        resolve(reviewed=date(2025, 12, 31))
+    with pytest.raises(ValueError, match="table ends"):
+        resolve(wage.model_copy(update={"last_published_day": date(2025, 8, 13)}))
+    late = RetrospectiveAuthority(
+        entitlement_from=date(2025, 8, 1),
+        entitlement_to=date(2025, 10, 1),
+        known_from=date(2025, 10, 1),
+        as_known_at=date(2026, 1, 2),
+        citation="Synthetic backpay",
+        reviewed=True,
+    )
+    with pytest.raises(ValueError, match="postdates"):
+        resolve(trigger=rule.model_copy(update={"retrospective": late}))
+    with pytest.raises(ValueError, match="full pay period"):
+        resolve(
+            trigger=rule.model_copy(
+                update={"trigger_at": rule.trigger_at.replace(hour=1)},
+            ),
+        )
+    with pytest.raises(ValueError, match="midnight"):
+        resolve(
+            dates=calendar.model_copy(
+                update={
+                    "boundaries": tuple(t.replace(hour=0) for t in calendar.boundaries),
+                },
+            ),
+        )
+    with pytest.raises(ValueError, match="complete"):
+        resolve(dates=calendar.model_copy(update={"complete": False}))
 
 
 def test_first_pay_period_wording_needs_a_bound_review() -> None:

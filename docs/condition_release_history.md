@@ -325,6 +325,56 @@ quote = published_wage_quote(
 )
 ```
 
+### Bind a first full pay period to a wage
+
+For a `first_full_pay_period` row, use the existing payroll calendar and
+source registry to create the review before copying the rate. The example
+assumes a published annual amount and a separately reviewed appointment.
+
+```python
+from microcosting_healthworkforce.condition_candidates import (
+    published_wage_quote,
+    review_first_full_wage_start,
+)
+
+review = review_first_full_wage_start(
+    selected_wage,
+    rule=reviewed_rule,
+    calendar=payroll_calendar,
+    sources=applicable_sources,
+    reviewed_on=review_date,
+)
+quote = published_wage_quote(
+    selected_wage,
+    "year",
+    component="salary",
+    period=(review.effective_on, effective_to),
+    known_from=review_date,
+    pay_period_review=review,
+)
+```
+
+The rule must match the wage classification, source ID, edition hash and
+trigger. Supply the trigger at payroll-local midnight. A period starting
+partway through a local day cannot be represented by this date-only quote.
+The review checks the table end and the dates of publication, approval,
+retrieval and any retrospective evidence. Keep the inputs with the review.
+Its evidence identifies the rule and calendar and records the SHA-256 of
+the resolved period's JSON, including the supplied boundaries.
+
+Passing the review rejects a start before the resolved date, a knowledge
+date before the review, or a changed candidate. Without a review, a full
+period candidate keeps the original trigger-only check. A manual review
+records the caller's assertion. Use the helper to resolve the calendar.
+Neither route accepts the quote for pricing. Verify scope and dates over
+the entire intended interval before releasing it.
+
+The [NT nursing comparison](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-nursing-pay-date-discrepancy)
+shows why the actual payroll calendar matters. Do not apply this helper to
+a fixed calendar date or to ambiguous first-pay-period wording.
+
+### Other published conditions
+
 The optional `ordinary_hours` section records exact minutes per week and
 links each cited basis to wage rows from the same source edition. Several
 rows can share one basis. Higher-education PACCT and other day workers
