@@ -121,3 +121,52 @@ are needed to select the applicable instrument or hours.
 The [source register](workforce-public-sector-sources.json) and
 [scope inventory](workforce-public-sector-fine-scopes.json) retain the
 edition links, conditional classifications and unresolved worker scope.
+
+## Staff specialist pay points and award floors
+
+On 17 December 2026 the review compared three **possible** staff
+specialist points for row 26. Keep the labels and amounts separate.
+[MOCA5](https://www.qirc.qld.gov.au/sites/default/files/2020_cb43.pdf#page=12)
+and [MOCA6](https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb53.pdf#page=17)
+distinguish MO1-1 (L18), senior MO2-3 (L27) and pre-eminent MO4-1
+(L29). The C2-1 stream has a separate classification despite the shared
+L18 amount. The workbook's upper amount still matches the September 2022
+award at L29, while its stated range stops at L27.
+
+To reproduce the checks, keep the fortnightly and annual columns separate.
+Use the installed wage CSV importer for those three levels from the
+[September 2021 award](https://www.qirc.qld.gov.au/sites/default/files/medical_officers_010921.pdf#page=20),
+the [January 2022 MOCA5 column](https://www.qirc.qld.gov.au/sites/default/files/2020_cb43.pdf#page=40)
+and the [three July MOCA6 columns](https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb53.pdf#page=55).
+Retain the original date on each column. The
+[September 2022 award](https://www.qirc.qld.gov.au/sites/default/files/2022-09/medical_officers_010922.pdf#page=20)
+is already in the historical candidate. Use the wage schedule for the
+selected grade and preserve both printed units.
+
+For each level use the higher of the January 2022 MOCA5 and September
+2021 award fortnightly amounts as the candidate base at 1 July 2022.
+The MOCA5 amount is higher at all three points. Applying the
+[MOCA6 clause 2.1](https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb53.pdf#page=11)
+increases of 4%, 4% and 3% in sequence and rounding each step to the
+nearest ten cents reproduced all nine printed fortnightly amounts.
+This arithmetic checks the table. Confirm any intervening instrument,
+coverage and retrospective authority separately.
+
+The installed highest-quote method compared one fortnight of base pay
+per fictional case. Each case used two separately identified alternatives
+under clause 2.1.4 of [MOCA5](https://www.qirc.qld.gov.au/sites/default/files/2020_cb43.pdf#page=9)
+or MOCA6. The following figures show agreement minus award in AUD.
+
+| Hypothetical fortnight starts | Agreement and award columns | L18 MO1-1 | L27 MO2-3 | L29 MO4-1 |
+| --- | --- | ---: | ---: | ---: |
+| 1 July 2022 | MOCA5 January 2022, award September 2021 | 295.70 | 416.30 | 475.90 |
+| 1 September 2022 | MOCA5 January 2022, award September 2022 | −23.30 | 13.30 | 33.90 |
+| 2 June 2023 | MOCA6 July 2022, award September 2022 | 266.20 | 380.30 | 437.10 |
+
+The CLI selected the award amount of AUD 7,260 over AUD 7,236.70 for
+the second L18 case. The other eight cases selected the agreement.
+The [March 2023 award reprint](https://www.qirc.qld.gov.au/sites/default/files/2023-03/medical_officers_010323.pdf#page=20)
+retains those September award amounts. The
+[MOCA6 certificate](https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb53.pdf#page=1)
+records 2 June 2023 as the changeover. No case selects a payroll outcome
+for an actual worker or infers a grade from an amount.

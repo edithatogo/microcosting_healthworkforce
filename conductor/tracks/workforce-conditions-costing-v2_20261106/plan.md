@@ -862,6 +862,15 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] Cover declarative rule interactions, caps, exclusions and unsupported rules;
     no arbitrary code/eval from documents or uploaded configuration.
 - [~] Task: Re-extract relevant verified source batches from the acquisition track.
+  - [x] Test [three Queensland staff specialist levels](../../reviews/qld-eb11-workbook-reconciliation-20261106.md#staff-specialist-pay-points-and-award-floors)
+    against successive award floors. On 17 December 2026 all 24 source
+    portfolio tests passed. The source distribution supplied the same
+    review files and 112 runtime files matched the installed wheel. Its CSV
+    importer bound 15 additional private wage rows with 30 printed amounts.
+    The combined candidate now carries 3,281 rows and 3,651 prices in 28
+    wage batches. The prior workbook comparisons, prices and 576 decisions
+    stayed unchanged. All nine fictional pricing comparisons selected one
+    rate. The original appointment and any actual back pay remain open.
   - [x] Account for the remaining 20 development inputs. On 17 December
     2026 the isolated Python 3.15.2 wheel and extracted source distribution
     reproduced all 25 cell values and role identities. The [column review](../../../docs/condition_release_history.md#freeze-the-successor-candidate)
