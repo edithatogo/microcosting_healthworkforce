@@ -232,7 +232,7 @@ are preserved in the private evidence.
 | --- | --- |
 | Laboratory technician, administration and bioinformatics | The July 2022 Schedule 3B Part 1 rates, annualised at 52 weeks, differ from all six entered bounds. Part 1 has specific employer and classification scope and excludes the Royal Women's and Royal Children's hospitals. [Health and Allied Services agreement](https://westernhealth.org.au/sites/default/files/2025-08/Health%20Allied-%20Managers%20and%20Admin%20Enterprise%20Agreement%202021-2025.pdf#page=247) |
 | Medical scientist | RX1 and RZ7 in the December 2022 schedule match both bounds. The study's lower label specifies RX4, which has a different amount. [Medical Scientists agreement](https://moynehealth.vic.gov.au/wp-content/uploads/2023/07/2021-2025-Medical-Scientists-Pharmacists-and-Psychologists-Victorian-Public-Sector-Single-Interest-Employers-Enterprise-Agr.pdf#page=146) |
-| Pathologist | Year 1 and Year 9 in Table 1.1 match both bounds for full-time specialists without additional private practice income. The workbook label specifies Year 9. The wage column starts on the first full pay period on or after 1 March 2022. The agreement operated from 3 November 2022. [Medical Specialists agreement](https://amavic.com.au/media/rppjzdei/amavic_medical-specialists-enterprise-agreement-2022-2026.pdf#page=126) |
+| Pathologist | Year 1 and Year 9 in Table 1.1 match both weekly amounts for full-time specialists without additional private practice income. The workbook label specifies Year 9. The wage column starts on the first full pay period on or after 1 March 2022. The agreement operated from 3 November 2022. [Medical Specialists agreement](https://amavic.com.au/media/rppjzdei/amavic_medical-specialists-enterprise-agreement-2022-2026.pdf#page=126) |
 
 The installed static and dated costing APIs returned the same exact hourly
 amounts in nine declared eligible examples valued on 16 January 2023.
@@ -955,7 +955,7 @@ comparisons. [NSW source register](workforce-nsw-public-sources.json)
 | NSW | 13 | Administration predecessor and successor columns, specialist grades, technical and hospital scientist roles and a separate transferred-staff schedule |
 | Queensland | 20 | EB11, amended HPDO and the dated General Employees and Medical Officers award reprints |
 | South Australia | 15 | August 2022 salaried-classification columns and the two April 2022 consultant schedules |
-| Victoria | 8 | Allied and administration grades, medical scientist increments and fortnightly specialist rates |
+| Victoria | 8 | Allied and administration grades, medical scientist increments and weekly specialist rates (Table 1.1) |
 | Western Australia | 11 | PACTS salary columns, including the distinct 2023 scientist figure, and Arrangement A in the retained varied medical agreement |
 
 The input preserves the registered grade alternatives, including the NSW
@@ -971,8 +971,13 @@ condition sections intact. The workbook lineage matched the previous
 candidate. The coverage handoff retained all 576 default-price exclusions
 and 480 conditional references. All 103 runtime files matched the previously
 qualified installed wheel. Five focused source and successor tests passed.
-The historical wage input SHA-256 is
+That earlier run used the historical wage input with SHA-256
 `615ddfb39e9ff1ae7e6a1b419aede0eb6c8f0edf6f3c50eb606fdc523cef5d37`.
+
+On 18 December 2026 the [unit check](../tracks/workforce-source-coverage_20261106/plan.md#victorian-specialist-weekly-units--18-december-2026)
+corrected the HM33 and HM41 records from fortnightly to weekly. Regenerate
+any quotes based on those two rows. The corrected 67-row input has SHA-256
+`1fddb51235bea480f610b8c7d7f345bd92216a9954a2390d5e1a034eb1eec5fa`.
 
 ## Remaining evidence
 

@@ -675,11 +675,11 @@
       "classification": "Specialist Year 1 (HM33)",
       "source_id": "vic-medical-specialists-agreement-2022-2026",
       "source_sha256": "4e5eae6493b54a74fff53a21270bda0d76bbe21890035a0163610c456f62f727",
-      "citation": "Appendix 2 Table 1.1, PDF p. 126.",
+      "citation": "Appendix 2 Table 1.1, PDF p. 126, weekly pay rates for full-time doctors without additional private practice income.",
       "trigger_on": "2022-03-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
-        "fortnight": "4797.50"
+        "week": "4797.50"
       }
     },
     {
@@ -687,11 +687,11 @@
       "classification": "Specialist Year 9 (HM41)",
       "source_id": "vic-medical-specialists-agreement-2022-2026",
       "source_sha256": "4e5eae6493b54a74fff53a21270bda0d76bbe21890035a0163610c456f62f727",
-      "citation": "Appendix 2 Table 1.1, PDF p. 126.",
+      "citation": "Appendix 2 Table 1.1, PDF p. 126, weekly pay rates for full-time doctors without additional private practice income.",
       "trigger_on": "2022-03-01",
       "date_basis": "first_full_pay_period",
       "amounts_aud": {
-        "fortnight": "6596.65"
+        "week": "6596.65"
       }
     },
     {

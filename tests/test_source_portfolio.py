@@ -148,10 +148,11 @@ def test_historical_wages_bind_held_primary_editions() -> None:
     counts = Counter(jurisdictions[row.source_id] for row in candidates.records)
     assert_that(counts == {"NSW": 13, "QLD": 20, "SA": 15, "VIC": 8, "WA": 11})
     rows = {row.candidate_id: row for row in candidates.records}
-    vic_specialist = rows["vic-specialist-hm41-2022-03-01"]
-    assert_that(vic_specialist.date_basis == "first_full_pay_period")
-    assert_that(vic_specialist.trigger_on == date(2022, 3, 1))
-    assert_that(vic_specialist.amounts_aud == {"fortnight": "6596.65"})
+    for code, weekly in (("hm33", "4797.50"), ("hm41", "6596.65")):
+        specialist = rows[f"vic-specialist-{code}-2022-03-01"]
+        assert_that(specialist.date_basis == "first_full_pay_period")
+        assert_that(specialist.trigger_on == date(2022, 3, 1))
+        assert_that(specialist.amounts_aud == {"week": weekly})
     wa_scientist = rows["wa-pacts-p4-2-2023-07-01"]
     assert_that(wa_scientist.date_basis == "calendar")
     assert_that(wa_scientist.trigger_on == date(2023, 7, 1))

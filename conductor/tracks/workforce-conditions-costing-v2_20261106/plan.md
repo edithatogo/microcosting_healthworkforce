@@ -4171,3 +4171,25 @@ allowance values and exclusions. All 35 focused tests passed.
 Check employment type, later orders, roster and registration before
 using these examples. The comparison excludes registrar training,
 part-time and casual conversion, and actual progression decisions.
+
+### Victorian specialist unit replay — 18 December 2026
+
+- [x] Replay the [corrected weekly units](../workforce-source-coverage_20261106/plan.md#victorian-specialist-weekly-units--18-december-2026)
+  through the installed direct unit calculator.
+
+For HM33 and HM41, 52 weeks at the published price reproduce AUD 249,470
+and AUD 343,025.80 respectively in both workbook pricing sheets. At
+16 January 2023 the installed CLI priced two weeks at AUD 9,595 and
+AUD 13,193.30. Two one-week entries dated 16 and 23 January returned
+the same totals. The quote unit is independent of the payroll cycle.
+
+A fictional Melbourne fortnight starting 21 February 2022 and an explicit
+hypothetical retrospective interval gave a 7 March boundary. For each row
+the review failed with unresolved coverage or missing retrospective
+authority. The calculator also rejected the old unit and a mismatched
+review. Actual appointment, payroll dates and backpay remain unresolved.
+
+The Python 3.15.2 wheel and source distribution matched all 115 runtime
+modules. Only the two rows and their batch fingerprint changed in the
+3,281-row export and the 3,134-row subset. Workbook lineage, source
+exclusions and the outstanding NT medical file were unchanged.
