@@ -4218,3 +4218,22 @@ The remaining 147 wage and 42 allowance rows still need the NT medical
 source file. Earlier rows, workbook lineage and coverage decisions are
 unchanged. The [source record](../workforce-source-coverage_20261106/plan.md#sa-medical-scientist-and-medical-officer-editions--18-december-2026)
 distinguishes archive evidence from the missing study copies.
+
+### SA historical scientist prices — 18 December 2026
+
+- [x] Compare the earlier wage and allowance schedules without duplicating prices.
+
+June and November 2020 share the July 2019 price schedule. May 2021
+supplies the July 2020 revision. The private candidate adds 58 annual
+minimums and eight first aid and on-call rates across the two schedules.
+It retains the existing December 2019 meal entries once. The
+[source comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#earlier-scientist-schedules--18-december-2026)
+records the separate scope dates.
+
+The installed snapshot and dated CLI paths matched all 198 individual
+costs for these 66 prices under fictional payroll dates. All 132 missing
+or stale reviews and both unverified employment scopes were rejected.
+The combined export contains 3,471 wages and 188 allowances. The 80
+matching source files cover 3,324 wages and 146 allowances. The NT
+medical agreement remains outstanding. The 115 runtime modules and
+workbook lineage match the previous release candidate.

@@ -863,11 +863,45 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Medical Scientists (South Australian Public Sector) Award",
+      "official_identifier_source": "https://web.archive.org/web/20200928090318id_/https://www.saet.sa.gov.au/app/uploads/2020/06/279P-Award-June-2020.pdf",
+      "industrial_system_if_identifier_verified": "South Australian public sector",
+      "archived_counterparts": [
+        {
+          "archive_uri": "https://web.archive.org/web/20200928090318id_/https://www.saet.sa.gov.au/app/uploads/2020/06/279P-Award-June-2020.pdf",
+          "captured_at": "2020-09-28T09:03:18Z",
+          "retrieved_at": "2026-12-17T17:02:24Z",
+          "sha256": "489b138adbec353b062b3131aa513aee6b2ceaf60b88380f3d9d75ff92dc07d6",
+          "archive_payload_sha1_base32": "NYMMTLCBNYB3MNWTGK4ZKY4JNDVUTONG",
+          "edition": "June 2020 filename, 1 July 2019 salary schedule trigger",
+          "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
+      "related_held_sources": [
+        {
+          "source_id": "sa-medical-scientists-june-2020",
+          "sha256": "489b138adbec353b062b3131aa513aee6b2ceaf60b88380f3d9d75ff92dc07d6",
+          "relation": "historical_filename_archive",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "sa-medical-scientists-nov-2020",
+          "sha256": "fcc6af9dbb1115259c79656f6843c078fe5c14efae5b53bf2ca7bd8706ea60a5",
+          "relation": "same_award_later_catalogue_edition",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "sa-medical-scientists-may-2021",
+          "sha256": "27762982d716e81e3cff3b244938e758bf0d6865648a905febd8174eb03acdc0",
+          "relation": "same_award_later_catalogue_edition",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The June 2020 archive matches the filename. The original study bytes, worker classification and applicable pay period remain unknown."
+      ],
       "historical_commit": "b486e6d"
     },
     {
