@@ -511,7 +511,23 @@ class PublishedAllowanceRate(BaseModel):
     label: str = Field(pattern=r"\S")
     scope: str = Field(pattern=r"\S")
     citation: str = Field(pattern=r"\S")
-    unit: Literal["year", "night", "day_or_night", "day_and_night", "break", "hour"]
+    unit: Literal[
+        "year",
+        "night",
+        "day_or_night",
+        "day_and_night",
+        "break",
+        "hour",
+        "accommodation_night",
+        "meal",
+        "day",
+        "week",
+        "fortnight",
+        "km",
+        "shift",
+        "body",
+        "post_mortem",
+    ]
     payment_basis: Literal[
         "fortnightly",
         "lump_sum",
@@ -524,15 +540,13 @@ class PublishedAllowanceRate(BaseModel):
     @model_validator(mode="after")
     def check_payment_basis(self) -> Self:
         """Keep annual, restrictive-duty and measured rates distinct."""
-        bases = {
-            "year": ("fortnightly", "lump_sum", "review_required"),
-            "night": ("per_duty",),
-            "day_or_night": ("per_duty",),
-            "day_and_night": ("per_duty",),
-            "break": ("per_unit",),
-            "hour": ("per_unit",),
-        }
-        if self.payment_basis not in bases[self.unit]:
+        if self.unit == "year":
+            allowed = ("fortnightly", "lump_sum", "review_required")
+        elif self.unit in {"night", "day_or_night", "day_and_night"}:
+            allowed = ("per_duty",)
+        else:
+            allowed = ("per_unit",)
+        if self.payment_basis not in allowed:
             msg = "Published allowance payment basis must match its quoted unit"
             raise ValueError(msg)
         return self

@@ -401,6 +401,15 @@ pay-period triggers. It preserves the printed denominator. A `night`, a
 single `day_or_night` duty and a `day_and_night` duty covering 24 hours
 are distinct units. Do not convert between them or add alternative rates.
 
+For measured expenses or work, use `per_unit` with the unit printed in
+the schedule. Enter kilometres as `km`. Supply a separate quantity for
+each applicable price. A travel `meal` and an overtime `break` require
+different evidence, as do an `accommodation_night` and a duty `night`.
+Use `hour`, `day`, `week`, `fortnight` or `shift` without converting the
+duration. A price per fortnight differs from a yearly sum paid fortnightly.
+Keep counts per `body` and per `post_mortem` separate. Leave caps and
+eligibility thresholds out of unit quotes.
+
 The quote remains a candidate. Retain the grid and any open conditions.
 Check the governing agreement, appointment, dates, approvals and any
 overlap with other payments before accepting a quote in a scoped

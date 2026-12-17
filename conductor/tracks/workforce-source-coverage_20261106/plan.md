@@ -3443,3 +3443,41 @@ The original costing selection matches 74 of 75 files. The missing
 [NT medical agreement AE534347](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf)
 accounts for 147 wage rows and 42 allowance rows. All 576 default pricing
 exclusions remain in force.
+
+### NT health allowance crosswalk — 18 December 2026
+
+- [x] Account for all entries on pages 2–4 of the
+  [reissued determination](#nt-allowance-determination-and-nursing-rates--18-december-2026)
+  and cross-check the relevant health rows against the
+  [registered NTPS agreement](../../reviews/workforce-nt-public-role-sources.json).
+
+Of 46 printed amounts, the existing batches held seven. The private
+review adds 19 measured or duty rates and 12 annual amounts. Six utility
+and trade amounts fall outside this selection. The clothing maximum
+and weekly minimum wage are limits. The remaining entry refers earlier
+employees to separate Northern Territory Allowance determinations
+without stating an amount.
+
+Schedule 11 Part B of the 2025–29 agreement (PDF pages 242–243) supplies
+five columns for three on-call rows, two community language rows and
+all 14 Department of Health Schedule 3 rows. Part C (PDF page 245)
+supplies 11 earlier expense amounts. Preserve these 106 cells for
+comparison. Eight community language cells across four dates agree with
+the medical transcription. The two development amounts in the Part C
+note agree with the reissue. Neither check replaces the original medical
+agreement or establishes appointment coverage.
+
+Keep these decisions open before applying any amount.
+
+- Compare the Part B dates with the first full pay periods under clause
+  35.3 and review the separate annual adjustment under clause 35.4.
+- Check Schedule 3 clause 14 for the on-call alternatives, weighted
+  standby time, competing payments and the By-law 38 ceiling. Check
+  clauses 63–64 separately for Aboriginal health practitioners.
+- The table cites clause 8.7(a) both per body and per post-mortem.
+  Schedule 3 clause 8.8(a) describes the latter. Resolve the discrepancy
+  before use. Preserve the once-per-body limit and classification review.
+- For development, review service at 1 January, approval, claims,
+  part-time hours and the air travel limit in clause 38.3. For electricity,
+  check clause 45.4 for dwelling, locality, metering, dependants or
+  after-hours work, service and part-time hours.
