@@ -27,6 +27,11 @@ from microcosting_healthworkforce.nt_annual import (
     NTAnnualResult,
     price_nt_annual,
 )
+from microcosting_healthworkforce.nt_dental import (
+    NTDentalRequest,
+    NTDentalResult,
+    price_nt_dental,
+)
 from microcosting_healthworkforce.nt_medical_meals import (
     NTMedicalMealRequest,
     price_nt_medical_meals,
@@ -160,6 +165,7 @@ type QuoteRequest = Annotated[
     | SaRemoteContactRequest
     | SaRecallVehicleRequest
     | SaMedicareRecallRequest
+    | NTDentalRequest
     | NTAnnualRequest
     | NTRuralRetentionRequest
     | NTCallbackRequest
@@ -271,6 +277,15 @@ class MajorPortionRun(_QuoteRun):
 
 
 @dataclass(frozen=True)
+class NTDentalRun(_QuoteRun):
+    """Keep reviewed dental assessments with the ordinary time ledger."""
+
+    mode: Literal["nt_dental"]
+    as_of: None
+    result: NTDentalResult
+
+
+@dataclass(frozen=True)
 class NTAnnualRun(_QuoteRun):
     """Record the valuation date and annual reference separately from any payment."""
 
@@ -340,6 +355,28 @@ class NTExcessTravelCashRun(_QuoteRun):
     mode: Literal["nt_excess_travel_cash"]
     as_of: None
     result: NTExcessTravelCashResult
+
+
+def _advancement_run(
+    release: UnitQuoteRelease,
+    request: NTDentalRequest | QuoteEb12ExperienceRequest,
+    request_sha256: str,
+) -> _QuoteRun:
+    if isinstance(request, NTDentalRequest):
+        return NTDentalRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_dental(release, request),
+        )
+    return Eb12ExperienceRun(
+        1,
+        request.mode,
+        None,
+        request_sha256,
+        price_eb12_experience(release, request.rule, request.cases),
+    )
 
 
 def _nt_allowance_run(
@@ -512,14 +549,8 @@ def main(argv: list[str] | None = None) -> int:
                 request_sha256,
                 price_highest_quotes(request.rule, release, request.cases),
             )
-        elif isinstance(request, QuoteEb12ExperienceRequest):
-            run = Eb12ExperienceRun(
-                1,
-                request.mode,
-                None,
-                request_sha256,
-                price_eb12_experience(release, request.rule, request.cases),
-            )
+        elif isinstance(request, NTDentalRequest | QuoteEb12ExperienceRequest):
+            run = _advancement_run(release, request, request_sha256)
         elif isinstance(request, QuoteMajorPortionRequest):
             run = MajorPortionRun(
                 1,
