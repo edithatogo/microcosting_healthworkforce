@@ -757,6 +757,24 @@
       "reason": "Confirm employer, appointment, classification and applicable date before using any table for an actual worker."
     },
     {
+      "source_id": "qld-health-hpdo-agreement-3-2019",
+      "title": "Health Practitioners and Dental Officers (Queensland Health) Certified Agreement (No. 3) 2019",
+      "uri": "https://www.qirc.qld.gov.au/sites/default/files/2020_cb55.pdf?v=1597801894",
+      "edition": "CB/2020/55. Certificate on PDF p. 1, clause 64 on pp. 25 and 26, clause 69 on pp. 27 and 28 and schedules 3 and 5 on pp. 55 and 73.",
+      "jurisdiction": "QLD",
+      "kind": "certified agreement",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "4c75a431aa7b47f9f15ff99a8cecaae11824c7a03c6b63d1de4c4925266c62f0",
+      "retrieved_at": "2026-12-17T02:43:33Z",
+      "approved_on": "2020-08-18",
+      "effective_from": "2020-08-18",
+      "nominal_expiry": "2022-10-16",
+      "effective_to": "2023-05-26",
+      "reason": "HPDO4 certificate on PDF p. 2 records termination. For clause 64 check practitioner or dental officer status, C42 category, appointment, service, hours, annual basis and protected amount. Clinical assistants have separate qualification incentives."
+    },
+    {
       "source_id": "qld-health-hpdo-agreement-4-amended-20230801",
       "title": "Health Practitioners and Dental Officers (Queensland Health) Certified Agreement (No. 4) 2022",
       "uri": "https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb43.pdf",
@@ -770,7 +788,10 @@
       "retrieved_at": "2026-12-02T20:27:26Z",
       "effective_from": "2023-05-26",
       "reason": "Confirm employer, appointment, classification and applicable date before using any table for an actual worker.",
-      "nominal_expiry": "2025-10-16"
+      "nominal_expiry": "2025-10-16",
+      "supersedes": [
+        "qld-health-hpdo-agreement-3-2019"
+      ]
     },
     {
       "source_id": "qld-hpdo-award-reprint-20220901",

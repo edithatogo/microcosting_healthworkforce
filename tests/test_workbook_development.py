@@ -52,9 +52,14 @@ def test_pathologist_development_comparison(tmp_path: Path) -> None:
     data = _OBJECT.validate_python(_OBJECT.validate_json(output.read_bytes())["data"])
     assert_that("published_allowance_batches" not in data)
     assert_that("published_funding_candidates" not in data)
-    rows = TypeAdapter(list[dict[str, JsonValue]]).validate_python(
+    all_rows = TypeAdapter(list[dict[str, JsonValue]]).validate_python(
         data["development_crosswalk"],
     )
+    assert_that(
+        [r["cell"] for r in all_rows]
+        == [f"R{i}" for first in (4, 10, 16, 22, 28) for i in range(first, first + 5)],
+    )
+    rows = [r for r in all_rows if r["personnel"] == "Pathologists"]
     assert_that(
         [
             (
@@ -113,6 +118,45 @@ def test_pathologist_development_comparison(tmp_path: Path) -> None:
     )
 
 
+def test_other_development_inputs(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+) -> None:
+    """Four repeated numbers and sixteen zeros supply no automatic costs."""
+    rows = review_development(catalog, sources)
+    remaining = {r["cell"]: r for r in rows if r["personnel"] != "Pathologists"}
+    assert_that(
+        all(
+            r["default_costing"] == "excluded"
+            and r["applicability"] == "unresolved"
+            and r["difference_aud"] is None
+            and r["reference_unit"] is None
+            and r["evidence_needed"]
+            for r in remaining.values()
+        ),
+    )
+    for k in ("R22", "R23", "R24", "R25"):
+        r = remaining.pop(k)
+        assert_that(r["reference_aud"] == r["workbook_aud"] == "1826.00")
+        assert_that(
+            r["comparison"] == "same_number" and r["basis"] == "allowance_table",
+        )
+        refs = TypeAdapter(list[dict[str, str]]).validate_python(r["sources"])
+        assert_that(
+            [row["source_id"] for row in refs] == ["qld-health-hpdo-agreement-3-2019"],
+        )
+    assert_that(
+        all(
+            r["workbook_aud"] == "0.00"
+            and r["reference_aud"] is None
+            and r["sources"] == []
+            and r["basis"] == "recorded_zero"
+            and r["comparison"] == "unassessed"
+            for r in remaining.values()
+        ),
+    )
+
+
 def test_medical_agreement_changeover(sources: SourceRegistry) -> None:
     """Keep nominal expiry, replacement and retrospective rate dates separate."""
     records = {r.source_id: r for r in sources.records}
@@ -160,6 +204,14 @@ def test_reject_unreviewed_workbook(
     with pytest.raises(ValueError, match="workbook"):
         review_development(replace(catalog, sha256="0" * 64), sources)
     (sheet,) = catalog.sheets
+    cells = tuple(
+        replace(c, value=1) if c.coordinate == "R4" else c for c in sheet.cells
+    )
+    with pytest.raises(ValueError, match="R4"):
+        review_development(
+            replace(catalog, sheets=(replace(sheet, cells=cells),)),
+            sources,
+        )
     for address, value in (
         ("R14", True),
         ("A14", "VIC"),

@@ -913,6 +913,12 @@ reuse-rights review. The [costing handoff](../workforce-conditions-costing-v2_20
 records the candidate extraction and its limits.
 
 - [~] Task: Recover the original instrument editions and supporting schedules.
+  - [x] Verify [HPDO3 clause 64](https://www.qirc.qld.gov.au/sites/default/files/2020_cb55.pdf#page=25)
+    and the [HPDO4 replacement date](https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb43.pdf#page=2).
+    The prior agreement operated from 18 August 2020. Its nominal expiry
+    was 16 October 2022 and it terminated on 26 May 2023. The registered
+    sequence now accounts for 276 sources across 271 held fingerprints.
+    Eligibility and the original C42 category remain unresolved.
   - [x] Verify the two Queensland medical officer agreement editions for
     development payments. On 17 December 2026 the QIRC certificate and
     reprint confirmed the 2 June 2023 changeover. Both documents are in

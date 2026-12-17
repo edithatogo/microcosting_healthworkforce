@@ -34,13 +34,13 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 431
-_SOURCE_RECORD_COUNT = 275
+_SOURCE_RECORD_COUNT = 276
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
     660,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    270,
+    271,
 )
 
 
@@ -577,6 +577,11 @@ def test_queensland_workbook_reference_scopes_keep_streams_and_editions() -> Non
     assert_that(reprint.effective_from == date(2024, 9, 23))
     assert_that(reprint.supersedes == (amendment.source_id,))
     assert_that(amendment.effective_from == date(2023, 5, 26))
+    previous = sources["qld-health-hpdo-agreement-3-2019"]
+    assert_that(previous.nominal_expiry == date(2022, 10, 16))
+    assert_that(previous.effective_to == amendment.effective_from)
+    assert_that(amendment.supersedes == (previous.source_id,))
+    assert_that(previous.applicability == "unresolved")
     assert_that(reprint.sha256 != amendment.sha256 and reprint.uri != amendment.uri)
 
 

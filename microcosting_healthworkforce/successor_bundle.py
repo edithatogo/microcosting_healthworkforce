@@ -156,7 +156,7 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument(
         "--development-crosswalk",
         action="store_true",
-        help="compare historical pathologist development amounts without pricing",
+        help="review historical development inputs without pricing",
     )
     return parser.parse_args(argv)
 
@@ -186,7 +186,7 @@ def main(argv: list[str] | None = None) -> None:
             catalog,
             coverage.portfolio.sources,
         )
-        changes.append("Compare pathologist development inputs with dated references.")
+        changes.append("Review the development column and distinguish unmatched zeros.")
     wage_batches, wage_changes = _wage_batches(
         raw_wages,
         coverage.portfolio.sources,
