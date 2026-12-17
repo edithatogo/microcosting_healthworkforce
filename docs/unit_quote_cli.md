@@ -784,3 +784,69 @@ See [the library guide](costing_v2_foundation.md),
 [whole-window annualised comparisons](annualised_pay.md) for the supported
 calculation boundaries. National source coverage, actual worker applicability,
 unknown workbook meanings and scientific PSA validation remain separate gaps.
+
+## NT health standby
+
+Use `nt_health_standby` for one reviewed period of home standby requiring
+immediate recall. The two supported source IDs refer to NTPS Schedule 3
+clause 14 and the Aboriginal Health Practitioner agreement clauses 63–64.
+[Check the applicable agreement and evidence](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-health-standby-evidence--18-december-2026)
+before pricing. Use the separate medical Immediate Roster mode for that
+arrangement. Keep on-call duty and any attendance minimum separate.
+
+The NT AUD release needs verified coverage for the cited agreement and
+an accepted `nt-standby-ordinary` quote per `hour` for each Darwin date
+touched by the period. Supply the reviewed ordinary hourly basis after
+resolving the By-law 38 ceiling. Record the calculation in the quote
+citation and identify the review in `ceiling_evidence`. The calculator
+applies the half-rate factor itself. Leave the case unpriced if the
+ceiling, eligibility or paid time is unknown.
+
+For this fictional example the ordinary hourly basis is AUD 40 on
+16 November and AUD 48 on 17 November. Save this as the request and
+pass it with the corresponding release to the units command.
+
+```json
+{
+  "mode": "nt_health_standby",
+  "source_id": "nt-general-2025-2029-schedule-3-health",
+  "normal_start": "2026-11-16T07:00:00+09:30",
+  "last_start": "2026-11-16T09:30:00+09:30",
+  "standby": {
+    "starts_at": "2026-11-16T21:00:00+09:30",
+    "ends_at": "2026-11-17T01:30:00+09:30"
+  },
+  "other_paid_periods": [
+    {
+      "interval_id": "example-overtime",
+      "starts_at": "2026-11-16T21:00:00+09:30",
+      "ends_at": "2026-11-16T21:30:00+09:30"
+    },
+    {
+      "interval_id": "example-travel",
+      "starts_at": "2026-11-16T23:15:00+09:30",
+      "ends_at": "2026-11-16T23:45:00+09:30"
+    }
+  ],
+  "eligibility_verified": true,
+  "paid_history_complete": true,
+  "quantity_kind": "analyst_assumption",
+  "basis": "Fictional approved roster with continuous readiness",
+  "ceiling_evidence": "Fictional review of both daily bases under By-law 38"
+}
+```
+
+The later ordinary-duty start is 09:30. The first 14 hours end at 23:30.
+The calculator removes the union of other paid periods and splits the
+remaining time at that boundary and at local midnight. It charges 3/8
+of an ordinary hour per eligible hour inside the first 14 hours and
+1/8 outside. For this example, 1.75 × 3/8 × 40 plus 0.25 × 1/8 × 40
+plus 1.5 × 1/8 × 48 gives **AUD 36.50**. Each returned interval corresponds
+to one price row. End times are exclusive.
+
+Supply time zone offsets and keep each case within the 24 hours from
+the later start. Review any further window independently. Provide
+`other_paid_periods` as an empty array only after confirming there are
+none. Confirm eligibility for the entire restriction, including readiness
+and compliance with instructions. Do not split a failed readiness period
+into smaller claims.

@@ -4058,3 +4058,22 @@ including after changing its status alone. The expanded bundle contains
 rows have matching files, including comparisons. The missing medical
 agreement still affects three batches. No appointment, retrospective
 payment or default price was approved.
+
+### Northern Territory health standby — 18 December 2026
+
+- [x] Price reviewed standby net of competing payments in the NTPS health
+  and Aboriginal health practitioner agreements. Keep on-call, attendance
+  and the By-law 38 ceiling review separate.
+
+The [standby calculator](../../../docs/unit_quote_cli.md#nt-health-standby)
+uses the later ordinary-duty start, applies the two weights to actual
+uncovered time and splits at Darwin midnight. It checks each day's
+agreement and hourly price even if other payments cover the whole period.
+The caller must establish the applicable ceiling and supply the
+[reviewed hourly basis](../workforce-source-coverage_20261106/plan.md#nt-health-standby-evidence--18-december-2026).
+
+Against base `c2fc727`, 51 focused tests passed. A clean Python 3.15.2
+wheel reproduced AUD 36.50 in both the API and CLI for each fictional
+appointment. The cost and uncovered time matched independent minute
+counts for 12 cases. The installed CLI refused both unverified scopes.
+No real roster, hourly ceiling or payment was approved.
