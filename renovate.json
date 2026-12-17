@@ -9,7 +9,19 @@
       "matchPackageNames": [
         "*"
       ],
-      "automerge": false
+      "automerge": false,
+      "platformAutomerge": false
+    },
+    {
+      "description": "Require exact-head CI and reviewed merges for uv lock maintenance",
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "automerge": false,
+      "platformAutomerge": false
     }
-  ]
+  ],
+  "lockFileMaintenance": {
+    "enabled": true
+  }
 }
