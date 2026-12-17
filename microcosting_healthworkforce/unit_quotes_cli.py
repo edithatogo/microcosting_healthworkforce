@@ -22,6 +22,10 @@ from microcosting_healthworkforce.highest_quotes import (
     HighestQuoteRule,
     price_highest_quotes,
 )
+from microcosting_healthworkforce.nt_medical_meals import (
+    NTMedicalMealRequest,
+    price_nt_medical_meals,
+)
 from microcosting_healthworkforce.nt_rural_retention import (
     NTRuralRetentionRequest,
     NTRuralRetentionResult,
@@ -135,6 +139,7 @@ type QuoteRequest = Annotated[
     | NTImmediateRosterRequest
     | NTEmergencyDutyRequest
     | NTExcessTravelCashRequest
+    | NTMedicalMealRequest
     | NTMedicalOvertimeRequest,
     Field(discriminator="mode"),
 ]
@@ -152,7 +157,7 @@ class _QuoteRun:
 class UnitQuoteRun(_QuoteRun):
     """Explicit mode/date and exact request-byte hash beside the shared ledger."""
 
-    mode: Literal["snapshot", "events"]
+    mode: Literal["snapshot", "events", "nt_medical_meals"]
     result: UnitQuoteResult
 
 
@@ -267,10 +272,21 @@ class NTExcessTravelCashRun(_QuoteRun):
 def _nt_duty_run(
     release: UnitQuoteRelease,
     request: (
-        NTImmediateRosterRequest | NTEmergencyDutyRequest | NTExcessTravelCashRequest
+        NTImmediateRosterRequest
+        | NTEmergencyDutyRequest
+        | NTExcessTravelCashRequest
+        | NTMedicalMealRequest
     ),
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, NTMedicalMealRequest):
+        return UnitQuoteRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_medical_meals(release, request),
+        )
     if isinstance(request, NTImmediateRosterRequest):
         return NTImmediateRosterRun(
             1,
@@ -383,6 +399,7 @@ def main(argv: list[str] | None = None) -> int:
         elif isinstance(
             request,
             (
+                NTMedicalMealRequest,
                 NTImmediateRosterRequest,
                 NTEmergencyDutyRequest,
                 NTExcessTravelCashRequest,

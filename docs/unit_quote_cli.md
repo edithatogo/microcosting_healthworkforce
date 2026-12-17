@@ -321,6 +321,73 @@ private-vehicle recall distances and price them with dated kilometre quotes.
 The [vehicle travel example](recall_windows.md#sa-consultant-private-vehicle-recall-travel)
 documents the required source, evidence and fictional runnable inputs.
 
+## NT medical meal occasions
+
+Use `nt_medical_meals` for one reviewed NT medical appointment. The mode
+covers meal dates from 20 October through 31 December 2026. It prices only
+the meal payment. Keep overtime pay, missed-break wages and catering costs
+separate. Review any overlap between routes before choosing one per occasion.
+
+The AUD release needs verified coverage for the same employer and classification
+under both `nt-medical-2026-schedule-1-2` and
+`nt-allowances-determination-reissued-held`. Use the exact editions in the
+[source register](../conductor/reviews/workforce-public-sector-sources.json)
+and an accepted `overtime-meal` quote of AUD 27 per `break` from the
+[reissue](../conductor/reviews/workforce-nt-medical-determination-source-rates.json).
+Check that no agency rate overrides it. The supplied candidate files leave
+applicability unresolved. The [test fixture](../tests/test_nt_medical_meals.py)
+shows a fictional scope with a quote ID of `meal`.
+
+This fictional request prices one evening meal at AUD 27.
+
+```json
+{
+  "mode": "nt_medical_meals",
+  "quote_id": "meal",
+  "agency_override": false,
+  "quantity_kind": "analyst_assumption",
+  "public_holidays": [],
+  "occasions": [{
+    "clause": "38.1a",
+    "day": "2026-11-10",
+    "period": "evening",
+    "attendance": {
+      "starts_at": "2026-11-10T17:00:00+09:30",
+      "ends_at": "2026-11-10T19:00:00+09:30"
+    },
+    "ceo_no_return_home": true,
+    "continuous_without_meal": true,
+    "basis": "Fictional directed extra duty starting at ordinary finish"
+  }]
+}
+```
+
+Use offset-aware instants. Name the Darwin date on which the window starts.
+The windows are `midnight` (00:00–01:00), `morning` (07:00–09:00), `midday`
+(12:00–14:00) and `evening` (18:00–19:00). Each date and window can occur
+once in a request, even across clauses. Reconcile separate requests before
+combining them. Supply actual duty or its explicit scenario equivalent without
+any minimum-payment extension.
+
+For clause 38 confirm the authorising CEO's return-home assessment with
+`ceo_no_return_home`. For routes b–d include an unpaid `meal_break` with
+the same timestamp fields as `attendance` and set `break_payable` to false.
+The method only handles breaks wholly inside the selected window.
+
+| Route | Reviewed facts and timing |
+| --- | --- |
+| 38.1a | Start at ordinary finish, confirm continuous extra duty without a meal and work through the next full window. |
+| 38.1b | Give ordinary finish as `ordinary_boundary`, followed by the break and then additional duty. |
+| 38.1c | Include the break within the attendance. Confirm `additional_to_weekly_hours` and declare `rostered_day_off`. Weekdays require a declared holiday or rostered day off. |
+| 38.1d | End the extra duty before the break. Supply ordinary start as `ordinary_boundary` after the break. |
+| 48.13 | Supply authorised overtime spanning the full recognised window on a weekend or declared holiday. Confirm `unpaid_break_impracticable`. Use `outcome` of `meal_provided` for zero cash or `meal_unavailable_cash_approved` only when provision was impossible and the Director of Medical Services or delegate approved payment. |
+
+The caller verifies the recognised period, approval, dates, scope and reason
+in `basis`. Unresolved cases require review outside this method. See the
+[medical agreement](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=51)
+at PDF pages 51, 62 and 139 and the
+[reissued determination](https://ocpe.nt.gov.au/__data/assets/pdf_file/0010/1605979/determination1-2026-re-issued-annual-review-allowances.PDF#page=2).
+
 ## NT medical salary-based overtime
 
 Use `mode: "nt_medical_overtime"` for an assessed series of authorised

@@ -3809,3 +3809,25 @@ two-call prices across a rate change and rejected five late continuations.
 A four-call example retained 40 worked and 275 paid minutes, including five
 minutes of work beyond a replacement minimum. The wheel and source archive
 matched all 108 Python modules and excluded the private PDFs and workbooks.
+
+### NT medical meal occasions — 17 December 2026
+
+- [x] Check the 2026 meal rate and both agreement routes, reject duplicate
+  occasions and verify exact unit costs from the installed CLI.
+
+The [NT meal request](../../../docs/unit_quote_cli.md#nt-medical-meal-occasions)
+uses the shared exact unit ledger. Each Darwin date and meal period can
+occur once per request. Clause 38 uses the reviewed return-home decision,
+duty and break sequence. Clause 48.13 distinguishes a supplied meal from
+an approved cash replacement. Both require the [reviewed source pair](../workforce-source-coverage_20261106/plan.md#nt-medical-meal-rate-for-the-successor-agreement--17-december-2026).
+The caller still reviews approval, jurisdictional holidays, scope and
+duplication across requests.
+
+On Python 3.15.2, 45 focused tests passed across the meal module, units CLI
+and determination unit check. Ruff and strict basedpyright passed. From
+outside the checkout the installed wheel priced the documented fictional
+occasion at AUD 27. A dated series returned AUD 27, zero and AUD 27.
+Duplicate windows, an agency override, a different quote and a January 2027
+date produced no output. The wheel and source archive matched the two
+runtime modules and contained no source PDFs or spreadsheets. Earlier
+annual PSA inputs and individual employee entitlements remain unverified.

@@ -3157,3 +3157,25 @@ across 11 review scopes. The three specialist prices also matched the salary
 bulletin. The combined inventory contains 425 review scopes and 273 source
 records. All 576 broad default exclusions and 25 workbook references remain
 unchanged. No PDF or workbook is distributed.
+
+### NT medical meal rate for the successor agreement — 17 December 2026
+
+The Schedule 1.2 reference `meal-allowance` resolves to the 2026 reissue's
+`overtime-meal` row for reviewed occasions from 20 October to 31 December
+2026 without an agency override. The [agreement](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1648367/medical-officers-ntps-2026-2029-enterprise-agreement.pdf#page=51)
+supplies the conditions on PDF pages 51 and 62 and the rate reference on
+page 139. The [reissue](../../reviews/workforce-nt-medical-determination-source-rates.json)
+supplies AUD 27 per break. The method checks both source fingerprints and
+requires separate verified coverage for the appointment. The agreement's
+four timing paths and the weekend or holiday overtime provision share
+one price and one occasion identity.
+
+Both candidate files matched the verified combined export byte hashes.
+The earlier Schedule 1.2 export predates the signed rural correction. Its
+two external references match the current file. The new method leaves the
+original references in the versioned inputs. Only the meal reference has
+a reviewed successor pricing path for this interval. The First Roster
+predecessor citation, actual appointment, overrides and future determinations
+remain separate decisions. No new payroll evidence was acquired.
+
+[Method and qualification](../workforce-conditions-costing-v2_20261106/plan.md#nt-medical-meal-occasions--17-december-2026)
