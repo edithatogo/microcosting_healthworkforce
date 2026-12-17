@@ -4492,3 +4492,33 @@ creation also rejected the unresolved appointment.
 Check [source coverage](../workforce-source-coverage_20261106/plan.md#nt-dental-assistant-qualification-and-salary-points--18-december-2026)
 before any real use. The exercise assumes the printed future columns
 hold and excludes back pay, later adjustments and individual eligibility.
+
+### NT nursing and practitioner salary basis — 18 December 2026
+
+- [x] Check the Nurse 4 research reference, full-time hours, annual share and salary calendars. `07aca68ced08`
+
+The [annual salary helper](../../../docs/condition_release_history.md#review-a-fortnightly-salary)
+now checks a published fortnightly share where supplied. AE520978
+clauses 19 and 39 and AE532390 clauses 21.1, 37.4, 54.1 and 55.2
+support the 38-hour week and 12/313 share for this full-time comparison.
+The 1,976 hours in nursing clause 23 concern progression. The terms
+link to 136 numbered nursing salaries outside schools and 124 Aboriginal
+Health Practitioner salaries. The 34 fixed 2022 nursing rows stay
+outside the first-full-period helper.
+
+On a clean Python 3.15.2 install, two fictional nursing calendars each
+covered 102 rows. The table dates were 22, 20 and 19 August for 2023,
+2024 and 2025. The undertaking showed 17, 15 and 14 August respectively.
+With 124 practitioner cases, all 328 snapshots matched annual salary
+times 12/313 for 76 hours. All 229 two-hour activities across a change
+matched the sum of the old and new hourly rates. All 387 overlapping
+results matched the earlier calculation exactly.
+
+The helper rejected all 328 unresolved selections, 31 practitioner
+cases lacking retrospective authority and 656 conflicting weeks or
+shares. The 102 focused tests passed. All 91 costing files in the
+selected bundle matched for 4,019 wages and 201 allowances. The full
+bundle still lacks AE534347 for 147 wages and 42 allowances. No salary
+amount, eligibility decision or default changed. See the
+[source review](../workforce-source-coverage_20261106/plan.md#nt-nursing-and-practitioner-salary-basis--18-december-2026)
+before resolving the calendar or individual appointment.

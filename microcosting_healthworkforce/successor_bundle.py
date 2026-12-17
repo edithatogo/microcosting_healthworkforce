@@ -61,22 +61,21 @@ def _read_candidates(
 
 def _wage_changes(wage_candidates: PublishedWageCandidates) -> list[str]:
     """Describe the wage and condition data bound to the candidate."""
-    changes: list[str] = []
     date_bases = {row.date_basis for row in wage_candidates.records}
-    if "first_full_pay_period" in date_bases:
-        changes.append(
-            "Bind published wage candidates and their pay-period triggers.",
-        )
-    if "first_pay_period" in date_bases:
-        changes.append(
-            "Bind published wage candidates with pay-period wording awaiting review.",
-        )
-    if "calendar" in date_bases:
-        changes.append(
-            "Bind published wage candidates and their stated calendar dates.",
-        )
+    messages = {
+        "first_full_pay_period": (
+            "Bind published wage candidates and their pay-period triggers."
+        ),
+        "first_pay_period": (
+            "Bind published wage candidates with pay-period wording awaiting review."
+        ),
+        "calendar": "Bind published wage candidates and their stated calendar dates.",
+    }
+    changes = [text for key, text in messages.items() if key in date_bases]
     if wage_candidates.ordinary_hours:
         changes.append("Bind published ordinary-hours bases to their wage rows.")
+    if any(row.fortnightly_share is not None for row in wage_candidates.ordinary_hours):
+        changes.append("Bind published fortnightly shares to annual salary rows.")
     if wage_candidates.leave_loading:
         changes.append("Bind published annual leave loading to its wage rows.")
     if wage_candidates.superannuation is not None:

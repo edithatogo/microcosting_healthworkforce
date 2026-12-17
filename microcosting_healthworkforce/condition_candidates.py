@@ -4,6 +4,7 @@
 import json
 from calendar import JULY, SATURDAY
 from datetime import time, timedelta
+from fractions import Fraction
 from hashlib import sha256
 from itertools import pairwise
 from typing import Annotated, Literal, Self
@@ -12,7 +13,6 @@ from zoneinfo import ZoneInfo
 lazy from collections.abc import Iterable
 lazy from datetime import date
 lazy from decimal import Decimal
-lazy from fractions import Fraction
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -48,6 +48,7 @@ _WageUnit = Literal[
     "subsequent_half_hour",
 ]
 _PublishedAmounts = dict[_WageUnit, _PublishedDecimal]
+_AnnualShare = Annotated[Fraction, Field(gt=0, le=1)]
 
 
 def _check_published_sources(
@@ -338,6 +339,10 @@ class PublishedOrdinaryHours(_PublishedWageCondition):
 
     minutes_per_week: int = Field(gt=0)
     basis: Literal["full_time_ordinary", "nes_reference"]
+    fortnightly_share: _AnnualShare | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
 
 
 class PublishedLeaveLoading(_PublishedWageCondition):
@@ -514,6 +519,16 @@ class PublishedWageCandidates(BaseModel):
                 row_sources.get(wage_id) != source_id for wage_id, source_id in links
             ):
                 msg = "Expected a distinct wage row with its own source"
+                raise ValueError(msg)
+        annual = {
+            item.candidate_id for item in self.records if "year" in item.amounts_aud
+        }
+        for row in self.ordinary_hours:
+            if row.fortnightly_share is not None and (
+                row.basis != "full_time_ordinary"
+                or not annual.issuperset(row.wage_candidate_ids)
+            ):
+                msg = "A fortnightly share needs annual salaries and full-time hours"
                 raise ValueError(msg)
         return self
 
@@ -884,7 +899,7 @@ class FortnightlySalaryBasis(BaseModel):
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     full_time_minutes_per_week: int = Field(gt=0, le=7 * 24 * 60)
-    annual_share: Annotated[Fraction, Field(gt=0, le=1)] | Literal["ten_weekdays"]
+    annual_share: _AnnualShare | Literal["ten_weekdays"]
     sources: tuple[PayrollDivisorEvidence, ...] = Field(
         default=(),
         exclude_if=lambda refs: not refs,
@@ -917,6 +932,26 @@ def _salary_shares(
         )
         yield start, stop, Fraction(10, weekdays), f"10/{weekdays} weekdays"
         start = stop
+
+
+def _salary_basis_citation(
+    batch: PublishedWageCandidates,
+    wage_id: str,
+    basis: FortnightlySalaryBasis,
+) -> str:
+    """Check the reviewed conversion against this row's published terms."""
+    for row in batch.ordinary_hours:
+        if row.basis != "full_time_ordinary" or wage_id not in row.wage_candidate_ids:
+            continue
+        if row.minutes_per_week != basis.full_time_minutes_per_week:
+            msg = "The reviewed week conflicts with published full-time hours"
+            raise ValueError(msg)
+        if row.fortnightly_share is not None:
+            if row.fortnightly_share != basis.annual_share:
+                msg = "Conversion conflicts with the published fortnightly share"
+                raise ValueError(msg)
+            return f"{row.citation} {basis.citation}"
+    return basis.citation
 
 
 def fortnightly_salary_candidate(
@@ -955,14 +990,7 @@ def fortnightly_salary_candidate(
         msg = "A competing salary row may apply within this calendar"
         raise ValueError(msg)
     minutes = basis.full_time_minutes_per_week
-    if any(
-        row.basis == "full_time_ordinary"
-        and wage.candidate_id in row.wage_candidate_ids
-        and row.minutes_per_week != minutes
-        for row in batch.ordinary_hours
-    ):
-        msg = "The reviewed week conflicts with published full-time hours"
-        raise ValueError(msg)
+    citation = _salary_basis_citation(batch, wage.candidate_id, basis)
     _check_published_sources(
         ((ref.source_id, ref.source_sha256) for ref in basis.sources),
         sources,
@@ -986,7 +1014,7 @@ def fortnightly_salary_candidate(
                 source_sha256=wage.source_sha256,
                 citation=(
                     f"{wage.citation} Trigger {wage.trigger_on}, {rule.citation}. "
-                    f"{basis.citation} {minutes} minutes/week, {factor} "
+                    f"{citation} {minutes} minutes/week, {factor} "
                     f"of annual pay per fortnight. Period SHA-256 {digest}"
                 ),
                 payroll_salary_divisor=PayrollSalaryDivisor(
