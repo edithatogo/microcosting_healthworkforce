@@ -4404,3 +4404,17 @@ CLI agreed on one case for each of the eleven rates. All eleven attempts
 to use the actual unresolved scopes were rejected. The source grid
 remains under review. Advances, multi-year claims, payroll contributions,
 agency overrides and the separate leave loading require their own evidence.
+
+### January NT recreation loading — 18 December 2026
+
+- [x] Use the [earlier agreement and ABS ceiling](../workforce-source-coverage_20261106/plan.md#january-nt-recreation-sources--18-december-2026)
+  in the existing [annual CLI](../../../docs/unit_quote_cli.md#january-recreation-loading).
+  Commit `8c59f0b` separates gross entitlement from cash payments.
+
+The January request initially failed as an unknown case. The affected
+annual and units CLI suites then passed 53 tests on Python 3.15.2.
+The isolated wheel matched seven exact fictional results through the
+API and CLI, including penalties below, equal to and above the ceiling.
+The eleven previous CLI receipts matched byte for byte. The unresolved
+register could not supply a price. No roster history, prior disbursement
+or employer coverage was inferred.

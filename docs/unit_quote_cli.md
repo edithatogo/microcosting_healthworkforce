@@ -935,7 +935,9 @@ effective salary, including any confirmed inclusions, for each date.
 ## NT annual allowances
 
 Use `nt_annual` with the units CLI for an independently reviewed NT
-appointment from 9 April through 31 December 2026. Set `as_of` to the
+appointment. The development, electricity and preserved cases below
+apply from 9 April through 31 December 2026. For 1 January, see
+[recreation loading](#january-recreation-loading). Set `as_of` to the
 first day of the electricity fortnight, the charge date of the single
 development claim or the date of an annual reference check.
 
@@ -999,3 +1001,42 @@ The [source review](../conductor/tracks/workforce-source-coverage_20261106/plan.
 records the separate timing and coverage requirements. The caller must
 confirm the applicable instrument and any agency decision. Retain the
 release with the returned fingerprint, case, agreement, quote and ledger.
+
+### January recreation loading
+
+Use `nt_annual` with `kind` set to `recreation` only for **1 January
+2026**. Check that clause 88.1 of AE515498 continued to cover the
+appointment and applicable schedule. The [two source records](../conductor/reviews/workforce-nt-recreation-sources.json)
+leave applicability unresolved. A reviewed AUD release needs both
+records verified for that date and scope, plus an accepted quote
+for `nt-2026-recreation-loading` from `abs-nt-a85005414w-may-2025`
+with unit `year` and ceiling 1811. The April reissue cannot establish
+January coverage.
+
+Supply the value of 2025 leave accrual including salary-like allowances
+in `prior_leave_value`. For a shiftworker, give the reviewed penalties
+that would have applied during leave. Otherwise supply null.
+The fictional example returns `loading_entitlement` of AUD 700.
+Equality with the ceiling leaves 17.5% of the accrual in place.
+If the penalties were AUD 1,811.01, they would replace that result.
+
+```json
+{
+  "mode": "nt_annual",
+  "as_of": "2026-01-01",
+  "eligibility_evidence": "Fictional clause 88.1 coverage and schedule review",
+  "no_agency_override": true,
+  "case": {
+    "kind": "recreation",
+    "prior_leave_value": "4000",
+    "accrual_evidence": "Fictional salary and qualifying allowances for 2025 leave",
+    "shiftworker": true,
+    "shift_penalties": "1811"
+  }
+}
+```
+
+The gross entitlement is separate from any payment. Both `payment`
+and `claim` are null. Do not add penalties again. Assess leave-period
+payments, termination and automatic cash-out separately under the
+[dated rules](../conductor/tracks/workforce-source-coverage_20261106/plan.md#january-nt-recreation-sources--18-december-2026).
