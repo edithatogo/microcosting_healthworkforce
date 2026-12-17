@@ -3663,3 +3663,18 @@ The installed handoff matched 252 of 284 held fingerprints covering
 256 of 291 source IDs. The same 32 files remain outstanding. All 470 fine
 scopes, 699 links and 576 default exclusions remain intact. See the
 [pricing replay](../workforce-conditions-costing-v2_20261106/plan.md#sa-first-pay-period-allowances--18-december-2026).
+
+### Earlier SA scientist award copies — 18 December 2026
+
+- [x] Check HIST-034 and retain the two later consolidations for comparison.
+
+The [June 2020 capture](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#earlier-scientist-schedules--18-december-2026)
+matches the filename. The study copy remains unavailable. For each of
+the three editions, the downloaded bytes matched the archive digest and
+passed PDF validation. Poppler and MuPDF agreed on all 35 prices per
+edition. Changes in scope and salary have separate dates.
+
+The installed source report matched 255 of 287 fingerprints across
+259 of 294 source IDs. The same 32 files affect 40 detailed scopes.
+Only the existing SA MeS1 reference gained links to the three editions.
+All 576 broad decisions and 699 links to 470 detailed scopes are unchanged.

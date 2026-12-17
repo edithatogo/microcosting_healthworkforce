@@ -177,3 +177,22 @@ including an applicable qualification allowance and 38 hours. Clause
 4.3.3.2 concerns continuous duty. It does not establish a general conversion
 for the consultant workbook row. Keep the agreement's casual Step 2
 reference separate from these minima and the award's own casual table.
+
+## Earlier scientist schedules — 18 December 2026
+
+The [28 September 2020 capture](https://web.archive.org/web/20200928090318id_/https://www.saet.sa.gov.au/app/uploads/2020/06/279P-Award-June-2020.pdf)
+has the June filename listed in HIST-034. Its original study hash remains
+unknown. The [November 2020 consolidation](https://web.archive.org/web/20210116171559id_/https://www.saet.sa.gov.au/app/uploads/2020/11/279P-Award-Nov-2020.pdf)
+includes the scope review ET-19-00603 with a separate 1 October 2019
+date. Schedule 4 on PDF page 38 retains the July 2019 salary trigger.
+The 29 annual minima and six selected allowances on PDF pages 8–9 and
+38 agree across the two files. Keep both sources for coverage review
+and count the shared rate schedule once.
+
+The [May 2021 consolidation](https://web.archive.org/web/20211123033309id_/https://www.saet.sa.gov.au/app/uploads/2021/05/279p-Allowances-Final.pdf)
+records ET-21-00552. All 29 minima, the weekly and hourly first aid
+rates and both on-call rates changed with the first pay period starting
+on or after 1 July 2020. The two meal amounts in clause 5.3.1 keep their
+19 December 2019 trigger across all three editions and the April 2022
+copy. Neither salary schedule reproduces V11 or X11. The worker's
+classification, applicable agreement and actual pay dates remain open.

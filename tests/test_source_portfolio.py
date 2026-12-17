@@ -35,13 +35,13 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 470
-_SOURCE_RECORD_COUNT = 291
+_SOURCE_RECORD_COUNT = 294
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
     699,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    284,
+    287,
 )
 
 
@@ -687,6 +687,9 @@ def test_sa_medical_scientist_references_keep_agreement_and_awards() -> None:
         scope.source_ids
         == (
             "sa-public-salaried-agreement-2021",
+            "sa-medical-scientists-june-2020",
+            "sa-medical-scientists-nov-2020",
+            "sa-medical-scientists-may-2021",
             "sa-medical-scientists-swc-2021",
             "sa-medical-scientists-swc-2022",
             "sa-medical-scientists-nov-2025",
@@ -804,6 +807,11 @@ def assert_held_historical_links(
         "HIST-020": ("qld-general-employees-award-20220901",),
         "HIST-022": ("qld-medical-officers-award-20220901",),
         "HIST-033": ("sa-health-salaried-medical-officers-agreement-2022",),
+        "HIST-034": (
+            "sa-medical-scientists-june-2020",
+            "sa-medical-scientists-nov-2020",
+            "sa-medical-scientists-may-2021",
+        ),
         "HIST-035": ("sa-medical-officers-award-may-2022",),
         "HIST-036": (
             "sa-salaried-interim-award-2020-archive",
@@ -866,6 +874,12 @@ def assert_held_historical_links(
         assert_that(trigger in str(source_by_id[source_id]["edition"]))
     sa = references["HIST-036"]
     assert_that("427P-Award-June-2020.pdf" in str(sa["historical_map_line"]))
+    june, november, may = (source_by_id[k] for k in linked_ids["HIST-034"])
+    assert_that(str(june["uri"]).endswith("/279P-Award-June-2020.pdf"))
+    assert_that("1 July 2019" in str(june["edition"]))
+    assert_that("1 July 2019" in str(november["edition"]))
+    assert_that("1 July 2020" in str(may["edition"]))
+    assert_that(june["sha256"] != november["sha256"])
     scientists = references["HIST-038"]
     assert_that("SWC-2021.pdf" in str(scientists["historical_map_line"]))
     for source_id, year in zip(linked_ids["HIST-038"], (2021, 2022, 2025), strict=True):
