@@ -8,7 +8,7 @@ from itertools import pairwise
 from typing import Literal, Self
 from zoneinfo import ZoneInfo
 
-from pydantic import AwareDatetime, model_validator
+from pydantic import AwareDatetime, Field, model_validator
 
 from microcosting_healthworkforce.recall_windows import uncovered_intervals
 from microcosting_healthworkforce.started_units import ExposureInterval, TimedExposure
@@ -25,8 +25,8 @@ _DARWIN = ZoneInfo("Australia/Darwin")
 _HEALTH_SHA = "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec"
 _AHP_SHA = "17b61be4eb2ff28f6484c22a40fbbc74d843de9e817754fbf22da5faa3a726e3"
 _EDITIONS = {
-    "nt-general-2025-2029-schedule-3-health": _HEALTH_SHA,
-    "nt-ahp-2025-2029-approved-agreement": _AHP_SHA,
+    "nt-general-2025-2029-schedule-3-health": (_HEALTH_SHA, (2205, 2250, 2280)),
+    "nt-ahp-2025-2029-approved-agreement": (_AHP_SHA, (2280,)),
 }
 
 
@@ -44,6 +44,10 @@ class NTStandbyRequest(QuoteModel):
     other_paid_periods: tuple[ExposureInterval, ...]
     eligibility_verified: bool
     paid_history_complete: bool
+    full_time_minutes_per_week: int | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
     ceiling_evidence: str
     quantity_kind: Literal["observed_use", "analyst_assumption"]
     basis: str
@@ -53,9 +57,19 @@ class NTStandbyRequest(QuoteModel):
         """Use the later normal or actual ordinary-duty commencement."""
         return max(self.normal_start.astimezone(UTC), self.last_start.astimezone(UTC))
 
+    @property
+    def price_unit(self) -> Literal["hour", "year"]:
+        """Annual pricing requires an explicit full-time week."""
+        return "hour" if self.full_time_minutes_per_week is None else "year"
+
     @model_validator(mode="after")
     def check_window(self) -> Self:
         """Do not extrapolate another day's ordinary-duty start."""
+        minutes = self.full_time_minutes_per_week
+        _, allowed = _EDITIONS[self.source_id]
+        if minutes is not None and minutes not in allowed:
+            msg = "Unsupported full-time week for the selected standby agreement"
+            raise ValueError(msg)
         if not self.eligibility_verified or not self.paid_history_complete:
             msg = "Standby requires verified eligibility and complete payment history"
             raise ValueError(msg)
@@ -82,9 +96,9 @@ class NTStandbyResult:
     prices: UnitQuoteResult
 
 
-def _hourly(release: UnitQuoteRelease, source_id: str, day: date) -> UnitQuote:
+def _rate(release: UnitQuoteRelease, request: NTStandbyRequest, day: date) -> UnitQuote:
     rule = release.sources.require_applicable(
-        source_id,
+        request.source_id,
         day,
         release.jurisdiction,
         release.employer,
@@ -93,17 +107,19 @@ def _hourly(release: UnitQuoteRelease, source_id: str, day: date) -> UnitQuote:
     rule.require_published_by(release.as_known_on).require_retrieved_by(
         release.as_known_on,
     )
-    if rule.sha256 != _EDITIONS[source_id]:
+    expected_hash, _ = _EDITIONS[request.source_id]
+    if rule.sha256 != expected_hash:
         msg = "Standby requires the reviewed agreement edition"
         raise ValueError(msg)
     for quote in release.quotes:
         if (
             quote.component == "nt-standby-ordinary"
-            and quote.unit == "hour"
+            and quote.unit == request.price_unit
             and quote.starts_on <= day < quote.ends_on
         ):
             return quote
-    msg = "Missing reviewed hourly standby basis for the duty date"
+    expected = "annual" if request.price_unit == "year" else "hourly"
+    msg = f"Missing reviewed {expected} standby basis for the duty date"
     raise ValueError(msg)
 
 
@@ -123,10 +139,15 @@ def price_nt_standby(
     tomorrow = first + timedelta(days=1)
     midnight = datetime.combine(tomorrow, time.min, _DARWIN).astimezone(UTC)
     # Check both dates even when other payments cover the entire interval.
-    rates = {first: _hourly(release, request.source_id, first)}
+    rates = {first: _rate(release, request, first)}
     if end > midnight:
-        rates[tomorrow] = _hourly(release, request.source_id, tomorrow)
+        rates[tomorrow] = _rate(release, request, tomorrow)
 
+    # Both agreements use 12/313 of an annual rate per fortnight.
+    minutes = request.full_time_minutes_per_week
+    units_per_hour = (
+        Fraction(1) if minutes is None else Fraction(12 * 60, 313 * 2 * minutes)
+    )
     covered = sorted((p.starts_at, p.ends_at) for p in request.other_paid_periods)
     periods: list[TimedExposure] = []
     quantities: list[QuoteQuantity] = []
@@ -141,8 +162,10 @@ def price_nt_standby(
                 QuoteQuantity(
                     quantity_id=f"standby-{len(periods)}",
                     quote_id=rates[day].quote_id,
-                    unit="hour",
-                    quantity=hours * Fraction(3 if a < change else 1, 8),
+                    unit=request.price_unit,
+                    quantity=hours
+                    * units_per_hour
+                    * Fraction(3 if a < change else 1, 8),
                     valued_on=day,
                     quantity_kind=request.quantity_kind,
                     basis=request.basis,

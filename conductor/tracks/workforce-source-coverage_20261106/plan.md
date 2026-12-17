@@ -3502,3 +3502,38 @@ payments for the same time and resolve the hourly limit under By-law 38.
 Neither the determination's on-call rates nor a medical Immediate Roster
 rate establishes the ordinary basis for this calculation. Both registered
 sources retain unresolved appointment coverage.
+
+### NT health hours and Schedule D — 18 December 2026
+
+- [x] Link the full-time reference to the 124
+  [practitioner salary records](../../reviews/workforce-held-public-wage-source-rates.json)
+  and reconcile Schedule D separately.
+
+In AE532390, clause 21.1 (PDF page 23) states 38 ordinary hours per
+week for a full-time employee. Clauses 54.1 and 55.2 (pages 48–49)
+describe cycles and shifts. Clause 37.4 (page 34) uses 12/313 of the
+annual salary per fortnight. The NTPS 2025–29 agreement has the same
+conversion in clause 35.5 (page 39). Clause 56.1 (page 59) lists 36.75,
+37.5 and 38 hours depending on the applicable schedule. Check Schedule 3
+clauses 9.2 and 11.2 (pages 176–177) and the actual appointment before
+selecting a divisor. Do not assign the practitioner week across roles.
+
+The private Schedule D comparison (AE532390, PDF pages 123–124) matched
+all 33 printed amounts. Eleven agree numerically with the reissued
+determination. Ten match the two NTPS community language rows. Twelve
+match the nearest whole dollar from the stated fourth-point salary
+percentages. This last comparison is a diagnostic. Keep the printed
+amounts and check eligibility and payment dates separately.
+
+Keep all 16 rows for comparison only. Resolve these differences first.
+
+- Clause 47 refers to By-law 25. The schedule prints a meal amount per
+  day and the determination uses a break. Check supply and notice.
+- Schedule D and clause 61.1 refer to clause 62 for on-call duty. In the
+  body, 62 covers ambulance duty and 63 covers on-call and standby.
+  Check the exceptional approval for AHP6–8 and clause 64 separately.
+- The language table cites 52 while clause 53 describes language duty.
+  The first date differs from NTPS Schedule 11. Confirm direction and tier.
+- Review clause 46 for non-casual status, approval, leave, higher duties,
+  part-time hours and the mutually exclusive AHP3 categories. Check the
+  dates against commencement and the pay calendar before use.
