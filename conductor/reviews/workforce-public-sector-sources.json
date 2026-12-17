@@ -114,6 +114,48 @@
       "reason": "This matches the retained July comparison. Agreement priority, classification and pay cycle need separate review."
     },
     {
+      "source_id": "sa-medical-scientists-swc-2023",
+      "title": "Medical Scientists (South Australian Public Sector) Award",
+      "uri": "https://web.archive.org/web/20240317221941id_/https://www.saet.sa.gov.au/app/uploads/2024/02/279p-July-2023.pdf",
+      "edition": "July 2023 schedule, archived 17 March 2024. Schedule 4, PDF p. 38, annual minima from the first pay period on or after 1 July 2023.",
+      "jurisdiction": "SA",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "4b805454a012d51394cebc306c46a236687d8ff2c8b6ae672ae5c354aa50dfb0",
+      "retrieved_at": "2026-12-17T17:43:41Z",
+      "reason": "The SWC 2023 rates differ from the earlier July 2023 copy. Check the pay cycle and agreement coverage."
+    },
+    {
+      "source_id": "sa-medical-scientists-swc-2024",
+      "title": "Medical Scientists (South Australian Public Sector) Award",
+      "uri": "https://web.archive.org/web/20250316013228id_/https://www.saet.sa.gov.au/app/uploads/2024/12/279p-July-2024.pdf",
+      "edition": "July 2024 schedule, archived 16 March 2025. Schedule 4, PDF p. 38, annual minima from the first pay period on or after 1 July 2024.",
+      "jurisdiction": "SA",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "5ee7c33db7a5c1f2441093c14bcec6180127c9747340f8d444f62bae35d84790",
+      "retrieved_at": "2026-12-17T17:43:49Z",
+      "reason": "The SWC 2024 salary and allowance changes have a separate first pay period trigger. Review the appointment."
+    },
+    {
+      "source_id": "sa-medical-scientists-july-2025",
+      "title": "Medical Scientists (South Australian Public Sector) Award",
+      "uri": "https://web.archive.org/web/20251127042855id_/https://www.saet.sa.gov.au/app/uploads/2025/08/279p.pdf",
+      "edition": "July 2025 schedule, archived 27 November 2025. Schedule 4, PDF p. 38, annual minima from the first pay period on or after 1 July 2025.",
+      "jurisdiction": "SA",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "78ddb3cc01f106a3abd78936d81ee0d4452f523afb5e1245017ea9a547c104da",
+      "retrieved_at": "2026-12-17T17:43:56Z",
+      "reason": "The selected rates match November 2025. Check the later scope and clause changes separately."
+    },
+    {
       "source_id": "sa-medical-scientists-nov-2025",
       "title": "Medical Scientists (South Australian Public Sector) Award",
       "uri": "https://www.saet.sa.gov.au/app/uploads/2025/11/279p.pdf",

@@ -39,6 +39,15 @@ _EDITIONS = {
     "sa-medical-scientists-swc-2022": (
         "5707e28c1bd8d851fd98d6e40f86dd58c69bc52894a8d684a6fb48cd3ef1d7c5"
     ),
+    "sa-medical-scientists-swc-2023": (
+        "4b805454a012d51394cebc306c46a236687d8ff2c8b6ae672ae5c354aa50dfb0"
+    ),
+    "sa-medical-scientists-swc-2024": (
+        "5ee7c33db7a5c1f2441093c14bcec6180127c9747340f8d444f62bae35d84790"
+    ),
+    "sa-medical-scientists-july-2025": (
+        "78ddb3cc01f106a3abd78936d81ee0d4452f523afb5e1245017ea9a547c104da"
+    ),
     "sa-medical-scientists-nov-2025": (
         "faa30cedf6dd3f95dee4ae2dba54b02c51c7aa88d47242a44448f163b32c7624"
     ),

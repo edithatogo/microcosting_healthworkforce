@@ -3678,3 +3678,17 @@ The installed source report matched 255 of 287 fingerprints across
 259 of 294 source IDs. The same 32 files affect 40 detailed scopes.
 Only the existing SA MeS1 reference gained links to the three editions.
 All 576 broad decisions and 699 links to 470 detailed scopes are unchanged.
+
+### South Australian scientist schedule dates — 18 December 2026
+
+- [x] Distinguish the 2023, 2024 and July 2025 award copies by pay trigger.
+
+The three [held copies](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#matching-schedules-to-pay-triggers--18-december-2026)
+matched their archive digests and passed PDF checks. Poppler and MuPDF
+agreed on all 105 prices. Only the existing SA MeS1 reference gained
+these source links. HIST-038 retains unknown study-copy identity.
+The installed register matched 258 of 290 fingerprints, covering 262 of
+297 source IDs. The same 32 missing files affect 40 fine scopes. All
+470 fine scopes and 699 broad links remain unchanged. The
+[costing check](../workforce-conditions-costing-v2_20261106/plan.md#sa-scientist-schedule-continuity--18-december-2026)
+keeps both 2025 editions without counting the same schedule twice.
