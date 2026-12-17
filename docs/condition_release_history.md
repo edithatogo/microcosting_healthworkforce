@@ -580,6 +580,40 @@ minimum year passes the year check. A missing required year or a blocked
 advance raises an error. Keep the decision with the result to retain
 the allowance terms even when no allowance line was priced.
 
+### Select an annual allowance by calendar date
+
+Use `calendar_allowance_candidate` for a published annual amount paid
+fortnightly when a calendar date selects the rate. Supply an exact row
+and a half-open interval within one column. The source must cover the
+jurisdiction, employer and classification throughout the interval.
+
+```python
+from microcosting_healthworkforce.condition_candidates import (
+    calendar_allowance_candidate,
+)
+
+intake = calendar_allowance_candidate(
+    grid,
+    allowance_id,
+    period=(starts_on, ends_on),
+    scope=(jurisdiction, employer, classification),
+    sources=applicable_sources,
+)
+```
+
+The condition uses the row ID for its component and keeps the full
+annual amount. The intake retains the grid fingerprint and all open
+questions. Review the intake before using the
+[periodic calculator](periodic_allowance.md). A comparison column,
+lump sum or missing source coverage stops selection. For a first full
+pay period use the calendar and rule below.
+
+If a rate changes during a fortnight, select and review each side
+separately. Pass both releases and their allocated hours to
+`cost_periodic_allowance_across_releases`. Keep the full period's
+denominators and account for each hour once. Avoid adding the same
+allowance to both a salary quote and a separate payment.
+
 ### Review the first fortnight of an annual allowance
 
 Use this helper when a published annual amount is paid fortnightly and

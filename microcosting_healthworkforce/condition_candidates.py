@@ -732,6 +732,34 @@ def _allowance_start_evidence(  # noqa: PLR0913 - Check the selected cell agains
     return ""
 
 
+def _allowance_cell(
+    grid: PublishedAllowanceCandidates,
+    allowance_id: str,
+    period: tuple[date, date],
+    payment_bases: tuple[str, ...],
+) -> tuple[PublishedAllowanceSchedule, PublishedAllowanceRate, int]:
+    """Select a single non-comparison column for the entire half-open period."""
+    start, end = period
+    # Row IDs are unique across the edition and columns are strictly ordered.
+    selected = next(
+        (
+            (table, rate, i)
+            for table in grid.schedules
+            for rate in table.rates
+            if rate.allowance_id == allowance_id and rate.payment_basis in payment_bases
+            for i, column in enumerate(table.columns)
+            if not column.comparison_only
+            and column.trigger_on <= start < end
+            and (i + 1 == len(table.columns) or end <= table.columns[i + 1].trigger_on)
+        ),
+        None,
+    )
+    if selected is None:
+        msg = "Expected one calendar or reviewed column covering the allowance"
+        raise ValueError(msg)
+    return selected
+
+
 def published_allowance_quote(  # noqa: PLR0913 - Preserve existing keyword callers.
     grid: PublishedAllowanceCandidates,
     allowance_id: str,
@@ -750,25 +778,12 @@ def published_allowance_quote(  # noqa: PLR0913 - Preserve existing keyword call
     grid = PublishedAllowanceCandidates.model_validate(grid.model_dump())
     grid.check_sources(sources)
     start, end = period
-    # Row IDs are unique across the edition and columns are strictly ordered.
-    selected = next(
-        (
-            (table, rate, i)
-            for table in grid.schedules
-            for rate in table.rates
-            if rate.allowance_id == allowance_id
-            and rate.payment_basis in {"per_unit", "per_duty"}
-            for i, column in enumerate(table.columns)
-            if not column.comparison_only
-            and column.trigger_on <= start
-            and (i + 1 == len(table.columns) or end <= table.columns[i + 1].trigger_on)
-        ),
-        None,
+    table, rate, index = _allowance_cell(
+        grid,
+        allowance_id,
+        period,
+        ("per_unit", "per_duty"),
     )
-    if selected is None:
-        msg = "Expected one calendar or reviewed column covering the allowance"
-        raise ValueError(msg)
-    table, rate, index = selected
     column = table.columns[index]
     evidence = _allowance_start_evidence(
         grid,
@@ -990,6 +1005,63 @@ def fortnightly_salary_candidate(
         classification=rule.classification,
         sources=sources,
         conditions=tuple(conditions),
+    )
+
+
+def calendar_allowance_candidate(
+    grid: PublishedAllowanceCandidates,
+    allowance_id: str,
+    *,
+    period: tuple[date, date],
+    scope: tuple[str, str, str],
+    sources: SourceRegistry,
+) -> ConditionCandidateSet:
+    """Keep the annual amount for a calendar-dated payment or split segment.
+
+    Supply jurisdiction, employer and classification in that order. The row ID
+    is the component. Accrual, payment and any allocation require separate review.
+    """
+    grid = PublishedAllowanceCandidates.model_validate(grid.model_dump())
+    grid.check_sources(sources)
+    table, rate, index = _allowance_cell(grid, allowance_id, period, ("fortnightly",))
+    column = table.columns[index]
+    if column.date_basis != "calendar":
+        msg = "Expected a calendar allowance column"
+        raise ValueError(msg)
+    start, end = period
+    jurisdiction, employer, classification = scope
+    for when in (start, end - timedelta(days=1)):
+        sources.require_applicable(
+            grid.source_id,
+            when,
+            jurisdiction,
+            employer,
+            classification,
+        )
+    condition = Condition(
+        condition_id=allowance_id,
+        component=allowance_id,
+        kind="fixed_annual",
+        unit="AUD/year",
+        value=Decimal(rate.amounts_aud[index]),
+        effective_from=start,
+        effective_to=end,
+        source_id=grid.source_id,
+        source_sha256=grid.source_sha256,
+        citation=(
+            f"{rate.label} ({rate.scope}), {rate.citation}. "
+            f"{table.schedule_id}, {column.trigger_on}, {rate.payment_basis}"
+        ),
+        status="candidate",
+    )
+    return ConditionCandidateSet(
+        candidate_id=grid.sha256(),
+        jurisdiction=jurisdiction,
+        employer=employer,
+        classification=classification,
+        sources=sources,
+        conditions=(condition,),
+        gaps=grid.gaps,
     )
 
 
