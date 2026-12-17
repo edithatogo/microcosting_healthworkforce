@@ -27,13 +27,20 @@ class _Edition:
 class _Reference:
     row: int
     jurisdiction: str
-    basis: Literal["reimbursement_cap", "funding_allocation", "paid_allowance"]
-    annual: Fraction
+    basis: Literal[
+        "reimbursement_cap",
+        "funding_allocation",
+        "paid_allowance",
+        "allowance_table",
+        "recorded_zero",
+    ]
+    amount: Fraction | None
     evidence_needed: str
     sources: tuple[_Edition, ...]
+    personnel: str = "Pathologists"
 
 
-_REFERENCES = (
+_PATHOLOGISTS = (
     _Reference(
         8,
         "VIC",
@@ -129,6 +136,76 @@ _REFERENCES = (
 )
 
 
+_OTHER_ROLES = (
+    "Lab technician",
+    "Medical scientist",
+    "Admin staff",
+    "Bioinformatics staff",
+)
+_HPDO3 = _Edition(
+    "qld-health-hpdo-agreement-3-2019",
+    "4c75a431aa7b47f9f15ff99a8cecaae11824c7a03c6b63d1de4c4925266c62f0",
+    "Clause 64, PDF pp. 25 and 26. Other eligible practitioners and dental "
+    "officers from 17 April 2022. Clause 69 covers a separate incentive.",
+)
+
+
+def _references() -> tuple[_Reference, ...]:
+    """Each state block ends with a pathologist after the same four roles."""
+    refs: list[_Reference] = []
+    for last in _PATHOLOGISTS:
+        for row, role in enumerate(_OTHER_ROLES, last.row - len(_OTHER_ROLES)):
+            if last.jurisdiction == "QLD":
+                ref = _Reference(
+                    row,
+                    last.jurisdiction,
+                    "allowance_table",
+                    Fraction(1826),
+                    "Verify practitioner or dental officer appointment, discipline, "
+                    "dated C42 category, unit, hours, service and protected amount. "
+                    "The General Employees award citation alone cannot do this.",
+                    (_HPDO3,),
+                    role,
+                )
+            else:
+                ref = _Reference(
+                    row,
+                    last.jurisdiction,
+                    "recorded_zero",
+                    None,
+                    "Distinguish genuine zero, missing input and ineligibility "
+                    "using the original record and applicable terms.",
+                    (),
+                    role,
+                )
+            refs.append(ref)
+        refs.append(last)
+    return tuple(refs)
+
+
+def _comparison(ref: _Reference, amount: Fraction) -> dict[str, str | None]:
+    if ref.amount is None:
+        if amount:
+            msg = f"Expected recorded zero at R{ref.row}"
+            raise ValueError(msg)
+        return {
+            "comparison": "unassessed",
+            "reference_unit": None,
+            "difference_aud": None,
+        }
+    if ref.basis == "allowance_table":
+        return {
+            "comparison": "same_number" if ref.amount == amount else "different_number",
+            "reference_unit": None,
+            "difference_aud": None,
+        }
+    return {
+        "comparison": "equal" if amount == ref.amount else "different",
+        "reference_unit": "AUD/year",
+        "difference_aud": f"{amount - ref.amount:.2f}",
+    }
+
+
 def review_development(
     catalog: WorkbookCatalog,
     sources: SourceRegistry,
@@ -149,7 +226,7 @@ def review_development(
         for c in sheet.cells
     }
     results: list[dict[str, object]] = []
-    for ref in _REFERENCES:
+    for ref in _references():
         address = f"R{ref.row}"
         if any(
             (ref.jurisdiction, s.source_id, s.sha256) not in held for s in ref.sources
@@ -159,11 +236,11 @@ def review_development(
         raw = cells.get(address)
         if (
             cells.get(f"A{ref.row}") != ref.jurisdiction
-            or cells.get(f"B{ref.row}") != "Pathologists"
+            or cells.get(f"B{ref.row}") != ref.personnel
             or isinstance(raw, bool)
             or not isinstance(raw, int | float)
         ):
-            msg = f"Expected a numeric pathologist development input at {address}"
+            msg = f"Expected a numeric {ref.personnel} development input at {address}"
             raise ValueError(msg)
         amount = Fraction(str(raw))
         if (amount * 100).denominator != 1:
@@ -177,9 +254,9 @@ def review_development(
                 "basis": ref.basis,
                 "unit": "AUD/year",
                 "workbook_aud": f"{amount:.2f}",
-                "reference_aud": f"{ref.annual:.2f}",
-                "difference_aud": f"{amount - ref.annual:.2f}",
-                "comparison": "equal" if amount == ref.annual else "different",
+                "personnel": ref.personnel,
+                "reference_aud": None if ref.amount is None else f"{ref.amount:.2f}",
+                **_comparison(ref, amount),
                 "applicability": "unresolved",
                 "default_costing": "excluded",
                 "evidence_needed": ref.evidence_needed,

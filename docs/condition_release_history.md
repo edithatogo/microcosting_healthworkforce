@@ -404,12 +404,13 @@ the original workbook remains a separate input.
 shasum -a 256 "/private/path/workforce-successor-candidate.json"
 ```
 
-Add `--development-crosswalk` to compare the five pathologist inputs in
-`Labour - Prices` with the dated evidence below. The bundle records each
-cell, reference type, exact annual AUD amounts, workbook minus reference,
-source hashes and remaining evidence in `data.development_crosswalk`.
-The data hash covers these comparisons. They leave the workbook, costing
-defaults and uncertainty model unchanged.
+Add `--development-crosswalk` to review all 25 professional development
+inputs in `Labour - Prices`. In `data.development_crosswalk`, use `sheet`
+and `cell` to identify a row. The data hash covers the personnel label,
+workbook input, reference, comparison, evidence needs and source hashes.
+Costing defaults, workbook results and the uncertainty model stay unchanged.
+For the five pathologist rows the difference is workbook minus reference
+in AUD per year.
 
 | Cell | Workbook AUD | Reference AUD | Basis and qualification |
 | --- | ---: | ---: | --- |
@@ -427,6 +428,23 @@ rate and [took effect in June 2023](https://www.qirc.qld.gov.au/sites/default/fi
 Verify the appointment, instrument, dates and any retrospective adjustment
 before selecting a rate. An amount match alone establishes neither an
 expense nor an entitlement for the original worker.
+
+The other 20 rows have no comparable annual reference. Their
+`difference_aud` and `reference_unit` are null.
+
+- R22–R25 each record AUD 1,826. The `same_number` result identifies a
+  [Queensland allowance table](https://www.qirc.qld.gov.au/sites/default/files/2020_cb55.pdf#page=25)
+  entry from 17 April 2022. Confirm the original annual basis, appointment,
+  C42 category, hours, service and protected amount. The
+  [payment rules](https://www.qirc.qld.gov.au/sites/default/files/2020_cb55.pdf#page=26)
+  specify fortnightly payment. A [medical laboratory technician](https://www.qirc.qld.gov.au/sites/default/files/2020_cb55.pdf#page=55)
+  and a [laboratory assistant](https://www.qirc.qld.gov.au/sites/default/files/2020_cb55.pdf#page=73)
+  can fall under different provisions. Establish eligibility for each role
+  separately, including administration and bioinformatics. See the
+  [historical cohort review](../conductor/reviews/qld-hpdo-current-chain-20261107.md#historical-workbook-technical-assistant-row).
+- The 16 other cells record zero. Their `unassessed` result retains that
+  input with a null reference. The workbook alone cannot tell us whether
+  the worker was ineligible, received nothing or lacked a recorded amount.
 
 Add `--wage-candidates conductor/reviews/workforce-historical-wage-source-rates.json`
 to select the historical reference set for NSW, Queensland, South Australia,

@@ -237,11 +237,15 @@ nodes confirmed the combined effect. A separate replay varied only the
 four positive in-range allowances. All three differences from the saved
 default means matched the row adjustments within AUD 0.0000000001.
 
-The [five-cell comparison](../../../docs/condition_release_history.md#freeze-the-successor-candidate)
+The [pathologist comparison](../../../docs/condition_release_history.md#freeze-the-successor-candidate)
 separates two expense caps, one funding allocation and two paid allowances.
 Keep those bases separate when considering distributions. The workbook's
 SA input exceeds the reviewed annual cap by AUD 4,000. No observed claims
 or payroll amounts have been recovered from these matches.
+The remaining four positive amounts share a Queensland table value with
+unresolved eligibility and annual basis. The 16 recorded zeros also need
+source review before selecting any distribution. The installed comparison
+retains all 25 inputs without changing the draw model.
 A [dated WA comparison](../../reviews/workforce-package-qualification-20261202.md#wa-pathologist-arrangement-a-salary-and-development-allowance)
 already exists for R32. The comparison establishes no eligibility for the
 workbook appointment. The valuation periods, eligibility, distribution

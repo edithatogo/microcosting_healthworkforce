@@ -862,6 +862,14 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] Cover declarative rule interactions, caps, exclusions and unsupported rules;
     no arbitrary code/eval from documents or uploaded configuration.
 - [~] Task: Re-extract relevant verified source batches from the acquisition track.
+  - [x] Account for the remaining 20 development inputs. On 17 December
+    2026 the isolated Python 3.15.2 wheel and extracted source distribution
+    reproduced all 25 cell values and role identities. The [column review](../../../docs/condition_release_history.md#freeze-the-successor-candidate)
+    preserves the five pathologist comparisons. Four Queensland cells
+    numerically match HPDO3, with units and coverage unresolved. Sixteen
+    recorded zeros have no inferred reference. The review verified eight
+    source fingerprints, unchanged prices and screening decisions, and no
+    automatic costing. All 39 focused tests passed.
   - [x] Compare the [five historical pathologist development cells](../../../docs/condition_release_history.md#freeze-the-successor-candidate)
     with dated sources. On 17 December 2026 the source review checked the
     extracted tables and the scanned SA clauses against PDF page 29. Four
