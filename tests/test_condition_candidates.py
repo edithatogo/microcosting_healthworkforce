@@ -28,6 +28,7 @@ from microcosting_healthworkforce.condition_candidates import (
     ReviewedAllowanceStart,
     ReviewedWageStart,
     build_condition_subset,
+    calendar_allowance_candidate,
     first_full_allowance_candidate,
     fortnightly_salary_candidate,
     published_allowance_quote,
@@ -360,6 +361,118 @@ def training_period() -> tuple[FirstFullPeriodRule, PeriodCalendar]:
         complete=True,
     )
     return rule, calendar
+
+
+def test_calendar_allowance_candidate() -> None:
+    """Bind a calendar rate to a reviewed period without treating it as cash."""
+    period = allowance_period(portion("leave", "38", "1", "0.5"))
+    start, end = period.starts_on, period.ends_on
+    row = PublishedAllowanceRate(
+        allowance_id="development",
+        label="Development",
+        scope="Fictional grade",
+        citation="Table 3",
+        unit="year",
+        payment_basis="fortnightly",
+        amounts_aud=("95", "1234.50", "1410"),
+    )
+    current = PublishedAllowanceDate(trigger_on=start, date_basis="calendar")
+    earlier = current.model_copy(
+        update={"trigger_on": date(2026, 1, 1), "comparison_only": True},
+    )
+    later = current.model_copy(update={"trigger_on": end})
+    grid = PublishedAllowanceCandidates(
+        source_id=source().source_id,
+        source_sha256="a" * 64,
+        schedules=(
+            PublishedAllowanceSchedule(
+                schedule_id="training",
+                columns=(earlier, current, later),
+                rates=(row,),
+            ),
+        ),
+        gaps=(
+            CandidateGap(
+                condition_id="unknown",
+                component="development",
+                evidence="Table 3",
+                reason="Other grades unresolved",
+            ),
+        ),
+    )
+    registry = SourceRegistry(records=(source(),))
+
+    def select(
+        dates: tuple[date, date] = (start, end),
+        batch: PublishedAllowanceCandidates = grid,
+        sources: SourceRegistry = registry,
+    ) -> ConditionCandidateSet:
+        return calendar_allowance_candidate(
+            batch,
+            row.allowance_id,
+            period=dates,
+            scope=("QLD", "Synthetic employer", "Synthetic grade"),
+            sources=sources,
+        )
+
+    intake = select()
+    (item,) = intake.conditions
+    assert_that(intake.gaps == grid.gaps and intake.candidate_id == grid.sha256())
+    assert_that(item.status == "candidate" and item.value == Decimal("1234.50"))
+    assert_that(item.unit == "AUD/year" and item.component == row.allowance_id)
+    assert_that(row.citation in item.citation and start.isoformat() in item.citation)
+    assert_that(item.effective_from == start and item.effective_to == end)
+    assert_that(
+        select((end, end + timedelta(days=1))).conditions[0].value == Decimal(1410),
+    )
+    review = CandidateReview(
+        candidate_sha256=intake.sha256(),
+        release_id="calendar",
+        knowledge_date=end,
+        decisions=(
+            CandidateDecision(
+                condition_id=row.allowance_id,
+                accepted=True,
+                evidence="Fictional",
+            ),
+            CandidateDecision(
+                condition_id="unknown",
+                accepted=False,
+                evidence="Unresolved",
+            ),
+        ),
+    )
+    release, _ = build_condition_subset(intake, review)
+    cost = cost_periodic_allowance(release, row.allowance_id, period)
+    assert_that(
+        cost.accrued == Fraction("1234.50") / 52 and cost.payable == cost.accrued / 2,
+    )
+    with pytest.raises(ValueError, match="candidate hash"):
+        build_condition_subset(select((start + timedelta(days=1), end)), review)
+    with pytest.raises(ValueError, match="held primary"):
+        select(batch=grid.model_copy(update={"source_sha256": "b" * 64}))
+    with pytest.raises(ValueError, match="verified source"):
+        select(
+            sources=SourceRegistry(
+                records=(source(verified_through=end - timedelta(days=1)),),
+            ),
+        )
+    for dates in (
+        (earlier.trigger_on, start),
+        (start, end + timedelta(days=1)),
+        (end, end),
+    ):
+        with pytest.raises(ValueError, match="column"):
+            select(dates)
+    (table,) = grid.schedules
+    lump = row.model_copy(update={"payment_basis": "lump_sum"})
+    deferred = current.model_copy(update={"date_basis": "first_full_pay_period"})
+    for edited in (
+        table.model_copy(update={"rates": (lump,)}),
+        table.model_copy(update={"columns": (earlier, deferred, later)}),
+    ):
+        with pytest.raises(ValueError, match="calendar"):
+            select(batch=grid.model_copy(update={"schedules": (edited,)}))
 
 
 def test_first_full_allowance_candidate() -> None:
