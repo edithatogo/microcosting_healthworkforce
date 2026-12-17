@@ -3837,3 +3837,30 @@ and senior consultants at levels 5–9.
 The six source hashes matched. All 30 candidate cells still require
 review. An accepted synthetic interval verifies no actual employee or
 historical workbook appointment.
+
+### NT technical salary sources — 18 December 2026
+
+- [x] Read the [technical scale](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=238)
+  independently of the pharmacy technician market allowance. Commit
+  `dcfe0ce` links both instruments in the NT public role batch and keeps
+  the same scope and source identifiers.
+
+Poppler and MuPDF agreed on all 160 annual amounts on printed page 232.
+Schedule 11 Part A has 29 salary points across T1–T6 and three trainee
+rates. The [wage file](../../reviews/workforce-held-public-wage-source-rates.json)
+adds 128 prices for four columns. Keep the old August 2024 column for
+comparison only. Use each printed trainee amount. Check progression
+separately under clauses 36 and 39, including the employer decision on
+T1 to T2.
+
+The [role](../../reviews/workforce-nt-public-role-fine-scopes.json) still
+needs an actual classification, pay point, appointment and the separate
+[market determination](../../reviews/workforce-nt-public-role-sources.json).
+The registered determination bytes remain unavailable. The exact November
+Common Crawl query and Internet Archive directory query returned no
+captures. The October index timed out.
+
+The installed check matched 268 of 300 files. One of the 576 broad
+categories changed from no file matched to some files matched. The
+other 575 stayed unchanged. All 576 remain excluded by default. The
+479 finer scopes, 708 links and 307 source identities are unchanged.

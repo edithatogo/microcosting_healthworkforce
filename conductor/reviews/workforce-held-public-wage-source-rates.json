@@ -5641,6 +5641,1542 @@
       "amounts_aud": {
         "hour": "38.99"
       }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-1-2025-11-17",
+      "classification": "T1, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "62094"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-1-2026-08-10",
+      "classification": "T1, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "63957"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-1-2027-08-10",
+      "classification": "T1, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "66195"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-1-2028-08-10",
+      "classification": "T1, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "68512"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-2-2025-11-17",
+      "classification": "T1, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "63357"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-2-2026-08-10",
+      "classification": "T1, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "65258"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-2-2027-08-10",
+      "classification": "T1, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "67542"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-2-2028-08-10",
+      "classification": "T1, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "69906"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-3-2025-11-17",
+      "classification": "T1, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "64636"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-3-2026-08-10",
+      "classification": "T1, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "66575"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-3-2027-08-10",
+      "classification": "T1, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "68905"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-3-2028-08-10",
+      "classification": "T1, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "71317"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-4-2025-11-17",
+      "classification": "T1, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "65941"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-4-2026-08-10",
+      "classification": "T1, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "67919"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-4-2027-08-10",
+      "classification": "T1, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "70296"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-4-2028-08-10",
+      "classification": "T1, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "72756"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-5-2025-11-17",
+      "classification": "T1, salary row 5",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "67290"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-5-2026-08-10",
+      "classification": "T1, salary row 5",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "69309"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-5-2027-08-10",
+      "classification": "T1, salary row 5",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "71735"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-5-2028-08-10",
+      "classification": "T1, salary row 5",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "74246"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-6-2025-11-17",
+      "classification": "T1, salary row 6",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "68698"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-6-2026-08-10",
+      "classification": "T1, salary row 6",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "70759"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-6-2027-08-10",
+      "classification": "T1, salary row 6",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "73236"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-6-2028-08-10",
+      "classification": "T1, salary row 6",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "75799"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-7-2025-11-17",
+      "classification": "T1, salary row 7",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "69430"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-7-2026-08-10",
+      "classification": "T1, salary row 7",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "71513"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-7-2027-08-10",
+      "classification": "T1, salary row 7",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "74016"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t1-salary-row-7-2028-08-10",
+      "classification": "T1, salary row 7",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "76607"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-trainee-87-t2-salary-row-1-2025-11-17",
+      "classification": "Trainee Technical Officer, 87% T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "61648"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-trainee-87-t2-salary-row-1-2026-08-10",
+      "classification": "Trainee Technical Officer, 87% T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "63497"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-trainee-87-t2-salary-row-1-2027-08-10",
+      "classification": "Trainee Technical Officer, 87% T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "65719"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-trainee-87-t2-salary-row-1-2028-08-10",
+      "classification": "Trainee Technical Officer, 87% T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "68019"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-trainee-91-t2-salary-row-1-2025-11-17",
+      "classification": "Trainee Technical Officer, 91% T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "64481"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-trainee-91-t2-salary-row-1-2026-08-10",
+      "classification": "Trainee Technical Officer, 91% T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "66415"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-trainee-91-t2-salary-row-1-2027-08-10",
+      "classification": "Trainee Technical Officer, 91% T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "68740"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-trainee-91-t2-salary-row-1-2028-08-10",
+      "classification": "Trainee Technical Officer, 91% T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "71146"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-trainee-96-t2-salary-row-1-2025-11-17",
+      "classification": "Trainee Technical Officer, 96% T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "68024"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-trainee-96-t2-salary-row-1-2026-08-10",
+      "classification": "Trainee Technical Officer, 96% T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "70065"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-trainee-96-t2-salary-row-1-2027-08-10",
+      "classification": "Trainee Technical Officer, 96% T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "72517"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-trainee-96-t2-salary-row-1-2028-08-10",
+      "classification": "Trainee Technical Officer, 96% T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "75055"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-1-2025-11-17",
+      "classification": "T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "70859"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-1-2026-08-10",
+      "classification": "T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "72985"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-1-2027-08-10",
+      "classification": "T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "75539"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-1-2028-08-10",
+      "classification": "T2, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78183"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-2-2025-11-17",
+      "classification": "T2, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "72280"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-2-2026-08-10",
+      "classification": "T2, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "74448"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-2-2027-08-10",
+      "classification": "T2, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "77054"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-2-2028-08-10",
+      "classification": "T2, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "79751"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-3-2025-11-17",
+      "classification": "T2, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "73749"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-3-2026-08-10",
+      "classification": "T2, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "75961"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-3-2027-08-10",
+      "classification": "T2, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78620"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-3-2028-08-10",
+      "classification": "T2, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "81372"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-4-2025-11-17",
+      "classification": "T2, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "76685"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-4-2026-08-10",
+      "classification": "T2, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "78986"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-4-2027-08-10",
+      "classification": "T2, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "81751"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-4-2028-08-10",
+      "classification": "T2, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "84612"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-5-2025-11-17",
+      "classification": "T2, salary row 5",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "78162"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-5-2026-08-10",
+      "classification": "T2, salary row 5",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "80507"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-5-2027-08-10",
+      "classification": "T2, salary row 5",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "83325"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-5-2028-08-10",
+      "classification": "T2, salary row 5",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "86241"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-6-2025-11-17",
+      "classification": "T2, salary row 6",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "79902"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-6-2026-08-10",
+      "classification": "T2, salary row 6",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "82299"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-6-2027-08-10",
+      "classification": "T2, salary row 6",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "85179"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t2-salary-row-6-2028-08-10",
+      "classification": "T2, salary row 6",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "88160"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-1-2025-11-17",
+      "classification": "T3, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "82325"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-1-2026-08-10",
+      "classification": "T3, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "84795"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-1-2027-08-10",
+      "classification": "T3, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "87763"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-1-2028-08-10",
+      "classification": "T3, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "90835"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-2-2025-11-17",
+      "classification": "T3, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "84749"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-2-2026-08-10",
+      "classification": "T3, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "87291"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-2-2027-08-10",
+      "classification": "T3, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "90346"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-2-2028-08-10",
+      "classification": "T3, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "93508"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-3-2025-11-17",
+      "classification": "T3, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "86287"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-3-2026-08-10",
+      "classification": "T3, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "88876"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-3-2027-08-10",
+      "classification": "T3, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "91987"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-3-2028-08-10",
+      "classification": "T3, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "95207"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-4-2025-11-17",
+      "classification": "T3, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "88132"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-4-2026-08-10",
+      "classification": "T3, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "90776"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-4-2027-08-10",
+      "classification": "T3, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "93953"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-4-2028-08-10",
+      "classification": "T3, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "97241"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-5-2025-11-17",
+      "classification": "T3, salary row 5",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "90206"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-5-2026-08-10",
+      "classification": "T3, salary row 5",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "92912"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-5-2027-08-10",
+      "classification": "T3, salary row 5",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "96164"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t3-salary-row-5-2028-08-10",
+      "classification": "T3, salary row 5",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "99530"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-1-2025-11-17",
+      "classification": "T4, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "92326"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-1-2026-08-10",
+      "classification": "T4, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "95096"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-1-2027-08-10",
+      "classification": "T4, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "98424"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-1-2028-08-10",
+      "classification": "T4, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "101869"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-2-2025-11-17",
+      "classification": "T4, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "95267"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-2-2026-08-10",
+      "classification": "T4, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "98125"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-2-2027-08-10",
+      "classification": "T4, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "101559"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-2-2028-08-10",
+      "classification": "T4, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "105114"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-3-2025-11-17",
+      "classification": "T4, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "98216"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-3-2026-08-10",
+      "classification": "T4, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "101162"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-3-2027-08-10",
+      "classification": "T4, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "104703"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-3-2028-08-10",
+      "classification": "T4, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "108368"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-4-2025-11-17",
+      "classification": "T4, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "101170"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-4-2026-08-10",
+      "classification": "T4, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "104205"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-4-2027-08-10",
+      "classification": "T4, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "107852"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t4-salary-row-4-2028-08-10",
+      "classification": "T4, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "111627"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-1-2025-11-17",
+      "classification": "T5, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "104115"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-1-2026-08-10",
+      "classification": "T5, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "107238"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-1-2027-08-10",
+      "classification": "T5, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "110991"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-1-2028-08-10",
+      "classification": "T5, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "114876"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-2-2025-11-17",
+      "classification": "T5, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "107109"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-2-2026-08-10",
+      "classification": "T5, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "110322"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-2-2027-08-10",
+      "classification": "T5, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "114183"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-2-2028-08-10",
+      "classification": "T5, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "118179"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-3-2025-11-17",
+      "classification": "T5, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "110175"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-3-2026-08-10",
+      "classification": "T5, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "113480"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-3-2027-08-10",
+      "classification": "T5, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "117452"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-3-2028-08-10",
+      "classification": "T5, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "121563"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-4-2025-11-17",
+      "classification": "T5, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "113344"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-4-2026-08-10",
+      "classification": "T5, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "116744"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-4-2027-08-10",
+      "classification": "T5, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "120830"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t5-salary-row-4-2028-08-10",
+      "classification": "T5, salary row 4",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "125059"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t6-salary-row-1-2025-11-17",
+      "classification": "T6, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "116914"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t6-salary-row-1-2026-08-10",
+      "classification": "T6, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "120421"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t6-salary-row-1-2027-08-10",
+      "classification": "T6, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "124636"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t6-salary-row-1-2028-08-10",
+      "classification": "T6, salary row 1",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "128998"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t6-salary-row-2-2025-11-17",
+      "classification": "T6, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "119660"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t6-salary-row-2-2026-08-10",
+      "classification": "T6, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "123250"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t6-salary-row-2-2027-08-10",
+      "classification": "T6, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "127564"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t6-salary-row-2-2028-08-10",
+      "classification": "T6, salary row 2",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "132029"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t6-salary-row-3-2025-11-17",
+      "classification": "T6, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2025-11-17 salary column. Clause 35.3. Check back pay eligibility under clause 35.8.",
+      "trigger_on": "2025-11-17",
+      "date_basis": "calendar",
+      "amounts_aud": {
+        "year": "122407"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t6-salary-row-3-2026-08-10",
+      "classification": "T6, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2026-08-13 salary column. Clause 35.3.",
+      "trigger_on": "2026-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "126079"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t6-salary-row-3-2027-08-10",
+      "classification": "T6, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2027-08-12 salary column. Clause 35.3.",
+      "trigger_on": "2027-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "130492"
+      }
+    },
+    {
+      "candidate_id": "nt-schedule-11-t6-salary-row-3-2028-08-10",
+      "classification": "T6, salary row 3",
+      "source_id": "nt-general-2025-2029-schedule-11",
+      "source_sha256": "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+      "citation": "Schedule 11 Part A, PDF p. 238, 2028-08-10 salary column. Clause 35.3. Review any later CPI adjustment under clause 35.3(d).",
+      "trigger_on": "2028-08-10",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "year": "135059"
+      }
     }
   ],
   "ordinary_hours": [
