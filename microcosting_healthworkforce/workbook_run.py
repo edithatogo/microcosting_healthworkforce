@@ -41,6 +41,7 @@ from microcosting_healthworkforce.projection import (
     project_workbook_costs,
 )
 from microcosting_healthworkforce.psa_analysis import (
+    PSAWeighting,
     parse_psa_scenarios,
     report_psa_results,
     run_psa_analysis,
@@ -464,6 +465,13 @@ class WorkforceRun:
         masks: dict[str, pl.Series] = {}
         scopes: dict[str, object] = {}
 
+        def record_weights(weighting: PSAWeighting) -> None:
+            hashes["resolved_weights"] = weighting.digest()
+            receipt.update(
+                weight_rows=len(weighting.rows),
+                positive_weight_rows=sum(row.share > 0 for row in weighting.rows),
+            )
+
         def record_scope(name: str, scope: DrawScope, mask: pl.Series) -> None:
             masks[parameter_mapping(self.formulas)[name]] = mask
             selected = int(mask.sum())
@@ -487,6 +495,7 @@ class WorkforceRun:
                 scenarios,
                 spec.iterations,
                 record_scope=record_scope,
+                record_weights=record_weights,
                 record_draw=self._psa_recorder(masks, counts, stream),
                 seed=spec.seed,
                 row_weights=row_weights,
@@ -516,8 +525,10 @@ class WorkforceRun:
             receipt["draws_file"] = archive.name
             hashes["draws_jsonl"] = digest
             paths.append(archive)
-        hashes["results_csv"] = sha256(results.read_bytes()).hexdigest()
-        hashes["histogram_png"] = sha256(paths[1].read_bytes()).hexdigest()
+        hashes.update(
+            results_csv=sha256(results.read_bytes()).hexdigest(),
+            histogram_png=sha256(paths[1].read_bytes()).hexdigest(),
+        )
         manifest.write_text(
             json.dumps(receipt, indent=2) + "\n",
             encoding="utf-8",
