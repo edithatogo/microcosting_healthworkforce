@@ -1,0 +1,24 @@
+{
+  "mode": "qas_night_coverage",
+  "review": "complete_rosters_and_ordinary_work",
+  "basis": "Fictional casual appointment. Reviewed ordinary work only. The gap on Saturday is unpaid.",
+  "pattern": "casual",
+  "quote_id": "qas-night-reference-20260901",
+  "shifts": [
+    {
+      "starts_at": "2026-09-12T21:00:00+10:00",
+      "ends_at": "2026-09-13T06:00:00+10:00",
+      "ordinary_worked": [
+        {"starts_at": "2026-09-12T21:00:00+10:00", "ends_at": "2026-09-12T23:45:00+10:00"},
+        {"starts_at": "2026-09-13T00:15:00+10:00", "ends_at": "2026-09-13T06:00:00+10:00"}
+      ]
+    },
+    {
+      "starts_at": "2026-09-14T22:00:00+10:00",
+      "ends_at": "2026-09-15T06:00:00+10:00",
+      "ordinary_worked": [
+        {"starts_at": "2026-09-14T22:00:00+10:00", "ends_at": "2026-09-15T01:59:00+10:00"}
+      ]
+    }
+  ]
+}

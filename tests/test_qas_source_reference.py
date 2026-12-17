@@ -36,7 +36,19 @@ def test_qas_reference_stays_scoped_and_prices_explicit_units() -> None:
     release = UnitQuoteRelease.model_validate_json(
         (_ROOT / "examples" / "dapane" / "qas-acp-qualified-release.json").read_text(),
     )
-    registry = SourceRegistry(records=instruments.records + release.sources.records)
+    benchmark = UnitQuoteRelease.model_validate_json(
+        (
+            _ROOT / "examples" / "dapane" / "qas-night-reference-release.json"
+        ).read_bytes(),
+    )
+    assert_that(
+        benchmark.sources.records[0].sha256 == release.sources.records[0].sha256,
+    )
+    registry = SourceRegistry(
+        records=instruments.records
+        + release.sources.records
+        + benchmark.sources.records,
+    )
     decisions = load_scope_review(
         reviews / "workforce-source-gap-screening-20261106.csv",
         reviews / "workforce-costing-scope-20261130.csv",
@@ -64,7 +76,9 @@ def test_qas_reference_stays_scoped_and_prices_explicit_units() -> None:
             == (
                 "qas-2025-certified-agreement",
                 "qas-2016-award-20260901-reprint",
-                "qas-2026-cpi-updated-wage-schedule",
+                "qas-2026-cpi-night-reference-increment5"
+                if target.pay_point == "Increment 5"
+                else "qas-2026-cpi-updated-wage-schedule",
             ),
         )
         assert_that(

@@ -19,7 +19,8 @@
       "inventory": "conductor/reviews/workforce-qas-acp-qualified-fine-scope.json",
       "registry": "conductor/reviews/workforce-qas-instruments.json",
       "quote_releases": [
-        "examples/dapane/qas-acp-qualified-release.json"
+        "examples/dapane/qas-acp-qualified-release.json",
+        "examples/dapane/qas-night-reference-release.json"
       ]
     },
     "qld-support": {

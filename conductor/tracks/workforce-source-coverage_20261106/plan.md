@@ -3336,3 +3336,25 @@ The installed follow-up report contains 431 scopes and 660 links. The
 six new scopes link to the same Queensland public ambulance cell. Its
 default remains excluded, as do all other broad screens.
 [Cost comparisons](../workforce-conditions-costing-v2_20261106/plan.md#queensland-ambulance-base-rate-comparisons--17-december-2026)
+
+### Queensland Ambulance night allowance benchmark — 17 December 2026
+
+- [x] Check the [Increment 5 benchmark](../../../examples/dapane/qas-night-reference-release.json)
+  for the [standalone night calculation](../../../docs/unit_quote_cli.md#queensland-ambulance-night-coverage).
+
+The held [agreement, PDF page 15](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb140.pdf#page=15)
+specifies the clause 26.2 benchmark from 1 March 2026. The calculation
+uses only the reviewed September window. We checked the updated Schedule 1
+page 1 fortnight column against the retained extraction and verified
+the original agreement, award and schedule hashes. Increment 5 has a
+separate source ID from Increment 1 and shares its schedule fingerprint.
+The two records cover only their own reference cells.
+
+The installed handoff verified 47 metadata inputs. Of 279 source IDs,
+243 matched 240 of the 273 registered files. The same 33 files remain
+absent across 40 fine scopes. Of 576 broad combinations, 542 have every
+linked file, five have a mix of complete and incomplete scopes and 29
+have a missing file in every linked scope. File verification leaves all
+576 default exclusions intact. The 431 fine scopes and 660 links are
+unchanged. Actual appointments, pay periods and work patterns still
+need their own evidence.

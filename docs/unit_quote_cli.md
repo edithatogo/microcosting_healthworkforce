@@ -344,6 +344,48 @@ duty. Casual holiday work remains unresolved. Clauses 42.2(c) and 42.3(i)
 specify a casual rate while clause 51.3 has a different rate and minimum.
 Obtain the authoritative interpretation before applying either to a casual.
 
+### Queensland Ambulance night coverage
+
+Use `qas_night_coverage` for the standalone clause 26.2 allowance on a
+reviewed fictional roster. Run the [two-shift example](../examples/dapane/qas-night-request.json)
+with the [Increment 5 reference](../examples/dapane/qas-night-reference-release.json).
+
+```sh
+microcosting-healthworkforce-units \
+  --release examples/dapane/qas-night-reference-release.json \
+  --request examples/dapane/qas-night-request.json \
+  --output qas-night.json
+```
+
+The [agreement, clauses 26.1.3(b) and 26.2](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb140.pdf#page=15)
+specifies the reference point and eligibility criteria. The calculation uses
+the [updated September 2026 fortnight amount](https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0034/484918/Schedule-1-Updated-Wage-rates-2026.pdf#page=1)
+for Level 2 Band 2 Increment 5. This is the benchmark even when the worker
+has another increment. The example pays eight whole hours for 8½ hours of
+weekend attendance. The second roster has only 3 hours 59 minutes of work
+and contributes zero. The exact allowance is
+`8 × 5/100 × 3941/76 = 3941/190` AUD. No casual or weekend factor applies
+to this component.
+
+Supply one employment pattern and ordered, non-overlapping rosters of less
+than 24 hours, all inside the held rate window from 1 September through
+1 December 2026. Give timezone-aware timestamps. The scheduled finish must
+fall after midnight through 08:00 on the next Brisbane day to qualify.
+An overtime extension cannot turn a daytime roster into a night roster.
+
+For each roster list the actual `ordinary_worked` intervals in order, including
+ordinary work attracting a meal overtime payment. Exclude leave, time off,
+overtime work, on-call and callbacks. An empty list confirms no ordinary work.
+The calculator checks containment and overlap, sums ordinary time per shift,
+requires at least four hours and then counts only full hours. Check attendance,
+eligibility and exclusions before selecting `complete_rosters_and_ordinary_work`.
+
+The Python entry point is `qas_ordinary.price_qas_night_coverage`.
+`result.shifts` retains local roster times, the night flag, exact worked hours
+and whole allowance hours. `result.ledger` uses the benchmark salary quote
+only to value the allowance. Base pay, the separate shift allowance under
+clause 26.1, overtime and all other premiums remain outside this result.
+
 ### Queensland EB12 experience increment
 
 Use `mode: "eb12_experience"` with a reviewed `rule` and one or more

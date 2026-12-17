@@ -3970,3 +3970,24 @@ prices, workbook crosswalk, source records, 576 screening decisions and
 all unrelated scopes. Three focused checks passed on Python 3.15.2 and
 the installed wheel retained the same runtime files. No real appointment,
 progression decision or automatic award correspondence was established.
+
+### Queensland Ambulance night coverage — 17 December 2026
+
+- [x] Price the standalone clause 26.2 night allowance for a reviewed
+  roster or dated series in the held September 2026 reference window.
+
+The [units command](../../../docs/unit_quote_cli.md#queensland-ambulance-night-coverage)
+uses the [Increment 5 reference](../workforce-source-coverage_20261106/plan.md#queensland-ambulance-night-allowance-benchmark--17-december-2026)
+and the 76-hour fortnight basis from the existing ordinary comparison.
+The roster determines night status. The comparison sums actual ordinary
+time within each roster before applying the four-hour threshold and
+counting full hours. It keeps the allowance separate from salary,
+shift premiums, weekend penalties, casual loading and overtime.
+
+On Python 3.15.2, 95 focused tests passed. The clean installed CLI and
+API reproduced AUD 3941/190 for eight allowance hours. The API matched
+for all four employment patterns. The prior ordinary and holiday examples
+retained their output bytes using the respective knowledge dates.
+The candidate preserved all 3,281 wage rows, 75 allowance rows, funding,
+both workbook crosswalks and workbook lineage. No payroll appointment
+or payment was authorised.
