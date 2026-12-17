@@ -3396,3 +3396,20 @@ prior handoff after removing the new links, roles and their source
 metadata. The workbook crosswalks, 3,281 wage rows and 75 allowance
 rows were unchanged. Employment type, work pattern, end date and actual
 worker eligibility remain unresolved for every new role.
+
+### Verify the files behind selected candidate rows — 17 December 2026
+
+- [x] Trace source file gaps directly from costing inputs, including
+  allowances with no occupation link.
+
+The [installed file check](../../../docs/source_candidate_links.md#check-the-files-used-by-a-costing-candidate)
+followed 77 source IDs to 75 distinct originals. Of those, 73 matched.
+The missing NT medical agreement affects 147 wage and 42 allowance rows.
+The reissued NT determination affects two allowance rows despite having
+no fine scope link. The retained extracts remain separate evidence.
+The historical-only selection matched all 17 files for 67 wage rows.
+
+The full register still lacks 33 of 273 files. Its scope and file reports
+matched the prior release byte for byte. The candidate check also covers
+ten superannuation documents registered separately. All ten matched.
+No worker eligibility or default exclusion changed.

@@ -22,6 +22,8 @@ from microcosting_healthworkforce.source_scope_report import summarize_scope_rev
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 
 if TYPE_CHECKING:
+    from collections.abc import Collection
+
     from microcosting_healthworkforce.source_fine_scopes import FineScopePortfolio
     from microcosting_healthworkforce.source_gaps import GapTarget, ScopeDecision
     from microcosting_healthworkforce.source_scope_report import ScopeSummary
@@ -79,31 +81,13 @@ class SourceCoverageHandoff:
         """Check each held digest once without accepting any costing scope."""
         portfolio = self.portfolio
         groups = portfolio.held_fingerprints
-        if not groups:
-            msg = "No held editions to check"
-            raise ValueError(msg)
-        paths = _source_paths(index, groups)
-        by_id = {record.source_id: record for record in portfolio.sources.records}
-        status: dict[str, str] = {}
-        missing: set[str] = set()
-        for digest, identities in groups.items():
-            path = paths.get(digest)
-            if path is None:
-                status[digest] = "not_supplied"
-            elif not path.is_file():
-                status[digest] = "unreadable"
-            else:
-                try:
-                    by_id[identities[0]].verify_bytes(path)
-                except OSError:
-                    status[digest] = "unreadable"
-                except ValueError:
-                    status[digest] = "mismatch"
-                else:
-                    status[digest] = "matched"
-                    continue
-            missing.update(identities)
-
+        status = verify_source_files(index, portfolio.sources, groups.keys())
+        missing = {
+            identity
+            for digest, identities in groups.items()
+            if status[digest] != "matched"
+            for identity in identities
+        }
         affected = {}
         for scope_id in portfolio.review.scope_ids:
             gaps = missing.intersection(portfolio.related_source_chain(scope_id))
@@ -119,9 +103,44 @@ class SourceCoverageHandoff:
         }
 
 
+def verify_source_files(
+    index: Path,
+    registry: SourceRegistry,
+    required: Collection[str],
+) -> dict[str, str]:
+    """Validate the whole index but read each selected edition only once."""
+    editions = {s.sha256: s for s in registry.records if s.sha256 is not None}
+    selected = set(required)
+    if not selected:
+        msg = "No held editions to check"
+        raise ValueError(msg)
+    if not selected <= editions.keys():
+        msg = "Unregistered source digest"
+        raise ValueError(msg)
+    paths = _source_paths(index, editions.keys())
+    status: dict[str, str] = {}
+    for digest in sorted(selected):
+        path = paths.get(digest)
+        if path is None:
+            status[digest] = "not_supplied"
+            continue
+        try:
+            if not path.is_file():
+                status[digest] = "unreadable"
+                continue
+            editions[digest].verify_bytes(path)
+        except OSError:
+            status[digest] = "unreadable"
+        except ValueError:
+            status[digest] = "mismatch"
+        else:
+            status[digest] = "matched"
+    return status
+
+
 def _source_paths(
     index: Path,
-    groups: dict[str, tuple[str, ...]],
+    groups: Collection[str],
 ) -> dict[str, Path | None]:
     """Read a trusted private inventory before opening any selected artifact."""
     paths: dict[str, Path | None] = {}

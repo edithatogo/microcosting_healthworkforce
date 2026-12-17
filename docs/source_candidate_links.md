@@ -224,22 +224,42 @@ An older missing edition can affect the history even when the current
 edition is available. A match establishes file identity only. Eligibility,
 effective dates and pricing decisions stay unchanged.
 
-To prioritise recovery, use the same archive and the freshly written
-report. The three columns below give each unmatched digest, its number
-of published wage candidate rows and its number of allowance rate rows.
-An allowance row can have several date columns.
+## Check the files used by a costing candidate
+
+Run the [successor export](condition_release_history.md) with the same
+workbook, archive, batch order and crosswalk options. Add `--verify-files`
+and choose a new report path. This mode writes only the report. For
+example, to check one wage batch and the separate NT determination, use
 
 ```sh
-jq -rn --slurpfile audit "$report" '
-  $audit[0].file_status as $files
-  | [inputs | (.records[]? // select(has("schedules")))
-     | select($files[.source_sha256] != "matched")
-     | {digest: .source_sha256, wages: (if .candidate_id then 1 else 0 end),
-        allowances: ([.schedules[]?.rates[]?] | length)}]
-  | group_by(.digest)[]
-  | [.[0].digest, (map(.wages)|add), (map(.allowances)|add)] | @tsv
-' "$root"/conductor/reviews/workforce-*-source-rates.json
+python -m microcosting_healthworkforce.successor_bundle \
+  --root "$root" --workbook "$workbook" \
+  --wage-candidates conductor/reviews/workforce-nt-medical-wage-source-rates.json \
+  --allowance-candidates conductor/reviews/workforce-nt-medical-determination-source-rates.json \
+  --verify-files "/private/path/source-recovery.csv" \
+  --output "/private/path/cost-files.json"
 ```
+
+The CSV follows the same rules as the register check. It may include
+other registered files. Add the fingerprints for any selected embedded
+Commonwealth superannuation terms and historical superannuation crosswalk
+to the index. Supply each digest once. Unknown and duplicate digests
+are rejected before opening the indexed files.
+
+Compare `data_release_sha256` and `workbook_lineage_sha256` with the candidate
+before using the report. For each ID in `uses`, look up its digest in
+`source_sha256` and that digest in `file_status`. The lists identify wage
+and allowance rows, funding and policy references, development cells and
+superannuation sources. An allowance with several date columns counts as
+one row. Each `on_call` entry gives the wage batch and provision positions,
+both starting at one. For example, `2/3` means the third provision in the
+second wage batch. Its source is checked even without a linked wage row.
+
+Exit 0 and `cost_sources_matched` mean the selected source files matched.
+Exit 1 and `incomplete_cost_sources` mean at least one was missing,
+unreadable or different. The register check above covers the wider
+inventory and supersession history. Neither check establishes eligibility,
+completeness of the model or authority to pay.
 
 ## Review the remaining source gaps
 

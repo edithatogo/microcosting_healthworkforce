@@ -8,17 +8,21 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from pydantic import TypeAdapter
+
+from microcosting_healthworkforce.candidate_source_files import CandidateSourceFiles
 from microcosting_healthworkforce.condition_candidates import (
     PublishedAllowanceCandidates,
     PublishedFundingCandidate,
     PublishedWageCandidates,
 )
 from microcosting_healthworkforce.source_coverage_handoff import load_coverage_handoff
+from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
 from microcosting_healthworkforce.workbook_development import review_development
 from microcosting_healthworkforce.workbook_input_lineage import trace_workbook_inputs
 from microcosting_healthworkforce.workbook_superannuation import review_superannuation
-lazy from microcosting_healthworkforce.source_registry import SourceRegistry
+lazy from microcosting_healthworkforce.workbook_catalog import WorkbookCatalog
 
 _DEFAULT_WAGE_CANDIDATES = Path(
     "conductor/reviews/workforce-national-award-source-rates.json",
@@ -88,15 +92,15 @@ def _wage_changes(wage_candidates: PublishedWageCandidates) -> list[str]:
 
 def _wage_batches(
     inputs: list[bytes],
-    sources: SourceRegistry,
+    files: CandidateSourceFiles,
 ) -> tuple[list[dict[str, object]], list[str]]:
     """Bind each wage batch to its held sources and reject repeated rows."""
     batches: list[dict[str, object]] = []
     identities: set[tuple[str, str]] = set()
     changes: list[str] = []
-    for raw in inputs:
+    for batch_number, raw in enumerate(inputs, start=1):
         wage_candidates = PublishedWageCandidates.model_validate_json(raw)
-        wage_candidates.check_sources(sources)
+        wage_candidates.check_sources(files.registry)
         batch_ids = {
             (row.source_id.casefold(), row.candidate_id.casefold())
             for row in wage_candidates.records
@@ -105,6 +109,7 @@ def _wage_batches(
             msg = "Wage identities must be unique across batches for each source"
             raise ValueError(msg)
         identities.update(batch_ids)
+        files.wages(wage_candidates, batch_number)
         batches.append(
             {
                 **wage_candidates.model_dump(mode="json"),
@@ -119,14 +124,14 @@ def _wage_batches(
 
 def _allowance_batches(
     inputs: list[bytes],
-    sources: SourceRegistry,
+    files: CandidateSourceFiles,
 ) -> list[dict[str, object]]:
     """Bind allowance batches without repeated rate or gap identities."""
     allowance_batches: list[dict[str, object]] = []
     allowance_ids: set[tuple[str, str]] = set()
     for raw in inputs:
         allowance_candidates = PublishedAllowanceCandidates.model_validate_json(raw)
-        allowance_candidates.check_sources(sources)
+        allowance_candidates.check_sources(files.registry)
         batch_ids = {
             (allowance_candidates.source_id.casefold(), item.allowance_id.casefold())
             for schedule in allowance_candidates.schedules
@@ -140,6 +145,13 @@ def _allowance_batches(
             msg = "Published allowance identities must be unique across batches"
             raise ValueError(msg)
         allowance_ids.update(batch_ids)
+        for table in allowance_candidates.schedules:
+            for rate in table.rates:
+                files.link(
+                    allowance_candidates.source_id,
+                    "allowances",
+                    rate.allowance_id,
+                )
         allowance_batches.append(
             {
                 **allowance_candidates.model_dump(mode="json"),
@@ -151,19 +163,21 @@ def _allowance_batches(
 
 def _funding_batches(
     inputs: list[bytes],
-    sources: SourceRegistry,
+    files: CandidateSourceFiles,
 ) -> list[dict[str, object]]:
     """Bind funding allocations without treating them as paid allowances."""
     batches: list[dict[str, object]] = []
     identities: set[tuple[str, str]] = set()
     for raw in inputs:
         funding = PublishedFundingCandidate.model_validate_json(raw)
-        funding.check_sources(sources)
+        funding.check_sources(files.registry)
         identity = (funding.source_id.casefold(), funding.candidate_id.casefold())
         if identity in identities:
             msg = "Published funding identities must be unique across batches"
             raise ValueError(msg)
         identities.add(identity)
+        files.link(funding.source_id, "funding", funding.candidate_id)
+        files.link(funding.policy_source_id, "funding_policy", funding.candidate_id)
         batches.append(
             {
                 **funding.model_dump(mode="json"),
@@ -178,6 +192,12 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--workbook", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--verify-files",
+        type=Path,
+        metavar="CSV",
+        help="write a source file report instead of the candidate, exit 1 on gaps",
+    )
     for kind in ("wage", "allowance", "funding"):
         parser.add_argument(
             f"--{kind}-candidates",
@@ -199,8 +219,37 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def _add_crosswalks(
+    args: argparse.Namespace,
+    catalog: WorkbookCatalog,
+    files: CandidateSourceFiles,
+    data: dict[str, object],
+    changes: list[str],
+) -> None:
+    """Retain the separate workbook comparisons and their direct sources."""
+    if args.superannuation_crosswalk:
+        registry = Path("conductor/reviews/workforce-historical-super-sources.json")
+        (sources,) = _read_candidates(args.root, [registry])
+        data["superannuation_crosswalk"] = review_superannuation(catalog, sources)
+        if args.verify_files is not None:
+            for record in SourceRegistry.model_validate_json(sources).records:
+                files.include(record, "workbook")
+        changes.append(
+            "Compare historical contribution rates on separate earnings bases.",
+        )
+    if args.development_crosswalk:
+        development = review_development(catalog, files.registry)
+        data["development_crosswalk"] = development
+        if args.verify_files is not None:
+            editions = TypeAdapter(list[dict[str, str]])
+            for row in development:
+                for ref in editions.validate_python(row["sources"]):
+                    files.link(ref["source_id"], "development", str(row["cell"]))
+        changes.append("Review the development column and distinguish unmatched zeros.")
+
+
 def main(argv: list[str] | None = None) -> None:
-    """Write one complete candidate without replacing an existing file."""
+    """Write a candidate or its source report without replacing an existing file."""
     args = _parse_args(argv)
     raw_wages = _read_candidates(
         args.root,
@@ -214,46 +263,32 @@ def main(argv: list[str] | None = None) -> None:
     # Reject ambiguous cell addresses before freezing the crosswalk.
     lineage.cells_by_address()
     coverage = load_coverage_handoff(args.root)
+    files = CandidateSourceFiles(coverage.portfolio.sources)
     data: dict[str, object] = {
         "v1_to_v2": asdict(lineage),
         "source_coverage": coverage.payload(),
     }
     changes = ["Bind the historical field dispositions and reviewed source handoff."]
-    if args.superannuation_crosswalk:
-        registry = Path("conductor/reviews/workforce-historical-super-sources.json")
-        (sources,) = _read_candidates(args.root, [registry])
-        data["superannuation_crosswalk"] = review_superannuation(catalog, sources)
-        changes.append(
-            "Compare historical contribution rates on separate earnings bases.",
-        )
-    if args.development_crosswalk:
-        data["development_crosswalk"] = review_development(
-            catalog,
-            coverage.portfolio.sources,
-        )
-        changes.append("Review the development column and distinguish unmatched zeros.")
-    wage_batches, wage_changes = _wage_batches(
-        raw_wages,
-        coverage.portfolio.sources,
-    )
+    _add_crosswalks(args, catalog, files, data, changes)
+    wage_batches, wage_changes = _wage_batches(raw_wages, files)
     changes.extend(wage_changes)
     if len(wage_batches) == 1:
         data["published_wages"] = wage_batches[0]
     elif wage_batches:
         data["published_wage_batches"] = wage_batches
 
-    allowance_batches = _allowance_batches(raw_allowances, coverage.portfolio.sources)
+    allowance_batches = _allowance_batches(raw_allowances, files)
     if len(allowance_batches) == 1:
         data["published_allowances"] = allowance_batches[0]
     elif allowance_batches:
         data["published_allowance_batches"] = allowance_batches
     if allowance_batches:
         changes.append("Bind published allowance grids and unresolved rate references.")
-    funding_batches = _funding_batches(raw_funding, coverage.portfolio.sources)
+    funding_batches = _funding_batches(raw_funding, files)
     if funding_batches:
         data["published_funding_candidates"] = funding_batches
         changes.append("Bind published funding allocations and balance ceilings.")
-    bundle = {
+    bundle: dict[str, object] = {
         "schema_version": 1,
         "status": "candidate",
         "condition_method_id": "annual_salary_components_v1",
@@ -262,11 +297,19 @@ def main(argv: list[str] | None = None) -> None:
         "change_log": changes,
         "data": data,
     }
+    if args.verify_files is not None:
+        bundle = {
+            **files.report(args.verify_files),
+            "data_release_sha256": bundle["data_release_sha256"],
+            "workbook_lineage_sha256": bundle["workbook_lineage_sha256"],
+        }
     output: Path = args.output
     with TemporaryDirectory(dir=output.parent) as directory:
         complete = Path(directory) / "candidate.json"
         complete.write_bytes(_canonical_json(bundle) + b"\n")
         output.hardlink_to(complete)
+    if bundle["status"] == "incomplete_cost_sources":
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

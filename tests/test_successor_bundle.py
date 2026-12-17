@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import JsonValue, TypeAdapter, ValidationError
 
+from microcosting_healthworkforce.candidate_source_files import CandidateSourceFiles
 from microcosting_healthworkforce.condition_candidates import (
     PublishedAllowanceCandidates,
     PublishedFundingCandidate,
@@ -22,9 +23,11 @@ from microcosting_healthworkforce.reimbursement import (
     nsw_level_one_tesl_funding,
 )
 from microcosting_healthworkforce.source_coverage_handoff import load_coverage_handoff
+from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.successor_bundle import main
 from microcosting_healthworkforce.workbook_input_lineage import WorkbookInputLineage
 from tests.checks import assert_that
+from tests.test_source_registry import source
 
 _OBJECT = TypeAdapter(dict[str, JsonValue])
 
@@ -518,3 +521,124 @@ def test_successor_bundle_rejects_unavailable_explicit_input(
     with pytest.raises(FileNotFoundError, match=r"missing\.json"):
         main([*args, "missing.json"])
     assert_that(not output.exists())
+
+
+def test_file_report_traces_unlinked_rates_and_both_funding_documents(
+    tmp_path: Path,
+) -> None:
+    """Missing original bytes must follow the selected rows, even without a scope."""
+    root = Path(__file__).resolve().parents[1]
+    reviews = "conductor/reviews/workforce-"
+    options = [
+        "--root",
+        str(root),
+        "--workbook",
+        str(root / "data/Labour Model - v3, 20240328.xlsx"),
+        "--wage-candidates",
+        f"{reviews}nt-medical-wage-source-rates.json",
+        "--wage-candidates",
+        f"{reviews}national-award-source-rates.json",
+        "--superannuation-crosswalk",
+        "--development-crosswalk",
+        "--allowance-candidates",
+        f"{reviews}nt-medical-determination-source-rates.json",
+        "--funding-candidates",
+        f"{reviews}nsw-tesl-funding-source-candidates.json",
+    ]
+    candidate = tmp_path / "candidate.json"
+    main([*options, "--output", str(candidate)])
+    baseline = _OBJECT.validate_json(candidate.read_bytes())
+    index = tmp_path / "private.csv"
+    index.write_text("expected_sha256,verified_path\n")
+    report = tmp_path / "result.json"
+    args = [*options, "--verify-files", str(index), "--output", str(report)]
+    with pytest.raises(SystemExit) as failure:
+        main(args)
+    assert_that(failure.value.code == 1)
+    result = _OBJECT.validate_json(report.read_bytes())
+    assert_that(result["status"] == "incomplete_cost_sources")
+    assert_that("data" not in result and str(tmp_path) not in report.read_text())
+    for key in ("data_release_sha256", "workbook_lineage_sha256"):
+        assert_that(result[key] == baseline[key])
+    uses = TypeAdapter(dict[str, dict[str, list[str]]]).validate_python(result["uses"])
+    assert_that(
+        uses["nt-allowances-determination-reissued-held"]["allowances"]
+        == ["overtime-meal", "medical-first-roster-on-call"],
+    )
+    wages = uses["nt-medical-2026-schedule-1-1"]["wages"]
+    expected = 147
+    assert_that(len(wages) == expected)
+    assert_that(
+        uses["ma000031-official-award-source-20261201"]["on_call"] == ["2/2", "2/3"],
+    )
+    funding_id = "nsw-level1-tesl-funding-2022-23"
+    assert_that(uses["nsw-ib2022-037-tesl-funding"]["funding"] == [funding_id])
+    assert_that(uses["nsw-pd2019-043-tesl-policy"]["funding_policy"] == [funding_id])
+    assert_that(uses["ato-general-sg-rates-20261202"]["superannuation"] == ["rates"])
+    assert_that(uses["ato-sg-tables"]["superannuation"] == ["workbook"])
+    for suffix in ("registered", "varied-2024"):
+        key = f"wa-health-ama-medical-practitioners-agreement-2022-{suffix}"
+        assert_that(uses[key]["development"] == ["R32"])
+    assert_that(set(_OBJECT.validate_python(result["source_sha256"])) == uses.keys())
+    statuses = _OBJECT.validate_python(result["file_status"])
+    assert_that(set(statuses.values()) == {"not_supplied"})
+    with pytest.raises(FileExistsError):
+        main(args)
+
+
+def test_selected_files_share_bytes_and_exclude_unused_editions(tmp_path: Path) -> None:
+    """Allow the full inventory without requiring files for unrelated scopes."""
+    digest = sha256(b"held").hexdigest()
+    other = sha256(b"unused").hexdigest()
+    held = source(source_id="wage", sha256=digest)
+    registry = SourceRegistry(records=(held, source(source_id="unused", sha256=other)))
+    files = CandidateSourceFiles(registry)
+    files.link("wage", "wages", "w1")
+    files.include(source(source_id="rate", sha256=digest), "rates")
+    index = tmp_path / "index.csv"
+    index.write_text(
+        f"expected_sha256,verified_path\n{digest},held.pdf\n{other},absent.pdf\n",
+    )
+    path = tmp_path / "held.pdf"
+    path.write_bytes(b"held")
+    report = files.report(index)
+    assert_that(report["status"] == "cost_sources_matched")
+    assert_that(report["file_status"] == {digest: "matched"})
+    assert_that(report["source_sha256"] == {"wage": digest, "rate": digest})
+    path.write_bytes(b"changed")
+    assert_that(files.report(index)["file_status"] == {digest: "mismatch"})
+    files.include(source(source_id="wage", sha256=other), "rates")
+    with pytest.raises(ValueError, match="Conflicting source editions"):
+        files.report(index)
+
+
+def test_on_call_source_required_even_without_a_wage_link(tmp_path: Path) -> None:
+    """A verified wage file alone cannot cover an independent on-call term."""
+    root = Path(__file__).resolve().parents[1]
+    path = root / "conductor/reviews/workforce-national-award-source-rates.json"
+    national = PublishedWageCandidates.model_validate_json(path.read_bytes())
+    term = next(rule for rule in national.on_call if not rule.wage_candidate_ids)
+    wage = next(row for row in national.records if row.source_id != term.source_id)
+    digest = sha256(b"wage").hexdigest()
+    batch = PublishedWageCandidates(
+        records=(wage.model_copy(update={"source_sha256": digest}),),
+        on_call=(term,),
+    )
+    registry = SourceRegistry(
+        records=(
+            source(source_id=wage.source_id, sha256=digest),
+            source(source_id=term.source_id, sha256=term.source_sha256),
+        ),
+    )
+    batch.check_sources(registry)
+    files = CandidateSourceFiles(registry)
+    files.wages(batch, batch_number=1)
+    index = tmp_path / "index.csv"
+    index.write_text(f"expected_sha256,verified_path\n{digest},wage.pdf\n")
+    (tmp_path / "wage.pdf").write_bytes(b"wage")
+    report = files.report(index)
+    assert_that(report["status"] == "incomplete_cost_sources")
+    assert_that(
+        report["file_status"]
+        == {digest: "matched", term.source_sha256: "not_supplied"},
+    )
