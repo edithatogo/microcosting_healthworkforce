@@ -11,7 +11,8 @@
       "instrument_family": "Allied Health Professionals Public Sector Union Wages Agreement 2025",
       "source_ids": [
         "tas-allied-health-agreement-2025",
-        "tas-doh-ahp-recruitment-2026-2028"
+        "tas-doh-ahp-recruitment-2026-2028",
+        "tas-health-human-services-award-s177-2025"
       ]
     },
     {
@@ -24,7 +25,8 @@
       "instrument_family": "Allied Health Professionals Public Sector Union Wages Agreement 2025",
       "source_ids": [
         "tas-allied-health-agreement-2025",
-        "tas-doh-ahp-recruitment-2026-2028"
+        "tas-doh-ahp-recruitment-2026-2028",
+        "tas-health-human-services-award-s177-2025"
       ]
     },
     {
@@ -47,7 +49,8 @@
       "classification": "General Stream Band 3",
       "instrument_family": "Health and Human Services (Tasmanian State Service) Award",
       "source_ids": [
-        "tas-doh-dental-assistant-register-2026"
+        "tas-doh-dental-assistant-register-2026",
+        "tas-health-human-services-award-s177-2025"
       ]
     },
     {
@@ -59,7 +62,8 @@
       "classification": "General Stream Band 2",
       "instrument_family": "Health and Human Services (Tasmanian State Service) Award",
       "source_ids": [
-        "tas-doh-administrative-assistant-2026"
+        "tas-doh-administrative-assistant-2026",
+        "tas-health-human-services-award-s177-2025"
       ]
     },
     {
@@ -71,7 +75,8 @@
       "classification": "Operational Health Officer Level 2",
       "instrument_family": "Health and Human Services (Tasmanian State Service) Award",
       "source_ids": [
-        "tas-doh-tasequip-maintenance-2026"
+        "tas-doh-tasequip-maintenance-2026",
+        "tas-health-human-services-award-s177-2025"
       ]
     },
     {
@@ -88,7 +93,8 @@
         "tas-ambulance-agreement-2025-decision",
         "tas-ambulance-agreement-2025-annexure",
         "tas-ambulance-award-s004-2026",
-        "tas-ambulance-award-s004-2026-decision"
+        "tas-ambulance-award-s004-2026-decision",
+        "tas-ambulance-award-s004-2025"
       ]
     },
     {
@@ -103,7 +109,8 @@
       "work_pattern": "Part-time day work up to 38 hours per fortnight",
       "source_ids": [
         "tas-allied-health-agreement-2025",
-        "tas-doh-ot-clinical-education-526834"
+        "tas-doh-ot-clinical-education-526834",
+        "tas-health-human-services-award-s177-2025"
       ],
       "instrument_family": "Allied Health Professionals Public Sector Union Wages Agreement 2025"
     },
@@ -119,7 +126,8 @@
       "work_pattern": "Part-time shift work, 60.8 hours per fortnight",
       "source_ids": [
         "tas-allied-health-agreement-2025",
-        "tas-doh-launceston-medical-scientist-529141"
+        "tas-doh-launceston-medical-scientist-529141",
+        "tas-health-human-services-award-s177-2025"
       ],
       "instrument_family": "Allied Health Professionals Public Sector Union Wages Agreement 2025"
     },
@@ -159,7 +167,8 @@
       "instrument_family": "Medical Practitioners (Tasmanian State Service) Agreement 2025",
       "source_ids": [
         "tas-medical-2025",
-        "tas-medical-2025-decision"
+        "tas-medical-2025-decision",
+        "tas-medical-award-s099-2025"
       ]
     }
   ],

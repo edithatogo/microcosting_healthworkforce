@@ -442,7 +442,10 @@
       "classification": "Grade 3",
       "instrument_family": "Nurses and Midwives (Tasmanian State Service) Agreement 2023",
       "source_ids": [
-        "tas-nurses-midwives-agreement-2023"
+        "tas-nurses-midwives-agreement-2023",
+        "tas-nurses-midwives-award-s198-2023",
+        "tas-nurses-midwives-award-s198-2024",
+        "tas-nurses-midwives-award-s198-2025"
       ],
       "pay_point": "Year 1"
     },

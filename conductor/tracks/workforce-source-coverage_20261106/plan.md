@@ -3590,3 +3590,37 @@ Care Paramedic increments. The current award alone cannot establish
 the earlier basis. Confirm registration, the relevant August variation
 date, actual payroll boundaries and classification before applying any
 translation or rate to a person.
+
+### Tasmanian salary conversion sources — 18 December 2026
+
+- [x] Match the remaining Tasmanian salary schedules to dated primary
+  award evidence, retaining the gaps for real appointments.
+
+The [Tasmanian role register](../../reviews/workforce-tas-role-sources.json)
+and [public sector register](../../reviews/workforce-public-sector-sources.json)
+add seven Commission orders. For each original PDF, the archived capture
+digest matched its index. The register preserves the issuer URL, capture
+timestamp, local SHA-256, order date, clause and PDF page. Where an order
+sets a pay-period trigger or several commencement dates, the order date
+alone does not establish an effective day.
+
+| Salary schedule | Consolidated order | Evidence for fortnightly conversion |
+| --- | --- | --- |
+| Ambulance, 51 former rows | S004 No. 3 of 2025 | Part II 2(a), page 13. Confirm registration and translation separately. |
+| Allied health, 54 points across three dates | S177 No. 4 of 2025 and S085 No. 2 of 2025 | Part II 1(a), pages 10 and 11 respectively. Check agency under agreement 18.1 before selecting an award. |
+| Medical, 36 rows | S099 No. 1 of 2025 | Part II 12(a), page 9. Review clause 32 on page 39 for training time. |
+| Nursing, 14 points across three dates | S198 No. 6 of 2023, No. 4 of 2024 and No. 2 of 2025 | Part II 6(a), page 20 in each. Check part-time and casual terms separately on page 21. |
+
+Ten existing review targets gained links. Keep S085 separate from the
+Department of Health roles. All seven sources remain unresolved for real
+appointments. The installed register matched 248 of 280 distinct files
+covering 252 of 287 source IDs. The same 32 files remain outstanding.
+The [salary replay](../workforce-conditions-costing-v2_20261106/plan.md#tasmanian-salary-schedule-checks--18-december-2026)
+keeps comparisons separate from accepted employment conditions.
+
+- [ ] Retain and fingerprint the later allied-health orders and review
+  subsequent changes for the 108 December 2026 and September 2027 rows.
+  The Commission text of [S177 No. 5 of 2026](https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/904996/T15350-No-5-of-2026-Consolidated-Health-and-Human-Services-Tasmanian-State-Service-Award-S177-.pdf#page=9)
+  and [S085 No. 6 of 2026](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/929041/T15379-No-6-of-2026-Consolidated-Tasmanian-State-Service-Award-S085.pdf#page=10)
+  showed the same weekday rule. Neither later PDF was available in the
+  checked archive. Recheck the applicable edition at the payroll date.
