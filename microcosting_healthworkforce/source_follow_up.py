@@ -118,14 +118,53 @@ def _historical_instruments(
     return rows
 
 
+_SERVICE_ACTION = (
+    "Confirm the provider, purchased unit, eligibility, dated fee terms and "
+    "employment status. Review what the price includes."
+)
+_TAX_QUESTION = (
+    "Does the invoice include GST, fees or employer on-costs? Who bears any "
+    "payroll tax, superannuation and insurance, and which costs are already covered?"
+)
+
+
 def _broad_scope(
     target: GapTarget,
     decision: ScopeDecision,
     scope_ids: list[str],
 ) -> dict[str, object]:
-    if decision.source_route == "service_contract_and_employment_status":
+    questions: dict[str, str] = {}
+    if (
+        target.sector == "contracted_service"
+        or decision.source_route == "service_contract_and_employment_status"
+    ):
         owner = "service_cost_reviewer"
-        action = "Confirm the purchased unit, contract basis and employment status."
+        action = _SERVICE_ACTION
+        questions = {
+            "provider_terms": (
+                "Which contract or tariff, item, quantity, date and eligibility "
+                "evidence support the provider's fee?"
+            ),
+            "employment_status": (
+                "Who supplies the service and what evidence establishes the "
+                "employment or contracting relationship?"
+            ),
+            "tax_and_on_costs": _TAX_QUESTION,
+        }
+    elif target.sector == "agency_on_hire":
+        owner = "applicability_reviewer"
+        action = "Review employee entitlements and the host's agency charge separately."
+        questions = {
+            "employee_entitlement": (
+                "Which employer, placement dates, instrument, classification and "
+                "applicable pay order determine the worker's entitlements?"
+            ),
+            "agency_charge": (
+                "Which dated agency schedule, billed units, margins and inclusions "
+                "determine the host's invoice?"
+            ),
+            "tax_and_on_costs": _TAX_QUESTION,
+        }
     elif decision.scoped_reference is not None:
         owner = "applicability_reviewer"
         action = (
@@ -141,6 +180,7 @@ def _broad_scope(
         "owner_role": owner,
         "next_action": action,
         "depends_on": scope_ids,
+        **({"open_cost_questions": questions} if questions else {}),
     }
 
 
@@ -160,6 +200,17 @@ def _source_action(record: SourceRecord) -> tuple[str | None, str | None]:
         "applicability_reviewer",
         "Check employer, classification, and effective or pay dates.",
     )
+
+
+def _scope_action(sectors: set[str]) -> tuple[str, str]:
+    if sectors == {"contracted_service"}:
+        return "service_cost_reviewer", _SERVICE_ACTION
+    action = "Resolve missing scope and verify the instrument and wage basis."
+    if "agency_on_hire" in sectors:
+        action += " For on-hire work, verify the agency charge separately."
+    if "contracted_service" in sectors:
+        action += " For purchased services, review the provider terms separately."
+    return "applicability_reviewer", action
 
 
 def _fine_scopes(
@@ -182,11 +233,9 @@ def _fine_scopes(
             owner = "study_evidence_custodian"
             action = _STUDY_SOURCE_ACTION
         else:
-            priority = (
-                "public" if any(item.sector == "public" for item in broad) else "later"
-            )
-            owner = "applicability_reviewer"
-            action = "Resolve missing scope and verify the instrument and wage basis."
+            sectors = {item.sector for item in broad}
+            priority = "public" if "public" in sectors else "later"
+            owner, action = _scope_action(sectors)
         for source_id in chain:
             if _PRIORITY[priority] < _PRIORITY[priorities.get(source_id, "later")]:
                 priorities[source_id] = priority
