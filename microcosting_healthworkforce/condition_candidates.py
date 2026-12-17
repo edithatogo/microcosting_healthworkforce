@@ -39,10 +39,15 @@ lazy from microcosting_healthworkforce.superannuation import (
 lazy from microcosting_healthworkforce.tiered_overtime import OvertimeTiers
 
 _PublishedDecimal = Annotated[str, Field(pattern=r"^[0-9]+(?:\.[0-9]+)?$")]
-_PublishedAmounts = dict[
-    Literal["year", "fortnight", "week", "hour"],
-    _PublishedDecimal,
+_WageUnit = Literal[
+    "year",
+    "fortnight",
+    "week",
+    "hour",
+    "first_hour",
+    "subsequent_half_hour",
 ]
+_PublishedAmounts = dict[_WageUnit, _PublishedDecimal]
 
 
 def _check_published_sources(
@@ -251,7 +256,7 @@ def review_first_full_wage_start(
 
 def published_wage_quote(  # noqa: PLR0913 - Preserve existing keyword callers.
     wage: PublishedWageCandidate,
-    unit: Literal["year", "fortnight", "week", "hour"],
+    unit: _WageUnit,
     *,
     component: str,
     period: tuple[date, date],
@@ -558,6 +563,7 @@ class PublishedAllowanceRate(BaseModel):
     unit: Literal[
         "year",
         "night",
+        "night_or_part_day",
         "day_or_night",
         "day_and_night",
         "break",
@@ -586,7 +592,12 @@ class PublishedAllowanceRate(BaseModel):
         """Keep annual, restrictive-duty and measured rates distinct."""
         if self.unit == "year":
             allowed = ("fortnightly", "lump_sum", "review_required")
-        elif self.unit in {"night", "day_or_night", "day_and_night"}:
+        elif self.unit in {
+            "night",
+            "night_or_part_day",
+            "day_or_night",
+            "day_and_night",
+        }:
             allowed = ("per_duty",)
         else:
             allowed = ("per_unit",)

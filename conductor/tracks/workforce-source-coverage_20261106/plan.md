@@ -3692,3 +3692,20 @@ The installed register matched 258 of 290 fingerprints, covering 262 of
 470 fine scopes and 699 broad links remain unchanged. The
 [costing check](../workforce-conditions-costing-v2_20261106/plan.md#sa-scientist-schedule-continuity--18-december-2026)
 keeps both 2025 editions without counting the same schedule twice.
+
+### SA medical officer award editions — 18 December 2026
+
+- [x] Connect the four intervening award editions to the retained endpoints and check both workbook cells.
+
+The [schedule comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#medical-officer-award-prices-by-pay-period--18-december-2026)
+covers the six July triggers from 2021 through 2026. Two PDF readers
+agreed on all 348 amounts. The July 2023 original has linearization
+warnings. A separately checked copy gave identical text. The registry
+keeps the original digest. HIST-035 retains unknown study-copy identity.
+The four additional editions and the two endpoints link to three SA
+consultant scopes. No annual minimum matched either workbook salary.
+
+The installed handoff matched 262 of 294 distinct files covering 266 of
+301 source IDs. The same 32 missing files affect 40 fine scopes. The
+470 fine scopes and 699 broad links remain unchanged. Actual appointment
+coverage and pay dates still need evidence.

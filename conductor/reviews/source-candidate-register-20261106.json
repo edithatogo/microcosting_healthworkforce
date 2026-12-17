@@ -933,6 +933,36 @@
           "sha256": "fbcf26e2c8c7b5483cba5fc704a8085960f78dba5b88f180c5506385ea440850",
           "relation": "historical_filename_archive",
           "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "sa-medical-officers-award-swc-2022",
+          "sha256": "2595f720e054a0322a4217f82fb4519b05d026ccb11baf7264c8547cd4cefc5c",
+          "relation": "same_award_later_catalogue_edition",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "sa-medical-officers-award-swc-2023",
+          "sha256": "5700c31606d04ddcf3a38d52e47db97524cd870c2e562203450c5df3b26b9613",
+          "relation": "same_award_later_catalogue_edition",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "sa-medical-officers-award-swc-2024",
+          "sha256": "29c0d0bbec07906ad4d158d648204db55e81ec3da3bf685301c23ac48275592f",
+          "relation": "same_award_later_catalogue_edition",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "sa-medical-officers-award-swc-2025",
+          "sha256": "96002979d858727cc875975a7279ee9f240bcb280222a97d5e841429e8464b61",
+          "relation": "same_award_later_catalogue_edition",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "sa-medical-officers-award-2026-consolidation",
+          "sha256": "098241eadee2fc62b660d2e3a2694348ccccc8870037c02ae9c289a5f199e667",
+          "relation": "same_award_later_catalogue_edition",
+          "historical_copy_byte_identity": "unknown"
         }
       ],
       "applicability_status": "unresolved",

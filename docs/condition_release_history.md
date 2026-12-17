@@ -962,3 +962,25 @@ the appropriate subcaps. Split the accounting interval whenever an allocation,
 advance, carry or cap changes; the ledger does not accrue or advance funding.
 It does not infer FTE proration, the operative start of the device amount,
 actual expenditure, or whether a purchase is eligible.
+
+## Medical officer award units
+
+For an award casual engagement, pass the published `first_hour` and
+`subsequent_half_hour` prices on the same wage candidate. Call
+`published_wage_quote` once per required unit with a separate component
+and the same reviewed pay-period start. A row containing only these two
+prices rejects `hour`. Supply the number of payable units explicitly.
+The quote does not round a partial interval or decide when a new
+engagement begins.
+
+For example, the [July 2024 award, Schedule 1, page 41](https://web.archive.org/web/20250316013228id_/https://www.saet.sa.gov.au/app/uploads/2024/12/394p-July-2024.pdf#page=41)
+lists AUD 111.70 for a Consultant's first hour and AUD 47.00 for each
+subsequent half hour. One of each costs AUD 158.70. Confirm casual
+eligibility under clause 3.1.2, agreement priority and the actual
+pay period before using these prices.
+
+For remote call, use `night_or_part_day` per duty under clause 5.5.2.2
+and `day` for a full day under clause 5.5.2.3. Check the listed roles,
+site, qualifications and roster. Keep annual qualification and
+management allowances under `review_required`. They cannot be quoted
+as measured duties.

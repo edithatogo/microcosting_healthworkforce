@@ -394,7 +394,12 @@
       "instrument_family": "SA Health Salaried Medical Officers Enterprise Agreement 2022, Schedule 1 general public-sector salary-sacrifice basis",
       "source_ids": [
         "sa-health-salaried-medical-officers-agreement-2022",
-        "sa-medical-officers-award-may-2022"
+        "sa-medical-officers-award-may-2022",
+        "sa-medical-officers-award-swc-2022",
+        "sa-medical-officers-award-swc-2023",
+        "sa-medical-officers-award-swc-2024",
+        "sa-medical-officers-award-swc-2025",
+        "sa-medical-officers-award-2026-consolidation"
       ],
       "pay_point": "1"
     },
@@ -412,6 +417,10 @@
       "source_ids": [
         "sa-health-salaried-medical-officers-agreement-2022",
         "sa-medical-officers-award-may-2022",
+        "sa-medical-officers-award-swc-2022",
+        "sa-medical-officers-award-swc-2023",
+        "sa-medical-officers-award-swc-2024",
+        "sa-medical-officers-award-swc-2025",
         "sa-medical-officers-award-2026-consolidation"
       ]
     },
@@ -429,6 +438,10 @@
       "source_ids": [
         "sa-health-salaried-medical-officers-agreement-2022",
         "sa-medical-officers-award-may-2022",
+        "sa-medical-officers-award-swc-2022",
+        "sa-medical-officers-award-swc-2023",
+        "sa-medical-officers-award-swc-2024",
+        "sa-medical-officers-award-swc-2025",
         "sa-medical-officers-award-2026-consolidation"
       ]
     },
