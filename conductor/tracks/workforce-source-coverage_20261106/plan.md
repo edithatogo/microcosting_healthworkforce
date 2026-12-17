@@ -3624,3 +3624,22 @@ keeps comparisons separate from accepted employment conditions.
   and [S085 No. 6 of 2026](https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/929041/T15379-No-6-of-2026-Consolidated-Tasmanian-State-Service-Award-S085.pdf#page=10)
   showed the same weekday rule. Neither later PDF was available in the
   checked archive. Recheck the applicable edition at the payroll date.
+
+### Victorian specialist weekly units — 18 December 2026
+
+- [x] Recheck both pathologist comparisons against Appendix 2 Table 1.1.
+
+The [agreement](https://amavic.com.au/media/rppjzdei/amavic_medical-specialists-enterprise-agreement-2022-2026.pdf#page=126)
+prints weekly rates for full-time specialists without additional private
+practice income. The [historical input](../../reviews/workforce-historical-wage-source-rates.json)
+had labelled both amounts as fortnightly. HM33 is AUD 4,797.50 per week
+and HM41 is AUD 6,596.65 per week. Both pricing sheets multiply the rates
+in V8 and X8 by 52. The workbook names Year 9, so the Year 1 lower bound
+remains a comparison. The March 2022 trigger and November 2022 agreement
+start remain distinct.
+
+All 87 amounts across the 67 historical records were found on the cited
+pages of 17 held editions, using OCR for scanned pages. This checks number
+presence. The unit correction rests on the Table 1.1 heading and the
+workbook formulas. All 29 portfolio tests passed. See the
+[installed checks](../workforce-conditions-costing-v2_20261106/plan.md#victorian-specialist-unit-replay--18-december-2026).
