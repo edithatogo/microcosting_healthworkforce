@@ -4077,3 +4077,22 @@ wheel reproduced AUD 36.50 in both the API and CLI for each fictional
 appointment. The cost and uncovered time matched independent minute
 counts for 12 cases. The installed CLI refused both unverified scopes.
 No real roster, hourly ceiling or payment was approved.
+
+### Annual standby basis — 18 December 2026
+
+- [x] Price annual standby references without rounding intermediate hourly
+  rates. Keep explicit hourly quotes available.
+
+The [annual calculation](../../../docs/unit_quote_cli.md#use-a-reviewed-annual-salary-for-standby)
+keeps the fortnight and week fractions exact. At 76 hours per fortnight
+all 124 [practitioner salaries](../workforce-source-coverage_20261106/plan.md#nt-health-hours-and-schedule-d--18-december-2026)
+give recurring decimals for the hourly rate. None needs to be rounded
+to enter a quote.
+
+Against base `f8562aa`, 60 affected tests passed. The installed wheel
+matched the independent fractional result for each of the 124 amounts
+at fixed fictional dates. The API and CLI matched for all four combinations
+of agreement and week across midnight. Both hourly CLI results matched
+the previous bytes. The CLI rejected three cases missing the selected
+unit. These checks establish arithmetic only. Confirm the appointment,
+effective salary, eligibility and ceiling before pricing real work.

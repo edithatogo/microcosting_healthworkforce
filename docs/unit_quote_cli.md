@@ -795,8 +795,8 @@ before pricing. Use the separate medical Immediate Roster mode for that
 arrangement. Keep on-call duty and any attendance minimum separate.
 
 The NT AUD release needs verified coverage for the cited agreement and
-an accepted `nt-standby-ordinary` quote per `hour` for each Darwin date
-touched by the period. Supply the reviewed ordinary hourly basis after
+an accepted `nt-standby-ordinary` quote for each Darwin date touched by
+the period. The default unit is `hour`. Supply the reviewed basis after
 resolving the By-law 38 ceiling. Record the calculation in the quote
 citation and identify the review in `ceiling_evidence`. The calculator
 applies the half-rate factor itself. Leave the case unpriced if the
@@ -850,3 +850,25 @@ the later start. Review any further window independently. Provide
 none. Confirm eligibility for the entire restriction, including readiness
 and compliance with instructions. Do not split a failed readiness period
 into smaller claims.
+
+### Use a reviewed annual salary for standby
+
+For a full-time annual basis, use `year` quotes for the same component
+and add `"full_time_minutes_per_week": 2280` to the example request for
+a 38-hour week. This selects only annual prices. Omit the field to
+keep hourly pricing. A missing quote for the selected unit fails even
+if the other unit is present.
+
+Confirm the applicable full-time week under the
+[agreement and schedule](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-health-hours-and-schedule-d--18-december-2026).
+Use 2,280 minutes for the practitioner reference. The general NTPS
+agreement lists 2,205, 2,250 and 2,280 minutes. Supply only the value
+confirmed for the reviewed appointment. Keep a part-time employee's
+rostered hours separate from the full-time salary divisor.
+
+For each priced portion the calculator multiplies the weighted hours
+by `12 × 60 / (313 × 2 × full_time_minutes_per_week)`. The quantity
+is an exact fraction of the annual quote. This preserves the printed
+salary through the last multiplication. Split the review if the weekly
+basis changes. Retain evidence of the ceiling assessment and the
+effective salary, including any confirmed inclusions, for each date.

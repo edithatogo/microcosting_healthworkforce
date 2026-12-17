@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 from pydantic import TypeAdapter, ValidationError
 
+from microcosting_healthworkforce.condition_candidates import PublishedWageCandidates
 from microcosting_healthworkforce.nt_standby import NTStandbyRequest, price_nt_standby
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
@@ -209,3 +210,75 @@ def test_nt_standby_ends_at_midnight_without_next_day_rate() -> None:
         price_nt_standby(same_day.model_copy(update={"quotes": (wrong,)}), case)
     with pytest.raises(ValueError, match="verified source"):
         price_nt_standby(_prices(applicability="unresolved"), case)
+
+
+def test_ahp_full_time_basis_covers_only_the_published_practitioner_rows() -> None:
+    """Link all practitioner salary points without inferring eligibility."""
+    path = (
+        Path(__file__).resolve().parents[1]
+        / "conductor/reviews/workforce-held-public-wage-source-rates.json"
+    )
+    batch = PublishedWageCandidates.model_validate_json(path.read_bytes())
+    (hours,) = (row for row in batch.ordinary_hours if row.source_id == _AHP)
+    assert_that(
+        hours.basis == "full_time_ordinary" and hours.minutes_per_week == 38 * 60,
+    )
+    assert_that(
+        hours.wage_candidate_ids
+        == tuple(r.candidate_id for r in batch.records if r.source_id == _AHP),
+    )
+    assert_that(len(hours.wage_candidate_ids) == 31 * 4)
+
+
+@pytest.mark.parametrize(
+    ("authority", "minutes"),
+    [(_GENERAL, 2205), (_GENERAL, 2250), (_GENERAL, 2280), (_AHP, 2280)],
+)
+def test_exact_annual_standby(authority: str, minutes: int) -> None:
+    """Keep reviewed annual rates intact at both a weight and price boundary."""
+    prices = _prices(authority)
+    annual = tuple(
+        row.model_copy(update={"unit": "year", "amount": Decimal(amount)})
+        for row, amount in zip(prices.quotes, ("71231", "89963"), strict=True)
+    )
+    # The hourly quotes are also present, so unit selection must be explicit.
+    both = prices.model_copy(
+        update={
+            "quotes": annual
+            + tuple(
+                q.model_copy(update={"quote_id": q.quote_id + "-hour"})
+                for q in prices.quotes
+            ),
+        },
+    )
+    case = _request(source_id=authority, full_time_minutes_per_week=minutes)
+    result = price_nt_standby(both, case)
+    # 150 minutes inside the first 14 hours, then 30 before and 90 after midnight.
+    costs = [
+        Fraction(71231 * 12 * 150 * 3, 313 * 2 * minutes * 8),
+        Fraction(71231 * 12 * 30, 313 * 2 * minutes * 8),
+        Fraction(89963 * 12 * 90, 313 * 2 * minutes * 8),
+    ]
+    assert_that([r.cost for r in result.prices.rows] == costs)
+    assert_that(all(r.quantity.unit == "year" for r in result.prices.rows))
+    assert_that(result.prices.total == sum(costs))
+    assert_that(
+        price_nt_standby(both, _request(source_id=authority)).prices.total
+        == Fraction(49),
+    )
+
+
+def test_standby_never_infers_a_week_or_switches_units() -> None:
+    """Reject an unsupported divisor or a missing annual price, even after midnight."""
+    for minutes in (0, True, 1140, 2279, "2280", 2280.5):
+        with pytest.raises(ValidationError):
+            _request(full_time_minutes_per_week=minutes)
+    with pytest.raises(ValidationError):
+        _request(source_id=_AHP, full_time_minutes_per_week=2205)
+    prices = _prices()
+    mixed = (prices.quotes[0].model_copy(update={"unit": "year"}), prices.quotes[1])
+    with pytest.raises(ValueError, match="annual"):
+        price_nt_standby(
+            prices.model_copy(update={"quotes": mixed}),
+            _request(full_time_minutes_per_week=2280),
+        )
