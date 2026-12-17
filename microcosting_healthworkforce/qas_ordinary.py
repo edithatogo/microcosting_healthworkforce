@@ -1,8 +1,8 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""Cost reviewed, unaggregated daytime QAS qualified ACP ordinary fortnights."""
+"""Price reviewed QAS daytime ordinary pay and separate night coverage."""
 
 from dataclasses import dataclass
-from datetime import date, time, timedelta
+from datetime import date, datetime, time, timedelta
 from fractions import Fraction
 from itertools import pairwise
 from typing import Annotated, Literal
@@ -136,7 +136,11 @@ class QasOrdinaryResult:
     calendar_sha256: Annotated[str | None, Field(exclude_if=lambda v: v is None)] = None
 
 
-def _reference(release: UnitQuoteRelease, quote_id: str) -> UnitQuote:
+def _reference(
+    release: UnitQuoteRelease,
+    quote_id: str,
+    source_id: str = "qas-2026-cpi-updated-wage-schedule",
+) -> UnitQuote:
     quote = next((q for q in release.quotes if q.quote_id == quote_id), None)
     if (
         release.currency != "AUD"
@@ -147,7 +151,7 @@ def _reference(release: UnitQuoteRelease, quote_id: str) -> UnitQuote:
         or quote.known_from < date(2026, 12, 1)
         or quote.component != "base_salary"
         or quote.unit != "fortnight"
-        or quote.source_id != "qas-2026-cpi-updated-wage-schedule"
+        or quote.source_id != source_id
         or quote.source_sha256 != _WAGE_SHA
         or quote.amount != _RATES.get(release.classification)
         or quote.starts_on < date(2026, 9, 1)
@@ -156,6 +160,10 @@ def _reference(release: UnitQuoteRelease, quote_id: str) -> UnitQuote:
         msg = "Expected a held September 2026 QAS qualified ACP fortnight reference"
         raise ValueError(msg)
     return quote
+
+
+def _hours(elapsed: timedelta) -> Fraction:
+    return Fraction(elapsed // timedelta(microseconds=1), 3_600_000_000)
 
 
 def _day_hours(period: QasFortnight, shift: QasEngagement) -> Fraction:
@@ -172,7 +180,7 @@ def _day_hours(period: QasFortnight, shift: QasEngagement) -> Fraction:
     if shift.written_additional and period.pattern != "part_time":
         msg = "Only part-time ordinary hours permit a written additional election"
         raise ValueError(msg)
-    return Fraction((end - start) // timedelta(microseconds=1), 3_600_000_000)
+    return _hours(end - start)
 
 
 def _accrual(pattern: Pattern, worked: Fraction, additional: Fraction) -> Fraction:
@@ -346,4 +354,117 @@ def price_qas_ordinary(
         price_units(release, quantities),
         calendar,
         _CALENDAR_SHA if calendar else None,
+    )
+
+
+class QasNightShift(TimedExposure):
+    """One roster and the ordinary work actually completed inside it."""
+
+    ordinary_worked: tuple[TimedExposure, ...]
+
+
+class QasNightRequest(QuoteModel):
+    """Standalone clause 26.2 comparison for one reviewed appointment."""
+
+    mode: Literal["qas_night_coverage"]
+    review: Literal["complete_rosters_and_ordinary_work"]
+    pattern: Pattern
+    basis: str
+    quote_id: str
+    shifts: tuple[QasNightShift, ...] = Field(min_length=1)
+
+
+@dataclass(frozen=True)
+class QasNightHours:
+    """Keep roster classification separate from attendance and whole paid units."""
+
+    starts_at: datetime
+    ends_at: datetime
+    night: bool
+    worked_hours: Fraction
+    paid_hours: int
+
+
+@dataclass(frozen=True)
+class QasNightResult:
+    """Allowance only, using the specified benchmark regardless of employee rate."""
+
+    rule_id: str
+    agreement_sha256: str
+    award_sha256: str
+    pattern: Pattern
+    shifts: tuple[QasNightHours, ...]
+    ledger: UnitQuoteResult
+
+
+def _night_hours(shift: QasNightShift, quote: UnitQuote) -> QasNightHours:
+    start = shift.starts_at.astimezone(_ZONE)
+    end = shift.ends_at.astimezone(_ZONE)
+    if (
+        start.date() < quote.starts_on
+        or end > datetime.combine(quote.ends_on, time.min, _ZONE)
+        or end - start >= timedelta(days=1)
+    ):
+        msg = "Use a single roster under 24 hours within the QAS reference window"
+        raise ValueError(msg)
+
+    # Clauses 26.1.3(b) and 26.2.3 use the rostered finish in Brisbane.
+    night = end.date() > start.date() and time.min < end.time() <= time(8)
+    previous = shift.starts_at
+    worked = timedelta()
+    for interval in shift.ordinary_worked:
+        if interval.starts_at < previous or interval.ends_at > shift.ends_at:
+            msg = "Use ordered, disjoint ordinary work within the roster"
+            raise ValueError(msg)
+        worked += interval.ends_at - interval.starts_at
+        previous = interval.ends_at
+
+    # Clauses 26.2.2 and 26.2.4 count full hours once per qualifying shift.
+    hours = _hours(worked)
+    paid = int(hours) if night and worked >= timedelta(hours=4) else 0
+    return QasNightHours(start, end, night, hours, paid)
+
+
+def price_qas_night_coverage(
+    release: UnitQuoteRelease,
+    request: QasNightRequest,
+) -> QasNightResult:
+    """Price only the standalone 5% allowance using the fixed Increment 5 quote."""
+    release = UnitQuoteRelease.model_validate(release.model_dump())
+    request = QasNightRequest.model_validate(request.model_dump())
+    if (
+        release.classification
+        != "ACP Level 2 Band 2 Increment 5 (published reference only)"
+    ):
+        msg = "QAS night coverage requires the Increment 5 benchmark"
+        raise ValueError(msg)
+    quote = _reference(
+        release,
+        request.quote_id,
+        "qas-2026-cpi-night-reference-increment5",
+    )
+    if any(a.ends_at > b.starts_at for a, b in pairwise(request.shifts)):
+        msg = "QAS night rosters must be ordered and disjoint"
+        raise ValueError(msg)
+
+    shifts = tuple(_night_hours(shift, quote) for shift in request.shifts)
+    quantities = tuple(
+        QuoteQuantity(
+            quantity_id=f"qas-night-{index}",
+            quote_id=quote.quote_id,
+            unit=quote.unit,
+            quantity=Fraction(shift.paid_hours, 20 * _BASE_HOURS),
+            valued_on=shift.starts_at.date(),
+            quantity_kind="analyst_assumption",
+            basis=request.basis,
+        )
+        for index, shift in enumerate(shifts, 1)
+    )
+    return QasNightResult(
+        "qas_night_coverage_20260901_v1",
+        _AGREEMENT_SHA,
+        _AWARD_SHA,
+        request.pattern,
+        shifts,
+        price_units(release, quantities),
     )

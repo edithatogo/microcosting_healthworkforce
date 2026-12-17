@@ -49,8 +49,11 @@ from microcosting_healthworkforce.nt_specialist_callback import (
     price_nt_specialist_callback,
 )
 from microcosting_healthworkforce.qas_ordinary import (
+    QasNightRequest,
+    QasNightResult,
     QasOrdinaryRequest,
     QasOrdinaryResult,
+    price_qas_night_coverage,
     price_qas_ordinary,
 )
 from microcosting_healthworkforce.sa_medicare_recall import (
@@ -132,6 +135,7 @@ class QuoteMajorPortionRequest(QuoteModel):
 
 type QuoteRequest = Annotated[
     QuoteSnapshotRequest
+    | QasNightRequest
     | QasOrdinaryRequest
     | QuoteEventsRequest
     | QuoteHighestRequest
@@ -165,6 +169,15 @@ class UnitQuoteRun(_QuoteRun):
 
     mode: Literal["snapshot", "events", "nt_medical_meals"]
     result: UnitQuoteResult
+
+
+@dataclass(frozen=True)
+class QasNightRun(_QuoteRun):
+    """Bind the separate night coverage calculation to the input bytes."""
+
+    mode: Literal["qas_night_coverage"]
+    as_of: None
+    result: QasNightResult
 
 
 @dataclass(frozen=True)
@@ -336,6 +349,28 @@ def _nt_duty_run(
     )
 
 
+def _qas_run(
+    release: UnitQuoteRelease,
+    request: QasNightRequest | QasOrdinaryRequest,
+    request_sha256: str,
+) -> _QuoteRun:
+    if isinstance(request, QasNightRequest):
+        return QasNightRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_qas_night_coverage(release, request),
+        )
+    return QasOrdinaryRun(
+        1,
+        request.mode,
+        None,
+        request_sha256,
+        price_qas_ordinary(release, request),
+    )
+
+
 def _sa_run(
     release: UnitQuoteRelease,
     request: SaRecallVehicleRequest | SaMedicareRecallRequest | SaRemoteContactRequest,
@@ -380,14 +415,8 @@ def main(argv: list[str] | None = None) -> int:
         request = TypeAdapter(QuoteRequest).validate_json(request_bytes)
         request_sha256 = sha256(request_bytes).hexdigest()
         run: _QuoteRun
-        if isinstance(request, QasOrdinaryRequest):
-            run = QasOrdinaryRun(
-                1,
-                request.mode,
-                None,
-                request_sha256,
-                price_qas_ordinary(release, request),
-            )
+        if isinstance(request, QasNightRequest | QasOrdinaryRequest):
+            run = _qas_run(release, request, request_sha256)
         elif isinstance(request, QuoteHighestRequest):
             run = HighestQuoteRun(
                 1,

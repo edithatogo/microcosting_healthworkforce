@@ -35,7 +35,7 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 431
-_SOURCE_RECORD_COUNT = 278
+_SOURCE_RECORD_COUNT = 279
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
     660,
@@ -934,7 +934,7 @@ def test_source_follow_up_preserves_scope_and_historical_identity(
     excluded = [row for row in sources if row["holding"] == "referenced_only"]
     assert_that(all(row["next_action"] for row in excluded))
     verified = [row for row in sources if row["applicability"] == "verified"]
-    directly_verified = 3
+    directly_verified = 4
     assert_that(len(verified) == directly_verified)
     assert_that(all(row["next_action"] is None for row in verified))
     assert_that(any(row["cell"] == "Labour - Prices!D18" for row in workbook))
