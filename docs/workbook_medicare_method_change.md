@@ -65,3 +65,55 @@ all thirty checks to pass, so a previously passing report can fail when a
 bound differs. A discrepancy above AUD 0.00000001 exits nonzero. The workbook
 uses a deterministic population weighting only for the midpoints. The published
 PSA requires its own fit, aggregation and resampling evidence.
+
+## Compare a single role in the exploratory PSA
+
+For a given personnel type, the historical workbook averages the annual
+midpoint cost across Victoria, South Australia, New South Wales, Queensland
+and Western Australia. It uses the eligible-person counts from Medicare
+Table 2.2 at 31 December 2023, reordered in `Weightings!F2:G6`. The five
+counts sum to 25,542,702. Multiply each state's Year 0 annual midpoint by
+its count and divide their sum by that denominator. This reproduces the
+state mix in `Labour - Prices (WM)!Z46:Z50` for the selected role.
+
+Run the export with the installed package from the repository root. The
+first command reads the pinned workbook's literals and writes a new file.
+It needs no formula recalculation. The second command runs the existing
+workbook pipeline and requires its supported LibreOffice installation.
+
+```sh
+python -m microcosting_healthworkforce.workbook_role_weights \
+  'data/Labour Model - v3, 20240328.xlsx' 'Lab technician' lab-weights.csv
+microcosting-healthworkforce --run-psa --psa-iterations 3 --seed 77 \
+  --record-psa-draws --psa-weights lab-weights.csv \
+  --psa-weight-basis 'Lab technician | five-state historical Medicare enrolment | 2023-12-31' \
+  --output-dir lab-comparison
+```
+
+Use the exact workbook label, a new CSV and a matching basis for each
+comparison. The API `workbook_role_weights.role_weights(workbook, personnel_type)`
+returns the same three columns for `run_psa_analysis`. All 25 identities
+stay in the calculation. The five rows for the requested role carry integer
+weights and the other 20 carry zero. This preserves the draw sequence and
+keeps missing or altered identities detectable. Check the weight file hash
+and the supplied basis in `psa_provenance.json`.
+
+| Workbook label | Historical Year 0 annual midpoint (AUD) |
+| --- | ---: |
+| Lab technician | 196,080.06 |
+| Medical scientist | 260,924.58 |
+| Admin staff | 160,794.19 |
+| Bioinformatics staff | 241,017.82 |
+| Pathologists | 703,206.29 |
+
+The table uses baseline costs before any PSA draws. Averaging the five
+unrounded results equally gives AUD 312,404.59, compared with AUD 316,494.14
+for the default equal-row basket. This comparison holds the role mix fixed.
+The change in state mix reduces the mean by AUD 4,089.55. With the three
+retained exploratory draws at seed 77 the respective reductions were
+AUD 4,433.91, 4,500.76 and 4,631.75. Three draws test implementation only.
+
+These counts describe Medicare enrolment. A staffing or workload target
+needs separate dated FTE or activity counts for each state and role.
+The workbook weights cannot establish those counts or the original journal
+PSA settings. Omitting the weight options retains the equal-row default.

@@ -155,8 +155,25 @@ parity, the conditional precision diagnostic or the migration closure:
   version any scientifically justified model change rather than silently clipping.
 - [~] Establish or elicit dependence and the appropriate common versus
   role-specific uncertainty structure.
-- [ ] Define the target estimand and support any FTE, workload or other weights;
+- [~] Define the target estimand and support any FTE, workload or other weights;
   the legacy result is an equal-weight 25-row basket.
+  - [x] Reproduce the [five historical enrolment-weighted role targets](../../../docs/workbook_medicare_method_change.md#compare-a-single-role-in-the-exploratory-psa).
+    The compatibility estimand is the arithmetic mean of 25 Year 0 annual
+    midpoints for each shared draw. The workbook comparison conditions
+    on one role and averages five state midpoints using historical Medicare
+    enrolment shares. Choosing a workforce population, staffing or workload
+    measure and period for scientific use still requires evidence.
+
+    On 17 December 2026, 20 focused tests passed and both role export tests
+    passed again after replacing the column number with named cell addresses.
+    The clean Python 3.15.2 wheel exported all five CSVs from the pinned
+    workbook. The installed PSA stage used the retained 25-row prepared
+    table, scenario and seed 77. The draw records matched byte for byte.
+    Independent calculations matched five roles and their equal-role mean
+    at baseline and on each of three draws (24 comparisons, maximum absolute
+    error below AUD 0.000000001). The local LibreOffice executable was
+    unavailable. This check reused earlier preparation and did not repeat
+    recalculation. The original annual analysis remains unresolved.
 - [~] Define and assess a Monte Carlo tail-precision target, and qualify any
   updated model and reference evidence before scientific acceptance.
 
