@@ -934,8 +934,15 @@ reproduced the documented synthetic receipt and the three source examples.
   - [ ] Reuse frozen GHA evidence after hash/rights checks; category-specific QLD
     development allowance and WA Arrangement A evidence do not establish universal
     eligibility. No empirical prior/dependence calibration is inferred.
-  - [ ] Keep entitlements, observed utilisation, analyst assumptions, statistical
+  - [x] Keep entitlements, observed utilisation, analyst assumptions, statistical
     weights and uncertainty distributions as different typed record classes.
+    The [capacity and weighting example](../../../docs/costing_v2_foundation.md#paid-capacity-and-replacement-cover-scenarios)
+    separates leave policy, observed records, assumed hours, row shares and
+    PSA distributions. The installed synthetic receipt retained 5,030/99 AUD
+    per productive hour. The assumption-only request gave byte-identical
+    results and receipts against the preceding installation. The focused
+    capacity, receipt, workbook and CLI checks passed (40 tests). Source
+    applicability and observed totals remain the caller's responsibility.
 - [x] Task: Build the versioned successor candidate and accepted-subset machinery.
   - [x] Freeze schema/data/method versions, manifests, lineage and complete v1-to-v2
     changes; never overwrite earlier inputs/releases or silently revise a published ID.

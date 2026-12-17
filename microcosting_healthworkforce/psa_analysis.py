@@ -4,12 +4,13 @@
 
 import json
 import logging
+from hashlib import sha256
 from pathlib import Path
 from typing import Any, NotRequired, TypedDict, Unpack, cast
 lazy from collections.abc import Callable, Mapping
 
 import polars as pl
-from pydantic import ConfigDict, TypeAdapter, with_config
+from pydantic import ConfigDict, Field, TypeAdapter, with_config
 
 from microcosting_healthworkforce.contracts import parameter_mapping
 from microcosting_healthworkforce.formula_engine import apply_formulas, prepare_formulas
@@ -17,6 +18,7 @@ from microcosting_healthworkforce.numeric import numeric
 from microcosting_healthworkforce.psa_simulation import (
     DrawScope,
     SimulationSpec,
+    StrictPSAModel,
     complete_mean_cost,
     parameter_draws,
     prepare_row_weights,
@@ -51,6 +53,34 @@ def load_psa_scenarios(file_path: str) -> list[dict[str, Any]]:
         raise ValueError(message) from error
 
 
+class StatisticalWeight(StrictPSAModel):
+    """One workforce identity's share of the aggregate cost."""
+
+    model_config = ConfigDict(frozen=True)
+    jurisdiction: str = Field(pattern=r"\S")
+    personnel_type: str = Field(pattern=r"\S")
+    share: float = Field(ge=0, le=1, allow_inf_nan=False)
+
+
+class PSAWeighting(StrictPSAModel):
+    """Resolved statistical weights in identity order for one analysis."""
+
+    model_config = ConfigDict(frozen=True)
+    basis: str = Field(pattern=r"\S")
+    rows: tuple[StatisticalWeight, ...] = Field(min_length=1)
+
+    def digest(self) -> str:
+        """Bind the stated basis and resolved shares independently of file layout."""
+        payload = json.dumps(
+            self.model_dump(),
+            sort_keys=True,
+            ensure_ascii=False,
+            separators=(",", ":"),
+            allow_nan=False,
+        )
+        return sha256(payload.encode("utf-8")).hexdigest()
+
+
 @with_config(ConfigDict(strict=True, extra="forbid", arbitrary_types_allowed=True))
 class PSAOptions(TypedDict):
     """The optional seed, audit callbacks and explicit aggregation weights."""
@@ -58,6 +88,7 @@ class PSAOptions(TypedDict):
     seed: NotRequired[int]
     record_draw: NotRequired[Callable[[int, Mapping[str, float]], None] | None]
     record_scope: NotRequired[Callable[[str, DrawScope, pl.Series], None]]
+    record_weights: NotRequired[Callable[[PSAWeighting], None]]
     row_weights: NotRequired[pl.DataFrame | None]
     weight_basis: NotRequired[str | None]
 
@@ -80,7 +111,14 @@ def _aggregation_weights(
     if basis is None or not basis.strip():
         message = "PSA row weights require an explicit basis"
         raise ValueError(message)
-    return prepare_row_weights(expected_identity, row_weights)
+    normalized = prepare_row_weights(expected_identity, row_weights)
+    if "record_weights" in settings:
+        rows = tuple(
+            StatisticalWeight(jurisdiction=state, personnel_type=role, share=share)
+            for (state, role), share in sorted(normalized.items())
+        )
+        settings["record_weights"](PSAWeighting(basis=basis, rows=rows))
+    return normalized
 
 
 def run_psa_analysis(

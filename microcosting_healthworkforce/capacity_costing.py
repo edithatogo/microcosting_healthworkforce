@@ -3,15 +3,16 @@
 
 from decimal import Decimal
 from fractions import Fraction
+from typing import Literal, Self
 lazy from datetime import date
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from microcosting_healthworkforce.conditions import (
     ConditionRelease,
     exact_hourly_components,
 )
-lazy from microcosting_healthworkforce.unit_quotes import NonnegativeQuantity
+from microcosting_healthworkforce.unit_quotes import NonnegativeQuantity, QuoteModel
 
 
 class CapacityLoss(BaseModel):
@@ -22,14 +23,84 @@ class CapacityLoss(BaseModel):
     hours: NonnegativeQuantity
 
 
+class ObservedCapacityLoss(QuoteModel):
+    """A caller-documented annual total for a specific release and exposure."""
+
+    loss_id: str = Field(pattern=r"^\S(?:.*\S)?$")
+    hours: NonnegativeQuantity
+    quantity_kind: Literal["observed_use"]
+    release_id: str
+    paid_hours: Decimal = Field(gt=0, allow_inf_nan=False)
+    period_start: date
+    period_end: date
+    recorded_on: date
+    source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    record_id: str = Field(pattern=r"^\S(?:.*\S)?$")
+    basis: str
+
+    @model_validator(mode="after")
+    def check_annual_total(self) -> Self:
+        """Accept a full calendar or payroll year without extrapolation."""
+        start, end = self.period_start, self.period_end
+        anniversary = (start.year + 1, start.month, start.day)
+        if (end.year, end.month, end.day) != anniversary and (end - start).days not in {
+            52 * 7,
+            53 * 7,
+        }:
+            msg = "Observed hours require a full annual period"
+            raise ValueError(msg)
+        if (end - self.recorded_on).days > 1:
+            msg = "Observation predates the final day of its reporting period"
+            raise ValueError(msg)
+        if self.hours > self.paid_hours:
+            msg = "Observed lost hours exceed exposure"
+            raise ValueError(msg)
+        return self
+
+
 class CapacityScenarioInputs(BaseModel):
-    """Analyst-supplied utilisation and incremental cover, not entitlements."""
+    """Separate observations and assumed hours from leave entitlement."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
-    losses: tuple[CapacityLoss, ...]
+    losses: tuple[CapacityLoss | ObservedCapacityLoss, ...]
     cover_hours: NonnegativeQuantity
     cover_hourly_cost: Decimal = Field(ge=0, allow_inf_nan=False)
     losses_disjoint: bool
+
+    @model_validator(mode="after")
+    def check_observations(self) -> Self:
+        """Keep reported hours on one exposure and count each source line once."""
+        observed = self.observations()
+        if len({(row.source_sha256, row.record_id) for row in observed}) != len(
+            observed,
+        ):
+            msg = "Duplicate observation in capacity losses"
+            raise ValueError(msg)
+        if len({(row.period_start, row.period_end) for row in observed}) > 1:
+            msg = "Observed losses require the same annual reporting period"
+            raise ValueError(msg)
+        return self
+
+    def observations(self) -> tuple[ObservedCapacityLoss, ...]:
+        """Select reported losses without assigning evidence to assumptions."""
+        return tuple(
+            row for row in self.losses if isinstance(row, ObservedCapacityLoss)
+        )
+
+    def require_exposure(
+        self,
+        release: ConditionRelease,
+        when: date,
+        paid: Decimal,
+    ) -> None:
+        """Bind each record to its intended release and annual hours."""
+        for row in self.observations():
+            if row.release_id != release.release_id or row.paid_hours != paid:
+                msg = "Observation must match the release and its paid hours"
+                raise ValueError(msg)
+            if row.recorded_on > (release.as_known_at or when):
+                msg = "Observation exceeds the scenario knowledge cutoff"
+                raise ValueError(msg)
 
 
 class CapacityScenarioResult(BaseModel):
@@ -83,6 +154,7 @@ def capacity_scenario(
         c for c in release.conditions if c.effective_from <= when < c.effective_to
     ]
     paid = next(c.value for c in current if c.kind == "paid_hours")
+    inputs.require_exposure(release, when, paid)
     loss_hours = sum(
         (Fraction(loss.hours) for loss in inputs.losses),
         Fraction(0),

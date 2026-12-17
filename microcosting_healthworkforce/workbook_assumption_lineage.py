@@ -9,7 +9,10 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from microcosting_healthworkforce.capacity_costing import CapacityScenarioInputs
+from microcosting_healthworkforce.capacity_costing import (
+    CapacityLoss,
+    CapacityScenarioInputs,
+)
 from microcosting_healthworkforce.workbook_input_lineage import ASSUMPTION_ROWS
 
 if TYPE_CHECKING:
@@ -149,7 +152,7 @@ def link_capacity_loss_origins(
 ) -> LossOriginReport:
     """Reconcile caller-declared links without inferring a unit conversion.
 
-    A loss may cite multiple cells. A missing link stays visible, and matching
+    Only assumed hours may cite cells or appear as unlinked. Matching
     a cell does not validate an assumption, its basis or the resulting hours.
     """
     scenario = CapacityScenarioInputs.model_validate_json(scenario.model_dump_json())
@@ -157,6 +160,9 @@ def link_capacity_loss_origins(
     if len(set(loss_ids)) != len(loss_ids):
         msg = "Duplicate capacity loss identity"
         raise ValueError(msg)
+    assumed_ids = tuple(
+        loss.loss_id for loss in scenario.losses if isinstance(loss, CapacityLoss)
+    )
     cells = lineage.cells_by_address()
     seen: set[tuple[str, str, str]] = set()
     links: list[LossOriginLink] = []
@@ -164,6 +170,9 @@ def link_capacity_loss_origins(
         origin = LossWorkbookOrigin.model_validate(raw.model_dump())
         if origin.loss_id not in loss_ids:
             msg = "Workbook origin names an absent capacity loss"
+            raise ValueError(msg)
+        if origin.loss_id not in assumed_ids:
+            msg = "Observed losses cannot be attributed to workbook assumptions"
             raise ValueError(msg)
         if origin.workbook_sha256 != lineage.workbook_sha256:
             msg = "Assumption origin does not match the workbook fingerprint"
@@ -201,5 +210,5 @@ def link_capacity_loss_origins(
         lineage.sha256(),
         sha256(encoded).hexdigest(),
         tuple(links),
-        tuple(loss_id for loss_id in loss_ids if loss_id not in linked),
+        tuple(loss_id for loss_id in assumed_ids if loss_id not in linked),
     )

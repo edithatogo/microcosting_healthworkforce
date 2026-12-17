@@ -163,6 +163,16 @@ parity, the conditional precision diagnostic or the migration closure:
   role-specific uncertainty structure.
 - [~] Define the target estimand and support any FTE, workload or other weights;
   the legacy result is an equal-weight 25-row basket.
+  - [x] Bind caller-supplied statistical weights and their stated basis to
+    the resolved workforce identities separately from PSA draws.
+    [Weight receipts](../../../docs/costing_v2_foundation.md#statistical-weights-and-uncertainty)
+    matched the five historical role targets, each with five positive shares
+    across 25 identities. With seed 77, three draws per run and the same
+    prepared inputs, all six installed runs reproduced the draw archive.
+    The equal-row CSV matched byte for byte. All 15 weighted results matched
+    separate enrolment-count aggregation at relative tolerance 1e-15.
+    The 105 focused PSA, role-weight and leave checks passed. These are
+    exploratory checks. The published annual PSA remains unresolved.
   - [x] Reproduce the [five historical enrolment-weighted role targets](../../../docs/workbook_medicare_method_change.md#compare-a-single-role-in-the-exploratory-psa).
     The compatibility estimand is the arithmetic mean of 25 Year 0 annual
     midpoints for each shared draw. The workbook comparison conditions

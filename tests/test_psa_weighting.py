@@ -11,7 +11,11 @@ import polars as pl
 import pytest
 
 from microcosting_healthworkforce.main import main
-from microcosting_healthworkforce.psa_analysis import run_psa_analysis
+from microcosting_healthworkforce.psa_analysis import (
+    PSAWeighting,
+    StatisticalWeight,
+    run_psa_analysis,
+)
 from microcosting_healthworkforce.psa_simulation import complete_mean_cost
 from microcosting_healthworkforce.workbook_run import WorkforceRun
 from tests.checks import assert_that
@@ -167,6 +171,45 @@ def test_weighted_input_identities_must_be_unique(
         )
 
 
+def test_resolved_weights_are_independent_of_draws_and_input_order(
+    weighted_inputs: dict[str, Any],
+) -> None:
+    """Expose one immutable, identity-sorted record for each weighted run."""
+    captured: list[PSAWeighting] = []
+    weights = (
+        weighted_inputs["base_case_df"]
+        .select("Jurisdiction", "Personnel type")
+        .with_columns(pl.Series("weight", [1, 3]))
+    )
+    run_psa_analysis(**weighted_inputs, record_weights=captured.append)
+    assert_that(not captured)
+    for table, basis in (
+        (weights, "synthetic workload"),
+        (weights.reverse().with_columns(pl.col("weight") * 2), "synthetic workload"),
+        (weights, "headcount"),
+        (weights.with_columns(pl.Series("weight", [0, 1])), "headcount"),
+    ):
+        run_psa_analysis(
+            **weighted_inputs,
+            row_weights=table,
+            weight_basis=basis,
+            record_weights=captured.append,
+        )
+    first, reordered, changed_basis, changed_weights = captured
+    assert_that(
+        first.rows
+        == (
+            StatisticalWeight(jurisdiction="A", personnel_type="one", share=0.25),
+            StatisticalWeight(jurisdiction="B", personnel_type="two", share=0.75),
+        ),
+    )
+    assert_that(first == reordered)
+    assert_that(first.digest() == reordered.digest())
+    assert_that(first.digest() != changed_basis.digest())
+    assert_that(changed_basis.digest() != changed_weights.digest())
+    assert_that(changed_weights.rows[0].share == 0.0)
+
+
 def test_aggregation_rejects_unvalidated_normalized_weights() -> None:
     """The aggregation boundary cannot accept negative or incomplete weights."""
     result = pl.DataFrame(
@@ -267,6 +310,17 @@ def test_workbook_runner_records_weighted_input_identity(
     receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
     assert_that(receipt["aggregation"] == "caller_weighted_workforce_row_mean")
     assert_that(receipt["weight_basis"] == "synthetic workload")
+    assert_that(receipt["weight_rows"] == runner.frame.height)
+    assert_that(receipt["positive_weight_rows"] == runner.frame.height)
+    expected = {
+        "basis": "synthetic workload",
+        "rows": [
+            {"jurisdiction": "A", "personnel_type": "one", "share": 0.25},
+            {"jurisdiction": "B", "personnel_type": "two", "share": 0.75},
+        ],
+    }
+    payload = json.dumps(expected, sort_keys=True, separators=(",", ":")).encode()
+    assert_that(receipt["sha256"]["resolved_weights"] == sha256(payload).hexdigest())
     assert_that(
         receipt["sha256"]["weights_file"] == sha256(weights.read_bytes()).hexdigest(),
     )
@@ -280,6 +334,7 @@ def test_workbook_runner_records_weighted_input_identity(
     assert_that((tmp_path / "psa_results.csv").read_bytes() == successful_results)
     failure = json.loads((tmp_path / "psa_failure.json").read_text())
     assert_that(failure["status"] == "failed")
+    assert_that("resolved_weights" not in failure["sha256"])
     assert_that(
         failure["sha256"]["weights_file"] == sha256(weights.read_bytes()).hexdigest(),
     )

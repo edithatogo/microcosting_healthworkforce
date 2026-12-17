@@ -205,14 +205,56 @@ instrument, the cap, worker eligibility and the selected rule interaction.
 
 ## Paid capacity and replacement-cover scenarios
 
-`src.capacity_costing.capacity_scenario` calculates paid cost from a dated
-condition release and subtracts explicitly supplied, disjoint lost hours from
-the original worker's paid hours. It adds explicitly supplied incremental cover
-hours and cost once, and records those inputs as scenario assumptions rather
-than industrial entitlements. The cost-per-productive-hour denominator describes
-the original worker only; any productive output from replacement cover is not
-included. It does not infer leave uptake, cash savings, overlap between absences,
-or the cost or productivity of cover.
+`microcosting_healthworkforce.capacity_costing.capacity_scenario` starts from
+the original worker's annual paid cost. Each disjoint lost hour reduces
+productive capacity. The worker keeps paid wages and incremental cover adds
+cost once. Cover output stays outside the denominator. A leave entitlement
+(`PaidLeavePolicy`) alone supplies no lost hours.
+
+For both `--capacity` and `--capacity-receipt`, a loss with only `loss_id` and
+`hours` remains an analyst assumption (`CapacityLoss`). To supply an observed
+annual total (`ObservedCapacityLoss`), include the fields shown for leave
+in this synthetic request. Keep the source itself private. Use an opaque
+record ID and omit worker identifiers.
+
+```json
+{
+  "as_of": "2026-06-01",
+  "losses_disjoint": true,
+  "losses": [
+    {
+      "loss_id": "leave",
+      "hours": "40/3",
+      "quantity_kind": "observed_use",
+      "release_id": "synthetic",
+      "paid_hours": "2000",
+      "period_start": "2025-01-01",
+      "period_end": "2026-01-01",
+      "recorded_on": "2026-01-10",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "record_id": "annual-1",
+      "basis": "Synthetic yearly record"
+    },
+    {"loss_id": "training", "hours": "20/3"}
+  ],
+  "cover_hours": "10",
+  "cover_hourly_cost": "60"
+}
+```
+
+Each observation must match the release ID and paid hours. Use one reporting
+window from the first day up to the exclusive end, either the same date a
+year later or 52 or 53 whole weeks later. The record must be available from
+the final reporting day through the release's `as_known_at` cutoff, inclusive.
+If the release omits that cutoff, `as_of` sets it. A source SHA-256 and
+record ID may occur together only once. The caller must verify the record,
+comparability of the period and exposure, and absence of overlap. The model
+does no extrapolation. Only assumptions can link to workbook assumption cells.
+The receipt retains both kinds of loss under the existing `assumptions` key.
+
+For a synthetic annual salary of AUD 100,000 and 2,000 paid hours, this
+request gives 20 lost hours, 1,980 productive hours and AUD 600 cover cost.
+The exact cost per productive hour is 100,600 / 1,980 = 5,030 / 99 AUD.
 
 The conditions CLI also accepts `--capacity-receipt` with the same request
 file used by `--capacity`. Its versioned JSON receipt retains the calculated
@@ -232,7 +274,29 @@ python -m microcosting_healthworkforce.conditions_cli \
   --output /private/path/capacity-receipt.json
 ```
 
-`src.tiered_overtime.cost_tiered_overtime` extends the same explicit-period
+### Statistical weights and uncertainty
+
+The [role comparison](workbook_medicare_method_change.md#compare-a-single-role-in-the-exploratory-psa)
+uses `--psa-weights` and `--psa-weight-basis`. A `StatisticalWeight` assigns
+a normalized share to one jurisdiction and personnel type. This controls
+aggregation after costing. A `PSAScenario` distribution controls sampling.
+Neither supplies a capacity loss.
+
+The optional `run_psa_analysis(record_weights=...)` callback receives one
+immutable `PSAWeighting` per resolved weighted input, before sampling.
+The workbook receipt adds `weight_rows`, `positive_weight_rows` and
+`sha256.resolved_weights` alongside the raw CSV hash. To reproduce the
+digest, order the rows by jurisdiction and personnel type, including zeros.
+Hash the UTF-8 JSON object containing `basis` and `rows` with each row's
+`jurisdiction`, `personnel_type` and `share`. Use sorted keys, compact
+separators, unescaped Unicode and the normalized Python float values.
+This records the caller's choice. Selecting a population and validating the
+weighting basis remain separate research decisions. The default equal-row
+analysis emits no weight record.
+
+### Tiered overtime
+
+`microcosting_healthworkforce.tiered_overtime.cost_tiered_overtime` extends the same explicit-period
 method to strictly increasing cumulative thresholds with nondecreasing total
 salary multipliers. It counts base cost once and reports each incremental
 premium. Hours above a later threshold also appear in earlier threshold totals;
