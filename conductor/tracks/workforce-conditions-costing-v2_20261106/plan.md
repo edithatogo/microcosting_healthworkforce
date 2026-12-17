@@ -4193,3 +4193,28 @@ The Python 3.15.2 wheel and source distribution matched all 115 runtime
 modules. Only the two rows and their batch fingerprint changed in the
 3,281-row export and the 3,134-row subset. Workbook lineage, source
 exclusions and the outstanding NT medical file were unchanged.
+
+### SA first pay period allowances — 18 December 2026
+
+- [x] Preserve the printed trigger and require a reviewed start for duty and measured rates.
+
+The [allowance helper](../../../docs/condition_release_history.md#review-a-calendar-allowance-for-a-snapshot-or-dated-events)
+now checks the allowance ID, grid digest, printed column, reviewed start
+and knowledge date. The annual first-full-period route stays separate.
+Keep eligibility, part-hour counting, meal caps, recall and on-call
+interaction outside direct unit pricing.
+
+On Python 3.15.2 the installed wheel and source distribution matched all
+115 runtime modules. All 80 affected tests passed. The private comparison
+used fictional fortnight starts and isolated each price. Two units in one
+snapshot matched two dated one-unit entries for each of 132 annual minima
+and 18 scientist allowances. The 450 row costs matched exactly. Missing
+and stale reviews failed for all 150 prices. All seven unverified scope
+checks failed as required. This does not establish a real payroll date.
+
+The combined candidate contains 3,413 wage and 180 allowance rows. The
+78 matching source files support 3,266 wage and 138 allowance rows.
+The remaining 147 wage and 42 allowance rows still need the NT medical
+source file. Earlier rows, workbook lineage and coverage decisions are
+unchanged. The [source record](../workforce-source-coverage_20261106/plan.md#sa-medical-scientist-and-medical-officer-editions--18-december-2026)
+distinguishes archive evidence from the missing study copies.

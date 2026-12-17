@@ -35,13 +35,13 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 470
-_SOURCE_RECORD_COUNT = 287
+_SOURCE_RECORD_COUNT = 291
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
     699,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    280,
+    284,
 )
 
 
@@ -672,6 +672,28 @@ def test_cpi_series_and_employer_guide_are_not_accepted_employment_sources() -> 
     assert_that(all(item.applicability == "unresolved" for item in (guide, series)))
 
 
+def test_sa_medical_scientist_references_keep_agreement_and_awards() -> None:
+    """Retain each dated minimum without assigning the worker an award grade."""
+    portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
+    (scope,) = (
+        item
+        for item in portfolio.targets_for(
+            GapTarget("SA", "health_science_pathology", "public"),
+        )
+        if item.scope_id == "sa-public-medical-scientist-mes1"
+    )
+    assert_that(scope.classification == "MeS1" and scope.employer is None)
+    assert_that(
+        scope.source_ids
+        == (
+            "sa-public-salaried-agreement-2021",
+            "sa-medical-scientists-swc-2021",
+            "sa-medical-scientists-swc-2022",
+            "sa-medical-scientists-nov-2025",
+        ),
+    )
+
+
 def test_sa_casual_consultant_keeps_salary_schemes_separate() -> None:
     """Preserve the two rule-specific salary references and their source scope."""
     handoff = load_coverage_handoff(Path(__file__).resolve().parents[1])
@@ -689,11 +711,12 @@ def test_sa_casual_consultant_keeps_salary_schemes_separate() -> None:
         },
     )
     agreement = "sa-health-salaried-medical-officers-agreement-2022"
+    original = "sa-medical-officers-award-may-2022"
     award = "sa-medical-officers-award-2026-consolidation"
     assert_that(
         all(
             scope.pay_point == "Step 2 hourly rate reference under clause 7.3"
-            and scope.source_ids == (agreement, award)
+            and scope.source_ids == (agreement, original, award)
             and scope.employer is None
             and scope.employment_type == "casual"
             for scope in scopes
@@ -702,6 +725,7 @@ def test_sa_casual_consultant_keeps_salary_schemes_separate() -> None:
     sources = {record.source_id: record for record in portfolio.sources.records}
     assert_that(sources[agreement].effective_from == date(2022, 2, 2))
     assert_that(sources[agreement].nominal_expiry == date(2025, 2, 2))
+    assert_that(sources[original].applicability == "unresolved")
     assert_that(sources[award].applicability == "unresolved")
 
 
@@ -780,10 +804,16 @@ def assert_held_historical_links(
         "HIST-020": ("qld-general-employees-award-20220901",),
         "HIST-022": ("qld-medical-officers-award-20220901",),
         "HIST-033": ("sa-health-salaried-medical-officers-agreement-2022",),
+        "HIST-035": ("sa-medical-officers-award-may-2022",),
         "HIST-036": (
             "sa-salaried-interim-award-2020-archive",
             "sa-salaried-interim-award-2022-catalogue",
             "sa-salaried-interim-award-2023-catalogue",
+        ),
+        "HIST-038": (
+            "sa-medical-scientists-swc-2021",
+            "sa-medical-scientists-swc-2022",
+            "sa-medical-scientists-nov-2025",
         ),
         "HIST-050": ("vic-medical-specialists-agreement-2022-2026",),
         "HIST-062": ("vic-medical-scientists-agreement-2021-2025",),
@@ -836,6 +866,10 @@ def assert_held_historical_links(
         assert_that(trigger in str(source_by_id[source_id]["edition"]))
     sa = references["HIST-036"]
     assert_that("427P-Award-June-2020.pdf" in str(sa["historical_map_line"]))
+    scientists = references["HIST-038"]
+    assert_that("SWC-2021.pdf" in str(scientists["historical_map_line"]))
+    for source_id, year in zip(linked_ids["HIST-038"], (2021, 2022, 2025), strict=True):
+        assert_that(f"1 July {year}" in str(source_by_id[source_id]["edition"]))
     disputed = references["HIST-062"]
     assert_that(disputed["historical_jurisdiction_heading"] == "WA")
     assert_that(disputed["verified_official_identifier_title"] is None)

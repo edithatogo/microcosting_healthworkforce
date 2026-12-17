@@ -462,12 +462,45 @@ quote = published_allowance_quote(
 )
 ```
 
-The end date is exclusive. The interval must fit one priced calendar
+The end date is exclusive. The interval must fit one priced
 column. Split a request at a rate change and keep each quote with its own
 quantities. The helper rejects comparison columns, annual amounts and
-pay-period triggers. It preserves the printed denominator. A `night`, a
+first-full-period columns. It preserves the printed denominator. A `night`, a
 single `day_or_night` duty and a `day_and_night` duty covering 24 hours
 are distinct units. Do not convert between them or add alternative rates.
+
+When a source says *first pay period* and leaves out *full*, retain
+`first_pay_period`. Check the payroll evidence for that appointment
+before quoting a duty or measured unit. For example, a fictional
+fortnight starting on 7 July could use this review.
+
+```python
+from microcosting_healthworkforce.condition_candidates import ReviewedAllowanceStart
+
+review = ReviewedAllowanceStart(
+    candidate_id="on-call-night",
+    candidate_sha256=grid.sha256(),
+    trigger_on=date(2022, 7, 1),
+    effective_on=date(2022, 7, 7),
+    reviewed_on=date(2026, 12, 18),
+    evidence="Fictional roster and payroll start for this example",
+    reviewed=True,
+)
+quote = published_allowance_quote(
+    grid,
+    review.candidate_id,
+    period=(review.effective_on, date(2022, 7, 21)),
+    known_from=review.reviewed_on,
+    sources=registry,
+    pay_period_review=review,
+)
+```
+
+Keep the review with the grid. The quote cites the effective date and a
+digest of the review. Changing the grid, allowance ID or printed trigger
+requires a fresh review. A quote cannot start before the reviewed date
+or span the next trigger. Calendar columns take no review. The result
+remains a candidate pending separate coverage and eligibility checks.
 
 For measured expenses or work, use `per_unit` with the unit printed in
 the schedule. Enter kilometres as `km`. Supply a separate quantity for

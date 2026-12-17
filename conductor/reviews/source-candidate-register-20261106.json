@@ -878,11 +878,33 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "South Australian Medical Officers Award",
+      "official_identifier_source": "https://web.archive.org/web/20221018160829id_/https://www.saet.sa.gov.au/app/uploads/2022/05/394p-Award-May-2022.pdf",
+      "industrial_system_if_identifier_verified": "South Australian public sector",
+      "archived_counterparts": [
+        {
+          "archive_uri": "https://web.archive.org/web/20221018160829id_/https://www.saet.sa.gov.au/app/uploads/2022/05/394p-Award-May-2022.pdf",
+          "captured_at": "2022-10-18T16:08:29Z",
+          "retrieved_at": "2026-12-17T16:45:41Z",
+          "sha256": "fbcf26e2c8c7b5483cba5fc704a8085960f78dba5b88f180c5506385ea440850",
+          "archive_payload_sha1_base32": "DOQHNYPYTEJ2PKSGGIHW34MS4K32BY5V",
+          "edition": "May 2022 filename, 1 July 2021 salary schedule trigger",
+          "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
+      "related_held_sources": [
+        {
+          "source_id": "sa-medical-officers-award-may-2022",
+          "sha256": "fbcf26e2c8c7b5483cba5fc704a8085960f78dba5b88f180c5506385ea440850",
+          "relation": "historical_filename_archive",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "The archived filename matches the inventory. Identity with the study copy, salary scheme and pay cycle remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {
@@ -957,11 +979,33 @@
       "document_class": "instrument_candidate",
       "holding_status": "referenced_only_not_held",
       "current_checkout_file_exists": false,
-      "verified_official_identifier_title": null,
-      "official_identifier_source": null,
-      "industrial_system_if_identifier_verified": null,
+      "verified_official_identifier_title": "Medical Scientists (South Australian Public Sector) Award",
+      "official_identifier_source": "https://web.archive.org/web/20221018160447id_/https://www.saet.sa.gov.au/app/uploads/2022/05/279p-Award-April-2022.pdf",
+      "industrial_system_if_identifier_verified": "South Australian public sector",
+      "related_held_sources": [
+        {
+          "source_id": "sa-medical-scientists-swc-2021",
+          "sha256": "432c5515ee8d3c3d3141d70b022e19fe412ca5380854f4b8bcf97cc87e8b7e5b",
+          "relation": "same_award_named_wage_decision",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "sa-medical-scientists-swc-2022",
+          "sha256": "5707e28c1bd8d851fd98d6e40f86dd58c69bc52894a8d684a6fb48cd3ef1d7c5",
+          "relation": "same_award_later_catalogue_edition",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "sa-medical-scientists-nov-2025",
+          "sha256": "faa30cedf6dd3f95dee4ae2dba54b02c51c7aa88d47242a44448f163b32c7624",
+          "relation": "same_award_later_catalogue_edition",
+          "historical_copy_byte_identity": "unknown"
+        }
+      ],
       "applicability_status": "unresolved",
-      "issues": [],
+      "issues": [
+        "This edition records the wage decision named in the historical inventory. The study copy, classification and pay cycle remain unverified."
+      ],
       "historical_commit": "b486e6d"
     },
     {

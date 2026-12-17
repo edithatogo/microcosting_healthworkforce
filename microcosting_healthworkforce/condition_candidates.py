@@ -147,8 +147,8 @@ class PublishedWageCandidate(BaseModel):
         return sha256(content.encode("utf-8")).hexdigest()
 
 
-class ReviewedWageStart(BaseModel):
-    """Caller-reviewed interpretation and payroll boundary for one wage row."""
+class _ReviewedStart(BaseModel):
+    """Caller-reviewed interpretation of a printed pay-period trigger."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     candidate_id: str = Field(pattern=r"\S")
@@ -157,6 +157,37 @@ class ReviewedWageStart(BaseModel):
     reviewed_on: date
     evidence: str = Field(pattern=r"\S")
     reviewed: Literal[True]
+
+    def check_boundary(
+        self,
+        candidate_id: str,
+        candidate_sha256: str,
+        trigger_on: date,
+        starts_on: date,
+        known_from: date,
+    ) -> None:
+        """Reject a reused review or an interval outside its decision."""
+        if (
+            self.candidate_id != candidate_id
+            or self.candidate_sha256 != candidate_sha256
+            or self.effective_on < trigger_on
+            or starts_on < self.effective_on
+            or known_from < self.reviewed_on
+        ):
+            msg = (
+                "Reviewed pay-period boundary does not match the candidate or interval"
+            )
+            raise ValueError(msg)
+
+
+class ReviewedWageStart(_ReviewedStart):
+    """Payroll boundary for a single published wage row."""
+
+
+class ReviewedAllowanceStart(_ReviewedStart):
+    """Payroll boundary for one allowance ID and trigger in an exact grid."""
+
+    trigger_on: date
 
 
 def _first_wage_period(
@@ -249,15 +280,13 @@ def published_wage_quote(  # noqa: PLR0913 - Preserve existing keyword callers.
         pay_period_review = ReviewedWageStart.model_validate(
             pay_period_review.model_dump(),
         )
-        if (
-            pay_period_review.candidate_id != wage.candidate_id
-            or pay_period_review.candidate_sha256 != wage.sha256()
-            or pay_period_review.effective_on < wage.trigger_on
-            or starts_on < pay_period_review.effective_on
-            or known_from < pay_period_review.reviewed_on
-        ):
-            msg = "Reviewed pay-period boundary does not match the wage or interval"
-            raise ValueError(msg)
+        pay_period_review.check_boundary(
+            wage.candidate_id,
+            wage.sha256(),
+            wage.trigger_on,
+            starts_on,
+            known_from,
+        )
     if starts_on < wage.trigger_on:
         msg = (
             "Quote cannot start before the published pay-period trigger"
@@ -514,7 +543,7 @@ class PublishedAllowanceDate(BaseModel):
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     trigger_on: date
-    date_basis: Literal["calendar", "first_full_pay_period"]
+    date_basis: Literal["calendar", "first_full_pay_period", "first_pay_period"]
     comparison_only: bool = False
 
 
@@ -615,20 +644,25 @@ class PublishedAllowanceCandidates(BaseModel):
             raise ValueError(msg)
         return self
 
+    def sha256(self) -> str:
+        """Fingerprint the edition, schedules, amounts and gaps together."""
+        return sha256(self.model_dump_json().encode()).hexdigest()
+
     def check_sources(self, sources: SourceRegistry) -> None:
         """Bind the allowance schedule to its exact held primary edition."""
         _check_published_sources(((self.source_id, self.source_sha256),), sources)
 
 
-def published_allowance_quote(
+def published_allowance_quote(  # noqa: PLR0913 - Preserve existing keyword callers.
     grid: PublishedAllowanceCandidates,
     allowance_id: str,
     *,
     period: tuple[date, date],
     known_from: date,
     sources: SourceRegistry,
+    pay_period_review: ReviewedAllowanceStart | None = None,
 ) -> UnitQuote:
-    """Copy one calendar rate into a candidate quote for a reviewed interval.
+    """Quote one calendar rate or a reviewed first-pay-period rate.
 
     Never carry a price into another column, infer a payroll boundary or
     convert annual payments to units. Retain the source grid for review.
@@ -645,17 +679,35 @@ def published_allowance_quote(
             if rate.allowance_id == allowance_id
             and rate.payment_basis in {"per_unit", "per_duty"}
             for i, column in enumerate(table.columns)
-            if column.date_basis == "calendar"
-            and not column.comparison_only
+            if not column.comparison_only
             and column.trigger_on <= start
             and (i + 1 == len(table.columns) or end <= table.columns[i + 1].trigger_on)
         ),
         None,
     )
     if selected is None:
-        msg = "Expected one calendar column covering the duty or measured allowance"
+        msg = "Expected one calendar or reviewed column covering the allowance"
         raise ValueError(msg)
     table, rate, index = selected
+    column = table.columns[index]
+    evidence = ""
+    if column.date_basis == "first_pay_period" and pay_period_review is not None:
+        review = ReviewedAllowanceStart.model_validate(pay_period_review.model_dump())
+        if review.trigger_on != column.trigger_on:
+            msg = "The reviewed trigger does not match the allowance column"
+            raise ValueError(msg)
+        review.check_boundary(
+            allowance_id,
+            grid.sha256(),
+            column.trigger_on,
+            start,
+            known_from,
+        )
+        digest = sha256(review.model_dump_json().encode()).hexdigest()
+        evidence = f". Reviewed start {review.effective_on}, review SHA-256 {digest}"
+    elif column.date_basis != "calendar" or pay_period_review is not None:
+        msg = "Expected a calendar date or a reviewed first-pay-period allowance"
+        raise ValueError(msg)
     identity = ("allowance", grid.source_id, allowance_id, rate.unit, start.isoformat())
     return UnitQuote(
         quote_id=":".join(escape_identifier(part, safe="") for part in identity),
@@ -669,8 +721,8 @@ def published_allowance_quote(
         source_sha256=grid.source_sha256,
         citation=(
             f"{rate.label} ({rate.scope}), {rate.citation}. "
-            f"{table.schedule_id}, {table.columns[index].trigger_on}, "
-            f"{rate.payment_basis}"
+            f"{table.schedule_id}, {column.trigger_on}, "
+            f"{rate.payment_basis}{evidence}"
         ),
         status="candidate",
     )
@@ -915,11 +967,11 @@ def first_full_allowance_candidate(
     period = first_full_period(rule, calendar, sources)
     start, end = _local_fortnights(period)
     # A later full-period trigger starts no earlier than the next boundary,
-    # unless it falls on or before this start. Calendar changes can split it.
+    # unless it falls on or before this start. Other triggers need review.
     if any(
         not col.comparison_only
         and trigger.date() < col.trigger_on < end
-        and (col.date_basis == "calendar" or col.trigger_on <= start)
+        and (col.date_basis != "first_full_pay_period" or col.trigger_on <= start)
         for col in table.columns
     ):
         msg = "A later column also applies in the selected fortnight"
@@ -943,7 +995,7 @@ def first_full_allowance_candidate(
         status="candidate",
     )
     return ConditionCandidateSet(
-        candidate_id=sha256(grid.model_dump_json().encode()).hexdigest(),
+        candidate_id=grid.sha256(),
         jurisdiction=rule.jurisdiction,
         employer=rule.employer,
         classification=rule.classification,

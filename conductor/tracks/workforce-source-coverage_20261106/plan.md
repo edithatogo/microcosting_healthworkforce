@@ -3643,3 +3643,23 @@ pages of 17 held editions, using OCR for scanned pages. This checks number
 presence. The unit correction rests on the Table 1.1 heading and the
 workbook formulas. All 29 portfolio tests passed. See the
 [installed checks](../workforce-conditions-costing-v2_20261106/plan.md#victorian-specialist-unit-replay--18-december-2026).
+
+### SA medical scientist and medical officer editions — 18 December 2026
+
+- [x] Recover dated award schedules and distinguish them from the study copies.
+
+Four [tribunal editions](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#dated-scientist-and-medical-officer-awards--18-december-2026)
+now support four existing scopes. The archived medical officer filename
+matches HIST-035. The scientist award records the wage decision named by
+HIST-038. Both original study copies and their applicability remain unknown.
+
+Poppler and MuPDF agreed on the 29 annual minimums in each of three
+scientist schedules, 45 medical officer minimums in Schedule 1 Parts I–V
+and 18 allowance prices across the scientist editions. None of the
+respective salary tables contained the literal endpoints in V11, X11,
+V14 or X14 on either workbook pricing sheet. Keep the originals intact.
+
+The installed handoff matched 252 of 284 held fingerprints covering
+256 of 291 source IDs. The same 32 files remain outstanding. All 470 fine
+scopes, 699 links and 576 default exclusions remain intact. See the
+[pricing replay](../workforce-conditions-costing-v2_20261106/plan.md#sa-first-pay-period-allowances--18-december-2026).
