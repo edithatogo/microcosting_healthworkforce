@@ -39,6 +39,8 @@ type JsonValue = bool | int | str | list[JsonValue] | dict[str, JsonValue] | Non
 type JsonObject = dict[str, JsonValue]
 
 _SCHEMA = "workforce-dapane-quotes/1"
+_MAX_ID_BYTES = 128
+_CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 _MAX_BYTES = 2_000_000
 _MAX_DEPTH = 64
 _MAX_NUMERIC_DIGITS = 96
@@ -154,6 +156,27 @@ def strict_json_object(text: object) -> JsonObject:
     return _object(value)
 
 
+def _identifier_bytes(value: str, field: str) -> bytes:
+    if not value or value != value.strip() or _CONTROL.search(value):
+        message = f"Invalid Dapane {field}: use trimmed text without controls"
+        raise ValueError(message)
+    return value.encode("utf-8")
+
+
+def dapane_identifier(value: str) -> str:
+    """Choose a bounded quote or quantity ID without truncating shared prefixes."""
+    encoded = _identifier_bytes(value, "identifier")
+    if len(encoded) <= _MAX_ID_BYTES:
+        return value
+    return "sha256:" + sha256(encoded).hexdigest()
+
+
+def _check_identifier(value: str, field: str) -> None:
+    if len(_identifier_bytes(value, field)) > _MAX_ID_BYTES:
+        message = f"Dapane {field} exceeds {_MAX_ID_BYTES} UTF-8 bytes"
+        raise ValueError(message)
+
+
 class DapaneQuoteBinding(QuoteModel):
     """Reviewed source-to-resource binding; no inferred worker eligibility."""
 
@@ -225,6 +248,11 @@ def _export_quote(
     if binding.components != (quote.component,):
         message = "Binding must retain the source quote's single component"
         raise ValueError(message)
+    _check_identifier(binding.quote_id, "quote_id")
+    _check_identifier(binding.target, "target")
+    _check_identifier(binding.unit, "unit")
+    _check_identifier(quote.component, "component")
+    _check_identifier(quote.source_id, "source_id")
     conversion = (quote.unit, binding.unit, binding.per_quantity)
     if not (
         (quote.unit == binding.unit and binding.per_quantity == "1")
@@ -286,6 +314,7 @@ def export_dapane_quotes(
     if len({binding.price_year for binding in bindings}) != 1:
         message = "A quotation artifact requires one explicit price year"
         raise ValueError(message)
+    _check_identifier(release.release_id, "release_id")
     snapshot = _json_model(release)
     result: JsonObject = {
         "schema_version": _SCHEMA,
@@ -373,8 +402,13 @@ def build_dapane_request(
     if knowledge_cutoff.isoformat() < _string(artifact["as_known_on"]):
         message = "Knowledge cutoff precedes the selected release"
         raise ValueError(message)
+    _check_identifier(run_id, "run_id")
+    if len({item.quantity_id for item in quantities}) != len(quantities):
+        message = "Dapane quantity_id values must be unique"
+        raise ValueError(message)
     usage: list[JsonValue] = []
     for quantity in quantities:
+        _check_identifier(quantity.quantity_id, "quantity_id")
         quote = by_id.get(quantity.quote_id)
         if quote is None or quote["unit"] != quantity.unit:
             message = "Quantity requires an exported quote with the same unit"

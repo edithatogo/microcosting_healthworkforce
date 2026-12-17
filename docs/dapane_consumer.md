@@ -229,6 +229,21 @@ Public functions in microcosting_healthworkforce.dapane_adapter:
 - evaluate_dapane(...) has the same arguments and delegates the request to
   installed dapane.evaluate. There is no fallback Python valuation formula.
 
+For long identifiers, keep the complete source key in `provider_quote_id`.
+Use `dapane_identifier(quote.quote_id)` as the exported `quote_id` and copy
+that ID to the corresponding quantities. For multiple bindings to one price,
+give each binding a distinct key before calling the helper. Use
+`dapane_identifier(item.quantity_id)` for each exposure and retain the
+originals alongside the request to match results back to the input.
+
+The helper preserves valid IDs up to 128 UTF-8 bytes. Longer IDs become
+`sha256:` plus the lowercase digest of the complete UTF-8 bytes. Blank,
+untrimmed and control-bearing IDs fail before hashing. Exported quote IDs
+and quantity IDs must each be unique. The adapter never shortens fields
+implicitly. Choose a concise component when constructing a new quote.
+An oversized component on an existing quote requires a new reviewed
+release, since the binding must retain the exact component.
+
 For the example, output IDs are qld-hp3p1-hour-20260901 and
 qld-hp3p1-minute-20260901. The complete release, bindings, resulting artifact and
 independent pin are adjacent JSON/text files under examples/dapane.
