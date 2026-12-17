@@ -417,6 +417,65 @@ progression uses AUD 2,683.90 and AUD 2,712.40. The exact total is AUD
 `53963/20`.
 [Published operational rates](https://www.health.qld.gov.au/hrpolicies/wage-rates/operational)
 
+## SA medical scientist first aid
+
+Use `sa_first_aid` with the units CLI or call
+`price_sa_first_aid(release, request)` from
+`microcosting_healthworkforce.sa_first_aid`. First verify the appointment,
+eligibility, pay period and [award edition](../conductor/reviews/sa-2022-workbook-source-reconciliation-20261106.md#first-aid-allowance-comparison--18-december-2026).
+Supply a single SA release in AUD with the accepted first aid quote for
+the whole week. The component is the registered source ID followed by
+`-first-aid-weekly` or `-first-aid-hourly`.
+
+Set `week` to a complete [exposure window](started_units.md) for one
+officer, from local midnight to midnight seven calendar days later in
+Adelaide. Use the first date as `valued_on`. Enter the periods when the
+officer had to be available, even if nobody needed treatment. Count each
+local date once. A stop at midnight excludes the next date.
+
+| Required dates | Selected quote | Required `hour_grouping` |
+| --- | --- | --- |
+| Three or more | One week | `null` |
+| One or two | Started hours | `local_day` or `week` |
+| Confirmed none | Zero hours | `local_day` or `week` |
+
+For example, the following fictional week specifies two hours under daily
+grouping. The same intervals give one hour under weekly grouping. The
+selected release must contain the matching quote ID.
+
+```json
+{
+  "mode": "sa_first_aid",
+  "hour_grouping": "local_day",
+  "week": {
+    "window_id": "fictional-week",
+    "resource_id": "fictional-officer",
+    "starts_at": "2026-03-30T00:00:00+10:30",
+    "ends_at": "2026-04-06T00:00:00+09:30",
+    "valued_on": "2026-03-30",
+    "quote_id": "hour",
+    "intervals": [
+      {"interval_id": "a", "starts_at": "2026-03-30T09:00:00+10:30", "ends_at": "2026-03-30T09:20:00+10:30"},
+      {"interval_id": "b", "starts_at": "2026-03-31T09:00:00+10:30", "ends_at": "2026-03-31T09:40:00+10:30"}
+    ],
+    "no_exposure_confirmed": false,
+    "eligibility_verified": true,
+    "history_complete": true,
+    "input_kind": "analyst_assumption",
+    "basis": "Fictional required first aid availability",
+    "evidence_id": "fictional-roster",
+    "evidence_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "known_on": "2026-05-01"
+  }
+}
+```
+
+The result retains exact elapsed microseconds per date and one charge.
+The two hourly grouping choices are assumptions even for observed
+intervals. Neither assumes separate payments per fragment. Keep the
+hours and weekly payment mutually exclusive. Review any rate change
+within a week separately. Missing history cannot stand in for zero.
+
 ## SA Consultant telephone and telemedicine additions
 
 Use `mode: "sa_remote_contact"` with a complete eligible remote-call or
