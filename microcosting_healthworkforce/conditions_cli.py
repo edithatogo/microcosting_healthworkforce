@@ -73,6 +73,11 @@ from microcosting_healthworkforce.rule_interaction import (
     TieredInteractionRules,
     cost_minimum_with_tiered_overtime,
 )
+from microcosting_healthworkforce.sa_medical_allowances import (
+    SAMedicalCost,
+    SAMedicalRequest,
+    cost_sa_medical,
+)
 from microcosting_healthworkforce.tiered_overtime import (
     TieredOvertimeResult,
     TieredOvertimeRule,
@@ -147,6 +152,15 @@ class TieredRosterRun:
     release_sha256: str
     request: RosterRequest
     result: TieredOvertimeResult
+
+
+@dataclass(frozen=True)
+class SAMedicalRun:
+    """Bind the award calculation to the submitted request bytes."""
+
+    schema_version: Literal[1]
+    request_sha256: str
+    calculation: SAMedicalCost
 
 
 class SnapshotRequest(SnapshotQuantity):
@@ -340,6 +354,7 @@ def _parser() -> argparse.ArgumentParser:
     inputs.add_argument("--activity-receipt", type=Path)
     inputs.add_argument("--roster", type=Path)
     inputs.add_argument("--periodic-allowance", type=Path)
+    inputs.add_argument("--sa-medical", type=Path)
     inputs.add_argument("--minimum-engagement", type=Path)
     inputs.add_argument("--minimum-tiered", type=Path)
     inputs.add_argument("--snapshot", type=Path)
@@ -479,6 +494,30 @@ def _minimum_engagement_output(release: ConditionRelease, path: Path) -> str:
     return TypeAdapter(MinimumEngagementReceipt).dump_json(recorded).decode()
 
 
+def _allowance_output(args: argparse.Namespace, release: ConditionRelease) -> str:
+    """Separate medical exposure from the existing periodic payment ledger."""
+    if args.sa_medical is not None:
+        payload = args.sa_medical.read_bytes()
+        medical = SAMedicalRequest.model_validate_json(payload)
+        run = SAMedicalRun(
+            1,
+            sha256(payload).hexdigest(),
+            cost_sa_medical(release, medical),
+        )
+        encoded = TypeAdapter(SAMedicalRun).dump_json(run).decode()
+    else:
+        allowance = PeriodicAllowanceRequest.model_validate_json(
+            args.periodic_allowance.read_bytes(),
+        )
+        allowance_cost = cost_periodic_allowance(
+            release,
+            allowance.component,
+            allowance.period,
+        )
+        encoded = TypeAdapter(PeriodicAllowanceCost).dump_json(allowance_cost).decode()
+    return encoded
+
+
 def _single_release_output(
     parser: argparse.ArgumentParser,
     args: argparse.Namespace,
@@ -530,16 +569,8 @@ def _single_release_output(
                 roster.activities,
                 roster.timezone,
             ).model_dump_json()
-    elif args.periodic_allowance is not None:
-        allowance = PeriodicAllowanceRequest.model_validate_json(
-            args.periodic_allowance.read_bytes(),
-        )
-        allowance_cost = cost_periodic_allowance(
-            release,
-            allowance.component,
-            allowance.period,
-        )
-        encoded = TypeAdapter(PeriodicAllowanceCost).dump_json(allowance_cost).decode()
+    elif args.sa_medical is not None or args.periodic_allowance is not None:
+        encoded = _allowance_output(args, release)
     elif args.capacity is not None or args.capacity_receipt is not None:
         path = args.capacity if args.capacity is not None else args.capacity_receipt
         request_bytes = path.read_bytes()
