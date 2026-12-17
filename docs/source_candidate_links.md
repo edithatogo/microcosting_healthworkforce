@@ -229,6 +229,38 @@ reasoned non-applicable source decisions have no remaining source action
 at their recorded scope. A separate appointment can still need review.
 The held fingerprints group identical bytes across source identities.
 
+### Employee pay, agency charges and provider fees
+
+In the follow-up report, inspect `open_cost_questions` on each agency or
+contracted-service row. Use the jurisdiction, profession family and sector to
+identify the case. Follow `depends_on` to its evidence.
+
+- For an agency placement, check the worker's entitlement against the
+  employer, placement, instrument and any applicable pay order. Check the
+  host's purchase against the agency charge schedule, units and margins.
+  A shared award can support the first review only.
+- For a purchased service, check the provider relationship, eligibility,
+  purchased unit, date and fee terms. For example, a nursing episode may
+  have a provider tariff. The tariff alone tells you nothing about the
+  nurse's hourly pay.
+- For both routes, establish the cost perspective, GST treatment, on-cost
+  responsibility and amounts already included before combining any costs.
+  Leave missing answers unresolved. Counting the invoice and its underlying
+  wages together can count the same work twice.
+
+A fine scope linked only to contracted services goes to the service cost
+reviewer. Shared scopes retain the employment review and a separate action
+for the relevant purchase. Study source recovery retains priority.
+
+```sh
+jq '.broad_scopes[] | select(.sector == "agency_on_hire"
+  and .jurisdiction == "NSW" and .profession_family == "medical")
+  | {required_scope, depends_on, open_cost_questions}' \
+  "/private/path/workforce-source-follow-up.json"
+```
+
+### Historical evidence
+
 The historical entries retain the exact map labels and available
 identifier corrections. A `related_held_sources` entry links a historical
 filename lead to an existing source-edition ID and SHA-256. The complete

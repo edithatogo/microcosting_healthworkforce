@@ -961,6 +961,90 @@ def test_historical_links_require_matching_held_source(
         build_source_follow_up(load_coverage_handoff(root), tmp_path)
 
 
+def test_source_follow_up_separates_employee_and_buyer_evidence() -> None:
+    """Keep shared award references distinct from agency and service charges."""
+    root = Path(__file__).resolve().parents[1]
+    result = build_source_follow_up(load_coverage_handoff(root), root)
+    records = TypeAdapter(list[dict[str, JsonValue]])
+    broad = records.validate_json(json.dumps(result["broad_scopes"]))
+    fine = records.validate_json(json.dumps(result["fine_scopes"]))
+    questions = TypeAdapter(dict[str, str])
+    sectors = {
+        "agency_on_hire": {"employee_entitlement", "agency_charge", "tax_and_on_costs"},
+        "contracted_service": {
+            "provider_terms",
+            "employment_status",
+            "tax_and_on_costs",
+        },
+    }
+    counts: Counter[str] = Counter()
+    for item in broad:
+        sector = str(item["sector"])
+        if sector not in sectors:
+            assert_that("open_cost_questions" not in item)
+            continue
+        counts[sector] += 1
+        gaps = questions.validate_python(item["open_cost_questions"])
+        assert_that(set(gaps) == sectors[sector])
+        assert_that("GST" in gaps["tax_and_on_costs"])
+        assert_that("on-costs" in gaps["tax_and_on_costs"])
+        assert_that(item["default_costing"] == "excluded")
+    assert_that(counts == {"agency_on_hire": 96, "contracted_service": 96})
+    services: set[str] = set()
+    shared_awards: set[str] = set()
+    for row in fine:
+        links = records.validate_python(row["linked_broad_scopes"])
+        linked = {str(link["sector"]) for link in links}
+        if linked == {"contracted_service"}:
+            services.add(str(row["scope_id"]))
+            assert_that(row["owner_role"] == "service_cost_reviewer")
+            assert_that("purchased unit" in str(row["next_action"]))
+            assert_that("wage basis" not in str(row["next_action"]))
+        if {"agency_on_hire", "private"} <= linked:
+            shared_awards.add(str(row["scope_id"]))
+            assert_that(row["owner_role"] == "applicability_reviewer")
+            assert_that("agency charge" in str(row["next_action"]))
+    assert_that((len(services), len(shared_awards)) == (113, 96))
+
+
+def test_service_link_keeps_separate_actions_when_shared() -> None:
+    """A later link to a service must not replace an existing employment review."""
+    root = Path(__file__).resolve().parents[1]
+    sectors = ("private", "contracted_service")
+    decisions = {
+        GapTarget("QLD", "nursing", sector): ScopeDecision(
+            "route",
+            "example",
+            "reason",
+            None,
+            "scope needed",
+        )
+        for sector in sectors
+    }
+    inventory = FineScopeInventory(
+        targets=(FineScope(scope_id="shared", jurisdiction="QLD"),),
+        links=tuple(
+            FineScopeLink(scope_id="shared", broad=target) for target in decisions
+        ),
+    )
+    portfolio = review_fine_scope_batches(
+        decisions,
+        {"example": (inventory, SourceRegistry(records=()))},
+    )
+    handoff = SourceCoverageHandoff(
+        {},
+        decisions,
+        summarize_scope_review(decisions),
+        portfolio,
+    )
+    report = build_source_follow_up(handoff, root)
+    rows = TypeAdapter(list[dict[str, JsonValue]]).validate_json(
+        json.dumps(report["fine_scopes"]),
+    )
+    action = str(rows[0]["next_action"])
+    assert_that("wage basis" in action and "provider terms" in action)
+
+
 def test_source_follow_up_retains_access_failure_and_conflict() -> None:
     """Keep source access, unresolved conflicts and exclusions separate."""
     root = Path(__file__).resolve().parents[1]

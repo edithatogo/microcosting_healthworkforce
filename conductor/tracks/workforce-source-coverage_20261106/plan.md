@@ -1213,8 +1213,17 @@ the references do not establish them.
   - [ ] Identify relevant national awards, enterprise agreements, employer
     schedules and appropriately authorised contract templates, rather than
     assigning one public instrument to an entire private profession.
-  - [ ] Separate employee entitlements from agency charging/service fees and
-    contracted-service terms; record relevant tax/on-cost questions as gaps.
+  - [x] Separate employee entitlements from agency charging/service fees and
+    contracted-service terms. Record relevant tax and on-cost questions as gaps.
+    The [follow-up report](../../../docs/source_candidate_links.md#employee-pay-agency-charges-and-provider-fees)
+    separates 96 on-hire screening cases from 96 contracted-service screening
+    cases. All 113 service-only scopes now request provider evidence. All
+    96 shared award scopes retain the employment review and a separate
+    agency charge check. Four focused tests passed, including a mixed
+    employment and service case. Installed replay from the source archive
+    verified 47 input hashes and an unchanged candidate handoff across
+    431 fine scopes and 660 links. All 576 default prices remain excluded.
+    Actual invoices, tax treatment and employer on-costs need case evidence.
 - [~] Task: Acquire and verify later-sector batches.
   - [ ] Preserve access/reuse restrictions; do not solicit confidential individual
     contracts, send messages or acquire new permissions/subscriptions by default.
