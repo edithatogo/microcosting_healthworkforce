@@ -2,6 +2,7 @@
 """Freeze the reviewed screening decisions and declared source batches."""
 
 import argparse
+import csv
 import json
 from dataclasses import asdict, dataclass
 from hashlib import sha256
@@ -74,6 +75,72 @@ class SourceCoverageHandoff:
             },
         }
 
+    def verify_files(self, index: Path) -> dict[str, object]:
+        """Check each held digest once without accepting any costing scope."""
+        portfolio = self.portfolio
+        groups = portfolio.held_fingerprints
+        if not groups:
+            msg = "No held editions to check"
+            raise ValueError(msg)
+        paths = _source_paths(index, groups)
+        by_id = {record.source_id: record for record in portfolio.sources.records}
+        status: dict[str, str] = {}
+        missing: set[str] = set()
+        for digest, identities in groups.items():
+            path = paths.get(digest)
+            if path is None:
+                status[digest] = "not_supplied"
+            elif not path.is_file():
+                status[digest] = "unreadable"
+            else:
+                try:
+                    by_id[identities[0]].verify_bytes(path)
+                except OSError:
+                    status[digest] = "unreadable"
+                except ValueError:
+                    status[digest] = "mismatch"
+                else:
+                    status[digest] = "matched"
+                    continue
+            missing.update(identities)
+
+        affected = {}
+        for scope_id in portfolio.review.scope_ids:
+            gaps = missing.intersection(portfolio.related_source_chain(scope_id))
+            if gaps:
+                affected[scope_id] = tuple(sorted(gaps))
+        return {
+            "schema_version": 1,
+            "status": "incomplete_held_files" if missing else "all_held_files_matched",
+            "input_sha256": self.input_sha256,
+            "held_fingerprints": groups,
+            "file_status": status,
+            "affected_scopes": affected,
+        }
+
+
+def _source_paths(
+    index: Path,
+    groups: dict[str, tuple[str, ...]],
+) -> dict[str, Path | None]:
+    """Read a trusted private inventory before opening any selected artifact."""
+    paths: dict[str, Path | None] = {}
+    with index.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream, strict=True)
+        header = next(reader, list[str]())
+        if header.count("expected_sha256") != 1 or header.count("verified_path") != 1:
+            msg = "Source file index requires expected_sha256 and verified_path"
+            raise ValueError(msg)
+        key, value = header.index("expected_sha256"), header.index("verified_path")
+        for row in reader:
+            if len(row) != len(header) or row[key] not in groups or row[key] in paths:
+                msg = (
+                    "Source file index requires one well-formed row per supplied digest"
+                )
+                raise ValueError(msg)
+            paths[row[key]] = index.parent / row[value] if row[value] else None
+    return paths
+
 
 def load_coverage_handoff(root: Path) -> SourceCoverageHandoff:
     """Read the canonical manifest from a checkout or extracted source archive."""
@@ -127,21 +194,31 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--verify-files",
+        type=Path,
+        metavar="CSV",
+        help="check held files from a private CSV and exit 1 if incomplete",
+    )
+    mode.add_argument(
         "--follow-up",
         action="store_true",
         help="write source and applicability follow-up actions",
     )
     args = parser.parse_args()
     handoff = load_coverage_handoff(args.root)
-    payload = (
-        build_source_follow_up(handoff, args.root)
-        if args.follow_up
-        else handoff.payload()
-    )
+    if args.verify_files is not None:
+        payload = handoff.verify_files(args.verify_files)
+    elif args.follow_up:
+        payload = build_source_follow_up(handoff, args.root)
+    else:
+        payload = handoff.payload()
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(payload, stream, indent=2, sort_keys=True, allow_nan=False)
         stream.write("\n")
+    if payload["status"] == "incomplete_held_files":
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

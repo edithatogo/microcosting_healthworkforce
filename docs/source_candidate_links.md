@@ -198,6 +198,49 @@ coverage totals and default-price exclusions. The maintained scope review
 records the source details and pending cases.
 [Current coverage review](../conductor/reviews/workforce-costing-scope-20261130.md)
 
+## Check the retained source files
+
+Use a trusted private CSV with columns `expected_sha256` and `verified_path`.
+Each row names one digest from `held_fingerprints`. Supply an absolute path
+or one relative to the CSV. Leave the path blank or omit the row when the
+file is unavailable. Keep the index outside the repository. The command
+reads only the listed source files. It ignores extra columns and rejects
+unknown or duplicate digests before opening any source file.
+
+```sh
+root="/path/to/extracted-source"
+report="/private/path/source-files.json"
+python -m microcosting_healthworkforce.source_coverage_handoff \
+  --root "$root" --verify-files "/private/path/source-recovery.csv" \
+  --output "$report"
+```
+
+A complete match exits 0. An incomplete check writes a fresh report and
+exits 1. Use a new output path each time. Inspect `file_status` for
+`matched`, `not_supplied`, `unreadable` or `mismatch`. The report omits
+local paths and groups source IDs that share one file. `affected_scopes`
+lists gaps among each target's linked sources and supersession ancestors.
+An older missing edition can affect the history even when the current
+edition is available. A match establishes file identity only. Eligibility,
+effective dates and pricing decisions stay unchanged.
+
+To prioritise recovery, use the same archive and the freshly written
+report. The three columns below give each unmatched digest, its number
+of published wage candidate rows and its number of allowance rate rows.
+An allowance row can have several date columns.
+
+```sh
+jq -rn --slurpfile audit "$report" '
+  $audit[0].file_status as $files
+  | [inputs | (.records[]? // select(has("schedules")))
+     | select($files[.source_sha256] != "matched")
+     | {digest: .source_sha256, wages: (if .candidate_id then 1 else 0 end),
+        allowances: ([.schedules[]?.rates[]?] | length)}]
+  | group_by(.digest)[]
+  | [.[0].digest, (map(.wages)|add), (map(.allowances)|add)] | @tsv
+' "$root"/conductor/reviews/workforce-*-source-rates.json
+```
+
 ## Review the remaining source gaps
 
 Use the same handoff command with `--follow-up` to record next actions

@@ -1526,6 +1526,22 @@ still need the specific appointment, classification and dated instruments.
   - [x] Update workbook/source documentation, matrix definitions and reproducible
     acquisition/recovery instructions; no automatic recurring acquisition job.
 - [~] Task: Run applicable final qualification and source integration.
+  - [x] [Check the retained source files](../../../docs/source_candidate_links.md#check-the-retained-source-files)
+    and trace missing editions through the declared source chains.
+    On 17 December 2026 the installed Python 3.15.2 wheel checked the
+    extracted archive and private inventory. It matched 231 of 273 files
+    covering 233 of 278 source IDs. The 42 files absent from this inventory
+    affected 44 fine scopes. No original file was replaced. Both existing
+    reports matched the prior wheel byte for byte.
+  - [~] Recover the remaining editions and qualify applicability. Across
+    17 rate files, the missing originals affect 580 of 1,963 wage rows
+    and 44 of 47 allowance rows. Prioritise the NT medical agreement
+    (147 wage and 42 allowance rows), the Tasmanian ambulance agreement
+    (185 wage rows) and NT nursing agreement (168 wage rows). The other
+    four files are the Tasmanian nursing, medical and rural medical
+    agreements and the NT allowance determination. All 67 historical
+    wage rows had matching registered source files. The two Victorian
+    study appointments and all 576 default exclusions remain unchanged.
   - [x] Validate register/link/hash consistency and focused/full code gates, inspect
     package contents where changed, and reuse unchanged workbook/native receipts.
   - [x] Use integration preflight, whole outgoing-range privacy scans and exact-head
