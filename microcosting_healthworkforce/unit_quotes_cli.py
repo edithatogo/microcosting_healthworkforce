@@ -48,6 +48,11 @@ from microcosting_healthworkforce.nt_specialist_callback import (
     price_nt_medical_overtime,
     price_nt_specialist_callback,
 )
+from microcosting_healthworkforce.qas_ordinary import (
+    QasOrdinaryRequest,
+    QasOrdinaryResult,
+    price_qas_ordinary,
+)
 from microcosting_healthworkforce.sa_medicare_recall import (
     SaMedicareRecallRequest,
     SaMedicareRecallResult,
@@ -127,6 +132,7 @@ class QuoteMajorPortionRequest(QuoteModel):
 
 type QuoteRequest = Annotated[
     QuoteSnapshotRequest
+    | QasOrdinaryRequest
     | QuoteEventsRequest
     | QuoteHighestRequest
     | QuoteEb12ExperienceRequest
@@ -159,6 +165,15 @@ class UnitQuoteRun(_QuoteRun):
 
     mode: Literal["snapshot", "events", "nt_medical_meals"]
     result: UnitQuoteResult
+
+
+@dataclass(frozen=True)
+class QasOrdinaryRun(_QuoteRun):
+    """Bind reviewed ordinary hours and the wage ledger to the input bytes."""
+
+    mode: Literal["qas_ordinary"]
+    as_of: None
+    result: QasOrdinaryResult
 
 
 @dataclass(frozen=True)
@@ -276,9 +291,18 @@ def _nt_duty_run(
         | NTEmergencyDutyRequest
         | NTExcessTravelCashRequest
         | NTMedicalMealRequest
+        | NTMedicalOvertimeRequest
     ),
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, NTMedicalOvertimeRequest):
+        return NTMedicalOvertimeRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_medical_overtime(release, request),
+        )
     if isinstance(request, NTMedicalMealRequest):
         return UnitQuoteRun(
             1,
@@ -356,7 +380,15 @@ def main(argv: list[str] | None = None) -> int:
         request = TypeAdapter(QuoteRequest).validate_json(request_bytes)
         request_sha256 = sha256(request_bytes).hexdigest()
         run: _QuoteRun
-        if isinstance(request, QuoteHighestRequest):
+        if isinstance(request, QasOrdinaryRequest):
+            run = QasOrdinaryRun(
+                1,
+                request.mode,
+                None,
+                request_sha256,
+                price_qas_ordinary(release, request),
+            )
+        elif isinstance(request, QuoteHighestRequest):
             run = HighestQuoteRun(
                 1,
                 request.mode,
@@ -388,18 +420,11 @@ def main(argv: list[str] | None = None) -> int:
                 request_sha256,
                 price_nt_specialist_callback(release, request),
             )
-        elif isinstance(request, NTMedicalOvertimeRequest):
-            run = NTMedicalOvertimeRun(
-                1,
-                request.mode,
-                None,
-                request_sha256,
-                price_nt_medical_overtime(release, request),
-            )
         elif isinstance(
             request,
             (
                 NTMedicalMealRequest,
+                NTMedicalOvertimeRequest,
                 NTImmediateRosterRequest,
                 NTEmergencyDutyRequest,
                 NTExcessTravelCashRequest,

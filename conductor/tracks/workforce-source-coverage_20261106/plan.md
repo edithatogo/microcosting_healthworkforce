@@ -1150,6 +1150,14 @@ interpretation and need applicable case review.
   - [ ] Distinguish agreement approval, conditions commencement, wage-effective
     and first-full-pay-period dates, including retrospective pay/backpay evidence.
 - [~] Task: Fill profession and employment-basis gaps across all eight jurisdictions.
+  - [x] Bind [QAS qualified ACP roster cases](../../../docs/unit_quote_cli.md#queensland-ambulance-ordinary-fortnights)
+    to the held agreement, September 2026 award and updated Schedule 1.
+    On 17 December 2026 all three PDF fingerprints matched. Each of the
+    seven private Level 2 Band 2 fortnight prices matched its printed cell
+    and passed a separate synthetic comparison in the installed package.
+    The example release remains at Increment 1. Employment type, work
+    pattern and operative end date remain unresolved for real appointments.
+    No screening decision or factual scope changed.
   - [x] Record at least one conditional scope reference in all 96 broad public
     cells across the eight jurisdictions and 12 profession families. See the
     Public screening checkpoint above.

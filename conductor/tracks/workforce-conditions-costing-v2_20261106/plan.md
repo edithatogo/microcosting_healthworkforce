@@ -862,6 +862,16 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] Cover declarative rule interactions, caps, exclusions and unsupported rules;
     no arbitrary code/eval from documents or uploaded configuration.
 - [~] Task: Re-extract relevant verified source batches from the acquisition track.
+  - [x] Qualify [QAS ordinary fortnights](../../../docs/unit_quote_cli.md#queensland-ambulance-ordinary-fortnights)
+    on 17 December 2026. Fifty focused tests passed on Python 3.15.2,
+    including exact accrual, part-time elections, separate casual minimums,
+    weekend interaction, dates and the existing NT overtime CLI. The clean
+    wheel and source-distribution examples outside the checkout reproduced
+    21 API and CLI comparisons over 28 fictional periods for seven increments
+    against independent fractions from the source intake. Five invalid CLI
+    requests wrote no output. Public holidays require resolution of the
+    general four-hour minimum and specific casual terms before use. No
+    accrued hours were cashed out. Real payroll and PSA remain outside scope.
   - [x] Test [three Queensland staff specialist levels](../../reviews/qld-eb11-workbook-reconciliation-20261106.md#staff-specialist-pay-points-and-award-floors)
     against successive award floors. On 17 December 2026 all 24 source
     portfolio tests passed. The source distribution supplied the same
