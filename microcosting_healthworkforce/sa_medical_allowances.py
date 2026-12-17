@@ -1,6 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Review one full-time SA medical award interval before pricing paid hours."""
 
+from calendar import monthrange
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
@@ -96,6 +97,12 @@ _GRADES = _TRAINEES + _CONSULTANTS + _SENIORS
 _FORTNIGHT = timedelta(days=14)
 
 
+def _anniversary(start: date, years: int) -> date:
+    """Clamp 29 February to the last day of the target February."""
+    year = start.year + years
+    return date(year, start.month, min(start.day, monthrange(year, start.month)[1]))
+
+
 class HigherQualification(QuoteModel):
     """Clause 4.3.1 requires both the exams and certified work."""
 
@@ -111,11 +118,7 @@ class HigherQualification(QuoteModel):
         if self.recognition == "granted":
             valid = self.recognition_on <= day
         else:
-            valid = (
-                term.effective_to
-                <= self.recognition_on
-                <= day.replace(year=day.year + 1)
-            )
+            valid = term.effective_to <= self.recognition_on <= _anniversary(day, 1)
         if (
             not valid
             or self.passed_on > self.recognition_on
@@ -161,7 +164,7 @@ class Management(QuoteModel):
 
     def check(self, term: Condition) -> None:
         """Require a new appointment after the five-year term."""
-        end = self.appointed_on.replace(year=self.appointed_on.year + 5)
+        end = _anniversary(self.appointed_on, 5)
         if self.appointed_on > term.effective_from or term.effective_to > end:
             msg = "Management condition lies outside one five-year appointment"
             raise ValueError(msg)

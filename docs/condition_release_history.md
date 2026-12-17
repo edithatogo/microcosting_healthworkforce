@@ -1153,6 +1153,11 @@ ordinary activity object. The calculation splits at Adelaide midnight.
   Set `allowance` to null for duty alone or `continuous_duty` to null
   for an annual allowance alone.
 
+For a 29 February start, this comparison uses 28 February when the
+anniversary year has no leap day. Pending recognition may fall on that
+date. A five-year management term ends just before that date begins.
+Review the convention against the appointment before use.
+
 The salary check tests the declared grade minimum. It cannot decide
 progression, agreement priority, agency eligibility or real payroll dates.
 Part-time and casual terms, mixed intervals, bundled pay and alternate

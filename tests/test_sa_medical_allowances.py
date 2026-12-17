@@ -12,6 +12,8 @@ import pytest
 from microcosting_healthworkforce.conditions import ConditionRelease, EmploymentBasis
 from microcosting_healthworkforce.conditions_cli import main
 from microcosting_healthworkforce.sa_medical_allowances import (
+    HigherQualification,
+    Management,
     SAMedicalRequest,
     cost_sa_medical,
 )
@@ -244,3 +246,42 @@ def test_grade_minimum_and_director_evidence() -> None:
             _case(allowance=dict(director, director={**criteria, **change}))
     with pytest.raises(ValueError, match="Director"):
         _case(allowance=dict(_MANAGEMENT, director=criteria))
+
+
+def test_leap_day_appointment_and_exclusive_end() -> None:
+    """Use February's last day for the exclusive end of the five-year term."""
+    case = _case(allowance=dict(_MANAGEMENT, appointed_on="2024-02-29"))
+    release = _release()
+    assert_that(
+        cost_sa_medical(release, case).result.exact_total == Fraction(3431127, 4940),
+    )
+    if not isinstance(case.allowance, Management):
+        pytest.fail("Expected a management appointment")
+    salary = release.conditions[0]
+    case.allowance.check(salary.model_copy(update={"effective_to": date(2029, 2, 28)}))
+    with pytest.raises(ValueError, match="five-year"):
+        case.allowance.check(
+            salary.model_copy(update={"effective_to": date(2029, 3, 1)}),
+        )
+
+
+def test_leap_day_pending_recognition() -> None:
+    """Use February's last day for the inclusive twelve-month threshold."""
+    term = condition("qualification", "fixed_annual", "4458", "AUD/year").model_copy(
+        update={"effective_from": date(2024, 2, 29), "effective_to": date(2024, 3, 14)},
+    )
+    qualification = HigherQualification.model_validate_json(
+        json.dumps(
+            dict(
+                _HIGHER,
+                passed_on="2024-02-28",
+                certified_from="2024-02-29",
+                recognition_on="2025-02-28",
+            ),
+        ),
+    )
+    qualification.check(term)
+    with pytest.raises(ValueError, match="recognition"):
+        qualification.model_copy(update={"recognition_on": date(2025, 3, 1)}).check(
+            term,
+        )

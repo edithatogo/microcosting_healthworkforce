@@ -4437,3 +4437,11 @@ instalments matched. The installed CLI preserved 30 exact results
 and their request and release identities. All 78 grade floors passed.
 Underpayments of one cent, 30 changed prices and 30 unreviewed scopes
 were rejected. Actual applicability and leave pricing remain separate.
+
+[Review of PR 598](https://github.com/edithatogo/microcosting_healthworkforce/pull/598#discussion_r4968337071)
+identified a 29 February failure in both appointment and recognition
+dates. Both regressions failed on `7424d40`. The calculation now uses the
+last day of February for non-leap anniversaries. All seven focused tests
+passed. The rebuilt wheel reproduced the 30 earlier results and the
+installed CLI accepted both leap-day cases. This convention still needs
+review for any particular employment decision.
