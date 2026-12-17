@@ -212,9 +212,36 @@ retaining baseline values, divided by 25 and the shared productive-time
 factor. All three recalculated means agreed within AUD 0.0000000001.
 Removing a row rejected the declaration and preserved the earlier results.
 
-The example establishes calculation behaviour only. Eligibility evidence,
-the valuation period for actual inputs, distribution calibration and
-scientific acceptance remain open.
+### How the exploratory allowance changes the mean
+
+At `5ba731d` all 25 identity pairs and all 50 superannuation and allowance
+inputs in columns J and R of `Labour - Prices` matched the prepared table.
+The triangular allowance draw has minimum 0, mode 500 and maximum 2,000 AUD
+per year. It cannot reach the workbook allowance in any of the five
+pathologist rows. The table shows the effect on the expected annual mean
+of the **whole equal-weight basket** when replacing each group's inputs
+with that draw, holding everything else fixed.
+
+| Workbook allowance | Rows | Change in annual mean (AUD) |
+| --- | ---: | ---: |
+| Zero | 16 | +533.78 |
+| Positive and within support (R22–R25) | 4 | −158.96 |
+| Above support (R8, R14, R20, R26, R32) | 5 | −5,574.35 |
+| All rows | 25 | −5,199.53 |
+
+To reproduce each group, sum `2500/3 - R` over its cells, divide by 25
+and multiply by `log(1.05/0.95)/0.10`. These are the mean allowance draw
+and the expected reciprocal of the independent productive-time draw.
+Numerical integration of the installed calculator at eight productivity
+nodes confirmed the combined effect. A separate replay varied only the
+four positive in-range allowances. All three differences from the saved
+default means matched the row adjustments within AUD 0.0000000001.
+
+Review the five larger amounts separately before fitting a common prior.
+A [dated WA comparison](../../reviews/workforce-package-qualification-20261202.md#wa-pathologist-arrangement-a-salary-and-development-allowance)
+already exists for R32. The comparison establishes no eligibility for the
+workbook appointment. The valuation periods, eligibility, distribution
+calibration and scientific acceptance remain open.
 
 ### Productive time and shared draws — 17 December 2026
 
