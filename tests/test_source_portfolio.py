@@ -34,13 +34,13 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 431
-_SOURCE_RECORD_COUNT = 277
+_SOURCE_RECORD_COUNT = 278
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
     660,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    272,
+    273,
 )
 
 
@@ -243,6 +243,48 @@ def test_conflicting_cross_batch_identities_are_rejected() -> None:
         )
 
 
+def test_wa_pathologist_edition_chain() -> None:
+    """Trace the order, registered text, variation and successor independently."""
+    portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
+    sources = {record.source_id: record for record in portfolio.sources.records}
+    pathologist = next(
+        scope
+        for scope in portfolio.targets_for(GapTarget("WA", "medical", "public"))
+        if scope.scope_id == "wa-study-pathologist-arrangement-a-2022"
+    )
+    registered, original, varied = (
+        sources[source] for source in pathologist.source_ids
+    )
+    assert_that(pathologist.employer is None and pathologist.pay_point is None)
+    assert_that(
+        pathologist.effective_from == registered.approved_on == date(2022, 9, 2),
+    )
+    assert_that(
+        original.approved_on == registered.approved_on == original.effective_from,
+    )
+    assert_that(original.nominal_expiry == date(2024, 9, 2))
+    assert_that(original.applicability == "unresolved")
+    assert_that(varied.supersedes == (original.source_id,))
+    assert_that(
+        original.supersedes == ("wa-health-ama-medical-practitioners-agreement-2016",),
+    )
+    assert_that(varied.approved_on == date(2024, 3, 28))
+    assert_that(registered.applicability == varied.applicability == "unresolved")
+    assert_that(
+        set(portfolio.related_source_chain(pathologist.scope_id))
+        == {
+            registered.source_id,
+            original.source_id,
+            varied.source_id,
+            "wa-health-ama-medical-practitioners-agreement-2016",
+        },
+    )
+    assert_that(
+        sources["wa-health-ama-medical-practitioners-agreement-2024"].supersedes
+        == (varied.source_id,),
+    )
+
+
 def test_current_batches_reconcile_with_original_decisions() -> None:
     """Exercise the actual reviewed inventories and their source dependencies."""
     root = Path(__file__).resolve().parents[1]
@@ -281,30 +323,6 @@ def test_current_batches_reconcile_with_original_decisions() -> None:
         & {scope.scope_id for scope in portfolio.targets_for(tas_research)},
     )
     sources = {record.source_id: record for record in portfolio.sources.records}
-    pathologist = next(
-        scope
-        for scope in portfolio.targets_for(GapTarget("WA", "medical", "public"))
-        if scope.scope_id == "wa-study-pathologist-arrangement-a-2022"
-    )
-    registered, varied = (sources[source] for source in pathologist.source_ids)
-    assert_that(pathologist.employer is None and pathologist.pay_point is None)
-    assert_that(
-        pathologist.effective_from == registered.approved_on == date(2022, 9, 2),
-    )
-    assert_that(varied.approved_on == date(2024, 3, 28))
-    assert_that(registered.applicability == varied.applicability == "unresolved")
-    assert_that(
-        set(portfolio.related_source_chain(pathologist.scope_id))
-        == {
-            registered.source_id,
-            varied.source_id,
-            "wa-health-ama-medical-practitioners-agreement-2016",
-        },
-    )
-    assert_that(
-        sources["wa-health-ama-medical-practitioners-agreement-2024"].supersedes
-        == (varied.source_id,),
-    )
     nt_medical = sources["nt-medical-2026"]
     assert_that(
         portfolio.related_source_chain("nt-health-aeromedical-retrieval-consultant")
@@ -769,6 +787,7 @@ def assert_held_historical_links(
         "HIST-062": ("vic-medical-scientists-agreement-2021-2025",),
         "HIST-063": (
             "wa-health-ama-medical-practitioners-agreement-2022-registration",
+            "wa-health-ama-medical-practitioners-agreement-2022-registered",
             "wa-health-ama-medical-practitioners-agreement-2022-varied-2024",
         ),
         "HIST-067": (
@@ -823,7 +842,14 @@ def assert_held_historical_links(
         == "possible_counterpart_different_jurisdiction",
     )
     for candidate_id, relations in (
-        ("HIST-063", ["registration_order", "later_variation"]),
+        (
+            "HIST-063",
+            [
+                "registration_order",
+                "registered_agreement_counterpart",
+                "later_variation",
+            ],
+        ),
         (
             "HIST-067",
             [

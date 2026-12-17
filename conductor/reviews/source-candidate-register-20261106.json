@@ -1457,6 +1457,12 @@
           "historical_copy_byte_identity": "unknown"
         },
         {
+          "source_id": "wa-health-ama-medical-practitioners-agreement-2022-registered",
+          "sha256": "b5875a85dce3b21fde75f23950fd122356ec1a67bcbc5fdeeb9fcd0957d0de16",
+          "relation": "registered_agreement_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
           "source_id": "wa-health-ama-medical-practitioners-agreement-2022-varied-2024",
           "sha256": "9f8075a5df9ae1a67fa2cbf1a6ada1aa21860148b651a4a1bbb060d65f5e27d0",
           "relation": "later_variation",
@@ -1465,7 +1471,7 @@
       ],
       "applicability_status": "unresolved",
       "issues": [
-        "The Commission supplies the original registration order and the agreement varied in March 2024. The exact archived copy remains unresolved."
+        "WA Health supplies the registered text. The Commission supplies the registration order and March 2024 variation. No fingerprint establishes which file the study used."
       ],
       "historical_commit": "b486e6d"
     },

@@ -118,6 +118,40 @@ def test_pathologist_development_comparison(tmp_path: Path) -> None:
     )
 
 
+def test_wa_development_requires_both_editions_and_an_arrangement_review(
+    sources: SourceRegistry,
+    catalog: WorkbookCatalog,
+) -> None:
+    """The same printed amount is one reference, with a conditional pay basis."""
+    rows = [r for r in review_development(catalog, sources) if r["cell"] == "R32"]
+    (wa,) = rows
+    editions = TypeAdapter(list[dict[str, str]]).validate_python(wa["sources"])
+    original, varied = editions
+    assert_that(
+        original["source_id"]
+        == "wa-health-ama-medical-practitioners-agreement-2022-registered",
+    )
+    assert_that(
+        original["sha256"]
+        == "b5875a85dce3b21fde75f23950fd122356ec1a67bcbc5fdeeb9fcd0957d0de16",
+    )
+    assert_that("36" in original["citation"] and "38" in varied["citation"])
+    assert_that(original["sha256"] != varied["sha256"])
+    assert_that("27(13)" in str(wa["evidence_needed"]))
+    assert_that("no election" in str(wa["evidence_needed"]))
+    for edition in editions:
+        altered = SourceRegistry(
+            records=tuple(
+                r.model_copy(update={"sha256": "0" * 64})
+                if r.source_id == edition["source_id"]
+                else r
+                for r in sources.records
+            ),
+        )
+        with pytest.raises(ValueError, match="R32"):
+            review_development(catalog, altered)
+
+
 def test_other_development_inputs(
     catalog: WorkbookCatalog,
     sources: SourceRegistry,
@@ -135,8 +169,15 @@ def test_other_development_inputs(
             for r in remaining.values()
         ),
     )
-    for k in ("R22", "R23", "R24", "R25"):
+    for k, marker in {
+        "R22": "clinical assistant",
+        "R23": "HP2",
+        "R24": "administration",
+        "R25": "bioinformatics",
+    }.items():
         r = remaining.pop(k)
+        assert_that(marker in str(r["evidence_needed"]))
+        assert_that("C42" in str(r["evidence_needed"]))
         assert_that(r["reference_aud"] == r["workbook_aud"] == "1826.00")
         assert_that(
             r["comparison"] == "same_number" and r["basis"] == "allowance_table",

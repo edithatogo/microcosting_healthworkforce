@@ -931,9 +931,24 @@ reproduced the documented synthetic receipt and the three source examples.
     progression and date rules with exact clause/page/table evidence.
   - [ ] Preserve original wording/context privately, verify OCR against the page
     where needed, and record method/reviewer/uncertainty and ambiguous eligibility.
-  - [ ] Reuse frozen GHA evidence after hash/rights checks; category-specific QLD
+  - [x] Reuse frozen GHA evidence after hash/rights checks; category-specific QLD
     development allowance and WA Arrangement A evidence do not establish universal
     eligibility. No empirical prior/dependence calibration is inferred.
+    On 17 December the private review verified all eight retained GHA
+    public-source hashes, preserved three unavailable entries and matched
+    the QLD HPDO3 and WA 2022 PDF hashes against the role review. No right
+    to redistribute the documents was established. Source bytes and private
+    records stayed outside the release. The
+    [registered WA and QLD comparisons](../../../docs/condition_release_history.md#registered-wa-agreement-and-queensland-role-checks)
+    preserve the separate evidence requirements for each role.
+
+    Thirteen focused tests passed on Python 3.15.2. With the installed wheel
+    and extracted source archive, the registered WA text reproduced exactly
+    163333/1040 and 12982/65 AUD for one fictional ordinary hour on 1 November
+    2022 at consultant years 1 and 9. Static and dated calculations agreed
+    with the retained variation results under the same 52-week assumption.
+    The candidate retained 67 wage references and 25 development rows. All
+    576 broad defaults and all development rows remain excluded.
   - [x] Keep entitlements, observed utilisation, analyst assumptions, statistical
     weights and uncertainty distributions as different typed record classes.
     The [capacity and weighting example](../../../docs/costing_v2_foundation.md#paid-capacity-and-replacement-cover-scenarios)
