@@ -34,8 +34,19 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 470
-_SOURCE_RECORD_COUNT = 301
+_FINE_SCOPE_COUNT = 478
+_SOURCE_RECORD_COUNT = 307
+_NSW_LAB_AWARDS = (
+    "nsw-professional-salaries-2021-archive",
+    "nsw-professional-salaries-2022-archive",
+    "nsw-professional-salaries-2023-archive",
+    "nsw-professional-salaries-2024-archive",
+    "nsw-irc-770-c9400",
+    "nsw-industrial-gazette-2022-11-04",
+    "nsw-irc-770-c9688",
+    "nsw-irc-770-c9901",
+    "nsw-health-professional-salaries-award-2025",
+)
 _SA_MEDICAL_REVISIONS = (
     "sa-medical-officers-award-swc-2022",
     "sa-medical-officers-award-swc-2023",
@@ -44,10 +55,10 @@ _SA_MEDICAL_REVISIONS = (
 )
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
-    699,
+    707,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    294,
+    300,
 )
 
 
@@ -515,6 +526,43 @@ def test_nsw_historical_awards_keep_pay_points_and_operative_dates_separate() ->
         assert_that(record.applicability == "unresolved")
 
 
+def test_nsw_lab_series_preserve_groups_and_periods() -> None:
+    """Separate the five annual scales, hourly analysts and two weekly scales."""
+    portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
+    targets = portfolio.targets_for(
+        GapTarget("NSW", "health_science_pathology", "public"),
+    )
+    lab = [t for t in targets if t.scope_id.startswith("nsw-lab-series-")]
+    expected = {
+        ("Transferred staff Grade 1", "Years 1 to 6 per annum"),
+        ("Transferred staff Grade 2", "Years 1 to 4 per annum"),
+        ("Transferred staff Grade 3", "Years 1 to 3 per annum"),
+        ("Transferred staff Grade 4", "Years 1 to 3 per annum"),
+        ("Transferred staff Grade 5", "Years 1 to 2 per annum"),
+        ("Part-Time Graduate Analyst", "Per hour"),
+        ("Hospital Scientist (Scientific Officer)", "Years 1 to 8 per week"),
+        (
+            "Senior or Chief Hospital Scientist (Senior Scientific Officer)",
+            "Years 1 to 8 per week",
+        ),
+    }
+    assert_that(len(lab) == len(expected))
+    assert_that({(t.classification, t.pay_point) for t in lab} == expected)
+    sources = {r.source_id: r for r in portfolio.sources.records}
+    for target in lab:
+        assert_that(target.source_ids == _NSW_LAB_AWARDS)
+        assert_that(target.effective_from is None and target.employer is None)
+        if target.classification == "Part-Time Graduate Analyst":
+            assert_that(target.employment_type == "part_time")
+    for k in _NSW_LAB_AWARDS[:4]:
+        assert_that(sources[k].authority == "unverified")
+    for k in _NSW_LAB_AWARDS[4:]:
+        assert_that(sources[k].authority == "primary")
+    for k in _NSW_LAB_AWARDS:
+        assert_that(sources[k].applicability == "unresolved")
+        assert_that(sources[k].effective_from is None)
+
+
 def test_nsw_science_pay_points_keep_their_distinct_instruments() -> None:
     """Preserve pay points, staff transfer restrictions and unresolved eligibility."""
     portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
@@ -792,6 +840,54 @@ def assert_archived_counterparts_preserved(
         assert_that(result["applicability_status"] == "unresolved")
 
 
+def assert_linked_editions(
+    reference: dict[str, JsonValue],
+    source_ids: tuple[str, ...],
+    source_by_id: dict[str, dict[str, JsonValue]],
+) -> None:
+    """Match each archive to exactly one held edition, including historical series."""
+    rows = TypeAdapter(list[dict[str, JsonValue]])
+    assert_that(reference["holding_status"] == "referenced_only_not_held")
+    assert_that(reference["applicability_status"] == "unresolved")
+    links = rows.validate_python(reference["related_held_sources"])
+    archives = rows.validate_python(reference.get("archived_counterparts", []))
+    if reference["candidate_id"] == "HIST-001":
+        official_copy = TypeAdapter(dict[str, JsonValue]).validate_python(
+            reference["official_counterpart"],
+        )
+        assert_that(
+            official_copy["sha256"] == source_by_id[source_ids[-1]]["sha256"],
+        )
+    archived_ids = [
+        link["sha256"]
+        for link in links
+        if link["relation"] == "historical_filename_archive"
+    ]
+    if archived_ids:
+        assert_that(archived_ids == [a["sha256"] for a in archives])
+    for link, source_id in zip(links, source_ids, strict=True):
+        held = source_by_id[source_id]
+        assert_that(link["source_id"] == source_id)
+        assert_that(link["sha256"] == held["sha256"] and held["holding"] == "held")
+        assert_that(link["handoff_status"] == "matched")
+        assert_that(link["historical_copy_byte_identity"] == "unknown")
+        assert_that(held["applicability"] == "unresolved")
+        if link["relation"] == "historical_filename_archive":
+            (archive,) = (a for a in archives if a["sha256"] == held["sha256"])
+            assert_that(archive["sha256"] == held["sha256"])
+            assert_that(archive["archive_uri"] == held["uri"])
+            assert_that(archive["retrieved_at"] == held["retrieved_at"])
+            if source_id.startswith("nsw-"):
+                assert_that(held["authority"] == "unverified")
+                assert_that(held["effective_from"] is None)
+        elif "official_counterpart" in reference:
+            official = TypeAdapter(dict[str, JsonValue]).validate_python(
+                reference["official_counterpart"],
+            )
+            assert_that(official["sha256"] == held["sha256"])
+            assert_that(reference["official_identifier_source"] == held["uri"])
+
+
 def assert_held_historical_links(
     historical: list[dict[str, JsonValue]],
     sources: list[dict[str, JsonValue]],
@@ -799,7 +895,7 @@ def assert_held_historical_links(
     """Match held counterparts without accepting the original copy or scope."""
     rows = TypeAdapter(list[dict[str, JsonValue]])
     linked_ids = {
-        "HIST-001": ("nsw-professional-salaries-2022-archive",),
+        "HIST-001": _NSW_LAB_AWARDS[:3],
         "HIST-002": (
             "nsw-health-professional-award-2025",
             "nsw-health-professionals-2021-archive",
@@ -861,30 +957,7 @@ def assert_held_historical_links(
     references = {str(row["candidate_id"]): row for row in historical}
     for candidate_id, source_ids in linked_ids.items():
         reference = references[candidate_id]
-        assert_that(reference["holding_status"] == "referenced_only_not_held")
-        assert_that(reference["applicability_status"] == "unresolved")
-        links = rows.validate_python(reference["related_held_sources"])
-        for link, source_id in zip(links, source_ids, strict=True):
-            held = source_by_id[source_id]
-            assert_that(link["source_id"] == source_id)
-            assert_that(link["sha256"] == held["sha256"] and held["holding"] == "held")
-            assert_that(link["handoff_status"] == "matched")
-            assert_that(link["historical_copy_byte_identity"] == "unknown")
-            assert_that(held["applicability"] == "unresolved")
-            if link["relation"] == "historical_filename_archive":
-                (archive,) = rows.validate_python(reference["archived_counterparts"])
-                assert_that(archive["sha256"] == held["sha256"])
-                assert_that(archive["archive_uri"] == held["uri"])
-                assert_that(archive["retrieved_at"] == held["retrieved_at"])
-                if source_id.startswith("nsw-"):
-                    assert_that(held["authority"] == "unverified")
-                    assert_that(held["effective_from"] is None)
-            elif "official_counterpart" in reference:
-                official = TypeAdapter(dict[str, JsonValue]).validate_python(
-                    reference["official_counterpart"],
-                )
-                assert_that(official["sha256"] == held["sha256"])
-                assert_that(reference["official_identifier_source"] == held["uri"])
+        assert_linked_editions(reference, source_ids, source_by_id)
     for source_id, trigger in zip(
         linked_ids["HIST-036"],
         ("1 July 2019", "1 July 2021", "1 July 2022"),

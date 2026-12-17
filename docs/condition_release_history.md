@@ -464,10 +464,33 @@ quote = published_allowance_quote(
 
 The end date is exclusive. The interval must fit one priced
 column. Split a request at a rate change and keep each quote with its own
-quantities. The helper rejects comparison columns, annual amounts and
-first-full-period columns. It preserves the printed denominator. A `night`, a
+quantities. The helper rejects comparison columns and annual amounts.
+It preserves the printed denominator. A `night`, a
 single `day_or_night` duty and a `day_and_night` duty covering 24 hours
 are distinct units. Do not convert between them or add alternative rates.
+
+For a *first full pay period* column, supply the rule and the complete
+calendar used to determine that interval. Set `rule.rule_id` to the
+allowance ID and use the printed trigger at payroll-local midnight.
+For example, after reviewing a fictional pay period from 1 to 15 June
+and a price per week, quote its first week as follows.
+
+```python
+quote = published_allowance_quote(
+    grid,
+    rule.rule_id,
+    period=(date(2026, 6, 1), date(2026, 6, 8)),
+    known_from=date(2026, 12, 18),
+    sources=registry,
+    first_full=(rule, calendar),
+)
+```
+
+Both payroll boundaries must be local midnights. The quote must fit
+inside the first complete period and stop by the next printed trigger.
+Keep the grid, rule and calendar with the quote. Its citation identifies
+the grid and resolved period by digest. Supply the number of eligible
+weeks separately. This step cannot determine eligibility or prorate a week.
 
 When a source says *first pay period* and leaves out *full*, retain
 `first_pay_period`. Check the payroll evidence for that appointment

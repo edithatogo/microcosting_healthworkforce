@@ -3709,3 +3709,24 @@ The installed handoff matched 262 of 294 distinct files covering 266 of
 301 source IDs. The same 32 missing files affect 40 fine scopes. The
 470 fine scopes and 699 broad links remain unchanged. Actual appointment
 coverage and pay dates still need evidence.
+
+### NSW laboratory salary schedules — 18 December 2026
+
+- [x] Link five transferred grades, the part-time analyst and both
+  hospital scientist series. Check the workbook endpoints on both sheets.
+
+For each July trigger from 2021 through 2026 the private review traced
+18 annual, one hourly and 16 weekly wages, plus one separate weekly
+qualification allowance. Poppler and MuPDF agreed on 360 printed cells
+including overlaps. The Commission's C9400, C9688 and C9901 records
+also matched all 108 selected cells in the three corresponding archive
+copies. The Commission's index links those records over HTTP. The
+independent archived PDFs matched their capture digests. Archive records
+remain unverified for costing. The [workbook comparison](../../reviews/nsw-2022-workbook-source-reconciliation-20261106.md#six-salary-columns-checked-on-18-december-2026)
+retains the row 19 date mismatch and the original denominators.
+
+The installed handoff matched 268 of 300 distinct files, covering 272
+of 307 source IDs. Eight additional scopes bring the inventory to 478
+with 707 links. The same 32 missing files affect 40 scopes. All 576 broad
+combinations still default to exclusion. Transfer status, appointments,
+progression, allowance qualifications and actual pay dates remain open.
