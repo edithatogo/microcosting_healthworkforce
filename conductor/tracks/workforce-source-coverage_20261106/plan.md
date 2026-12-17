@@ -3807,3 +3807,33 @@ shift penalties only if they exceed the ceiling. Review clause 76
 (p. 73) and clauses 88.2–88.3 (p. 86) separately for any payment.
 The [source register](../../reviews/workforce-nt-recreation-sources.json)
 pins both inputs and leaves the candidate grid unchanged.
+
+### SA medical officer allowance criteria — 18 December 2026
+
+- [x] Check Schedule 1 Parts I, III, VIII and IX and the allowance
+  criteria in clause 4.3 across the [six editions](#sa-medical-officer-award-editions--18-december-2026).
+
+The [October 2026 consolidation](https://www.saet.sa.gov.au/app/uploads/2026/10/0394p.pdf#page=9)
+illustrates the checks. In each retained edition the published salary
+minima on PDF pp. 38–39 and five annual prices on pp. 41–42 matched
+the extracted rows. The 13 supported grades per edition span resident
+years 6 and 7+, registrar years 3 and 4, consultants at levels 1–4
+and senior consultants at levels 5–9.
+
+- Clauses 4.1.2 and 4.3.1, p. 9. Review the fortnightly calendar,
+  trainee level, specialist examinations, recognition and date of
+  certified additional duties. Exclude Senior Registrars.
+- Clause 4.3.2, pp. 10–12. Review the active clinical role, actual
+  responsibilities, appointment and renewal independently. For Clinical
+  Services Director verify the indexed budget, budgeted workforce,
+  divisional responsibilities, strategy, qualifying direct reports,
+  CEO reporting and executive membership. Limit this path to Senior
+  Consultants. Assess other roles separately.
+- Clause 4.3.3, p. 12. Require advance joint determination and periodic
+  review of essential continuous care. Exclude competing on-call or
+  recall circumstances. Only managerial pay joins the salary base.
+  Check leave treatment separately.
+
+The six source hashes matched. All 30 candidate cells still require
+review. An accepted synthetic interval verifies no actual employee or
+historical workbook appointment.
