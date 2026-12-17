@@ -4036,3 +4036,25 @@ changed. With a fictional verified source, the installed API and CLI
 agreed exactly on AUD 13.245 for a single duty and AUD 23.475 for two
 hourly quantities on opposite sides of a price change. No real payment
 or retrospective adjustment was selected.
+
+### Measured expenses and health duties — 18 December 2026
+
+- [x] Preserve nine additional units in the
+  [calendar quote path](../../../docs/condition_release_history.md#review-a-calendar-allowance-for-a-snapshot-or-dated-events).
+  Check the [NT health crosswalk](../workforce-source-coverage_20261106/plan.md#nt-health-allowance-crosswalk--18-december-2026)
+  without converting printed quantities or selecting an employee rate.
+
+The 88 focused tests passed. The clean Python 3.15.2 installation
+reproduced the previous bundle byte for byte. With a fictional verified
+source the API and CLI both returned AUD 23.0625 for nine quantities and
+AUD 31.50 for 18 dated events across a price change. The API rejected
+nine mismatched units.
+
+The private review retained all 26 determination quotes as candidates.
+The installed helper rejected premature dates, all 12 annual amounts and
+106 agreement comparison cells. Release checks rejected each candidate,
+including after changing its status alone. The expanded bundle contains
+3,281 wage and 146 allowance rows. Of these, 3,134 wage and 104 allowance
+rows have matching files, including comparisons. The missing medical
+agreement still affects three batches. No appointment, retrospective
+payment or default price was approved.

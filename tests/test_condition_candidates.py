@@ -181,6 +181,60 @@ def test_published_allowance_quote() -> None:
         )
 
 
+@pytest.mark.parametrize(
+    "unit",
+    [
+        "accommodation_night",
+        "meal",
+        "day",
+        "week",
+        "fortnight",
+        "km",
+        "shift",
+        "body",
+        "post_mortem",
+    ],
+)
+def test_measured_allowance_units(unit: str) -> None:
+    """Keep each measured price separate from duty and annual payment bases."""
+    start = date(2026, 1, 1)
+    end = date(2026, 1, 2)
+    row = {
+        "allowance_id": "expense",
+        "label": "Synthetic expense",
+        "scope": "Reviewed quantities",
+        "citation": "Table 4",
+        "unit": unit,
+        "payment_basis": "per_unit",
+        "amounts_aud": ("0.675",),
+    }
+    grid = PublishedAllowanceCandidates(
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        schedules=(
+            PublishedAllowanceSchedule(
+                schedule_id="rates",
+                columns=(
+                    PublishedAllowanceDate(trigger_on=start, date_basis="calendar"),
+                ),
+                rates=(PublishedAllowanceRate.model_validate(row),),
+            ),
+        ),
+    )
+    quote = published_allowance_quote(
+        grid,
+        "expense",
+        period=(start, end),
+        known_from=end,
+        sources=SourceRegistry(records=(source(),)),
+    )
+    assert_that(quote.unit == unit and quote.amount == Decimal("0.675"))
+    assert_that(quote.status == "candidate")
+    for basis in ("per_duty", "fortnightly"):
+        with pytest.raises(ValueError, match="payment basis"):
+            PublishedAllowanceRate.model_validate({**row, "payment_basis": basis})
+
+
 def test_first_full_allowance_candidate() -> None:
     """Select one printed rate without granting a payment or losing its gaps."""
     zone = ZoneInfo("Australia/Brisbane")
