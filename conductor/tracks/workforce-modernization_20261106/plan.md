@@ -253,6 +253,40 @@ parity, the conditional precision diagnostic or the migration closure:
 - [~] Define and assess a Monte Carlo tail-precision target, and qualify any
   updated model and reference evidence before scientific acceptance.
 
+  - [x] Evaluate [both annual endpoints across independent runs](../../../docs/psa_precision.md#check-both-endpoints-across-runs)
+    with dependent iterations permitted within each run. Commit
+    `44e6c8b` shares the interpolation and binomial rank calculation
+    with the individual percentile check. The CLI defaults are unchanged.
+
+    On 18 December 2026 the installed Python 3.15.2 wheel used the
+    retained 25-row preparation. The check fixed an illustrative
+    AUD 500 maximum absolute error for the two endpoints before sampling.
+    It used seeds 2026121800 through 2026121899 for each run length,
+    the legacy and bounded productive-time scenarios, independence and
+    four rank pairings, and six weighting choices. Compare each case with
+    its fixed numerical reference. For the joint check, take the greatest
+    error across all 60 cases for each seed, then the second largest
+    of those 100 errors. This gives a one-sided 95% upper confidence
+    bound for the 95th percentile of that maximum.
+
+    | Iterations | Cases meeting target | Seeds within target for all cases | Joint upper bound |
+    |---:|---:|---:|---:|
+    | 1,000 | 47/60 | 18/100 | AUD 1,368.11 |
+    | 10,000 | 60/60 | 100/100 | AUD 430.00 |
+
+    At 1,000 iterations all ten pathologist comparisons missed the
+    benchmark. The legacy independent equal-row basket also missed it.
+    For this comparison use 10,000 iterations. The check excludes
+    numerical reference uncertainty and does not set a decision tolerance.
+
+    The installed sampler supplied the draws. A weighted reduction of the
+    Year 0 formula supplied the outcomes. Two full 1,000-iteration API runs
+    agreed with the reduction within AUD 0.000000001. NumPy reproduced
+    the endpoint bounds across both run lengths. Exact binomial counts
+    agreed on the upper ranks for 501 run counts. All 41 focused tests
+    passed, along with Ruff, strict typing and Bandit. The original annual
+    analysis, input assumptions and scientific acceptance remain open.
+
   A reusable conditional assessment can report binomial order-statistic
   bounds for one percentile of existing draws and compare their half-width
   against a caller-supplied target. The illustrative target is not an approved

@@ -393,9 +393,10 @@ needs common sharing and at least two distinct sampled values.
 
 Only this mode buffers the sampled parameter rows before costing.
 `draw_application` records the pairing and marks iterations as dependent.
-Use the result to compare scenario percentiles. The binomial precision
-diagnostic assumes independent iterations and does not apply here. Pairing
-does not estimate correlations or establish a plausible joint model.
+Use the result to compare scenario percentiles. For precision, [check both
+endpoints across independent runs](docs/psa_precision.md#check-both-endpoints-across-runs).
+The single-run diagnostic requires independent iterations. Pairing does
+not estimate correlations or establish a plausible joint model.
 Omit `rank_pairing` for the original independent draws.
 
 ## Static and dynamic microcosting
