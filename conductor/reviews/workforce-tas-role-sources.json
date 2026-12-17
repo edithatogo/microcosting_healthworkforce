@@ -395,6 +395,66 @@
       "sha256": "c9adca0ed7718eb4535b29004d7b15191c905dd458e8f99660f289821b91a739",
       "retrieved_at": "2026-12-03T00:02:11Z",
       "reason": "Paragraph 4 and the consolidated order describe the August variation timing differently for some clauses. Confirm the applicable date before pricing a transition."
+    },
+    {
+      "source_id": "tas-ambulance-award-s004-2025",
+      "title": "Ambulance Tasmania Award",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/833641/T15243-No-3-of-2025-Ambulance-Tasmania-Award-.-S004.pdf",
+      "edition": "S004, T15243, consolidated order No. 3 of 2025. Part II clause 2(a), PDF page 13. Internet Archive capture 20251126060724.",
+      "approved_on": "2025-09-23",
+      "jurisdiction": "TAS",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "484ea13f9014a8c424dcaedbfa212b1176f25baebd442b847c89c7e066011dc5",
+      "retrieved_at": "2026-12-17T16:00:02Z",
+      "reason": "Pre-registration salary evidence only. Confirm the former increment, qualifying fortnight and later registration or translation before use."
+    },
+    {
+      "source_id": "tas-health-human-services-award-s177-2025",
+      "title": "Health and Human Services (Tasmanian State Service) Award",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0011/833672/T15244-No-4-of-2025-Health-and-Human-Services-Tasmanian-State-Service-Award-S177-.pdf",
+      "edition": "S177, T15244, consolidated order No. 4 of 2025. Part II clause 1(a), PDF page 10. Internet Archive capture 20251130015832.",
+      "approved_on": "2025-09-23",
+      "jurisdiction": "TAS",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "37e3d0c40dbaa106d74bb980caf900d7ee6fa84b72c11d04070d4eed33197d60",
+      "retrieved_at": "2026-12-17T16:00:11Z",
+      "reason": "Check the employer and branch under the applicable agreement, later variations and pay dates. Keep the separate State Service award distinct."
+    },
+    {
+      "source_id": "tas-medical-award-s099-2025",
+      "title": "Medical Practitioners (Tasmanian State Service) Award",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0007/831319/T15140-No-1-of-2025-Medical-Practitioners-Tasmanian-State-Service-Award-S0991.pdf",
+      "edition": "S099, T15140, consolidated order No. 1 of 2025. Part II clause 12(a), PDF page 9. Internet Archive capture 20251130021110.",
+      "approved_on": "2025-09-23",
+      "jurisdiction": "TAS",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "77665e2d83d56f1134556078804fe162f3b261e453ee184819e96ea0dba0d8cd",
+      "retrieved_at": "2026-12-17T16:00:25Z",
+      "reason": "Review clauses 12 and 32 together. Confirm the relevant 76 or 80 hour basis and any registrar training time separately."
+    },
+    {
+      "source_id": "tas-state-service-award-s085-2025",
+      "title": "Tasmanian State Service Award",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0003/833682/T15245-No-2-of-2025-Tasmanian-State-Service-Award-S085.pdf",
+      "edition": "S085, T15245, consolidated order No. 2 of 2025. Part II clause 1(a), PDF page 11. Internet Archive capture 20251116073356.",
+      "approved_on": "2025-09-23",
+      "jurisdiction": "TAS",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "abc6388175b47b468b2925d5bce661baff537f683c9747f8cef8d17bf95daf8e",
+      "retrieved_at": "2026-12-17T16:00:35Z",
+      "reason": "Check the agency under clause 18.1 of the allied health agreement. Do not infer the part-time divisor or apply this edition to a Department of Health appointment."
     }
   ]
 }

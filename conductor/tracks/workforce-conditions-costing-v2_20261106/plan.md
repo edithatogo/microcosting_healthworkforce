@@ -4138,3 +4138,36 @@ receipts. The 76-hour comparison and 1,976 paid hours per year are
 illustrative. Actual roster, coverage and loadings remain open.
 The 385 fixed-share ACT results, 270 transitions and their saved
 reviews and CLI receipts retained their previous values and hashes.
+
+### Tasmanian salary schedule checks — 18 December 2026
+
+- [x] Check the applicable salary calculations from an installed package
+  with separate agreement and award references.
+
+Use the [dated source table](../workforce-source-coverage_20261106/plan.md#tasmanian-salary-conversion-sources--18-december-2026)
+with the [weekday calculation](../../../docs/condition_release_history.md#use-a-financial-year-weekday-count).
+The installed comparison used consecutive Hobart fortnights anchored at
+midnight on 20 November 2023. For each published trigger, take the first
+full fortnight, keep the agreement's annual amount, and cite the award
+separately. Supply a fictional 38-hour week and 1,976 paid hours per year.
+
+All 291 salary snapshots matched ten times annual pay divided by the
+Monday-to-Friday count from an independent monthly calendar. Each
+two-hour activity matched 2/76 of its full-fortnight result. The 2023
+nursing starts used 260 weekdays, the September 2027 allied-health
+starts used 262 and the others used 261. The 162 alternate agency
+comparisons retained distinct source hashes and produced the same
+fortnightly totals. They do not add salary rows.
+
+The first 183 cases used the corresponding historical orders. The
+remaining 108 allied-health cases carry the 2025 rule forward for
+comparison. All 291 unresolved agreement checks failed as expected.
+Accepting only the fictional agreement still left all 291 awards
+unverified and prevented release. The CLI matched the snapshot and
+activity results for all eleven source and date combinations.
+The source export retained the prior workbook lineage, wage and
+allowance values and exclusions. All 35 focused tests passed.
+
+Check employment type, later orders, roster and registration before
+using these examples. The comparison excludes registrar training,
+part-time and casual conversion, and actual progression decisions.

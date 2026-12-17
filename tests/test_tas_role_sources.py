@@ -229,6 +229,7 @@ def test_tas_medical_wages_preserve_distinct_schedules_and_triggers() -> None:
             "tas-medical-2022",
             "tas-medical-2025",
             "tas-medical-2025-decision",
+            "tas-medical-award-s099-2025",
             "tas-salaried-medical-2019",
         ),
     }
@@ -393,3 +394,47 @@ def test_tas_ambulance_wages_keep_legacy_increments_and_later_salary_columns() -
     ]
     assert_that(Counter(row.trigger_on for row in cso) == {current: 4, scheduled: 4})
     assert_that(all("Merged classification cells" in row.citation for row in cso))
+
+
+def test_tas_fortnightly_salary_sources_preserve_separate_award_scopes() -> None:
+    """A shared calculation does not make awards interchangeable."""
+    portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
+    by_id = {r.source_id: r for r in portfolio.sources.records}
+    nursing = {f"tas-nurses-midwives-award-s198-{year}" for year in (2023, 2024, 2025)}
+    health = "tas-health-human-services-award-s177-2025"
+    state = "tas-state-service-award-s085-2025"
+    ambulance = "tas-ambulance-award-s004-2025"
+    medical = "tas-medical-award-s099-2025"
+    editions = nursing | {health, state, ambulance, medical}
+    expected = {
+        "tas-public-registered-nurse-midwife-grade3": nursing,
+        "tas-medical-2025-schedule-1": {medical},
+        "tas-doh-intensive-care-paramedic": {ambulance},
+        "tas-doh-ahp-pharmacist-level1-2": {health},
+        "tas-doh-ahp-medical-scientist-level1-2": {health},
+        "tas-doh-occupational-therapy-education-lead-ahp4": {health},
+        "tas-doh-launceston-medical-scientist-research-ahp1-2": {health},
+        "tas-doh-dental-assistant": {health},
+        "tas-doh-administrative-assistant": {health},
+        "tas-doh-tasequip-maintenance": {health},
+    }
+    actual = {
+        row.scope_id: linked
+        for row in portfolio.inventory.targets
+        if (linked := editions.intersection(row.source_ids))
+    }
+    assert_that(actual == expected)
+    assert_that(len({by_id[key].sha256 for key in editions}) == len(editions))
+    for key in editions:
+        award = by_id[key]
+        assert_that(award.jurisdiction == "TAS")
+        assert_that(award.authority == "primary" and award.holding == "held")
+        assert_that(award.applicability == "unresolved")
+        assert_that(award.verified_through is None)
+        assert_that("Internet Archive capture" in award.edition)
+        if key.endswith("-2025"):
+            assert_that(award.approved_on == date(2025, 9, 23))
+            assert_that(award.effective_from is None)
+    for start in (date(2023, 12, 1), date(2024, 11, 15)):
+        edition = by_id[f"tas-nurses-midwives-award-s198-{start.year}"]
+        assert_that(edition.effective_from == start)

@@ -992,6 +992,53 @@
       "sha256": "b5d207df1354e278477cfdd0e189dc108e447294165030d2e3b617cca5c9f0a9",
       "retrieved_at": "2026-12-03T10:29:02Z",
       "reason": "This is an index series, not an employment instrument. Select and substantiate the applicable index frequency and publication vintage before using it in a wage scenario."
+    },
+    {
+      "source_id": "tas-nurses-midwives-award-s198-2023",
+      "title": "Nurses and Midwives (Tasmanian State Service) Award",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0006/758355/T15085-No-6-of-2023-Nurses-and-Midwives-Tasmanian-State-Service-Award-.S198.pdf",
+      "edition": "S198, T15085, consolidated order No. 6 of 2023. Part II clause 6(a), PDF page 20. Internet Archive capture 20250326084939.",
+      "approved_on": "2023-11-30",
+      "jurisdiction": "TAS",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "fa6c1da2139619e6e9b099dbd714350fbe29914b58c07e2d61905edb9c2c0a2f",
+      "retrieved_at": "2026-12-17T16:01:06Z",
+      "effective_from": "2023-12-01",
+      "reason": "Confirm the dated agreement, grade, appointment and fortnight. Review the separate part-time and casual rules on PDF page 21 before deriving any hourly rate."
+    },
+    {
+      "source_id": "tas-nurses-midwives-award-s198-2024",
+      "title": "Nurses and Midwives (Tasmanian State Service) Award",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0010/793891/T15175-No-4-of-2024-Nurses-and-Midwives-Tasmanian-State-Service-Award-.S198.pdf",
+      "edition": "S198, T15175, consolidated order No. 4 of 2024. Part II clause 6(a), PDF page 20. Internet Archive capture 20251130021519.",
+      "approved_on": "2024-11-21",
+      "jurisdiction": "TAS",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "98d6020e9c4087a285dab7ca46ea140e52a19d29bd758f3b0f3bc6020ef1866b",
+      "retrieved_at": "2026-12-17T16:00:53Z",
+      "effective_from": "2024-11-15",
+      "reason": "Confirm the dated agreement, grade, appointment and fortnight. Review the separate part-time and casual rules on PDF page 21 before deriving any hourly rate."
+    },
+    {
+      "source_id": "tas-nurses-midwives-award-s198-2025",
+      "title": "Nurses and Midwives (Tasmanian State Service) Award",
+      "uri": "https://www.tic.tas.gov.au/__data/assets/pdf_file/0009/833643/T15243-No-2-of-2025-Nurses-and-Midwives-Tasmanian-State-Service-Award-.S198.pdf",
+      "edition": "S198, T15243, consolidated order No. 2 of 2025. Part II clause 6(a), PDF page 20. Internet Archive capture 20251130021501.",
+      "approved_on": "2025-09-23",
+      "jurisdiction": "TAS",
+      "kind": "state award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "95651c95c63eb4504d7df1519f9708df45c9da16e9b2fca9eb89d5b76a56f537",
+      "retrieved_at": "2026-12-17T16:00:45Z",
+      "reason": "Confirm the dated agreement, grade, appointment and fortnight. Review the separate part-time and casual rules on PDF page 21 before deriving any hourly rate."
     }
   ]
 }
