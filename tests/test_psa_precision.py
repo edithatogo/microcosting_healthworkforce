@@ -7,7 +7,10 @@ import polars as pl
 import pytest
 
 from microcosting_healthworkforce.psa_analysis import run_psa_analysis
-from microcosting_healthworkforce.psa_precision import assess_quantile_precision
+from microcosting_healthworkforce.psa_precision import (
+    assess_quantile_precision,
+    assess_repeated_tails,
+)
 from tests.checks import assert_that
 from tests.test_psa_analysis import mock_calculation_pipeline
 
@@ -182,4 +185,110 @@ def test_invalid_precision_contract_is_rejected(
             confidence=confidence,
             assume_iid_continuous=iid,
             absolute_half_width_target=target,
+        )
+
+
+def test_repeated_tails_count_independent_runs_and_check_both_endpoints() -> None:
+    """For 100 runs, the second largest error gives a 95/95 bound."""
+    # [0, 40] has linearly interpolated endpoints 1 and 39. Raising the
+    # upper value alone by 40 gives errors 1 and 39. The final run has
+    # its larger error at the lower end. Neither run can be pooled away.
+    runs = [(i, [40.0, 0.0]) for i in range(98)]
+    runs.extend([(98, [0.0, 80.0]), (99, [-80.0, 40.0])])
+    result = assess_repeated_tails(
+        iter(runs),
+        reference=(1.0, 39.0),
+        assume_iid_runs=True,
+        absolute_error_target=39.0,
+    )
+    assert_that((result.run_count, result.iterations) == (100, 2))
+    assert_that((result.upper_rank, result.runs_within_target) == (99, 99))
+    assert_that((result.error_bound, result.worst_error) == (39.0, 78.0))
+    assert_that(result.meets_target is True)
+    tighter = assess_repeated_tails(
+        reversed(runs),
+        reference=(1.0, 39.0),
+        assume_iid_runs=True,
+        absolute_error_target=38.99,
+    )
+    assert_that(tighter.meets_target is False)
+
+
+def test_repeated_tails_need_enough_runs_even_for_identical_estimates() -> None:
+    """0.95**58 exceeds 0.05, but 0.95**59 does not."""
+    runs = [(seed, [0.0, 40.0]) for seed in range(59)]
+    for count, expected in ((58, None), (59, True)):
+        result = assess_repeated_tails(
+            runs[:count],
+            reference=(1.0, 39.0),
+            absolute_error_target=0,
+            assume_iid_runs=True,
+        )
+        assert_that(result.meets_target is expected)
+        assert_that(result.error_bound == (None if expected is None else 0.0))
+
+
+@pytest.mark.parametrize(
+    ("runs", "reason"),
+    [
+        ([], "runs"),
+        ([(1, [1.0, 2.0])], "runs"),
+        ([(1, [1.0])], "iterations"),
+        ([(1, [1.0, 2.0]), (1, [3.0, 4.0])], "seed"),
+        ([(1, [1.0, 2.0]), (2, [1.0, 2.0, 3.0])], "iterations"),
+        ([(-1, [1.0, 2.0])], "seed"),
+        ([(True, [1.0, 2.0])], "seed"),
+        ([(1, [math.nan, 1.0])], "finite"),
+        ([(1, [True, 1.0])], "real"),
+    ],
+)
+def test_repeated_tails_reject_invalid_runs(
+    runs: list[tuple[int, list[float]]],
+    reason: str,
+) -> None:
+    """Missing, repeated or malformed runs cannot certify a target."""
+    with pytest.raises((TypeError, ValueError), match=reason):
+        assess_repeated_tails(
+            runs,
+            reference=(0, 1),
+            absolute_error_target=1,
+            assume_iid_runs=True,
+        )
+
+
+@pytest.mark.parametrize(
+    ("reference", "target", "iid"),
+    [
+        ((2, 1), 1, True),
+        ((0, math.inf), 1, True),
+        ((False, 1), 1, True),
+        ((0, 1), -1, True),
+        ((0, 1), True, True),
+        ((0, 1), 1, False),
+    ],
+)
+def test_repeated_tails_require_a_fixed_comparison(
+    reference: tuple[float, float],
+    target: float,
+    *,
+    iid: bool,
+) -> None:
+    """Assumptions apply between runs even when iterations are dependent."""
+    with pytest.raises((TypeError, ValueError), match=r"reference|target|IID"):
+        assess_repeated_tails(
+            [(0, [0.0, 1.0]), (1, [0.0, 1.0])],
+            reference=reference,
+            absolute_error_target=target,
+            assume_iid_runs=iid,
+        )
+
+
+def test_repeated_tails_reject_overflowing_absolute_error() -> None:
+    """Opposite signs can overflow a difference of two finite costs."""
+    with pytest.raises(ValueError, match="finite range"):
+        assess_repeated_tails(
+            [(1, [HUGE, HUGE]), (2, [0.0, HUGE])],
+            reference=(-HUGE, 0.0),
+            absolute_error_target=1.0,
+            assume_iid_runs=True,
         )
