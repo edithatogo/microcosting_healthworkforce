@@ -931,3 +931,71 @@ is an exact fraction of the annual quote. This preserves the printed
 salary through the last multiplication. Split the review if the weekly
 basis changes. Retain evidence of the ceiling assessment and the
 effective salary, including any confirmed inclusions, for each date.
+
+## NT annual allowances
+
+Use `nt_annual` with the units CLI for an independently reviewed NT
+appointment from 9 April through 31 December 2026. Set `as_of` to the
+first day of the electricity fortnight, the charge date of the single
+development claim or the date of an annual reference check.
+
+The AUD release needs verified source coverage for both
+`nt-general-2025-2029-schedule-11` and
+`nt-allowances-determination-reissued-held`. Supply an accepted quote
+from the determination, with unit `year`, the component below and the
+published amount. The CLI checks both edition hashes and the dates.
+An agency override, an earlier credit or a later adjustment needs
+separate review. Never grant coverage by copying the candidate grid.
+
+This fictional case uses a reviewed professional appointment with
+36 months of service on 1 January. The annual ceiling is AUD 1,000
+after the half-time adjustment. A single approved claim includes
+AUD 110 of other costs and AUD 900 of conference airfare. The travel
+limit is AUD 500, giving a reimbursement of AUD 610.
+
+```json
+{
+  "mode": "nt_annual",
+  "as_of": "2026-11-15",
+  "eligibility_evidence": "Fictional professional appointment and approved costs",
+  "no_agency_override": true,
+  "case": {
+    "kind": "development",
+    "service_months_at_january_1": 36,
+    "contracted_share": "1/2",
+    "other_approved": "110",
+    "conference_airfare": "900",
+    "sole_claim": true,
+    "approval_evidence": "Fictional attendance, receipts and annual claim review"
+  }
+}
+```
+
+- **Development** uses `nt-2026-development-lower` below 36 completed
+  months and `nt-2026-development-upper` from 36 months. Six through
+  eleven months use half the lower ceiling. Supply the reviewed contracted
+  share. Enter travel only in the airfare field. Both expense lines belong
+  to one claim. The caller checks eligibility, attendance, expenses and
+  prior claims. Exclude advances and multi-year arrangements.
+- **Electricity** uses `kind` equal to `electricity`. Supply the reviewed
+  locality `category` as `special`, `1`, `2` or `3`. The `basic` basis
+  selects `nt-2026-electricity-basic-<category>`. A reviewed `dependant`,
+  `shiftworker` or `after_hours` basis selects
+  `nt-2026-electricity-dependant-after-hours-<category>` once.
+  Confirm `meter_and_charges_verified`. Supply `contracted_hours`,
+  `full_time_hours` and `nonservice_unpaid_hours` for one complete
+  fortnight. The CLI subtracts the last quantity from contracted hours
+  and divides by full-time hours. Enter `periods_per_year` and
+  `divisor_evidence` explicitly. Check taxation and superannuation
+  treatment separately.
+- **Preserved** uses `kind` equal to `preserved` and component
+  `nt-2026-preserved-nta`. Supply `commenced_on` from 1 August 1987
+  through 29 May 2018 and `annual_review_evidence`. Both
+  `continuous_receipt_since_2018_05_29` and `recognised_dependant`
+  must be true. Exclude earlier cohorts and any interruption in eligibility.
+  The annual quote remains visible and `payment` is null.
+
+The [source review](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-annual-allowance-sources--18-december-2026)
+records the separate timing and coverage requirements. The caller must
+confirm the applicable instrument and any agency decision. Retain the
+release with the returned fingerprint, case, agreement, quote and ledger.

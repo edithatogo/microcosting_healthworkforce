@@ -22,6 +22,11 @@ from microcosting_healthworkforce.highest_quotes import (
     HighestQuoteRule,
     price_highest_quotes,
 )
+from microcosting_healthworkforce.nt_annual import (
+    NTAnnualRequest,
+    NTAnnualResult,
+    price_nt_annual,
+)
 from microcosting_healthworkforce.nt_medical_meals import (
     NTMedicalMealRequest,
     price_nt_medical_meals,
@@ -155,6 +160,7 @@ type QuoteRequest = Annotated[
     | SaRemoteContactRequest
     | SaRecallVehicleRequest
     | SaMedicareRecallRequest
+    | NTAnnualRequest
     | NTRuralRetentionRequest
     | NTCallbackRequest
     | NTStandbyRequest
@@ -265,6 +271,15 @@ class MajorPortionRun(_QuoteRun):
 
 
 @dataclass(frozen=True)
+class NTAnnualRun(_QuoteRun):
+    """Record the valuation date and annual reference separately from any payment."""
+
+    mode: Literal["nt_annual"]
+    as_of: date
+    result: NTAnnualResult
+
+
+@dataclass(frozen=True)
 class NTRuralRetentionRun(_QuoteRun):
     """Keep the exact request identity with the assessed retention payments."""
 
@@ -325,6 +340,28 @@ class NTExcessTravelCashRun(_QuoteRun):
     mode: Literal["nt_excess_travel_cash"]
     as_of: None
     result: NTExcessTravelCashResult
+
+
+def _nt_allowance_run(
+    release: UnitQuoteRelease,
+    request: NTAnnualRequest | NTRuralRetentionRequest,
+    request_sha256: str,
+) -> _QuoteRun:
+    if isinstance(request, NTAnnualRequest):
+        return NTAnnualRun(
+            1,
+            request.mode,
+            request.as_of,
+            request_sha256,
+            price_nt_annual(release, request),
+        )
+    return NTRuralRetentionRun(
+        1,
+        request.mode,
+        None,
+        request_sha256,
+        price_nt_rural_retention(release, request),
+    )
 
 
 def _nt_duty_run(
@@ -511,14 +548,8 @@ def main(argv: list[str] | None = None) -> int:
             ),
         ):
             run = _nt_duty_run(release, request, request_sha256)
-        elif isinstance(request, NTRuralRetentionRequest):
-            run = NTRuralRetentionRun(
-                1,
-                request.mode,
-                None,
-                request_sha256,
-                price_nt_rural_retention(release, request),
-            )
+        elif isinstance(request, NTAnnualRequest | NTRuralRetentionRequest):
+            run = _nt_allowance_run(release, request, request_sha256)
         elif isinstance(
             request,
             (
