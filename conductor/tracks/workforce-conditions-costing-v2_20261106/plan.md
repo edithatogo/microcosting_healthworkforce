@@ -4277,3 +4277,25 @@ times the expected quantity and the native Dapane 0.1.0 valuation. The
 API rejected the alternative price in all 15 cases. The documented
 two-day example also returned exactly AUD 1.14. No employee, payroll
 calendar or allowance eligibility was established.
+
+### SA scientist schedule continuity — 18 December 2026
+
+- [x] Check the two intermediate scientist schedules and the July 2025 comparison.
+
+The private candidate includes 58 new annual minima and eight first
+aid and on-call prices. The July 2025 copy is a separate comparison
+with the same prices as November. The [source review](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#matching-schedules-to-pay-triggers--18-december-2026)
+distinguishes two July 2023 filenames. The original workbook lineage,
+previous price batches and scope decisions are unchanged.
+
+On Python 3.15.2, 34 focused checks passed. The installed CLI and
+Dapane 0.1.0 matched all 198 snapshot and dated costs for the two
+new schedules. The API rejected 132 missing or stale start reviews
+and both unresolved employment scopes. Across all three editions, nine
+first aid scenarios matched the expected totals and all nine alternative
+price selections failed. These checks used fictional appointments.
+
+The successor export has 3,529 wages and 196 allowances. Of the 83
+costing files, 82 matched, covering 3,382 wages and 154 allowances.
+The remaining 147 wages and 42 allowances still need the original NT
+medical agreement. Matching source files leaves applicability open.

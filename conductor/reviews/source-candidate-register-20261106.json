@@ -1030,6 +1030,24 @@
           "historical_copy_byte_identity": "unknown"
         },
         {
+          "source_id": "sa-medical-scientists-swc-2023",
+          "sha256": "4b805454a012d51394cebc306c46a236687d8ff2c8b6ae672ae5c354aa50dfb0",
+          "relation": "same_award_later_catalogue_edition",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "sa-medical-scientists-swc-2024",
+          "sha256": "5ee7c33db7a5c1f2441093c14bcec6180127c9747340f8d444f62bae35d84790",
+          "relation": "same_award_later_catalogue_edition",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "sa-medical-scientists-july-2025",
+          "sha256": "78ddb3cc01f106a3abd78936d81ee0d4452f523afb5e1245017ea9a547c104da",
+          "relation": "same_award_later_catalogue_edition",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
           "source_id": "sa-medical-scientists-nov-2025",
           "sha256": "faa30cedf6dd3f95dee4ae2dba54b02c51c7aa88d47242a44448f163b32c7624",
           "relation": "same_award_later_catalogue_edition",

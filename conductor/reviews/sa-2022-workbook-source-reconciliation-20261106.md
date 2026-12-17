@@ -221,3 +221,26 @@ leaves the grouping of separate part-hours unresolved in this reading.
 The [unit quote interface](../../docs/unit_quote_cli.md#sa-medical-scientist-first-aid)
 therefore records the hourly grouping as a scenario. Training and
 certificate reimbursements in clauses 5.3.2.1–3 are outside this rule.
+
+## Matching schedules to pay triggers — 18 December 2026
+
+Two different copies have July 2023 in their names. Schedule 4 on
+PDF page 38 of the [earlier copy](https://web.archive.org/web/20231020173014id_/https://www.saet.sa.gov.au/app/uploads/2023/07/279p-Award-July-2023.pdf)
+still uses 1 July 2022. The [later copy](https://web.archive.org/web/20240317221941id_/https://www.saet.sa.gov.au/app/uploads/2024/02/279p-July-2023.pdf)
+uses 1 July 2023. Check the printed trigger and the actual start of
+the first pay period on or after it. The same date applies to clauses
+5.3.2 and 5.3.3 on pages 8–9 in each copy.
+
+| Schedule and variation | Trigger | First aid, AUD per week | First aid, AUD per hour or part |
+| --- | --- | ---: | ---: |
+| July 2023, ET-23-005990 | 1 July 2023 | 19.60 | 0.53 |
+| [July 2024](https://web.archive.org/web/20250316013228id_/https://www.saet.sa.gov.au/app/uploads/2024/12/279p-July-2024.pdf), ET-24-05140 | 1 July 2024 | 20.35 | 0.55 |
+| [July 2025](https://web.archive.org/web/20251127042855id_/https://www.saet.sa.gov.au/app/uploads/2025/08/279p.pdf), ET-25-02729 | 1 July 2025 | 21.05 | 0.57 |
+
+Each revision changed all 29 annual minima, both first aid rates
+and both on-call rates. The two meal prices retain their separate
+9 April 2022 trigger. July and November 2025 agree on all 35 prices.
+The November review ET-25-02349 changes scope and other clauses.
+Keep both editions and verify coverage at the relevant appointment
+date before selecting a price. Neither copy establishes the study
+worker's classification.

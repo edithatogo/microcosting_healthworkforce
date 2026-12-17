@@ -35,13 +35,13 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 470
-_SOURCE_RECORD_COUNT = 294
+_SOURCE_RECORD_COUNT = 297
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
     699,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    287,
+    290,
 )
 
 
@@ -692,6 +692,9 @@ def test_sa_medical_scientist_references_keep_agreement_and_awards() -> None:
             "sa-medical-scientists-may-2021",
             "sa-medical-scientists-swc-2021",
             "sa-medical-scientists-swc-2022",
+            "sa-medical-scientists-swc-2023",
+            "sa-medical-scientists-swc-2024",
+            "sa-medical-scientists-july-2025",
             "sa-medical-scientists-nov-2025",
         ),
     )
@@ -821,6 +824,9 @@ def assert_held_historical_links(
         "HIST-038": (
             "sa-medical-scientists-swc-2021",
             "sa-medical-scientists-swc-2022",
+            "sa-medical-scientists-swc-2023",
+            "sa-medical-scientists-swc-2024",
+            "sa-medical-scientists-july-2025",
             "sa-medical-scientists-nov-2025",
         ),
         "HIST-050": ("vic-medical-specialists-agreement-2022-2026",),
@@ -882,7 +888,11 @@ def assert_held_historical_links(
     assert_that(june["sha256"] != november["sha256"])
     scientists = references["HIST-038"]
     assert_that("SWC-2021.pdf" in str(scientists["historical_map_line"]))
-    for source_id, year in zip(linked_ids["HIST-038"], (2021, 2022, 2025), strict=True):
+    for source_id, year in zip(
+        linked_ids["HIST-038"],
+        (2021, 2022, 2023, 2024, 2025, 2025),
+        strict=True,
+    ):
         assert_that(f"1 July {year}" in str(source_by_id[source_id]["edition"]))
     disputed = references["HIST-062"]
     assert_that(disputed["historical_jurisdiction_heading"] == "WA")
