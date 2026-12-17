@@ -3358,3 +3358,41 @@ have a missing file in every linked scope. File verification leaves all
 576 default exclusions intact. The 431 fine scopes and 660 links are
 unchanged. Actual appointments, pay periods and work patterns still
 need their own evidence.
+
+### Queensland Ambulance role and pay point review — 17 December 2026
+
+- [x] Link named Schedule 3 roles to the September 2026 pay points and
+  verify that the existing references remain separate.
+
+The [role inventory](../../reviews/workforce-qas-role-fine-scopes.json)
+adds 39 role and increment combinations across 24 pay points to the
+existing seven qualified ACP steps. The
+[agreement, Schedule 3, PDF pages 48–57](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb140.pdf#page=48)
+identifies the roles. We matched each point to the 1 September 2026
+column in the [updated salary schedule](https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0034/484918/Schedule-1-Updated-Wage-rates-2026.pdf).
+The [review record](../../reviews/workforce-qas-instruments.json) shares
+the schedule fingerprint with the two benchmark references. Neither
+benchmark supplies a rate to the new roles.
+
+- Level 1 includes fixed ambulance officer placements, dispatcher,
+  cadet and patient transport routes. Check dispatch duties above
+  Increment 3. The designated Certificate IV transport position requires
+  appointment. Cadet higher duties at Increment 5 remain separate.
+- Level 2 Band 1 covers the two internship steps. At Level 3 Band 1,
+  the critical care internship and extended advanced care route share
+  the first point. Keep their appointment and qualification tests distinct.
+  Level 3 Bands 2 and 3 distinguish qualified and extended critical care.
+- Level 4 Band 2 includes the first three operations centre supervisor
+  steps. Of the 50 pay points, 31 now have a named role. Two restricted
+  senior steps and 17 points with only general descriptions still need
+  evidence of placement. Service alone does not establish progression.
+
+On Python 3.15.2, 32 focused tests passed. The installed report and
+source archive retained 470 scopes and 699 links across the same 576
+broad combinations. All remain excluded by default. Of 280 source IDs,
+244 matched 240 of the 273 registered files. The missing 33 files still
+affect 40 scopes. We checked all 48 metadata inputs and reproduced the
+prior handoff after removing the new links, roles and their source
+metadata. The workbook crosswalks, 3,281 wage rows and 75 allowance
+rows were unchanged. Employment type, work pattern, end date and actual
+worker eligibility remain unresolved for every new role.

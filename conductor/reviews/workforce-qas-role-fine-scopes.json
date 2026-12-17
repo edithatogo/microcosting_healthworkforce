@@ -1,0 +1,982 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "scope_id": "qas-ambulance-attendant-l1-i1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Ambulance attendant",
+      "classification": "Level 1",
+      "pay_point": "Increment 1",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-certificate-iv-officer-l1-i4-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Certificate IV officer",
+      "classification": "Level 1",
+      "pay_point": "Increment 4",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-paramedic-l1-i5-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Paramedic",
+      "classification": "Level 1",
+      "pay_point": "Increment 5",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-patient-transport-paramedic-l1-i5-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Patient transport paramedic",
+      "classification": "Level 1",
+      "pay_point": "Increment 5",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-advanced-skills-paramedic-point-1-l1-i6-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Advanced skills paramedic point 1",
+      "classification": "Level 1",
+      "pay_point": "Increment 6",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-advanced-skills-paramedic-point-2-l1-i7-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Advanced skills paramedic point 2",
+      "classification": "Level 1",
+      "pay_point": "Increment 7",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Emergency medical dispatcher",
+      "classification": "Level 1",
+      "pay_point": "Increment 1",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i2-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Emergency medical dispatcher",
+      "classification": "Level 1",
+      "pay_point": "Increment 2",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i3-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Emergency medical dispatcher",
+      "classification": "Level 1",
+      "pay_point": "Increment 3",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i4-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Emergency medical dispatcher",
+      "classification": "Level 1",
+      "pay_point": "Increment 4",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i5-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Emergency medical dispatcher",
+      "classification": "Level 1",
+      "pay_point": "Increment 5",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i6-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Emergency medical dispatcher",
+      "classification": "Level 1",
+      "pay_point": "Increment 6",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i7-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Emergency medical dispatcher",
+      "classification": "Level 1",
+      "pay_point": "Increment 7",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i8-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Emergency medical dispatcher",
+      "classification": "Level 1",
+      "pay_point": "Increment 8",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-indigenous-and-culturally-and-linguistically-diverse-cadet-program-l1-i1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Indigenous and culturally and linguistically diverse cadet program",
+      "classification": "Level 1",
+      "pay_point": "Increment 1",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-indigenous-and-culturally-and-linguistically-diverse-cadet-program-l1-i2-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Indigenous and culturally and linguistically diverse cadet program",
+      "classification": "Level 1",
+      "pay_point": "Increment 2",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-indigenous-and-culturally-and-linguistically-diverse-cadet-program-l1-i3-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Indigenous and culturally and linguistically diverse cadet program",
+      "classification": "Level 1",
+      "pay_point": "Increment 3",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-indigenous-and-culturally-and-linguistically-diverse-cadet-program-l1-i4-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Indigenous and culturally and linguistically diverse cadet program",
+      "classification": "Level 1",
+      "pay_point": "Increment 4",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-patient-transport-officer-l1-i1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Patient transport officer",
+      "classification": "Level 1",
+      "pay_point": "Increment 1",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-patient-transport-officer-l1-i2-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Patient transport officer",
+      "classification": "Level 1",
+      "pay_point": "Increment 2",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-patient-transport-officer-l1-i3-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Patient transport officer",
+      "classification": "Level 1",
+      "pay_point": "Increment 3",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-designated-certificate-iv-patient-transport-officer-l1-i4-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Designated Certificate IV patient transport officer",
+      "classification": "Level 1",
+      "pay_point": "Increment 4",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-advanced-care-paramedic-intern-l2-b1-i1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Advanced care paramedic intern",
+      "classification": "Level 2 Band 1",
+      "pay_point": "Increment 1",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-advanced-care-paramedic-intern-l2-b1-i2-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Advanced care paramedic intern",
+      "classification": "Level 2 Band 1",
+      "pay_point": "Increment 2",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-extended-role-advanced-care-paramedic-l3-b1-i1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Extended role advanced care paramedic",
+      "classification": "Level 3 Band 1",
+      "pay_point": "Increment 1",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-extended-role-advanced-care-paramedic-l3-b1-i2-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Extended role advanced care paramedic",
+      "classification": "Level 3 Band 1",
+      "pay_point": "Increment 2",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-extended-role-advanced-care-paramedic-l3-b1-i3-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Extended role advanced care paramedic",
+      "classification": "Level 3 Band 1",
+      "pay_point": "Increment 3",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-critical-care-paramedic-intern-l3-b1-i1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Critical care paramedic intern",
+      "classification": "Level 3 Band 1",
+      "pay_point": "Increment 1",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-qualified-critical-care-paramedic-l3-b2-i1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Qualified critical care paramedic",
+      "classification": "Level 3 Band 2",
+      "pay_point": "Increment 1",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-qualified-critical-care-paramedic-l3-b2-i2-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Qualified critical care paramedic",
+      "classification": "Level 3 Band 2",
+      "pay_point": "Increment 2",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-qualified-critical-care-paramedic-l3-b2-i3-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Qualified critical care paramedic",
+      "classification": "Level 3 Band 2",
+      "pay_point": "Increment 3",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-qualified-critical-care-paramedic-l3-b2-i4-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Qualified critical care paramedic",
+      "classification": "Level 3 Band 2",
+      "pay_point": "Increment 4",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-qualified-critical-care-paramedic-l3-b2-i5-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Qualified critical care paramedic",
+      "classification": "Level 3 Band 2",
+      "pay_point": "Increment 5",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-extended-role-critical-care-paramedic-l3-b3-i1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Extended role critical care paramedic",
+      "classification": "Level 3 Band 3",
+      "pay_point": "Increment 1",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-extended-role-critical-care-paramedic-l3-b3-i2-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Extended role critical care paramedic",
+      "classification": "Level 3 Band 3",
+      "pay_point": "Increment 2",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-extended-role-critical-care-paramedic-l3-b3-i3-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Extended role critical care paramedic",
+      "classification": "Level 3 Band 3",
+      "pay_point": "Increment 3",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-operations-centre-supervisor-l4-b2-i1-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Operations centre supervisor",
+      "classification": "Level 4 Band 2",
+      "pay_point": "Increment 1",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-operations-centre-supervisor-l4-b2-i2-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Operations centre supervisor",
+      "classification": "Level 4 Band 2",
+      "pay_point": "Increment 2",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    },
+    {
+      "scope_id": "qas-operations-centre-supervisor-l4-b2-i3-20260901",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland state industrial system",
+      "employer_class": "QAS operational employees covered by QASCA 2025",
+      "employer": "Queensland Ambulance Service",
+      "occupation": "Operations centre supervisor",
+      "classification": "Level 4 Band 2",
+      "pay_point": "Increment 3",
+      "instrument_family": "Queensland Ambulance Service Certified Agreement 2025",
+      "effective_from": "2026-09-01",
+      "source_ids": [
+        "qas-2025-certified-agreement",
+        "qas-2016-award-20260901-reprint",
+        "qas-2026-cpi-schedule-1-role-review"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "scope_id": "qas-ambulance-attendant-l1-i1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-certificate-iv-officer-l1-i4-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-paramedic-l1-i5-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-patient-transport-paramedic-l1-i5-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-advanced-skills-paramedic-point-1-l1-i6-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-advanced-skills-paramedic-point-2-l1-i7-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i3-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i4-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i5-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i6-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i7-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-emergency-medical-dispatcher-l1-i8-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-indigenous-and-culturally-and-linguistically-diverse-cadet-program-l1-i1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-indigenous-and-culturally-and-linguistically-diverse-cadet-program-l1-i2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-indigenous-and-culturally-and-linguistically-diverse-cadet-program-l1-i3-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-indigenous-and-culturally-and-linguistically-diverse-cadet-program-l1-i4-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-patient-transport-officer-l1-i1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-patient-transport-officer-l1-i2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-patient-transport-officer-l1-i3-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-designated-certificate-iv-patient-transport-officer-l1-i4-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-advanced-care-paramedic-intern-l2-b1-i1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-advanced-care-paramedic-intern-l2-b1-i2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-extended-role-advanced-care-paramedic-l3-b1-i1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-extended-role-advanced-care-paramedic-l3-b1-i2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-extended-role-advanced-care-paramedic-l3-b1-i3-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-critical-care-paramedic-intern-l3-b1-i1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-qualified-critical-care-paramedic-l3-b2-i1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-qualified-critical-care-paramedic-l3-b2-i2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-qualified-critical-care-paramedic-l3-b2-i3-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-qualified-critical-care-paramedic-l3-b2-i4-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-qualified-critical-care-paramedic-l3-b2-i5-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-extended-role-critical-care-paramedic-l3-b3-i1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-extended-role-critical-care-paramedic-l3-b3-i2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-extended-role-critical-care-paramedic-l3-b3-i3-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-operations-centre-supervisor-l4-b2-i1-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-operations-centre-supervisor-l4-b2-i2-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qas-operations-centre-supervisor-l4-b2-i3-20260901",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "ambulance_paramedic",
+        "sector": "public"
+      }
+    }
+  ]
+}
