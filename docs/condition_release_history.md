@@ -419,6 +419,18 @@ by the annual share. Thus 76 hours cost exactly 12/313 of the salary
 before any further components. Use the actual paid quantity for a shorter
 shift. Keep the printed salary, calendar, rule and basis with the review.
 
+A published full-time hours rule can specify `fortnightly_share` as
+an exact fraction string for its annual salary rows. The review must
+match both the published week and any stated share. When the share is
+absent, supply a separately reviewed basis. No fraction is assumed.
+
+For the [NT comparison](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-nursing-and-practitioner-salary-basis--18-december-2026),
+the numbered nursing points outside schools and the Aboriginal Health
+Practitioner rows use 2,280 minutes per week and `"12/313"`. Multiplying
+the week by 52 gives 1,976 hours, which would overstate the cost here.
+The salary divisor is exactly 5,947/3 hours. Keep any progression
+threshold separate from the conversion.
+
 [Review the combined intake](#review-candidate-conditions) before using
 a snapshot or activity. The helper checks competing rows within the
 supplied batch. Confirm external variations, coverage and the employer's

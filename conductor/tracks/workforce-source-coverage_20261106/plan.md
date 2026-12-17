@@ -3889,3 +3889,28 @@ partial pending the pharmacy determination. Across the 576 broad
 categories, 542 had every linked file, 12 had some and 22 had none.
 All remain excluded by default. No new salary row or worker decision
 was needed for this [cost comparison](../../../docs/unit_quote_cli.md#nt-dental-assistant-progression).
+
+### NT nursing and practitioner salary basis — 18 December 2026
+
+- [x] Check the Nurse 4 research reference, full-time hours, annual share and salary calendars. `07aca68ced08`
+
+The recorded NT Health research vacancy (RTF 362395) describes a
+temporary full-time Nurse Level 4 position. Its salary range of
+AUD 123,717–134,257 matches the endpoints of the 2025 column in
+AE520978, Schedule 3 Table 1. Schedule 1 clause 1.2.6 includes research
+in the specialist role. Two PDF readers agreed on all 34 numbered
+points across four columns. The package value is separate from salary.
+
+The installed handoff now links this role to both the agreement and
+the vacancy. The agreement matched its held digest. The notice remains
+unavailable in this selection. Both public research and research nursing
+in the NT therefore moved from no file to partial coverage. Of 576 broad
+categories, 542 had all linked files, 14 had some and 20 had none.
+Of 480 detailed scopes the corresponding counts were 440, 14 and 26.
+The 710 links, 307 source identities and 268 of 300 matched files are
+unchanged. All broad categories remain excluded by default.
+
+Confirm the original notice, appointment, pay point, dates and applicable
+instrument before using the [salary comparison](../../../docs/condition_release_history.md#review-a-fortnightly-salary).
+Check the undertaking against the employer calendar and any replacement
+agreement. The comparison establishes neither coverage nor back pay.
