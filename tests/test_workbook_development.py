@@ -1,0 +1,178 @@
+# Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
+"""Verify workbook evidence without promoting a reimbursement or funding limit."""
+
+from dataclasses import replace
+from datetime import date
+from pathlib import Path
+
+import pytest
+from pydantic import JsonValue, TypeAdapter
+
+from microcosting_healthworkforce.source_coverage_handoff import load_coverage_handoff
+from microcosting_healthworkforce.source_registry import SourceRegistry
+from microcosting_healthworkforce.successor_bundle import main
+from microcosting_healthworkforce.workbook_catalog import (
+    WorkbookCatalog,
+    read_workbook_catalog,
+)
+from microcosting_healthworkforce.workbook_development import review_development
+from tests.checks import assert_that
+
+_ROOT = Path(__file__).resolve().parents[1]
+_WORKBOOK = _ROOT / "data/Labour Model - v3, 20240328.xlsx"
+_OBJECT = TypeAdapter(dict[str, JsonValue])
+
+
+@pytest.fixture(scope="module")
+def catalog() -> WorkbookCatalog:
+    """Read only the price sheet for input rejection checks."""
+    return read_workbook_catalog(_WORKBOOK, sheet_names=("Labour - Prices",))
+
+
+@pytest.fixture(scope="module")
+def sources() -> SourceRegistry:
+    """Exercise the real source registry, including both agreement editions."""
+    return load_coverage_handoff(_ROOT).portfolio.sources
+
+
+def test_pathologist_development_comparison(tmp_path: Path) -> None:
+    """Four numeric matches leave one annual cap conflict and five open scopes."""
+    output = tmp_path / "candidate.json"
+    main(
+        [
+            "--root",
+            str(_ROOT),
+            "--workbook",
+            str(_WORKBOOK),
+            "--development-crosswalk",
+            "--output",
+            str(output),
+        ],
+    )
+    data = _OBJECT.validate_python(_OBJECT.validate_json(output.read_bytes())["data"])
+    assert_that("published_allowance_batches" not in data)
+    assert_that("published_funding_candidates" not in data)
+    rows = TypeAdapter(list[dict[str, JsonValue]]).validate_python(
+        data["development_crosswalk"],
+    )
+    assert_that(
+        [
+            (
+                r["cell"],
+                r["jurisdiction"],
+                r["basis"],
+                r["workbook_aud"],
+                r["reference_aud"],
+                r["difference_aud"],
+                r["comparison"],
+            )
+            for r in rows
+        ]
+        == [
+            ("R8", "VIC", "reimbursement_cap", "29000.16", "29000.16", "0.00", "equal"),
+            (
+                "R14",
+                "SA",
+                "reimbursement_cap",
+                "26000.00",
+                "22000.00",
+                "4000.00",
+                "different",
+            ),
+            (
+                "R20",
+                "NSW",
+                "funding_allocation",
+                "38000.00",
+                "38000.00",
+                "0.00",
+                "equal",
+            ),
+            ("R26", "QLD", "paid_allowance", "21500.00", "21500.00", "0.00", "equal"),
+            ("R32", "WA", "paid_allowance", "28909.00", "28909.00", "0.00", "equal"),
+        ],
+    )
+    assert_that(
+        all(
+            r["sheet"] == "Labour - Prices"
+            and r["unit"] == "AUD/year"
+            and r["default_costing"] == "excluded"
+            and r["applicability"] == "unresolved"
+            and r["evidence_needed"]
+            and r["sources"]
+            for r in rows
+        ),
+    )
+    agreements = TypeAdapter(list[dict[str, str]]).validate_python(rows[3]["sources"])
+    assert_that(
+        [ref["source_id"] for ref in agreements]
+        == [
+            "qld-medical-officers-agreement-5-reprint-2020",
+            "qld-medical-officers-agreement-6-2022",
+        ],
+    )
+
+
+def test_medical_agreement_changeover(sources: SourceRegistry) -> None:
+    """Keep nominal expiry, replacement and retrospective rate dates separate."""
+    records = {r.source_id: r for r in sources.records}
+    old = records["qld-medical-officers-agreement-5-reprint-2020"]
+    new = records["qld-medical-officers-agreement-6-2022"]
+    assert_that(old.nominal_expiry == date(2022, 6, 30))
+    assert_that(
+        old.effective_to == new.approved_on == new.effective_from == date(2023, 6, 2),
+    )
+    assert_that(new.supersedes == (old.source_id,))
+    assert_that(old.applicability == new.applicability == "unresolved")
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"sha256": "0" * 64},
+        {"authority": "secondary"},
+        {"jurisdiction": "NSW"},
+    ],
+)
+def test_reject_source_drift(
+    sources: SourceRegistry,
+    catalog: WorkbookCatalog,
+    change: dict[str, str],
+) -> None:
+    """A matching amount from the earlier agreement cannot mask a changed edition."""
+    altered = SourceRegistry(
+        records=tuple(
+            r.model_copy(update=change)
+            if r.source_id == "qld-medical-officers-agreement-6-2022"
+            else r
+            for r in sources.records
+        ),
+    )
+    with pytest.raises(ValueError, match="primary"):
+        review_development(catalog, altered)
+
+
+def test_reject_unreviewed_workbook(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+) -> None:
+    """Even a plausible cell must belong to the reviewed study."""
+    with pytest.raises(ValueError, match="workbook"):
+        review_development(replace(catalog, sha256="0" * 64), sources)
+    (sheet,) = catalog.sheets
+    for address, value in (
+        ("R14", True),
+        ("A14", "VIC"),
+        ("B14", "Scientists"),
+        ("R14", "26000"),
+        ("R14", 26000.001),
+    ):
+        cells = tuple(
+            replace(c, value=value) if c.coordinate == address else c
+            for c in sheet.cells
+        )
+        with pytest.raises(ValueError, match="R14"):
+            review_development(
+                replace(catalog, sheets=(replace(sheet, cells=cells),)),
+                sources,
+            )

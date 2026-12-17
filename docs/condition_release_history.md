@@ -404,6 +404,30 @@ the original workbook remains a separate input.
 shasum -a 256 "/private/path/workforce-successor-candidate.json"
 ```
 
+Add `--development-crosswalk` to compare the five pathologist inputs in
+`Labour - Prices` with the dated evidence below. The bundle records each
+cell, reference type, exact annual AUD amounts, workbook minus reference,
+source hashes and remaining evidence in `data.development_crosswalk`.
+The data hash covers these comparisons. They leave the workbook, costing
+defaults and uncertainty model unchanged.
+
+| Cell | Workbook AUD | Reference AUD | Basis and qualification |
+| --- | ---: | ---: | --- |
+| R8 VIC | 29,000.16 | 29,000.16 | [Full-time reimbursement limit](https://amavic.com.au/media/rppjzdei/amavic_medical-specialists-enterprise-agreement-2022-2026.pdf#page=133) from the March 2022 column, subject to [approved expenses](https://amavic.com.au/media/rppjzdei/amavic_medical-specialists-enterprise-agreement-2022-2026.pdf#page=65) |
+| R14 SA | 26,000 | 22,000 | [Annual expense cap](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=29) for a non-casual consultant with at least five nominal half days per week, including any applicable FBT |
+| R20 NSW | 38,000 | 38,000 | [Full-time Level 1 study funding for 2022/23](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/IB2022_037.pdf#page=2) requires the [private-practice arrangement](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2019_043.pdf#page=15) to be established separately from salary grade |
+| R26 QLD | 21,500 | 21,500 | Fortnightly allowance for eligible officers under [MOCA5](https://www.qirc.qld.gov.au/sites/default/files/2020_cb43.pdf#page=22) and [MOCA6](https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb53.pdf#page=33), counted once |
+| R32 WA | 28,909 | 28,909 | [Arrangement A allowance](https://downloads.wairc.wa.gov.au/agreements/wah033.pdf#page=38) paid pro rata fortnightly under the July 2022 column of the agreement as varied in 2024 |
+
+The SA workbook exceeds this annual cap by AUD 4,000. A smaller appointment
+has a lower cap. A two-year balance requires its own evidence. The basis
+for AUD 26,000 remains unresolved. The Queensland workbook cites an award.
+The agreements supply independent comparisons. MOCA6 lists a July 2022
+rate and [took effect in June 2023](https://www.qirc.qld.gov.au/sites/default/files/2023-06/2023_cb53.pdf#page=1).
+Verify the appointment, instrument, dates and any retrospective adjustment
+before selecting a rate. An amount match alone establishes neither an
+expense nor an entitlement for the original worker.
+
 Add `--wage-candidates conductor/reviews/workforce-historical-wage-source-rates.json`
 to select the historical reference set for NSW, Queensland, South Australia,
 Victoria and Western Australia. The file is included in the source distribution.

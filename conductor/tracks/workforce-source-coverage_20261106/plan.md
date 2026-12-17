@@ -913,6 +913,12 @@ reuse-rights review. The [costing handoff](../workforce-conditions-costing-v2_20
 records the candidate extraction and its limits.
 
 - [~] Task: Recover the original instrument editions and supporting schedules.
+  - [x] Verify the two Queensland medical officer agreement editions for
+    development payments. On 17 December 2026 the QIRC certificate and
+    reprint confirmed the 2 June 2023 changeover. Both documents are in
+    the [source registry](../../reviews/workforce-public-sector-sources.json).
+    The 275 records represent 270 distinct held fingerprints. Appointment
+    coverage and any retrospective adjustment remain open.
   - [~] Resolve VIC HPA/MSEBA, grade/reference conflicts and employer-specific
     MCRI bioinformatics applicability; preserve historical/current editions.
   - [~] Resolve SA technical/ASO/PO/scientist/medical sources. The signed
