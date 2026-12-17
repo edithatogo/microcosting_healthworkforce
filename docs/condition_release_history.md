@@ -373,6 +373,41 @@ The [NT nursing comparison](../conductor/tracks/workforce-source-coverage_202611
 shows why the actual payroll calendar matters. Do not apply this helper to
 a fixed calendar date or to ambiguous first-pay-period wording.
 
+### Review a calendar allowance for a snapshot or dated events
+
+Use `published_allowance_quote` for a duty or measured unit with a printed
+calendar date. Supply the exact allowance ID, the reviewed interval and
+the source registry for the grid. For example, with a private candidate
+grid and its held primary edition, quote one day of a schedule as follows.
+
+```python
+from datetime import date
+
+from microcosting_healthworkforce.condition_candidates import published_allowance_quote
+
+quote = published_allowance_quote(
+    grid,
+    "overtime-meal",
+    period=(date(2026, 4, 9), date(2026, 4, 10)),
+    known_from=date(2026, 12, 18),
+    sources=registry,
+)
+```
+
+The end date is exclusive. The interval must fit one priced calendar
+column. Split a request at a rate change and keep each quote with its own
+quantities. The helper rejects comparison columns, annual amounts and
+pay-period triggers. It preserves the printed denominator. A `night`, a
+single `day_or_night` duty and a `day_and_night` duty covering 24 hours
+are distinct units. Do not convert between them or add alternative rates.
+
+The quote remains a candidate. Retain the grid and any open conditions.
+Check the governing agreement, appointment, dates, approvals and any
+overlap with other payments before accepting a quote in a scoped
+`UnitQuoteRelease`. Use the existing units CLI with `snapshot` for one date
+or `events` for dated quantities. It prices the supplied quantities only.
+[Source and period checks](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-allowance-determination-and-nursing-rates--18-december-2026)
+
 ### Review the first fortnight of an annual allowance
 
 Use this helper when a published annual amount is paid fortnightly and
