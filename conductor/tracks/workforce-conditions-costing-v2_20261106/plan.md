@@ -4321,3 +4321,24 @@ Of 88 costing files, 87 matched, covering 3,625 of 3,772 wage rows
 and 196 of 238 allowance rows. The other 147 wages and 42 allowances
 still need the original NT medical agreement. Source matching does
 not establish entitlement.
+
+### NSW laboratory salary schedules — 18 December 2026
+
+- [x] Check the first full pay period for measured prices and compare
+  snapshots with dated events for six July triggers.
+
+The clean Workforce wheel on Python 3.15.2 and Dapane 0.1.0 agreed on
+648 individual costs for 210 wage and six weekly allowance prices.
+The 12 CLI runs compared two units at once with one unit on each of
+two dates. These were separate price checks on fictional calendars.
+The original sources failed the employee coverage check. The
+[first full period rule](../../../docs/condition_release_history.md#review-a-calendar-allowance-for-a-snapshot-or-dated-events)
+keeps the pay period, printed unit and column boundary explicit.
+No qualification, actual appointment or combined salary is inferred.
+
+Four existing 2022 wages were reused. The private candidate adds 206
+wage rows and five allowance rows with six prices. The matched subset
+contains 3,831 of 3,978 wage rows and 201 of 243 allowance rows. All 91
+files in that subset matched. The full set still needs the original NT
+agreement for 147 wages and 42 allowances. The workbook crosswalk retained
+405 variants, 21 fields and both 25-row schedules.

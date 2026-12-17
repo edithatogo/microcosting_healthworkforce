@@ -337,8 +337,8 @@ def test_measured_allowance_units(unit: str) -> None:
             PublishedAllowanceRate.model_validate({**row, "payment_basis": basis})
 
 
-def test_first_full_allowance_candidate() -> None:
-    """Select one printed rate without granting a payment or losing its gaps."""
+def training_period() -> tuple[FirstFullPeriodRule, PeriodCalendar]:
+    """Set the fictional trigger inside a fortnight."""
     zone = ZoneInfo("Australia/Brisbane")
     rule = FirstFullPeriodRule(
         rule_id="training-a",
@@ -359,6 +359,13 @@ def test_first_full_allowance_candidate() -> None:
         ),
         complete=True,
     )
+    return rule, calendar
+
+
+def test_first_full_allowance_candidate() -> None:
+    """Select one printed rate without granting a payment or losing its gaps."""
+    rule, calendar = training_period()
+    zone = ZoneInfo(rule.timezone)
     rate = PublishedAllowanceRate(
         allowance_id="training-a",
         label="Training",
@@ -1891,3 +1898,88 @@ def test_ten_weekday_pay_keeps_the_award_and_each_financial_year() -> None:
                 },
             ),
         )
+
+
+def test_full_period_measured_allowance() -> None:
+    """A weekly unit may start only inside the resolved local pay period."""
+    rule, calendar = training_period()
+    row = PublishedAllowanceRate(
+        allowance_id=rule.rule_id,
+        label="Training",
+        scope="Eligible grade",
+        citation="Table 4",
+        unit="week",
+        payment_basis="per_unit",
+        amounts_aud=("12.40", "13.20"),
+    )
+    column = PublishedAllowanceDate(
+        trigger_on=rule.trigger_at.date(),
+        date_basis="first_full_pay_period",
+    )
+    start = date(2026, 6, 1)
+    end = date(2026, 6, 15)
+
+    def quote(
+        period: tuple[date, date] = (start, end),
+        trigger: FirstFullPeriodRule = rule,
+        dates: PeriodCalendar = calendar,
+        change: date = end,
+        known: date = end,
+    ) -> UnitQuote:
+        table = PublishedAllowanceSchedule(
+            schedule_id="training-grid",
+            columns=(column, column.model_copy(update={"trigger_on": change})),
+            rates=(row,),
+        )
+        return published_allowance_quote(
+            PublishedAllowanceCandidates(
+                source_id=rule.source_id,
+                source_sha256=rule.source_sha256,
+                schedules=(table,),
+            ),
+            row.allowance_id,
+            period=period,
+            known_from=known,
+            sources=SourceRegistry(records=(source(),)),
+            first_full=(trigger, dates),
+        )
+
+    price = quote()
+    assert_that(price.amount == Decimal("12.40") and price.unit == "week")
+    assert_that(price.status == "candidate" and "Period SHA-256" in price.citation)
+    assert_that(quote((start, date(2026, 6, 8))).amount == price.amount)
+    with pytest.raises(ValueError, match="complete period"):
+        quote((column.trigger_on, end))
+    with pytest.raises(ValueError, match="complete period"):
+        quote((start, date(2026, 6, 16)), change=date(2026, 7, 1))
+    with pytest.raises(ValueError, match="column"):
+        quote(change=date(2026, 6, 12))
+    for change in (
+        {"rule_id": "other"},
+        {"source_sha256": "b" * 64},
+        {"trigger_at": rule.trigger_at + timedelta(hours=1)},
+        {"trigger_at": rule.trigger_at + timedelta(days=1)},
+    ):
+        with pytest.raises(ValueError, match="match"):
+            quote(trigger=rule.model_copy(update=change))
+    late = calendar.model_copy(
+        update={
+            "boundaries": tuple(d + timedelta(hours=1) for d in calendar.boundaries),
+        },
+    )
+    with pytest.raises(ValueError, match="midnight"):
+        quote(dates=late)
+    with pytest.raises(ValueError, match="retrieval"):
+        quote(known=date(2025, 12, 31))
+    authority = RetrospectiveAuthority(
+        entitlement_from=column.trigger_on,
+        entitlement_to=end,
+        known_from=start,
+        as_known_at=end,
+        citation="Fictional retrospective review",
+        reviewed=True,
+    )
+    later = rule.model_copy(update={"retrospective": authority})
+    with pytest.raises(ValueError, match="postdates"):
+        quote(trigger=later, known=start)
+    assert_that(quote(trigger=later).amount == price.amount)

@@ -23,6 +23,16 @@
       },
       "archived_counterparts": [
         {
+          "archive_uri": "https://web.archive.org/web/20220303123943id_/http://www.health.nsw.gov.au/careers/conditions/Awards/he-profmed-salaries.pdf",
+          "captured_at": "2022-03-03T12:39:43Z",
+          "retrieved_at": "2026-12-17T18:19:28Z",
+          "sha256": "05c80dbbc30a0fef8d985b4c105f836cde459e0b83b4cd5c9215c74efdd0c4ca",
+          "archive_payload_sha1_base32": "YRZ3UML7EC7RBHYEV4TBB2J3QLV37D63",
+          "edition": "Health Professional and Medical Salaries (State) Award 2021",
+          "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
           "archive_uri": "https://web.archive.org/web/20230128205856id_/https://www.health.nsw.gov.au/careers/conditions/Awards/he-profmed-salaries.pdf",
           "captured_at": "2023-01-28T20:58:56Z",
           "retrieved_at": "2026-12-03T19:12:02Z",
@@ -31,12 +41,34 @@
           "edition": "Health Professional and Medical Salaries (State) Award 2022",
           "status": "held_archived_counterpart",
           "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "archive_uri": "https://web.archive.org/web/20241203105720id_/https://www.health.nsw.gov.au/careers/conditions/Awards/he-profmed-salaries.pdf",
+          "captured_at": "2024-12-03T10:57:20Z",
+          "retrieved_at": "2026-12-17T18:19:36Z",
+          "sha256": "0cfa00c9c868db7355a397ea0d2f9f5304538be64caa9345080ec6bb56211d91",
+          "archive_payload_sha1_base32": "25BFMLVURTGNZ4X5WM7UKYC67VKUST2E",
+          "edition": "Health Professional and Medical Salaries (State) Award 2023",
+          "status": "held_archived_counterpart",
+          "historical_copy_byte_identity": "unknown"
         }
       ],
       "related_held_sources": [
         {
+          "source_id": "nsw-professional-salaries-2021-archive",
+          "sha256": "05c80dbbc30a0fef8d985b4c105f836cde459e0b83b4cd5c9215c74efdd0c4ca",
+          "relation": "historical_filename_archive",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
           "source_id": "nsw-professional-salaries-2022-archive",
           "sha256": "458880a87496871830b90e75f99c11cc69072833b4de444e4ed275dfe801c1d3",
+          "relation": "historical_filename_archive",
+          "historical_copy_byte_identity": "unknown"
+        },
+        {
+          "source_id": "nsw-professional-salaries-2023-archive",
+          "sha256": "0cfa00c9c868db7355a397ea0d2f9f5304538be64caa9345080ec6bb56211d91",
           "relation": "historical_filename_archive",
           "historical_copy_byte_identity": "unknown"
         }

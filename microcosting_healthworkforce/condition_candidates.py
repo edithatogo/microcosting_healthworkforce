@@ -664,6 +664,74 @@ class PublishedAllowanceCandidates(BaseModel):
         _check_published_sources(((self.source_id, self.source_sha256),), sources)
 
 
+def _allowance_start_evidence(  # noqa: PLR0913 - Check the selected cell against the supplied review.
+    grid: PublishedAllowanceCandidates,
+    allowance_id: str,
+    column: PublishedAllowanceDate,
+    *,
+    period: tuple[date, date],
+    known_from: date,
+    sources: SourceRegistry,
+    pay_period_review: ReviewedAllowanceStart | None,
+    first_full: tuple[FirstFullPeriodRule, PeriodCalendar] | None,
+) -> str:
+    start, end = period
+    if first_full is not None:
+        rule, calendar = first_full
+        rule = FirstFullPeriodRule.model_validate(rule.model_dump())
+        zone = ZoneInfo(rule.timezone)
+        trigger = rule.trigger_at.astimezone(zone)
+        if (
+            pay_period_review is not None
+            or column.date_basis != "first_full_pay_period"
+            or rule.rule_id != allowance_id
+            or rule.source_id != grid.source_id
+            or rule.source_sha256 != grid.source_sha256
+            or trigger.date() != column.trigger_on
+            or trigger.time() != time.min
+        ):
+            msg = "The full pay period rule must match the allowance and local date"
+            raise ValueError(msg)
+        resolved = first_full_period(rule, calendar, sources)
+        until = resolved.ends_at.astimezone(zone)
+        if (
+            resolved.starts_at.astimezone(zone).time() != time.min
+            or until.time() != time.min
+        ):
+            msg = "Date-only allowances require payroll-local midnight boundaries"
+            raise ValueError(msg)
+        if start < resolved.effective_date or end > until.date():
+            msg = "The quote must fit the first complete period"
+            raise ValueError(msg)
+        if rule.retrospective and rule.retrospective.as_known_at > known_from:
+            msg = "Retrospective knowledge postdates the allowance quote"
+            raise ValueError(msg)
+        source = next(s for s in sources.records if s.source_id == grid.source_id)
+        source.require_published_by(known_from).require_retrieved_by(known_from)
+        digest = sha256(resolved.model_dump_json().encode()).hexdigest()
+        return (
+            f". {rule.citation}. Period SHA-256 {digest}, grid SHA-256 {grid.sha256()}"
+        )
+    if column.date_basis == "first_pay_period" and pay_period_review is not None:
+        review = ReviewedAllowanceStart.model_validate(pay_period_review.model_dump())
+        if review.trigger_on != column.trigger_on:
+            msg = "The reviewed trigger does not match the allowance column"
+            raise ValueError(msg)
+        review.check_boundary(
+            allowance_id,
+            grid.sha256(),
+            column.trigger_on,
+            start,
+            known_from=known_from,
+        )
+        digest = sha256(review.model_dump_json().encode()).hexdigest()
+        return f". Reviewed start {review.effective_on}, review SHA-256 {digest}"
+    if column.date_basis != "calendar" or pay_period_review is not None:
+        msg = "Expected a calendar date or a reviewed first-pay-period allowance"
+        raise ValueError(msg)
+    return ""
+
+
 def published_allowance_quote(  # noqa: PLR0913 - Preserve existing keyword callers.
     grid: PublishedAllowanceCandidates,
     allowance_id: str,
@@ -672,8 +740,9 @@ def published_allowance_quote(  # noqa: PLR0913 - Preserve existing keyword call
     known_from: date,
     sources: SourceRegistry,
     pay_period_review: ReviewedAllowanceStart | None = None,
+    first_full: tuple[FirstFullPeriodRule, PeriodCalendar] | None = None,
 ) -> UnitQuote:
-    """Quote one calendar rate or a reviewed first-pay-period rate.
+    """Quote one calendar rate or a rate bound to its payroll evidence.
 
     Never carry a price into another column, infer a payroll boundary or
     convert annual payments to units. Retain the source grid for review.
@@ -701,24 +770,16 @@ def published_allowance_quote(  # noqa: PLR0913 - Preserve existing keyword call
         raise ValueError(msg)
     table, rate, index = selected
     column = table.columns[index]
-    evidence = ""
-    if column.date_basis == "first_pay_period" and pay_period_review is not None:
-        review = ReviewedAllowanceStart.model_validate(pay_period_review.model_dump())
-        if review.trigger_on != column.trigger_on:
-            msg = "The reviewed trigger does not match the allowance column"
-            raise ValueError(msg)
-        review.check_boundary(
-            allowance_id,
-            grid.sha256(),
-            column.trigger_on,
-            start,
-            known_from,
-        )
-        digest = sha256(review.model_dump_json().encode()).hexdigest()
-        evidence = f". Reviewed start {review.effective_on}, review SHA-256 {digest}"
-    elif column.date_basis != "calendar" or pay_period_review is not None:
-        msg = "Expected a calendar date or a reviewed first-pay-period allowance"
-        raise ValueError(msg)
+    evidence = _allowance_start_evidence(
+        grid,
+        allowance_id,
+        column,
+        period=period,
+        known_from=known_from,
+        sources=sources,
+        pay_period_review=pay_period_review,
+        first_full=first_full,
+    )
     identity = ("allowance", grid.source_id, allowance_id, rate.unit, start.isoformat())
     return UnitQuote(
         quote_id=":".join(escape_identifier(part, safe="") for part in identity),

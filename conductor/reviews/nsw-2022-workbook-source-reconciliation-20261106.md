@@ -37,6 +37,30 @@ to an accepted individual condition release. The structured private record
 and source lineage; original workbook bytes were unchanged. Source reuse rights
 remain unassessed.
 
+## Six salary columns checked on 18 December 2026
+
+Both `Labour - Prices` and `Labour - Prices (WM)` use the same inputs.
+The following comparisons keep the workbook's original units and dates.
+
+| Row | Columns V and X | Column K | Interpretation |
+| --- | --- | --- | --- |
+| 17 | Weekly figures multiplied by 52 | 38 | Both weekly prices match the July 2022 column. |
+| 19 | Annual literals | 40 | The lower endpoint matches July 2021 and the upper endpoint matches July 2022 in the transferred staff series. |
+
+On both sheets, AB through AD divide Y through AA by 52 and the row's
+K value. None of the six dated columns reproduces both row 19 endpoints
+at those two pay points. Preserve the mixed dates and leave the choice
+of divisor and classification open.
+
+The [Commission's award index](https://irc.nsw.gov.au/industrial-instruments/awards/current-awards/770---health-professional-salaries-state-award.html)
+links C9400, C9688 and C9901. Their 2021, 2023 and 2024 prices agree with
+archived NSW Health tables. The 2022 Gazette and the corresponding archive
+agree on both printed columns. The
+[2025 award](https://www.health.nsw.gov.au/careers/conditions/Awards/health-professionals-salaries.pdf)
+contains the 2025 and 2026 columns. The [source register](workforce-nsw-public-sources.json)
+records the separate file identities. The original file used to build the
+workbook remains unidentified.
+
 ## Bioinformatics candidate and date mismatch
 
 `Labour - Prices` row 19 labels the role bioinformatics, cites the Hospital
@@ -44,7 +68,8 @@ Scientists award, gives the year as 2022 and uses literal annual salary endpoint
 $66,106 and $114,763. An adjacent table in the same gazette's 2022 salary award
 (PDF page 133, column header page 132) provides a plausible *numeric* match under
 “Analyst, Chemist, Microbiologist, & Scientific Officer” for transferred Division
-of Analytical Laboratories staff, grades 1–3. In that table, $66,106 is Grade 1
+of Analytical Laboratories staff. The comparison uses two points within
+the five grades. In that table, $66,106 is Grade 1
 year 1 in the 2021 rate column; its corresponding 2022 rate is $67,778. The
 $114,763 figure is Grade 3 year 3 in the 2022 rate column; its 2021 counterpart
 is $111,931. Thus these two values match different dated columns under this

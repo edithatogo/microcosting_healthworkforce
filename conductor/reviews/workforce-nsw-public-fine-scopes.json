@@ -312,6 +312,175 @@
         "nsw-industrial-gazette-2022-11-04",
         "nsw-professional-salaries-2022-archive"
       ]
+    },
+    {
+      "scope_id": "nsw-lab-series-transferred-g1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Analyst, Chemist, Microbiologist or Scientific Officer transferred from the Division of Analytical Laboratories",
+      "classification": "Transferred staff Grade 1",
+      "pay_point": "Years 1 to 6 per annum",
+      "instrument_family": "NSW health salary awards, Table 1, 2021–2026 pay triggers",
+      "source_ids": [
+        "nsw-professional-salaries-2021-archive",
+        "nsw-professional-salaries-2022-archive",
+        "nsw-professional-salaries-2023-archive",
+        "nsw-professional-salaries-2024-archive",
+        "nsw-irc-770-c9400",
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-irc-770-c9688",
+        "nsw-irc-770-c9901",
+        "nsw-health-professional-salaries-award-2025"
+      ]
+    },
+    {
+      "scope_id": "nsw-lab-series-transferred-g2",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Analyst, Chemist, Microbiologist or Scientific Officer transferred from the Division of Analytical Laboratories",
+      "classification": "Transferred staff Grade 2",
+      "pay_point": "Years 1 to 4 per annum",
+      "instrument_family": "NSW health salary awards, Table 1, 2021–2026 pay triggers",
+      "source_ids": [
+        "nsw-professional-salaries-2021-archive",
+        "nsw-professional-salaries-2022-archive",
+        "nsw-professional-salaries-2023-archive",
+        "nsw-professional-salaries-2024-archive",
+        "nsw-irc-770-c9400",
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-irc-770-c9688",
+        "nsw-irc-770-c9901",
+        "nsw-health-professional-salaries-award-2025"
+      ]
+    },
+    {
+      "scope_id": "nsw-lab-series-transferred-g3",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Analyst, Chemist, Microbiologist or Scientific Officer transferred from the Division of Analytical Laboratories",
+      "classification": "Transferred staff Grade 3",
+      "pay_point": "Years 1 to 3 per annum",
+      "instrument_family": "NSW health salary awards, Table 1, 2021–2026 pay triggers",
+      "source_ids": [
+        "nsw-professional-salaries-2021-archive",
+        "nsw-professional-salaries-2022-archive",
+        "nsw-professional-salaries-2023-archive",
+        "nsw-professional-salaries-2024-archive",
+        "nsw-irc-770-c9400",
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-irc-770-c9688",
+        "nsw-irc-770-c9901",
+        "nsw-health-professional-salaries-award-2025"
+      ]
+    },
+    {
+      "scope_id": "nsw-lab-series-transferred-g4",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Analyst, Chemist, Microbiologist or Scientific Officer transferred from the Division of Analytical Laboratories",
+      "classification": "Transferred staff Grade 4",
+      "pay_point": "Years 1 to 3 per annum",
+      "instrument_family": "NSW health salary awards, Table 1, 2021–2026 pay triggers",
+      "source_ids": [
+        "nsw-professional-salaries-2021-archive",
+        "nsw-professional-salaries-2022-archive",
+        "nsw-professional-salaries-2023-archive",
+        "nsw-professional-salaries-2024-archive",
+        "nsw-irc-770-c9400",
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-irc-770-c9688",
+        "nsw-irc-770-c9901",
+        "nsw-health-professional-salaries-award-2025"
+      ]
+    },
+    {
+      "scope_id": "nsw-lab-series-transferred-g5",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Analyst, Chemist, Microbiologist or Scientific Officer transferred from the Division of Analytical Laboratories",
+      "classification": "Transferred staff Grade 5",
+      "pay_point": "Years 1 to 2 per annum",
+      "instrument_family": "NSW health salary awards, Table 1, 2021–2026 pay triggers",
+      "source_ids": [
+        "nsw-professional-salaries-2021-archive",
+        "nsw-professional-salaries-2022-archive",
+        "nsw-professional-salaries-2023-archive",
+        "nsw-professional-salaries-2024-archive",
+        "nsw-irc-770-c9400",
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-irc-770-c9688",
+        "nsw-irc-770-c9901",
+        "nsw-health-professional-salaries-award-2025"
+      ]
+    },
+    {
+      "scope_id": "nsw-lab-series-analyst",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Graduate Analyst",
+      "classification": "Part-Time Graduate Analyst",
+      "pay_point": "Per hour",
+      "employment_type": "part_time",
+      "instrument_family": "NSW health salary awards, Table 1, 2021–2026 pay triggers",
+      "source_ids": [
+        "nsw-professional-salaries-2021-archive",
+        "nsw-professional-salaries-2022-archive",
+        "nsw-professional-salaries-2023-archive",
+        "nsw-professional-salaries-2024-archive",
+        "nsw-irc-770-c9400",
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-irc-770-c9688",
+        "nsw-irc-770-c9901",
+        "nsw-health-professional-salaries-award-2025"
+      ]
+    },
+    {
+      "scope_id": "nsw-lab-series-scientist",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Hospital Scientist",
+      "classification": "Hospital Scientist (Scientific Officer)",
+      "pay_point": "Years 1 to 8 per week",
+      "instrument_family": "NSW health salary awards, Table 1, 2021–2026 pay triggers",
+      "source_ids": [
+        "nsw-professional-salaries-2021-archive",
+        "nsw-professional-salaries-2022-archive",
+        "nsw-professional-salaries-2023-archive",
+        "nsw-professional-salaries-2024-archive",
+        "nsw-irc-770-c9400",
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-irc-770-c9688",
+        "nsw-irc-770-c9901",
+        "nsw-health-professional-salaries-award-2025"
+      ]
+    },
+    {
+      "scope_id": "nsw-lab-series-senior",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Senior or Chief Hospital Scientist",
+      "classification": "Senior or Chief Hospital Scientist (Senior Scientific Officer)",
+      "pay_point": "Years 1 to 8 per week",
+      "instrument_family": "NSW health salary awards, Table 1, 2021–2026 pay triggers",
+      "source_ids": [
+        "nsw-professional-salaries-2021-archive",
+        "nsw-professional-salaries-2022-archive",
+        "nsw-professional-salaries-2023-archive",
+        "nsw-professional-salaries-2024-archive",
+        "nsw-irc-770-c9400",
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-irc-770-c9688",
+        "nsw-irc-770-c9901",
+        "nsw-health-professional-salaries-award-2025"
+      ]
     }
   ],
   "links": [
@@ -485,6 +654,70 @@
     },
     {
       "scope_id": "nsw-2022-transferred-scientific-g3-y3",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-lab-series-transferred-g1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-lab-series-transferred-g2",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-lab-series-transferred-g3",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-lab-series-transferred-g4",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-lab-series-transferred-g5",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-lab-series-analyst",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-lab-series-scientist",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-lab-series-senior",
       "broad": {
         "jurisdiction": "NSW",
         "profession_family": "health_science_pathology",
