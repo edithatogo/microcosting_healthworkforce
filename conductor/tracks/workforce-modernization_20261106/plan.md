@@ -178,6 +178,26 @@ parity, the conditional precision diagnostic or the migration closure:
     reproduction of the published annual analysis remain open.
 - [~] Establish or elicit dependence and the appropriate common versus
   role-specific uncertainty structure.
+  - [x] Reproduce the sharing comparisons with the installed calculation.
+    From the `a97c031` baseline, the [PSA scenario](../../../README.md)
+    can group any of the three exploratory draws by jurisdiction, personnel
+    type or individual row. Common draws remain the default. The grouping
+    declaration is independent of baseline retention and row weights.
+
+    On 17 December 2026, 95 focused tests passed on Python 3.15.2. The clean
+    installed wheel matched all 192 independent mean calculations across
+    64 combinations and three iterations at seed 77. The default cost CSV
+    and draw archive matched the retained outputs byte for byte. The CLI
+    PSA stage also matched all 15 enrolment-weighted comparisons across
+    five roles with productive time grouped by state. The checks reused
+    the retained 25-row preparation. LibreOffice was unavailable locally.
+
+    With each role's historical enrolment weights and shared superannuation
+    and allowance draws, independent productive-time draws by state reduced
+    the conditional standard deviation by 47.7% to 50.2% under the legacy
+    distribution. The expected costs were unchanged. This separate moment
+    calculation does not establish an empirical sharing unit, qualify the
+    priors or reproduce the original annual analysis.
 - [~] Define the target estimand and support any FTE, workload or other weights;
   the legacy result is an equal-weight 25-row basket.
   - [x] Bind caller-supplied statistical weights and their stated basis to

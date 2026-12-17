@@ -722,3 +722,173 @@ def test_time_application_requires_matching_calculation(
     productivity["scenarios"][0]["parameter_to_vary"] = "salary"
     with pytest.raises(ValueError, match="productive_time_factor"):
         execute("api", productivity, tmp_path)
+
+
+def sharing(by: str) -> dict[str, object]:
+    """Describe an exploratory dependence assumption for one parameter."""
+    return {"version": 1, "period": "Y0", "basis": "Synthetic comparison", "by": by}
+
+
+@pytest.mark.parametrize(
+    ("by", "expected_groups"),
+    [
+        ("jurisdiction", ["A", "B", "A"]),
+        ("personnel_type", ["one", "one", "two"]),
+        ("row", ["A/one", "B/one", "A/two"]),
+    ],
+)
+def test_productivity_groups_follow_identities(
+    productivity: dict[str, Any],
+    tmp_path: Path,
+    by: str,
+    expected_groups: list[str],
+) -> None:
+    """Use one multiplier per group, independent of table order and weights."""
+    frame = pl.DataFrame(
+        {
+            "Jurisdiction": ["A", "B", "A"],
+            "Personnel type": ["one", "one", "two"],
+            "salary": [100, 200, 140],
+            "time": [0.5, 0.8, 0.7],
+        },
+    )
+    productivity["frame"] = frame
+    productivity["scenarios"][0]["sharing"] = sharing(by)
+    result = execute("runner", productivity, tmp_path)
+    receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
+    application = receipt["draw_application"]
+    assert_that(application["sharing"] == "by_parameter")
+    info = application["groups"]["productive_time_factor"]
+    groups = sorted(set(expected_groups))
+    assert_that(info == {**sharing(by), "count": len(groups)})
+    assert_that(
+        application["productive_time_multiplier_above_one_draws"]
+        == len(groups) * productivity["iterations"],
+    )
+    archive = (tmp_path / receipt["draws_file"]).read_text().splitlines()
+    rng = default_rng(productivity["seed"])
+    extra = rng.spawn(1)[0]
+    expected: list[float] = []
+    weighted: list[float] = []
+    for line in archive:
+        draws = {
+            label: (rng if i == 0 else extra).uniform(1.01, 1.25)
+            for i, label in enumerate(groups)
+        }
+        values = json.loads(line)["values_by_column"]
+        assert_that(
+            values
+            == {
+                json.dumps(["time", by, *key.split("/")], separators=(",", ":")): value
+                for key, value in draws.items()
+            },
+        )
+        costs = [
+            base / draws[group]
+            for base, group in zip((200, 250, 200), expected_groups, strict=True)
+        ]
+        expected.append(sum(costs) / 3)
+        weighted.append((costs[0] + 3 * costs[1]) / 4)
+    assert_that(result["mean_cost"].to_list() == pytest.approx(expected, rel=1e-15))
+    weights = frame.select("Jurisdiction", "Personnel type").with_columns(
+        weight=pl.Series([1, 3, 0]),
+    )
+    reordered = run_psa_analysis(
+        frame.reverse(),
+        productivity["formulas"],
+        apply_formulas,
+        productivity["scenarios"],
+        productivity["iterations"],
+        seed=productivity["seed"],
+        row_weights=weights,
+        weight_basis="Synthetic",
+    )
+    assert_that(reordered["mean_cost"].to_list() == pytest.approx(weighted, rel=1e-15))
+
+
+def test_groups_respect_baselines_and_preserve_other_draws(
+    scoped: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """Only active groups draw, while unrelated parameters keep their sequence."""
+    rate, allowance = scoped["scenarios"]
+    rate["sharing"] = sharing("jurisdiction")
+    rate["application"]["rows"][2]["action"] = "draw"
+    rate["distribution"]["std_dev"] = 0.1
+    allowance["distribution"]["std_dev"] = 1.0
+    scoped["iterations"] = 3
+    scoped["record_psa_draws"] = True
+    result = execute("runner", scoped, tmp_path)
+    receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
+    draws = (tmp_path / receipt["draws_file"]).read_text().splitlines()
+    rng = default_rng(scoped["seed"])
+    extra = rng.spawn(2)[0]
+    expected: list[float] = []
+    for line in draws:
+        first = rng.normal(0.5, 0.1)
+        second = extra.normal(0.5, 0.1)
+        payment = rng.normal(90.0, 1.0)
+        assert_that(json.loads(line)["values_by_column"]["training"] == payment)
+        expected.append((1000 * (first + second) + payment + 360) / 3)
+    assert_that(result["mean_cost"].to_list() == pytest.approx(expected, rel=1e-15))
+    allowance["sharing"] = sharing("row")
+    again = execute("runner", scoped, tmp_path)
+    assert_that(result.equals(again))
+    receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
+    info = receipt["draw_application"]["groups"]["professional_development_allowance"]
+    assert_that(info["count"] == 1)
+    line = (tmp_path / receipt["draws_file"]).read_text().splitlines()[0]
+    values = json.loads(line)["values_by_column"]
+    assert_that('["training","row","B","one"]' in values)
+
+
+def test_grouping_needs_exact_identities_before_sampling(
+    productivity: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """A missing identity cannot silently become a common draw."""
+    productivity["scenarios"][0]["sharing"] = sharing("jurisdiction")
+    with (
+        patch(
+            "microcosting_healthworkforce.psa_simulation.sample_distribution",
+        ) as draw,
+        pytest.raises(ValueError, match="identit"),
+    ):
+        execute("api", productivity, tmp_path)
+    draw.assert_not_called()
+
+
+def test_group_keys_cannot_replace_input_columns(
+    scoped: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """Reject ambiguous draw keys even for input columns outside the model."""
+    scoped["scenarios"][0]["sharing"] = sharing("jurisdiction")
+    scoped["frame"] = scoped["frame"].with_columns(
+        pl.lit(1).alias('["rate","jurisdiction","A"]'),
+    )
+    with pytest.raises(ValueError, match="distinct from input columns"):
+        execute("runner", scoped, tmp_path)
+    assert_that(not (tmp_path / "psa_results.csv").exists())
+
+
+def test_sharing_requires_supported_parameters_and_row_aware_sampler(
+    scoped: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """A scalar-only caller must not silently discard a dependence assumption."""
+    first = scoped["scenarios"][0]
+    del first["application"]
+    first["sharing"] = sharing("personnel_type")
+    with pytest.raises(ValueError, match="row-aware"):
+        next(
+            parameter_draws(
+                [first],
+                parameter_mapping(scoped["formulas"]),
+                set(scoped["frame"].columns),
+                SimulationSpec(iterations=1, seed=77),
+            ),
+        )
+    first["parameter_to_vary"] = "salary"
+    with pytest.raises(ValueError, match="Unsupported PSA sharing"):
+        execute("api", scoped, tmp_path)

@@ -49,6 +49,7 @@ from microcosting_healthworkforce.psa_analysis import (
 from microcosting_healthworkforce.psa_simulation import (
     SCOPE_UNITS,
     DrawScope,
+    DrawSharing,
     ProductiveTime,
     SimulationSpec,
 )
@@ -401,6 +402,7 @@ class WorkforceRun:
     def _psa_recorder(
         self,
         masks: dict[str, pl.Series],
+        groups: dict[str, tuple[str, ...]],
         counts: Counter[str],
         stream: TextIO | None,
     ) -> Callable[[int, Mapping[str, float]], None]:
@@ -415,13 +417,14 @@ class WorkforceRun:
             return values.filter(masks[column]) if column in masks else values
 
         def record(iteration: int, values: Mapping[str, float]) -> None:
-            if time is not None and time in values:
-                counts["productive_time_above_one_draws"] += int(values[time] > 1)
-                counts["productive_time_nonpositive_draws"] += int(
-                    values[time] <= 0,
+            if time is not None and (time in values or time in groups):
+                for key in groups.get(time, (time,)):
+                    counts["productive_time_above_one_draws"] += int(values[key] > 1)
+                    counts["productive_time_nonpositive_draws"] += int(values[key] <= 0)
+            if allowance is not None and (allowance in values or allowance in groups):
+                counts["allowance_positive_draws"] += sum(
+                    values[key] > 0 for key in groups.get(allowance, (allowance,))
                 )
-            if allowance is not None and allowance in values:
-                counts["allowance_positive_draws"] += int(values[allowance] > 0)
                 if iteration == 1 and self.frame[allowance].dtype.is_numeric():
                     counts["allowance_zero_baseline_rows"] = int(
                         baseline(allowance).eq(0).sum(),
@@ -429,7 +432,7 @@ class WorkforceRun:
             if (
                 iteration == 1
                 and rate is not None
-                and rate in values
+                and (rate in values or rate in groups)
                 and self.frame[rate].dtype.is_numeric()
             ):
                 counts["distinct_baseline_super_rates"] = (
@@ -483,6 +486,17 @@ class WorkforceRun:
                 "baseline_rows": self.frame.height - selected,
             }
 
+        groups: dict[str, tuple[str, ...]] = {}
+        declarations: dict[str, object] = {}
+
+        def record_sharing(
+            name: str,
+            sharing: DrawSharing,
+            keys: tuple[str, ...],
+        ) -> None:
+            groups[parameter_mapping(self.formulas)[name]] = keys
+            declarations[name] = {**sharing.model_dump(), "count": len(keys)}
+
         time_application: dict[str, object] = {}
 
         def record_time(application: ProductiveTime) -> None:
@@ -502,8 +516,9 @@ class WorkforceRun:
                 spec.iterations,
                 record_scope=record_scope,
                 record_time=record_time,
+                record_sharing=record_sharing,
                 record_weights=record_weights,
-                record_draw=self._psa_recorder(masks, counts, stream),
+                record_draw=self._psa_recorder(masks, groups, counts, stream),
                 seed=spec.seed,
                 row_weights=row_weights,
                 weight_basis=weight_basis,
@@ -515,12 +530,12 @@ class WorkforceRun:
                 counts[f"productive_time_multiplier_{suffix}"] = counts.pop(
                     f"productive_time_{suffix}",
                 )
+        common = "common_across_selected_rows" if scopes else "common_across_rows"
         receipt["draw_application"] = {
             "parameter_sampling": "independent",
-            "sharing": "common_across_selected_rows"
-            if scopes
-            else "common_across_rows",
+            "sharing": "by_parameter" if groups else common,
             **({"scopes": scopes} if scopes else {}),
+            **({"groups": declarations} if groups else {}),
             **({"productive_time": time_application} if time_application else {}),
             **counts,
         }

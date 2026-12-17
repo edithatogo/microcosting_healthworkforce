@@ -1,6 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Shared finite, ordered sampling contracts for workforce PSA entry points."""
 
+import json
 import math
 from typing import Annotated, Literal, Self, TypedDict, Unpack
 lazy from collections.abc import Callable, Iterator
@@ -108,7 +109,7 @@ class DrawApplication(StrictPSAModel):
 
 
 class ProductiveTime(DrawApplication):
-    """Apply a shared draw as a fraction or a change to each prepared fraction."""
+    """Apply a draw as a fraction or a change to each prepared fraction."""
 
     mode: Literal["absolute_fraction", "baseline_multiplier"]
 
@@ -143,7 +144,7 @@ class ProductiveTime(DrawApplication):
 
 
 class DrawScope(DrawApplication):
-    """Declare who receives the shared draw and why."""
+    """Declare who receives the sampled value and why."""
 
     rows: list[RowDecision] = Field(min_length=1)
 
@@ -181,16 +182,53 @@ SCOPE_UNITS = {
 }
 
 
+class DrawSharing(DrawApplication):
+    """Choose which workforce rows receive the same draw of one parameter."""
+
+    by: Literal["jurisdiction", "personnel_type", "row"]
+
+    def keys(
+        self,
+        frame: pl.DataFrame,
+        column: str,
+        mask: pl.Series | None,
+    ) -> tuple[str | None, ...]:
+        """Encode each active group without delimiter or row-order ambiguity."""
+        if frame.is_empty() or not set(_WORKFORCE_KEYS).issubset(frame.columns):
+            message = "PSA sharing requires complete workforce identities"
+            raise ValueError(message)
+        keys: list[str | None] = []
+        for i, identity in enumerate(_workforce_identities(frame)):
+            if mask is not None and not mask[i]:
+                keys.append(None)
+                continue
+            group = identity
+            if self.by == "jurisdiction":
+                group = identity[:1]
+            elif self.by == "personnel_type":
+                group = identity[1:]
+            keys.append(json.dumps([column, self.by, *group], separators=(",", ":")))
+        return tuple(keys)
+
+
 class PSAScenario(StrictPSAModel):
     """Name one independently drawn parameter in the declared source order."""
 
     parameter_to_vary: str = Field(min_length=1)
     distribution: Distribution
     application: DrawScope | ProductiveTime | Literal["all"] = "all"
+    sharing: DrawSharing | Literal["common"] = "common"
 
     @model_validator(mode="after")
     def validate_scope(self) -> Self:
         """Limit the opt-in to parameters with a reviewed unit."""
+        if (
+            isinstance(self.sharing, DrawSharing)
+            and self.parameter_to_vary not in SCOPE_UNITS
+            and self.parameter_to_vary != "productive_time_factor"
+        ):
+            message = "Unsupported PSA sharing parameter"
+            raise ValueError(message)
         if (
             isinstance(self.application, DrawScope)
             and self.parameter_to_vary not in SCOPE_UNITS
@@ -237,6 +275,7 @@ class DrawCallbacks(TypedDict, total=False):
 
     on_scope: Callable[[str, DrawScope], None] | None
     on_time: Callable[[ProductiveTime, Distribution], None] | None
+    on_sharing: Callable[[str, DrawSharing], tuple[str, ...]] | None
 
 
 DRAW_CALLBACKS = TypeAdapter(DrawCallbacks)
@@ -263,9 +302,31 @@ def parameter_draws(
         message = "PSA target columns must exist and be unambiguous"
         raise ValueError(message)
     handlers = DRAW_CALLBACKS.validate_python(callbacks)
+    plan = _draw_plan(declared, targets, columns, handlers, spec.seed)
+    for _ in range(spec.iterations):
+        yield {
+            key: sample_distribution(distribution, rng)
+            for key, distribution, rng in plan
+        }
+
+
+def _draw_plan(
+    declared: list[PSAScenario],
+    targets: list[str],
+    columns: set[str],
+    handlers: DrawCallbacks,
+    seed: int,
+) -> list[tuple[str, Distribution, np.random.Generator]]:
+    """Keep the parent stream intact and isolate extra groups per parameter."""
     on_scope = handlers.get("on_scope")
     on_time = handlers.get("on_time")
-    for scenario in declared:
+    on_sharing = handlers.get("on_sharing")
+    rng = np.random.default_rng(seed)
+    extra = (
+        rng.spawn(len(declared)) if any(s.sharing != "common" for s in declared) else []
+    )
+    plan: list[tuple[str, Distribution, np.random.Generator]] = []
+    for index, (column, scenario) in enumerate(zip(targets, declared, strict=True)):
         if isinstance(scenario.application, DrawScope):
             if on_scope is None:
                 message = "PSA scope requires a row-aware calculation"
@@ -276,12 +337,23 @@ def parameter_draws(
                 message = "Explicit productive time requires a row-aware calculation"
                 raise ValueError(message)
             on_time(scenario.application, scenario.distribution)
-    rng = np.random.default_rng(spec.seed)
-    for _ in range(spec.iterations):
-        yield {
-            column: sample_distribution(scenario.distribution, rng)
-            for column, scenario in zip(targets, declared, strict=True)
-        }
+        keys = (column,)
+        if isinstance(scenario.sharing, DrawSharing):
+            if on_sharing is None:
+                message = "PSA sharing requires a row-aware calculation"
+                raise ValueError(message)
+            keys = on_sharing(scenario.parameter_to_vary, scenario.sharing)
+            if not keys or columns.intersection(keys):
+                message = "PSA group keys must be distinct from input columns"
+                raise ValueError(message)
+        plan.extend(
+            (key, scenario.distribution, rng if i == 0 else extra[index])
+            for i, key in enumerate(keys)
+        )
+    if len({key for key, _, _ in plan}) != len(plan):
+        message = "PSA group keys must be unique"
+        raise ValueError(message)
+    return plan
 
 
 _WORKFORCE_KEYS = ("Jurisdiction", "Personnel type")
