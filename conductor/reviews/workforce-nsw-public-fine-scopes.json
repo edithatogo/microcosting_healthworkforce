@@ -154,7 +154,8 @@
       "instrument_family": "Health Employees Administrative Staff (State) Award",
       "source_ids": [
         "nsw-health-admin-award-2021",
-        "nsw-health-admin-award-2022"
+        "nsw-health-admin-award-2022",
+        "nsw-admin-2022-archive"
       ]
     },
     {
@@ -168,7 +169,8 @@
       "instrument_family": "Health Employees Administrative Staff (State) Award",
       "source_ids": [
         "nsw-health-admin-award-2021",
-        "nsw-health-admin-award-2022"
+        "nsw-health-admin-award-2022",
+        "nsw-admin-2022-archive"
       ]
     },
     {
@@ -183,7 +185,10 @@
       "source_ids": [
         "nsw-staff-specialists-award-2022",
         "nsw-ib2022-037-tesl-funding",
-        "nsw-pd2019-043-tesl-policy"
+        "nsw-pd2019-043-tesl-policy",
+        "nsw-ib2022-033-specialist-salaries",
+        "nsw-specialist-determination-2015",
+        "nsw-staff-specialists-2022-archive"
       ]
     },
     {
@@ -198,7 +203,10 @@
       "source_ids": [
         "nsw-staff-specialists-award-2022",
         "nsw-ib2022-037-tesl-funding",
-        "nsw-pd2019-043-tesl-policy"
+        "nsw-pd2019-043-tesl-policy",
+        "nsw-ib2022-033-specialist-salaries",
+        "nsw-specialist-determination-2015",
+        "nsw-staff-specialists-2022-archive"
       ]
     },
     {
@@ -213,7 +221,96 @@
       "source_ids": [
         "nsw-staff-specialists-award-2022",
         "nsw-ib2022-037-tesl-funding",
-        "nsw-pd2019-043-tesl-policy"
+        "nsw-pd2019-043-tesl-policy",
+        "nsw-ib2022-033-specialist-salaries",
+        "nsw-specialist-determination-2015",
+        "nsw-staff-specialists-2022-archive"
+      ]
+    },
+    {
+      "scope_id": "nsw-2022-technical-g1-y1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Technical Officer",
+      "classification": "Technical Officer Grade 1",
+      "pay_point": "1st Year",
+      "instrument_family": "Health Employees' Technical (State) Award",
+      "source_ids": [
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-technical-2022-archive"
+      ]
+    },
+    {
+      "scope_id": "nsw-2022-senior-technical-y3",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Senior Technical Officer",
+      "classification": "Senior Technical Officer",
+      "pay_point": "3rd Year",
+      "instrument_family": "Health Employees' Technical (State) Award",
+      "source_ids": [
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-technical-2022-archive"
+      ]
+    },
+    {
+      "scope_id": "nsw-2022-hospital-scientist-y1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Hospital Scientist",
+      "classification": "Hospital Scientist (Scientific Officer)",
+      "pay_point": "1st Year",
+      "instrument_family": "Hospital Scientists (State) Award and Health Professional and Medical Salaries (State) Award",
+      "source_ids": [
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-professional-salaries-2022-archive",
+        "nsw-hospital-scientists-2022-archive"
+      ]
+    },
+    {
+      "scope_id": "nsw-2022-senior-hospital-scientist-y8",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Senior or Chief Hospital Scientist",
+      "classification": "Senior or Chief Hospital Scientist (Senior Scientific Officer)",
+      "pay_point": "8th Year",
+      "instrument_family": "Hospital Scientists (State) Award and Health Professional and Medical Salaries (State) Award",
+      "source_ids": [
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-professional-salaries-2022-archive",
+        "nsw-hospital-scientists-2022-archive"
+      ]
+    },
+    {
+      "scope_id": "nsw-2022-transferred-scientific-g1-y1",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Analyst, Chemist, Microbiologist or Scientific Officer transferred from the Division of Analytical Laboratories",
+      "classification": "Transferred staff Grade 1",
+      "pay_point": "1st Year",
+      "instrument_family": "Health Professional and Medical Salaries (State) Award",
+      "source_ids": [
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-professional-salaries-2022-archive"
+      ]
+    },
+    {
+      "scope_id": "nsw-2022-transferred-scientific-g3-y3",
+      "jurisdiction": "NSW",
+      "industrial_system": "New South Wales public health system",
+      "employer_class": "NSW Health Service employer covered by the instrument",
+      "occupation": "Analyst, Chemist, Microbiologist or Scientific Officer transferred from the Division of Analytical Laboratories",
+      "classification": "Transferred staff Grade 3",
+      "pay_point": "3rd Year",
+      "instrument_family": "Health Professional and Medical Salaries (State) Award",
+      "source_ids": [
+        "nsw-industrial-gazette-2022-11-04",
+        "nsw-professional-salaries-2022-archive"
       ]
     }
   ],
@@ -343,6 +440,54 @@
       "broad": {
         "jurisdiction": "NSW",
         "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-2022-technical-g1-y1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-2022-senior-technical-y3",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "technical_assistant",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-2022-hospital-scientist-y1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-2022-senior-hospital-scientist-y8",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-2022-transferred-scientific-g1-y1",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "nsw-2022-transferred-scientific-g3-y3",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "health_science_pathology",
         "sector": "public"
       }
     }

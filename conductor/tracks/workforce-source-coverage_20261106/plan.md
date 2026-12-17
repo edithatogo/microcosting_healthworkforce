@@ -3127,3 +3127,33 @@ batches, workbook crosswalk and all 576 default exclusions were unchanged.
 The review matched 47 input fingerprints and 20 source links for 14 of
 69 historical leads. The candidate data SHA-256 is
 `ce819c858a22f7ab6a1c1eb613430b041291082b98adffb7ccd9a54689310f4a`.
+
+### NSW award editions and laboratory classifications — 17 December 2026
+
+- [x] Reconcile eight archived awards and two NSW Health documents with
+  historical references and pay points. Compare the installed handoff.
+
+The [historical register](../../reviews/source-candidate-register-20261106.json)
+now has 30 checked links for 23 of 69 leads. The eight archived copies matched
+their SHA-256 and archive catalogue digests. They retain separate capture and
+retrieval times and unverified authority. The salary bulletin and specialist
+determination matched their issuer-copy hashes. Their retrieval times use the
+retained download completion timestamps in UTC. The bulletin was published
+on 20 September 2022 and later rescinded.
+
+The [NSW inventory](../../reviews/workforce-nsw-public-fine-scopes.json)
+adds six pay points for technical officers, hospital scientists and staff
+transferred from the Division of Analytical Laboratories. The last group
+has a separate table. The [workbook reconciliation](../../reviews/nsw-2022-workbook-source-reconciliation-20261106.md)
+retains the mixed years in the bioinformatics and administration rows and
+the difference between Staff Specialist 5 and Senior. Employer, classification,
+first full pay period and original study-copy identity remain unresolved.
+
+On Python 3.15.2, 24 focused tests passed. The installed provider read the
+source distribution outside the checkout and reproduced the follow-up report
+byte for byte. All 47 input hashes matched. Using fictional pay periods, the
+13 NSW candidate quotes matched the printed columns in their original units
+across 11 review scopes. The three specialist prices also matched the salary
+bulletin. The combined inventory contains 425 review scopes and 273 source
+records. All 576 broad default exclusions and 25 workbook references remain
+unchanged. No PDF or workbook is distributed.
