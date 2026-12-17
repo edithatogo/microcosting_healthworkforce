@@ -15,7 +15,12 @@ from numpy.random import default_rng
 
 from microcosting_healthworkforce.contracts import parameter_mapping
 from microcosting_healthworkforce.formula_engine import apply_formulas, prepare_formulas
-from microcosting_healthworkforce.psa_analysis import run_psa_analysis
+from microcosting_healthworkforce.main import main
+from microcosting_healthworkforce.psa_analysis import (
+    parse_psa_scenarios,
+    run_psa_analysis,
+)
+from microcosting_healthworkforce.psa_simulation import SimulationSpec, parameter_draws
 from microcosting_healthworkforce.workbook_run import WorkforceRun
 from tests.checks import assert_that
 lazy from microcosting_healthworkforce.contracts import FormulaDocument
@@ -71,17 +76,14 @@ def execute(entrypoint: str, inputs: dict[str, Any], folder: Path) -> pl.DataFra
         seed=inputs["seed"],
         record_psa_draws=inputs.get("record_psa_draws", False),
     )
+    spec_path = folder / "scenarios.json"
+    args.psa_scenarios = str(spec_path)
     runner = WorkforceRun(args)
     runner.frame = inputs["frame"]
     runner.formulas = cast("FormulaDocument", inputs["formulas"])
     runner.mapping = parameter_mapping(inputs["formulas"])
-    spec_path = folder / "scenarios.json"
     spec_path.write_text(json.dumps(inputs["scenarios"]))
-    with patch(
-        "microcosting_healthworkforce.workbook_run.config.PSA_SCENARIOS_FILE_PATH",
-        str(spec_path),
-    ):
-        runner.run_psa()
+    runner.run_psa()
     return pl.read_csv(folder / "psa_results.csv")
 
 
@@ -368,3 +370,223 @@ def test_gamma_requires_positive_finite_parameters(
     with pytest.raises(ValueError, match=parameter):
         execute("runner", simulation, tmp_path)
     assert_that(not (tmp_path / "psa_results.csv").exists())
+
+
+@pytest.fixture
+def scoped(simulation: dict[str, Any]) -> dict[str, Any]:
+    """Use different absolute replacement rules for the two parameters."""
+    mapping = {"super_rate": "rate", "professional_development_allowance": "training"}
+    simulation["frame"] = pl.DataFrame(
+        {
+            "Jurisdiction": ["A", "B", "A"],
+            "Personnel type": ["one", "one", "two"],
+            "training": [0.0, 0.0, 60.0],
+            "rate": [0.1, 0.2, 0.3],
+        },
+    )
+    simulation["formulas"]["formulas"][0].update(
+        parameters=list(mapping),
+        expression="1000 * super_rate + professional_development_allowance",
+    )
+    simulation["formulas"]["outputs"][0]["parameter_mapping"] = mapping
+    simulation["scenarios"] = [
+        {
+            "parameter_to_vary": name,
+            "distribution": {"type": "normal", "mean": mean, "std_dev": 0.0},
+            "application": {
+                "version": 1,
+                "period": "synthetic year",
+                "basis": "synthetic scope comparison",
+                "rows": [
+                    {
+                        "jurisdiction": "A",
+                        "personnel_type": "two",
+                        "action": "baseline",
+                    },
+                    {"jurisdiction": "A", "personnel_type": "one", "action": first},
+                    {"jurisdiction": "B", "personnel_type": "one", "action": second},
+                ],
+            },
+        }
+        for name, mean, first, second in (
+            ("super_rate", 0.5, "draw", "baseline"),
+            ("professional_development_allowance", 90.0, "baseline", "draw"),
+        )
+    ]
+    return simulation
+
+
+def test_scoped_application_matches_by_identity_and_reports_affected_rows(
+    scoped: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """Keep both zero and nonzero baselines where the declaration requires it."""
+    expected = (500 + 290 + 360) / 3
+    runner = execute("runner", scoped, tmp_path)
+    assert_that(runner["mean_cost"].item() == pytest.approx(expected))
+    scoped["frame"] = scoped["frame"].reverse()
+    assert_that(execute("api", scoped, tmp_path).equals(runner))
+    receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
+    application = receipt["draw_application"]
+    assert_that(application["sharing"] == "common_across_selected_rows")
+    assert_that(application["allowance_zero_baseline_rows"] == 1)
+    assert_that(application["distinct_baseline_super_rates"] == 1)
+    assert_that(
+        application["scopes"]["super_rate"]
+        == {
+            "version": 1,
+            "unit": "fraction",
+            "draw_rows": 1,
+            "baseline_rows": 2,
+            "period": "synthetic year",
+            "basis": "synthetic scope comparison",
+        },
+    )
+    assert_that(
+        application["scopes"]["professional_development_allowance"]["unit"]
+        == "AUD/year",
+    )
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "missing",
+        "duplicate",
+        "unknown",
+        "unused",
+        "unkeyed",
+        "blank",
+        "unit",
+        "version",
+        "unsupported",
+        "null",
+        "missing_baseline",
+        "duplicate_input",
+    ],
+)
+def test_bad_scope_fails_before_any_draw(
+    scoped: dict[str, Any],
+    fault: str,
+) -> None:
+    """Never let an incomplete or ambiguous scope fall back to every row."""
+    spec = scoped["scenarios"][1]["application"]
+    rows = spec["rows"]
+    if fault == "missing":
+        rows.pop()
+    elif fault == "duplicate":
+        rows.append(rows[0])
+    elif fault == "unknown":
+        rows[0]["jurisdiction"] = "other"
+    elif fault == "unused":
+        rows[-1]["action"] = "baseline"
+    elif fault == "unkeyed":
+        scoped["frame"] = scoped["frame"].drop("Personnel type")
+    elif fault == "unsupported":
+        scoped["scenarios"][1]["parameter_to_vary"] = "salary"
+    elif fault == "null":
+        scoped["scenarios"][1]["application"] = None
+    elif fault == "missing_baseline":
+        scoped["frame"] = scoped["frame"].with_columns(training=pl.lit(float("nan")))
+    elif fault == "duplicate_input":
+        scoped["frame"] = scoped["frame"].with_columns(Jurisdiction=pl.lit("A"))
+    else:
+        key = "basis" if fault == "blank" else fault
+        spec[key] = " "
+    with (
+        patch(
+            "microcosting_healthworkforce.psa_simulation.sample_distribution",
+        ) as draw,
+        pytest.raises(ValueError, match=r"scope|validation error"),
+    ):
+        run_psa_analysis(
+            scoped["frame"],
+            scoped["formulas"],
+            apply_formulas,
+            scoped["scenarios"],
+            1,
+        )
+    draw.assert_not_called()
+
+
+def test_scope_does_not_change_weights_or_draw_order(scoped: dict[str, Any]) -> None:
+    """A zero-weight row still has a scope, and a retained row still costs money."""
+    weights = (
+        scoped["frame"]
+        .select("Jurisdiction", "Personnel type")
+        .with_columns(
+            weight=pl.Series([1, 0, 3]),
+        )
+    )
+    scoped["scenarios"][0]["distribution"]["std_dev"] = 0.05
+    draws: list[float] = []
+    result = run_psa_analysis(
+        scoped["frame"],
+        scoped["formulas"],
+        apply_formulas,
+        scoped["scenarios"],
+        2,
+        seed=13,
+        row_weights=weights.reverse(),
+        weight_basis="synthetic",
+        record_draw=lambda _i, values: draws.append(values["rate"]),
+    )
+    rng = default_rng(13)
+    expected: list[float] = []
+    for _ in range(2):
+        expected.append(float(rng.normal(0.5, 0.05)))
+        rng.normal(90.0, 0.0)
+    assert_that(draws == expected)
+    assert_that(
+        result["mean_cost"].to_list()
+        == pytest.approx(
+            [(1000 * value + 3 * 360) / 4 for value in expected],
+        ),
+    )
+
+
+def test_scope_must_be_consumed(scoped: dict[str, Any]) -> None:
+    """A scalar-only sampling consumer cannot silently ignore the scope."""
+    with pytest.raises(ValueError, match="row-aware"):
+        next(
+            parameter_draws(
+                scoped["scenarios"],
+                parameter_mapping(scoped["formulas"]),
+                set(scoped["frame"].columns),
+                SimulationSpec(iterations=1, seed=77),
+            ),
+        )
+
+
+def test_scenario_override_requires_psa_and_unique_fields(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Reject unused files, empty paths and ambiguous JSON declarations."""
+    for args in (
+        ["--psa-scenarios", "custom.json"],
+        ["--run-psa", "--psa-scenarios", " "],
+    ):
+        monkeypatch.setattr("sys.argv", ["microcosting-healthworkforce", *args])
+        with pytest.raises(SystemExit, match=r"^2$"):
+            main()
+    with pytest.raises(ValueError, match="Duplicate PSA JSON field"):
+        parse_psa_scenarios('[{"rows":[{"action":"draw","action":"baseline"}]}]')
+
+
+def test_scoped_draw_retains_sampler_precision(scoped: dict[str, Any]) -> None:
+    """A Float32 workbook column must not round the shared Float64 draw."""
+    scoped["scenarios"][0]["distribution"]["mean"] = 0.105987398133
+    frame = scoped["frame"].with_columns(pl.col("rate").cast(pl.Float32))
+
+    def capture(inputs: pl.DataFrame, _spec: dict[str, Any]) -> pl.DataFrame:
+        return inputs.with_columns(pl.col("rate").alias("Calculated_Cost_Mid_Y0"))
+
+    result = run_psa_analysis(
+        frame,
+        scoped["formulas"],
+        capture,
+        scoped["scenarios"],
+        1,
+    )
+    expected = (0.105987398133 + frame["rate"][1] + frame["rate"][2]) / 3
+    assert_that(result["mean_cost"].item() == pytest.approx(expected, abs=1e-15))

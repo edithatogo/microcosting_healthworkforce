@@ -206,7 +206,7 @@ recalculated workbook's source bytes, the prepared table, formula definitions,
 scenario file and results. Keep the provenance file with the corresponding
 private inputs and use the recorded package versions when comparing runs.
 
-The `draw_application` summary describes independent parameter sampling with
+By default the `draw_application` summary describes independent parameter sampling with
 one value per target column shared across all workforce rows each iteration.
 For sampled columns it counts productive-time draws above one or at or below
 zero, and positive professional development allowance draws. It also counts
@@ -215,6 +215,43 @@ when the corresponding numeric columns are sampled. For example, three positive
 draws and two zero rows mean that each draw replaced both zeros. These counts
 include rows with zero aggregation weight. They leave the inputs and draws
 unchanged and imply no judgement about eligibility.
+
+Use `--run-psa --psa-scenarios private.json` to supply the **complete**
+scenario list for a run. The API accepts the same list through `scenarios`.
+For example, in a synthetic two-row model only the second row receives the
+annual allowance draw in this scenario.
+
+```json
+[
+  {
+    "parameter_to_vary": "professional_development_allowance",
+    "distribution": {"type": "uniform", "min": 100, "max": 200},
+    "application": {
+      "version": 1,
+      "period": "Synthetic year 1",
+      "basis": "Illustrative two-role assumption",
+      "rows": [
+        {"jurisdiction": "A", "personnel_type": "one", "action": "baseline"},
+        {"jurisdiction": "A", "personnel_type": "two", "action": "draw"}
+      ]
+    }
+  }
+]
+```
+
+Version 1 accepts `super_rate` as a fraction and
+`professional_development_allowance` in AUD per year. Give the valuation
+period, the source or assumption for eligibility, and one exact decision per
+jurisdiction and personnel type, including rows with zero aggregation weight.
+At least one row must receive the draw. A baseline decision keeps that row's
+prepared input, including any zero. A zero alone never establishes eligibility.
+
+Each parameter without an `application` still applies to all rows. Within each
+iteration, selected rows share one draw per parameter. The sequence of draws
+and the aggregation weights are independent of these decisions. The receipt
+records the scope, unit, period, basis and row counts for each scoped parameter.
+The zero-allowance and distinct-rate diagnostics count only rows receiving
+the corresponding draw. Keep the hashed scenario file for exact row decisions.
 
 Use `--run-psa --record-psa-draws` to save the sampled input values by iteration
 and target column. The local JSONL archive is owner-readable and writable,

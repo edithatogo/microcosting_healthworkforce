@@ -149,7 +149,7 @@ exploratory compatibility scenario and directed that scientific validation be
 tracked separately here. The following tasks are not completed by numerical
 parity, the conditional precision diagnostic or the migration closure:
 
-- [ ] Establish an uncertainty specification and evidence for the
+- [~] Establish an uncertainty specification and evidence for the
   superannuation and allowance distributions, their units, periods and eligibility.
 - [~] Resolve productive-time semantics and support, including values above one;
   version any scientifically justified model change rather than silently clipping.
@@ -185,6 +185,36 @@ parity, the conditional precision diagnostic or the migration closure:
   - [x] Keep scientific reference and prior/dependence approval blockers explicit.
 - [x] Task: Verify common-draw numerical parity and independent model evidence.
 - [ ] Task: Phase verification and checkpoint under canonical workflow.
+
+### Superannuation and allowance draw scope — 17 December 2026
+
+- [x] Let a caller declare where a shared draw replaces a workbook value.
+  Preserve the original scenario, row weights and random sequence.
+
+The API and `--psa-scenarios` accept a [versioned row decision](../../../README.md)
+for each superannuation rate (fraction) or annual professional development
+allowance (AUD/year). The analyst declares the period, basis and every
+jurisdiction and personnel type. Retaining a baseline leaves the prepared
+input in the calculation, including a zero. The receipt counts the affected
+rows and identifies the full declaration by its scenario file hash.
+
+On Python 3.15.2, 83 focused tests passed. Review found that a Float32 input
+could round a selected draw. A regression check now verifies the sampled
+Float64 value survives. A clean wheel outside the checkout reproduced all
+three saved draws and the default cost CSV byte for byte at seed 77 using
+the retained 25-row input. The comparison reused workbook preparation and
+omitted DSA. The local LibreOffice executable was unavailable.
+
+A synthetic alternating selection assigned each draw to 13 rows, including
+8 of the 16 zero allowance rows. Starting with each saved mean, add the
+salary times the rate difference and the allowance difference for rows
+retaining baseline values, divided by 25 and the shared productive-time
+factor. All three recalculated means agreed within AUD 0.0000000001.
+Removing a row rejected the declaration and preserved the earlier results.
+
+The example establishes calculation behaviour only. Eligibility evidence,
+the valuation period for actual inputs, distribution calibration and
+scientific acceptance remain open.
 
 ### Productive time and shared draws — 17 December 2026
 

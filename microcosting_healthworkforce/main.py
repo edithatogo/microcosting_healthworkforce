@@ -33,6 +33,10 @@ def _setup_arg_parser() -> argparse.ArgumentParser:
         help="With --run-psa, save a private JSONL record of the sampled values.",
     )
     parser.add_argument(
+        "--psa-scenarios",
+        help="Use this complete PSA scenario JSON file in place of the default.",
+    )
+    parser.add_argument(
         "--psa-iterations",
         type=int,
         default=1000,
@@ -75,6 +79,10 @@ def main() -> None:
     """Run the selected workload, optionally recording a CPU profile."""
     parser = _setup_arg_parser()
     args = parser.parse_args()
+    if args.psa_scenarios is not None and (
+        not args.run_psa or not args.psa_scenarios.strip()
+    ):
+        parser.error("--psa-scenarios requires --run-psa and a nonblank path")
     if (args.psa_weights is None) != (args.psa_weight_basis is None):
         parser.error("--psa-weights and --psa-weight-basis must be supplied together")
     if args.psa_weights is not None and not args.run_psa:
