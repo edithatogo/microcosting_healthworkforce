@@ -862,6 +862,14 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] Cover declarative rule interactions, caps, exclusions and unsupported rules;
     no arbitrary code/eval from documents or uploaded configuration.
 - [~] Task: Re-extract relevant verified source batches from the acquisition track.
+  - [x] Bind the [column J comparisons](../../reviews/psa-prior-provenance-20261106.md#historical-superannuation-comparison--17-december-2026)
+    to the candidate with `--superannuation-crosswalk`. On 17 December
+    2026, 35 focused tests passed across the two comparisons, profile and
+    successor bundle. All ten new tests passed again after making the
+    missing-value rejection explicit. Ruff and basedpyright passed.
+    Installed Python 3.15.2 CLI and API agreed on 25 rows. Both options
+    work together and the default bundle matched the prior wheel byte
+    for byte. No employer contribution was priced.
   - [x] Apply the [QAS holiday and weekend provisions](../../../docs/unit_quote_cli.md#queensland-ambulance-holiday-calendar)
     to non-casual ordinary day work. On 17 December 2026 the focused
     selection passed 57 tests. All 32 QAS costing tests passed together
