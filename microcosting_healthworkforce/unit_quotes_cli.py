@@ -48,6 +48,11 @@ from microcosting_healthworkforce.nt_specialist_callback import (
     price_nt_medical_overtime,
     price_nt_specialist_callback,
 )
+from microcosting_healthworkforce.nt_standby import (
+    NTStandbyRequest,
+    NTStandbyResult,
+    price_nt_standby,
+)
 from microcosting_healthworkforce.qas_ordinary import (
     QasNightRequest,
     QasNightResult,
@@ -146,6 +151,7 @@ type QuoteRequest = Annotated[
     | SaMedicareRecallRequest
     | NTRuralRetentionRequest
     | NTCallbackRequest
+    | NTStandbyRequest
     | NTImmediateRosterRequest
     | NTEmergencyDutyRequest
     | NTExcessTravelCashRequest
@@ -271,6 +277,15 @@ class NTMedicalOvertimeRun(_QuoteRun):
 
 
 @dataclass(frozen=True)
+class NTStandbyRun(_QuoteRun):
+    """Preserve the selected standby authority, hours and price rows."""
+
+    mode: Literal["nt_health_standby"]
+    as_of: None
+    result: NTStandbyResult
+
+
+@dataclass(frozen=True)
 class NTImmediateRosterRun(_QuoteRun):
     """Keep the input identity and the net standby prices."""
 
@@ -300,7 +315,8 @@ class NTExcessTravelCashRun(_QuoteRun):
 def _nt_duty_run(
     release: UnitQuoteRelease,
     request: (
-        NTImmediateRosterRequest
+        NTStandbyRequest
+        | NTImmediateRosterRequest
         | NTEmergencyDutyRequest
         | NTExcessTravelCashRequest
         | NTMedicalMealRequest
@@ -308,6 +324,14 @@ def _nt_duty_run(
     ),
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, NTStandbyRequest):
+        return NTStandbyRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_standby(release, request),
+        )
     if isinstance(request, NTMedicalOvertimeRequest):
         return NTMedicalOvertimeRun(
             1,
@@ -452,6 +476,7 @@ def main(argv: list[str] | None = None) -> int:
         elif isinstance(
             request,
             (
+                NTStandbyRequest,
                 NTMedicalMealRequest,
                 NTMedicalOvertimeRequest,
                 NTImmediateRosterRequest,

@@ -3481,3 +3481,24 @@ Keep these decisions open before applying any amount.
   part-time hours and the air travel limit in clause 38.3. For electricity,
   check clause 45.4 for dwelling, locality, metering, dependants or
   after-hours work, service and part-time hours.
+
+### NT health standby evidence — 18 December 2026
+
+- [x] Compare the two standby provisions against their held PDF editions.
+  Keep appointment and ceiling reviews open.
+
+The [source register](../../reviews/workforce-public-sector-sources.json)
+identifies the two editions checked by SHA-256. In the NTPS 2025–29
+agreement, Schedule 3 clause 14 spans PDF pages 180–181. In the Aboriginal
+Health Practitioner 2025–29 agreement, clauses 63–64 span PDF pages
+58–59. The text on those pages supports the same timing calculation for
+home standby. Each has a different on-call reference and separate
+attendance provisions. Keep the agreement identity with each request.
+
+For each case confirm instrument coverage, prior roster approval, the
+instruction before ceasing duty, immediate availability at home outside
+ordinary hours and compliance throughout the restriction. Review all
+payments for the same time and resolve the hourly limit under By-law 38.
+Neither the determination's on-call rates nor a medical Immediate Roster
+rate establishes the ordinary basis for this calculation. Both registered
+sources retain unresolved appointment coverage.
