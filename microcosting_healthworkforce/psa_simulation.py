@@ -3,7 +3,7 @@
 
 import math
 from typing import Annotated, Literal, Self
-lazy from collections.abc import Iterator
+lazy from collections.abc import Callable, Iterator
 
 import numpy as np
 from pydantic import (
@@ -90,11 +90,73 @@ Distribution = Annotated[
 ]
 
 
+class RowDecision(StrictPSAModel):
+    """Choose one action for one exact workforce identity."""
+
+    jurisdiction: str
+    personnel_type: str
+    action: Literal["draw", "baseline"]
+
+
+class DrawScope(StrictPSAModel):
+    """Declare who receives the shared draw and why."""
+
+    version: int = Field(ge=1, le=1)
+    period: str = Field(pattern=r"\S")
+    basis: str = Field(pattern=r"\S")
+    rows: list[RowDecision] = Field(min_length=1)
+
+    def mask(self, frame: pl.DataFrame, column: str) -> pl.Series:
+        """Align the complete declaration once to the original row order."""
+        if not set(_WORKFORCE_KEYS).issubset(frame.columns):
+            message = "PSA scope requires both workforce identity columns"
+            raise ValueError(message)
+        keys = _workforce_identities(frame)
+        selected = {
+            (row.jurisdiction, row.personnel_type): row.action == "draw"
+            for row in self.rows
+        }
+        if len(selected) != len(self.rows) or set(selected) != set(keys):
+            message = "PSA scope must cover each workforce identity exactly once"
+            raise ValueError(message)
+        if not any(selected.values()):
+            message = "PSA scope must apply the draw to at least one row"
+            raise ValueError(message)
+        mask = pl.Series([selected[key] for key in keys])
+        retained = frame[column].filter(~mask)
+        if (
+            not retained.dtype.is_numeric()
+            or retained.null_count()
+            or not retained.is_finite().all()
+        ):
+            message = "PSA scope requires finite numeric baseline values"
+            raise ValueError(message)
+        return mask
+
+
+SCOPE_UNITS = {
+    "super_rate": "fraction",
+    "professional_development_allowance": "AUD/year",
+}
+
+
 class PSAScenario(StrictPSAModel):
     """Name one independently drawn parameter in the declared source order."""
 
     parameter_to_vary: str = Field(min_length=1)
     distribution: Distribution
+    application: DrawScope | Literal["all"] = "all"
+
+    @model_validator(mode="after")
+    def validate_scope(self) -> Self:
+        """Limit the opt-in to parameters with a reviewed unit."""
+        if (
+            isinstance(self.application, DrawScope)
+            and self.parameter_to_vary not in SCOPE_UNITS
+        ):
+            message = "Unsupported PSA scope parameter"
+            raise ValueError(message)
+        return self
 
 
 SCENARIO_ADAPTER = TypeAdapter(Annotated[list[PSAScenario], Field(min_length=1)])
@@ -127,6 +189,8 @@ def parameter_draws(
     mapping: dict[str, str],
     columns: set[str],
     spec: SimulationSpec,
+    *,
+    on_scope: Callable[[str, DrawScope], None] | None = None,
 ) -> Iterator[dict[str, float]]:
     """Validate the entire joint specification before yielding ordered draws."""
     declared = SCENARIO_ADAPTER.validate_python(scenarios)
@@ -141,6 +205,12 @@ def parameter_draws(
     if len(set(targets)) != len(targets) or set(targets) - columns:
         message = "PSA target columns must exist and be unambiguous"
         raise ValueError(message)
+    for scenario in declared:
+        if isinstance(scenario.application, DrawScope):
+            if on_scope is None:
+                message = "PSA scope requires a row-aware calculation"
+                raise ValueError(message)
+            on_scope(scenario.parameter_to_vary, scenario.application)
     rng = np.random.default_rng(spec.seed)
     for _ in range(spec.iterations):
         yield {
@@ -149,14 +219,14 @@ def parameter_draws(
         }
 
 
-_WEIGHT_KEYS = ("Jurisdiction", "Personnel type")
+_WORKFORCE_KEYS = ("Jurisdiction", "Personnel type")
 
 
-def _weight_identities(frame: pl.DataFrame) -> list[tuple[str, str]]:
+def _workforce_identities(frame: pl.DataFrame) -> list[tuple[str, str]]:
     """Require unique, nonblank identities in either input table."""
-    message = "PSA row weights require unique, complete workforce identities"
+    message = "PSA row weights or scope require unique, complete workforce identities"
     result: list[tuple[str, str]] = []
-    for jurisdiction, role in frame.select(_WEIGHT_KEYS).iter_rows():
+    for jurisdiction, role in frame.select(_WORKFORCE_KEYS).iter_rows():
         if not (
             isinstance(jurisdiction, str)
             and jurisdiction.strip()
@@ -177,17 +247,19 @@ def prepare_row_weights(
     """Validate and normalize caller weights against unique workforce identities."""
     if (
         identity is None
-        or identity.columns != list(_WEIGHT_KEYS)
+        or identity.columns != list(_WORKFORCE_KEYS)
         or identity.is_empty()
     ):
-        message = "PSA row weights require unique, complete workforce identities"
+        message = (
+            "PSA row weights or scope require unique, complete workforce identities"
+        )
         raise ValueError(message)
-    if set(weights.columns) != {*_WEIGHT_KEYS, "weight"}:
+    if set(weights.columns) != {*_WORKFORCE_KEYS, "weight"}:
         message = "PSA row weights require both identity columns and weight"
         raise ValueError(message)
 
-    expected = _weight_identities(identity)
-    actual = _weight_identities(weights)
+    expected = _workforce_identities(identity)
+    actual = _workforce_identities(weights)
     if set(actual) != set(expected):
         message = "PSA row weights must cover exactly the workforce identities"
         raise ValueError(message)
@@ -241,10 +313,12 @@ def complete_mean_cost(
     if row_weights is None:
         mean = numeric(costs.mean())
     else:
-        if expected_identity is None or expected_identity.columns != list(_WEIGHT_KEYS):
+        if expected_identity is None or expected_identity.columns != list(
+            _WORKFORCE_KEYS,
+        ):
             message = "PSA row weights require the original workforce identities"
             raise ValueError(message)
-        identities = _weight_identities(result)
+        identities = _workforce_identities(result)
         values = list(row_weights.values())
         if (
             set(identities) != set(row_weights)

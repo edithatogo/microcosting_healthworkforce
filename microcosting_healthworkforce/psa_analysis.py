@@ -15,6 +15,7 @@ from microcosting_healthworkforce.contracts import parameter_mapping
 from microcosting_healthworkforce.formula_engine import apply_formulas, prepare_formulas
 from microcosting_healthworkforce.numeric import numeric
 from microcosting_healthworkforce.psa_simulation import (
+    DrawScope,
     SimulationSpec,
     complete_mean_cost,
     parameter_draws,
@@ -24,12 +25,24 @@ from microcosting_healthworkforce.psa_simulation import (
 logger = logging.getLogger(__name__)
 
 
+def parse_psa_scenarios(data: str | bytes) -> list[dict[str, Any]]:
+    """Reject duplicate JSON fields before one action can replace another."""
+
+    def unique(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            message = "Duplicate PSA JSON field"
+            raise ValueError(message)
+        return result
+
+    return cast("list[dict[str, Any]]", json.loads(data, object_pairs_hook=unique))
+
+
 def load_psa_scenarios(file_path: str) -> list[dict[str, Any]]:
     """Load the PSA scenario definitions from a specified JSON file."""
     try:
         with Path(file_path).open() as f:
-            scenarios = json.load(f)
-        return cast("list[dict[str, Any]]", scenarios)
+            return parse_psa_scenarios(f.read())
     except FileNotFoundError as error:
         message = f"PSA scenarios file not found at: {file_path}"
         raise FileNotFoundError(message) from error
@@ -40,15 +53,34 @@ def load_psa_scenarios(file_path: str) -> list[dict[str, Any]]:
 
 @with_config(ConfigDict(strict=True, extra="forbid", arbitrary_types_allowed=True))
 class PSAOptions(TypedDict):
-    """The optional seed, draw callback and explicit aggregation weights."""
+    """The optional seed, audit callbacks and explicit aggregation weights."""
 
     seed: NotRequired[int]
     record_draw: NotRequired[Callable[[int, Mapping[str, float]], None] | None]
+    record_scope: NotRequired[Callable[[str, DrawScope, pl.Series], None]]
     row_weights: NotRequired[pl.DataFrame | None]
     weight_basis: NotRequired[str | None]
 
 
 PSA_OPTIONS = TypeAdapter(PSAOptions)
+
+
+def _aggregation_weights(
+    expected_identity: pl.DataFrame | None,
+    settings: PSAOptions,
+) -> dict[tuple[str, str], float] | None:
+    """Keep draw selection independent from the final row weights."""
+    row_weights = settings.get("row_weights")
+    basis = settings.get("weight_basis")
+    if row_weights is None:
+        if basis is not None:
+            message = "PSA weight basis requires row weights"
+            raise ValueError(message)
+        return None
+    if basis is None or not basis.strip():
+        message = "PSA row weights require an explicit basis"
+        raise ValueError(message)
+    return prepare_row_weights(expected_identity, row_weights)
 
 
 def run_psa_analysis(
@@ -77,26 +109,36 @@ def run_psa_analysis(
     base_inputs = base_case_df.drop(derived, strict=False)
     keys = [key for key in ("Jurisdiction", "Personnel type") if key in base_inputs]
     expected_identity = base_inputs.select(keys) if keys else None
-    row_weights = settings.get("row_weights")
-    basis = settings.get("weight_basis")
-    if row_weights is None:
-        if basis is not None:
-            message = "PSA weight basis requires row weights"
-            raise ValueError(message)
-        normalized_weights = None
-    else:
-        if basis is None or not basis.strip():
-            message = "PSA row weights require an explicit basis"
-            raise ValueError(message)
-        normalized_weights = prepare_row_weights(expected_identity, row_weights)
+    normalized_weights = _aggregation_weights(expected_identity, settings)
+    masks: dict[str, pl.Series] = {}
 
-    draws = parameter_draws(scenarios, param_to_col_map, set(base_inputs.columns), spec)
+    def prepare_scope(name: str, scope: DrawScope) -> None:
+        column = param_to_col_map[name]
+        mask = scope.mask(base_inputs, column)
+        masks[column] = mask
+        if "record_scope" in settings:
+            settings["record_scope"](name, scope, mask.clone())
+
+    draws = parameter_draws(
+        scenarios,
+        param_to_col_map,
+        set(base_inputs.columns),
+        spec,
+        on_scope=prepare_scope,
+    )
     prepared: Callable[[pl.DataFrame], pl.DataFrame] | None = None
     for i, sampled in enumerate(draws, start=1):
         if i % 100 == 0:
             logger.info("Running iteration %s/%s...", i, iterations)
         iter_df = base_inputs.with_columns(
-            pl.lit(value).alias(column) for column, value in sampled.items()
+            (
+                pl.when(masks[column])
+                .then(pl.lit(value, dtype=pl.Float64))
+                .otherwise(pl.col(column))
+                if column in masks
+                else pl.lit(value)
+            ).alias(column)
+            for column, value in sampled.items()
         )
 
         if calculation_pipeline is apply_formulas:

@@ -41,10 +41,15 @@ from microcosting_healthworkforce.projection import (
     project_workbook_costs,
 )
 from microcosting_healthworkforce.psa_analysis import (
+    parse_psa_scenarios,
     report_psa_results,
     run_psa_analysis,
 )
-from microcosting_healthworkforce.psa_simulation import SimulationSpec
+from microcosting_healthworkforce.psa_simulation import (
+    SCOPE_UNITS,
+    DrawScope,
+    SimulationSpec,
+)
 from microcosting_healthworkforce.rate_converter import convert_annual_cost_to_rates
 from microcosting_healthworkforce.scenario_oracle import compare_scenarios
 
@@ -393,6 +398,7 @@ class WorkforceRun:
 
     def _psa_recorder(
         self,
+        masks: dict[str, pl.Series],
         counts: Counter[str],
         stream: TextIO | None,
     ) -> Callable[[int, Mapping[str, float]], None]:
@@ -401,6 +407,10 @@ class WorkforceRun:
         time = mapping.get("productive_time_factor")
         allowance = mapping.get("professional_development_allowance")
         rate = mapping.get("super_rate")
+
+        def baseline(column: str) -> pl.Series:
+            values = self.frame[column]
+            return values.filter(masks[column]) if column in masks else values
 
         def record(iteration: int, values: Mapping[str, float]) -> None:
             if time is not None and time in values:
@@ -412,7 +422,7 @@ class WorkforceRun:
                 counts["allowance_positive_draws"] += int(values[allowance] > 0)
                 if iteration == 1 and self.frame[allowance].dtype.is_numeric():
                     counts["allowance_zero_baseline_rows"] = int(
-                        self.frame[allowance].eq(0).sum(),
+                        baseline(allowance).eq(0).sum(),
                     )
             if (
                 iteration == 1
@@ -421,7 +431,7 @@ class WorkforceRun:
                 and self.frame[rate].dtype.is_numeric()
             ):
                 counts["distinct_baseline_super_rates"] = (
-                    self.frame[rate].drop_nulls().n_unique()
+                    baseline(rate).drop_nulls().n_unique()
                 )
             if stream is not None:
                 row = {"iteration": iteration, "values_by_column": dict(values)}
@@ -438,15 +448,31 @@ class WorkforceRun:
         """Generate one complete result before replacing the current outputs."""
         spec = SimulationSpec(iterations=self.args.psa_iterations, seed=self.args.seed)
         receipt.update(iterations=spec.iterations, seed=spec.seed)
-        scenario_bytes = Path(config.PSA_SCENARIOS_FILE_PATH).read_bytes()
+        scenario_path = getattr(self.args, "psa_scenarios", None)
+        scenario_bytes = Path(
+            scenario_path or config.PSA_SCENARIOS_FILE_PATH,
+        ).read_bytes()
         hashes["scenario_file"] = sha256(scenario_bytes).hexdigest()
-        scenarios = json.loads(scenario_bytes)
+        scenarios = parse_psa_scenarios(scenario_bytes)
         prepared = BytesIO()
         self.frame.serialize(prepared)
         formulas = json.dumps(self.formulas, sort_keys=True).encode("utf-8")
         hashes["prepared_polars_table"] = sha256(prepared.getbuffer()).hexdigest()
         hashes["formula_definitions"] = sha256(formulas).hexdigest()
         row_weights, weight_basis = self._psa_weights(receipt, hashes)
+
+        masks: dict[str, pl.Series] = {}
+        scopes: dict[str, object] = {}
+
+        def record_scope(name: str, scope: DrawScope, mask: pl.Series) -> None:
+            masks[parameter_mapping(self.formulas)[name]] = mask
+            selected = int(mask.sum())
+            scopes[name] = {
+                **scope.model_dump(exclude={"rows"}),
+                "unit": SCOPE_UNITS[name],
+                "draw_rows": selected,
+                "baseline_rows": self.frame.height - selected,
+            }
 
         draft = stage / "draws.jsonl"
         counts: Counter[str] = Counter()
@@ -460,7 +486,8 @@ class WorkforceRun:
                 apply_formulas,
                 scenarios,
                 spec.iterations,
-                record_draw=self._psa_recorder(counts, stream),
+                record_scope=record_scope,
+                record_draw=self._psa_recorder(masks, counts, stream),
                 seed=spec.seed,
                 row_weights=row_weights,
                 weight_basis=weight_basis,
@@ -469,7 +496,10 @@ class WorkforceRun:
         psa = PSA_SCHEMA.validate(simulations)
         receipt["draw_application"] = {
             "parameter_sampling": "independent",
-            "sharing": "common_across_rows",
+            "sharing": "common_across_selected_rows"
+            if scopes
+            else "common_across_rows",
+            **({"scopes": scopes} if scopes else {}),
             **counts,
         }
         report_psa_results(psa)
