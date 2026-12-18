@@ -4890,3 +4890,27 @@ covers the file-matched candidate. Keep the full candidate incomplete
 until the exact agreement is recovered. Continue to exclude the ten
 [amounts without a verified unit](#allowances-without-a-verified-unit--18-december-2026)
 from direct pricing. The payroll and scientific reviews remain open.
+
+### NT service increments — 18 December 2026
+
+- [x] Select dated ordinary pay points from credited service and price reviewed shares, including the dental barrier.
+
+Commit `2265d8428a8aec91ae79ae4ee33f2e976988dd19` adds
+[ordinary NT increments](../../../docs/unit_quote_cli.md#nt-ordinary-service-increments)
+for AO2–AO7 and T1–T6. Each reviewed event selects one dated annual
+quote. The full-time dental path can reuse the same service history
+before applying qualification floors and the point-five barrier.
+Month-end clamping is an explicit scenario assumption. Partial months
+in broken service and interrupted deferrals require separate review.
+
+On Python 3.15.2, 69 focused tests passed. The installed wheel priced
+all 216 ordinary salary cells against the held table. The installed CLI
+and API agreed on seven dates per grade (84 events) and three deferral
+paths (15 events). All 308 broken-service comparisons matched on both
+sides of the expected anniversary. Overlapping quotes failed without
+output. Dental cases selected T1.5, T1.6 and T1.3. The earlier integer
+request reproduced the previous CLI output byte for byte.
+
+Verified the unchanged workbook and both export receipts by hash.
+These fictional assessments leave payroll approval, special advancement,
+employer-specific conditions and the annual PSA open.

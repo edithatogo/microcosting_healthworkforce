@@ -29,7 +29,8 @@ _SOURCE = "nt-general-2025-2029-schedule-11"
 _ROLE = "Dental Assistant T1"
 
 
-def _rates() -> UnitQuoteRelease:
+def dental_rates() -> UnitQuoteRelease:
+    """Build a reviewed fictional T1 release from the published schedule."""
     folder = Path(__file__).resolve().parents[1] / "conductor/reviews"
     records = SourceRegistry.model_validate_json(
         (folder / "workforce-nt-public-role-sources.json").read_bytes(),
@@ -74,7 +75,8 @@ def _rates() -> UnitQuoteRelease:
     )
 
 
-def _case(**changes: object) -> NTDentalCase:
+def dental_case(**changes: object) -> NTDentalCase:
+    """Create one dated fictional service assessment."""
     return NTDentalCase.model_validate(
         {
             "quantity_id": "one",
@@ -93,7 +95,8 @@ def _case(**changes: object) -> NTDentalCase:
     )
 
 
-def _request(*cases: NTDentalCase) -> NTDentalRequest:
+def dental_request(*cases: NTDentalCase) -> NTDentalRequest:
+    """Collect the reviewed appointment and calendar evidence."""
     return NTDentalRequest(
         mode="nt_dental",
         appointment_evidence="Fictional covered NT Health Schedule 3 day worker",
@@ -105,16 +108,16 @@ def _request(*cases: NTDentalCase) -> NTDentalRequest:
 def test_point_floors_and_barrier() -> None:
     """Neither service alone nor an existing increment replaces certification."""
     cases = (
-        _case(),
-        _case(recognised_years=5),
-        _case(credential="certificate", recognised_years=0),
-        _case(credential="recognised_equivalent", post_qualification_years=1),
-        _case(credential="certificate", post_qualification_years=2),
-        _case(baseline_point=5),
-        _case(baseline_point=7, credential="recognised_equivalent"),
+        dental_case(),
+        dental_case(recognised_years=5),
+        dental_case(credential="certificate", recognised_years=0),
+        dental_case(credential="recognised_equivalent", post_qualification_years=1),
+        dental_case(credential="certificate", post_qualification_years=2),
+        dental_case(baseline_point=5),
+        dental_case(baseline_point=7, credential="recognised_equivalent"),
     )
-    rates = _rates()
-    request = _request(
+    rates = dental_rates()
+    request = dental_request(
         *(c.model_copy(update={"quantity_id": str(i)}) for i, c in enumerate(cases)),
     )
     answer = price_nt_dental(rates, request)
@@ -135,22 +138,22 @@ def test_point_floors_and_barrier() -> None:
         {"known_on": date(2026, 8, 12)},
     ):
         with pytest.raises(ValueError, match=r"review|qualification|experience|point"):
-            price_nt_dental(rates, _request(_case(**invalid)))
+            price_nt_dental(rates, dental_request(dental_case(**invalid)))
 
 
 def test_dental_cli_transition(tmp_path: Path) -> None:
     """Preserve exact day costs and evidence through a qualification change."""
-    first = _case(recognised_years=5)
-    second = _case(
+    first = dental_case(recognised_years=5)
+    second = dental_case(
         quantity_id="two",
         valued_on=date(2026, 8, 14),
         credential="certificate",
         post_qualification_years=2,
         recognised_years=5,
     )
-    request = _request(first, second)
+    request = dental_request(first, second)
     body = request.model_dump_json()
-    rates = _rates()
+    rates = dental_rates()
     args, path = inputs(tmp_path, body, rates)
     main(args)
     run = TypeAdapter(NTDentalRun).validate_json(path.read_bytes())
@@ -164,8 +167,8 @@ def test_dental_cli_transition(tmp_path: Path) -> None:
 
 def test_dental_requires_correct_point_date_and_edition() -> None:
     """Decline stale rates, an absent step and cross-edition substitutions."""
-    rates = _rates()
-    request = _request(_case())
+    rates = dental_rates()
+    request = dental_request(dental_case())
     q, *other = rates.quotes
     wrong = "a" * 64
     source = rates.sources.records[0].model_copy(update={"sha256": wrong})

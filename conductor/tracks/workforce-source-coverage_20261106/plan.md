@@ -4255,3 +4255,29 @@ those counts.
 Finding a number in the source alone cannot establish the correct row,
 appointment, applicable period or payment. The wider rule review remains
 open. No source or rate was replaced.
+
+### NT service and salary points — 18 December 2026
+
+- [x] Verify the ordinary increment, deferral and progression limits against the held NTPS agreement.
+
+The held [NTPS agreement](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=40)
+on PDF pages 39–41 distinguishes pay periods from service dates.
+Clause 35.5 uses 12/313 of annual salary per fortnight. Under 36.1–6
+the ordinary step requires twelve months at the point, continuous
+or within the preceding 24 months. Part-time service uses elapsed
+time. Confirm promotion and higher duties credits and any specific
+schedule. Exclude casuals, senior progression and Schedules 8 and 9.
+
+Under 36.7–12 review the performance process and written reasons.
+A deferral can last up to six months, with earlier payment possible.
+A second decision after six months can bring the total to twelve.
+The actual deferred date sets the next anniversary. Clause 39.1 on
+page 46 requires a separate decision for T1 to T2. Check Schedule 3
+on pages 172, 177 and 181 for dental assistants.
+
+Fresh extractions of pages 236 and 238 matched both saved salary
+tables. The [installed checks](../workforce-conditions-costing-v2_20261106/plan.md#nt-service-increments--18-december-2026)
+covered 54 ordinary points across four columns. Keep the printed
+pay periods distinct from clause 35.3 trigger dates. Confirm the
+calendar, any CPI adjustment and the individual appointment before use.
+No employer, rate, source or blanket coverage was added.
