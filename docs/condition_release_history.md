@@ -1556,14 +1556,21 @@ from microcosting_healthworkforce.condition_candidates import (
 
 path = Path("conductor/reviews/workforce-national-award-source-rates.json")
 batch = PublishedWageCandidates.model_validate_json(path.read_bytes())
-row = next(r for r in batch.records
-           if r.candidate_id == "ma000027-receptionist-level3-20260701")
+row = next(
+    r
+    for r in batch.records
+    if r.candidate_id == "ma000027-receptionist-level3-20260701"
+)
 quote = published_wage_quote(
-    row, "hour", component="ordinary",
+    row,
+    "hour",
+    component="ordinary",
     period=(date(2026, 12, 5), date(2026, 12, 6)),
     known_from=date(2026, 12, 1),
     ordinary_hour=OrdinaryHourSelection(
-        employment_type="casual", day="weekend", shiftwork=True,
+        employment_type="casual",
+        day="weekend",
+        shiftwork=True,
     ),
 )
 assert quote.amount == Decimal("50.94") and quote.status == "candidate"

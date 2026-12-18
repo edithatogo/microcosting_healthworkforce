@@ -5190,3 +5190,10 @@ allowance rows. The full export has 4,544 and 251 respectively and
 still flags the missing NT agreement AE534347. One extra receptionist
 reference falls outside the workbook jurisdiction. All 25 salary
 comparisons, source decisions and workbook links are unchanged.
+
+Also compared full-time overtime profiles with the 180 prices in
+C.1.4–C.1.6 and C.2.2. The four printed columns matched the tier
+multipliers after rounding the hourly product to cents with half
+cents rounded up. There were 52 half-cent ties across 26 rows.
+This comparison leaves the exact ledger and payroll rounding policy
+unchanged. No ordinary penalty was added to an overtime price.
