@@ -4025,3 +4025,24 @@ from that candidate, affecting 147 wage and 42 allowance rows. Preserve
 those exclusions pending recovery and review of the exact edition.
 The 36 focused portfolio tests passed, including a synthetic case with
 a missing predecessor and multiple source IDs sharing a file.
+
+### Queensland operational source comparison — 18 December 2026
+
+- [x] Check every operational point in the two retained award tables,
+  the certified schedule and the employer tables against the candidate.
+
+At `d2be4d8155f0`, the three PDFs and both retained employer extracts
+matched their registered SHA-256 values. Poppler and MuPDF agreed on
+all 67 [award rates](#queensland-operational-award-floors--3-december-2026)
+and 210 fortnightly amounts on pages 55 and 60 of EB12. The nine
+[employer tables](#queensland-health-support-wage-schedules--3-december-2026)
+matched the candidate on all 210 operational and 129 health workforce
+amounts, including dates and notes. The employer evidence covers the
+retained payable columns. The check did not refresh the live pages.
+
+For September 2026, 28 public service and 38 hospital and health service
+points shared a stream, level and numbered point with an award entry.
+The [pricing comparison](../workforce-conditions-costing-v2_20261106/plan.md#queensland-operational-rate-comparisons--18-december-2026)
+excludes all four 4E rates and the unmatched hospital Level 2 point 5.
+Equal amounts do not establish a classification match. Actual coverage,
+age, experience and eligibility remain appointment decisions.
