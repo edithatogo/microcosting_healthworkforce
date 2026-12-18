@@ -7,7 +7,7 @@ from datetime import time, timedelta
 from fractions import Fraction
 from hashlib import sha256
 from itertools import pairwise
-from typing import Annotated, Literal, Self
+from typing import Annotated, Literal, NamedTuple, Self
 from urllib.parse import quote as escape_identifier
 from zoneinfo import ZoneInfo
 lazy from collections.abc import Iterable
@@ -465,6 +465,83 @@ class PublishedProgression(_PublishedWageCondition):
     minimum_continuous_months: int | None = Field(default=None, gt=0)
 
 
+class EngagementShortfall(NamedTuple):
+    """Minutes below each stated minimum. None means no comparison."""
+
+    duration: int | None
+    payment: int | None
+
+
+class PublishedEngagementCase(BaseModel):
+    """One reviewed context, with no assumed payment for a short roster."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    employment_type: Literal["casual", "part_time", "full_time"]
+    citation: str = Field(pattern=r"\S")
+    duration_basis: Literal["engagement", "roster", "shift"] | None = None
+    duration_hours: int | None = Field(default=None, gt=0)
+    payment_hours: int | None = Field(default=None, gt=0)
+
+    @model_validator(mode="after")
+    def check_minima(self) -> Self:
+        """Require at least one minimum and identify any length being checked."""
+        if (self.duration_basis is None) != (self.duration_hours is None):
+            msg = "Specify the duration basis and hours together"
+            raise ValueError(msg)
+        if self.duration_hours is None and self.payment_hours is None:
+            msg = "Specify at least one minimum"
+            raise ValueError(msg)
+        return self
+
+    def shortfall_minutes(
+        self,
+        *,
+        duration: int | None = None,
+        paid: int | None = None,
+    ) -> EngagementShortfall:
+        """Compare one occasion, requiring only the measurements in its clause."""
+
+        def missing(
+            hours: int | None,
+            minutes: int | None,
+            *,
+            allow_zero: bool,
+        ) -> int | None:
+            if minutes is not None and (
+                type(minutes) is not int
+                or minutes < 0
+                or (not allow_zero and not minutes)
+            ):
+                msg = "Use whole minutes, positive for duration and nonnegative for pay"
+                raise ValueError(msg)
+            if hours is None:
+                return None
+            if minutes is None:
+                msg = "Supply minutes for each stated minimum"
+                raise ValueError(msg)
+            return max(0, hours * 60 - minutes)
+
+        return EngagementShortfall(
+            missing(self.duration_hours, duration, allow_zero=False),
+            missing(self.payment_hours, paid, allow_zero=True),
+        )
+
+
+class PublishedEngagementTerms(_PublishedWageCondition):
+    """Named minimum cases and the non-penalty weekday casual rate basis."""
+
+    casual_weekday_loading: Decimal = Field(gt=0, allow_inf_nan=False)
+    loading_basis: Literal[
+        "minimum_hourly_rate",
+        "ordinary_hourly_rate",
+        "included_in_casual_table",
+    ]
+    cases: dict[
+        Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]*$")],
+        PublishedEngagementCase,
+    ] = Field(min_length=1)
+
+
 class PublishedWageCandidates(BaseModel):
     """Exact published amounts, pay-period triggers and related conditions."""
 
@@ -492,6 +569,10 @@ class PublishedWageCandidates(BaseModel):
         default=(),
         exclude_if=lambda values: not values,
     )
+    engagements: tuple[PublishedEngagementTerms, ...] = Field(
+        default=(),
+        exclude_if=lambda values: not values,
+    )
     progression: tuple[PublishedProgression, ...] = Field(
         default=(),
         exclude_if=lambda values: not values,
@@ -509,6 +590,7 @@ class PublishedWageCandidates(BaseModel):
             super_awards,
             overtime_awards,
             self.on_call,
+            self.engagements,
             self.progression,
         ):
             links = [

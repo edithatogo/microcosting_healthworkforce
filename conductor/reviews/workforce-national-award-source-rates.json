@@ -788,6 +788,247 @@
       "first_full_pay_period_on_or_after": "2026-07-01"
     }
   ],
+  "engagements": [
+    {
+      "source_id": "ma000006-official-award-source-20261201",
+      "wage_candidate_ids": [
+        "ma000006-academic-level-a-step-6-20260701"
+      ],
+      "citation": "Clauses 12.1–12.2 and 16.4(a)–(b)(ii).",
+      "scope": "Use the applicable casual table for eligible duties with full subject coordination or a relevant doctorate. Count incorporated preparation and associated work once per required attendance. The casual table includes the loading.",
+      "casual_weekday_loading": "0.25",
+      "loading_basis": "included_in_casual_table",
+      "cases": {
+        "casual": {
+          "employment_type": "casual",
+          "citation": "Clause 12.2.",
+          "duration_basis": "engagement",
+          "duration_hours": 2,
+          "payment_hours": 2
+        }
+      }
+    },
+    {
+      "source_id": "ma000007-official-award-source-20261201",
+      "wage_candidate_ids": [
+        "ma000007-hew-5-1-other-20260701",
+        "ma000007-hew-5-1-pacct-20260701"
+      ],
+      "citation": "Clauses 12.1 and 12.2.",
+      "scope": "Review expected university attendance as a student including deemed teaching weekdays and local holiday exceptions. The one-hour alternative also covers a primary occupation with this employer or elsewhere. Retain the relevant PACCT basis.",
+      "casual_weekday_loading": "0.25",
+      "loading_basis": "minimum_hourly_rate",
+      "cases": {
+        "casual_student_attending": {
+          "employment_type": "casual",
+          "citation": "Clause 12.2(a)–(b).",
+          "duration_basis": "engagement",
+          "duration_hours": 1
+        },
+        "casual_primary_job": {
+          "employment_type": "casual",
+          "citation": "Clause 12.2(c).",
+          "duration_basis": "engagement",
+          "duration_hours": 1
+        },
+        "casual_other": {
+          "employment_type": "casual",
+          "citation": "Clause 12.2(d).",
+          "duration_basis": "engagement",
+          "duration_hours": 3
+        }
+      }
+    },
+    {
+      "source_id": "ma000012-official-award-source-20261201",
+      "wage_candidate_ids": [
+        "ma000012-community-pharmacist-20260701"
+      ],
+      "citation": "Clauses 10.7, 10.12, 10.14 and 11.1–11.5.",
+      "scope": "Adult pharmacist ordinary roster, consecutive hours only. Exclude school student arrangements and additional part-time hours. Penalty rates can already include loading.",
+      "casual_weekday_loading": "0.25",
+      "loading_basis": "minimum_hourly_rate",
+      "cases": {
+        "part_time": {
+          "employment_type": "part_time",
+          "citation": "Clause 10.7.",
+          "duration_basis": "roster",
+          "duration_hours": 3
+        },
+        "casual": {
+          "employment_type": "casual",
+          "citation": "Clause 11.1.",
+          "duration_basis": "roster",
+          "duration_hours": 3
+        }
+      }
+    },
+    {
+      "source_id": "ma000027-official-award-source-20261201",
+      "wage_candidate_ids": [
+        "ma000027-physiotherapist-aqf7-year1-20261001",
+        "ma000027-dental-assistant-level3-20260701",
+        "ma000027-pathology-collector-level5-20260701"
+      ],
+      "citation": "Clauses 11.1–11.4.",
+      "scope": "Review the 38 ordinary hours limit and pay point. Check the applicable transitional table and any retained minimum separately.",
+      "casual_weekday_loading": "0.25",
+      "loading_basis": "minimum_hourly_rate",
+      "cases": {
+        "casual": {
+          "employment_type": "casual",
+          "citation": "Clause 11.2.",
+          "duration_basis": "engagement",
+          "duration_hours": 3
+        }
+      }
+    },
+    {
+      "source_id": "ma000027-official-award-source-20261201",
+      "wage_candidate_ids": [
+        "ma000027-health-industry-cleaner-level1-20260701"
+      ],
+      "citation": "Clauses 11.1–11.4.",
+      "scope": "Confirm the cleaner is employed in a private medical practice before using the shorter engagement. Check the 38 ordinary hours limit.",
+      "casual_weekday_loading": "0.25",
+      "loading_basis": "minimum_hourly_rate",
+      "cases": {
+        "casual_private_practice": {
+          "employment_type": "casual",
+          "citation": "Clause 11.3.",
+          "duration_basis": "engagement",
+          "duration_hours": 2
+        },
+        "casual_other": {
+          "employment_type": "casual",
+          "citation": "Clause 11.2.",
+          "duration_basis": "engagement",
+          "duration_hours": 3
+        }
+      }
+    },
+    {
+      "source_id": "ma000031-official-award-source-20261201",
+      "wage_candidate_ids": [
+        "ma000031-resident-medical-practitioner-1-20260701"
+      ],
+      "citation": "Clauses 2, 11.1, 11.3 and 13.2(a)–(b).",
+      "scope": "Resident medical practitioner. Use shift cases only for a qualifying doctor in training working a continuous shift. Assess the separate consecutive attendance minimum for casuals. Review part-day holidays, excess hours and all-purpose allowances separately.",
+      "casual_weekday_loading": "0.25",
+      "loading_basis": "ordinary_hourly_rate",
+      "cases": {
+        "casual_day": {
+          "employment_type": "casual",
+          "citation": "Clause 11.3.",
+          "duration_basis": "engagement",
+          "duration_hours": 2,
+          "payment_hours": 2
+        },
+        "casual_weekday_shift": {
+          "employment_type": "casual",
+          "citation": "Clauses 11.3 and 13.2(b)(i).",
+          "duration_basis": "shift",
+          "duration_hours": 8,
+          "payment_hours": 2
+        },
+        "casual_weekend_or_holiday_shift": {
+          "employment_type": "casual",
+          "citation": "Clauses 11.3 and 13.2(b)(i).",
+          "duration_basis": "shift",
+          "duration_hours": 4,
+          "payment_hours": 2
+        },
+        "part_time_weekday_shift": {
+          "employment_type": "part_time",
+          "citation": "Clause 13.2(b)(i).",
+          "duration_basis": "shift",
+          "duration_hours": 8
+        },
+        "part_time_weekend_or_holiday_shift": {
+          "employment_type": "part_time",
+          "citation": "Clause 13.2(b)(i).",
+          "duration_basis": "shift",
+          "duration_hours": 4
+        },
+        "full_time_weekday_shift": {
+          "employment_type": "full_time",
+          "citation": "Clause 13.2(b)(i).",
+          "duration_basis": "shift",
+          "duration_hours": 8
+        },
+        "full_time_weekend_or_holiday_shift": {
+          "employment_type": "full_time",
+          "citation": "Clause 13.2(b)(i).",
+          "duration_basis": "shift",
+          "duration_hours": 4
+        }
+      }
+    },
+    {
+      "source_id": "ma000034-official-award-source-20261201",
+      "wage_candidate_ids": [
+        "ma000034-non-aged-care-nurse-level1-point1-20260701"
+      ],
+      "citation": "Clauses 11.1–11.4.",
+      "scope": "Non-aged-care nurse. Check each engagement separately and review penalties outside ordinary day work.",
+      "casual_weekday_loading": "0.25",
+      "loading_basis": "minimum_hourly_rate",
+      "cases": {
+        "casual": {
+          "employment_type": "casual",
+          "citation": "Clause 11.3.",
+          "payment_hours": 2
+        }
+      }
+    },
+    {
+      "source_id": "ma000098-official-award-source-20261201",
+      "wage_candidate_ids": [
+        "ma000098-ambulance-officer-year1-20260701"
+      ],
+      "citation": "Clauses 2, 10.4–10.5 and 11.1–11.4.",
+      "scope": "Use the casual minimum only for a required attendance without a different agreement. Review ordinary hourly inclusions and excess hours. Weekend and holiday loadings replace the ordinary weekday loading.",
+      "casual_weekday_loading": "0.25",
+      "loading_basis": "ordinary_hourly_rate",
+      "cases": {
+        "casual_no_agreement": {
+          "employment_type": "casual",
+          "citation": "Clause 11.1.",
+          "payment_hours": 3
+        },
+        "part_time": {
+          "employment_type": "part_time",
+          "citation": "Clause 10.4.",
+          "duration_basis": "shift",
+          "duration_hours": 4
+        }
+      }
+    },
+    {
+      "source_id": "ma000115-official-award-source-20261201",
+      "wage_candidate_ids": [
+        "ma000115-generalist-grade3-level1-20260701"
+      ],
+      "citation": "Clauses 10.4–10.5 and 11.1–11.3.",
+      "scope": "Review consecutive part-time roster hours and written variations. Check overtime, recall and weekend or holiday minima separately.",
+      "casual_weekday_loading": "0.25",
+      "loading_basis": "minimum_hourly_rate",
+      "cases": {
+        "casual": {
+          "employment_type": "casual",
+          "citation": "Clause 11.3.",
+          "duration_basis": "engagement",
+          "duration_hours": 3
+        },
+        "part_time": {
+          "employment_type": "part_time",
+          "citation": "Clause 10.4.",
+          "duration_basis": "roster",
+          "duration_hours": 4
+        }
+      }
+    }
+  ],
   "progression": [
     {
       "source_id": "ma000027-official-award-source-20261201",

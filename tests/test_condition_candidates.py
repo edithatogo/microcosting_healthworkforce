@@ -2596,3 +2596,106 @@ def test_weekly_quotes_follow_reviewed_period_starts(basis: str) -> None:
                 later.model_copy(update={"effective_on": date(2026, 1, 30)}),
             ),
         )
+
+
+def test_national_minima_distinguish_rosters_and_payment() -> None:
+    """Keep conditional hours separate even for the same attendance."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    batch = PublishedWageCandidates.model_validate_json(
+        (root / "workforce-national-award-source-rates.json").read_bytes(),
+    )
+    batch.check_sources(
+        SourceRegistry.model_validate_json(
+            (root / "workforce-national-award-sources.json").read_bytes(),
+        ),
+    )
+    by_wage = {
+        key: rule for rule in batch.engagements for key in rule.wage_candidate_ids
+    }
+    assert_that(set(by_wage) == {w.candidate_id for w in batch.records})
+    assert_that(
+        all(r.casual_weekday_loading == Decimal("0.25") for r in batch.engagements),
+    )
+    for prefix, context, duration, pay in (
+        ("ma000006", "casual", 120, 120),
+        ("ma000007", "casual_student_attending", 60, None),
+        ("ma000007", "casual_primary_job", 60, None),
+        ("ma000007", "casual_other", 180, None),
+        ("ma000012", "part_time", 180, None),
+        ("ma000012", "casual", 180, None),
+        ("ma000027-physio", "casual", 180, None),
+        ("ma000027-health", "casual_private_practice", 120, None),
+        ("ma000027-health", "casual_other", 180, None),
+        ("ma000031", "casual_day", 120, 120),
+        ("ma000031", "casual_weekday_shift", 480, 120),
+        ("ma000031", "casual_weekend_or_holiday_shift", 240, 120),
+        ("ma000031", "full_time_weekday_shift", 480, None),
+        ("ma000031", "full_time_weekend_or_holiday_shift", 240, None),
+        ("ma000031", "part_time_weekday_shift", 480, None),
+        ("ma000031", "part_time_weekend_or_holiday_shift", 240, None),
+        ("ma000034", "casual", None, 120),
+        ("ma000098", "casual_no_agreement", None, 180),
+        ("ma000098", "part_time", 240, None),
+        ("ma000115", "casual", 180, None),
+        ("ma000115", "part_time", 240, None),
+    ):
+        rule = next(value for key, value in by_wage.items() if key.startswith(prefix))
+        case = rule.cases[context]
+        assert_that(context.startswith(case.employment_type))
+        assert_that(
+            case.shortfall_minutes(
+                duration=duration,
+                paid=pay,
+            )
+            == (0 if duration is not None else None, 0 if pay is not None else None),
+        )
+        with pytest.raises(ValueError, match="Supply minutes"):
+            case.shortfall_minutes()
+        for length, credited in ((30, 15), (120, 180), (480, 480)):
+            missing = case.shortfall_minutes(duration=length, paid=credited)
+            assert_that(
+                missing.duration
+                == (None if duration is None else max(0, duration - length)),
+            )
+            assert_that(
+                missing.payment == (None if pay is None else max(0, pay - credited)),
+            )
+    assert_that(
+        by_wage[batch.records[0].candidate_id].loading_basis
+        == "included_in_casual_table",
+    )
+
+
+def test_engagement_terms_require_one_source_and_meaningful_minima() -> None:
+    """Reject misplaced references and ambiguous or unsupported comparisons."""
+    path = (
+        Path(__file__).resolve().parents[1]
+        / "conductor/reviews/workforce-national-award-source-rates.json"
+    )
+    batch = PublishedWageCandidates.model_validate_json(path.read_bytes())
+    with pytest.raises(ValueError, match="distinct wage"):
+        PublishedWageCandidates(
+            records=batch.records,
+            engagements=batch.engagements * 2,
+        )
+    rule = batch.engagements[0]
+    wrong = rule.model_copy(update={"source_id": batch.engagements[1].source_id})
+    with pytest.raises(ValueError, match="own source"):
+        PublishedWageCandidates(records=batch.records, engagements=(wrong,))
+    case = rule.cases["casual"]
+    for invalid in (
+        {"duration_hours": None},
+        {"duration_basis": None},
+        {"duration_hours": None, "duration_basis": None, "payment_hours": None},
+        {"payment_hours": 0},
+    ):
+        with pytest.raises(ValueError, match=r"duration|minimum|greater"):
+            type(case).model_validate(case.model_dump() | invalid)
+    for duration, paid in ((0, 1), (1, -1), (True, 1), (1, False)):
+        with pytest.raises(ValueError, match="minutes"):
+            case.shortfall_minutes(duration=duration, paid=paid)
+    historical = batch.model_dump_json(exclude={"engagements"})
+    assert_that(
+        PublishedWageCandidates.model_validate_json(historical).model_dump_json()
+        == historical,
+    )
