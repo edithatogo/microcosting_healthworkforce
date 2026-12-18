@@ -48,6 +48,7 @@ from microcosting_healthworkforce.leave_pricing import (
     victorian_hama_weekend_termination_pay,
     victorian_medical_scientist_leave_loading,
     victorian_medical_scientist_weekend_leave_credit,
+    wa_pacts_development_balance,
 )
 from microcosting_healthworkforce.paid_leave import PaidLeaveSchedule, build_paid_leave
 from tests.checks import assert_that
@@ -1209,3 +1210,37 @@ def test_vic_scientist_ungranted_development_remedy(
         )
         == expected,
     )
+
+
+def test_wa_pacts_development_balance_caps_before_use() -> None:
+    """Credit once at opening, then deduct use, including fractional hours."""
+    full = Fraction(1)
+    for carry, used, fraction, expected in (
+        (0, Fraction(0), full, Fraction(16)),
+        (24, Fraction(5), full, Fraction(27)),
+        (12, Fraction(1, 2), Fraction(1, 2), Fraction(31, 2)),
+        (0, Fraction(16, 3), Fraction(1, 3), Fraction(0)),
+    ):
+        assert_that(
+            wa_pacts_development_balance(
+                Fraction(carry),
+                used,
+                employment_fraction=fraction,
+            )
+            == expected,
+        )
+    for prior, taken, fraction in (
+        (-1, 0, full),
+        (0, -1, full),
+        (0, 17, full),
+        (33, 0, full),
+        (17, 0, Fraction(1, 2)),
+        (0, 0, Fraction(0)),
+        (0, 0, Fraction(2)),
+    ):
+        with pytest.raises(ValueError, match="development"):
+            wa_pacts_development_balance(
+                Fraction(prior),
+                Fraction(taken),
+                employment_fraction=fraction,
+            )

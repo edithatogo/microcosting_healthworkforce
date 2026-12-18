@@ -180,6 +180,117 @@ _C42_2022 = _Edition(
 )
 
 
+_VIC_ADMIN = _Edition(
+    "vic-health-allied-admin-agreement-2021-2025",
+    "db84fc0bb3b7ea577a33e7818e6f73b54347e60c6e8f4875331bf4d2f02add39",
+    "Section 3 clauses 12-15, PDF pp. 244-245. Distinguish study leave from the two "
+    "named hospitals' development leave. Check Schedule 1A and Schedule 3B.",
+)
+_VIC_SCIENTIST = _Edition(
+    "vic-medical-scientists-agreement-2021-2025",
+    "184c2235b2550194a316521ef919ef1415ea9dba6f3003d7dab3ed28127dfde0",
+    "Clauses 73 and 75, PDF pp. 114-115. Paid time and approved reasonable expenses "
+    "with receipt evidence. Check the 28 November 2022 changeover.",
+)
+_VCGS_TECH = _Edition(
+    "vcgs-2022-technician-comparator",
+    "2feaa87a2172ce747ab2d681ac93fe962022f39ab553a779320fec67ce0ec607",
+    "2022 position description, PDF pp. 1-2. Level 3-4 comparator and a development "
+    "activity, without a corresponding annual amount.",
+)
+_VCGS_BIO = _Edition(
+    "vcgs-2021-bioinformatics-comparator",
+    "d5f934e58bb71707e46bb2d19d69e26caca34a749372a8466e89ecf2890957b5",
+    "2021 position description, PDF p. 1. Level 8-9 comparator only. The original "
+    "MCRI schedule and grade remain unverified.",
+)
+_SA_SALARIED = _Edition(
+    "sa-public-salaried-agreement-2021",
+    "a9f6609303ee5591868a7203894d735a969375dcbee748662989ac9aa4eb1b32",
+    "Clauses 21-22, PDF pp. 25-27. Check compulsory accreditation, agency "
+    "requirements, completion, expense approval and leave separately.",
+)
+_SA_SCIENTIST = _Edition(
+    "sa-medical-scientists-swc-2022",
+    "5707e28c1bd8d851fd98d6e40f86dd58c69bc52894a8d684a6fb48cd3ef1d7c5",
+    "Clause 8.1.5, PDF p. 28. Study leave has a separate conditions benchmark.",
+)
+_NSW_AWARDS = _Edition(
+    "nsw-industrial-gazette-2022-11-04",
+    "08f4491b6c71d003144195b5ca99e11cc235a1dd7e9eb559e6e73e5791951334",
+    "Conditions clause 42, PDF pp. 57-59. Technical clause 4 on p. 107 refers to "
+    "the conditions award. Review Hospital Scientists separately from p. 153.",
+)
+_NSW_LEAVE = _Edition(
+    "nsw-pd2022-006-leave",
+    "e8bd65f5b7972f6b599296f5f274eb1c8b4218aea1602191563f7fcbc90ec555",
+    "PD2022_006 section 6, PDF pp. 46-51. Check award precedence, required "
+    "training, discretionary study time and responsibility for fees.",
+)
+_NSW_ADMIN = _Edition(
+    "nsw-health-admin-award-2022",
+    "5116e7c9fd2b531ab654f125b0cddb6740fa3925d0a4ff0c5456717b824c12e2",
+    "Administrative Staff clause 4, PDF p. 15. Check the conditions award as varied "
+    "or replaced.",
+)
+_WA_2020 = _Edition(
+    "wa-pacts-2020-agreement",
+    "a3c9853d73e6f9b13644210724fffb1854823e781d7d22955c073326583f2a1c",
+    "PACTS 2020 clauses 18.5 and 48, PDF pp. 53 and 124-125. Check salary stream "
+    "and paid time before the changeover.",
+)
+_WA_2022 = _Edition(
+    "wa-pacts-2022-agreement",
+    "1eef47a45950617e88992b2eba84f6a32cf97e4cc8e9fd0fbec1e76414adfff7",
+    "PACTS 2022 clauses 20.5 and 51, PDF pp. 48 and 118-119. Distinguish non-cash "
+    "leave hours from discretionary time off.",
+)
+
+
+def _zero_review(jurisdiction: str, role: str) -> tuple[str, tuple[_Edition, ...]]:
+    """Trace possible non-cash conditions without inferring why a zero was entered."""
+    if jurisdiction == "VIC":
+        return {
+            "Lab technician": (
+                "Verify employer and grade. The managers list omits VCGS.",
+                (_VIC_ADMIN, _VCGS_TECH),
+            ),
+            "Medical scientist": (
+                "Check scientist grade, edition, leave approval and receipts.",
+                (_VIC_SCIENTIST,),
+            ),
+            "Admin staff": (
+                "Confirm the employer and applicable administrative stream.",
+                (_VIC_ADMIN,),
+            ),
+            "Bioinformatics staff": (
+                "Verify the MCRI scale. VCGS and public rates are comparators.",
+                (_VIC_ADMIN, _VCGS_BIO),
+            ),
+        }[role]
+    if jurisdiction == "SA":
+        return (
+            "Check MeS, PO or required qualifications and clause 22 approval.",
+            (_SA_SALARIED, _SA_SCIENTIST)
+            if role == "Medical scientist"
+            else (_SA_SALARIED,),
+        )
+    if jurisdiction == "NSW":
+        return (
+            "Confirm the award, policy date and employer-required expenses.",
+            (_NSW_AWARDS, _NSW_LEAVE, _NSW_ADMIN)
+            if role == "Admin staff"
+            else (_NSW_AWARDS, _NSW_LEAVE),
+        )
+    if jurisdiction == "WA":
+        return (
+            "Check PACTS salary stream, employment fraction and agreed activity.",
+            (_WA_2020, _WA_2022),
+        )
+    msg = f"Unreviewed development input for {jurisdiction} {role}"
+    raise ValueError(msg)
+
+
 def _references() -> tuple[_Reference, ...]:
     """Each state block ends with a pathologist after the same four roles."""
     refs: list[_Reference] = []
@@ -198,14 +309,14 @@ def _references() -> tuple[_Reference, ...]:
                     role,
                 )
             else:
+                evidence, editions = _zero_review(last.jurisdiction, role)
                 ref = _Reference(
                     row,
                     last.jurisdiction,
                     "recorded_zero",
                     None,
-                    "Distinguish genuine zero, missing input and ineligibility "
-                    "using the original record and applicable terms.",
-                    (),
+                    evidence,
+                    editions,
                     role,
                 )
             refs.append(ref)

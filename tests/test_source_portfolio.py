@@ -36,7 +36,7 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 480
-_SOURCE_RECORD_COUNT = 311
+_SOURCE_RECORD_COUNT = 314
 _NSW_LAB_AWARDS = (
     "nsw-professional-salaries-2021-archive",
     "nsw-professional-salaries-2022-archive",
@@ -59,8 +59,29 @@ _BASELINE_COUNTS = (
     710,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    304,
+    307,
 )
+
+
+def test_nsw_study_directives_preserve_rescinded_editions() -> None:
+    """Keep historical publication order separate from appointment coverage."""
+    portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
+    registry = {r.source_id: r for r in portfolio.sources.records}
+    earlier: tuple[str, ...] = ()
+    for code, published in (
+        ("2019-010", "2019-03-11"),
+        ("2022-006", "2022-03-09"),
+        ("2023-006", "2023-02-15"),
+    ):
+        record = registry[f"nsw-pd{code}-leave"]
+        assert_that(
+            str(record.published_on) == published and record.supersedes == earlier,
+        )
+        assert_that(record.authority == "primary" and record.holding == "held")
+        assert_that(
+            record.applicability == "unresolved" and record.effective_from is None,
+        )
+        earlier = (record.source_id,)
 
 
 def test_published_workforce_supplement_is_held_without_accepting_wages() -> None:

@@ -461,6 +461,57 @@
       "retrieved_at": "2026-12-17T18:32:43Z",
       "reason": "Distinguish transferred staff and graduate analysts from hospital scientists. Check eligibility, progression and actual pay periods.",
       "published_on": "2025-01-31"
+    },
+    {
+      "source_id": "nsw-pd2019-010-leave",
+      "title": "Leave Matters for the NSW Health Service",
+      "uri": "https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2019_010.pdf",
+      "edition": "PD2019_010. Section 6, PDF pp. 39–45. Cover records rescission by PD2022_006 on 9 March 2022.",
+      "jurisdiction": "NSW",
+      "kind": "archived policy directive",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "988f52b54c990918eabb0127c23cde5a7dc568ff66c52cf421f2019a9da57255",
+      "retrieved_at": "2026-12-18T05:23:00Z",
+      "published_on": "2019-03-11",
+      "reason": "Check the operative policy and specific award, employer, appointment, purpose, approval and fee arrangements. Keep study time distinct from an annual cash amount."
+    },
+    {
+      "source_id": "nsw-pd2022-006-leave",
+      "title": "Leave Matters for the NSW Health Service",
+      "uri": "https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2022_006.pdf",
+      "edition": "PD2022_006. Section 6, PDF pp. 46–51. Cover records rescission by PD2023_006 on 15 February 2023.",
+      "jurisdiction": "NSW",
+      "kind": "archived policy directive",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "e8bd65f5b7972f6b599296f5f274eb1c8b4218aea1602191563f7fcbc90ec555",
+      "retrieved_at": "2026-12-18T05:22:19Z",
+      "published_on": "2022-03-09",
+      "supersedes": [
+        "nsw-pd2019-010-leave"
+      ],
+      "reason": "Check the operative policy and specific award, employer, appointment, purpose, approval and fee arrangements. Keep study time distinct from an annual cash amount."
+    },
+    {
+      "source_id": "nsw-pd2023-006-leave",
+      "title": "Leave Matters for the NSW Health Service",
+      "uri": "https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2023_006.pdf",
+      "edition": "PD2023_006. Section 6, PDF pp. 45–50. Cover records rescission by PD2023_045 on 18 December 2023.",
+      "jurisdiction": "NSW",
+      "kind": "archived policy directive",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "5e2f2b37f60be78a2c0a21317efd04c1e23acea33a9fca6f1b278b94dac1982e",
+      "retrieved_at": "2026-12-18T05:23:02Z",
+      "published_on": "2023-02-15",
+      "supersedes": [
+        "nsw-pd2022-006-leave"
+      ],
+      "reason": "Check the operative policy and specific award, employer, appointment, purpose, approval and fee arrangements. Keep study time distinct from an annual cash amount."
     }
   ]
 }
