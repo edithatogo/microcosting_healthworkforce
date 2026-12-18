@@ -52,6 +52,47 @@ def net_leave_scheme_cost(case: LeaveSchemeReconciliation) -> Fraction:
     )
 
 
+class SaRegistrationExpense(QuoteModel, revalidate_instances="always"):
+    """Reviewed ET-21-05787 cl 21 expense for a covered professional.
+
+    Record the compulsory activity, agency requirement, successful completion
+    and continuing registration. Cleared means no adverse finding.
+    """
+
+    clause: Literal["21"]
+    qualification_basis: str
+    compulsory_registration: str
+    agency_requirement: str
+    completion: str
+    registration_status: Literal["active", "cleared"]
+    incurred: NonnegativeQuantity
+    during_duties: NonnegativeQuantity
+    part_approval: str | None = None
+
+    @model_validator(mode="after")
+    def employment_share(self) -> Self:
+        """Require agency agreement for any mixed-period charge."""
+        if not 0 < self.during_duties <= self.incurred:
+            msg = "The share during covered duties must fit the incurred expense"
+            raise ValueError(msg)
+        if self.during_duties < self.incurred and self.part_approval is None:
+            msg = "A mixed charge requires agency part approval"
+            raise ValueError(msg)
+        return self
+
+
+class SaDirectedNonattendance(QuoteModel, revalidate_instances="always"):
+    """Reviewed ET-21-05787 cl 22.4 cost after an instruction not to attend."""
+
+    clause: Literal["22.4"]
+    participation_approval: str
+    agreed_contribution: str
+    employer_direction: str
+    request_evidence: str
+    item: Literal["travel", "accommodation", "conference_fee"]
+    incurred_in_request: NonnegativeQuantity
+
+
 class ReimbursementClaim(QuoteModel):
     """An approved eligible amount and its assigned cap accounting date."""
 
@@ -59,6 +100,29 @@ class ReimbursementClaim(QuoteModel):
     charged_on: date
     eligible_amount: NonnegativeQuantity
     approval_evidence: str
+    sa_salaried_2021: SaRegistrationExpense | SaDirectedNonattendance | None = Field(
+        default=None,
+        discriminator="clause",
+        exclude_if=lambda value: value is None,
+    )
+
+    @model_validator(mode="after")
+    def check_sa_expense(self) -> Self:
+        """Keep a reasonable approved share distinct from a full incurred cost."""
+        review = self.sa_salaried_2021
+        if (
+            isinstance(review, SaRegistrationExpense)
+            and self.eligible_amount > review.during_duties
+        ):
+            msg = "Approved development expense exceeds the covered share"
+            raise ValueError(msg)
+        if (
+            isinstance(review, SaDirectedNonattendance)
+            and self.eligible_amount != review.incurred_in_request
+        ):
+            msg = "Reimburse the incurred item from the original request in full"
+            raise ValueError(msg)
+        return self
 
 
 class ReimbursementSubcap(QuoteModel):
@@ -196,6 +260,11 @@ def build_reimbursement_ledger(period: ReimbursementPeriod) -> ReimbursementLedg
         ]
         for subcap in applicable:
             cost = min(cost, subcaps_remaining[subcap.subcap_id])
+        if claim.sa_salaried_2021 is not None and (
+            period.currency != "AUD" or cost != claim.eligible_amount
+        ):
+            msg = "SA salaried expenses require the full reviewed amount in AUD"
+            raise ValueError(msg)
         if remaining is not None:
             remaining -= cost
         for subcap in applicable:

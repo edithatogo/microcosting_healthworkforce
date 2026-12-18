@@ -1,12 +1,13 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Approved expense costs and remaining cap reconcile exactly."""
 
-from datetime import date
+import json
+from datetime import date, timedelta
 from decimal import Decimal
 from fractions import Fraction
 
 import pytest
-from pydantic import TypeAdapter
+from pydantic import TypeAdapter, ValidationError
 
 from microcosting_healthworkforce.reimbursement import (
     LeaveSchemeReconciliation,
@@ -692,3 +693,109 @@ def test_leave_scheme_credit_excludes_replacement_labour() -> None:
     assert_that(net_leave_scheme_cost(partial) == Fraction(241, 3))
     with pytest.raises(ValueError, match="exceeds the matched paid leave"):
         net_leave_scheme_cost(case.model_copy(update={"scheme_credit": Decimal(111)}))
+
+
+def sa_expense(
+    review: dict[str, str],
+    day: date = date(2022, 9, 12),
+) -> ReimbursementPeriod:
+    """One synthetic approved expense under the historical salaried agreement."""
+    return ReimbursementPeriod.model_validate_json(
+        json.dumps(
+            {
+                "currency": "AUD",
+                "starts_on": day.isoformat(),
+                "ends_on": (day + timedelta(days=1)).isoformat(),
+                "cap": None,
+                "prior_use": "0",
+                "applicability_evidence": "Fictional covered role",
+                "claims": [
+                    {
+                        "claim_id": "course",
+                        "charged_on": day.isoformat(),
+                        "eligible_amount": "70.25",
+                        "approval_evidence": "Fictional reviewed amount",
+                        "sa_salaried_2021": review,
+                    },
+                ],
+            },
+        ),
+    )
+
+
+def test_sa_registration_reimbursement_checks_the_employment_share() -> None:
+    """Only an agreed in-scope portion can be used for a mixed invoice."""
+    review = {
+        "clause": "21",
+        "incurred": "90",
+        "during_duties": "70.25",
+        "qualification_basis": "Fictional covered classification",
+        "compulsory_registration": "Fictional professional body requirement",
+        "agency_requirement": "Fictional agency requirement",
+        "completion": "Fictional certificate",
+        "registration_status": "cleared",
+        "part_approval": "Fictional agreed share",
+    }
+    ledger = build_reimbursement_ledger(sa_expense(review))
+    assert_that(ledger.total == Fraction("70.25"))
+    whole = {**review, "incurred": "70.25", "registration_status": "active"}
+    del whole["part_approval"]
+    assert_that(build_reimbursement_ledger(sa_expense(whole)).total == ledger.total)
+    for invalid in (
+        {"during_duties": "0"},
+        {"during_duties": "70.24"},
+        {"during_duties": "91"},
+        {"completion": " "},
+        {"compulsory_registration": ""},
+        {"agency_requirement": " "},
+        {"registration_status": "pending"},
+        {"registration_status": "lost"},
+        {"registration_status": "adverse"},
+        {"part_approval": " "},
+    ):
+        with pytest.raises(ValidationError):
+            sa_expense(review | invalid)
+    del review["part_approval"]
+    with pytest.raises(ValueError, match="part approval"):
+        sa_expense(review)
+
+
+def directed_expense(item: str) -> dict[str, str]:
+    """One original item for a cancelled trip."""
+    return {
+        "clause": "22.4",
+        "item": item,
+        "incurred_in_request": "70.25",
+        "participation_approval": "Fictional event approval",
+        "agreed_contribution": "Fictional agreement",
+        "employer_direction": "Fictional withdrawal",
+        "request_evidence": "Fictional original request",
+    }
+
+
+@pytest.mark.parametrize("item", ["travel", "accommodation", "conference_fee"])
+def test_sa_directed_nonattendance_requires_the_original_request(item: str) -> None:
+    """An approved event with an agreed contribution is separate from completion."""
+    review = directed_expense(item)
+    period = sa_expense(review)
+    ledger = build_reimbursement_ledger(period)
+    assert_that(ledger.total == Fraction("70.25"))
+    assert_that(ledger.period == period)
+    for invalid in (
+        {"item": "membership"},
+        {"item": "leave"},
+        {"incurred_in_request": "70.26"},
+        {"incurred_in_request": "70.24"},
+        {"employer_direction": " "},
+        {"participation_approval": ""},
+        {"agreed_contribution": ""},
+        {"request_evidence": " "},
+    ):
+        with pytest.raises(ValidationError):
+            sa_expense(review | invalid)
+    for update in ({"cap": Decimal(50)}, {"currency": "USD"}):
+        with pytest.raises(ValueError, match="SA salaried"):
+            build_reimbursement_ledger(period.model_copy(update=update))
+    claim = period.claims[0].model_copy(update={"eligible_amount": Decimal(0)})
+    with pytest.raises(ValueError, match="original request"):
+        build_reimbursement_ledger(period.model_copy(update={"claims": (claim,)}))

@@ -36,6 +36,8 @@ from microcosting_healthworkforce.leave_pricing import (
     price_separation_loading,
     price_vic_scientist_development_time_in_lieu,
     qualifying_shift_leave_credit,
+    sa_development_leave_balance,
+    sa_development_travel_balance,
     sa_part_time_study_block_days,
     sa_part_time_study_paid_hours,
     select_leave_loading_alternative,
@@ -1243,4 +1245,60 @@ def test_wa_pacts_development_balance_caps_before_use() -> None:
                 Fraction(prior),
                 Fraction(taken),
                 employment_fraction=fraction,
+            )
+
+
+def test_sa_development_leave_uses_the_reviewed_two_year_period() -> None:
+    """Discretionary leave is outside this balance, even in a new travel year."""
+    assert_that(sa_development_leave_balance(Fraction(17, 4)) == Fraction(3, 4))
+    assert_that(sa_development_leave_balance(Fraction(5)) == 0)
+    for used in (Fraction(-1, 4), Fraction(21, 4)):
+        with pytest.raises(ValueError, match="development leave"):
+            sa_development_leave_balance(used)
+
+
+@pytest.mark.parametrize(
+    ("hq", "direct", "safest", "expected"),
+    [
+        (100, 220, 220, 0),
+        (101, 100, 130, 0),
+        (101, 101, 101, 1),
+        (200, 210, 210, 1),
+        (201, 210, 200, 1),
+        (201, 210, 201, 2),
+        (250, 250, 250, 2),
+    ],
+)
+def test_sa_development_travel_is_one_annual_balance(
+    hq: int,
+    direct: int,
+    safest: int,
+    expected: int,
+) -> None:
+    """Both distances must exceed the threshold for that route, without stacking."""
+    for used in (Fraction(0), Fraction(1, 2), Fraction(2)):
+        remaining = sa_development_travel_balance(
+            used,
+            headquarters_km=Fraction(hq),
+            safest_direct_km=Fraction(direct),
+            safest_km=Fraction(safest),
+        )
+        assert_that(remaining == max(0, expected - used))
+
+
+def test_sa_development_travel_rejects_invalid_history_or_distances() -> None:
+    """A short trip after an earlier long one is valid, but overuse is not."""
+    for history, hq, direct, safest in (
+        (-1, 0, 0, 0),
+        (3, 0, 0, 0),
+        (0, -1, 0, 0),
+        (0, 0, -1, 0),
+        (0, 0, 0, -1),
+    ):
+        with pytest.raises(ValueError, match="travel"):
+            sa_development_travel_balance(
+                Fraction(history),
+                headquarters_km=Fraction(hq),
+                safest_direct_km=Fraction(direct),
+                safest_km=Fraction(safest),
             )

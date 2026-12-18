@@ -125,12 +125,12 @@ class AssignmentCostWithReimbursements:
 
 def cost_assignment_with_reimbursements(
     timeline: AssignmentTimeline,
-    request: AssignmentActivitiesRequest,
+    request: AssignmentRequest,
     period: ReimbursementPeriod,
     *,
     reviewed_subject_id: str,
 ) -> AssignmentCostWithReimbursements:
-    """Price the declared activity and claims for the same reviewed subject.
+    """Price the declared assignment and claims for the same reviewed subject.
 
     Use each priced slice's assignment timezone for the reporting dates.
     Claims are separate expenses and may occur outside worked hours.
@@ -143,11 +143,16 @@ def cost_assignment_with_reimbursements(
     if expenses.period.currency != assignment.currency:
         msg = "Assignment and reimbursements require the same currency"
         raise ValueError(msg)
-    zones = {
-        state.state_id: ZoneInfo(state.timezone) for state in assignment.timeline.states
-    }
+    states = {state.state_id: state for state in assignment.timeline.states}
+    if any(
+        claim.sa_salaried_2021 is not None for claim in expenses.period.claims
+    ) and not any(
+        states[row.state_id].release.jurisdiction == "SA" for row in assignment.rows
+    ):
+        msg = "SA salaried expenses require a priced South Australian assignment"
+        raise ValueError(msg)
     for row in assignment.rows:
-        zone = zones[row.state_id]
+        zone = ZoneInfo(states[row.state_id].timezone)
         start = row.starts_at.astimezone(zone).date()
         end = (
             start

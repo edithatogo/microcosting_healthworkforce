@@ -1025,6 +1025,44 @@ def nsw_online_study_leave_hours(
     return approved_weekly_hours
 
 
+def sa_development_leave_balance(used_days: Fraction) -> Fraction:
+    """Return unused days in the reviewed ET-21-05787 cl 21.3.1 two-year period.
+
+    Use only for approved attendance qualifying under clause 21. Discretionary
+    additional leave and travelling time are accounted for separately.
+    """
+    limit = 5
+    if not 0 <= used_days <= limit:
+        msg = "Used development leave must fit the two-year limit"
+        raise ValueError(msg)
+    return limit - used_days
+
+
+def sa_development_travel_balance(
+    used_days: Fraction,
+    *,
+    headquarters_km: Fraction,
+    safest_direct_km: Fraction,
+    safest_km: Fraction,
+) -> Fraction:
+    """Return days available for this necessary trip under cl 21.3.2.
+
+    Measure headquarters from Adelaide GPO, both trip routes from headquarters,
+    all by road including ferry. Supply prior use in the same reviewed year.
+    """
+    regional, remote = 100, 200
+    annual_limit = 2
+    shortest = min(headquarters_km, safest_direct_km, safest_km)
+    if not 0 <= used_days <= annual_limit or shortest < 0:
+        msg = "Invalid development travel history or distance"
+        raise ValueError(msg)
+    if headquarters_km > remote and safest_km > remote:
+        return annual_limit - used_days
+    if headquarters_km > regional and safest_direct_km > regional:
+        return max(Fraction(0), 1 - used_days)
+    return Fraction(0)
+
+
 def wa_pacts_development_balance(
     carried_hours: Fraction,
     used_hours: Fraction,
