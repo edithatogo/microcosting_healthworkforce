@@ -4,10 +4,15 @@
 from dataclasses import dataclass
 from datetime import date
 from fractions import Fraction
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field
 
+from microcosting_healthworkforce.nt_increments import (
+    AGREEMENT,
+    DIGEST,
+    NTIncrementHistory,
+)
 from microcosting_healthworkforce.unit_quotes import (
     QuoteModel,
     QuoteQuantity,
@@ -16,8 +21,6 @@ from microcosting_healthworkforce.unit_quotes import (
     price_units,
 )
 
-_AGREEMENT = "nt-general-2025-2029-schedule-11"
-_DIGEST = "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec"
 # Schedule 11 Part A, PDF p. 238. Start the November 2025 column at
 # agreement commencement for ordinary work. Back pay needs separate review.
 _T1 = {
@@ -35,13 +38,13 @@ _BARRIER = 5
 
 
 class NTDentalCase(QuoteModel):
-    """One dated assessment after reviewing ordinary increments separately."""
+    """One dated assessment with an existing point or reviewed service history."""
 
     quantity_id: str
     valued_on: date
     ordinary_minutes: int = Field(ge=0)
     quantity_kind: Literal["observed_use", "analyst_assumption"]
-    baseline_point: int = Field(ge=1, le=7)
+    baseline_point: Annotated[int, Field(ge=1, le=7)] | NTIncrementHistory
     credential: Literal["none", "certificate", "recognised_equivalent"]
     recognised_years: int = Field(ge=0)
     post_qualification_years: int = Field(ge=0)
@@ -57,14 +60,25 @@ class NTDentalCase(QuoteModel):
         ):
             msg = "Inconsistent recognised post-qualification experience"
             raise ValueError(msg)
-        if not qualified and self.baseline_point > _BARRIER:
+        baseline = self.baseline_point
+        if isinstance(baseline, NTIncrementHistory):
+            if baseline.grade != "T1" or baseline.employment != "full_time":
+                msg = "Dental service requires a full-time T1 history"
+                raise ValueError(msg)
+            if not qualified and baseline.opening_point > _BARRIER:
+                msg = "An opening point above five requires a qualification"
+                raise ValueError(msg)
+            baseline = baseline.point_on(self.valued_on)
+            if not qualified:
+                baseline = min(baseline, _BARRIER)
+        if not qualified and baseline > _BARRIER:
             msg = "Advancement past point five requires a recognised qualification"
             raise ValueError(msg)
         # Schedule 3 cl 4 and cl 16.1 provide separate paths to point three.
         floor = 3 if qualified or self.recognised_years >= _EXPERIENCE_YEARS else 1
         if self.post_qualification_years >= _QUALIFIED_YEARS:
             floor = _BARRIER
-        return max(self.baseline_point, floor)
+        return max(baseline, floor)
 
 
 class NTDentalRequest(QuoteModel):
@@ -98,8 +112,8 @@ def _quantity(release: UnitQuoteRelease, case: NTDentalCase) -> QuoteQuantity:
             continue
         if (
             rate.unit != "year"
-            or rate.source_id != _AGREEMENT
-            or rate.source_sha256 != _DIGEST
+            or rate.source_id != AGREEMENT
+            or rate.source_sha256 != DIGEST
         ):
             continue
         column = max((day for day in _T1 if day <= rate.starts_on), default=None)

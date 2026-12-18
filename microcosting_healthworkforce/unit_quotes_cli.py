@@ -43,6 +43,11 @@ from microcosting_healthworkforce.nt_dental import (
     NTDentalResult,
     price_nt_dental,
 )
+from microcosting_healthworkforce.nt_increments import (
+    NTIncrementRequest,
+    NTIncrementResult,
+    price_nt_increments,
+)
 from microcosting_healthworkforce.nt_medical_meals import (
     NTMedicalMealRequest,
     price_nt_medical_meals,
@@ -180,6 +185,7 @@ type QuoteRequest = Annotated[
     | SaRecallVehicleRequest
     | SaMedicareRecallRequest
     | NTDentalRequest
+    | NTIncrementRequest
     | NTAnnualRequest
     | NTRuralRetentionRequest
     | NTCallbackRequest
@@ -318,6 +324,15 @@ class MajorPortionRun(_QuoteRun):
 
 
 @dataclass(frozen=True)
+class NTIncrementRun(_QuoteRun):
+    """Keep the history and decisions with the salary ledger."""
+
+    mode: Literal["nt_increments"]
+    as_of: None
+    result: NTIncrementResult
+
+
+@dataclass(frozen=True)
 class NTDentalRun(_QuoteRun):
     """Keep reviewed dental assessments with the ordinary time ledger."""
 
@@ -400,9 +415,17 @@ class NTExcessTravelCashRun(_QuoteRun):
 
 def _advancement_run(
     release: UnitQuoteRelease,
-    request: NTDentalRequest | QuoteEb12ExperienceRequest,
+    request: NTDentalRequest | NTIncrementRequest | QuoteEb12ExperienceRequest,
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, NTIncrementRequest):
+        return NTIncrementRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_increments(release, request),
+        )
     if isinstance(request, NTDentalRequest):
         return NTDentalRun(
             1,
@@ -636,7 +659,10 @@ def main(argv: list[str] | None = None) -> int:
                 request_sha256,
                 price_highest_quotes(request.rule, release, request.cases),
             )
-        elif isinstance(request, NTDentalRequest | QuoteEb12ExperienceRequest):
+        elif isinstance(
+            request,
+            NTDentalRequest | NTIncrementRequest | QuoteEb12ExperienceRequest,
+        ):
             run = _advancement_run(release, request, request_sha256)
         elif isinstance(request, QuoteMajorPortionRequest):
             run = MajorPortionRun(
