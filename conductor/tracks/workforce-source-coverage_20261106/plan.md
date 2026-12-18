@@ -4171,3 +4171,26 @@ has no automatic uplift. Keep the employee decision unresolved.
 The [costing replay](../workforce-conditions-costing-v2_20261106/plan.md#nsw-nursing-on-call-payments--18-december-2026)
 reuses the registered edition. The wider register still matches 275
 of 307 fingerprints and excludes all 576 broad defaults.
+
+### NSW nursing recall sources — 18 December 2026
+
+- [x] Check the full-time cash recall clauses, salary basis and the calendar and employment exclusions.
+
+In the held [C10152 edition](https://www.health.nsw.gov.au/careers/conditions/Awards/nurses.pdf#page=36),
+clause 25(ii)(a) on page 36 sets the overtime tiers by shift and
+25(iii) on page 37 gives a four-hour minimum for each recall after
+leaving. The [installed comparison](../workforce-conditions-costing-v2_20261106/plan.md#nsw-nursing-returns-after-departure--18-december-2026)
+uses the first-year registered nurse weekly row on page 95, the dates
+in 59(v) on page 94 and an assumed 38-hour divisor based on clause 4
+on page 10. Both text extractions matched the three salary amounts
+and the material passages. The comparator assumes one new overtime
+shift per qualifying return and uses fictional departures and holidays.
+
+Check multiple assignments under 4A on pages 14–15, salary additions
+under 17 on page 31 and management exclusions under 25(xi) on page 38.
+Require a separately established full-time, salary-only basis. Keep
+permanent part-time policy, time off in lieu, cancellations and any
+unresolved interaction outside this case. Check meal treatment under
+25(vi)–(viii), rest under 25(ix) and employer-specific holiday choices
+under 30(iii)–(iv) on page 45. The supplied calendar must resolve the
+holiday dates. This comparison adds no new eligible employer or rate.
