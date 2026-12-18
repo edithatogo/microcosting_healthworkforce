@@ -4784,3 +4784,26 @@ The private selection now matches all 99 files for 4,396 wage rows and
 206 allowances. The full 4,543 wages and 248 allowances still require
 AE534347 for 147 wage rows and 42 allowances. Neither candidate grants
 an entitlement or changes the PSA.
+
+### NSW nursing on-call payments — 18 December 2026
+
+- [x] Price disjoint reviewed periods, rostered days off, meal breaks and approved telephone counselling through the API and installed CLI.
+
+Implementation `d9ff64c522b78af3deca5f6de65b128196f464a0` adds
+[NSW nursing on-call periods](../../../docs/unit_quote_cli.md#nsw-nursing-on-call-periods).
+Clause 12(ii) prices each whole reviewed period once. Under 12(vii)
+the actual roster duration selects the counselling supplement, even
+when a minimum applies. At eight or sixteen hours both adjacent bands
+touch, so require an explicit selection when calls occurred.
+Keep actual call-outs and overtime under clause 25, travel under
+12(ii)(d) and the rest rule under 25(ix)(d) outside these charge rows.
+
+The 120 focused tests passed. A clean Python 3.15.2 wheel reproduced all
+27 expected charge rows for 18 fictional periods across three columns
+through the API and CLI. The exact AUD 1,826.77 total uses an assumed
+AUD 37.12 ordinary hour. No real appointment or ordinary rate was approved.
+
+Both exports retained prior data and workbook lineage. The verified
+selection matches 99 files for 4,396 wage rows and 209 allowances.
+The full candidate has 4,543 wages and 251 allowances. AE534347 remains
+missing for 147 wages and 42 allowances. No PSA change.

@@ -22,6 +22,11 @@ from microcosting_healthworkforce.highest_quotes import (
     HighestQuoteRule,
     price_highest_quotes,
 )
+from microcosting_healthworkforce.nsw_nursing_on_call import (
+    NswNursingOnCallRequest,
+    NswNursingOnCallResult,
+    price_nsw_nursing_on_call,
+)
 from microcosting_healthworkforce.nt_annual import (
     NTAnnualRequest,
     NTAnnualResult,
@@ -161,6 +166,7 @@ type QuoteRequest = Annotated[
     | QuoteHighestRequest
     | QuoteEb12ExperienceRequest
     | QuoteMajorPortionRequest
+    | NswNursingOnCallRequest
     | SaFirstAidRequest
     | SaRemoteContactRequest
     | SaRecallVehicleRequest
@@ -220,6 +226,15 @@ class HighestQuoteRun(_QuoteRun):
     mode: Literal["highest"]
     as_of: None
     result: HighestQuoteResult
+
+
+@dataclass(frozen=True)
+class NswNursingOnCallRun(_QuoteRun):
+    """Bind the complete roster to the exact priced input."""
+
+    mode: Literal["nsw_nursing_on_call"]
+    as_of: None
+    result: NswNursingOnCallResult
 
 
 @dataclass(frozen=True)
@@ -401,11 +416,40 @@ def _nt_allowance_run(
     )
 
 
+def _on_call_run(
+    release: UnitQuoteRelease,
+    request: NswNursingOnCallRequest | NTCallbackRequest | NTStandbyRequest,
+    request_sha256: str,
+) -> _QuoteRun:
+    if isinstance(request, NswNursingOnCallRequest):
+        return NswNursingOnCallRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nsw_nursing_on_call(release, request),
+        )
+    if isinstance(request, NTCallbackRequest):
+        return NTCallbackRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_specialist_callback(release, request),
+        )
+    return NTStandbyRun(
+        1,
+        request.mode,
+        None,
+        request_sha256,
+        price_nt_standby(release, request),
+    )
+
+
 def _nt_duty_run(
     release: UnitQuoteRelease,
     request: (
-        NTStandbyRequest
-        | NTImmediateRosterRequest
+        NTImmediateRosterRequest
         | NTEmergencyDutyRequest
         | NTExcessTravelCashRequest
         | NTMedicalMealRequest
@@ -413,14 +457,6 @@ def _nt_duty_run(
     ),
     request_sha256: str,
 ) -> _QuoteRun:
-    if isinstance(request, NTStandbyRequest):
-        return NTStandbyRun(
-            1,
-            request.mode,
-            None,
-            request_sha256,
-            price_nt_standby(release, request),
-        )
     if isinstance(request, NTMedicalOvertimeRequest):
         return NTMedicalOvertimeRun(
             1,
@@ -559,18 +595,14 @@ def main(argv: list[str] | None = None) -> int:
                 request_sha256,
                 price_major_portion_units(request.rule, release, request.windows),
             )
-        elif isinstance(request, NTCallbackRequest):
-            run = NTCallbackRun(
-                1,
-                request.mode,
-                None,
-                request_sha256,
-                price_nt_specialist_callback(release, request),
-            )
+        elif isinstance(
+            request,
+            NswNursingOnCallRequest | NTCallbackRequest | NTStandbyRequest,
+        ):
+            run = _on_call_run(release, request, request_sha256)
         elif isinstance(
             request,
             (
-                NTStandbyRequest,
                 NTMedicalMealRequest,
                 NTMedicalOvertimeRequest,
                 NTImmediateRosterRequest,

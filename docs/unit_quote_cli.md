@@ -417,6 +417,46 @@ progression uses AUD 2,683.90 and AUD 2,712.40. The exact total is AUD
 `53963/20`.
 [Published operational rates](https://www.health.qld.gov.au/hrpolicies/wage-rates/operational)
 
+## NSW nursing on-call periods
+
+Use `nsw_nursing_on_call` or `price_nsw_nursing_on_call` for one worker on
+the Sydney calendar under the [reviewed C10152 edition](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nsw-nursing-on-call-evidence--18-december-2026).
+Use an accepted NSW AUD release with source ID
+`nsw-public-nurses-midwives-award-2025` and the matching held file hash.
+Each quote and period must fit within one July–June column from July 2025
+through June 2028. Never split a period at midnight or a price change to
+earn another minimum. Refer mixed-rate periods for separate allocation.
+
+Supply `periods`, `quantity_kind` (`observed_use` or `analyst_assumption`),
+`eligibility_verified` and `history_complete` (both true). Record the
+grouping decision, appointment, leave exclusions and roster checks in
+`roster_review`. Each complete, disjoint period needs a unique `period_id`,
+offset-aware `starts_at` and exclusive `ends_at`, a `quote_id` and a `kind`.
+
+| Kind | Required component | Quantity |
+| --- | --- | --- |
+| `ordinary` | `nsw-nursing-on-call-ordinary` | Started elapsed hours, minimum eight |
+| `rostered_day_off` | `nsw-nursing-on-call-rdo` | Same hours, with `rdo_agreement` |
+| `meal_break` | `nsw-nursing-on-call-meal` | One directed break |
+
+Use `hour` for the first two rates and `break` for the third. For a rostered
+day off, document the exception agreement and how the conflicting clause
+reference was resolved. Exclude unresolved cases.
+
+Only add `counselling` for an approved emergency telephone roster outside
+ordinary hours. Provide `roster_evidence` and the number of qualifying
+`calls`. For positive counts, supply `ordinary_hour_quote_id` for a separate
+`nsw-nursing-ordinary-hour` quote excluding penalties. One supplement covers
+all calls. It pays one, two or three hours based on elapsed availability
+in eight-hour bands up to 24 hours. Record the interpretation in the
+review and supply `boundary_hours` only for positive counts at exactly
+eight hours (1 or 2) or sixteen hours (2 or 3). A two-hour roster with
+five calls therefore pays eight on-call hours plus one ordinary hour.
+
+Keep call-outs, expenses, actual work and rest eligibility separate.
+The [synthetic CLI cases](../tests/test_nsw_nursing_on_call.py) exercise
+the request and separate charge rows.
+
 ## SA medical scientist first aid
 
 Use `sa_first_aid` with the units CLI or call

@@ -4148,3 +4148,26 @@ used the held editions and fictional appointments. The register still
 matches 275 of 307 files across 314 source IDs. All 576 broad defaults
 remain excluded. No individual coverage, backpay or actual payroll
 calendar was established.
+
+### NSW nursing on-call evidence — 18 December 2026
+
+- [x] Reconcile the 2025 award and bulletin for on-call rates, minimum payments and meal breaks.
+
+The held [C10152 award](https://www.health.nsw.gov.au/careers/conditions/Awards/nurses.pdf#page=97)
+Table 2 items 2–4 and [IB2026_018](https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/IB2026_018.pdf#page=11)
+page 11 agree on all 15 amounts across the three July columns. Poppler
+and MuPDF extractions agreed for both files. Each of the six minimum
+amounts equals eight times its hourly rate. Retain only three candidate
+rows for the nine unit prices. The minimum amounts check the formula.
+
+Read clauses 4(xvi), 12(ii) and 12(vii) on pages 13–14 and 26–27
+together. Review leave and the preceding day, the shift before a rostered
+day off and the extreme circumstances agreement between the employer
+and Association Head Office. Clause 12(ii)(b) prints 4(xvii)(c), while
+the exception appears at 4(xvi)(c). Require an explicit interpretation
+before selecting the rostered-day-off rate. The adjacent shift period
+has no automatic uplift. Keep the employee decision unresolved.
+
+The [costing replay](../workforce-conditions-costing-v2_20261106/plan.md#nsw-nursing-on-call-payments--18-december-2026)
+reuses the registered edition. The wider register still matches 275
+of 307 fingerprints and excludes all 576 broad defaults.
