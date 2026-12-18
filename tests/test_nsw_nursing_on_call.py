@@ -15,9 +15,12 @@ from microcosting_healthworkforce.nsw_nursing_on_call import (
     NswNursingOnCallRequest,
     NswNursingRecall,
     NswNursingRecallRequest,
+    NswNursingRestRequest,
     NswOnCallPeriod,
+    NswRestWindow,
     price_nsw_nursing_on_call,
     price_nsw_nursing_recall,
+    price_nsw_nursing_rest,
 )
 from microcosting_healthworkforce.roster_costing import HolidayCalendar, PartDayHoliday
 from microcosting_healthworkforce.source_registry import SourceRegistry
@@ -25,6 +28,7 @@ from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from microcosting_healthworkforce.unit_quotes_cli import (
     NswNursingOnCallRun,
     NswNursingRecallRun,
+    NswNursingRestRun,
     main,
 )
 from tests.checks import assert_that
@@ -457,4 +461,271 @@ def test_minimum_uses_only_an_earned_rate_and_no_invented_work() -> None:
                 _return(_START, 60, minimum_at=_START + timedelta(hours=1)),
                 calendar=calendar,
             ),
+        )
+
+
+def _rest(recall: NswNursingRecallRequest, **changes: object) -> NswNursingRestRequest:
+    window = NswRestWindow.model_validate(
+        {
+            "starts_at": _START - timedelta(hours=1),
+            "ends_at": _START + timedelta(hours=9, minutes=15),
+            "scope": "between_shifts",
+            "basis": "standard_roster",
+            "review": "Synthetic ordinary shift boundaries and all actual duty",
+            "history_complete": True,
+            "other_duty": (),
+        }
+        | changes,
+    )
+    return NswNursingRestRequest(recall=recall, window=window)
+
+
+def test_real_return_ends_the_interruption(tmp_path: Path) -> None:
+    """A minimum extending into the next break never counts as work."""
+    a = _return()
+    b = _return(_START + timedelta(hours=1), 10, recall_id="two")
+    case = _rest(_series(a, b), ends_at=b.ends_at + timedelta(hours=10))
+    payload = case.model_dump_json()
+    args, output = inputs(tmp_path, payload, _wages())
+    assert_that(main(args) == 0)
+    run = TypeAdapter(NswNursingRestRun).validate_json(output.read_bytes())
+    result = price_nsw_nursing_rest(_wages(), case)
+    assert_that(run.request_sha256 == sha256(payload.encode()).hexdigest())
+    assert_that(run.result == result)
+    assert_that(result.recall.prices.total == Fraction(560))
+    assert_that(result.longest_hours == result.required_hours and result.sufficient)
+    assert_that(result.rest_until is None and result.payment is None)
+
+
+@pytest.mark.parametrize("exception", ["management_agreement", "shift_exchange"])
+def test_eight_hour_reduction_requires_a_supported_reason(exception: str) -> None:
+    """Keep the eight-hour boundary exact even for an exchange."""
+    end = _return().ends_at + timedelta(hours=8)
+    for delta in (-1, 0, 1):
+        case = _rest(
+            _series(_return()),
+            ends_at=end + timedelta(microseconds=delta),
+            exception=exception,
+            exception_evidence="Reviewed synthetic roster change",
+        )
+        result = price_nsw_nursing_rest(_wages(), case)
+        assert_that(result.sufficient == (delta >= 0))
+        assert_that(
+            result.longest_hours == Fraction(8) + Fraction(delta, 3_600_000_000),
+        )
+    normal = price_nsw_nursing_rest(_wages(), _rest(_series(_return()), ends_at=end))
+    assert_that(not normal.sufficient and normal.payment is None)
+
+
+def test_prior_day_checks_the_longest_gap_and_all_other_duty() -> None:
+    """An earlier long gap can qualify, while other actual duty can remove it."""
+    begin = _START - timedelta(hours=14, minutes=45)
+    series = _series(_return())
+    window = _rest(series, scope="rostered_day_off", starts_at=begin)
+    first = price_nsw_nursing_rest(_wages(), window)
+    assert_that(first.sufficient and first.longest_hours == Fraction(59, 4))
+    duty = {
+        "starts_at": _START - timedelta(hours=7),
+        "ends_at": _START - timedelta(hours=6),
+    }
+    second = price_nsw_nursing_rest(
+        _wages(),
+        _rest(series, scope="rostered_day_off", starts_at=begin, other_duty=(duty,)),
+    )
+    assert_that(not second.sufficient and second.longest_hours == Fraction(9))
+    assert_that(second.rest_until == _return().ends_at + timedelta(hours=10))
+    holiday = _CALENDAR.model_copy(update={"holidays": (_START.date(),)})
+    public = _rest(
+        _series(_return(), calendar=holiday),
+        scope="nonordinary_weekend_or_holiday",
+        starts_at=begin,
+    )
+    assert_that(price_nsw_nursing_rest(_wages(), public).sufficient)
+
+
+def test_rest_uses_elapsed_time_across_daylight_saving() -> None:
+    """Ten elapsed hours span nine Sydney clock hours in autumn."""
+    start = datetime(2026, 4, 5, tzinfo=_ZONE)
+    end = start + timedelta(hours=9, minutes=15)
+    with pytest.raises(ValueError, match="24 elapsed"):
+        _rest(
+            _series(_return(start)),
+            scope="nonordinary_weekend_or_holiday",
+            starts_at=end - timedelta(days=1),
+            ends_at=end,
+        )
+    case = _rest(
+        _series(_return(start)),
+        scope="nonordinary_weekend_or_holiday",
+        starts_at=start - timedelta(hours=13, minutes=45),
+        ends_at=end,
+        other_duty=(
+            {
+                "starts_at": start - timedelta(hours=7),
+                "ends_at": start - timedelta(hours=6),
+            },
+        ),
+    )
+    result = price_nsw_nursing_rest(_wages(), case)
+    assert_that(result.longest_hours == Fraction(10) and result.sufficient)
+
+
+def test_release_protects_ordinary_pay_and_instructions_restart_rest() -> None:
+    """Charge the paid shift once and apply double time only until release."""
+    begin = _START + timedelta(hours=9, minutes=15)
+    shift = {
+        "starts_at": begin,
+        "ends_at": begin + timedelta(hours=4),
+        "action": "released",
+        "evidence": "Fictional paid ordinary shift",
+    }
+    case = _rest(_series(_return()), next_shift=shift)
+    result = price_nsw_nursing_rest(_wages(), case)
+    paid = result.payment
+    assert_that(paid is not None)
+    if paid is not None:
+        assert_that(paid.protected_hours == 1 and paid.directed_hours == 0)
+        assert_that(paid.prices.total == Fraction(160))
+        assert_that(paid.rest_until == result.rest_until)
+    until = begin + timedelta(minutes=30)
+    directed = _rest(
+        _series(_return()),
+        next_shift=shift | {"action": "directed", "directed_until": until},
+    )
+    response = price_nsw_nursing_rest(_wages(), directed).payment
+    assert_that(response is not None)
+    if response is not None:
+        assert_that(response.protected_hours == Fraction(7, 2))
+        assert_that(response.directed_hours == Fraction(1, 2))
+        assert_that(response.rest_until == until + timedelta(hours=10))
+        assert_that([r.cost for r in response.prices.rows] == [40, 140])
+
+
+def test_incomplete_or_conflicting_rest_evidence_fails() -> None:
+    """Fail closed on unmatched scopes, histories and response evidence."""
+    case = _rest(_series(_return()))
+    begin = case.window.ends_at
+    shift = {
+        "starts_at": begin,
+        "ends_at": begin + timedelta(hours=2),
+        "action": "directed",
+        "evidence": "Fictional instruction",
+    }
+    for change in (
+        {"history_complete": False},
+        {"exception": "shift_exchange"},
+        {"exception_evidence": "no reason"},
+        {"scope": "rostered_day_off"},
+        {
+            "scope": "nonordinary_weekend_or_holiday",
+            "starts_at": begin - timedelta(days=1),
+        },
+        {"other_duty": ({"starts_at": _START, "ends_at": begin},)},
+        {"starts_at": _START + timedelta(minutes=2)},
+        {"ends_at": _START},
+        {"next_shift": shift},
+        {"next_shift": shift | {"directed_until": begin}},
+        {
+            "next_shift": shift
+            | {"action": "released", "starts_at": begin + timedelta(minutes=1)},
+        },
+        {
+            "ends_at": begin + timedelta(hours=1),
+            "next_shift": shift | {"action": "released"},
+        },
+    ):
+        with pytest.raises(
+            ValueError,
+            match=r"history|exception|window|overlap|release|shift|direct",
+        ):
+            price_nsw_nursing_rest(_wages(), _rest(case.recall, **change))
+    wrong = case.window.model_copy(update={"history_complete": False})
+    with pytest.raises(ValueError, match="history"):
+        price_nsw_nursing_rest(_wages(), case.model_copy(update={"window": wrong}))
+
+
+def test_protected_pay_excludes_unpaid_meals_crossing_the_rest_deadline() -> None:
+    """A meal spanning the return instant is absent from both paid portions."""
+    begin = _START + timedelta(hours=9, minutes=15)
+    meal = {
+        "starts_at": begin + timedelta(minutes=165),
+        "ends_at": begin + timedelta(minutes=195),
+    }
+    shift = {
+        "starts_at": begin,
+        "ends_at": begin + timedelta(hours=8),
+        "action": "released",
+        "evidence": "Synthetic release",
+        "unpaid_meals": (meal,),
+        "meal_review": "Fictional reviewed half hour",
+    }
+    case = _rest(_series(_return(_START + timedelta(hours=2))), next_shift=shift)
+    result = price_nsw_nursing_rest(_wages(), case)
+    paid = result.payment
+    assert_that(paid is not None)
+    if paid is not None:
+        assert_that(paid.protected_hours == Fraction(11, 4))
+        assert_that([r.cost for r in paid.prices.rows] == [110, 190])
+    for change in (
+        {"unpaid_meals": (meal, meal)},
+        {"meal_review": None},
+        {"action": "directed", "directed_until": begin + timedelta(hours=3)},
+        {"unpaid_meals": (meal | {"starts_at": begin},)},
+        {"ends_at": begin + timedelta(hours=12)},
+    ):
+        with pytest.raises(ValueError, match=r"meal|shift"):
+            price_nsw_nursing_rest(
+                _wages(),
+                _rest(
+                    _series(_return(_START + timedelta(hours=2))),
+                    next_shift=shift | change,
+                ),
+            )
+
+
+def test_missing_premium_rule_does_not_silently_use_day_pay() -> None:
+    """The rest finding can stand separately from an unsupported price."""
+    for start in (_START + timedelta(hours=1), _START - timedelta(days=1), _START):
+        at = start + timedelta(hours=9, minutes=15)
+        holiday = (_START.date(),) if start == _START else ()
+        series = _series(
+            _return(start),
+            calendar=_CALENDAR.model_copy(update={"holidays": holiday}),
+        )
+        case = _rest(
+            series,
+            starts_at=start - timedelta(hours=1),
+            ends_at=at,
+            next_shift={
+                "starts_at": at,
+                "ends_at": at + timedelta(hours=1),
+                "action": "released",
+                "evidence": "Synthetic roster",
+            },
+        )
+        with pytest.raises(ValueError, match=r"weekday|day shift"):
+            price_nsw_nursing_rest(_wages(), case)
+
+
+def test_rest_history_respects_knowledge_date_and_clips_prior_duty() -> None:
+    """Clip an active duty on the left of the lookback and reject future claims."""
+    begin = _START - timedelta(hours=14, minutes=45)
+    case = _rest(
+        _series(_return()),
+        scope="rostered_day_off",
+        starts_at=begin,
+        other_duty=(
+            {
+                "starts_at": begin - timedelta(hours=1),
+                "ends_at": begin + timedelta(hours=6),
+            },
+        ),
+    )
+    result = price_nsw_nursing_rest(_wages(), case)
+    assert_that(result.longest_hours == Fraction(9))
+    wages = _wages().model_copy(update={"as_known_on": _START.date()})
+    with pytest.raises(ValueError, match="knowledge"):
+        price_nsw_nursing_rest(
+            wages,
+            _rest(_series(_return()), ends_at=_START + timedelta(days=1, hours=1)),
         )

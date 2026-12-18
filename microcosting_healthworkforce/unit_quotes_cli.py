@@ -27,8 +27,11 @@ from microcosting_healthworkforce.nsw_nursing_on_call import (
     NswNursingOnCallResult,
     NswNursingRecallRequest,
     NswNursingRecallResult,
+    NswNursingRestRequest,
+    NswNursingRestResult,
     price_nsw_nursing_on_call,
     price_nsw_nursing_recall,
+    price_nsw_nursing_rest,
 )
 from microcosting_healthworkforce.nt_annual import (
     NTAnnualRequest,
@@ -171,6 +174,7 @@ type QuoteRequest = Annotated[
     | QuoteMajorPortionRequest
     | NswNursingOnCallRequest
     | NswNursingRecallRequest
+    | NswNursingRestRequest
     | SaFirstAidRequest
     | SaRemoteContactRequest
     | SaRecallVehicleRequest
@@ -230,6 +234,15 @@ class HighestQuoteRun(_QuoteRun):
     mode: Literal["highest"]
     as_of: None
     result: HighestQuoteResult
+
+
+@dataclass(frozen=True)
+class NswNursingRestRun(_QuoteRun):
+    """Bind the reviewed rest window and prices to the original request."""
+
+    mode: Literal["nsw_nursing_rest"]
+    as_of: None
+    result: NswNursingRestResult
 
 
 @dataclass(frozen=True)
@@ -432,6 +445,7 @@ def _nt_allowance_run(
 type _OnCallRequest = (
     NswNursingOnCallRequest
     | NswNursingRecallRequest
+    | NswNursingRestRequest
     | NTCallbackRequest
     | NTStandbyRequest
 )
@@ -442,6 +456,14 @@ def _on_call_run(
     request: _OnCallRequest,
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, NswNursingRestRequest):
+        return NswNursingRestRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nsw_nursing_rest(release, request),
+        )
     if isinstance(request, NswNursingRecallRequest):
         return NswNursingRecallRun(
             1,
@@ -628,6 +650,7 @@ def main(argv: list[str] | None = None) -> int:
             request,
             NswNursingOnCallRequest
             | NswNursingRecallRequest
+            | NswNursingRestRequest
             | NTCallbackRequest
             | NTStandbyRequest,
         ):
