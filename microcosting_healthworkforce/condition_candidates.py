@@ -569,7 +569,7 @@ class PublishedAllowanceDate(BaseModel):
 
 
 class PublishedAllowanceRate(BaseModel):
-    """Amounts use the stated denominator and payment basis."""
+    """Keep an unresolved denominator out of every pricing path."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     allowance_id: str = Field(pattern=r"\S")
@@ -577,6 +577,7 @@ class PublishedAllowanceRate(BaseModel):
     scope: str = Field(pattern=r"\S")
     citation: str = Field(pattern=r"\S")
     unit: Literal[
+        "unresolved",
         "year",
         "night",
         "night_or_part_day",
@@ -606,7 +607,9 @@ class PublishedAllowanceRate(BaseModel):
     @model_validator(mode="after")
     def check_payment_basis(self) -> Self:
         """Keep annual, restrictive-duty and measured rates distinct."""
-        if self.unit == "year":
+        if self.unit == "unresolved":
+            allowed = ("review_required",)
+        elif self.unit == "year":
             allowed = ("fortnightly", "lump_sum", "review_required")
         elif self.unit in {
             "night",

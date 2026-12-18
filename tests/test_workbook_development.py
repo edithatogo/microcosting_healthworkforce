@@ -184,7 +184,8 @@ def test_other_development_inputs(
         )
         refs = TypeAdapter(list[dict[str, str]]).validate_python(r["sources"])
         assert_that(
-            [row["source_id"] for row in refs] == ["qld-health-hpdo-agreement-3-2019"],
+            [row["source_id"] for row in refs]
+            == ["qld-health-hpdo-agreement-3-2019", "qld-health-c42-2022-06"],
         )
     assert_that(
         all(
@@ -196,6 +197,22 @@ def test_other_development_inputs(
             for r in remaining.values()
         ),
     )
+
+
+def test_development_comparison_requires_the_dated_policy(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+) -> None:
+    """A newer C42 example cannot stand in for the workbook period."""
+    without_policy = sources.model_copy(
+        update={
+            "records": tuple(
+                r for r in sources.records if r.source_id != "qld-health-c42-2022-06"
+            ),
+        },
+    )
+    with pytest.raises(ValueError, match="R22 requires"):
+        review_development(catalog, without_policy)
 
 
 def test_medical_agreement_changeover(sources: SourceRegistry) -> None:

@@ -36,7 +36,7 @@ from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
 _FINE_SCOPE_COUNT = 480
-_SOURCE_RECORD_COUNT = 307
+_SOURCE_RECORD_COUNT = 311
 _NSW_LAB_AWARDS = (
     "nsw-professional-salaries-2021-archive",
     "nsw-professional-salaries-2022-archive",
@@ -59,7 +59,7 @@ _BASELINE_COUNTS = (
     710,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    300,
+    304,
 )
 
 
@@ -722,6 +722,26 @@ def test_queensland_workbook_reference_scopes_keep_streams_and_editions() -> Non
     assert_that(amendment.supersedes == (previous.source_id,))
     assert_that(previous.applicability == "unresolved")
     assert_that(reprint.sha256 != amendment.sha256 and reprint.uri != amendment.uri)
+
+
+def test_qld_c42_history_keeps_capture_separate_from_operation() -> None:
+    """Follow the policy editions without choosing a facility or pay date."""
+    root = Path(__file__).resolve().parents[1]
+    records = load_coverage_handoff(root).portfolio.sources.records
+    sources = {r.source_id: r for r in records}
+    previous: tuple[str, ...] = ()
+    for issue in ("2018-10", "2020-06", "2022-06", "2024-10"):
+        record = sources[f"qld-health-c42-{issue}"]
+        assert_that(record.supersedes == previous)
+        assert_that(record.authority == "primary" and record.holding == "held")
+        assert_that(record.applicability == "unresolved")
+        assert_that(record.effective_from is None and record.effective_to is None)
+        previous = (record.source_id,)
+    june = sources["qld-health-c42-2022-06"]
+    assert_that(june.published_on is None and "/20230605101219id_/" in june.uri)
+    assert_that(
+        sources["qld-health-c42-2024-10"].published_on == date(2024, 10, 11),
+    )
 
 
 def test_qld_medical_grade_source_chains() -> None:
