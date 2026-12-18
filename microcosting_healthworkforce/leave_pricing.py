@@ -1025,6 +1025,33 @@ def nsw_online_study_leave_hours(
     return approved_weekly_hours
 
 
+def wa_pacts_development_balance(
+    carried_hours: Fraction,
+    used_hours: Fraction,
+    *,
+    employment_fraction: Fraction,
+) -> Fraction:
+    """Return remaining hours for a reviewed WA PACTS health professional year.
+
+    Use clause 48.1 (2020) or 51.1 (2022) only after confirming the salary
+    stream and a constant fraction across the carry and credit periods.
+    Prorate both credit and limit. Exclude travel, discretionary leave and
+    any separately protected benefits. The balance cannot be cashed out.
+    """
+    if not 0 < employment_fraction <= 1:
+        msg = "Invalid employment fraction for development leave"
+        raise ValueError(msg)
+    limit = 32 * employment_fraction
+    if not 0 <= carried_hours <= limit:
+        msg = "Carried development leave must fit the prorated limit"
+        raise ValueError(msg)
+    opening = min(limit, carried_hours + 16 * employment_fraction)
+    if not 0 <= used_hours <= opening:
+        msg = "Used development leave must fit the opening balance"
+        raise ValueError(msg)
+    return opening - used_hours
+
+
 def vic_hama_historical_study_leave_hours(
     approved_hours: Fraction,
     prior_hours: Fraction,

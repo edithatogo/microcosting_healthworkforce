@@ -940,6 +940,37 @@ The other 20 rows have no comparable annual reference. Their
 - The 16 other cells record zero. Their `unassessed` result retains that
   input with a null reference. The workbook alone cannot tell us whether
   the worker was ineligible, received nothing or lacked a recorded amount.
+  The [dated evidence](../conductor/tracks/workforce-source-coverage_20261106/plan.md#development-conditions-behind-recorded-zeros--18-december-2026)
+  identifies what to check for each role. A file match does not establish
+  that the employee received an allowance.
+
+### Review development leave in hours
+
+For a health professional confirmed under [PACTS 2020 clause 48.1](https://downloads.wairc.wa.gov.au/agreements/wah028.pdf#page=124)
+or [PACTS 2022 clause 51.1](https://downloads.wairc.wa.gov.au/agreements/wah036.pdf#page=118),
+start with the previous closing balance. Credit 16 hours once at the
+start of the year, cap the opening balance at 32 hours, then subtract
+approved use to date. This calculation prorates the credit and cap by
+the same constant employment fraction. Check a change in fraction or
+protected conditions separately. A change of agreement within the year
+does not itself trigger a second credit.
+
+```python
+from fractions import Fraction
+from microcosting_healthworkforce.leave_pricing import wa_pacts_development_balance
+
+remaining = wa_pacts_development_balance(
+    carried_hours=Fraction(12),
+    used_hours=Fraction(11, 2),
+    employment_fraction=Fraction(1, 2),
+)
+assert remaining == Fraction(21, 2)
+```
+
+Enter total use for the year, excluding travel. Value only the approved
+hours taken, if needed, without adding a second salary cost. Keep the
+unused balance in hours. Other employees have a separate discretionary
+route under clause 48.2 or 51.2.
 
 ### Registered WA agreement and Queensland role checks
 

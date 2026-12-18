@@ -848,3 +848,30 @@ replicates for estimating the distribution.
 Leave the scenario unchanged. Establish the dated category, denominator,
 eligible time and shared versus individual variation before reweighting.
 This check does not recover the original annual PSA or qualify its fits.
+
+### Zero allowances and sampling scope — 18 December 2026
+
+- [x] Measure the effect of preserving the sixteen recorded zeros in the exploratory PSA.
+
+Implementation `552c0c5e3cad`. The [source review](../workforce-source-coverage_20261106/plan.md#development-conditions-behind-recorded-zeros--18-december-2026)
+distinguishes time off and reimbursement from the allowance input.
+To isolate the effect of replacing zeros, use the original triangular
+distribution with `application.rows` set to `baseline` for the 16
+`recorded_zero` identities and `draw` for the other nine. Match on
+jurisdiction and personnel type. Keep the other parameters unchanged.
+
+The installed wheel reused the 25-row preparation and seed 77. It
+reproduced the default draw file and results CSV byte for byte. The
+scoped run used the same draws and left all 16 zeros unchanged.
+
+| Iteration | Default annual mean (AUD) | Preserve zeros (AUD) | Reduction (AUD) |
+| ---: | ---: | ---: | ---: |
+| 1 | 309,386.06 | 309,071.60 | 314.46 |
+| 2 | 314,340.52 | 313,918.54 | 421.98 |
+| 3 | 323,384.08 | 322,964.22 | 419.86 |
+
+Each unrounded reduction matched `16/25 × allowance draw / productive
+time draw` within AUD 0.000000001. The expected reduction under the
+independent exploratory model is AUD 533.78. Three draws are a replay
+check. The comparison still replaces five out-of-range inputs and does
+not establish eligibility, calibrate the model or recover the annual PSA.

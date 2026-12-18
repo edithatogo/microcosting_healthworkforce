@@ -191,12 +191,57 @@ def test_other_development_inputs(
         all(
             r["workbook_aud"] == "0.00"
             and r["reference_aud"] is None
-            and r["sources"] == []
+            and r["sources"]
             and r["basis"] == "recorded_zero"
             and r["comparison"] == "unassessed"
             for r in remaining.values()
         ),
     )
+
+
+def test_zeros_trace_conditions_without_using_them_as_cash(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+) -> None:
+    """Check edition and stream boundaries, including the two unconfirmed jobs."""
+    refs = {
+        r["cell"]: [
+            s["source_id"]
+            for s in TypeAdapter(list[dict[str, str]]).validate_python(r["sources"])
+        ]
+        for r in review_development(catalog, sources)
+        if r["basis"] == "recorded_zero"
+    }
+    assert_that("vcgs-2022-technician-comparator" in refs["R4"])
+    assert_that("vcgs-2021-bioinformatics-comparator" in refs["R7"])
+    assert_that(refs["R5"] == ["vic-medical-scientists-agreement-2021-2025"])
+    assert_that(refs["R6"] == ["vic-health-allied-admin-agreement-2021-2025"])
+    assert_that(
+        refs["R10"]
+        == refs["R12"]
+        == refs["R13"]
+        == ["sa-public-salaried-agreement-2021"],
+    )
+    assert_that(refs["R11"] == [*refs["R10"], "sa-medical-scientists-swc-2022"])
+    policy = "nsw-pd2022-006-leave"
+    assert_that(
+        refs["R16"]
+        == refs["R17"]
+        == refs["R19"]
+        == ["nsw-industrial-gazette-2022-11-04", policy],
+    )
+    assert_that(refs["R18"] == [*refs["R16"], "nsw-health-admin-award-2022"])
+    assert_that(
+        all(
+            refs[f"R{i}"] == ["wa-pacts-2020-agreement", "wa-pacts-2022-agreement"]
+            for i in range(28, 32)
+        ),
+    )
+    without_policy = sources.model_copy(
+        update={"records": tuple(r for r in sources.records if r.source_id != policy)},
+    )
+    with pytest.raises(ValueError, match="R16 requires"):
+        review_development(catalog, without_policy)
 
 
 def test_development_comparison_requires_the_dated_policy(
