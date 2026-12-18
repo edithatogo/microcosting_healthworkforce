@@ -1,7 +1,8 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""MA000027 clauses 25.2-25.4 and 25.6 for reviewed cash overtime duties."""
+"""MA000027 clauses 25.2-25.6 for reviewed overtime and time off."""
 
-from calendar import SATURDAY
+from calendar import SATURDAY, monthrange
+from collections import deque
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from fractions import Fraction
@@ -30,6 +31,7 @@ from microcosting_healthworkforce.unit_quotes import (
     UnitQuoteResult,
     price_units,
 )
+lazy from microcosting_healthworkforce.pay_period_effective import PeriodCalendar
 lazy from microcosting_healthworkforce.roster_costing import HolidayCalendar
 
 _AWARD = "ma000027-official-award-source-20261201"
@@ -120,14 +122,15 @@ class HealthOvertimeResult:
 def _segments(
     request: HealthOvertimeRequest,
     duty: HealthDuty,
+    *,
+    split_tiers: bool,
 ) -> list[HealthOvertimeSegment]:
     cuts = duty_cuts(duty, request.calendar)
     # The accepted column can change within one weekday.
     tier = timedelta(hours=FIRST_TIER_HOURS)
     if (
-        request.rate_basis == "published_hourly"
-        and duty.ends_at - duty.starts_at > tier
-    ):
+        split_tiers or request.rate_basis == "published_hourly"
+    ) and duty.ends_at - duty.starts_at > tier:
         cuts = sorted({*cuts, duty.starts_at + tier})
     minimum = _MINIMUM if duty.kind == "recall_after_leaving" else timedelta()
     # Clause 25.3 includes the casual loading before applying the overtime rate.
@@ -218,6 +221,15 @@ def price_health_overtime(
     request: HealthOvertimeRequest,
 ) -> HealthOvertimeResult:
     """Price eligible overtime once without ordinary penalties or assumed travel."""
+    return _cash_overtime(release, request, split_tiers=False)
+
+
+def _cash_overtime(
+    release: UnitQuoteRelease,
+    request: HealthOvertimeRequest,
+    *,
+    split_tiers: bool,
+) -> HealthOvertimeResult:
     release = UnitQuoteRelease.model_validate(release.model_dump())
     request = HealthOvertimeRequest.model_validate(request.model_dump())
     if request.rate_basis == "published_hourly" and request.employment_type == "casual":
@@ -234,7 +246,9 @@ def price_health_overtime(
         raise ValueError(msg) from error
     check_calendar_source(release, calendar)
     segments = tuple(
-        row for duty in request.checked_duties() for row in _segments(request, duty)
+        row
+        for duty in request.checked_duties()
+        for row in _segments(request, duty, split_tiers=split_tiers)
     )
     quantities = tuple(_quantity(release, request, row) for row in segments)
     return HealthOvertimeResult(request, segments, price_units(release, quantities))
@@ -452,4 +466,244 @@ def price_health_rest(
         segments,
         prices,
         overtime.prices.total + prices.total,
+    )
+
+
+def _ordered(intervals: tuple[TimedExposure, ...]) -> list[TimedExposure]:
+    ordered = sorted(intervals, key=lambda i: i.starts_at)
+    if any(a.ends_at > b.starts_at for a, b in pairwise(ordered)):
+        msg = "Overlapping agreement intervals would count time twice"
+        raise ValueError(msg)
+    return ordered
+
+
+class HealthAgreement(QuoteModel):
+    """One retained written agreement, with all events through the valuation instant."""
+
+    agreement_id: str
+    periods: PeriodCalendar
+    terms_verified: bool
+    record_retained: bool
+    history_complete: bool
+    review: str
+    agreed_at: AwareDatetime
+    as_at: AwareDatetime
+    covered: tuple[TimedExposure, ...] = Field(min_length=1)
+    taken: tuple[TimedExposure, ...]
+    allocation: Literal["oldest_worked_first"]
+    expiry_basis: Literal["six_month_anniversary_midnight"]
+    requested_at: AwareDatetime | None = None
+    terminated_at: AwareDatetime | None = None
+
+    def check_history(self, overtime: HealthOvertimeResult) -> None:
+        """Validate evidence and order before allocating a single minute."""
+        first = overtime.segments[0].starts_at
+        last = overtime.segments[-1].ends_at
+        bounds = self.periods.boundaries
+        if not any(a <= first and last <= b for a, b in pairwise(bounds)):
+            msg = "One agreement requires overtime from a single supplied pay period"
+            raise ValueError(msg)
+        agreed = self.agreed_at.astimezone(UTC)
+        at = self.as_at.astimezone(UTC)
+        end = self.terminated_at.astimezone(UTC) if self.terminated_at else at
+        cutoff = self.requested_at.astimezone(UTC) if self.requested_at else end
+        if not (
+            self.terms_verified
+            and self.record_retained
+            and self.history_complete
+            and self.periods.calendar_id.strip()
+            and last <= agreed <= cutoff <= end <= at
+        ):
+            msg = "Require a retained, verified agreement and ordered event history"
+            raise ValueError(msg)
+        if any(p.starts_at < agreed or p.ends_at > cutoff for p in self.taken):
+            msg = "Use time off after agreement and before payment or termination"
+            raise ValueError(msg)
+        zone = ZoneInfo(overtime.request.calendar.timezone)
+        if (
+            overtime.request.quantity_kind == "observed_use"
+            and at.astimezone(zone).date() > overtime.prices.as_known_on
+        ):
+            msg = "Observed agreement history exceeds the knowledge date"
+            raise ValueError(msg)
+
+    def next_period(self, trigger: datetime, *, expiry: bool) -> TimedExposure:
+        """Use the first period after the window or the request's own period."""
+        for a, b in pairwise(self.periods.boundaries):
+            if a > trigger or (expiry and a == trigger):
+                return TimedExposure(starts_at=a, ends_at=b)
+        msg = "Supply the pay period immediately following the payment trigger"
+        raise ValueError(msg)
+
+
+class HealthTimeOffRequest(QuoteModel):
+    """Reconcile one pay period of overtime with the agreed hours."""
+
+    mode: Literal["health_time_off"] = "health_time_off"
+    overtime: HealthOvertimeRequest
+    agreement: HealthAgreement
+
+
+type _TimeOffStatus = Literal["banked", "used", "requested", "expired", "terminated"]
+
+
+@dataclass(frozen=True)
+class HealthTimeOffPortion:
+    """One original dated rate and one deadline for a slice of worked time."""
+
+    duty_id: str
+    starts_at: datetime
+    ends_at: datetime
+    expires_at: datetime
+    hours: Fraction
+    used: Fraction
+    remaining: Fraction
+    hourly_rate: Fraction
+    status: _TimeOffStatus
+    pay_period: TimedExposure | None
+
+
+@dataclass(frozen=True)
+class HealthTimeOffResult:
+    """Separate cash still payable from the value of leave still available."""
+
+    overtime: HealthOvertimeResult
+    agreement: HealthAgreement
+    portions: tuple[HealthTimeOffPortion, ...]
+    cash_outside_agreement: Fraction
+    cash_triggered: Fraction
+    cash_total: Fraction
+    banked_value: Fraction
+    method_id: Literal["ma000027_time_off_v1"] = "ma000027_time_off_v1"
+
+
+def _expiry(start: datetime, zone: ZoneInfo) -> datetime:
+    day = start.astimezone(zone).date()
+    years, month = divmod(day.month - 1 + 6, 12)
+    year = day.year + years
+    last = monthrange(year, month + 1)[1]
+    return datetime(year, month + 1, min(day.day, last), tzinfo=zone).astimezone(UTC)
+
+
+def _consume(
+    uses: deque[TimedExposure],
+    earned: timedelta,
+    expires: datetime,
+) -> timedelta:
+    left = earned
+    while left and uses and uses[0].starts_at < expires:
+        taken = uses.popleft()
+        debit = min(left, min(taken.ends_at, expires) - taken.starts_at)
+        left -= debit
+        if taken.starts_at + debit < taken.ends_at:
+            uses.appendleft(
+                TimedExposure(starts_at=taken.starts_at + debit, ends_at=taken.ends_at),
+            )
+    return left
+
+
+def _outcome(
+    agreement: HealthAgreement,
+    expires: datetime,
+    remaining: timedelta,
+) -> tuple[
+    _TimeOffStatus,
+    TimedExposure | None,
+]:
+    if not remaining:
+        return "used", None
+    requested = (
+        agreement.requested_at.astimezone(UTC) if agreement.requested_at else None
+    )
+    terminated = (
+        agreement.terminated_at.astimezone(UTC) if agreement.terminated_at else None
+    )
+    if (
+        terminated is not None
+        and terminated <= expires
+        and (requested is None or terminated <= requested)
+    ):
+        return "terminated", None
+    if requested is not None and requested < expires:
+        return "requested", agreement.next_period(requested, expiry=False)
+    if agreement.as_at >= expires:
+        return "expired", agreement.next_period(expires, expiry=True)
+    return "banked", None
+
+
+def _allocate(
+    overtime: HealthOvertimeResult,
+    agreement: HealthAgreement,
+) -> tuple[HealthTimeOffPortion, ...]:
+    zone = ZoneInfo(overtime.request.calendar.timezone)
+    covered = _ordered(agreement.covered)
+    uses = deque(_ordered(agreement.taken))
+    rows: list[HealthTimeOffPortion] = []
+    for seg, price in zip(overtime.segments, overtime.prices.rows, strict=True):
+        rate = price.cost / (seg.worked_hours + seg.minimum_increment_hours)
+        for window in covered:
+            start = max(window.starts_at, seg.starts_at)
+            end = min(window.ends_at, seg.ends_at)
+            if end <= start:
+                continue
+            expires = _expiry(start, zone)
+            if expires <= agreement.agreed_at:
+                msg = "An agreement must precede expiry of the covered time"
+                raise ValueError(msg)
+            left = _consume(uses, end - start, expires)
+            status, period = _outcome(agreement, expires, left)
+            hours = _hours(end - start)
+            rows.append(
+                HealthTimeOffPortion(
+                    seg.duty_id,
+                    start,
+                    end,
+                    expires,
+                    hours,
+                    hours - _hours(left),
+                    _hours(left),
+                    rate,
+                    status,
+                    period,
+                ),
+            )
+    if sum((p.hours for p in rows), Fraction()) != sum(
+        (_hours(w.ends_at - w.starts_at) for w in covered),
+        Fraction(),
+    ):
+        msg = "The agreement can cover only actual overtime worked"
+        raise ValueError(msg)
+    if uses:
+        msg = "Requested time off exceeds available unexpired hours"
+        raise ValueError(msg)
+    return tuple(rows)
+
+
+def price_health_time_off(
+    release: UnitQuoteRelease,
+    request: HealthTimeOffRequest,
+) -> HealthTimeOffResult:
+    """Allocate worked hours one for one and retain original overtime rates."""
+    request = HealthTimeOffRequest.model_validate(request.model_dump())
+    overtime = _cash_overtime(release, request.overtime, split_tiers=True)
+    agreement = request.agreement
+    agreement.check_history(overtime)
+    portions = _allocate(overtime, agreement)
+    cash = overtime.prices.total
+    triggered = Fraction()
+    banked = Fraction()
+    for row in portions:
+        cash -= row.hours * row.hourly_rate
+        if row.status == "banked":
+            banked += row.remaining * row.hourly_rate
+        else:
+            triggered += row.remaining * row.hourly_rate
+    return HealthTimeOffResult(
+        overtime,
+        agreement,
+        portions,
+        cash,
+        triggered,
+        cash + triggered,
+        banked,
     )

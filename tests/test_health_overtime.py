@@ -13,20 +13,26 @@ import pytest
 from pydantic import TypeAdapter
 
 from microcosting_healthworkforce.health_overtime import (
+    HealthAgreement,
     HealthDuty,
     HealthOvertimeRequest,
     HealthPaidInterval,
     HealthRestRequest,
     HealthRestRoster,
+    HealthTimeOffRequest,
     price_health_overtime,
     price_health_rest,
+    price_health_time_off,
 )
+from microcosting_healthworkforce.pay_period_effective import PeriodCalendar
 from microcosting_healthworkforce.roster_costing import HolidayCalendar, PartDayHoliday
 from microcosting_healthworkforce.source_registry import SourceRegistry
+from microcosting_healthworkforce.started_units import TimedExposure
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from microcosting_healthworkforce.unit_quotes_cli import (
     HealthOvertimeRun,
     HealthRestRun,
+    HealthTimeOffRun,
     main,
 )
 from tests.checks import assert_that
@@ -486,3 +492,225 @@ def test_reviewed_rest_refuses_inconsistent_rosters() -> None:
             _release().model_copy(update={"as_known_on": _START.date()}),
             _rest(),
         )
+
+
+def _span(start: datetime, minutes: int) -> TimedExposure:
+    return TimedExposure(starts_at=start, ends_at=start + timedelta(minutes=minutes))
+
+
+def _agreement(**changes: object) -> HealthAgreement:
+    return HealthAgreement.model_validate(
+        {
+            "agreement_id": "fictional-record",
+            "terms_verified": True,
+            "record_retained": True,
+            "history_complete": True,
+            "review": "Fictional written terms and allocation verified",
+            "periods": PeriodCalendar(
+                calendar_id="fictional",
+                complete=True,
+                boundaries=tuple(
+                    _MIDNIGHT + timedelta(days=7 * i) for i in range(-1, 30)
+                ),
+            ),
+            "covered": (_span(_START, 30),),
+            "agreed_at": _START + timedelta(hours=4),
+            "as_at": _MIDNIGHT + timedelta(days=9),
+            "allocation": "oldest_worked_first",
+            "expiry_basis": "six_month_anniversary_midnight",
+            "taken": (),
+        }
+        | changes,
+    )
+
+
+def _time_off(**changes: object) -> HealthTimeOffRequest:
+    return HealthTimeOffRequest(
+        overtime=_series(_duty()),
+        agreement=_agreement(**changes),
+    )
+
+
+def test_time_off_recall_cli(tmp_path: Path) -> None:
+    """Bank only actual worked hours, then cash out a partly used return."""
+    case = _time_off(
+        taken=(_span(_MIDNIGHT + timedelta(hours=10), 15),),
+        requested_at=_MIDNIGHT + timedelta(days=7),
+    )
+    rates = _release()
+    payload = case.model_dump_json()
+    args, output = inputs(tmp_path, payload, rates)
+    assert_that(main(args) == 0)
+    run = TypeAdapter(HealthTimeOffRun).validate_json(output.read_bytes())
+    assert_that(run.request_sha256 == sha256(payload.encode()).hexdigest())
+    result = run.result
+    assert_that(result == price_health_time_off(rates, case))
+    assert_that(
+        (result.cash_outside_agreement, result.cash_triggered, result.cash_total)
+        == (90, 15, 105),
+    )
+    (piece,) = result.portions
+    assert_that(
+        (piece.hours, piece.used, piece.remaining)
+        == (Fraction(1, 2), Fraction(1, 4), Fraction(1, 4)),
+    )
+    assert_that(piece.status == "requested")
+    assert_that(
+        piece.pay_period
+        == TimedExposure(
+            starts_at=_MIDNIGHT + timedelta(days=14),
+            ends_at=_MIDNIGHT + timedelta(days=21),
+        ),
+    )
+
+
+def test_partial_credits_use_original_tiers_and_no_later_pay_rise() -> None:
+    """Apply the oldest half hour at 150% and the balance at 200%."""
+    case = HealthTimeOffRequest(
+        overtime=_series(_duty(minutes=180, kind="overtime", left_at=None)),
+        agreement=_agreement(
+            covered=(_span(_START + timedelta(minutes=90), 90),),
+            taken=(_span(_MIDNIGHT + timedelta(days=5), 45),),
+        ),
+    )
+    pending = price_health_time_off(_release(), case)
+    assert_that([p.status for p in pending.portions] == ["used", "banked"])
+    assert_that([p.used for p in pending.portions] == [Fraction(1, 2), Fraction(1, 4)])
+    assert_that((pending.cash_total, pending.banked_value) == (90, 60))
+    end = case.agreement.model_copy(update={"terminated_at": case.agreement.as_at})
+    final = price_health_time_off(
+        _release(),
+        case.model_copy(update={"agreement": end}),
+    )
+    assert_that((final.cash_total, final.banked_value) == (150, 0))
+    assert_that(
+        final.portions[1].status == "terminated"
+        and final.portions[1].pay_period is None,
+    )
+
+
+def test_expiry_and_exact_period_boundary() -> None:
+    """Expiry at a period boundary uses that immediately following period."""
+    expiry = datetime(2027, 6, 1, tzinfo=_ZONE)
+    periods = PeriodCalendar(
+        calendar_id="test",
+        boundaries=tuple(expiry + timedelta(days=i * 7) for i in range(-27, 3)),
+        complete=True,
+    )
+    for at, status, amount in (
+        (expiry - timedelta.resolution, "banked", 90),
+        (expiry, "expired", 120),
+    ):
+        case = _time_off(as_at=at, periods=periods)
+        scenario = case.overtime.model_copy(
+            update={"quantity_kind": "analyst_assumption"},
+        )
+        result = price_health_time_off(
+            _release(),
+            case.model_copy(update={"overtime": scenario}),
+        )
+        (row,) = result.portions
+        assert_that(row.expires_at == expiry and row.status == status)
+        assert_that(result.cash_total == amount)
+        if status == "expired":
+            assert_that(row.pay_period == _span(expiry, 7 * 24 * 60))
+    with pytest.raises(ValueError, match="knowledge"):
+        price_health_time_off(_release(), _time_off(as_at=expiry))
+
+
+def test_credit_calendar_month_end_and_minimum_valuation() -> None:
+    """A 31 August casual recall reaches the last day in February."""
+    start = datetime(2026, 8, 31, 20, tzinfo=_ZONE)
+    periods = PeriodCalendar(
+        calendar_id="weekly",
+        complete=True,
+        boundaries=tuple(start + timedelta(days=7 * i) for i in range(30)),
+    )
+    case = HealthTimeOffRequest(
+        overtime=_series(_duty(start), employment="casual"),
+        agreement=_agreement(
+            covered=(_span(start, 30),),
+            periods=periods,
+            agreed_at=start + timedelta(hours=2),
+        ),
+    )
+    result = price_health_time_off(_release(), case)
+    assert_that(result.portions[0].expires_at == datetime(2027, 2, 28, tzinfo=_ZONE))
+    assert_that(
+        (result.cash_total, result.banked_value)
+        == (Fraction("112.50"), Fraction("37.50")),
+    )
+
+
+def test_agreement_rejects_gaps_and_duplicate_or_late_use() -> None:
+    """Reject unverified terms, reused minutes and unqualified pay periods."""
+    use = _span(_MIDNIGHT + timedelta(hours=8), 30)
+    short = PeriodCalendar(
+        calendar_id="short",
+        complete=True,
+        boundaries=(_MIDNIGHT - timedelta(days=7), _MIDNIGHT),
+    )
+    for changes in (
+        {"terms_verified": False},
+        {"history_complete": False},
+        {"record_retained": False},
+        {"agreed_at": _START},
+        {"as_at": _START},
+        {"covered": (_span(_START, 31),)},
+        {"covered": (_span(_START, 30), _span(_START, 5))},
+        {"taken": (use, use)},
+        {"taken": (_span(_START, 1),)},
+        {"taken": (_span(_MIDNIGHT, 31),)},
+        {"taken": (use,), "requested_at": _MIDNIGHT},
+        {"taken": (use,), "terminated_at": _MIDNIGHT},
+        {"requested_at": _MIDNIGHT, "periods": short},
+        {"requested_at": _MIDNIGHT + timedelta(days=21)},
+        {"terminated_at": _MIDNIGHT, "requested_at": _MIDNIGHT + timedelta(hours=1)},
+    ):
+        with pytest.raises(ValueError, match=r"agreement|period|time off|history"):
+            price_health_time_off(_release(), _time_off(**changes))
+    later = _duty(_MIDNIGHT + timedelta(hours=2), duty_id="later")
+    case = HealthTimeOffRequest(
+        overtime=_series(_duty(), later),
+        agreement=_agreement(agreed_at=_MIDNIGHT + timedelta(hours=4)),
+    )
+    with pytest.raises(ValueError, match="period"):
+        price_health_time_off(_release(), case)
+
+
+def test_use_spanning_first_expiry_and_late_agreement() -> None:
+    """Allocate the final 15 minutes before expiry and use the next day afterwards."""
+    first = datetime(2026, 12, 1, 23, 30, tzinfo=_ZONE)
+    expiry = datetime(2027, 6, 1, tzinfo=_ZONE)
+    later = _MIDNIGHT + timedelta(hours=1)
+    history = _series(_duty(first), _duty(later, duty_id="second"))
+    periods = PeriodCalendar(
+        calendar_id="weekly",
+        complete=True,
+        boundaries=tuple(_START + timedelta(days=i * 7) for i in range(30)),
+    )
+    agreement = _agreement(
+        periods=periods,
+        agreed_at=later + timedelta(hours=1),
+        covered=(_span(later, 30), _span(first, 30)),
+        taken=(_span(expiry - timedelta(minutes=15), 45),),
+        as_at=expiry + timedelta(hours=1),
+    )
+    case = HealthTimeOffRequest(
+        overtime=history.model_copy(update={"quantity_kind": "analyst_assumption"}),
+        agreement=agreement,
+    )
+    result = price_health_time_off(_release(), case)
+    assert_that([p.used for p in result.portions] == [Fraction(1, 4), Fraction(1, 2)])
+    assert_that([p.status for p in result.portions] == ["expired", "used"])
+    assert_that((result.cash_total, result.cash_triggered) == (195, 15))
+    for changes in (
+        {"agreed_at": expiry, "taken": ()},
+        {"taken": (_span(expiry, 31),)},
+    ):
+        late = agreement.model_copy(update=changes)
+        with pytest.raises(ValueError, match=r"expiry|unexpired"):
+            price_health_time_off(
+                _release(),
+                case.model_copy(update={"agreement": late}),
+            )
