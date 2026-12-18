@@ -4752,3 +4752,35 @@ Both candidate exports preserved workbook lineage, the complete data
 and source checks. R10–R13 remain unassessed and excluded. The selected
 4,144 wage rows and 205 allowances matched all 97 files. The full export
 still needs AE534347. No individual application or appointment was inferred.
+
+### Weekly rates across changes — 18 December 2026
+
+- [x] Check calendar and reviewed payroll changes across a sequence of published wage rows and qualify both NSW tables from an installed package.
+
+Implementation `cd1e824ecc49`. The [wage series](../../../docs/condition_release_history.md#follow-a-pay-point-across-rate-changes)
+uses the existing single-price method. On Python 3.15.2, 79 focused tests,
+Ruff, strict type checks and Bandit passed. A clean wheel reproduced 252
+[NSW weekly prices](../workforce-source-coverage_20261106/plan.md#nsw-nursing-and-pharmacist-salary-tables--18-december-2026)
+at 91 pay points. The two fellowship amounts remained separate. All
+42 pharmacist salary boundaries used a fictional fortnightly calendar.
+
+| Fictional first-year example | Three quarters of a week at the new rate | One quarter at the old rate plus half at the new rate |
+| --- | ---: | ---: |
+| Registered nurse or midwife, change on 1 July 2026 | 1,175.025 | 1,163.625 |
+| Grade 1 pharmacist, change on 8 July 2026 | 1,251.7125 | 1,235.665 |
+
+These are unrounded AUD totals. The installed API and CLI agreed on
+all four examples. For nursing, clause 3 on page 9 uses a weekly to
+annual factor of 52.17857. Clause 29 Part I(iii) and Part II A(ii)
+on pages 40–42 use a divisor of 38 on the weekly amount. Five ordinary
+starts per employment basis checked the two-hour minimum below, at
+and above the boundary. The 90-minute CLI cases returned exactly
+AUD 15667/190 for permanent part-time work and AUD 172337/1900 with
+the casual 10% addition. Keep the assumed capacity, uniform allowances,
+penalties and overtime separate from this salary comparison.
+
+Both successor exports preserved the previous rows and workbook lineage.
+The private selection now matches all 99 files for 4,396 wage rows and
+206 allowances. The full 4,543 wages and 248 allowances still require
+AE534347 for 147 wage rows and 42 allowances. Neither candidate grants
+an entitlement or changes the PSA.

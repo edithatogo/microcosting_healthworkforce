@@ -4113,3 +4113,38 @@ The installed source check matched 275 of 307 fingerprints across 314
 source IDs. It returned 1 for the same 32 missing files affecting 40
 detailed scopes. All 480 scopes, 710 links and 576 default exclusions
 remained unchanged.
+
+### NSW nursing and pharmacist salary tables — 18 December 2026
+
+- [x] Extract both complete salary tables from the held 2025 editions and verify the printed dates and amounts.
+
+The [NSW nursing award](https://www.health.nsw.gov.au/careers/conditions/Awards/nurses.pdf#page=94)
+C10152, clause 59(v), dates the three salary increases to 1 July 2025,
+2026 and 2027. The private extraction covers all 70 pay points on PDF
+pages 95–97, including the mothercraft restriction and the consultant
+appointment dates. Clause 4(i)(a), page 10, gives 152 hours in 28 days
+for covered full-time day work. Keep that average of 38 hours distinct
+from the shift limit and the separate flight restriction.
+
+The [NSW Health bulletin](https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/IB2026_018.pdf#page=5)
+IB2026_018, Table 1, PDF pages 5–10, separates several nursing and
+midwifery titles. All three columns matched across 122 bulletin rows
+mapped to 70 award rows. Keep the other 18 bulletin rows outside this
+award extraction. They cover student nurse assistants, residential care
+nurses, student midwives and former mental health student nurses.
+
+The [pharmacists award](https://www.health.nsw.gov.au/careers/conditions/Awards/hsu-he-pharmacists.pdf#page=4),
+clause 8 and Table 1 on PDF pages 4–6, separates commencement on
+1 July 2025 from the first full pay periods on or after 1 July 2025
+and 2026. The extraction covers 21 pay points and both columns. Table 2
+supplies two weekly fellowship amounts. Review the hospital group,
+registration, grade, progression, locality and fellowship separately.
+Check the County of Yancowinna exclusion. Keep previous rates for any
+initial gap pending evidence of that earlier column.
+
+Poppler and MuPDF agreed on the pay-point labels and 252 salary amounts.
+The [installed replay](../workforce-conditions-costing-v2_20261106/plan.md#weekly-rates-across-changes--18-december-2026)
+used the held editions and fictional appointments. The register still
+matches 275 of 307 files across 314 source IDs. All 576 broad defaults
+remain excluded. No individual coverage, backpay or actual payroll
+calendar was established.
