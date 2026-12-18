@@ -1,5 +1,5 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""MA000027 on-call duty, overtime, rest and time off under clauses 23 and 25."""
+"""MA000027 on-call duty, overtime, rest, time off and annual leave."""
 
 from calendar import SATURDAY, SUNDAY, monthrange
 from collections import deque
@@ -35,6 +35,9 @@ from microcosting_healthworkforce.unit_quotes import (
     UnitQuoteRelease,
     UnitQuoteResult,
     price_units,
+)
+lazy from microcosting_healthworkforce.leave_pricing import (
+    select_leave_loading_alternative,
 )
 lazy from microcosting_healthworkforce.roster_costing import HolidayCalendar
 
@@ -408,6 +411,26 @@ def _rest_segments(
     return tuple(rows)
 
 
+def _ordinary_price(
+    release: UnitQuoteRelease,
+    day: date,
+    minimum: UnitQuote,
+    selection: OrdinaryHourSelection,
+) -> UnitQuote:
+    """Validate the single applicable Schedule C column."""
+    casual = selection.employment_type == "casual"
+    if not casual and selection.column == "weekday":
+        return minimum
+    percent = _ORDINARY_PERCENT[selection.column] + (25 if casual else 0)
+    return _checked_column(
+        release,
+        day,
+        minimum,
+        f"ma000027-ordinary-{selection.column}",
+        Fraction(percent),
+    )
+
+
 def _rest_quantity(
     release: UnitQuoteRelease,
     request: HealthRestRequest,
@@ -433,15 +456,7 @@ def _rest_quantity(
             else "weekday",
             shiftwork=row.shiftwork,
         )
-        percent = _ORDINARY_PERCENT[selection.column] + (25 if casual else 0)
-        if casual or selection.column != "weekday":
-            price = _checked_column(
-                release,
-                day,
-                price,
-                f"ma000027-ordinary-{selection.column}",
-                Fraction(percent),
-            )
+        price = _ordinary_price(release, day, price, selection)
     return QuoteQuantity(
         quantity_id=f"{row.kind}:{row.starts_at.isoformat()}",
         quote_id=price.quote_id,
@@ -485,12 +500,191 @@ def price_health_rest(
     )
 
 
-def _ordered(intervals: tuple[TimedExposure, ...]) -> list[TimedExposure]:
+def _ordered[T: TimedExposure](
+    intervals: tuple[T, ...],
+    kind: str = "agreement",
+) -> list[T]:
     ordered = sorted(intervals, key=lambda i: i.starts_at)
     if any(a.ends_at > b.starts_at for a, b in pairwise(ordered)):
-        msg = "Overlapping agreement intervals would count time twice"
+        msg = f"Overlapping {kind} intervals would count time twice"
         raise ValueError(msg)
     return ordered
+
+
+class HealthLeaveRequest(QuoteModel):
+    """One reviewed leave period and the paid roster that would have applied."""
+
+    mode: Literal["health_leave"] = "health_leave"
+    employment_type: Literal["full_time", "part_time"]
+    intervals: tuple[HealthPaidInterval, ...] = Field(min_length=1)
+    calendar: HolidayCalendar
+    shiftworker: bool
+    ordinary_basis: Literal["minimum", "quoted_base"]
+    rate_basis: Literal["exact_multipliers", "published_hourly"]
+    quantity_kind: Literal["observed_use", "analyst_assumption"]
+    history_complete: bool
+    eligibility_verified: bool
+    review: str
+
+
+@dataclass(frozen=True)
+class HealthLeaveSegment:
+    """Minimum and counterfactual premium alongside the ordinary pay ledger."""
+
+    starts_at: datetime
+    ends_at: datetime
+    hours: Fraction
+    minimum: UnitQuote
+    column: str
+    printed: UnitQuote | None
+    forgone: Fraction
+
+
+@dataclass(frozen=True)
+class HealthLeaveResult:
+    """Keep ordinary pay, the two alternatives and the selected loading separate."""
+
+    request: HealthLeaveRequest
+    segments: tuple[HealthLeaveSegment, ...]
+    excluded_holiday_hours: Fraction
+    ordinary: UnitQuoteResult
+    minimum_pay: Fraction
+    standard_loading: Fraction
+    forgone_penalties: Fraction
+    loading: Fraction
+    total: Fraction
+    method_id: Literal["ma000027_annual_leave_v1"] = "ma000027_annual_leave_v1"
+
+
+def _leave_base(
+    release: UnitQuoteRelease,
+    request: HealthLeaveRequest,
+    day: date,
+    minimum: UnitQuote,
+) -> UnitQuote:
+    base = next(
+        (
+            q
+            for q in release.quotes
+            if q.component == "ma000027-base-hourly"
+            and q.unit == "hour"
+            and q.starts_on <= day < q.ends_on
+        ),
+        None,
+    )
+    if request.ordinary_basis == "minimum":
+        if base is None or base.amount == minimum.amount:
+            return minimum
+    elif (
+        base is not None
+        and base.amount >= minimum.amount
+        and base.source_id != HEALTH_AWARD_ID
+        and base.source_sha256 != HEALTH_AWARD_SHA256
+    ):
+        return base
+    msg = "Check the dated ordinary base against the selected basis and minimum"
+    raise ValueError(msg)
+
+
+def _leave_segment(
+    release: UnitQuoteRelease,
+    request: HealthLeaveRequest,
+    paid: HealthPaidInterval,
+    start: datetime,
+    end: datetime,
+) -> tuple[HealthLeaveSegment, QuoteQuantity]:
+    day = start.astimezone(ZoneInfo(request.calendar.timezone)).date()
+    minimum = health_price(release, day, "ma000027-minimum-hourly")
+    base = _leave_base(release, request, day, minimum)
+    hours = _hours(end - start)
+    selection = OrdinaryHourSelection(
+        employment_type=request.employment_type,
+        day="weekend" if day.weekday() >= SATURDAY else "weekday",
+        shiftwork=paid.shiftwork,
+    )
+    printed = None
+    premium = Fraction()
+    if request.shiftworker and selection.column != "weekday":
+        if request.rate_basis == "published_hourly":
+            printed = _ordinary_price(release, day, minimum, selection)
+            premium = Fraction(printed.amount) - Fraction(minimum.amount)
+        else:
+            premium = Fraction(minimum.amount) * Fraction(
+                _ORDINARY_PERCENT[selection.column] - 100,
+                100,
+            )
+    return HealthLeaveSegment(
+        start,
+        end,
+        hours,
+        minimum,
+        selection.column,
+        printed,
+        premium * hours,
+    ), QuoteQuantity(
+        quantity_id=f"leave:{start.isoformat()}",
+        quote_id=base.quote_id,
+        unit="hour",
+        quantity=hours,
+        valued_on=day,
+        quantity_kind="analyst_assumption",
+        basis=request.review,
+    )
+
+
+def price_health_leave(
+    release: UnitQuoteRelease,
+    request: HealthLeaveRequest,
+) -> HealthLeaveResult:
+    """Apply one clause 27.3 comparison across all eligible leave hours."""
+    release = UnitQuoteRelease.model_validate(release.model_dump())
+    request = HealthLeaveRequest.model_validate(request.model_dump())
+    if not request.history_complete or not request.eligibility_verified:
+        msg = "Require reviewed eligibility and a complete annual leave period"
+        raise ValueError(msg)
+    zone = health_zone(release, request.calendar)
+    segments: list[HealthLeaveSegment] = []
+    quantities: list[QuoteQuantity] = []
+    excluded = Fraction()
+    for paid in _ordered(request.intervals, "leave"):
+        if paid.shiftwork and not request.shiftworker:
+            msg = "A shift penalty requires a reviewed shiftworker"
+            raise ValueError(msg)
+        for start, end in pairwise(duty_cuts(paid, request.calendar)):
+            if (
+                request.quantity_kind == "observed_use"
+                and start.astimezone(zone).date() > release.as_known_on
+            ):
+                msg = "Observed leave exceeds the knowledge date"
+                raise ValueError(msg)
+            if holiday_at(start, request.calendar):
+                excluded += _hours(end - start)
+                continue
+            segment, quantity = _leave_segment(release, request, paid, start, end)
+            segments.append(segment)
+            quantities.append(quantity)
+    if not segments:
+        msg = "Require non-holiday annual leave hours"
+        raise ValueError(msg)
+    ordinary = price_units(release, tuple(quantities))
+    minimum_pay = sum(
+        (Fraction(s.minimum.amount) * s.hours for s in segments),
+        Fraction(),
+    )
+    forgone = sum((s.forgone for s in segments), Fraction())
+    rate = Fraction(7, 40)
+    loading = select_leave_loading_alternative(minimum_pay, rate, forgone).cash
+    return HealthLeaveResult(
+        request,
+        tuple(segments),
+        excluded,
+        ordinary,
+        minimum_pay,
+        minimum_pay * rate,
+        forgone,
+        loading,
+        ordinary.total + loading,
+    )
 
 
 class HealthAgreement(QuoteModel):

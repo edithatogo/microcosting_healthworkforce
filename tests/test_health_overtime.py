@@ -28,6 +28,7 @@ from microcosting_healthworkforce.health_allowances import (
 from microcosting_healthworkforce.health_overtime import (
     HealthAgreement,
     HealthDuty,
+    HealthLeaveRequest,
     HealthOnCallPeriod,
     HealthOnCallRequest,
     HealthOvertimeRequest,
@@ -35,6 +36,7 @@ from microcosting_healthworkforce.health_overtime import (
     HealthRestRequest,
     HealthRestRoster,
     HealthTimeOffRequest,
+    price_health_leave,
     price_health_on_call,
     price_health_overtime,
     price_health_rest,
@@ -47,6 +49,7 @@ from microcosting_healthworkforce.started_units import TimedExposure
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from microcosting_healthworkforce.unit_quotes_cli import (
     HealthActivityRun,
+    HealthLeaveRun,
     HealthOnCallRun,
     HealthOvertimeRun,
     HealthRestRun,
@@ -1493,4 +1496,159 @@ def test_adjacent_heat_bands_preserve_each_rate_and_rest() -> None:
         price_health_activity(
             rates,
             _activity(meals=(_meal(120), _meal(120, entry_id="again", work=hot.work))),
+        )
+
+
+def _annual_leave(
+    *intervals: HealthPaidInterval,
+    **updates: object,
+) -> HealthLeaveRequest:
+    case = HealthLeaveRequest(
+        intervals=intervals,
+        calendar=_CALENDAR,
+        employment_type="full_time",
+        shiftworker=True,
+        ordinary_basis="minimum",
+        rate_basis="exact_multipliers",
+        quantity_kind="analyst_assumption",
+        eligibility_verified=True,
+        history_complete=True,
+        review="Fictional paid annual leave and complete counterfactual roster",
+    )
+    return case.model_copy(update=updates)
+
+
+def _above_minimum(amount: str = "50") -> UnitQuoteRelease:
+    rates = _columns(weekday_shift="46", weekend="72")
+    base = rates.quotes[0].model_copy(
+        update={
+            "quote_id": "employee-base",
+            "component": "ma000027-base-hourly",
+            "source_id": "fictional-contract",
+            "source_sha256": "d" * 64,
+            "amount": Decimal(amount),
+            "ends_on": _CALENDAR.effective_to,
+        },
+    )
+    contract = source(
+        source_id=base.source_id,
+        sha256=base.source_sha256,
+        kind="synthetic",
+    )
+    return rates.model_copy(
+        update={
+            "quotes": (*rates.quotes, base),
+            "sources": SourceRegistry(records=(*rates.sources.records, contract)),
+        },
+    )
+
+
+def test_health_leave_cli_compares_once_across_a_pay_change(tmp_path: Path) -> None:
+    """Friday shift and Saturday weekend premiums replace one percentage loading."""
+    paid = _interval(70, 74).model_copy(update={"shiftwork": True})
+    case = _annual_leave(
+        paid,
+        ordinary_basis="quoted_base",
+        rate_basis="published_hourly",
+    )
+    rates = _above_minimum()
+    payload = case.model_dump_json()
+    args, output = inputs(tmp_path, payload, rates)
+    assert_that(main(args) == 0)
+    run = TypeAdapter(HealthLeaveRun).validate_json(output.read_bytes())
+    result = run.result
+    assert_that(run.request_sha256 == sha256(payload.encode()).hexdigest())
+    assert_that(result == price_health_leave(rates, case))
+    assert_that([r.cost for r in result.ordinary.rows] == [100, 100])
+    assert_that([r.forgone for r in result.segments] == [12, 48])
+    assert_that(result.minimum_pay == Fraction(176))
+    assert_that(result.standard_loading == Fraction("30.8"))
+    assert_that(result.loading == result.forgone_penalties == Fraction(60))
+    assert_that(result.total == Fraction(260))
+
+
+def test_health_leave_uses_minimum_and_one_period_maximum() -> None:
+    """The 50% weekend hour does not displace 17.5% on the entire period."""
+    weekday = _interval(8, 16)
+    weekend = _interval(72, 73)
+    result = price_health_leave(_release(), _annual_leave(weekend, weekday))
+    assert_that(result.forgone_penalties == Fraction(24))
+    assert_that(result.loading == Fraction("64.4"))
+    assert_that(result.total == Fraction("432.4"))
+    day = _annual_leave(weekend, shiftworker=False, employment_type="part_time")
+    result = price_health_leave(_release(), day)
+    assert_that(result.forgone_penalties == 0 and result.total == Fraction("56.4"))
+    shift = _annual_leave(weekend, ordinary_basis="quoted_base")
+    assert_that(price_health_leave(_above_minimum(), shift).total == Fraction(74))
+
+
+def test_health_leave_separates_holidays_and_printed_cents() -> None:
+    """Exclude holiday hours before comparison, retaining an exact rate choice."""
+    time = _interval(72, 76)
+    part = PartDayHoliday(
+        starts_at=time.starts_at + timedelta(hours=1),
+        ends_at=time.ends_at - timedelta(hours=1),
+    )
+    case = _annual_leave(
+        time,
+        calendar=_CALENDAR.model_copy(update={"part_day_holidays": (part,)}),
+    )
+    rates = _columns(weekend="43.67")
+    minimum = rates.quotes[1].model_copy(update={"amount": Decimal("29.11")})
+    rates = rates.model_copy(update={"quotes": (minimum, rates.quotes[-1])})
+    with localcontext() as ctx:
+        ctx.prec = 2
+        exact = price_health_leave(rates, case)
+        printed = price_health_leave(
+            rates,
+            case.model_copy(update={"rate_basis": "published_hourly"}),
+        )
+    assert_that(exact.excluded_holiday_hours == Fraction(2))
+    assert_that(exact.total == Fraction("87.33"))
+    assert_that(printed.total == Fraction("87.34"))
+    assert_that([s.printed for s in printed.segments] == [rates.quotes[-1]] * 2)
+
+
+def test_health_leave_rejects_incomplete_or_inconsistent_rosters() -> None:
+    """Require positive eligible leave and full evidence over the priced window."""
+    paid = _interval(70, 74)
+    case = _annual_leave(paid)
+    holidays = _CALENDAR.model_copy(update={"holidays": (date(2026, 12, 4), _BOUNDARY)})
+    for update, match in (
+        ({"history_complete": False}, "complete"),
+        ({"eligibility_verified": False}, "eligibility"),
+        ({"employment_type": "casual"}, "employment_type"),
+        ({"intervals": (paid, paid)}, "Overlapping"),
+        ({"calendar": holidays}, "non-holiday"),
+        (
+            {
+                "shiftworker": False,
+                "intervals": (paid.model_copy(update={"shiftwork": True}),),
+            },
+            "shiftworker",
+        ),
+        (
+            {"intervals": (_interval(300, 302),), "quantity_kind": "observed_use"},
+            "knowledge",
+        ),
+        ({"rate_basis": "published_hourly"}, "published"),
+        ({"ordinary_basis": "quoted_base"}, "base"),
+    ):
+        with pytest.raises(ValueError, match=match):
+            price_health_leave(_release(), case.model_copy(update=update))
+    with pytest.raises(ValueError, match="base"):
+        price_health_leave(_above_minimum(), case)
+    with pytest.raises(ValueError, match="base"):
+        price_health_leave(
+            _above_minimum("47.99"),
+            case.model_copy(update={"ordinary_basis": "quoted_base"}),
+        )
+    rates = _above_minimum()
+    fake = rates.quotes[-1].model_copy(
+        update={"source_id": _SOURCE, "source_sha256": _DIGEST},
+    )
+    with pytest.raises(ValueError, match="base"):
+        price_health_leave(
+            rates.model_copy(update={"quotes": (*rates.quotes[:-1], fake)}),
+            case.model_copy(update={"ordinary_basis": "quoted_base"}),
         )

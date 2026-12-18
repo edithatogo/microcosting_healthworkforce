@@ -25,6 +25,8 @@ from microcosting_healthworkforce.health_allowances import (
     price_health_weekly,
 )
 from microcosting_healthworkforce.health_overtime import (
+    HealthLeaveRequest,
+    HealthLeaveResult,
     HealthOnCallRequest,
     HealthOnCallResult,
     HealthOvertimeRequest,
@@ -33,6 +35,7 @@ from microcosting_healthworkforce.health_overtime import (
     HealthRestResult,
     HealthTimeOffRequest,
     HealthTimeOffResult,
+    price_health_leave,
     price_health_on_call,
     price_health_overtime,
     price_health_rest,
@@ -200,6 +203,17 @@ class QuoteMajorPortionRequest(QuoteModel):
     windows: tuple[StartedUnitWindow, ...] = Field(min_length=1)
 
 
+_HealthRequest = (
+    HealthOnCallRequest
+    | HealthOvertimeRequest
+    | HealthRestRequest
+    | HealthTimeOffRequest
+    | HealthActivityRequest
+    | HealthWeeklyRequest
+    | HealthLeaveRequest
+)
+
+
 type QuoteRequest = Annotated[
     QuoteSnapshotRequest
     | QasIncrementRequest
@@ -209,12 +223,7 @@ type QuoteRequest = Annotated[
     | QuoteHighestRequest
     | QuoteEb12ExperienceRequest
     | QuoteMajorPortionRequest
-    | HealthOnCallRequest
-    | HealthOvertimeRequest
-    | HealthRestRequest
-    | HealthTimeOffRequest
-    | HealthActivityRequest
-    | HealthWeeklyRequest
+    | _HealthRequest
     | NswNursingOnCallRequest
     | NswNursingRecallRequest
     | NswNursingRestRequest
@@ -289,6 +298,15 @@ class HighestQuoteRun(_QuoteRun):
     mode: Literal["highest"]
     as_of: None
     result: HighestQuoteResult
+
+
+@dataclass(frozen=True)
+class HealthLeaveRun(_QuoteRun):
+    """Bind the reviewed leave period to the input bytes."""
+
+    mode: Literal["health_leave"]
+    as_of: None
+    result: HealthLeaveResult
 
 
 @dataclass(frozen=True)
@@ -599,73 +617,73 @@ type _NursingOrOnCallRequest = (
     | NswNursingRecallRequest
     | NswNursingRestRequest
     | NswNursingShiftsRequest
-    | HealthOnCallRequest
-    | HealthOvertimeRequest
-    | HealthRestRequest
-    | HealthTimeOffRequest
-    | HealthActivityRequest
-    | HealthWeeklyRequest
+    | _HealthRequest
     | NTStandbyRequest
 )
 
 
 def _health_run(
     release: UnitQuoteRelease,
-    request: HealthOnCallRequest
-    | HealthOvertimeRequest
-    | HealthRestRequest
-    | HealthTimeOffRequest
-    | HealthActivityRequest
-    | HealthWeeklyRequest,
+    request: _HealthRequest,
     request_sha256: str,
 ) -> _QuoteRun:
-    if isinstance(request, HealthActivityRequest):
-        return HealthActivityRun(
+    if isinstance(request, HealthLeaveRequest):
+        run = HealthLeaveRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_health_leave(release, request),
+        )
+    elif isinstance(request, HealthActivityRequest):
+        run = HealthActivityRun(
             1,
             request.mode,
             None,
             request_sha256,
             price_health_activity(release, request),
         )
-    if isinstance(request, HealthWeeklyRequest):
-        return HealthWeeklyRun(
+    elif isinstance(request, HealthWeeklyRequest):
+        run = HealthWeeklyRun(
             1,
             request.mode,
             None,
             request_sha256,
             price_health_weekly(release, request),
         )
-    if isinstance(request, HealthOnCallRequest):
-        return HealthOnCallRun(
+    elif isinstance(request, HealthOnCallRequest):
+        run = HealthOnCallRun(
             1,
             request.mode,
             None,
             request_sha256,
             price_health_on_call(release, request),
         )
-    if isinstance(request, HealthTimeOffRequest):
-        return HealthTimeOffRun(
+    elif isinstance(request, HealthTimeOffRequest):
+        run = HealthTimeOffRun(
             1,
             request.mode,
             None,
             request_sha256,
             price_health_time_off(release, request),
         )
-    if isinstance(request, HealthRestRequest):
-        return HealthRestRun(
+    elif isinstance(request, HealthRestRequest):
+        run = HealthRestRun(
             1,
             request.mode,
             None,
             request_sha256,
             price_health_rest(release, request),
         )
-    return HealthOvertimeRun(
-        1,
-        request.mode,
-        None,
-        request_sha256,
-        price_health_overtime(release, request),
-    )
+    else:
+        run = HealthOvertimeRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_health_overtime(release, request),
+        )
+    return run
 
 
 def _nursing_or_on_call_run(
@@ -894,12 +912,7 @@ def main(argv: list[str] | None = None) -> int:
             | NswNursingRecallRequest
             | NswNursingRestRequest
             | NswNursingShiftsRequest
-            | HealthOnCallRequest
-            | HealthOvertimeRequest
-            | HealthRestRequest
-            | HealthTimeOffRequest
-            | HealthActivityRequest
-            | HealthWeeklyRequest
+            | _HealthRequest
             | NTStandbyRequest,
         ):
             run = _nursing_or_on_call_run(release, request, request_sha256)
