@@ -5141,3 +5141,27 @@ Ten CLI and API comparisons matched. A holiday confined to an unpaid
 meal failed the holiday test without writing a result. Thirteen prior
 CLI files for overtime, recall and rest remained byte-identical.
 No workbook, PSA or source input changed.
+
+### National award engagement comparisons — 18 December 2026
+
+- [x] Link the national wage rows to reviewed engagement cases and distinguish roster and pay shortfalls.
+
+Implementation `61b94ba60e1c` binds 21 named cases to the 12 national
+wage rows across [eight held editions](../workforce-source-coverage_20261106/plan.md#national-award-engagement-evidence--18-december-2026).
+The [comparison](../../../docs/condition_release_history.md#compare-engagement-length-and-paid-time)
+keeps the duration and payment fields separate.
+
+A clean Python 3.15.2 install matched the expected results one minute
+below, at and one minute above each threshold, including every pairing
+for cases with both measures. All 87 comparisons passed. For the six
+cases with an explicit payment minimum, 24 separate fictional prices
+matched the existing minimum engagement calculation at AUD 50 per hour
+including the assumed loading.
+
+The selected export verified 99 files for 4,396 wages and 209 allowance
+rows. The full export still flagged the missing NT medical agreement.
+Both exports preserved the prior wage and allowance entries, workbook
+links and source decisions. Their data hashes changed with the additional
+terms. After correcting Python round-trip handling of the loading,
+all 72 focused tests, Ruff, strict types and Bandit passed. These
+comparisons leave appointment eligibility and actual payments open.

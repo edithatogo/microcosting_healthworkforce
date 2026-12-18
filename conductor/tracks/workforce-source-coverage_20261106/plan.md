@@ -4485,3 +4485,31 @@ requires evidence for an eight-hour exception under (c). Paragraph
 (d) counts rostered availability and qualifying telephone counselling
 as time off duty. Verify the roster, duty history, agreement or shift
 exchange, instructions and release time. No appointment was assessed.
+
+### National award engagement evidence — 18 December 2026
+
+- [x] Reconcile employment basis, minimum duration, minimum pay and ordinary weekday loading across eight held national awards.
+
+Checked 41 passages with two HTML parsers against the eight
+[registered award editions](../../reviews/workforce-national-award-sources.json).
+All eight fingerprints matched. The
+[conditional cases](../../reviews/workforce-national-award-source-rates.json)
+retain distinct employment bases and the clause for each comparison.
+
+| Award | Clauses | Selection to review |
+| --- | --- | --- |
+| MA000006 | 12.1–12.2, 16.4 | Academic task, preparation and associated time. The casual table includes the loading. |
+| MA000007 | 12.1–12.2 | Student attendance, teaching calendar, holidays and primary occupation. |
+| MA000012 | 10.7, 10.12, 10.14, 11.1–11.5 | Adult pharmacist roster. School students and additional hours need separate review. |
+| MA000027 | 11.1–11.4 | Separate cleaners employed in private medical practices from the other cases. |
+| MA000031 | 2, 11.1, 11.3, 13.2 | Check the resident's shiftworker status and the day type separately from required attendance. |
+| MA000034 | 11.1–11.4 | Non-aged-care nursing. Check payment for each casual engagement. |
+| MA000098 | 2, 10.4–10.5, 11.1–11.4 | Separate casual attendance without a different agreement from part-time shift length. |
+| MA000115 | 10.4–10.5, 11.1–11.3 | Check part-time roster and casual engagement separately. |
+
+For the [cost comparisons](../workforce-conditions-costing-v2_20261106/plan.md#national-award-engagement-comparisons--18-december-2026),
+the 25% weekday loading has three treatments. Six editions give a
+minimum hourly basis or include the loading in a separate table.
+Medical and ambulance cases use the ordinary hourly basis. Confirm
+all-purpose additions, any variations, employer coverage and the
+applicable pay period. All 576 default exclusions remain in place.

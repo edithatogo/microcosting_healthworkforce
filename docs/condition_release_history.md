@@ -927,6 +927,43 @@ reviewing a quote or condition for admission. Keep the candidate and the
 reviewed release as separate artifacts.
 [Held award wage rows](../conductor/reviews/workforce-national-award-source-rates.json)
 
+## Compare engagement length and paid time
+
+The optional `engagements` section of a published wage batch records
+[conditional minima](../conductor/tracks/workforce-source-coverage_20261106/plan.md#national-award-engagement-evidence--18-december-2026).
+Select the wage ID and review the employment type, clause and context
+before choosing a case. For example, compare a fictional two-hour
+weekday shift with one credited hour for a casual resident who meets
+both the shiftworker and attendance conditions.
+
+```python
+from pathlib import Path
+from microcosting_healthworkforce.condition_candidates import PublishedWageCandidates
+
+source = Path("conductor/reviews/workforce-national-award-source-rates.json")
+batch = PublishedWageCandidates.model_validate_json(source.read_bytes())
+wage = "ma000031-resident-medical-practitioner-1-20260701"
+terms = next(row for row in batch.engagements if wage in row.wage_candidate_ids)
+case = terms.cases["casual_weekday_shift"]
+gap = case.shortfall_minutes(duration=120, paid=60)
+assert gap.duration == 360
+assert gap.payment == 60
+```
+
+The shift falls six hours short of the selected eight-hour duration.
+The two-hour payment comparison shows one hour missing. Never add the
+two gaps. Supply whole minutes for the stated `duration_basis` and
+the time already credited for the same occasion. Omit a measure if
+the case gives no minimum for it. A result of `None` leaves that
+question open. Zero means the supplied minutes meet the threshold.
+
+Keep `casual_weekday_loading` separate from these time checks. Read
+`loading_basis` before using a rate and avoid adding a loading to a
+table that already includes it. Review exclusions, penalties and
+ordinary hourly inclusions separately. For an eligible payment, the
+[minimum engagement calculation](costing_v2_foundation.md#explicit-minimum-engagement)
+uses a reviewed release and an explicit selection of components.
+
 ## Freeze the successor candidate
 
 Run the installed Python 3.15.2 package with the reviewed source checkout and
