@@ -4954,3 +4954,33 @@ holiday on the change date. Fourteen invalid CLI cases wrote no result.
 The prior ordinary, holiday and night outputs remained byte-identical.
 The installed package reproduced the 99-file report without changing
 the workbook, source releases or screening decisions.
+
+### Historical salary comparison — 18 December 2026
+
+- [x] Compare both salary endpoints in every original row with the dated wage candidates.
+
+Commit `d26ef2d0dd5f60cd0c09b90486b91e91cfc6cc40` connects the
+[source report](../workforce-source-coverage_20261106/plan.md#salary-reference-dependencies--18-december-2026)
+and [successor candidate](../../../docs/source_candidate_links.md#compare-historical-salary-endpoints)
+to the same 25 salary rows. On Python 3.15.2, 54 focused tests
+passed. The clean wheel and extracted source archive reproduced the
+50 workbook amounts, selected annual comparisons and signed differences
+from the earlier independent receipt exactly.
+
+| Within the 67 dated wage candidates | Endpoints |
+| --- | ---: |
+| Only the selected amount matches | 22 |
+| Selected and alternative amounts match | 8 |
+| Only an alternative matches | 3 |
+| Neither matches | 17 |
+
+There were 76 comparisons including alternatives. The selected matches
+were Victoria 4, South Australia 0, NSW 7, Queensland 9 and WA 10.
+The alternative-only cases were V18 (earlier administration year),
+X20 (Senior versus Step 5) and [X26](../../reviews/qld-eb11-workbook-reconciliation-20261106.md#medical-officer-classification-range)
+(L29 versus L27). These candidates remain unresolved for actual use.
+
+The crosswalk changes the candidate fingerprint. Removing that field
+reproduced every previous data field, including the workbook lineage
+and prices. All 99 files in the selected costing report matched.
+Without the new options, both original file reports matched byte for byte.
