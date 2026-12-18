@@ -89,6 +89,8 @@ def _wage_changes(wage_candidates: PublishedWageCandidates) -> list[str]:
         changes.append("Bind published overtime rate profiles to their wage rows.")
     if wage_candidates.on_call:
         changes.append("Bind source-scoped on-call terms and their rate bases.")
+    if wage_candidates.engagements:
+        changes.append("Bind engagement and payment minima and casual loading bases.")
     if wage_candidates.progression:
         changes.append("Bind published progression thresholds and next pay points.")
     return changes
