@@ -123,6 +123,58 @@ An approved AUD 75.25 expense plus two hours at AUD 60 costs AUD 195.25
 in either mode. If the first hour actually costs AUD 50, the dated total
 is AUD 185.25. The expense appears once in both cases.
 
+### Health industry expenses
+
+Use the same assignment command and add `health_2026` to each
+reviewed MA000027 expense claim. The following fictional claim belongs
+in `period.claims` for a worker whose assignment B starts at Brisbane
+midnight on 2 December. Use an opaque reference for each expense line.
+Keep actual receipts and personal information private.
+
+```json
+{
+  "approval_evidence": "Reviewed fictional cost",
+  "charged_on": "2026-12-03",
+  "claim_id": "item-10",
+  "eligible_amount": "11/3",
+  "health_2026": {
+    "clause": "23.3(f)",
+    "expense_id": "expense-10",
+    "incurred_at": "2026-12-01T14:00:00Z",
+    "item": "installation",
+    "on_call_requirement": "Fictional direction",
+    "out_of_pocket": "11/3",
+    "receipted": true,
+    "state_id": "B"
+  }
+}
+```
+
+Select the assignment active at `incurred_at`, including its exact start
+and excluding its end. Its release must verify the held MA000027 edition
+for that employer, classification, jurisdiction and local date. The charge
+must fall on or after that date, inside the reporting period and by the
+timeline knowledge date. Supply the full positive out-of-pocket amount
+in AUD. Use `cap: null`, zero prior use and no sub-limit on the claim.
+Keep each expense ID unique and check for payments already made in
+other periods. Each claim uses one expense rule.
+
+Keep the four shared fields `expense_id`, `state_id`, `incurred_at` and
+`out_of_pocket`. Use JSON booleans for the following decisions.
+
+| `clause` | Additional fields |
+| --- | --- |
+| `23.3(a)` | Give a `radiation_exposure` reference and set `blood_count_necessary` to true. |
+| `23.3(b)(v)` | Use `item` of `rubber_gloves`, `special_clothing` or `safety_equipment`, with `required` true and `employer_supplied` false. |
+| `23.3(c)` | Use `item` of `clothing_except_female_hosiery` or `other_personal_effects` and `action` of `replacement`, `repair` or `cleaning`. Record `work_incident`, `immediate_notice` true and `employee_negligence` false. |
+| `23.3(f)` | Use the example above for `rental` or change `item` to `installation`. |
+| `23.3(h)(ii)-(iii)` | Use `item` of `fare`, `meal` or `accommodation` and `proof` of `receipt` or `employer_accepted`. Record the `agreed_standard` and confirm `on_duty`, `transport_unavailable`, `reasonable` and `within_standard` as true. |
+
+Check the [underlying conditions](../conductor/tracks/workforce-source-coverage_20261106/plan.md#health-industry-expense-evidence--19-december-2026)
+before costing an expense. Reconcile travel against
+[mileage and overtime meals](unit_quote_cli.md#health-industry-activity-and-board)
+to avoid counting a cost twice. A declaration cannot authenticate a receipt.
+
 ## Cumulative overtime across assignments
 
 `cost_assignment_overtime(timeline, request)` composes the dated assignment
