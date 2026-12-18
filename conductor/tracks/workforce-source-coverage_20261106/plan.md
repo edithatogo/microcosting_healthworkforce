@@ -4443,3 +4443,27 @@ use reviewed assumptions for allocating a balance across rate changes.
 The held wording alone does not select an instant for a split balance.
 Confirm the employer, engagement, notice history, payroll treatment and
 any saved terms under Part IV on page 44. Source status is unchanged.
+
+### NSW nursing worked overtime evidence — 18 December 2026
+
+- [x] Check the held cash overtime terms, break treatment, employment scope and return distinction.
+
+Checked 18 passages and table entries on six pages of both retained
+text extractions of the [C10152 edition](https://www.health.nsw.gov.au/careers/conditions/Awards/nurses.pdf#page=36).
+The PDF matched the registered digest. Clause 25(ii)(a) on page 36
+distinguishes shifts, extensions and Sunday and holiday work. The
+[installed comparison](../workforce-conditions-costing-v2_20261106/plan.md#nsw-nursing-worked-overtime--18-december-2026)
+uses the page 95 weekly row and treats the periods before and after
+ordinary duty as separate overtime periods.
+
+On page 37, clause 25(iii) concerns returns after departure. Clause
+25(v) counts the twenty-minute meal intervals after more than two
+hours following a normal shift and each subsequent four hours.
+Clause 25(viii) refers rostered days off to clause 4. Review actual
+meal and tea breaks under clause 4(ix)–(x) on page 11.
+
+Confirm excess hours, the grouping of extensions, approval and cash
+treatment. Check part-time arrangements, time off, meal money and
+manager exclusions under clause 25(ii)(b), (iv), (vii) and (xi)
+on pages 37–38. Clause 29 Part II A(iii) on page 42 excludes clause
+25 for the casual case. No appointment or source status changed.
