@@ -4467,3 +4467,21 @@ treatment. Check part-time arrangements, time off, meal money and
 manager exclusions under clause 25(ii)(b), (iv), (vii) and (xi)
 on pages 37–38. Clause 29 Part II A(iii) on page 42 excludes clause
 25 for the casual case. No appointment or source status changed.
+
+### NSW nursing overtime rest evidence — 18 December 2026
+
+- [x] Check both rest windows, exceptions and payment instructions against the held award.
+
+The retained [C10152 award](https://www.health.nsw.gov.au/careers/conditions/Awards/nurses.pdf#page=38)
+matched the registered digest. Both text extractions agreed on 31
+checks across nine pages, including the weekly amounts on page 95.
+Read clause 25(ix) on pages 37–38 alongside the
+[worked overtime review](#nsw-nursing-worked-overtime-evidence--18-december-2026).
+
+Paragraphs (a) and (b) distinguish the gap between ordinary shifts
+from the 24 hours preceding the next ordinary start. The
+[comparison](../workforce-conditions-costing-v2_20261106/plan.md#nsw-nursing-rest-after-worked-overtime--18-december-2026)
+requires evidence for an eight-hour exception under (c). Paragraph
+(d) counts rostered availability and qualifying telephone counselling
+as time off duty. Verify the roster, duty history, agreement or shift
+exchange, instructions and release time. No appointment was assessed.

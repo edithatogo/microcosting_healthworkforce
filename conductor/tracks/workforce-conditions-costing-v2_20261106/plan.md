@@ -5117,3 +5117,27 @@ The CLI and API agreed on nine examples. A post-shift extension with
 no normal shift failed without output. Seven previous minimum and
 cancellation files and one recall result remained byte-identical.
 No workbook, PSA or source inputs changed.
+
+### NSW nursing rest after worked overtime — 18 December 2026
+
+- [x] Assess actual post-shift and day-off overtime, then price a reviewed response to a short break once.
+
+Implementation `74fec897b94b` adds an optional
+[rest window](../../../docs/unit_quote_cli.md#nsw-nursing-rest-after-worked-overtime)
+to a full-time shift request. The
+[award review](../workforce-source-coverage_20261106/plan.md#nsw-nursing-overtime-rest-evidence--18-december-2026)
+covers the two windows and reviewed exceptions. The recall and
+roster paths share the break and next-shift calculations.
+
+All 98 focused tests passed on Python 3.15.2. Ruff, strict type
+checks and Bandit passed. From a clean wheel, independent minute
+counts agreed for 60 extensions across July salary changes, 24
+day-off cases across both clock changes and two part-day holiday
+cases. The checks included initial and revised deadlines, protected
+time and the separate next-shift cost. All 86 original roster costs
+and segments were unchanged by the assessment.
+
+Ten CLI and API comparisons matched. A holiday confined to an unpaid
+meal failed the holiday test without writing a result. Thirteen prior
+CLI files for overtime, recall and rest remained byte-identical.
+No workbook, PSA or source input changed.
