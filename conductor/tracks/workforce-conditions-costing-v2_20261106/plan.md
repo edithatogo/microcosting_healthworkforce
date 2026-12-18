@@ -973,6 +973,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [activity replay](#health-industry-activity-replay--19-december-2026).
   - [x] Check MA000027 expense evidence at the assignment in effect when incurred.
     See the [installed expense comparison](#health-industry-expense-replay--19-december-2026).
+  - [x] Compare MA000027 annual leave loading with forgone penalties for the whole period.
+    See the [installed leave comparison](#health-industry-annual-leave-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5404,3 +5406,33 @@ matched byte for byte. This exercise covers declared expenses only.
 Workbook lineage, source applicability and PSA assumptions are unchanged.
 Private comparison SHA-256
 `317857ca6c066b7d50e9aad3371bde7ce52f5924de844d93a965476657e30639`.
+
+### Health industry annual leave replay — 19 December 2026
+
+Implementation `7806f9d0f5b8` applies the
+[reviewed leave inputs](../../../docs/unit_quote_cli.md#health-industry-annual-leave)
+to [one complete period](../workforce-source-coverage_20261106/plan.md#health-industry-annual-leave-evidence--19-december-2026).
+The new tests first failed on the missing request. After implementation,
+64 focused tests passed and one caught changed wording on an overlapping
+time-off agreement. Restoring the previous diagnostic cleared that test.
+All six selected leave and agreement tests then passed on Python 3.15.2.
+
+The clean install matched 88 comparisons across employment type,
+ordinary pay basis, hourly rate basis and roster, plus five CLI cases.
+Amounts below are exact AUD under fictional appointment assumptions.
+
+| Case | Ordinary pay | 17.5% of minimum | Forgone penalties compared | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Friday to Saturday, above award, printed | 130 | 20.377 | 37.86 | 167.86 |
+| Same roster, exact percentages | 130 | 20.377 | 37.843 | 167.843 |
+| Add eight ordinary hours and use minimum pay | 349.32 | 61.131 | 37.86 | 410.451 |
+| Two weekend hours, non-shiftworker | 58.22 | 10.1885 | 0 | 68.4085 |
+| Minimum pay, one Saturday holiday hour excluded | 87.33 | 15.28275 | 23.30 | 110.63 |
+
+All 36 earlier health CLI outputs matched byte for byte. Six invalid
+requests produced no output. They covered casual employment, overlap,
+incomplete history, conflicting base evidence, future observation and
+an inconsistent shiftworker declaration. No appointment, source status,
+leave balance, workbook input or uncertainty assumption changed.
+Private comparison SHA-256
+`f4b682f6a020f0a56055c929da992aae83f300dac65f0c1ed3f03853e0e00cdc`.
