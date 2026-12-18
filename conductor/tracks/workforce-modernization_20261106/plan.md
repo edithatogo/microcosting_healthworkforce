@@ -910,3 +910,44 @@ used identical draw bytes. The installed candidate file check reproduced
 the earlier 99-file report. The 95 focused tests passed. The scientific
 choice of distributions, dependence, weighting and the original annual
 run remain open.
+
+### Annual PSA and bootstrap comparison — 18 December 2026
+
+- [x] Recheck the fitted distributions against the published tables and separate the effects of scale, sampling and the choice of mean.
+
+Implementation `eaf663555695` makes the [publication replay](../../../docs/psa_precision.md#compare-the-published-psa-tables)
+repeatable from supplied gamma fits. It keeps the [journal comparison](#final-journal-psa-comparison--30-november-2026)
+and the exploratory PSA separate. The reference is the retained
+[final supplement](https://web.archive.org/web/20241028033346id_/https://www.publish.csiro.au/ah/acc/AH24126/AH24126_AC.pdf#page=14),
+Tables S5 and S6, PDF pages 14–15.
+
+For this candidate, the two positive Base Case endpoints in each row
+are the observations. With location fixed to zero, SciPy 1.18.1
+reproduced all 60 earlier maximum likelihood fits from the cached
+workbook. The [current workbook](#workbook-reader-checkpoint--30-november-2026)
+agreed on the 120 endpoints at relative tolerance 1e-14. The installed
+Python 3.15.2 wheel with NumPy 2.5.4 repeated the unrounded means and
+limits. The second calculation used the average of the resampled
+means with the same limits.
+
+| Table and point estimate | Exact rows | Possible with scale | Possible with scale and offset |
+| --- | ---: | ---: | ---: |
+| S5 simulation mean | 0/30 | 0/30 | 0/30 |
+| S5 average of bootstrap means | 1/30 | 12/30 | 27/30 |
+| S6 simulation mean | 30/30 | 30/30 | 30/30 |
+| S6 average of bootstrap means | 30/30 | 30/30 | 30/30 |
+
+Only WA bioinformatics matched S5 exactly with the second estimate.
+Allowing a different scale and offset per row still ruled out
+bioinformatics ALL and the Queensland and South Australian pathologists.
+The last two columns test mathematical compatibility with rounding.
+No transformation was applied to the reported replay. These diagnostics
+cannot identify the original estimator, fit, draws or resampling procedure.
+A change of units alone cannot reconcile this annual reconstruction.
+
+The CLI wrote the differences and returned 1 as expected. Independent
+resampling in larger batches matched all 240 raw statistics. Separate
+pairwise bounds on the slope agreed with both compatibility checks
+on all published comparisons and 13,860 synthetic rounding cases.
+All 48 focused tests passed, along with Ruff, strict typing and Bandit.
+The original annual run and scientific acceptance remain open.

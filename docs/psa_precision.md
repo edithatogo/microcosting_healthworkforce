@@ -40,6 +40,63 @@ The original Workforce annual PSA still requires its original run and settings.
 The published hourly replay, conditional precision calculation and this utility
 do not establish the annual replay or approve any uncertainty distribution.
 
+## Compare the published PSA tables
+
+This command tests one reconstruction of the [journal supplement](https://web.archive.org/web/20241028033346id_/https://www.publish.csiro.au/ah/acc/AH24126/AH24126_AC.pdf#page=14).
+Keep fitted inputs, transcriptions and results private. To repeat the
+[recorded comparison](../conductor/tracks/workforce-modernization_20261106/plan.md#annual-psa-and-bootstrap-comparison--18-december-2026),
+fit the two positive Base Case endpoints in columns D and F of
+`Labour - Pr (PSA,Val,Long,Tot)` and `Labour - Pr (PSA,Val,Hr)` separately.
+The candidate used `scipy.stats.gamma.fit([lower, upper], floc=0)`
+with SciPy 1.18.1. Save shape and scale at full precision. The installed
+replay only needs the supplied fits and the reference table.
+
+```sh
+python -m microcosting_healthworkforce.psa_publication \
+  --fits /private/fits.json --reference /private/journal.json \
+  --output /private/new-comparison.json
+```
+
+Both JSON files need a `rows` array with one entry per combination of
+the following fields. Order does not matter.
+
+- `table` is the integer 5 for annual or 6 for hourly costs.
+- `role` is `admin staff`, `bioinformatics staff`, `lab technician`,
+  `medical scientist` or `pathologists`.
+- `jurisdiction` is `NSW`, `QLD`, `SA`, `VIC`, `WA` or `ALL`.
+
+In the fits file also supply a top-level `method` description and the
+lowercase `workbook_sha256` of the source. The command records that
+declaration and hashes the two supplied files. Verify the workbook
+separately. Each fit row adds a `fit` object. A fictional example is
+`{"type":"gamma","shape":4.0,"scale":25.0}`.
+
+In the reference file provide a top-level `source` object with textual
+metadata such as the DOI and edition. Each row adds the positive integer
+`pdf_page` and a `value` object containing whole-dollar values such as
+`{"lower":100,"mean":101,"upper":102}`.
+
+Each fit starts a fresh NumPy `RandomState(42)` stream. Draw 10,000
+costs, then continue the same stream for 1,000 bootstrap samples of
+10,000 costs with replacement. The limits are the linearly interpolated
+2.5th and 97.5th percentiles of the bootstrap means. They describe
+variation in the estimated mean under this reconstruction.
+
+The report gives unrounded results and signed differences in whole
+dollars, calculated minus published. The primary `sample` comparison
+uses the mean of the initial draws. The `bootstrap` comparison uses
+the average of the resampled means. Both use the same limits.
+The command refuses to overwrite a file. It returns 0 only if all
+60 primary triplets agree after nearest-dollar rounding with ties
+to even. Differences produce a report and exit status 1.
+
+For each triplet, `scale_possible` tests whether a positive multiplier
+could put all three estimates within their published rounding intervals.
+`affine_possible` also allows a common offset within that row. The
+mean's fractional position between the two limits stays fixed under
+this transformation. These checks use exact fractions of the computed
+values. Neither changes a cost or counts toward the primary result.
+
 ## Check both endpoints across runs
 
 With [rank pairing](../README.md#rank-pairing), sorting one parameter
