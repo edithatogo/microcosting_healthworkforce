@@ -15,13 +15,19 @@ from microcosting_healthworkforce.qas_ordinary import (
     QasCalendar,
     QasEngagement,
     QasFortnight,
+    QasIncrementRequest,
     QasOrdinaryRequest,
     ShowDistrict,
+    price_qas_increment,
     price_qas_ordinary,
 )
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
-from microcosting_healthworkforce.unit_quotes_cli import QasOrdinaryRun, main
+from microcosting_healthworkforce.unit_quotes_cli import (
+    QasIncrementRun,
+    QasOrdinaryRun,
+    main,
+)
 from tests.checks import assert_that
 from tests.test_unit_quotes_cli import inputs
 
@@ -367,3 +373,132 @@ def test_split_and_casual_holiday_fail_closed() -> None:
         request = _request(period).model_copy(update={"calendar": calendar})
         with pytest.raises(ValueError, match=msg):
             price_qas_ordinary(_rates(), request)
+
+
+def _step_release(step: int, amount: int) -> UnitQuoteRelease:
+    release = _rates()
+    name = release.classification.replace("Increment 1", f"Increment {step}")
+    source = release.sources.records[0].model_copy(update={"classifications": (name,)})
+    quote = release.quotes[0].model_copy(
+        update={
+            "amount": Decimal(amount),
+            "quote_id": f"fictional-step-{step}",
+            "citation": f"Updated Schedule 1, p. 1, September 2026 fortnight, {name}",
+        },
+    )
+    return release.model_copy(
+        update={
+            "release_id": f"fictional-release-{step}",
+            "classification": name,
+            "sources": SourceRegistry(records=(source,)),
+            "quotes": (quote,),
+        },
+    )
+
+
+def _increment() -> QasIncrementRequest:
+    holiday_offset = 28  # Second fortnight begins on the statewide holiday.
+    before, after = _step_release(5, 3941), _step_release(6, 4031)
+    weekdays = (0, 1, 2, 3, 4, 7, 8, 9, 10, 11)
+    periods = tuple(
+        QasFortnight(
+            starts_on=_START + timedelta(days=start),
+            pattern="full_time_40",
+            engagements=tuple(
+                _shift(start + day, holiday=start + day == holiday_offset)
+                for day in weekdays
+            ),
+        )
+        for start in (14, holiday_offset)
+    )
+    return QasIncrementRequest(
+        mode="qas_increment",
+        roster=_request(*periods).model_copy(
+            update={
+                "quote_id": before.quotes[0].quote_id,
+                "calendar": _calendar(),
+            },
+        ),
+        current_since=date(2025, 10, 5),
+        effective_on=date(2026, 10, 5),
+        review="manager_certified_continuous_full_time",
+        requirements="senior_acp",
+        next_release=after,
+        next_quote_id=after.quotes[0].quote_id,
+    )
+
+
+def test_increment_prices_holiday_at_new_rate(tmp_path: Path) -> None:
+    """Only the second fortnight uses the senior price, including its penalty."""
+    request = _increment()
+    first = _step_release(5, 3941)
+    result = price_qas_increment(first, request)
+    assert_that(result.before.ledger.total == Fraction(3941))
+    assert_that(result.after.ledger.total == 4031 * Fraction(88, 76))
+    assert_that(result.total == 3941 + 4031 * Fraction(88, 76))
+    assert_that(result.before.periods[0].ends_on == result.after.periods[0].starts_on)
+    assert_that(result.after.periods[0].accrued_hours == Fraction(4))
+    raw = request.model_dump_json()
+    args, output = inputs(tmp_path, raw, first)
+    assert_that(main(args) == 0)
+    run = TypeAdapter(QasIncrementRun).validate_json(output.read_bytes())
+    assert_that(run.request_sha256 == sha256(raw.encode()).hexdigest())
+    assert_that(run.result == result)
+
+
+def test_increment_requires_reviewed_service_and_one_step(tmp_path: Path) -> None:
+    """Reject premature movement, missing senior review and inconsistent releases."""
+    request = _increment()
+    first = _step_release(5, 3941)
+    with pytest.raises(ValueError, match="12 months"):
+        price_qas_increment(
+            first,
+            request.model_copy(update={"current_since": date(2025, 10, 6)}),
+        )
+    with pytest.raises(ValueError, match="requirements"):
+        price_qas_increment(
+            first,
+            request.model_copy(update={"requirements": "qualified_acp"}),
+        )
+    skipped = request.model_copy(
+        update={
+            "next_release": _step_release(7, 4121),
+            "next_quote_id": "fictional-step-7",
+        },
+    )
+    with pytest.raises(ValueError, match="next increment"):
+        price_qas_increment(first, skipped)
+    for change in (
+        {"release_id": first.release_id},
+        {"as_known_on": date(2026, 12, 18)},
+    ):
+        other = request.next_release.model_copy(update=change)
+        with pytest.raises(ValueError, match="releases"):
+            price_qas_increment(
+                first,
+                request.model_copy(update={"next_release": other}),
+            )
+    altered = request.model_copy(update={"next_release": _step_release(6, 3941)})
+    args, output = inputs(tmp_path, altered.model_dump_json(), first)
+    with pytest.raises(SystemExit):
+        main(args)
+    assert_that(not output.exists())
+
+
+def test_increment_needs_a_contiguous_full_time_boundary() -> None:
+    """A gap, a split period or a change at the first period is out of scope."""
+    request = _increment()
+    first = _step_release(5, 3941)
+    prior, following = request.roster.periods
+    for day in (
+        prior.starts_on,
+        prior.starts_on + timedelta(days=1),
+        date(2026, 10, 19),
+    ):
+        with pytest.raises(ValueError, match="boundary"):
+            price_qas_increment(first, request.model_copy(update={"effective_on": day}))
+    for change in ({"starts_on": _START}, {"pattern": "part_time"}):
+        periods = (prior.model_copy(update=change), following)
+        roster = request.roster.model_copy(update={"periods": periods})
+        with pytest.raises(ValueError, match="consecutive full-time"):
+            price_qas_increment(first, request.model_copy(update={"roster": roster}))
