@@ -4984,3 +4984,29 @@ The crosswalk changes the candidate fingerprint. Removing that field
 reproduced every previous data field, including the workbook lineage
 and prices. All 99 files in the selected costing report matched.
 Without the new options, both original file reports matched byte for byte.
+
+### Salary matches across batches — 18 December 2026
+
+- [x] Compare both workbook bounds against the selected wage batches.
+
+The installed wheel from `3080765` reproduced the
+[historical comparison](#historical-salary-comparison--18-december-2026)
+and searched 54 [selected wage batches](../workforce-source-coverage_20261106/plan.md#additional-salary-sources--18-december-2026).
+A separate decimal calculation checked every match and unmatched cell
+against the retained workbook values. Eighteen focused tests passed on
+Python 3.15.2. The existing candidate and file reports remained identical
+byte for byte without the search option.
+
+| Result for both bounds | Rows |
+| --- | ---: |
+| At least one shared source, trigger date and date basis | 14 |
+| Matches only in different years | 3 |
+| Neither amount matches | 8 |
+
+The 55 matches cover 34 of 50 cells. Sixteen cells have several matches.
+V19 is the only additional cell beyond the selected wages and their
+reviewed alternatives. For D18 and D19 the lower amount matches July
+2021 and the upper July 2022. D29 spans July 2022 and July 2023.
+Both bounds remain unmatched for Victoria D4, D6 and D7 and South
+Australia D10 through D14. None of these comparisons changes prices,
+grade selection or eligibility.
