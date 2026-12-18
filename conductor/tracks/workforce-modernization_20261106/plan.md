@@ -875,3 +875,38 @@ time draw` within AUD 0.000000001. The expected reduction under the
 independent exploratory model is AUD 533.78. Three draws are a replay
 check. The comparison still replaces five out-of-range inputs and does
 not establish eligibility, calibrate the model or recover the annual PSA.
+
+### Baselines and PSA distribution support — 18 December 2026
+
+- [x] Check sampled rows against the declared support and isolate the annual effect of replacing the five larger development amounts.
+
+Commit `8fd3dca129d39a015b97d19e29217e2c8239e7f5` adds the
+[baseline comparison](../../../README.md#compare-psa-baselines-with-the-sampling-range)
+to each successful PSA receipt. The counts follow the scenario’s row
+decisions, independently of weights, shared draws and iteration count.
+
+The installed Python 3.15.2 run reused the frozen 25-row preparation,
+the original distributions and three seed-77 draws. It reproduced
+the default and [zero-preserving](#zero-allowances-and-sampling-scope--18-december-2026)
+results byte for byte. The default allowance check found 20 inputs
+within the triangular range, including 16 zeros, and five above it.
+All five larger values were in the pathologist rows.
+
+For a matched sensitivity comparison, retain the zeros in both runs.
+Then retain the five larger amounts as well, using the existing row
+selection. The four positive inputs still sampled match the
+[Queensland table numerically](../workforce-conditions-costing-v2_20261106/plan.md#allowances-without-a-verified-unit--18-december-2026).
+Their annual unit and eligibility remain assumptions. For an allowance
+draw A and productive-time draw T, the increase in the equal-row mean
+is the sum of the five retained amounts less 5 × A, divided by 25 × T.
+The increase for the five equally weighted pathologist rows is five
+times as large. Two entries are reimbursement caps, one is a funding
+allocation and two are allowances. Retaining them tests sensitivity
+without establishing actual payments.
+
+All 15 annual means across five runs matched independent row calculations
+within AUD 0.000000001. The installed API and runner agreed, and all five
+used identical draw bytes. The installed candidate file check reproduced
+the earlier 99-file report. The 95 focused tests passed. The scientific
+choice of distributions, dependence, weighting and the original annual
+run remain open.

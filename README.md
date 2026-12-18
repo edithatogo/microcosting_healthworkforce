@@ -216,6 +216,33 @@ draws and two zero rows mean that each draw replaced both zeros. These counts
 include rows with zero aggregation weight. They leave the inputs and draws
 unchanged and imply no judgement about eligibility.
 
+### Compare PSA baselines with the sampling range
+
+Read `draw_application.baseline_support` in `psa_provenance.json`.
+For each sampled parameter, the four counts cover the prepared rows
+receiving a draw. Each row counts once, including rows with zero weight.
+A row retained at baseline is outside this count.
+
+- `below` and `above` count finite values outside the configured range.
+- `within` includes both endpoints. A continuous distribution can include
+  an endpoint in its range while assigning zero probability to that exact
+  value. Check the zero-allowance count separately.
+- `unknown` counts null, nonfinite or nonnumeric prepared values. The
+  check cannot reconstruct missing cells already converted to zeros.
+
+The range comes from the distribution, independently of the sample size.
+A normal distribution with positive standard deviation has no finite
+bounds. A constant normal draw has a single value. The gamma range starts
+at zero. For a productive-time multiplier the comparison uses one, the
+factor that leaves each positive baseline unchanged.
+
+For example, a triangular distribution from 0 to 200 applied to inputs
+0, 80 and 250 reports two within and one above. Review the units and
+eligibility of the last row before replacing it. The diagnostic leaves
+the sampling rules unchanged.
+
+### Choose which rows receive a draw
+
 Use `--run-psa --psa-scenarios private.json` to supply the **complete**
 scenario list for a run. The API accepts the same list through `scenarios`.
 For example, in a synthetic two-row model only the second row receives the

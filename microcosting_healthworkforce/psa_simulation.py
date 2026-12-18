@@ -93,6 +93,17 @@ Distribution = Annotated[
 ]
 
 
+def _support(distribution: Distribution) -> tuple[float, float]:
+    """Return closed support endpoints, including a constant normal draw."""
+    if isinstance(distribution, UniformDistribution | TriangularDistribution):
+        return distribution.lower, distribution.upper
+    if isinstance(distribution, GammaDistribution):
+        return 0.0, math.inf
+    if distribution.std_dev == 0:
+        return distribution.mean, distribution.mean
+    return -math.inf, math.inf
+
+
 class RowDecision(StrictPSAModel):
     """Choose one action for one exact workforce identity."""
 
@@ -116,11 +127,8 @@ class ProductiveTime(DrawApplication):
 
     def check_support(self, distribution: Distribution, baseline: pl.Series) -> None:
         """Check every possible effective fraction before starting a run."""
-        if isinstance(distribution, UniformDistribution | TriangularDistribution):
-            lower, upper = distribution.lower, distribution.upper
-        elif isinstance(distribution, NormalDistribution) and distribution.std_dev == 0:
-            lower = upper = distribution.mean
-        else:
+        lower, upper = _support(distribution)
+        if not math.isfinite(upper):
             message = "Explicit productive time requires bounded support"
             raise ValueError(message)
 
@@ -249,6 +257,28 @@ class PSAScenario(StrictPSAModel):
     application: DrawScope | ProductiveTime | Literal["all"] = "all"
     sharing: DrawSharing | Literal["common"] = "common"
     rank_pairing: RankPairing | None = None
+
+    def baseline_support(self, selected: pl.Series) -> dict[str, int]:
+        """Compare selected inputs with the distribution, never its sampled extrema."""
+        lower, upper = _support(self.distribution)
+        if not selected.dtype.is_numeric():
+            return {"below": 0, "within": 0, "above": 0, "unknown": len(selected)}
+        values = selected.cast(pl.Float64)
+        finite = values.filter(values.is_finite())
+        if (
+            isinstance(self.application, ProductiveTime)
+            and self.application.mode == "baseline_multiplier"
+        ):
+            # A multiplier of one preserves each validated positive fraction.
+            finite = pl.repeat(1.0, len(finite), eager=True)
+        below = int((finite < lower).sum())
+        above = int((finite > upper).sum())
+        return {
+            "below": below,
+            "within": len(finite) - below - above,
+            "above": above,
+            "unknown": len(selected) - len(finite),
+        }
 
     @model_validator(mode="after")
     def validate_scope(self) -> Self:

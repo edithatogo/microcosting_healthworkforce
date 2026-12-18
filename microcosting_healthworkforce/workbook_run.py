@@ -20,7 +20,7 @@ import pandera.polars as pa
 import polars as pl
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Mapping
+    from collections.abc import Callable, Mapping, Sequence
     from typing import TextIO
 
     from pandera.api.polars.types import PolarsData
@@ -51,6 +51,7 @@ from microcosting_healthworkforce.psa_simulation import (
     DrawScope,
     DrawSharing,
     ProductiveTime,
+    PSAScenario,
     SimulationSpec,
 )
 from microcosting_healthworkforce.rate_converter import convert_annual_cost_to_rates
@@ -399,9 +400,35 @@ class WorkforceRun:
             receipt["weight_basis"] = weight_basis
         return row_weights, weight_basis
 
+    def _psa_baselines(
+        self,
+        scenarios: Sequence[object],
+        masks: dict[str, pl.Series],
+    ) -> dict[str, object]:
+        """Audit each sampled input once, independently of weights and group count."""
+        mapping = parameter_mapping(self.formulas)
+        support: dict[str, dict[str, int]] = {}
+        summary: dict[str, object] = {"baseline_support": support}
+        for raw in scenarios:
+            scenario = PSAScenario.model_validate(raw)
+            name = scenario.parameter_to_vary
+            column = mapping[name]
+            selected = self.frame[column]
+            if column in masks:
+                selected = selected.filter(masks[column])
+            support[name] = scenario.baseline_support(selected)
+            if not selected.dtype.is_numeric():
+                continue
+            if name == "professional_development_allowance":
+                summary["allowance_zero_baseline_rows"] = int(selected.eq(0).sum())
+            elif name == "super_rate":
+                summary["distinct_baseline_super_rates"] = (
+                    selected.drop_nulls().n_unique()
+                )
+        return summary
+
     def _psa_recorder(
         self,
-        masks: dict[str, pl.Series],
         groups: dict[str, tuple[str, ...]],
         counts: Counter[str],
         stream: TextIO | None,
@@ -410,11 +437,6 @@ class WorkforceRun:
         mapping = parameter_mapping(self.formulas)
         time = mapping.get("productive_time_factor")
         allowance = mapping.get("professional_development_allowance")
-        rate = mapping.get("super_rate")
-
-        def baseline(column: str) -> pl.Series:
-            values = self.frame[column]
-            return values.filter(masks[column]) if column in masks else values
 
         def record(iteration: int, values: Mapping[str, float]) -> None:
             if time is not None and (time in values or time in groups):
@@ -424,19 +446,6 @@ class WorkforceRun:
             if allowance is not None and (allowance in values or allowance in groups):
                 counts["allowance_positive_draws"] += sum(
                     values[key] > 0 for key in groups.get(allowance, (allowance,))
-                )
-                if iteration == 1 and self.frame[allowance].dtype.is_numeric():
-                    counts["allowance_zero_baseline_rows"] = int(
-                        baseline(allowance).eq(0).sum(),
-                    )
-            if (
-                iteration == 1
-                and rate is not None
-                and (rate in values or rate in groups)
-                and self.frame[rate].dtype.is_numeric()
-            ):
-                counts["distinct_baseline_super_rates"] = (
-                    baseline(rate).drop_nulls().n_unique()
                 )
             if stream is not None:
                 row = {"iteration": iteration, "values_by_column": dict(values)}
@@ -518,7 +527,7 @@ class WorkforceRun:
                 record_time=record_time,
                 record_sharing=record_sharing,
                 record_weights=record_weights,
-                record_draw=self._psa_recorder(masks, groups, counts, stream),
+                record_draw=self._psa_recorder(groups, counts, stream),
                 seed=spec.seed,
                 row_weights=row_weights,
                 weight_basis=weight_basis,
@@ -549,6 +558,7 @@ class WorkforceRun:
             **({"scopes": scopes} if scopes else {}),
             **({"groups": declarations} if groups else {}),
             **({"productive_time": time_application} if time_application else {}),
+            **self._psa_baselines(scenarios, masks),
             **counts,
         }
         self._publish_psa(stage, receipt, hashes, psa)
