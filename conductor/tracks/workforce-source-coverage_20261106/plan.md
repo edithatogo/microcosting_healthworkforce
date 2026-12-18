@@ -4194,3 +4194,22 @@ unresolved interaction outside this case. Check meal treatment under
 25(vi)–(viii), rest under 25(ix) and employer-specific holiday choices
 under 30(iii)–(iv) on page 45. The supplied calendar must resolve the
 holiday dates. This comparison adds no new eligible employer or rate.
+
+### NSW nursing rest evidence — 18 December 2026
+
+- [x] Check the rest windows, exclusions, exceptions and pay consequences in C10152 clause 25(ix).
+
+The held [C10152 edition](https://www.health.nsw.gov.au/careers/conditions/Awards/nurses.pdf#page=38)
+distinguishes the gap between ordinary shifts in 25(ix)(a) from
+the preceding 24 hours in 25(ix)(b). Check the entire applicable window
+for a continuous break. Paragraph (c) requires an agreement or a shift
+exchange for the shorter threshold. Paragraph (d) counts availability
+and specified telephone counselling as off duty. Use actual duty times
+for the [rest assessment](../workforce-conditions-costing-v2_20261106/plan.md#nsw-nursing-rest-after-recall--18-december-2026).
+
+Clause 25(ix) protects ordinary pay during release and provides double
+rates for instructed resumption until release. Keep the scenario within
+the standard day shift and meal provisions in 4(iv)(a) and 4(ix) on
+pages 10–11. Check the separate 12-hour system in clause 5 on page 20
+and the shift and weekend premiums in clause 15 on page 30 before use.
+This review adds no employer, salary rate or calendar approval.

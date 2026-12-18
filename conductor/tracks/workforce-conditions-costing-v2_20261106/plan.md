@@ -4831,3 +4831,28 @@ and counselling charges replayed byte for byte.
 The previous workbook, release inputs and both source export receipts
 matched their saved hashes. The comparison did not re-extract wages,
 approve a payroll release or change the annual PSA.
+
+### NSW nursing rest after recall — 18 December 2026
+
+- [x] Assess continuous rest from duty and calculate reviewed release or directed-work payments after a short break.
+
+Commit `04b488894558c702d8161fbc57aea8e55b2ddea4` adds the
+[NSW nursing rest calculation](../../../docs/unit_quote_cli.md#nsw-nursing-rest-after-recall).
+The installed wheel matched all 54 saved synthetic comparisons at one
+microsecond below, exactly at and one microsecond above the eight-
+and ten-hour thresholds. Of these, 36 qualified. Treating minimum pay
+as actual work would have reversed all 36. In nine additional rostered
+day off examples, an earlier 13-hour 50-minute break qualified despite
+only nine hours since the final return.
+
+On Python 3.15.2, 149 focused tests passed. The installed CLI and API
+agreed on six boundary cases and three next-shift examples. For four
+ordinary hours, release preserved four hours of pay. A directed half
+hour followed by release yielded 4.5 hours of base pay and restarted
+rest. An unpaid half hour spanning the rest deadline reduced an
+eight-hour shift to 7.5 paid hours. Overlapping duty failed without
+output. Both earlier recall and availability results were byte-identical.
+
+Verified the workbook, unchanged release inputs and both export receipts
+by hash. This comparison does not qualify special rosters, establish
+payroll eligibility or change the annual PSA.

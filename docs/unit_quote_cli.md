@@ -502,6 +502,47 @@ retains 25 minutes of duty and 455 minutes of minimum payment additions.
 Each `segments` entry corresponds to one exact price row. Do not carry
 guarantee additions into working hours or rest calculations.
 
+## NSW nursing rest after recall
+
+Use `nsw_nursing_rest` or `price_nsw_nursing_rest` with a complete
+[recall request](#nsw-nursing-recall-after-leaving) in `recall` and a
+reviewed `window`. This mode already prices the recalls. Do not add
+their cost a second time.
+
+- Set `basis` to `standard_roster`. Document the applicable
+  [rest provision](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nsw-nursing-rest-evidence--18-december-2026)
+  and roster in `review`. Give offset-aware `starts_at` and `ends_at`.
+  For `scope` of `between_shifts`, use the end of ordinary work and
+  the next ordinary start. For `rostered_day_off` or
+  `nonordinary_weekend_or_holiday`, use the 24 elapsed hours immediately
+  before that start. The latter needs actual weekend or holiday recall.
+- Set `history_complete` to true only after checking all actual work.
+  Supply disjoint intervals of `other_duty` or an explicit empty list.
+  Exclude the recalls already listed, on-call availability, telephone
+  counselling and minimum payment additions.
+- The longest continuous break qualifies at ten hours. Only use
+  `exception` of `management_agreement` or `shift_exchange` with
+  `exception_evidence` for an eight-hour threshold.
+
+The result gives `longest_hours`, `required_hours`, `sufficient` and,
+if short, the initial `rest_until`. Omit `next_shift` for assessment
+alone. A shortfall does not prove an instruction to work.
+
+To price the next shift after a shortfall, supply `next_shift` with
+`starts_at` equal to the window end, exclusive `ends_at`, `evidence`
+and an `action`. Use `released` for ordinary pay during the protected
+absence, or `directed` with `directed_until` for double pay until
+release. The latter restarts the break at release. Use
+`payment.rest_until` for that revised deadline. The payment includes
+any remaining ordinary work once.
+
+Only price a reviewed ordinary weekday day shift of at most ten hours
+starting from 06:00 to before 10:00 in Sydney, without other premiums.
+Declare all `unpaid_meals` as 30–60 minute intervals after directed work.
+Supply `meal_review` for any breaks or a shift over five hours.
+Resolve worked meals, premium shifts and special rosters separately.
+See the [synthetic examples](../tests/test_nsw_nursing_on_call.py).
+
 ## SA medical scientist first aid
 
 Use `sa_first_aid` with the units CLI or call
