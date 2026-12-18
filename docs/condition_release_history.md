@@ -425,7 +425,7 @@ match both the published week and any stated share. When the share is
 absent, supply a separately reviewed basis. No fraction is assumed.
 
 For the [NT comparison](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-nursing-and-practitioner-salary-basis--18-december-2026),
-the numbered nursing points outside schools and the Aboriginal Health
+the annual nursing rows outside schools and the Aboriginal Health
 Practitioner rows use 2,280 minutes per week and `"12/313"`. Multiplying
 the week by 52 gives 1,976 hours, which would overstate the cost here.
 The salary divisor is exactly 5,947/3 hours. Keep any progression
@@ -435,6 +435,22 @@ threshold separate from the conversion.
 a snapshot or activity. The helper checks competing rows within the
 supplied batch. Confirm external variations, coverage and the employer's
 actual pay calendar separately. It does not award overtime or back pay.
+
+### Select an NT nursing rate
+
+For re-entry training use the listed annual amount. Applying 75% again
+would discount an already reduced salary. Verify the supervised program
+and its dates. Check advanced practice and the applicable year separately.
+
+For an undergraduate, choose the correct year and employment basis from
+the [student undertaking](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-training-advanced-practice-and-undergraduate-rates--18-december-2026).
+Table 2 gives fixed-period annual amounts with explicit calendar dates.
+Table 3 gives casual hourly amounts including the 22% loading. Use
+`published_wage_quote` with `"hour"` for the casual column. For example,
+two ordinary hours at the third-year rate on 15 August 2024 cost
+AUD 75.72 before any separately reviewed components. Do not add another
+loading or use that inclusive figure to calculate penalties. Establish
+the actual scope and date coverage before accepting a quote.
 
 ### Start a salary on a fixed date
 
