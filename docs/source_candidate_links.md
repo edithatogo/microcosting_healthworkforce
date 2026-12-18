@@ -224,6 +224,28 @@ An older missing edition can affect the history even when the current
 edition is available. A match establishes file identity only. Eligibility,
 effective dates and pricing decisions stay unchanged.
 
+To see which screening decisions depend on missing files, add
+`--follow-up` to the same check.
+
+```sh
+python -m microcosting_healthworkforce.source_coverage_handoff \
+  --root "$root" --verify-files "/private/path/source-recovery.csv" \
+  --follow-up --output "/private/path/source-actions.json"
+```
+
+Start with `file_recovery`. Each unmatched digest has one action for the
+evidence custodian and a list of all source IDs sharing that file.
+Use `affected_scopes` to find the detailed scopes that need it. In each
+`broad_scopes` entry, `file_check` counts distinct `held_files` and
+`matched_files`, including earlier editions. It lists `unmatched_sources`
+with a failed or missing file and `unheld_sources` without a registered
+file digest. Zero held files gives no evidence of a match.
+
+This combined report uses the same exit codes and file status as the
+standalone check. The original review actions, owners and exclusions
+remain in place. Check the costing candidate separately to identify
+which wage and allowance rows depend on missing files.
+
 ## Check the files used by a costing candidate
 
 Run the [successor export](condition_release_history.md) with the same
