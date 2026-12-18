@@ -842,7 +842,7 @@ def health_allowance_start(
         trigger_at=datetime(2026, 7, 1, tzinfo=zone),
         source_id=_AWARD,
         source_sha256=_DIGEST,
-        citation="MA000027 clauses 23.2 and 23.3(b), PR799308 and PR799465",
+        citation="MA000027 clause 23, July 2026 boundary, PR799308 and PR799465",
         reviewed=True,
     )
     return first_full_period(rule, periods, release.sources).starts_at

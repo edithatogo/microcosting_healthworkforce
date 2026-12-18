@@ -13,10 +13,16 @@ import pytest
 from pydantic import TypeAdapter
 
 from microcosting_healthworkforce.health_allowances import (
+    HealthActivityRequest,
     HealthAllowanceShift,
     HealthAllowanceWeek,
+    HealthExpenseWeek,
+    HealthHeatGroup,
+    HealthMealShift,
+    HealthTrip,
     HealthUniformLeave,
     HealthWeeklyRequest,
+    price_health_activity,
     price_health_weekly,
 )
 from microcosting_healthworkforce.health_overtime import (
@@ -40,6 +46,7 @@ from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.started_units import TimedExposure
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from microcosting_healthworkforce.unit_quotes_cli import (
+    HealthActivityRun,
     HealthOnCallRun,
     HealthOvertimeRun,
     HealthRestRun,
@@ -1189,3 +1196,270 @@ def test_weekly_history_is_consistent_across_weeks() -> None:
     ):
         with pytest.raises(ValueError, match=r"leave|knowledge|exposure"):
             price_health_weekly(rates, case)
+
+
+def _activity_prices() -> UnitQuoteRelease:
+    base = _release()
+    terms = (
+        ("heat-40-to-46", "hour_or_part", "0.61"),
+        ("heat-over-46", "hour_or_part", "0.73"),
+        ("meal", "occasion", "17.30"),
+        ("further-meal", "occasion", "15.60"),
+        ("tools", "week", "13.41"),
+        ("vehicle", "km", "1.01"),
+    )
+    prices = tuple(
+        base.quotes[0].model_copy(
+            update={
+                "quote_id": key,
+                "component": f"ma000027-{key}",
+                "unit": unit,
+                "amount": Decimal(amount),
+                "ends_on": _CALENDAR.effective_to,
+            },
+        )
+        for key, unit, amount in terms
+    )
+    return base.model_copy(update={"quotes": prices})
+
+
+def _activity(**changes: object) -> HealthActivityRequest:
+    return HealthActivityRequest.model_validate(
+        {
+            "calendar": _CALENDAR,
+            "pay_periods": _weekly_payroll(),
+            "quantity_kind": "analyst_assumption",
+            "history_complete": True,
+            "eligibility_verified": True,
+            "review": "Fictional appointment and separate work groups",
+            "heat": (),
+            "meals": (),
+            "weeks": (),
+            "trips": (),
+        }
+        | changes,
+    )
+
+
+def _heat(minutes: int, **changes: object) -> HealthHeatGroup:
+    return HealthHeatGroup.model_validate(
+        {
+            "entry_id": "exposure",
+            "work": (_span(_START, minutes),),
+            "site_since": date(1991, 8, 7),
+            "artificial": True,
+            "shade": True,
+            "employer_measured": True,
+            "celsius": Decimal("46.01"),
+            "rounding": "all_started_hours",
+            "rest_basis": "continuing_work",
+        }
+        | changes,
+    )
+
+
+def _meal(minutes: int, **changes: object) -> HealthMealShift:
+    return HealthMealShift.model_validate(
+        {
+            "entry_id": "overtime",
+            "work": (_span(_START, minutes),),
+            "shiftworker": False,
+            "usual_finish": _START,
+            "required": True,
+            "provision": "cash",
+            "same_day_requested": True,
+        }
+        | changes,
+    )
+
+
+def _expenses(**changes: object) -> HealthExpenseWeek:
+    return HealthExpenseWeek.model_validate(
+        {
+            "starts_on": _START.date(),
+            "tools": "chef_or_cook_missing_tools",
+            "board": "adult",
+            "cafeteria": True,
+        }
+        | changes,
+    )
+
+
+def _trip(**changes: object) -> HealthTrip:
+    return HealthTrip.model_validate(
+        {
+            "entry_id": "visit",
+            "day": _START.date(),
+            "km": Decimal("12.5"),
+            "own_vehicle": True,
+            "required": True,
+            "authorised": True,
+            "on_duty": True,
+        }
+        | changes,
+    )
+
+
+def test_activity_cli_reconciles_cost_cash_and_reductions(tmp_path: Path) -> None:
+    """Combine the five kinds of activity once and retain separate signs."""
+    case = _activity(
+        heat=(_heat(121),),
+        meals=(_meal(241),),
+        weeks=(_expenses(),),
+        trips=(_trip(),),
+    )
+    rates = _activity_prices()
+    payload = case.model_dump_json()
+    args, output = inputs(tmp_path, payload, rates)
+    assert_that(main(args) == 0)
+    run = TypeAdapter(HealthActivityRun).validate_json(output.read_bytes())
+    assert_that(run.request_sha256 == sha256(payload.encode()).hexdigest())
+    result = run.result
+    assert_that(result == price_health_activity(rates, case))
+    assert_that(result.rest_minutes == {"exposure": 20})
+    assert_that(result.prices.total == Fraction("61.125"))
+    (reduction,) = result.reductions
+    assert_that(reduction.board == -Fraction("36.83"))
+    assert_that(reduction.cafeteria == -Fraction("22.93"))
+    assert_that(result.total == Fraction("1.365"))
+
+
+def test_heat_exposure_separates_paid_rest_from_started_hours() -> None:
+    """Heat rest depends on actual work and temperature independently of cash."""
+    rates = _activity_prices()
+    for exposure, cash, minutes in (
+        (_heat(60), "0", 0),
+        (_heat(61, celsius=Decimal(40)), "0", 0),
+        (_heat(121, celsius=Decimal(46)), "1.83", 0),
+        (_heat(120), "1.46", 0),
+        (_heat(121, shade=False), "0", 20),
+        (_heat(121, artificial=False), "0", 20),
+        (_heat(121, site_since=date(1991, 8, 8)), "0", 20),
+        (_heat(240), "2.92", 20),
+        (_heat(240, rest_basis="completed_pairs"), "2.92", 40),
+        (_heat(241), "3.65", 40),
+    ):
+        result = price_health_activity(rates, _activity(heat=(exposure,)))
+        assert_that(result.total == Fraction(cash))
+        assert_that(result.rest_minutes == {"exposure": minutes})
+
+
+def test_meal_charges_worked_time_once_per_shift() -> None:
+    """A gap, paid guarantee or earlier work must not create another meal."""
+    rates = _activity_prices()
+    split = (_span(_START, 60), _span(_START + timedelta(hours=4), 1))
+    for shift, cash in (
+        (_meal(60), "0"),
+        (_meal(61, usual_finish=_START + timedelta(minutes=1)), "0"),
+        (_meal(61, work=split), "17.30"),
+        (_meal(240), "17.30"),
+        (_meal(241, shiftworker=True, usual_finish=None), "32.90"),
+        (_meal(241, provision="return_home"), "0"),
+        (_meal(241, required=False), "0"),
+        (_meal(240, provision="supplied"), "0"),
+        (_meal(241, provision="supplied", further_after_supply=True), "15.60"),
+        (_meal(241, provision="supplied", further_after_supply=False), "0"),
+    ):
+        assert_that(
+            price_health_activity(rates, _activity(meals=(shift,))).total
+            == Fraction(cash),
+        )
+
+
+def test_weekly_expenses_and_travel_have_independent_conditions() -> None:
+    """Only one board category per week and only the authorised duty distance."""
+    rates = _activity_prices()
+    trainee = _expenses(board="trainee", tools="tools_provided", cafeteria=False)
+    later = _expenses(
+        starts_on=_START.date() + timedelta(weeks=1),
+        board="none",
+        tools="other_role",
+        cafeteria=False,
+    )
+    case = _activity(weeks=(later, trainee))
+    result = price_health_activity(rates, case)
+    assert_that(result.total == -Fraction("16.64"))
+    assert_that(result.prices.total == 0)
+    for flag in ("own_vehicle", "required", "authorised", "on_duty"):
+        trip = _trip(**{flag: False})
+        assert_that(price_health_activity(rates, _activity(trips=(trip,))).total == 0)
+
+
+def test_activity_refuses_unreviewed_or_duplicated_work() -> None:
+    """Require bounded dates, complete decisions, and distinct weekly groups."""
+    rates = _activity_prices()
+    overnight = (_span(_START.replace(hour=23), 121),)
+    with pytest.raises(ValueError, match="overlapping work"):
+        _heat(61, work=(_span(_START, 1), _span(_START, 2)))
+    for error, case in (
+        ("unique entry", _activity()),
+        (
+            "reviewed eligibility",
+            _activity(weeks=(_expenses(),), history_complete=False),
+        ),
+        (
+            "reviewed eligibility",
+            _activity(weeks=(_expenses(),), eligibility_verified=False),
+        ),
+        (
+            "expense weeks",
+            _activity(weeks=(_expenses(), _expenses(starts_on=date(2026, 12, 4)))),
+        ),
+        ("cafeteria", _activity(weeks=(_expenses(board="none"),))),
+        (
+            "covered activity",
+            _activity(weeks=(_expenses(starts_on=date(2026, 12, 28)),)),
+        ),
+        ("unique entry", _activity(trips=(_trip(), _trip()))),
+        ("first full pay", _activity(trips=(_trip(day=date(2026, 7, 1)),))),
+        (
+            "knowledge date",
+            _activity(
+                trips=(_trip(day=date(2026, 12, 13)),),
+                quantity_kind="observed_use",
+            ),
+        ),
+        ("measurement", _activity(heat=(_heat(61, employer_measured=False),))),
+        ("service at", _activity(heat=(_heat(61, site_since=date(2027, 1, 1)),))),
+        (
+            "overlapping groups",
+            _activity(heat=(_heat(61), _heat(62, entry_id="other"))),
+        ),
+        ("usual finish", _activity(meals=(_meal(61, shiftworker=True),))),
+        ("usual finish", _activity(meals=(_meal(61, usual_finish=None),))),
+        ("further payment", _activity(meals=(_meal(241, provision="supplied"),))),
+        ("further payment", _activity(meals=(_meal(61, further_after_supply=True),))),
+    ):
+        with pytest.raises(ValueError, match=error):
+            price_health_activity(rates, case)
+    early = rates.quotes[1].model_copy(update={"ends_on": date(2026, 12, 2)})
+    clipped = rates.model_copy(update={"quotes": (early,)})
+    with pytest.raises(ValueError, match="published"):
+        price_health_activity(clipped, _activity(heat=(_heat(121, work=overnight),)))
+    wrong = rates.quotes[-1].model_copy(update={"amount": Decimal("1.00")})
+    with pytest.raises(ValueError, match="published"):
+        price_health_activity(
+            rates.model_copy(update={"quotes": (wrong,)}),
+            _activity(trips=(_trip(),)),
+        )
+
+
+def test_activity_uses_elapsed_time_and_groups_before_rounding() -> None:
+    """The skipped hour and a real break do not inflate either cash trigger."""
+    zone = ZoneInfo("Australia/Sydney")
+    start = datetime(2026, 10, 4, 1, tzinfo=zone)
+    hour = TimedExposure(starts_at=start, ends_at=start + timedelta(hours=2))
+    calendar = _CALENDAR.model_copy(update={"timezone": zone.key})
+    rates = _activity_prices()
+    for work, cost in (
+        ((hour,), "0"),
+        ((_span(start + timedelta(hours=3), 1), hour), "18.76"),
+    ):
+        case = _activity(
+            heat=(_heat(1, work=work),),
+            meals=(_meal(1, work=work, usual_finish=start),),
+            calendar=calendar,
+        )
+        result = price_health_activity(rates, case)
+        assert_that(result.total == Fraction(cost))
+        assert_that(result.rest_minutes == {"exposure": 0})
