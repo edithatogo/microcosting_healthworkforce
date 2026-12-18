@@ -4742,3 +4742,25 @@ vehicle. For board, distinguish the adult and trainee alternatives and
 review the additional cafeteria deduction separately. The
 [installed check](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-schedule-d-import--19-december-2026)
 preserves those questions and leaves eligibility unresolved.
+
+### Health industry activity evidence — 19 December 2026
+
+The [private Schedule D comparison](#health-industry-schedule-d-evidence--19-december-2026)
+supplied six unit prices and three signed reductions for the
+[activity replay](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-activity-replay--19-december-2026).
+We checked the following conditions against clause 23 of the
+[registered MA000027 edition](../../reviews/workforce-national-award-sources.json).
+
+| Clause | What to check for each appointment |
+| --- | --- |
+| 23.2(a)(i)–(iii) | Employer measurement, service at this site before 8 August 1991, artificial heat, shade and over one hour of work. Assess the separate paid rest provision above 46°C independently of the cash conditions. |
+| 23.3(d) | Board and lodging supplied by the employer, full adult rate or trainee basis, and any additional purchase at ruling cafeteria rates. |
+| 23.3(e) | Required overtime after the usual finish or on a shift, supply of an adequate meal with facilities, ability to return home and the further meal review. Record any same-day payment request. |
+| 23.3(g) | Chef or cook lacking necessary tools. Preserve the July 2024 rate reference separately from the common comparison window. |
+| 23.3(h)(i) | Required, authorised use of a personal vehicle on duty. The comparison uses the minimum rate. |
+
+Review grouping and the treatment of exact rest boundaries and supplied
+meals before applying a result. Actual fares, accommodation and meals
+under 23.3(h)(ii)–(iii) need separate evidence of the agreed standard
+and reasonable expense. No eligibility, payment or safety decision
+follows from the fictional comparisons.

@@ -1995,3 +1995,154 @@ eligible leave. The end date is exclusive. The reviewed `share` is one
 for full weeks. For partial weeks the model adds the reviewed fraction
 to the shift amount before applying the uniform cap. Confirm this
 treatment for the appointment. Keep all activity outside leave.
+
+## Health industry activity and board
+
+Use `price_health_activity(release, request)` from
+[`health_allowances`](../microcosting_healthworkforce/health_allowances.py)
+or the units CLI with mode `health_activity`. The signed `total`
+combines the positive `prices.total` and the two signed amounts in
+each weekly reduction. Add it once to any separate wage comparison.
+Keep `rest_minutes` separate from cash.
+
+Use an accepted AUD release for the [reviewed edition](../conductor/tracks/workforce-source-coverage_20261106/plan.md#health-industry-activity-evidence--19-december-2026).
+Each needed quote must cover its complete group. This comparison
+starts at the first full pay period from 1 July 2026. Earlier
+tools history needs separate review. For each row below, prefix the
+component with `ma000027-`.
+
+| Component | Unit | AUD |
+| --- | --- | ---: |
+| `heat-40-to-46` | `hour_or_part` | 0.61 |
+| `heat-over-46` | `hour_or_part` | 0.73 |
+| `meal` | `occasion` | 17.30 |
+| `further-meal` | `occasion` | 15.60 |
+| `tools` | `week` | 13.41 |
+| `vehicle` | `km` | 1.01 |
+
+This fictional request gives AUD 2.19 for heat, 32.90 for meals,
+13.41 for tools and 12.625 for distance. Board and cafeteria costs
+reduce the amount by AUD 36.83 and 22.93 respectively. The exact
+net adjustment is AUD 1.365. The separate rest result is 20 minutes.
+
+```json
+{
+  "calendar": {
+    "calendar_id": "fictional-calendar",
+    "citation": "Synthetic holiday for testing",
+    "complete": true,
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-01-01",
+    "holidays": [
+      "2026-12-07"
+    ],
+    "jurisdiction": "QLD",
+    "locality": "Brisbane",
+    "source_id": "calendar",
+    "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "timezone": "Australia/Brisbane"
+  },
+  "eligibility_verified": true,
+  "heat": [
+    {
+      "artificial": true,
+      "celsius": "46.01",
+      "employer_measured": true,
+      "entry_id": "heat",
+      "rest_basis": "continuing_work",
+      "rounding": "all_started_hours",
+      "shade": true,
+      "site_since": "1991-08-07",
+      "work": [
+        {
+          "ends_at": "2026-12-01T10:01:00+10:00",
+          "starts_at": "2026-12-01T08:00:00+10:00"
+        }
+      ]
+    }
+  ],
+  "history_complete": true,
+  "meals": [
+    {
+      "entry_id": "extra",
+      "provision": "cash",
+      "required": true,
+      "same_day_requested": true,
+      "shiftworker": false,
+      "usual_finish": "2026-12-02T08:00:00+10:00",
+      "work": [
+        {
+          "ends_at": "2026-12-02T12:01:00+10:00",
+          "starts_at": "2026-12-02T08:00:00+10:00"
+        }
+      ]
+    }
+  ],
+  "mode": "health_activity",
+  "pay_periods": {
+    "boundaries": [
+      "2026-06-29T00:00:00+10:00",
+      "2026-07-06T00:00:00+10:00",
+      "2026-07-13T00:00:00+10:00"
+    ],
+    "calendar_id": "weekly",
+    "complete": true
+  },
+  "quantity_kind": "analyst_assumption",
+  "review": "Fictional complete duties, approved work groups, weekly board and eligible travel.",
+  "trips": [
+    {
+      "authorised": true,
+      "day": "2026-12-02",
+      "entry_id": "trip",
+      "km": "12.5",
+      "on_duty": true,
+      "own_vehicle": true,
+      "required": true
+    }
+  ],
+  "weeks": [
+    {
+      "board": "adult",
+      "cafeteria": true,
+      "starts_on": "2026-12-01",
+      "tools": "chef_or_cook_missing_tools"
+    }
+  ]
+}
+```
+
+Enter one appointment per request. Use an empty array for any unused
+activity. Supply unique IDs, complete intervals and the reason for
+grouping them. Gaps, paid rest and recall guarantees do not count
+as work. An observed history must finish by the knowledge date.
+The request retains its original evidence type. The quantities
+derived under these scenario rules are analyst assumptions.
+
+- **Heat.** Use one employer-measured temperature per reviewed group.
+  For service at this site before 8 August 1991, artificial heat in
+  shade above 40°C and over one hour of work, `all_started_hours`
+  counts every started hour from the beginning. The higher band starts
+  above 46°C. At that temperature, over two hours of work also triggers
+  a separate rest calculation regardless of cash eligibility.
+  `continuing_work` counts breaks followed by more work.
+  `completed_pairs` includes a final complete two-hour block once the
+  threshold is exceeded. At exactly four hours these choices yield
+  20 and 40 minutes respectively. Confirm the interpretation separately.
+- **Meals.** Include both meal quotes. Enter actual overtime for one
+  shift. Omit `usual_finish` for a shiftworker. Otherwise only work
+  after that instant counts toward the first threshold of more than
+  one hour. `return_home` excludes both amounts. `cash` includes a
+  further amount above four hours of actual overtime. `supplied`
+  replaces the first payment. For a qualifying supplied meal above
+  four hours, set `further_after_supply` explicitly after review.
+  `same_day_requested` records timing evidence only.
+- **Weeks.** Supply the weekly tools quote for each complete, aligned
+  week. Only `chef_or_cook_missing_tools` earns that amount.
+  `tools_provided` and `other_role` give zero. The same checked
+  edition supplies the board reductions. Select `adult`, `trainee`
+  (AUD 16.64) or `none`. Cafeteria requires board. Keep reductions
+  outside the [direct payment grid](condition_release_history.md#keep-weekly-conditions-separate-from-unit-prices).
+- **Trips.** Enter each positive distance once. The minimum applies
+  only when all four travel facts hold. Keep other reimbursements
+  and any higher agreed amount separate.
