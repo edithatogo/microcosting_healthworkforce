@@ -1,9 +1,9 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """NSW public nurses C10152 clauses 4, 12 and 25."""
 
-from calendar import SUNDAY
+from calendar import SATURDAY, SUNDAY
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from fractions import Fraction
 from itertools import pairwise
@@ -329,15 +329,19 @@ def _check_calendar(release: UnitQuoteRelease, calendar: HolidayCalendar) -> Non
             raise ValueError(msg)
 
 
-def _split_recall(r: NswNursingRecall, calendar: HolidayCalendar) -> list[datetime]:
+def _check_dates(r: TimedExposure, calendar: HolidayCalendar) -> None:
     first = r.starts_at.astimezone(_SYDNEY).date()
     last = (r.ends_at - timedelta.resolution).astimezone(_SYDNEY).date()
     if not calendar.effective_from <= first <= last < calendar.effective_to:
-        msg = "Recall exceeds the reviewed calendar"
+        msg = "Interval exceeds the reviewed calendar"
         raise ValueError(msg)
     if _rate_year(first) < _FIRST_YEAR or _rate_year(last) > _LAST_YEAR:
-        msg = "Recall outside the C10152 rate years"
+        msg = "Interval outside the C10152 rate years"
         raise ValueError(msg)
+
+
+def _duty_cuts(r: TimedExposure, calendar: HolidayCalendar) -> list[datetime]:
+    _check_dates(r, calendar)
     cuts = {r.starts_at}
     cursor = r.starts_at
     for part in local_day_portions(r, _SYDNEY):
@@ -352,6 +356,12 @@ def _split_recall(r: NswNursingRecall, calendar: HolidayCalendar) -> list[dateti
     return sorted(cuts)
 
 
+def _holiday_at(when: datetime, calendar: HolidayCalendar) -> bool:
+    return when.astimezone(_SYDNEY).date() in calendar.holidays or any(
+        p.starts_at <= when < p.ends_at for p in calendar.part_day_holidays
+    )
+
+
 def _weighted(
     hours: Fraction,
     prior: Fraction,
@@ -359,9 +369,7 @@ def _weighted(
     calendar: HolidayCalendar,
 ) -> Fraction:
     day = when.astimezone(_SYDNEY).date()
-    if day in calendar.holidays or any(
-        p.starts_at <= when < p.ends_at for p in calendar.part_day_holidays
-    ):
+    if _holiday_at(when, calendar):
         return hours * Fraction(5, 2)
     if day.weekday() == SUNDAY:
         return hours * 2
@@ -370,7 +378,7 @@ def _weighted(
 
 
 def _segments(r: NswNursingRecall, calendar: HolidayCalendar) -> list[NswRecallSegment]:
-    cuts = _split_recall(r, calendar)
+    cuts = _duty_cuts(r, calendar)
     quantity = quantify_recall(
         r.recall_id,
         r.ends_at - r.starts_at,
@@ -392,7 +400,7 @@ def _segments(r: NswNursingRecall, calendar: HolidayCalendar) -> list[NswRecallS
     rows: list[NswRecallSegment] = []
     prior = Fraction()
     for start, end in pairwise(cuts):
-        hours = Fraction((end - start) // timedelta.resolution, _HOUR_US)
+        hours = _hours(end - start)
         increment = extra if start <= at < end else Fraction()
         weighted = _weighted(hours, prior, start, calendar) + _weighted(
             increment,
@@ -410,9 +418,11 @@ def _segments(r: NswNursingRecall, calendar: HolidayCalendar) -> list[NswRecallS
 def _salary_quantity(
     release: UnitQuoteRelease,
     request: NswNursingRecallRequest,
-    segment: NswRecallSegment,
+    label: str,
+    start: datetime,
+    weighted_hours: Fraction,
 ) -> QuoteQuantity:
-    day = segment.starts_at.astimezone(_SYDNEY).date()
+    day = start.astimezone(_SYDNEY).date()
     if request.quantity_kind == "observed_use" and day > release.as_known_on:
         msg = "Observed duty exceeds the knowledge date"
         raise ValueError(msg)
@@ -430,10 +440,10 @@ def _salary_quantity(
         msg = f"Require the dated C10152 weekly salary for {day}"
         raise ValueError(msg)
     return QuoteQuantity(
-        quantity_id=f"{segment.recall_id}:{segment.starts_at.isoformat()}",
+        quantity_id=f"{label}:{start.isoformat()}",
         quote_id=salary.quote_id,
         unit="week",
-        quantity=segment.weighted_hours / _WEEKLY_HOURS,
+        quantity=weighted_hours / _WEEKLY_HOURS,
         valued_on=day,
         quantity_kind="analyst_assumption",
         basis=request.roster_review,
@@ -451,5 +461,255 @@ def price_nsw_nursing_recall(
     segments = tuple(
         row for r in request.checked_returns() for row in _segments(r, request.calendar)
     )
-    quantities = tuple(_salary_quantity(release, request, s) for s in segments)
+    quantities = tuple(
+        _salary_quantity(release, request, s.recall_id, s.starts_at, s.weighted_hours)
+        for s in segments
+    )
     return NswNursingRecallResult(request, segments, price_units(release, quantities))
+
+
+_PRIOR_DAY = timedelta(hours=24)
+
+
+class NswRestShift(TimedExposure):
+    """One ordinary weekday day shift, with all unpaid breaks declared."""
+
+    action: Literal["released", "directed"]
+    evidence: str
+    directed_until: AwareDatetime | None = None
+    unpaid_meals: tuple[TimedExposure, ...] = ()
+    meal_review: str | None = None
+
+    def paid_cuts(
+        self,
+        calendar: HolidayCalendar,
+        released: datetime,
+        until: datetime,
+    ) -> list[datetime]:
+        """Refuse rates or roster patterns outside the reviewed ordinary case."""
+        if not time(6) <= self.starts_at.astimezone(_SYDNEY).time() < time(
+            10,
+        ) or self.ends_at - self.starts_at > timedelta(hours=10):
+            msg = "Require a standard day shift of at most ten hours"
+            raise ValueError(msg)
+        if (
+            self.unpaid_meals or self.ends_at - self.starts_at > timedelta(hours=5)
+        ) and not self.meal_review:
+            msg = "Require meal review and all unpaid intervals for this shift"
+            raise ValueError(msg)
+        cuts = {*_duty_cuts(self, calendar), released, min(self.ends_at, until)}
+        prior = released
+        for meal in sorted(self.unpaid_meals, key=lambda m: m.starts_at):
+            if not (
+                self.starts_at < meal.starts_at
+                and prior <= meal.starts_at
+                and meal.ends_at < self.ends_at
+                and timedelta(minutes=30) <= meal.ends_at - meal.starts_at <= _HOUR
+            ):
+                msg = (
+                    "Require disjoint unpaid meals inside the shift after directed duty"
+                )
+                raise ValueError(msg)
+            cuts.update((meal.starts_at, meal.ends_at))
+            prior = meal.ends_at
+        return sorted(cuts)
+
+    @model_validator(mode="after")
+    def check_instruction(self) -> Self:
+        """Require a real release time only for instructed early resumption."""
+        if (self.action == "directed") != (self.directed_until is not None):
+            msg = "Specify the release instant only for directed work"
+            raise ValueError(msg)
+        if (
+            self.directed_until is not None
+            and not self.starts_at < self.directed_until.astimezone(UTC) <= self.ends_at
+        ):
+            msg = "Directed work must end within the supplied shift"
+            raise ValueError(msg)
+        return self
+
+
+class NswRestWindow(TimedExposure):
+    """Complete history ending at the scheduled start of the next ordinary shift."""
+
+    basis: Literal["standard_roster"]
+    scope: Literal[
+        "between_shifts",
+        "nonordinary_weekend_or_holiday",
+        "rostered_day_off",
+    ]
+    review: str
+    history_complete: bool
+    other_duty: tuple[TimedExposure, ...]
+    exception: Literal["management_agreement", "shift_exchange"] | None = None
+    exception_evidence: str | None = None
+    next_shift: NswRestShift | None = None
+
+    @model_validator(mode="after")
+    def check_history(self) -> Self:
+        """Keep exceptions and window definitions distinct."""
+        if not self.history_complete:
+            msg = "Require complete actual duty history"
+            raise ValueError(msg)
+        if (
+            self.scope != "between_shifts"
+            and self.ends_at - self.starts_at != _PRIOR_DAY
+        ):
+            msg = "Require a window of exactly 24 elapsed hours"
+            raise ValueError(msg)
+        if (self.exception is None) != (self.exception_evidence is None):
+            msg = "An eight-hour exception requires a reason and its evidence"
+            raise ValueError(msg)
+        if self.next_shift is not None and self.next_shift.starts_at != self.ends_at:
+            msg = "The paid shift must start at the end of the rest window"
+            raise ValueError(msg)
+        return self
+
+
+class NswNursingRestRequest(QuoteModel):
+    """One reviewed recall series with the surrounding history of actual duty."""
+
+    mode: Literal["nsw_nursing_rest"] = "nsw_nursing_rest"
+    recall: NswNursingRecallRequest
+    window: NswRestWindow
+
+
+@dataclass(frozen=True)
+class NswRestPayment:
+    """Only the following ordinary block, including any directed double rate."""
+
+    rest_until: datetime
+    directed_hours: Fraction
+    protected_hours: Fraction
+    prices: UnitQuoteResult
+
+
+@dataclass(frozen=True)
+class NswNursingRestResult:
+    """Preserve both the pre-shift finding and any subsequent instruction."""
+
+    recall: NswNursingRecallResult
+    window: NswRestWindow
+    longest_hours: Fraction
+    required_hours: int
+    sufficient: bool
+    rest_until: datetime | None
+    payment: NswRestPayment | None
+
+
+def _hours(elapsed: timedelta) -> Fraction:
+    return Fraction(elapsed // timedelta.resolution, _HOUR_US)
+
+
+def _rest_gaps(
+    recall: NswNursingRecallResult,
+    window: NswRestWindow,
+) -> tuple[timedelta, datetime]:
+    """Use only actual work. No recall minimum becomes an interval."""
+    if window.scope == "nonordinary_weekend_or_holiday" and not any(
+        segment.ends_at > window.starts_at
+        and (
+            segment.starts_at.astimezone(_SYDNEY).weekday() >= SATURDAY
+            or _holiday_at(segment.starts_at, recall.request.calendar)
+        )
+        for segment in recall.segments
+    ):
+        msg = "Require weekend or holiday recall duty within the selected window"
+        raise ValueError(msg)
+    intervals = sorted(
+        (r.starts_at, r.ends_at) for r in (*recall.request.recalls, *window.other_duty)
+    )
+    cursor = window.starts_at
+    longest = timedelta(0)
+    for start, end in intervals:
+        if (
+            end > window.ends_at
+            or end <= window.starts_at
+            or (start < window.starts_at and window.scope == "between_shifts")
+        ):
+            msg = "Actual duty falls outside the selected rest window"
+            raise ValueError(msg)
+        effective_start = max(start, window.starts_at)
+        if effective_start < cursor:
+            msg = "Actual duty must not overlap"
+            raise ValueError(msg)
+        longest = max(longest, effective_start - cursor)
+        cursor = end
+    return max(longest, window.ends_at - cursor), cursor
+
+
+def _rest_payment(
+    release: UnitQuoteRelease,
+    request: NswNursingRestRequest,
+    until: datetime | None,
+    required: timedelta,
+) -> NswRestPayment | None:
+    shift = request.window.next_shift
+    if shift is None:
+        return None
+    if until is None:
+        msg = "No short-rest payment for a sufficient break before this shift"
+        raise ValueError(msg)
+    start = shift.starts_at
+    resumed_until = start
+    if shift.directed_until is not None:
+        resumed_until = shift.directed_until.astimezone(UTC)
+        until = resumed_until + required
+    calendar = request.recall.calendar
+    cuts = shift.paid_cuts(calendar, resumed_until, until)
+    rows: list[QuoteQuantity] = []
+    protected = Fraction()
+    for a, b in pairwise(cuts):
+        if any(m.starts_at <= a < m.ends_at for m in shift.unpaid_meals):
+            continue
+        if a.astimezone(_SYDNEY).weekday() >= SATURDAY or _holiday_at(a, calendar):
+            msg = "Use a reviewed ordinary weekday shift without other premiums"
+            raise ValueError(msg)
+        hours = _hours(b - a)
+        if a < resumed_until:
+            kind = "directed"
+            hours *= 2
+        elif a < until:
+            kind = "protected"
+            protected += hours
+        else:
+            kind = "ordinary"
+        rows.append(_salary_quantity(release, request.recall, kind, a, hours))
+    return NswRestPayment(
+        until,
+        _hours(resumed_until - start),
+        protected,
+        price_units(release, tuple(rows)),
+    )
+
+
+def price_nsw_nursing_rest(
+    release: UnitQuoteRelease,
+    request: NswNursingRestRequest,
+) -> NswNursingRestResult:
+    """Assess C10152 clause 25(ix) separately from availability and cash minima."""
+    request = NswNursingRestRequest.model_validate(request.model_dump())
+    recall = price_nsw_nursing_recall(release, request.recall)
+    window = request.window
+    end = window.next_shift.ends_at if window.next_shift else window.ends_at
+    if (
+        request.recall.quantity_kind == "observed_use"
+        and (end - timedelta.resolution).astimezone(_SYDNEY).date()
+        > release.as_known_on
+    ):
+        msg = "Observed rest history exceeds the knowledge date"
+        raise ValueError(msg)
+    _check_dates(window, request.recall.calendar)
+    longest, last_end = _rest_gaps(recall, window)
+    hours = 8 if window.exception else 10
+    required = timedelta(hours=hours)
+    until = None if longest >= required else last_end + required
+    return NswNursingRestResult(
+        recall,
+        window,
+        _hours(longest),
+        hours,
+        until is None,
+        until,
+        _rest_payment(release, request, until, required),
+    )
