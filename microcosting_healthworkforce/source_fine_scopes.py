@@ -6,6 +6,7 @@ mechanism. A missing date is unknown; it does not mean an open interval.
 """
 
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import TYPE_CHECKING, Literal, Self
 lazy from collections.abc import Mapping
 lazy from datetime import date
@@ -33,6 +34,40 @@ _DIMENSIONS = (
 )
 
 
+class AdvertisedSalary(BaseModel):
+    """Store quoted endpoints separately from an appointed pay point."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    source_id: str
+    source_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    lower_aud: str = Field(pattern=r"^(0|[1-9][0-9]*)\.[0-9]{2}$")
+    upper_aud: str = Field(pattern=r"^(0|[1-9][0-9]*)\.[0-9]{2}$")
+    period: Literal["year", "unstated"]
+    pro_rata: bool
+
+    @model_validator(mode="after")
+    def valid_range(self) -> Self:
+        """Reject reversed or nonpositive advertised ranges."""
+        if not 0 < Decimal(self.lower_aud) <= Decimal(self.upper_aud):
+            msg = "Expected a positive ordered advertised range"
+            raise ValueError(msg)
+        return self
+
+    def check_source(self, record: SourceRecord, jurisdiction: str) -> None:
+        """Require the same dated posting even if the registry is revised."""
+        if (
+            record.kind != "employer advertisement"
+            or record.holding != "held"
+            or record.authority != "primary"
+            or record.applicability != "unresolved"
+            or record.published_on is None
+            or record.sha256 != self.source_sha256
+            or record.jurisdiction != jurisdiction
+        ):
+            msg = "Expected a matching held employer advertisement"
+            raise ValueError(msg)
+
+
 class FineScope(BaseModel):
     """A declared target; null dimensions remain unresolved, not wildcards."""
 
@@ -52,6 +87,21 @@ class FineScope(BaseModel):
     effective_from: date | None = None
     effective_to: date | None = None
     source_ids: tuple[str, ...] = ()
+    advertised_salary: AdvertisedSalary | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
+
+    @model_validator(mode="after")
+    def linked_advertisement(self) -> Self:
+        """Keep the posting in the scope's file verification chain."""
+        if (
+            self.advertised_salary
+            and self.advertised_salary.source_id not in self.source_ids
+        ):
+            msg = "Salary advertisement must be linked to the scope"
+            raise ValueError(msg)
+        return self
 
     @field_validator(
         "scope_id",
@@ -185,13 +235,16 @@ def review_fine_scopes(
     if any(link.broad not in decisions for link in inventory.links):
         msg = "Link refers to an unknown broad target"
         raise ValueError(msg)
-    source_ids = {source.source_id for source in sources.records}
+    by_id = {source.source_id: source for source in sources.records}
     linked_sources = {
         identity for item in inventory.targets for identity in item.source_ids
     }
-    if not linked_sources <= source_ids:
+    if not linked_sources <= by_id.keys():
         msg = "Scope refers to an unknown source"
         raise ValueError(msg)
+    for target in inventory.targets:
+        if ad := target.advertised_salary:
+            ad.check_source(by_id[ad.source_id], target.jurisdiction)
     linked_broad = {link.broad for link in inventory.links}
     return FineScopeReview(
         scope_ids=tuple(sorted(item.scope_id for item in inventory.targets)),

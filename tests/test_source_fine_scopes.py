@@ -8,6 +8,7 @@ import pytest
 from pydantic import ValidationError
 
 from microcosting_healthworkforce.source_fine_scopes import (
+    AdvertisedSalary,
     FineScope,
     FineScopeInventory,
     FineScopeLink,
@@ -137,8 +138,23 @@ def test_published_victorian_review_keeps_study_scopes_unresolved() -> None:
         reviews / "workforce-costing-scope-20261130.csv",
     )
     result = review_fine_scopes(decisions, inventory, sources)
+    ads = {t.scope_id: t for t in inventory.targets if t.advertised_salary}
     assert_that(
-        set(result.scope_ids)
+        set(ads)
+        == {
+            "vic-mcri-project-officer",
+            "vic-mcri-finance-analyst",
+            "vic-mcri-bioinformatician",
+            "vic-mcri-research-assistant",
+            "vic-vcgs-communications",
+            "vic-vcgs-scientist",
+            "vic-vcgs-technician",
+            "vic-vcgs-software-lead",
+            "vic-vcgs-senior-bioinformatics",
+        },
+    )
+    assert_that(
+        set(result.scope_ids) - ads.keys()
         == {
             "victorian-study-administration",
             "victorian-study-bioinformatics",
@@ -149,7 +165,12 @@ def test_published_victorian_review_keeps_study_scopes_unresolved() -> None:
     )
     assert_that(all(record.applicability == "unresolved" for record in sources.records))
     assert_that(
-        {record.source_id for record in sources.records if record.holding == "held"}
+        {
+            source_id
+            for target in inventory.targets
+            if target.scope_id not in ads
+            for source_id in target.source_ids
+        }
         == {
             "mcri-athena-swan-2023",
             "vcgs-2021-bioinformatics-comparator",
@@ -165,10 +186,94 @@ def test_published_victorian_review_keeps_study_scopes_unresolved() -> None:
             {"employer", "classification", "pay_point", "effective_from"}.issubset(
                 missing,
             )
-            for missing in result.missing_dimensions.values()
+            for key, missing in result.missing_dimensions.items()
+            if key not in ads
         ),
     )
     assert_that(
         len(result.unlinked_broad)
         == len(decisions) - len({link.broad for link in inventory.links}),
     )
+
+    assert_that(all(record.holding == "held" for record in sources.records))
+    assert_that(
+        all(
+            {"effective_from", "pay_point"}.issubset(result.missing_dimensions[key])
+            for key in ads
+        ),
+    )
+    assert_that({item.source_id for item in sources.records} == set(result.source_ids))
+    assert_that(
+        {
+            k
+            for k, t in ads.items()
+            if t.advertised_salary and t.advertised_salary.period == "unstated"
+        }
+        == {
+            "vic-vcgs-software-lead",
+            "vic-vcgs-senior-bioinformatics",
+            "vic-mcri-research-assistant",
+        },
+    )
+    assert_that(
+        {
+            k
+            for k, t in ads.items()
+            if t.advertised_salary and t.advertised_salary.pro_rata
+        }
+        == {"vic-mcri-project-officer"},
+    )
+    assert_that(
+        {k for k, t in ads.items() if not t.classification}
+        == {"vic-mcri-project-officer", "vic-mcri-finance-analyst"},
+    )
+
+
+def test_advertised_salary_requires_exact_held_posting() -> None:
+    """Reject ambiguous money and a substituted, unrelated or undated posting."""
+    ad = AdvertisedSalary(
+        source_id="ad",
+        source_sha256="a" * 64,
+        lower_aud="100.00",
+        upper_aud="200.00",
+        period="year",
+        pro_rata=False,
+    )
+    for value in ("99.99", "100.001", "100", "0.00"):
+        with pytest.raises(ValidationError):
+            AdvertisedSalary.model_validate(ad.model_dump() | {"upper_aud": value})
+    broad = GapTarget("QLD", "medical", "private")
+    target = FineScope(
+        scope_id="role",
+        jurisdiction="QLD",
+        source_ids=("ad",),
+        advertised_salary=ad,
+    )
+    inventory = FineScopeInventory(
+        targets=(target,),
+        links=(FineScopeLink(scope_id="role", broad=broad),),
+    )
+    posting = source(
+        source_id="ad",
+        kind="employer advertisement",
+        published_on=date(2025, 12, 1),
+        applicability="unresolved",
+    )
+    for change in (
+        {"sha256": "b" * 64},
+        {"jurisdiction": "VIC"},
+        {"kind": "agreement"},
+        {"published_on": None},
+        {"authority": "secondary"},
+        {"applicability": "verified"},
+    ):
+        registry = SourceRegistry(records=(posting.model_copy(update=change),))
+        with pytest.raises(ValueError, match="advertisement"):
+            review_fine_scopes({broad: _decision()}, inventory, registry)
+    with pytest.raises(ValidationError, match="linked"):
+        FineScope(
+            scope_id="role",
+            jurisdiction="QLD",
+            source_ids=("different",),
+            advertised_salary=ad,
+        )

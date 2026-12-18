@@ -35,8 +35,8 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 480
-_SOURCE_RECORD_COUNT = 314
+_FINE_SCOPE_COUNT = 489
+_SOURCE_RECORD_COUNT = 328
 _NSW_LAB_AWARDS = (
     "nsw-professional-salaries-2021-archive",
     "nsw-professional-salaries-2022-archive",
@@ -56,10 +56,10 @@ _SA_MEDICAL_REVISIONS = (
 )
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
-    710,
+    719,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
-    307,
+    321,
 )
 
 

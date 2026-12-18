@@ -165,6 +165,19 @@ def test_same_salary_links_in_both_reports(
     assert_that(not bundle.exists())
     main([*args, "--wage-candidates", HISTORICAL_WAGES])
     follow_data = _DOC.validate_json(report.read_bytes())
+    hits = TypeAdapter(list[dict[str, str]]).validate_python(
+        follow_data["advertised_salary_matches"],
+    )
+    assert_that(
+        sorted((m["cell"], m["scope_id"], m["bound"]) for m in hits)
+        == [
+            ("V4", "vic-mcri-finance-analyst", "lower"),
+            ("V4", "vic-mcri-project-officer", "lower"),
+            ("V7", "vic-mcri-finance-analyst", "lower"),
+            ("V7", "vic-mcri-project-officer", "lower"),
+            ("X6", "vic-mcri-finance-analyst", "upper"),
+        ],
+    )
     refs = TypeAdapter(list[dict[str, JsonValue]]).validate_python(
         follow_data["workbook_references"],
     )
