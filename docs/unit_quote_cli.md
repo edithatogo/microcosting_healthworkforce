@@ -449,6 +449,72 @@ progression uses AUD 2,683.90 and AUD 2,712.40. The exact total is AUD
 `53963/20`.
 [Published operational rates](https://www.health.qld.gov.au/hrpolicies/wage-rates/operational)
 
+## NSW nursing ordinary shifts
+
+Use `nsw_nursing_shifts` or `price_nsw_nursing_shifts` to cost ordinary
+paid work for one reviewed worker. The result includes the base salary
+share. Adding it to a full salary or to rest protection for the same
+hours would double count pay.
+
+Use the same accepted NSW AUD weekly salary quotes and Sydney holiday
+calendar as [recall](#nsw-nursing-recall-after-leaving). Set `pay_basis`
+to `weekly_salary_only_38h` only after checking the divisor and absence
+of all-purpose additions. Supply `quantity_kind`, `roster_review` and
+true `eligibility_verified` and `history_complete` declarations.
+Check coverage, roster limits, other assignments, substitution dates and
+payroll decisions against the [held edition](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nsw-nursing-ordinary-shift-evidence--18-december-2026).
+
+Supply `shifts` in order with distinct `shift_id` values and offset-aware
+`starts_at` and exclusive `ends_at`. Use the full shift for the start
+band. Supply `unpaid_meals` as disjoint internal intervals of 30 to
+60 minutes. Include `meal_review` whenever there is an unpaid meal or
+the shift spans over five hours. Check paid breaks separately. Pricing
+uses elapsed paid time, up to ten hours for day and afternoon starts or
+eleven for night starts. Use at least two paid hours per permanent
+part-time or casual start. Shorter starts require separate minimum review.
+
+| Sydney start on a weekday | Extra on ordinary hours |
+| --- | --- |
+| 04:00 to before 06:00 | 10% |
+| 06:00 to before 10:00 | None |
+| 10:00 to before 13:00 | 10% |
+| 13:00 to before 16:00 | 12.5% |
+| 16:00 to before 04:00 | 15% before the reviewed change, then 20% |
+
+For the last band supply `night_periods` when the weekday premium
+applies. Include the complete fortnightly boundaries at Sydney midnight
+covering 1 July 2025 through the end of the first full period starting
+on or after that date. The comparison uses the shift start for the
+night percentage, even across the change. The weekly salary follows
+each paid date. A Sunday night continuing into Monday retains the
+original start band on Monday.
+
+Choose one `basis` for the roster. For the two under-38-hour cases the
+weekday shift premium requires a start before 06:00 or a finish after
+18:00. Weekday casual loading adds ten percentage points separately.
+Saturday and Sunday replace those additions with total factors of
+1.5 and 1.75. A worked public holiday overrides both, including inside
+a part-day holiday.
+
+| Basis | Worked holiday calculation |
+| --- | --- |
+| `full_time_seven_day` | 1.5 times ordinary salary |
+| `full_time_four_week` or `permanent_part_time` | Supply `holiday_election` for a shift with paid holiday work |
+| `casual_under_38h` | 2.5 times ordinary salary without casual loading |
+
+With `leave`, price 1.5 times actual holiday hours and account for
+leave separately. With `cash`, price base hours worked plus 1.5 times
+at least four holiday hours. The minimum adds premium only. For either
+election use one shift per worked holiday and one holiday date per shift.
+Multiple starts or dates need review. Omit the election in all other cases.
+
+For example, the [fictional roster](../tests/test_nsw_nursing_on_call.py)
+pays a casual worker AUD 40 per base hour from Friday 21:00 to Saturday
+03:00 with a 23:45 to 00:15 unpaid meal. At the later night rate, Friday
+costs AUD 143 and Saturday costs AUD 165. The two price rows correspond
+to 5.5 hours worked. Each `segments` entry records the paid interval,
+total multiplier and any separate holiday minimum balance.
+
 ## NSW nursing on-call periods
 
 Use `nsw_nursing_on_call` or `price_nsw_nursing_on_call` for one worker on

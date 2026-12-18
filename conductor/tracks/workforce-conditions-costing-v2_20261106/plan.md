@@ -5048,3 +5048,26 @@ Removing only that metadata reproduced all other fields in both
 exports. The file-verified selection retained 4,396 wage rows,
 209 allowance rows and 99 matched files. The full candidate still
 has one missing file. No wage or employment condition was approved.
+
+### NSW nursing ordinary shifts — 18 December 2026
+
+- [x] Price ordinary work across shift, weekend, holiday and July boundaries using the reviewed salary scope.
+
+Implementation `bb591c6d3f3c` prices [ordinary shifts](../../../docs/unit_quote_cli.md#nsw-nursing-ordinary-shifts)
+with the existing salary, holiday, meal and first-full-period checks.
+The [source comparison](../workforce-source-coverage_20261106/plan.md#nsw-nursing-ordinary-shift-evidence--18-december-2026)
+keeps eligibility open.
+
+All 87 focused tests passed on Python 3.15.2, along with Ruff,
+strict type checks and Bandit. The clean installed wheel agreed
+exactly with a separate minute calculation on 1,176 two-hour shifts
+across four employment cases, seven start dates, fourteen start times
+and three salary years. All 154 weekday night comparisons matched
+across fourteen fictional payroll calendars.
+
+The installed CLI and API agreed on 36 roster entries, three holiday
+cash cases and two shifts across July changes. Two, four and five
+paid holiday hours used four, four and five premium hours respectively.
+The second start on the same elected holiday failed without output.
+Five prior availability, recall and rest outputs were byte-identical.
+No historical workbook amount, source decision or PSA input changed.
