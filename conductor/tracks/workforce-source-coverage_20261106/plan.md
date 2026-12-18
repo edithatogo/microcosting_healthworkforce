@@ -4080,3 +4080,36 @@ were unchanged. None of the 576 defaults became eligible.
 
 See the [workbook comparison](../workforce-conditions-costing-v2_20261106/plan.md#allowances-without-a-verified-unit--18-december-2026)
 and [uncertainty check](../workforce-modernization_20261106/plan.md#queensland-development-allowance-assumptions--18-december-2026).
+
+### Development conditions behind recorded zeros — 18 December 2026
+
+- [x] Check dated sources for the non-Queensland roles with recorded zeros.
+
+Implementation `552c0c5e3cad`. All 16 zeros in the development column now
+link to historical evidence. Keep a distinction between the study's source,
+a comparator for a similar role and the terms for a particular appointment.
+
+| Cells | Review evidence and remaining decision |
+| --- | --- |
+| R4, R7 | [VCGS technician](https://static.ethicaljobs.com.au/media/1656291062_kDFQF_.pdf#page=2) and [bioinformatics](https://static.ethicaljobs.com.au/media/1624405276_2j6YL_.pdf#page=1) comparators. The former mentions development activity. Neither identifies the study's exact job and pay scale. |
+| R5 | [Scientist agreement, clauses 73 and 75](https://moynehealth.vic.gov.au/wp-content/uploads/2023/07/2021-2025-Medical-Scientists-Pharmacists-and-Psychologists-Victorian-Public-Sector-Single-Interest-Employers-Enterprise-Agr.pdf#page=114). Check the November 2022 changeover, approved leave and actual expenses supported by receipts. |
+| R6 | [Section 3, clauses 12–15](https://westernhealth.org.au/sites/default/files/2025-08/Health%20Allied-%20Managers%20and%20Admin%20Enterprise%20Agreement%202021-2025.pdf#page=244). Identify the employer before selecting a study or professional leave provision. The employer list omits VCGS and MCRI. |
+| R10–R13 | [SA salaried agreement, clauses 21–22](https://www.saet.sa.gov.au/app/uploads/2021/12/SA-Public-Sector-EA-Salaried-2021-ET-21-05787.pdf#page=25). Check the qualification, accreditation and agency requirements. Separate an application from approved leave and reimbursement. For R11 also review study leave under the [scientist award, clause 8.1.5](https://web.archive.org/web/20231020173014id_/https://www.saet.sa.gov.au/app/uploads/2023/07/279p-Award-July-2023.pdf#page=28). |
+| R16–R19 | [Conditions award, clause 42](https://irc.nsw.gov.au/documents/industrial-gazette/2022/041122ig.pdf#page=57). The technical and [administrative](https://irc.nsw.gov.au/documents/industrial-gazette/2022/201022ig.pdf#page=15) awards refer to it through clause 4. Review the scientist and bioinformatics appointments separately. |
+| R28–R31 | Check the salary stream in [PACTS 2020](https://downloads.wairc.wa.gov.au/agreements/wah028.pdf#page=53) and [PACTS 2022](https://downloads.wairc.wa.gov.au/agreements/wah036.pdf#page=48). Both list Medical Scientist. Confirm actual coverage before calculating hours. |
+
+The [NSW register](../../reviews/workforce-nsw-public-sources.json)
+records three archived leave policies. Each cover page identifies the
+next edition. [PD2019_010](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2019_010.pdf#page=39)
+was rescinded on 9 March 2022, [PD2022_006](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2022_006.pdf#page=46)
+on 15 February 2023 and [PD2023_006](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2023_006.pdf#page=45)
+on 18 December 2023. R16–R19 cite the March 2022 edition. Check specific
+award provisions first. Separate employer-required training from tertiary
+study, and time off from fees. Keep staff specialist funding separate.
+
+Poppler and MuPDF agreed on the selected passages across 28 pages.
+Three SA scan pages (25–27) were checked visually against the OCR.
+The installed source check matched 275 of 307 fingerprints across 314
+source IDs. It returned 1 for the same 32 missing files affecting 40
+detailed scopes. All 480 scopes, 710 links and 576 default exclusions
+remained unchanged.

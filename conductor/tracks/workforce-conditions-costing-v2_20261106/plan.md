@@ -4703,3 +4703,30 @@ data digest and comparing the payloads with the previous exports isolated
 the four source records, their indexing and input hash, the four workbook
 citations and the two allowance batches. The two additional costing files
 are the 2022 and 2024 policies. Retain the earlier editions for comparison.
+
+### Recorded zero development inputs — 18 December 2026
+
+- [x] Keep leave and expense conditions distinct from an annual cash amount in the workbook comparison.
+
+Implementation `552c0c5e3cad`. The [zero review](../workforce-source-coverage_20261106/plan.md#development-conditions-behind-recorded-zeros--18-december-2026)
+added 28 links to 11 distinct documents. The 16 comparisons remain
+unassessed. Removing the March 2022 policy stopped export at R16.
+No reference amount, unit or cash difference was inferred.
+
+The installed [WA hours calculation](../../../docs/condition_release_history.md#review-development-leave-in-hours)
+matched 120 comparisons across two PACTS editions, three constant
+fractions, five opening balances and four usage levels. With 12 hours
+carried at half time, 5.5 approved hours left 10.5 hours. At a fictional
+AUD 43.31 per hour, the snapshot and two dated events valued the used
+time at AUD 238.205 before rounding. Changing the second rate to AUD
+46.27 for the last 3.5 hours gave AUD 248.565. The unit quote CLI and API
+agreed exactly. These values represent time already taken. They do not
+increase salary or cash out the balance.
+
+On Python 3.15.2, 125 focused tests passed along with Ruff, strict
+type checks and Bandit. Both installed exports preserved the previous
+workbook lineage, schedule rows, screening decisions and nine nonzero
+comparisons. The two VCGS comparators and PD2022_006 join the costing
+file check. The selected 4,144 wages and 205 allowances matched 97 files
+(exit 0). The complete 4,291 wages and 247 allowances still require
+AE534347 (97 matched and one missing, exit 1).
