@@ -9,7 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 from microcosting_healthworkforce.source_fine_scopes import (
     FineScopeInventory,
@@ -20,6 +20,13 @@ from microcosting_healthworkforce.source_gaps import load_scope_review
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.source_scope_report import summarize_scope_review
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
+lazy from microcosting_healthworkforce.config import LABOUR_PRICES_SHEET
+lazy from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
+lazy from microcosting_healthworkforce.workbook_salaries import (
+    HISTORICAL_WAGES,
+    HISTORICAL_WAGES_SHA256,
+    review_salaries,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Collection
@@ -269,6 +276,51 @@ def load_coverage_handoff(root: Path) -> SourceCoverageHandoff:
     )
 
 
+def _link_salaries(
+    report: dict[str, object],
+    sources: SourceRegistry,
+    root: Path,
+    workbook: Path,
+) -> None:
+    """Join by cell identity, keeping the historical actions and file statuses."""
+    path = (root / HISTORICAL_WAGES).resolve()
+    if not path.is_relative_to(root.resolve()):
+        msg = "Historical wages must be within the coverage root"
+        raise ValueError(msg)
+    catalog = read_workbook_catalog(workbook, sheet_names=(LABOUR_PRICES_SHEET,))
+    salaries = review_salaries(catalog, path.read_bytes(), sources)
+    rows = TypeAdapter(list[dict[str, object]]).validate_python(
+        report["workbook_references"],
+    )
+    if {row["cell"] for row in rows} != salaries.keys():
+        msg = "Historical salary references must match the screening register"
+        raise ValueError(msg)
+    families = {
+        "Lab technician": "technical_assistant",
+        "Medical scientist": "health_science_pathology",
+        "Admin staff": "administrative_managerial",
+        "Bioinformatics staff": "health_science_pathology",
+        "Pathologists": "medical",
+    }
+    target_rows = TypeAdapter(list[dict[str, str]])
+    for row in rows:
+        salary = salaries[str(row["cell"])]
+        targets = target_rows.validate_python(row["linked_broad_scopes"])
+        if not targets or any(
+            target["jurisdiction"] != salary.jurisdiction
+            or target["profession_family"] != families[salary.personnel]
+            for target in targets
+        ):
+            msg = "Salary reference jurisdiction or profession differs from screening"
+            raise ValueError(msg)
+        row["salary"] = asdict(salary)
+        row["depends_on"] = salary.source_ids
+    report["workbook_references"] = rows
+    report["salary_workbook_sha256"] = catalog.sha256
+    inputs = TypeAdapter(dict[str, str]).validate_python(report["input_sha256"])
+    report["input_sha256"] = inputs | {HISTORICAL_WAGES: HISTORICAL_WAGES_SHA256}
+
+
 def main() -> None:
     """Write a new report from the manifest and its declared metadata inputs."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -285,7 +337,14 @@ def main() -> None:
         action="store_true",
         help="write follow-up actions, optionally with --verify-files",
     )
+    parser.add_argument(
+        "--salary-workbook",
+        type=Path,
+        help="compare historical pay points with the retained workbook in --follow-up",
+    )
     args = parser.parse_args()
+    if args.salary_workbook is not None and not args.follow_up:
+        parser.error("--salary-workbook requires --follow-up")
     handoff = load_coverage_handoff(args.root)
     if args.verify_files is not None:
         payload = handoff.verify_files(
@@ -296,6 +355,13 @@ def main() -> None:
         payload = build_source_follow_up(handoff, args.root)
     else:
         payload = handoff.payload()
+    if args.salary_workbook is not None:
+        _link_salaries(
+            payload,
+            handoff.portfolio.sources,
+            args.root,
+            args.salary_workbook,
+        )
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(payload, stream, indent=2, sort_keys=True, allow_nan=False)
         stream.write("\n")

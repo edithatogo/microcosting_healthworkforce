@@ -21,6 +21,10 @@ from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
 from microcosting_healthworkforce.workbook_development import review_development
 from microcosting_healthworkforce.workbook_input_lineage import trace_workbook_inputs
+from microcosting_healthworkforce.workbook_salaries import (
+    HISTORICAL_WAGES_SHA256,
+    review_salaries,
+)
 from microcosting_healthworkforce.workbook_superannuation import review_superannuation
 lazy from microcosting_healthworkforce.workbook_catalog import WorkbookCatalog
 
@@ -215,6 +219,11 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         action="store_true",
         help="compare historical contribution rates without assigning eligibility",
     )
+    parser.add_argument(
+        "--salary-crosswalk",
+        action="store_true",
+        help="compare salary endpoints with the selected historical wage file",
+    )
     return parser.parse_args(argv)
 
 
@@ -247,6 +256,30 @@ def _add_crosswalks(
         changes.append("Review the development column and distinguish unmatched zeros.")
 
 
+def _salary_crosswalk(
+    raw_wages: list[bytes],
+    catalog: WorkbookCatalog,
+    files: CandidateSourceFiles,
+) -> dict[str, object]:
+    """Use the same selected bytes for the crosswalk and the wage batch."""
+    historical = next(
+        (
+            raw
+            for raw in raw_wages
+            if sha256(raw).hexdigest() == HISTORICAL_WAGES_SHA256
+        ),
+        None,
+    )
+    if historical is None:
+        msg = "Select the reviewed historical wage file with --wage-candidates"
+        raise ValueError(msg)
+    salaries = review_salaries(catalog, historical, files.registry)
+    for cell, row in salaries.items():
+        for source_id in row.source_ids:
+            files.link(source_id, "salary", cell)
+    return {cell: asdict(row) for cell, row in salaries.items()}
+
+
 def main(argv: list[str] | None = None) -> None:
     """Write a candidate or its source report without replacing an existing file."""
     args = _parse_args(argv)
@@ -269,6 +302,9 @@ def main(argv: list[str] | None = None) -> None:
     }
     changes = ["Bind the historical field dispositions and reviewed source handoff."]
     _add_crosswalks(args, catalog, files, data, changes)
+    if args.salary_crosswalk:
+        data["salary_crosswalk"] = _salary_crosswalk(raw_wages, catalog, files)
+        changes.append("Compare historical salary endpoints without selecting wages.")
     wage_batches, wage_changes = _wage_batches(raw_wages, files)
     changes.extend(wage_changes)
     if len(wage_batches) == 1:
