@@ -1633,7 +1633,8 @@ shorter than two hours crossing a date or holiday boundary, set
 `minimum_at` to a reviewed instant inside that return to value the
 balance. Otherwise omit it. No extra worked interval is created.
 For the following roster see [rest after overtime](#health-industry-rest-after-overtime).
-Review time off in lieu, travel and other payments separately.
+See [time off](#health-industry-time-off) for an alternative to cash.
+Review travel and other payments separately.
 [Worked examples and refusal cases](../tests/test_health_overtime.py)
 
 ## Health industry rest after overtime
@@ -1701,3 +1702,82 @@ includes both `overtime.prices.total` and the roster's `prices.total`.
   hours use the applicable minimum multiplied by 2 or 2.5 for casuals.
 
 See [source and limits](../conductor/tracks/workforce-source-coverage_20261106/plan.md#health-industry-rest-evidence--19-december-2026).
+
+## Health industry time off
+
+Use `price_health_time_off(release, request)` or CLI mode
+`health_time_off`. Supply the unchanged
+[30-minute recall example](#health-industry-overtime-and-recall)
+as `overtime` and this object as `agreement`.
+
+```json
+{
+  "agreed_at": "2026-12-02T17:00:00+10:00",
+  "agreement_id": "fictional-record",
+  "allocation": "oldest_worked_first",
+  "as_at": "2026-12-08T09:00:00+10:00",
+  "covered": [
+    {
+      "ends_at": "2026-12-02T16:30:00+10:00",
+      "starts_at": "2026-12-02T16:00:00+10:00"
+    }
+  ],
+  "expiry_basis": "six_month_anniversary_midnight",
+  "history_complete": true,
+  "periods": {
+    "boundaries": [
+      "2026-12-01T00:00:00+10:00",
+      "2026-12-08T00:00:00+10:00",
+      "2026-12-15T00:00:00+10:00"
+    ],
+    "calendar_id": "weekly",
+    "complete": true
+  },
+  "record_retained": true,
+  "requested_at": "2026-12-07T09:00:00+10:00",
+  "review": "Fictional written agreement, pay periods and leave allocation verified",
+  "taken": [
+    {
+      "ends_at": "2026-12-03T09:15:00+10:00",
+      "starts_at": "2026-12-03T09:00:00+10:00"
+    }
+  ],
+  "terms_verified": true
+}
+```
+
+The agreement covers half an hour. The employee takes 15 minutes
+and requests payment for the remaining 15 on 7 December. The returned
+pay period runs from 8 December up to 15 December, exclusive. The
+original overtime price is AUD 43.665 per hour. The 90-minute guarantee
+outside the agreement contributes AUD 65.4975 and the request adds
+AUD 10.91625. The exact overtime cash total is AUD 76.41375.
+
+Use `cash_total` once. The original `overtime.prices.total` is the
+cash-only comparison. `banked_value` values hours still available at
+their original rates. The result does not price ordinary wages during
+leave, determine payroll rounding or deduct payments already made.
+
+For one appointment and one agreement per pay period, supply the
+complete reviewed duties together. Each `covered` interval must fall
+within work actually performed. Mark `terms_verified` only after checking
+the written agreement, voluntary consent, dates, hours, entitlement to
+request payment and timing. Keep the signed record private. Confirm that
+no credit or absence is allocated elsewhere. The agreement must follow
+the final duty supplied. Include every agreed absence through `as_at`
+in `taken`. The model applies the following explicit assumptions.
+
+- Allocate absences in time order against the oldest unexpired hours.
+  One elapsed hour worked earns one hour off. Keep any recall guarantee
+  above actual work in cash.
+- Close each credit at local midnight starting the six-month anniversary
+  of its work date, using the last day of a shorter month. A period
+  beginning at that instant follows the expired window. A request made
+  exactly at a period start belongs to the new period.
+- Supply consecutive reviewed pay boundaries through the end of each
+  required following period. A request for the remaining balance
+  (`requested_at`), expiry or termination (`terminated_at`) triggers
+  cash once, at the original dated rate. A termination trigger has no
+  ordinary next-period assignment. Review final payment separately.
+
+See [agreement evidence and limits](../conductor/tracks/workforce-source-coverage_20261106/plan.md#health-industry-time-off-evidence--19-december-2026).

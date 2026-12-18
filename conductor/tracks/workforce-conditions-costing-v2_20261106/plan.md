@@ -961,6 +961,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [installed calculations](#health-industry-overtime-and-recall--19-december-2026).
   - [x] Price MA000027 rest after overtime, directed work and protected ordinary hours.
     See the [rest replay](#health-industry-rest-after-overtime--19-december-2026).
+  - [x] Value agreed MA000027 time off, outstanding hours and payment triggers.
+    See the [agreement replay](#health-industry-time-off--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5244,3 +5246,23 @@ The replay does not decide individual entitlement, another interruption
 of protected rest or arrangements for time off instead of payment.
 Private replay receipt SHA-256
 `74a925edb5161b1b742785e223b9fe4e985e68ad5eb4f8f3c309bf7d351fda3d`.
+
+### Health industry time off — 19 December 2026
+
+Implementation `8ec6755e2b43` reconciles
+[one written agreement](../../../docs/unit_quote_cli.md#health-industry-time-off)
+with the original cash comparator. The
+[source review](../workforce-source-coverage_20261106/plan.md#health-industry-time-off-evidence--19-december-2026)
+separates clause terms from allocation and expiry assumptions.
+
+On Python 3.15.2, 43 focused tests passed. A clean wheel matched
+1,125 synthetic agreements across 45 pay points, five employment and
+price combinations, and five outcomes. The checks covered banked,
+used, requested, expired and termination balances. Each case reconciled
+cash, unused credits and used hours valued at the original rates.
+All six CLI results matched the API. All nine previous rest and overtime
+CLI outputs matched byte for byte. The CLI refused to bank the entire
+two-hour minimum for a 30-minute recall without writing output.
+The calculation excludes ordinary pay during leave and settlement
+of past payments. Private replay receipt SHA-256
+`54ccae21523c38e0513a8451c7e38af30a1c7fca6e0d86c40591a394c9d23469`.

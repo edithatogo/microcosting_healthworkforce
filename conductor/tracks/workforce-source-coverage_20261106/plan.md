@@ -4651,3 +4651,24 @@ the instruction and the actual release against the individual roster.
 [Installed checks](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-rest-after-overtime--19-december-2026)
 use fictional appointments. Applicability stays unresolved. No new
 source, employment decision or time-off agreement was recorded.
+
+### Health industry time off evidence — 19 December 2026
+
+Checked clauses 21 and 25.5 in the
+[held edition](#health-industry-overtime-evidence--19-december-2026).
+The written terms identify the hours worked and when, agreement to
+time off, the option to request payment and its timing. Check the
+separate pay-period record, retention, free agreement and agreed time
+of use. Keep employment records private.
+
+One hour of overtime worked provides one hour of time off. The six-month
+window runs from the work. For unused hours a request or expiry leads
+to payment in the following pay period at the original overtime rate.
+Clause 25.5(k) also covers unused hours on termination. Check final
+payment under clause 21.3 separately, including any applicable orders.
+
+The [scenario](../../../docs/unit_quote_cli.md#health-industry-time-off)
+explicitly selects oldest-first use, the anniversary boundary and cash
+for the unworked recall guarantee. These choices need review for a
+real appointment. The [replay](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-time-off--19-december-2026)
+records no change in source applicability or payroll status.
