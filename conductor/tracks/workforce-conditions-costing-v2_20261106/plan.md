@@ -1209,8 +1209,8 @@ AUD 1,010, including AUD 900 in expenses. The wheel and source archive contain
 the reviewed runtime bytes and exclude source PDFs and workbooks. Outgoing-history
 and hosted qualification are separate checkpoints.
 
-- [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
-  - [ ] Independently inspect sampled and material numeric/rule citations and full
+- [~] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
+  - [~] Independently inspect sampled and material numeric/rule citations and full
     release diffs; report source verification separately from model-method acceptance.
 
 
@@ -4856,3 +4856,37 @@ output. Both earlier recall and availability results were byte-identical.
 Verified the workbook, unchanged release inputs and both export receipts
 by hash. This comparison does not qualify special rosters, establish
 payroll eligibility or change the annual PSA.
+
+### Cost candidate comparison — 18 December 2026
+
+- [x] Account for every change from the full candidate to the file-matched selection.
+
+At `c5a3af3426d6`, the comparison checked each exported batch against
+its original input, including the units, date rules, citations and gaps.
+Count each printed amount once per row, unit and dated column. A wage row
+can have more than one unit and an allowance row can span several dates.
+
+| Selection | Wage rows | Wage amounts | Allowance rows | Allowance amounts |
+| --- | ---: | ---: | ---: | ---: |
+| Full | 4,543 | 4,931 | 251 | 597 |
+| File-matched | 4,396 | 4,784 | 209 | 392 |
+| Difference | 147 | 147 | 42 | 205 |
+
+Three of the 91 input batches depend on the missing original NT medical
+agreement AE534347. Schedule 1.1 accounts for 147 salaries and the
+ordinary-hours reference for 124 of them. Schedule 1.2 accounts for 160
+amounts in 33 rows. Nine specialist callback rows contribute 45 hourly
+amounts. Of the 352 amounts, 23 salaries, 30 allowances and nine callback
+amounts are historical comparisons.
+
+Removing those batches and recomputing the data digest reproduced the
+entire smaller candidate. Removing their three source references and
+one missing file from the dependency report also reproduced the smaller
+report after updating its status and data digest. The other 88 batches,
+workbook lineage, funding, crosswalks and coverage decisions were unchanged.
+
+The [source check](../workforce-source-coverage_20261106/plan.md#price-source-check--18-december-2026)
+covers the file-matched candidate. Keep the full candidate incomplete
+until the exact agreement is recovered. Continue to exclude the ten
+[amounts without a verified unit](#allowances-without-a-verified-unit--18-december-2026)
+from direct pricing. The payroll and scientific reviews remain open.
