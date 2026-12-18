@@ -1584,8 +1584,15 @@ def test_nt_research_nursing_and_practitioner_pay_bases() -> None:
         for w in batch.records
         if w.source_id == nurse and ", point " in w.classification
     }
-    assert_that(set(hours[nurse].wage_candidate_ids) == numbered)
-    for name, count in ((nurse, 136), (practitioner, 124)):
+    annual = {
+        w.candidate_id
+        for w in batch.records
+        if w.source_id == nurse and "year" in w.amounts_aud
+    }
+    expected_numbered = 34 * 4
+    assert_that(len(numbered) == expected_numbered and numbered < annual)
+    assert_that(set(hours[nurse].wage_candidate_ids) == annual)
+    for name, count in ((nurse, 160), (practitioner, 124)):
         rule = hours[name]
         assert_that(len(rule.wage_candidate_ids) == count)
         assert_that(rule.minutes_per_week == 38 * 60)
@@ -1605,3 +1612,30 @@ def test_nt_research_nursing_and_practitioner_pay_bases() -> None:
         and w.trigger_on == date(2025, 8, 9)
     ]
     assert_that(advertised == ["123717", "128048", "132915", "134257"])
+
+
+def test_nt_nursing_training_and_student_columns() -> None:
+    """Keep published training amounts and inclusive casual rates intact."""
+    root = Path(__file__).resolve().parents[1]
+    path = root / "conductor/reviews/workforce-held-public-wage-source-rates.json"
+    batch = PublishedWageCandidates.model_validate_json(path.read_bytes())
+    rows = [
+        w
+        for w in batch.records
+        if w.source_id == "nt-nurses-midwives-agreement-2022-2026"
+    ]
+    casual = [w for w in rows if "hour" in w.amounts_aud]
+    assert_that(all("includes 22% casual loading" in w.citation for w in casual))
+    assert_that(all(w.date_basis == "calendar" for w in casual))
+    assert_that(
+        [w.amounts_aud["hour"] for w in casual]
+        == ["33.90", "34.92", "35.96", "37.04", "35.68", "36.75", "37.86", "38.99"],
+    )
+    assert_that(
+        [
+            w.amounts_aud["year"]
+            for w in rows
+            if w.classification == "RN in Training 75%"
+        ]
+        == ["55367", "57028", "58739", "60501"],
+    )

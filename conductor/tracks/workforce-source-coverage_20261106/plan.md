@@ -3932,3 +3932,26 @@ used fictional review evidence for the earlier service and kept the
 back pay, the actual roster or precedence of the calendar dates.
 The source inventory, matched files and unresolved appointments
 remain as recorded in the preceding review.
+
+### NT training, advanced practice and undergraduate rates — 18 December 2026
+
+- [x] Verify the remaining NT nursing rates and keep annual and hourly pricing distinct. `52aa4fb030a4`
+
+Two PDF readers confirmed the eight training and eight advanced
+practice salaries in AE520978, Schedule 3 Table 1 on page 114.
+Clause 19 on page 24 refers to a supervised three-month re-entry
+program. The listed training salaries are AUD 1.75 to 3.75 higher than
+75% of the corresponding printed base points. Preserve the printed
+values and check the applicable basis before use.
+
+The [held agreement](../../reviews/workforce-public-sector-sources.json)
+includes a separate undergraduate undertaking on PDF page 122.
+The rendered Tables 2 and 3 confirmed eight fixed-period annual rates
+and eight casual hourly rates. The third-year casual entry for
+15 August 2024 reads AUD 37.86. Text extraction dropped the decimal.
+The Table 3 note on page 115 identifies the 22% loading as included.
+See also clause 21 and Schedule 1 clauses 1.2.1 and 1.2.3.
+
+The [cost comparison](../workforce-conditions-costing-v2_20261106/plan.md#nt-training-advanced-practice-and-undergraduate-rates--18-december-2026)
+keeps the program, classification, supervision, student year and
+individual eligibility open. No wage value or trigger changed.

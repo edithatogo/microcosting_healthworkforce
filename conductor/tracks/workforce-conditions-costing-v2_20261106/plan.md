@@ -4546,3 +4546,30 @@ For every new interval the helper refused unverified sources, missing
 or incomplete retrospective cover, a missing next rule, an extra day
 at the old price and conflicting hours or shares. The 68 focused tests
 passed. All real appointments and salary releases remain unapproved.
+
+### NT training, advanced practice and undergraduate rates — 18 December 2026
+
+- [x] Verify the remaining NT nursing rates and keep annual and hourly pricing distinct. `52aa4fb030a4`
+
+The [rate selection guide](../../../docs/condition_release_history.md#select-an-nt-nursing-rate)
+now covers all 168 registered AE520978 wage rows. The 160 annual
+references share the published full-time conversion. Eight hourly
+casual rows retain their inclusive prices. See the
+[source review](../workforce-source-coverage_20261106/plan.md#nt-training-advanced-practice-and-undergraduate-rates--18-december-2026)
+for the printed amounts and limits.
+
+In a clean Python 3.15.2 install, the annual comparison added 40
+snapshots and 30 transitions to the preceding run. All 693 earlier
+results stayed exact. The combined nursing and practitioner totals
+were 436 snapshots and 327 two-hour activities. These are independent
+rate comparisons. They do not represent a trainee staying in a
+three-month program for years or a student's progression.
+
+For casual students, the installed units CLI matched 14 allocated
+hours across eight hourly prices and six changes. The earliest
+column was tested from the agreement's operation on 9 August 2023
+until the 17 August increase. The direct quotes rejected both
+pre-operation starts, eight unresolved selections and eight uses
+on the exclusive end date. Earlier casual service remains outside
+this comparison. All 89 focused tests passed. The matched selection
+still covers 4,019 wages and 201 allowances in 91 files.
