@@ -955,7 +955,9 @@ reproduced the documented synthetic receipt and the three source examples.
     editions and preserved the previous 25 wage, four allowance and one
     funding batches, 576 screening decisions, 431 scopes, 660 links and
     workbook lineage. No comparison authorises a payment or PSA prior.
-  - [ ] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
+  - [x] Link the MA000027 ordinary-hour and penalty tables to five pay points.
+    See the [installed replay](#health-industry-ordinary-hours--19-december-2026).
+  - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
   - [ ] Preserve original wording/context privately, verify OCR against the page
@@ -5165,3 +5167,33 @@ links and source decisions. Their data hashes changed with the additional
 terms. After correcting Python round-trip handling of the loading,
 all 72 focused tests, Ruff, strict types and Bandit passed. These
 comparisons leave appointment eligibility and actual payments open.
+
+### Health industry ordinary hours — 19 December 2026
+
+Implementation `9eb6a5e7e917` joins the
+[printed columns](../workforce-source-coverage_20261106/plan.md#health-industry-hourly-evidence--19-december-2026)
+to the wage row. The [selector](../../../docs/condition_release_history.md#select-an-ordinary-hourly-rate)
+chooses one inclusive amount. It leaves eligibility, day classification,
+hours and payroll boundaries with the caller. Exact JSON revalidation
+also preserves fractional leave terms during batch selection.
+
+A clean Python 3.15.2 install matched 900 selections across the 45
+private rows and five overlapping public cases, all 100 base amounts,
+and rejected ten intervals past the transitional cutoffs. Fictional
+three-hour weekday and weekend shifts reproduced AUD 109.17 for the
+weekday snapshot and AUD 261.99 for both events through Python and the
+CLI. All 76 focused tests passed. Private replay receipt SHA-256
+`aba73074a28f333b0bdb109b3f3eea1b8cd394f3afa7b1285dbb77d631fb4186`.
+
+The matched export verified 99 files for 4,397 wage references and 209
+allowance rows. The full export has 4,544 and 251 respectively and
+still flags the missing NT agreement AE534347. One extra receptionist
+reference falls outside the workbook jurisdiction. All 25 salary
+comparisons, source decisions and workbook links are unchanged.
+
+Also compared full-time overtime profiles with the 180 prices in
+C.1.4–C.1.6 and C.2.2. The four printed columns matched the tier
+multipliers after rounding the hourly product to cents with half
+cents rounded up. There were 52 half-cent ties across 26 rows.
+This comparison leaves the exact ledger and payroll rounding policy
+unchanged. No ordinary penalty was added to an overtime price.

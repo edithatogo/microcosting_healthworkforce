@@ -118,6 +118,39 @@ class PublishedFundingCandidate(BaseModel):
                 raise ValueError(msg)
 
 
+class PublishedHourlyColumns(BaseModel):
+    """Printed hourly totals for one employment basis, including any loading."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    citation: str = Field(pattern=r"\S")
+    weekday: _PublishedDecimal
+    weekend: _PublishedDecimal
+    public_holiday: _PublishedDecimal
+    weekday_shift: _PublishedDecimal
+
+
+class PublishedOrdinaryRates(BaseModel):
+    """Keep the two ordinary-time tables with their dated wage row."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    full_time_and_part_time: PublishedHourlyColumns
+    casual: PublishedHourlyColumns
+
+
+class OrdinaryHourSelection(BaseModel):
+    """Select one complete hourly column for an already classified period."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    employment_type: Literal["full_time", "part_time", "casual"]
+    day: Literal["weekday", "weekend", "public_holiday"]
+    shiftwork: bool
+
+    @property
+    def column(self) -> str:
+        """Weekend and holiday columns replace the weekday shift rate."""
+        return "weekday_shift" if self.day == "weekday" and self.shiftwork else self.day
+
+
 class PublishedWageCandidate(BaseModel):
     """One published salary row awaiting appointment and pay-period review."""
 
@@ -131,10 +164,20 @@ class PublishedWageCandidate(BaseModel):
     date_basis: Literal["first_full_pay_period", "first_pay_period", "calendar"]
     last_published_day: date | None = None
     amounts_aud: _PublishedAmounts = Field(min_length=1)
+    ordinary_rates: PublishedOrdinaryRates | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
 
     @model_validator(mode="after")
     def valid_published_dates(self) -> Self:
-        """Require a stated last day to follow or equal the schedule trigger."""
+        """Check the published period and any linked ordinary hourly table."""
+        if self.ordinary_rates is not None and (
+            self.ordinary_rates.full_time_and_part_time.weekday
+            != self.amounts_aud.get("hour")
+        ):
+            msg = "Ordinary weekday rate must match the published hourly wage"
+            raise ValueError(msg)
         if (
             self.last_published_day is not None
             and self.last_published_day < self.trigger_on
@@ -256,6 +299,26 @@ def review_first_full_wage_start(
     )
 
 
+def _ordinary_column(
+    wage: PublishedWageCandidate,
+    unit: _WageUnit,
+    selection: OrdinaryHourSelection,
+) -> tuple[str, str, tuple[str, str]]:
+    if unit != "hour" or wage.ordinary_rates is None:
+        msg = "Ordinary rate selection needs an hourly quote and a published table"
+        raise ValueError(msg)
+    selection = OrdinaryHourSelection.model_validate(selection.model_dump())
+    rates = wage.ordinary_rates
+    table = (
+        rates.casual
+        if selection.employment_type == "casual"
+        else rates.full_time_and_part_time
+    )
+    identity = (selection.employment_type, selection.column)
+    citation = f"{wage.citation} {table.citation} ({', '.join(identity)})"
+    return table.model_dump()[selection.column], citation, identity
+
+
 def published_wage_quote(  # noqa: PLR0913 - Preserve existing keyword callers.
     wage: PublishedWageCandidate,
     unit: _WageUnit,
@@ -264,6 +327,7 @@ def published_wage_quote(  # noqa: PLR0913 - Preserve existing keyword callers.
     period: tuple[date, date],
     known_from: date,
     pay_period_review: ReviewedWageStart | None = None,
+    ordinary_hour: OrdinaryHourSelection | None = None,
 ) -> UnitQuote:
     """Copy a published column to an unaccepted quote without conversion.
 
@@ -271,6 +335,7 @@ def published_wage_quote(  # noqa: PLR0913 - Preserve existing keyword callers.
     candidate and its pay-period evidence separately. An unspecific first-pay-
     period trigger requires a source-bound review of its boundary. A full
     period trigger can use one to enforce the selected payroll start.
+    An ordinary-hour selection copies one inclusive rate for a reviewed band.
     """
     wage = PublishedWageCandidate.model_validate(wage.model_dump())
     starts_on, ends_on = period
@@ -307,20 +372,22 @@ def published_wage_quote(  # noqa: PLR0913 - Preserve existing keyword callers.
     ):
         msg = "Quote cannot extend beyond the table's last published day"
         raise ValueError(msg)
+    amount, citation = wage.amounts_aud[unit], wage.citation
+    suffix: tuple[str, ...] = ()
+    if ordinary_hour is not None:
+        amount, citation, suffix = _ordinary_column(wage, unit, ordinary_hour)
+    identity = (wage.source_id, wage.candidate_id, component, unit, *suffix)
     return UnitQuote(
-        quote_id=":".join(
-            escape_identifier(part, safe="")
-            for part in (wage.source_id, wage.candidate_id, component, unit)
-        ),
+        quote_id=":".join(escape_identifier(part, safe="") for part in identity),
         component=component,
         unit=unit,
-        amount=Decimal(wage.amounts_aud[unit]),
+        amount=Decimal(amount),
         starts_on=starts_on,
         ends_on=ends_on,
         known_from=known_from,
         source_id=wage.source_id,
         source_sha256=wage.source_sha256,
-        citation=wage.citation,
+        citation=citation,
         status="candidate",
     )
 
@@ -676,15 +743,18 @@ def published_wage_quotes(  # noqa: PLR0913 - Name the edition, grade and interv
     period: tuple[date, date],
     known_from: date,
     pay_period_reviews: tuple[ReviewedWageStart, ...] = (),
+    ordinary_hour: OrdinaryHourSelection | None = None,
 ) -> tuple[UnitQuote, ...]:
     """Split one candidate price at successive columns of the same pay point.
 
     Supply the complete table and a review for each payroll trigger before
     the exclusive end, including any increase deferred beyond it. Retain the
     input table and reviews with the quotes. No progression or unit conversion
-    is implied.
+    is implied. An ordinary-hour selection applies to each returned price
+    interval. The caller assigns matching hours separately.
     """
-    batch = PublishedWageCandidates.model_validate(batch.model_dump())
+    # A Python dump serialises nested leave-loading fractions as strings.
+    batch = PublishedWageCandidates.model_validate_json(batch.model_dump_json())
     batch.check_sources(sources)
     start, end = period
     rows = sorted(
@@ -718,6 +788,7 @@ def published_wage_quotes(  # noqa: PLR0913 - Name the edition, grade and interv
             period=(max(start, left), min(end, right)),
             known_from=known_from,
             pay_period_review=reviews.get(row.candidate_id),
+            ordinary_hour=ordinary_hour,
         )
         for row, left, right in zip(rows, starts, [*starts[1:], end], strict=True)
         if left < end and right > start

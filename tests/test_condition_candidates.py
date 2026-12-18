@@ -3,7 +3,7 @@
 
 import json
 from datetime import UTC, date, datetime, timedelta
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from fractions import Fraction
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal
@@ -18,6 +18,7 @@ from microcosting_healthworkforce.condition_candidates import (
     CandidateReview,
     ConditionCandidateSet,
     FortnightlySalaryBasis,
+    OrdinaryHourSelection,
     PublishedAllowanceCandidates,
     PublishedAllowanceDate,
     PublishedAllowanceRate,
@@ -2699,3 +2700,188 @@ def test_engagement_terms_require_one_source_and_meaningful_minima() -> None:
         PublishedWageCandidates.model_validate_json(historical).model_dump_json()
         == historical,
     )
+
+
+def test_health_reception_keeps_its_own_published_row() -> None:
+    """The dental transition and cleaner exception do not apply to reception."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    batch = PublishedWageCandidates.model_validate_json(
+        (root / "workforce-national-award-source-rates.json").read_bytes(),
+    )
+    key = "ma000027-receptionist-level3-20260701"
+    rows = {row.candidate_id: row for row in batch.records}
+    assert_that(key in rows)
+    row = rows[key]
+    assert_that(row.amounts_aud == {"week": "1106.20", "hour": "29.11"})
+    assert_that(row.last_published_day is None)
+    assert_that("A.1.3" in row.citation)
+    (terms,) = (term for term in batch.engagements if key in term.wage_candidate_ids)
+    assert_that(set(terms.cases) == {"casual"})
+    minimum_hours = 3
+    assert_that(terms.cases["casual"].duration_hours == minimum_hours)
+    assert_that(any(key in term.wage_candidate_ids for term in batch.on_call))
+
+
+def test_printed_ordinary_rates_select_one_dated_total() -> None:
+    """Weekend and holiday rates never stack with shift or casual loadings."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    batch = PublishedWageCandidates.model_validate_json(
+        (root / "workforce-national-award-source-rates.json").read_bytes(),
+    )
+    sources = SourceRegistry.model_validate_json(
+        (root / "workforce-national-award-sources.json").read_bytes(),
+    )
+    known = date(2026, 12, 1)
+    wage = next(
+        w for w in batch.records if w.candidate_id.startswith("ma000027-receptionist")
+    )
+    review = ReviewedWageStart(
+        candidate_id=wage.candidate_id,
+        candidate_sha256=wage.sha256(),
+        effective_on=date(2026, 7, 6),
+        reviewed_on=known,
+        reviewed=True,
+        evidence="Fictional fortnight beginning 6 July",
+    )
+    cases = (
+        ("full_time", "weekday", False, "29.11"),
+        ("part_time", "weekday", True, "33.48"),
+        ("full_time", "weekend", True, "43.67"),
+        ("part_time", "public_holiday", True, "72.78"),
+        ("casual", "weekday", False, "36.39"),
+        ("casual", "weekday", True, "40.75"),
+        ("casual", "weekend", True, "50.94"),
+        ("casual", "public_holiday", True, "80.05"),
+    )
+    identities: set[str] = set()
+    for employment, day, shift, expected in cases:
+        selection = OrdinaryHourSelection.model_validate(
+            {"employment_type": employment, "day": day, "shiftwork": shift},
+        )
+        (quote,) = published_wage_quotes(
+            batch,
+            "hour",
+            source_id=wage.source_id,
+            classification=wage.classification,
+            sources=sources,
+            component="ordinary",
+            period=(known, date(2026, 12, 31)),
+            known_from=known,
+            pay_period_reviews=(review,),
+            ordinary_hour=selection,
+        )
+        assert_that(quote.amount == Decimal(expected) and quote.unit == "hour")
+        assert_that(
+            quote.status == "candidate" and quote.source_sha256 == wage.source_sha256,
+        )
+        section = "C.1.7" if employment == "casual" else "C.1.1"
+        assert_that(section in quote.citation and wage.citation in quote.citation)
+        assert_that(quote.quote_id.endswith(f":{employment}:{selection.column}"))
+        identities.add(quote.quote_id)
+    assert_that(len(identities) == len(cases))
+
+
+def test_hourly_columns_require_matching_base_and_valid_period() -> None:
+    """Keep raw wage quotes stable and reject missing or expired alternatives."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    batch = PublishedWageCandidates.model_validate_json(
+        (root / "workforce-national-award-source-rates.json").read_bytes(),
+    )
+    dental = next(
+        w for w in batch.records if w.candidate_id.startswith("ma000027-dental")
+    )
+    last = date(2026, 12, 31)
+    first = date(2027, 1, 1)
+    case = OrdinaryHourSelection(
+        employment_type="casual",
+        day="public_holiday",
+        shiftwork=False,
+    )
+
+    def select(
+        row: PublishedWageCandidate,
+        unit: Literal["week", "hour"] = "hour",
+        end: date = first,
+    ) -> UnitQuote:
+        return published_wage_quote(
+            row,
+            unit,
+            component="ordinary",
+            period=(last, end),
+            known_from=last,
+            ordinary_hour=case,
+        )
+
+    assert_that("C.1.8" in select(dental).citation)
+    with pytest.raises(ValueError, match="last published day"):
+        select(dental, end=date(2027, 1, 2))
+    with pytest.raises(ValueError, match="hourly quote"):
+        select(dental, "week")
+    raw = dental.model_dump(exclude={"ordinary_rates"})
+    prior = PublishedWageCandidate.model_validate(raw)
+    assert_that(prior.model_dump() == raw and prior.sha256() != dental.sha256())
+    with pytest.raises(ValueError, match="published table"):
+        select(prior)
+    with pytest.raises(ValueError, match="weekday rate"):
+        select(dental.model_copy(update={"amounts_aud": {"hour": "29.12"}}))
+    with pytest.raises(ValueError, match="does not match"):
+        published_wage_quote(
+            dental,
+            "hour",
+            component="ordinary",
+            period=(last, first),
+            known_from=last,
+            ordinary_hour=case,
+            pay_period_review=ReviewedWageStart(
+                candidate_id=dental.candidate_id,
+                candidate_sha256=prior.sha256(),
+                effective_on=last,
+                reviewed_on=last,
+                reviewed=True,
+                evidence="Fictional earlier row",
+            ),
+        )
+
+
+def test_health_schedule_columns_follow_each_published_classification() -> None:
+    """Check the printed cents independently, including half-cent ties."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    batch = PublishedWageCandidates.model_validate_json(
+        (root / "workforce-national-award-source-rates.json").read_bytes(),
+    )
+    tables = {
+        "physiotherapist": ("C.2.1", "C.2.3"),
+        "dental": ("C.1.2", "C.1.8"),
+        "pathology": ("C.1.3", "C.1.9"),
+        "health": ("C.1.1", "C.1.7"),
+        "receptionist": ("C.1.1", "C.1.7"),
+    }
+    for wage in batch.records:
+        if not wage.candidate_id.startswith("ma000027-"):
+            assert_that(wage.ordinary_rates is None)
+            continue
+        if wage.ordinary_rates is None:
+            pytest.fail(wage.candidate_id)
+        base = Decimal(wage.amounts_aud["hour"])
+        regular, casual = tables.pop(wage.candidate_id.split("-")[1])
+        for row, section, percentages in (
+            (
+                wage.ordinary_rates.full_time_and_part_time,
+                regular,
+                (100, 150, 250, 115),
+            ),
+            (wage.ordinary_rates.casual, casual, (125, 175, 275, 140)),
+        ):
+            assert_that(section in row.citation)
+            values = (row.weekday, row.weekend, row.public_holiday, row.weekday_shift)
+            expected = tuple(
+                str(
+                    (base * factor / 100).quantize(
+                        Decimal("0.01"),
+                        rounding=ROUND_HALF_UP,
+                    ),
+                )
+                for factor in percentages
+            )
+            assert_that(values == expected)
+    assert_that(not tables)

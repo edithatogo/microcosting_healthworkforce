@@ -77,6 +77,8 @@ def _wage_changes(wage_candidates: PublishedWageCandidates) -> list[str]:
         "calendar": "Bind published wage candidates and their stated calendar dates.",
     }
     changes = [text for key, text in messages.items() if key in date_bases]
+    if any(row.ordinary_rates for row in wage_candidates.records):
+        changes.append("Bind printed ordinary hourly totals and penalty columns.")
     if wage_candidates.ordinary_hours:
         changes.append("Bind published ordinary-hours bases to their wage rows.")
     if any(row.fortnightly_share is not None for row in wage_candidates.ordinary_hours):

@@ -4577,3 +4577,27 @@ minimum hourly basis or include the loading in a separate table.
 Medical and ambulance cases use the ordinary hourly basis. Confirm
 all-purpose additions, any variations, employer coverage and the
 applicable pay period. All 576 default exclusions remain in place.
+
+### Health industry hourly evidence — 19 December 2026
+
+Rechecked the held [MA000027 edition](../../reviews/workforce-national-award-sources.json)
+against clauses 11, 16.2, 17.1, 26 and 33 and Schedules A and C.
+The Level 3 receptionist example uses the duties and indicative role in
+A.1.3(b)–(c) and the general table in 16.2(a). It links a job to an
+existing pay point. A title alone cannot classify an appointment.
+
+| Pay points | Full-time and part-time | Casual | Rows |
+| --- | --- | --- | ---: |
+| General support | C.1.1 | C.1.7 | 13 |
+| Transitional dental | C.1.2 | C.1.8 | 4 |
+| Transitional pathology | C.1.3 | C.1.9 | 4 |
+| Health professionals | C.2.1 | C.2.3 | 24 |
+
+Matched all 360 private amounts to the printed weekday, weekend, public
+holiday and shift columns. The [five examples](../../reviews/workforce-national-award-source-rates.json)
+reuse 40 of those cells. Check the first full pay period from 1 July
+2026 for support services and 1 October for health professionals.
+Both transitional tables end on 31 December 2026. The
+[installed replay](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-ordinary-hours--19-december-2026)
+preserves all 576 default exclusions. The 16 reception references still
+require employer and duties review.

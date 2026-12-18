@@ -1535,3 +1535,57 @@ ordinary fortnight gives AUD 767484/313 before rounding. Use the
 [existing fortnightly method](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-administrative-fortnightly-salary--3-december-2026).
 Check ordinary hours, part-time status, shiftworker additions and
 the separate market allowance before applying any employee cost.
+
+## Select an ordinary hourly rate
+
+For a job and period already classified by the reviewer, select one
+complete hourly amount in the [national wage examples](../conductor/reviews/workforce-national-award-source-rates.json).
+The following example reads the file from an unpacked source distribution
+using the installed package. The date and job are illustrative.
+
+```python
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+
+from microcosting_healthworkforce.condition_candidates import (
+    OrdinaryHourSelection,
+    PublishedWageCandidates,
+    published_wage_quote,
+)
+
+path = Path("conductor/reviews/workforce-national-award-source-rates.json")
+batch = PublishedWageCandidates.model_validate_json(path.read_bytes())
+row = next(
+    r
+    for r in batch.records
+    if r.candidate_id == "ma000027-receptionist-level3-20260701"
+)
+quote = published_wage_quote(
+    row,
+    "hour",
+    component="ordinary",
+    period=(date(2026, 12, 5), date(2026, 12, 6)),
+    known_from=date(2026, 12, 1),
+    ordinary_hour=OrdinaryHourSelection(
+        employment_type="casual",
+        day="weekend",
+        shiftwork=True,
+    ),
+)
+assert quote.amount == Decimal("50.94") and quote.status == "candidate"
+assert "C.1.7" in quote.citation
+```
+
+The weekend column already includes the casual loading. Adding the
+weekday shift rate or another loading would double count. Classify
+public holidays explicitly. Split hours at changes of band or wage,
+and keep overtime and any minimum engagement review separate.
+Omitting `ordinary_hour` keeps the base quote. The selector requires
+an hourly unit and a matching table.
+
+Before costing, verify the held edition, job duties, retained rates,
+employer coverage and pay-period start. For successive intervals use
+`published_wage_quotes` with the source registry and reviewed boundaries.
+A table changes the wage fingerprint, so renew any affected boundary
+review. A candidate cannot enter an accepted price release directly.
