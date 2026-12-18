@@ -1,16 +1,26 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""NSW public nurses C10152 clauses 4(xvi), 12(ii) and 12(vii)."""
+"""NSW public nurses C10152 clauses 4, 12 and 25."""
 
+from calendar import SUNDAY
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
+from fractions import Fraction
 from itertools import pairwise
 from typing import Literal, Self
 from zoneinfo import ZoneInfo
 
-from pydantic import Field, model_validator
+from pydantic import AwareDatetime, Field, model_validator
 
-from microcosting_healthworkforce.started_units import TimedExposure, started_unit_count
+from microcosting_healthworkforce.recall_quantities import (
+    RecallQuantityPolicy,
+    quantify_recall,
+)
+from microcosting_healthworkforce.started_units import (
+    TimedExposure,
+    local_day_portions,
+    started_unit_count,
+)
 from microcosting_healthworkforce.unit_quotes import (
     QuoteModel,
     QuoteQuantity,
@@ -19,11 +29,15 @@ from microcosting_healthworkforce.unit_quotes import (
     UnitQuoteResult,
     price_units,
 )
+lazy from microcosting_healthworkforce.roster_costing import HolidayCalendar
 
 _SYDNEY = ZoneInfo("Australia/Sydney")
 _AWARD = "nsw-public-nurses-midwives-award-2025"
 _DIGEST = "d90be88ba1f122e61025d56552be62ba4572295ee9c3482108d68c6bf8aeefc4"
 _HOUR = timedelta(hours=1)
+_HOUR_US = _HOUR // timedelta.resolution
+_FIRST_YEAR = 2025
+_LAST_YEAR = 2027
 _MINIMUM = 8
 _JULY = 7
 _BAND = timedelta(hours=8)
@@ -122,6 +136,15 @@ def _rate_year(day: date) -> int:
     return day.year - (day.month < _JULY)
 
 
+def _covers(q: UnitQuote, first: date, last: date) -> bool:
+    return (
+        q.source_id == _AWARD
+        and q.source_sha256 == _DIGEST
+        and q.starts_on <= first <= last < q.ends_on
+        and _rate_year(q.starts_on) == _rate_year(q.ends_on - timedelta(days=1))
+    )
+
+
 def _charges(period: NswOnCallPeriod) -> list[tuple[str, str, str, int]]:
     duration = period.ends_at - period.starts_at
     component, unit = _COMPONENTS[period.kind]
@@ -132,7 +155,7 @@ def _charges(period: NswOnCallPeriod) -> list[tuple[str, str, str, int]]:
             _MINIMUM,
             started_unit_count(
                 duration // timedelta.resolution,
-                _HOUR // timedelta.resolution,
+                _HOUR_US,
             ),
         )
     )
@@ -156,10 +179,9 @@ def _quantities(
     if request.quantity_kind == "observed_use" and last > known:
         msg = "Observed availability exceeds the knowledge date"
         raise ValueError(msg)
-    if _rate_year(first) != _rate_year(last) or _rate_year(first) not in (
-        2025,
-        2026,
-        2027,
+    if (
+        _rate_year(first) != _rate_year(last)
+        or not _FIRST_YEAR <= _rate_year(first) <= _LAST_YEAR
     ):
         msg = "Require one C10152 rate year for the whole period"
         raise ValueError(msg)
@@ -168,10 +190,8 @@ def _quantities(
         q = quotes.get(quote_id)
         if (
             q is None
-            or (q.source_id, q.source_sha256, q.component, q.unit)
-            != (_AWARD, _DIGEST, component, unit)
-            or not q.starts_on <= first <= last < q.ends_on
-            or _rate_year(q.starts_on) != _rate_year(q.ends_on - timedelta(days=1))
+            or (q.component, q.unit) != (component, unit)
+            or not _covers(q, first, last)
         ):
             msg = f"Require a single dated C10152 {component} quote per {unit}"
             raise ValueError(msg)
@@ -206,3 +226,230 @@ def price_nsw_nursing_on_call(
         for row in _quantities(request, p, quotes, release.as_known_on)
     )
     return NswNursingOnCallResult(request, price_units(release, quantities))
+
+
+_RECALL_POLICY = RecallQuantityPolicy(
+    policy_id="C10152-25-iii-each-return",
+    travel_cap_each_way=timedelta(0),
+    rounding_quantum=timedelta.resolution,
+    rounding_ties="half_up",
+    minimum=timedelta(hours=4),
+    method="cap_travel_sum_round_then_minimum_v1",
+)
+_TIER = 2
+_WEEKLY_HOURS = 38
+
+
+class NswNursingRecall(TimedExposure):
+    """A separate authorised return after departure, with inclusive paid duty."""
+
+    recall_id: str
+    left_at: AwareDatetime
+    meal_review: str | None = None
+    minimum_at: AwareDatetime | None = None
+
+
+class NswNursingRecallRequest(QuoteModel):
+    """One worker, each recall a cash overtime shift on a reviewed salary basis."""
+
+    mode: Literal["nsw_nursing_recall"] = "nsw_nursing_recall"
+    basis: Literal["full_time_cash_38h_salary_only"]
+    recalls: tuple[NswNursingRecall, ...] = Field(min_length=1)
+    calendar: HolidayCalendar
+    quantity_kind: Literal["observed_use", "analyst_assumption"]
+    roster_review: str
+    eligibility_verified: bool
+    history_complete: bool
+
+    def checked_returns(self) -> list[NswNursingRecall]:
+        """Require a new departure since the last duty, even inside a minimum."""
+        ordered = sorted(self.recalls, key=lambda r: r.starts_at)
+        if not self.eligibility_verified or not self.history_complete:
+            msg = "Require reviewed eligibility and complete return history"
+            raise ValueError(msg)
+        if len({r.recall_id.strip() for r in ordered}) != len(ordered):
+            msg = "Require unique recall IDs"
+            raise ValueError(msg)
+        previous = None
+        for r in ordered:
+            left = r.left_at.astimezone(UTC)
+            if left >= r.starts_at or (previous is not None and left < previous):
+                msg = "Require a new departure before each return"
+                raise ValueError(msg)
+            if r.ends_at - r.starts_at > _RECALL_POLICY.minimum and not r.meal_review:
+                msg = "Require paid meal review for a return over four hours"
+                raise ValueError(msg)
+            previous = r.ends_at
+        return ordered
+
+
+@dataclass(frozen=True)
+class NswRecallSegment:
+    """Separate actual duty, guarantee increment and total rate-weighted hours."""
+
+    recall_id: str
+    starts_at: datetime
+    ends_at: datetime
+    worked_hours: Fraction
+    minimum_increment_hours: Fraction
+    weighted_hours: Fraction
+
+
+@dataclass(frozen=True)
+class NswNursingRecallResult:
+    """The evidence and time breakdown in the order of the weekly price rows."""
+
+    request: NswNursingRecallRequest
+    segments: tuple[NswRecallSegment, ...]
+    prices: UnitQuoteResult
+
+
+def _check_calendar(release: UnitQuoteRelease, calendar: HolidayCalendar) -> None:
+    if (
+        release.jurisdiction,
+        release.currency,
+        calendar.jurisdiction,
+        calendar.timezone,
+    ) != ("NSW", "AUD", "NSW", _SYDNEY.key):
+        msg = "Require NSW AUD and a Sydney holiday calendar"
+        raise ValueError(msg)
+    for day in (calendar.effective_from, calendar.effective_to - timedelta(days=1)):
+        source = release.sources.require_applicable(
+            calendar.source_id,
+            day,
+            release.jurisdiction,
+            release.employer,
+            release.classification,
+        )
+        source.require_published_by(release.as_known_on).require_retrieved_by(
+            release.as_known_on,
+        )
+        if source.sha256 != calendar.source_sha256:
+            msg = "Holiday calendar hash mismatch"
+            raise ValueError(msg)
+
+
+def _split_recall(r: NswNursingRecall, calendar: HolidayCalendar) -> list[datetime]:
+    first = r.starts_at.astimezone(_SYDNEY).date()
+    last = (r.ends_at - timedelta.resolution).astimezone(_SYDNEY).date()
+    if not calendar.effective_from <= first <= last < calendar.effective_to:
+        msg = "Recall exceeds the reviewed calendar"
+        raise ValueError(msg)
+    if _rate_year(first) < _FIRST_YEAR or _rate_year(last) > _LAST_YEAR:
+        msg = "Recall outside the C10152 rate years"
+        raise ValueError(msg)
+    cuts = {r.starts_at}
+    cursor = r.starts_at
+    for part in local_day_portions(r, _SYDNEY):
+        cursor += timedelta(microseconds=part.microseconds)
+        cuts.add(cursor)
+    cuts.update(
+        boundary
+        for holiday in calendar.part_day_holidays
+        for boundary in (holiday.starts_at, holiday.ends_at)
+        if r.starts_at < boundary < r.ends_at
+    )
+    return sorted(cuts)
+
+
+def _weighted(
+    hours: Fraction,
+    prior: Fraction,
+    when: datetime,
+    calendar: HolidayCalendar,
+) -> Fraction:
+    day = when.astimezone(_SYDNEY).date()
+    if day in calendar.holidays or any(
+        p.starts_at <= when < p.ends_at for p in calendar.part_day_holidays
+    ):
+        return hours * Fraction(5, 2)
+    if day.weekday() == SUNDAY:
+        return hours * 2
+    first = min(hours, max(Fraction(), _TIER - prior))
+    return hours * 2 - first / 2
+
+
+def _segments(r: NswNursingRecall, calendar: HolidayCalendar) -> list[NswRecallSegment]:
+    cuts = _split_recall(r, calendar)
+    quantity = quantify_recall(
+        r.recall_id,
+        r.ends_at - r.starts_at,
+        timedelta(0),
+        timedelta(0),
+        _RECALL_POLICY,
+    )
+    worked = Fraction(quantity.worked_microseconds, _HOUR_US)
+    extra = quantity.payable_hours - worked
+    # Value the balance after actual duty, without fabricating a worked interval.
+    mixed = cuts[1] != r.ends_at
+    if (r.minimum_at is not None) != bool(extra and mixed):
+        msg = "Specify minimum_at only for a split recall under four hours"
+        raise ValueError(msg)
+    at = r.starts_at if r.minimum_at is None else r.minimum_at.astimezone(UTC)
+    if not r.starts_at <= at < r.ends_at:
+        msg = "The minimum valuation instant must lie inside this recall"
+        raise ValueError(msg)
+    rows: list[NswRecallSegment] = []
+    prior = Fraction()
+    for start, end in pairwise(cuts):
+        hours = Fraction((end - start) // timedelta.resolution, _HOUR_US)
+        increment = extra if start <= at < end else Fraction()
+        weighted = _weighted(hours, prior, start, calendar) + _weighted(
+            increment,
+            worked,
+            start,
+            calendar,
+        )
+        rows.append(
+            NswRecallSegment(r.recall_id, start, end, hours, increment, weighted),
+        )
+        prior += hours
+    return rows
+
+
+def _salary_quantity(
+    release: UnitQuoteRelease,
+    request: NswNursingRecallRequest,
+    segment: NswRecallSegment,
+) -> QuoteQuantity:
+    day = segment.starts_at.astimezone(_SYDNEY).date()
+    if request.quantity_kind == "observed_use" and day > release.as_known_on:
+        msg = "Observed duty exceeds the knowledge date"
+        raise ValueError(msg)
+    salary = next(
+        (
+            q
+            for q in release.quotes
+            if q.component == "salary"
+            and q.unit == "week"
+            and q.starts_on <= day < q.ends_on
+        ),
+        None,
+    )
+    if salary is None or not _covers(salary, day, day):
+        msg = f"Require the dated C10152 weekly salary for {day}"
+        raise ValueError(msg)
+    return QuoteQuantity(
+        quantity_id=f"{segment.recall_id}:{segment.starts_at.isoformat()}",
+        quote_id=salary.quote_id,
+        unit="week",
+        quantity=segment.weighted_hours / _WEEKLY_HOURS,
+        valued_on=day,
+        quantity_kind="analyst_assumption",
+        basis=request.roster_review,
+    )
+
+
+def price_nsw_nursing_recall(
+    release: UnitQuoteRelease,
+    request: NswNursingRecallRequest,
+) -> NswNursingRecallResult:
+    """Price each full-time return independently of its on-call availability."""
+    release = UnitQuoteRelease.model_validate(release.model_dump())
+    request = NswNursingRecallRequest.model_validate(request.model_dump())
+    _check_calendar(release, request.calendar)
+    segments = tuple(
+        row for r in request.checked_returns() for row in _segments(r, request.calendar)
+    )
+    quantities = tuple(_salary_quantity(release, request, s) for s in segments)
+    return NswNursingRecallResult(request, segments, price_units(release, quantities))

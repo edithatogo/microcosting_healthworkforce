@@ -4807,3 +4807,27 @@ Both exports retained prior data and workbook lineage. The verified
 selection matches 99 files for 4,396 wage rows and 209 allowances.
 The full candidate has 4,543 wages and 251 allowances. AE534347 remains
 missing for 147 wages and 42 allowances. No PSA change.
+
+### NSW nursing returns after departure — 18 December 2026
+
+- [x] Derive individual recall minima, dated overtime units and prices from reviewed returns and verify the installed CLI.
+
+Commit `1f0d08c6edd52ea434b393380a1cdca27dcef8a9` adds the
+[NSW nursing recall calculation](../../../docs/unit_quote_cli.md#nsw-nursing-recall-after-leaving).
+A fresh departure is required for another minimum. A return within
+a previous guarantee can qualify independently. Midnight, changes of
+salary and part-day holiday boundaries retain one minimum and one
+two-hour threshold across each return. A short split return requires
+a reviewed choice of rate for the remaining minimum.
+
+On Python 3.15.2, 139 focused tests passed. The installed wheel's API
+and CLI reproduced all 18 independently prepared weekly quantities and
+charges for nine fictional pairs across the 2025, 2026 and 2027 rates.
+Each pair retained 25 worked minutes and eight payable hours. A single
+anchored window would have yielded four payable hours. Reusing a prior
+departure failed without writing output. The earlier 27 availability
+and counselling charges replayed byte for byte.
+
+The previous workbook, release inputs and both source export receipts
+matched their saved hashes. The comparison did not re-extract wages,
+approve a payroll release or change the annual PSA.

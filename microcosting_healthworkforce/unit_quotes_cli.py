@@ -25,7 +25,10 @@ from microcosting_healthworkforce.highest_quotes import (
 from microcosting_healthworkforce.nsw_nursing_on_call import (
     NswNursingOnCallRequest,
     NswNursingOnCallResult,
+    NswNursingRecallRequest,
+    NswNursingRecallResult,
     price_nsw_nursing_on_call,
+    price_nsw_nursing_recall,
 )
 from microcosting_healthworkforce.nt_annual import (
     NTAnnualRequest,
@@ -167,6 +170,7 @@ type QuoteRequest = Annotated[
     | QuoteEb12ExperienceRequest
     | QuoteMajorPortionRequest
     | NswNursingOnCallRequest
+    | NswNursingRecallRequest
     | SaFirstAidRequest
     | SaRemoteContactRequest
     | SaRecallVehicleRequest
@@ -226,6 +230,15 @@ class HighestQuoteRun(_QuoteRun):
     mode: Literal["highest"]
     as_of: None
     result: HighestQuoteResult
+
+
+@dataclass(frozen=True)
+class NswNursingRecallRun(_QuoteRun):
+    """Bind dated cash overtime and return evidence to the request bytes."""
+
+    mode: Literal["nsw_nursing_recall"]
+    as_of: None
+    result: NswNursingRecallResult
 
 
 @dataclass(frozen=True)
@@ -416,11 +429,27 @@ def _nt_allowance_run(
     )
 
 
+type _OnCallRequest = (
+    NswNursingOnCallRequest
+    | NswNursingRecallRequest
+    | NTCallbackRequest
+    | NTStandbyRequest
+)
+
+
 def _on_call_run(
     release: UnitQuoteRelease,
-    request: NswNursingOnCallRequest | NTCallbackRequest | NTStandbyRequest,
+    request: _OnCallRequest,
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, NswNursingRecallRequest):
+        return NswNursingRecallRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nsw_nursing_recall(release, request),
+        )
     if isinstance(request, NswNursingOnCallRequest):
         return NswNursingOnCallRun(
             1,
@@ -597,7 +626,10 @@ def main(argv: list[str] | None = None) -> int:
             )
         elif isinstance(
             request,
-            NswNursingOnCallRequest | NTCallbackRequest | NTStandbyRequest,
+            NswNursingOnCallRequest
+            | NswNursingRecallRequest
+            | NTCallbackRequest
+            | NTStandbyRequest,
         ):
             run = _on_call_run(release, request, request_sha256)
         elif isinstance(

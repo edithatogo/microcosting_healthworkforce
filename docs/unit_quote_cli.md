@@ -457,6 +457,51 @@ Keep call-outs, expenses, actual work and rest eligibility separate.
 The [synthetic CLI cases](../tests/test_nsw_nursing_on_call.py) exercise
 the request and separate charge rows.
 
+## NSW nursing recall after leaving
+
+Use `nsw_nursing_recall` or `price_nsw_nursing_recall` to price a reviewed
+series of distinct workplace returns. Each qualifying return starts a new
+overtime shift in this scenario. Keep [availability and telephone counselling](#nsw-nursing-on-call-periods)
+separate. Two calls during one attendance do not establish two returns.
+
+Use the [C10152 source and eligibility checks](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nsw-nursing-recall-sources--18-december-2026).
+Supply one worker's accepted NSW AUD weekly `salary` quotes, each within
+one July rate year. The release must also cover the calendar source
+throughout its stated interval. Supply the following request fields.
+
+- Set `basis` to `full_time_cash_38h_salary_only` only after confirming this
+  appointment and calculation basis. Record the decision and any rest,
+  shift and break checks in `roster_review`. Both `eligibility_verified`
+  and `history_complete` must be true.
+- Supply a complete `calendar` using the existing `HolidayCalendar`
+  format, with NSW jurisdiction, Sydney timezone (`Australia/Sydney`),
+  locality, version, source hash and applicable full or part-day holidays.
+  Resolve employer-specific dates and substitutions before pricing.
+- Set `quantity_kind` to `observed_use` or `analyst_assumption`. Observed
+  duty must fall within the release knowledge date. Derived weekly
+  fractions remain assumptions in either case.
+- Each entry in `recalls` needs a unique `recall_id` and offset-aware
+  `left_at`, `starts_at` and exclusive `ends_at`. The departure must fall
+  at or after the previous duty ended and before this attendance.
+  Include paid meal time in the duty interval and document `meal_review`
+  for duty over four hours. This mode does not add meal money.
+
+The calculation measures elapsed work and applies one four-hour floor
+per return. Sydney midnights and part-day holiday boundaries split rates
+without restarting the first two hours. Public holiday time receives
+2.5 times the base rate, Sunday time twice the base rate, and other time
+1.5 times for the first two hours and twice thereafter. For a short
+return crossing a boundary, set `minimum_at` to a reviewed instant inside
+the attendance to select the rate for the remaining guarantee. Omit it
+otherwise. The guarantee uses the tier remaining after actual work.
+
+For example, two separate Monday returns lasting 15 and 10 minutes cost
+AUD 560 on a fictional AUD 1,520 weekly salary. Each return gives seven
+rate-weighted hours. The [worked example](../tests/test_nsw_nursing_on_call.py)
+retains 25 minutes of duty and 455 minutes of minimum payment additions.
+Each `segments` entry corresponds to one exact price row. Do not carry
+guarantee additions into working hours or rest calculations.
+
 ## SA medical scientist first aid
 
 Use `sa_first_aid` with the units CLI or call
