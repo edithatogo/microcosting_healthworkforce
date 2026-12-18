@@ -2,6 +2,7 @@
 """Reconcile reviewed source batches without inferring worker coverage."""
 
 import json
+import re
 import sys
 from collections import Counter
 from datetime import date, timedelta
@@ -35,7 +36,7 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 489
+_FINE_SCOPE_COUNT = 505
 _SOURCE_RECORD_COUNT = 328
 _NSW_LAB_AWARDS = (
     "nsw-professional-salaries-2021-archive",
@@ -56,7 +57,7 @@ _SA_MEDICAL_REVISIONS = (
 )
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
-    719,
+    777,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
     321,
@@ -232,6 +233,94 @@ def test_nt_technical_grades_are_separate_from_market_allowance() -> None:
         trainee.amounts_aud == {"year": "63497"} and "2026-08-13" in trainee.citation,
     )
     assert_that(last.amounts_aud == {"year": "135059"} and "CPI" in last.citation)
+
+
+def test_each_named_award_has_a_direct_link_in_its_own_screen() -> None:
+    """A different profession, sector or related edition cannot fill a missing link."""
+    handoff = load_coverage_handoff(Path(__file__).resolve().parents[1])
+    portfolio = handoff.portfolio
+    sources = {source.source_id: source for source in portfolio.sources.records}
+    by_scope = {scope.scope_id: scope for scope in portfolio.inventory.targets}
+    linked: set[tuple[GapTarget, str]] = set()
+    for link in portfolio.inventory.links:
+        for source_id in by_scope[link.scope_id].source_ids:
+            source = sources[source_id]
+            if source.holding == "held" and source.authority == "primary":
+                linked.add((link.broad, source.uri))
+    expected = {
+        (target, f"https://awards.fairwork.gov.au/{award}.html")
+        for target, decision in handoff.decisions.items()
+        for award in re.findall(r"\bMA[0-9]{6}\b", decision.scoped_reference or "")
+    }
+    award_links = 361
+    assert_that(len(expected) == award_links)
+    assert_that(expected <= linked, expected - linked)
+
+
+def test_technical_research_and_health_reception_keep_distinct_duties() -> None:
+    """Share HEW technical duties and keep health reception separate."""
+    handoff = load_coverage_handoff(Path(__file__).resolve().parents[1])
+    portfolio = handoff.portfolio
+    for jurisdiction in {target.jurisdiction for target in handoff.decisions}:
+        for sector in (
+            "private",
+            "not_for_profit",
+            "research_academic",
+            "agency_on_hire",
+        ):
+            technical = GapTarget(jurisdiction, "technical_assistant", sector)
+            research = GapTarget(jurisdiction, "research_academic", sector)
+            shared = set(portfolio.targets_for(technical)) & set(
+                portfolio.targets_for(research),
+            )
+            assert_that(
+                {(item.occupation, item.pay_point) for item in shared}
+                == {("Higher Education Technical Employee", "HEW Level 5.1")},
+            )
+        for sector in ("private", "not_for_profit"):
+            admin = GapTarget(jurisdiction, "administrative_managerial", sector)
+            (receptionist,) = (
+                item
+                for item in portfolio.targets_for(admin)
+                if item.source_ids == ("ma000027-official-award-source-20261201",)
+            )
+            assert_that(
+                receptionist.occupation
+                == "Receptionist performing routine clerical duties",
+            )
+            assert_that(
+                receptionist.classification == "Support Services employee Level 3",
+            )
+            assert_that(
+                receptionist.employer is None and receptionist.pay_point is None,
+            )
+
+
+def test_victorian_schedule_points_are_independent_of_study_roles() -> None:
+    """Bind every comparison to the cited agreement without assigning it to a worker."""
+    root = Path(__file__).resolve().parents[1]
+    portfolio = load_coverage_handoff(root).portfolio
+    path = root / "conductor/reviews/workforce-historical-wage-source-rates.json"
+    wages = PublishedWageCandidates.model_validate_json(path.read_bytes())
+    by_id = {row.candidate_id: row for row in wages.records}
+    for family, points in (
+        ("medical", {"HM33", "HM41"}),
+        ("administrative_managerial", {"HS5", "HS7", "HS8"}),
+        ("health_science_pathology", {"RX1", "RX4", "RZ7"}),
+    ):
+        targets = portfolio.targets_for(GapTarget("VIC", family, "public"))
+        comparisons = [item for item in targets if item.scope_id in by_id]
+        assert_that({item.pay_point for item in comparisons} == points)
+        for item in comparisons:
+            wage = by_id[item.scope_id]
+            assert_that(item.source_ids == (wage.source_id,))
+            assert_that(item.classification == wage.classification)
+            assert_that(item.pay_point and item.pay_point in wage.classification)
+            assert_that(item.employer is None and item.effective_from is None)
+            assert_that(item.effective_to is None)
+            assert_that(
+                item.employment_type == ("Full-time" if family == "medical" else None),
+            )
 
 
 def test_historical_wages_bind_held_primary_editions() -> None:

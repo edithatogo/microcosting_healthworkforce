@@ -989,3 +989,40 @@ Direct download of the S099 and rural medical PDFs returned HTTP 403.
 The S099 example uses the Commission's indexed clause text. The rural
 review uses the earlier retained page verification and leaves its
 unresolved rule composition excluded.
+
+### Award links and Victorian pay points
+
+On 18 December 2026 the register named 361 award references across its
+screening cells. Fifty references in 49 cells lacked a direct link to the
+named award. The [national inventory](workforce-national-award-fine-scopes.json)
+now reuses the technical role across research and technical work and keeps
+the academic and health clerical alternatives separate.
+
+| Award | Links added | Scope of the comparison |
+| --- | ---: | --- |
+| [MA000007](https://awards.fairwork.gov.au/MA000007.html) | 33 | Schedule A.2.5(g)(i) includes technical assistance on research programs. Reuse HEW 5.1 in 32 research cells and the Victorian research-sector technical cell. |
+| [MA000006](https://awards.fairwork.gov.au/MA000006.html) | 1 | Schedule A.2.1 and clause 16.1 support a separate Level A step 6 comparison in the Victorian research cell. |
+| [MA000027](https://awards.fairwork.gov.au/MA000027.html) | 16 | Schedule A.1.3(b)–(c) lists clerical duties and reception. Use the full-time Level 3 example under C.1.1 for the private and not-for-profit screens in each jurisdiction. |
+
+Verify duties, industry, employment basis and the applicable instrument
+before choosing a rate. The three award files matched their registered
+hashes. Overall, 360 of 361 named references had matching bytes. The
+remaining reference is MA000157 in Victorian public pharmacy. The
+registered edition still needs its original file.
+
+The [Victorian inventory](workforce-victorian-fine-scopes.json) now uses
+the [historical wage candidate IDs](workforce-historical-wage-source-rates.json)
+for eight agreement comparisons. Each points directly to its own edition.
+
+- [Managers and administrative workers, Schedule 3B Part 1](https://westernhealth.org.au/sites/default/files/2025-08/Health%20Allied-%20Managers%20and%20Admin%20Enterprise%20Agreement%202021-2025.pdf#page=248)
+  identifies HS5, HS7 and HS8.
+- [Medical scientists, Schedule 2](https://moynehealth.vic.gov.au/wp-content/uploads/2023/07/2021-2025-Medical-Scientists-Pharmacists-and-Psychologists-Victorian-Public-Sector-Single-Interest-Employers-Enterprise-Agr.pdf#page=146)
+  distinguishes RX1, RX4 and RZ7. The workbook's lower amount and its
+  stated grade still point to different rows.
+- [Medical specialists, Appendix 2 Table 1.1](https://amavic.com.au/media/rppjzdei/amavic_medical-specialists-enterprise-agreement-2022-2026.pdf#page=126)
+  gives weekly HM33 and HM41 comparisons for full-time specialists
+  without additional private practice income.
+
+The dates in the wage identifiers refer to pay triggers. The new records
+leave individual employers and effective intervals unset. All five study
+roles retain their original evidence and unknown classification fields.

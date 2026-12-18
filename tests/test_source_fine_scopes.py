@@ -153,8 +153,13 @@ def test_published_victorian_review_keeps_study_scopes_unresolved() -> None:
             "vic-vcgs-senior-bioinformatics",
         },
     )
+    study = {
+        t.scope_id
+        for t in inventory.targets
+        if "victorian-workforce-study-table-s2" in t.source_ids
+    }
     assert_that(
-        set(result.scope_ids) - ads.keys()
+        study
         == {
             "victorian-study-administration",
             "victorian-study-bioinformatics",
@@ -168,7 +173,7 @@ def test_published_victorian_review_keeps_study_scopes_unresolved() -> None:
         {
             source_id
             for target in inventory.targets
-            if target.scope_id not in ads
+            if target.scope_id in study
             for source_id in target.source_ids
         }
         == {
@@ -187,7 +192,7 @@ def test_published_victorian_review_keeps_study_scopes_unresolved() -> None:
                 missing,
             )
             for key, missing in result.missing_dimensions.items()
-            if key not in ads
+            if key in study
         ),
     )
     assert_that(

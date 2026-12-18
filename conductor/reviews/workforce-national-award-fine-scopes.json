@@ -1208,6 +1208,110 @@
         "ma000006-official-award-source-20261201"
       ],
       "pay_point": "Step 6"
+    },
+    {
+      "scope_id": "act-ma000027-health-industry-receptionist",
+      "jurisdiction": "ACT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system health industry employer",
+      "occupation": "Receptionist performing routine clerical duties",
+      "classification": "Support Services employee Level 3",
+      "employment_type": "Full-time",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "nsw-ma000027-health-industry-receptionist",
+      "jurisdiction": "NSW",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system health industry employer",
+      "occupation": "Receptionist performing routine clerical duties",
+      "classification": "Support Services employee Level 3",
+      "employment_type": "Full-time",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "nt-ma000027-health-industry-receptionist",
+      "jurisdiction": "NT",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system health industry employer",
+      "occupation": "Receptionist performing routine clerical duties",
+      "classification": "Support Services employee Level 3",
+      "employment_type": "Full-time",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "qld-ma000027-health-industry-receptionist",
+      "jurisdiction": "QLD",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system health industry employer",
+      "occupation": "Receptionist performing routine clerical duties",
+      "classification": "Support Services employee Level 3",
+      "employment_type": "Full-time",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "sa-ma000027-health-industry-receptionist",
+      "jurisdiction": "SA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system health industry employer",
+      "occupation": "Receptionist performing routine clerical duties",
+      "classification": "Support Services employee Level 3",
+      "employment_type": "Full-time",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "tas-ma000027-health-industry-receptionist",
+      "jurisdiction": "TAS",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system health industry employer",
+      "occupation": "Receptionist performing routine clerical duties",
+      "classification": "Support Services employee Level 3",
+      "employment_type": "Full-time",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "vic-ma000027-health-industry-receptionist",
+      "jurisdiction": "VIC",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system health industry employer",
+      "occupation": "Receptionist performing routine clerical duties",
+      "classification": "Support Services employee Level 3",
+      "employment_type": "Full-time",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
+    },
+    {
+      "scope_id": "wa-ma000027-health-industry-receptionist",
+      "jurisdiction": "WA",
+      "industrial_system": "Australian national workplace relations system",
+      "employer_class": "Covered national-system health industry employer",
+      "occupation": "Receptionist performing routine clerical duties",
+      "classification": "Support Services employee Level 3",
+      "employment_type": "Full-time",
+      "instrument_family": "Health Professionals and Support Services Award 2020",
+      "source_ids": [
+        "ma000027-official-award-source-20261201"
+      ]
     }
   ],
   "links": [
@@ -3689,6 +3793,406 @@
         "jurisdiction": "WA",
         "profession_family": "technical_assistant",
         "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "act-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "act-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "act-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "act-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "act-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "act-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "ACT",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nsw-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NSW",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "nt-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nt-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nt-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "nt-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "nt-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "nt-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "NT",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "qld-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "qld-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "qld-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "qld-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "qld-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "qld-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "sa-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "sa-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "sa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "sa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "sa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "sa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "SA",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "tas-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "tas-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "tas-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "tas-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "tas-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "tas-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "TAS",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "vic-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "vic-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "vic-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
+      }
+    },
+    {
+      "scope_id": "vic-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "technical_assistant",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-ma000006-higher-education-academic",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "wa-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "administrative_managerial",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "wa-ma000027-health-industry-receptionist",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "wa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "research_academic",
+        "sector": "private"
+      }
+    },
+    {
+      "scope_id": "wa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "wa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "wa-ma000007-higher-education-technical-staff",
+      "broad": {
+        "jurisdiction": "WA",
+        "profession_family": "research_academic",
+        "sector": "agency_on_hire"
       }
     }
   ]

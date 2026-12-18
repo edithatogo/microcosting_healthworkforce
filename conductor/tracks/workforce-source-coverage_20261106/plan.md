@@ -213,7 +213,7 @@ response does not establish instrument coverage, currency, rights or scope.
   - [x] Define batch target IDs and priority: historical recovery and public
     sector first, then remaining sectors. No unattested completion percentages.
 
-    The installed follow-up report reproduced all 576 screening decisions
+    The earlier installed follow-up report reproduced all 576 decisions
     from the source archive. It retained 284 unique finer scopes and 511
     links, with 109 scopes linked to multiple broad cells and 22 cells
     linked to multiple scopes. The manifest names 17 source batches. The
@@ -224,10 +224,38 @@ response does not establish instrument coverage, currency, rights or scope.
     remains open for unknown occupational, employer, pay-point or date
     dimensions.
     [Run the source follow-up report](../../../docs/source_candidate_links.md#review-the-remaining-source-gaps)
-- [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
-  - [ ] Manually inspect scope, source hashes, exclusions and reusable receipts;
+- [x] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
+  - [x] Manually inspect scope, source hashes, exclusions and reusable receipts;
     record unresolved ownership/identity/access questions without starting a
     competing source or native operation.
+
+### Screening register check — 18 December 2026
+
+At `aa961cd`, the installed [source follow-up](../../../docs/source_candidate_links.md#review-the-remaining-source-gaps)
+reproduced both registers across all eight jurisdictions, 12 families and six
+sectors. All 576 cells retain their exclusions. The 21 batches supply 505
+distinct targets and 777 links. Of those targets, 120 appear in more than
+one cell. Of the cells, 104 have multiple targets. The five study targets
+retain historical priority, 202 have public priority and 298 have later
+priority. Count the 25 workbook references and 69 historical instrument
+entries separately.
+
+The [award and pay point review](../../reviews/workforce-costing-scope-20261130.md#award-links-and-victorian-pay-points)
+corrected 50 missing award links and identified eight Victorian schedule
+points independently of the study appointments. All 74 focused tests passed.
+The clean replay verified all 49 metadata inputs and the additional historical
+wage input. Of 321 distinct document fingerprints for 328 source IDs, 289
+matched and 32 lacked a file. Those gaps touch 40 targets. Across the 576
+cells, 542 had every file, 14 had some and 20 had none.
+
+The evidence custodian retains responsibility for the missing originals
+and reuse terms. The study custodian still needs the technician's employer
+and grade and the dated MCRI schedule and classification. The applicability
+reviewer must check actual appointments. Among the 392 targets other than
+service-only cases, 290 lack a named employer, 204 lack a pay point and 316
+lack the employment type. The same target can lack several fields. The 113
+service-only cases require provider terms. This checkpoint covers the
+registered workload. Further enumeration remains open.
 
 ### Screening breakdown — 1 December 2026
 
@@ -1198,9 +1226,45 @@ interpretation and need applicable case review.
 - [x] Task: Deliver verified public-sector batches with remaining-gap receipts.
   - [x] Reconcile all declared public targets to verified coverage, reasoned
     exclusion or a genuine unresolved gap; keep unresolved tasks open.
-- [ ] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
-  - [ ] Review each jurisdiction/family scope and frozen extraction handoff;
+- [x] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
+  - [x] Review each jurisdiction/family scope and frozen extraction handoff;
     report source availability separately from costing-model acceptance.
+
+### Public file and extraction review — 18 December 2026
+
+At `aa961cd` each jurisdiction had 12 public family decisions. The 96 cells
+link to 205 distinct targets through 212 links, including three historical
+study targets. The columns count cells by how many linked files matched
+their registered fingerprints, including earlier editions.
+
+| Jurisdiction | All | Some | None |
+| --- | ---: | ---: | ---: |
+| ACT | 12 | 0 | 0 |
+| NSW | 12 | 0 | 0 |
+| NT | 6 | 4 | 2 |
+| QLD | 8 | 4 | 0 |
+| SA | 11 | 0 | 1 |
+| TAS | 6 | 4 | 2 |
+| VIC | 6 | 0 | 6 |
+| WA | 12 | 0 | 0 |
+| Total | 73 | 12 | 11 |
+
+Use `broad_scopes[].file_check.unmatched_sources` for the exact missing
+editions. No supplied file matched the medical or pharmacy cells in NT,
+the research cell in SA, dental or research in TAS, or six Victorian cells
+covering allied health, pharmacy, ambulance, Aboriginal and Torres Strait
+Islander health, operational support and research.
+
+The installed costing export changed its source inventory and release
+fingerprint. All other costing data, the workbook crosswalk and file checks
+matched the preceding export. The selected set covered 4,396 wages and 209
+allowances with all 99 files matched. Across all 4,543 wages and 251
+allowances, NT agreement AE534347 still lacks its original file for 147
+wages and 42 allowances. The broader file checks correctly returned status
+1. Matching bytes alone cannot establish the applicable classification,
+employment basis or payroll date.
+
+### Earlier public salary batches
 
 The [ACT and NSW salary scope batch](../../reviews/workforce-package-qualification-20261202.md#act-and-nsw-public-salary-scopes)
 adds 18 classification links across 17 public-sector cells. Seventy-eight of
@@ -1243,7 +1307,7 @@ the references do not establish them.
   - [ ] Inspect source rights, applicability, gaps and unchanged private bindings;
     retain an honest batch/track status if the declared scope remains incomplete.
 
-The [national award scope batch](../../reviews/workforce-package-qualification-20261202.md#national-award-scope-links)
+The original [national award scope batch](../../reviews/workforce-package-qualification-20261202.md#national-award-scope-links)
 links all 96 cells in each of private employment, not-for-profit employment
 and agency/on-hire employment. Eight held awards supply 12 named
 classification references, reused through the jurisdiction-specific fine
