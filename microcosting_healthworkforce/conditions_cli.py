@@ -24,7 +24,6 @@ from microcosting_healthworkforce.assignment_overtime import (
     cost_assignment_tiered_overtime,
 )
 from microcosting_healthworkforce.assignment_requests import (
-    AssignmentActivitiesRequest,
     AssignmentCostWithReimbursements,
     AssignmentRequest,
     AssignmentScenarioComparison,
@@ -265,9 +264,6 @@ def _assignment_output(
     reimbursement_path: Path | None,
 ) -> str:
     if reimbursement_path is not None:
-        if not isinstance(request, AssignmentActivitiesRequest):
-            msg = "Reimbursements require an assignment activity request"
-            raise ValueError(msg)
         reviewed = AssignmentReimbursementRequest.model_validate_json(
             reimbursement_path.read_bytes(),
         )

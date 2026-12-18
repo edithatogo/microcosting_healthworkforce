@@ -107,6 +107,22 @@ settlement, productive capacity, overtime and source-specific progression rules
 remain separate. No automatic FTE, month-length, payroll-cycle, approval or source
 priority rule is added. Existing single-release CLI behavior and PSA are unchanged.
 
+## Expenses for a single assignment
+
+Use `--timeline`, `--assignment-request` and `--reimbursements` with either
+`snapshot` or `activities`. The expense file contains `reviewed_subject_id`
+and one [reviewed period](condition_release_history.md#reimbursements-with-a-shared-sub-limit).
+The subject and currency must match. The snapshot instant or every priced
+activity slice must fall within the reporting period in its assignment's
+local timezone. The period includes its first date and excludes its end date.
+A zero-hour snapshot still needs a valid state, rate and date. Claims may
+fall outside worked hours. Keep overtime and scenario comparisons separate.
+
+The result retains `assignment` and `reimbursements` with their own totals.
+An approved AUD 75.25 expense plus two hours at AUD 60 costs AUD 195.25
+in either mode. If the first hour actually costs AUD 50, the dated total
+is AUD 185.25. The expense appears once in both cases.
+
 ## Cumulative overtime across assignments
 
 `cost_assignment_overtime(timeline, request)` composes the dated assignment

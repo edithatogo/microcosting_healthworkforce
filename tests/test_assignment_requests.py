@@ -17,6 +17,7 @@ from microcosting_healthworkforce.assignment_costing import (
 )
 from microcosting_healthworkforce.assignment_requests import (
     AssignmentActivitiesRequest,
+    AssignmentCostWithReimbursements,
     AssignmentRequest,
     AssignmentSnapshotRequest,
     compare_assignment_requests,
@@ -37,6 +38,7 @@ from microcosting_healthworkforce.reimbursement import (
 )
 from tests.checks import assert_that
 from tests.test_assignment_costing import CHANGE, activity, timeline
+from tests.test_reimbursement import directed_expense, sa_expense
 
 
 def files(tmp_path: Path, mode: str) -> tuple[list[str], Path]:
@@ -233,15 +235,19 @@ def test_dated_assignment_comparison_validates_both_timelines(
         assert_that(not output.exists())
 
 
+@pytest.mark.parametrize(("mode", "labour"), [("snapshot", 120), ("activities", 110)])
 @pytest.mark.parametrize("approved_expenses", [True, False])
 def test_assignment_and_reviewed_expenses_keep_separate_ledgers(
     tmp_path: Path,
+    mode: str,
+    labour: int,
     *,
     approved_expenses: bool,
 ) -> None:
-    """Reviewed SA development duty and approved expenses are costed separately."""
+    """The same expense accompanies either a fixed price or a change of rate."""
     path = timeline()
-    request = AssignmentActivitiesRequest(mode="activities", activities=(activity(),))
+    args, output = files(tmp_path, mode)
+    request = TypeAdapter(AssignmentRequest).validate_json(Path(args[3]).read_bytes())
     period = ReimbursementPeriod(
         currency="AUD",
         starts_on=date(2026, 6, 1),
@@ -267,9 +273,9 @@ def test_assignment_and_reviewed_expenses_keep_separate_ledgers(
         period,
         reviewed_subject_id=path.subject_id,
     )
-    assert_that(result.assignment.total == Fraction(110))
+    assert_that(result.assignment.total == labour)
     assert_that(result.reimbursements.total == expected_expenses)
-    assert_that(result.total == Fraction(110) + expected_expenses)
+    assert_that(result.total == labour + expected_expenses)
     with pytest.raises(ValueError, match="reviewed assignment subject"):
         cost_assignment_with_reimbursements(
             path,
@@ -287,7 +293,13 @@ def test_assignment_and_reviewed_expenses_keep_separate_ledgers(
             later_period,
             reviewed_subject_id=path.subject_id,
         )
-    args, output = files(tmp_path, "activities")
+    with pytest.raises(ValueError, match="same currency"):
+        cost_assignment_with_reimbursements(
+            path,
+            request,
+            period.model_copy(update={"currency": "NZD"}),
+            reviewed_subject_id=path.subject_id,
+        )
     claims_path = tmp_path / "claims.json"
     claims_path.write_text(
         json.dumps(
@@ -299,7 +311,11 @@ def test_assignment_and_reviewed_expenses_keep_separate_ledgers(
     )
     assert_that(main([*args, "--reimbursements", str(claims_path)]) == 0)
     ledger = json.loads(output.read_bytes())
-    assert_that(Fraction(ledger["total"]) == Fraction(110) + expected_expenses)
+    assert_that(
+        ledger
+        == json.loads(TypeAdapter(AssignmentCostWithReimbursements).dump_json(result)),
+    )
+    assert_that("sa_salaried_2021" not in claims_path.read_text())
 
 
 def test_assignment_cli_uses_the_shared_reimbursement_subcap(tmp_path: Path) -> None:
@@ -442,3 +458,46 @@ def test_ungranted_development_credit_snapshot_and_dated_cost() -> None:
     dated = AssignmentActivitiesRequest(mode="activities", activities=(scheduled,))
     assert_that(run_assignment_request(path, snapshot).total == Fraction(450))
     assert_that(run_assignment_request(path, dated).total == Fraction(440))
+
+
+def test_sa_expense_at_local_midnight_with_no_worked_hours(tmp_path: Path) -> None:
+    """A cancelled trip can cost money even when approved attendance is zero."""
+    args, output = files(tmp_path, "snapshot")
+    instant = CHANGE + timedelta(hours=2, minutes=30)
+    request = AssignmentSnapshotRequest(mode="snapshot", when=instant, hours=Decimal(0))
+    Path(args[3]).write_text(request.model_dump_json())
+    claims_path = tmp_path / "claims.json"
+    claims_path.write_text(
+        json.dumps(
+            {
+                "reviewed_subject_id": timeline().subject_id,
+                "period": sa_expense(
+                    directed_expense("travel"),
+                    date(2026, 6, 2),
+                ).model_dump(mode="json"),
+            },
+        ),
+    )
+    args.extend(["--reimbursements", str(claims_path)])
+    with pytest.raises(ValueError, match="South Australian assignment"):
+        main(args)
+    assert_that(not output.exists())
+    path = Path(args[1])
+    data = json.loads(path.read_text())
+    for state in data["states"]:
+        state["timezone"] = "Australia/Adelaide"
+        state["release"]["jurisdiction"] = "SA"
+        state["release"]["sources"]["records"][0]["jurisdiction"] = "SA"
+    path.write_text(json.dumps(data))
+    before = request.model_copy(update={"when": instant - timedelta(microseconds=1)})
+    Path(args[3]).write_text(before.model_dump_json())
+    with pytest.raises(ValueError, match="outside the reimbursement reporting period"):
+        main(args)
+    assert_that(not output.exists())
+    Path(args[3]).write_text(request.model_dump_json())
+    assert_that(main(args) == 0)
+    result = json.loads(output.read_bytes())
+    assert_that(Fraction(result["assignment"]["total"]) == 0)
+    assert_that(Fraction(result["total"]) == Fraction("70.25"))
+    review = result["reimbursements"]["rows"][0]["claim"]["sa_salaried_2021"]
+    assert_that(review["item"] == "travel")
