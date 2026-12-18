@@ -4005,3 +4005,23 @@ point, age restrictions, weekly hours and actual payroll boundary.
 The original workbook endpoints remain unresolved. No classification
 or default price was approved. The register still matches 268 of 300
 file fingerprints. All 576 screening cells retain their exclusions.
+
+### Source recovery and screening actions — 18 December 2026
+
+- [x] Connect file verification to the follow-up actions for each screening cell.
+  [Combined CLI check](../../../docs/source_candidate_links.md#check-the-retained-source-files)
+  implemented in `cc6e0da41e41`.
+
+The installed CLI reproduced both standalone reports byte for byte. An
+independent traversal of 710 links across 480 detailed scopes confirmed
+the file counts for all 576 screening cells. All linked files matched
+for 542 cells, some matched for 14 and none matched for 20. Each of the
+32 missing files has one recovery action. The gaps affect 40 detailed
+scopes. All default costing exclusions remain in force.
+
+The separate costing check shared 83 file digests with the register.
+Its other ten files matched. Only NT agreement AE534347 was missing
+from that candidate, affecting 147 wage and 42 allowance rows. Preserve
+those exclusions pending recovery and review of the exact edition.
+The 36 focused portfolio tests passed, including a synthetic case with
+a missing predecessor and multiple source IDs sharing a file.

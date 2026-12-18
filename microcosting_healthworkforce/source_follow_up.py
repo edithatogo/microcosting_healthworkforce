@@ -278,6 +278,8 @@ def _source_editions(
 def build_source_follow_up(
     handoff: SourceCoverageHandoff,
     root: Path,
+    *,
+    file_checks: dict[GapTarget, dict[str, object]] | None = None,
 ) -> dict[str, object]:
     """Return next actions alongside the existing source decisions."""
     historical = (root / HISTORICAL_REGISTER).resolve()
@@ -294,6 +296,12 @@ def build_source_follow_up(
     for target, decision in handoff.decisions.items():
         for address in decision.legacy_reference_cells:
             references[address].append(target)
+    broad: list[dict[str, object]] = []
+    for target, decision in handoff.decisions.items():
+        row = _broad_scope(target, decision, by_broad[target])
+        if file_checks is not None:
+            row["file_check"] = file_checks[target]
+        broad.append(row)
     fine, priorities = _fine_scopes(handoff, by_scope)
     return {
         "schema_version": 1,
@@ -301,10 +309,7 @@ def build_source_follow_up(
         "input_sha256": handoff.input_sha256
         | {HISTORICAL_REGISTER: sha256(historical_data).hexdigest()},
         "summary": asdict(handoff.summary),
-        "broad_scopes": [
-            _broad_scope(target, decision, by_broad[target])
-            for target, decision in handoff.decisions.items()
-        ],
+        "broad_scopes": broad,
         "fine_scopes": fine,
         "source_editions": _source_editions(handoff, priorities),
         "held_fingerprints": handoff.portfolio.held_fingerprints,
