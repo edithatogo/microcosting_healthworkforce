@@ -13,12 +13,20 @@ from pydantic import TypeAdapter
 
 from microcosting_healthworkforce.nsw_nursing_on_call import (
     NswNursingOnCallRequest,
+    NswNursingRecall,
+    NswNursingRecallRequest,
     NswOnCallPeriod,
     price_nsw_nursing_on_call,
+    price_nsw_nursing_recall,
 )
+from microcosting_healthworkforce.roster_costing import HolidayCalendar, PartDayHoliday
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
-from microcosting_healthworkforce.unit_quotes_cli import NswNursingOnCallRun, main
+from microcosting_healthworkforce.unit_quotes_cli import (
+    NswNursingOnCallRun,
+    NswNursingRecallRun,
+    main,
+)
 from tests.checks import assert_that
 from tests.test_source_registry import source
 from tests.test_unit_quotes import quote, release
@@ -230,4 +238,223 @@ def test_validate_whole_period_history_and_edition() -> None:
         price_nsw_nursing_on_call(
             _prices(),
             planned.model_copy(update={"periods": (late,)}),
+        )
+
+
+_CALENDAR = HolidayCalendar(
+    calendar_id="fictional-sydney",
+    jurisdiction="NSW",
+    locality="Sydney",
+    timezone="Australia/Sydney",
+    effective_from=date(2026, 1, 1),
+    effective_to=date(2027, 1, 1),
+    holidays=(),
+    source_id="calendar",
+    source_sha256="c" * 64,
+    citation="Fictional calendar",
+    complete=True,
+)
+
+
+def _wages(digest: str = _DIGEST) -> UnitQuoteRelease:
+    prices = _prices(digest)
+    records = (
+        *prices.sources.records,
+        source(
+            source_id="calendar",
+            sha256="c" * 64,
+            jurisdiction="NSW",
+            kind="synthetic",
+        ),
+    )
+    wages = tuple(
+        quote(
+            quote_id=name,
+            component="salary",
+            unit="week",
+            amount=Decimal(value),
+            source_id=_SOURCE,
+            source_sha256=digest,
+            starts_on=start,
+            ends_on=end,
+        )
+        for name, value, start, end in (
+            ("first", "1520", date(2026, 1, 1), date(2026, 7, 1)),
+            ("second", "1900", date(2026, 7, 1), date(2027, 1, 1)),
+        )
+    )
+    return UnitQuoteRelease.model_validate(
+        dict(
+            prices,
+            quotes=wages,
+            sources=SourceRegistry(records=records),
+            as_known_on=date(2026, 12, 1),
+        ),
+    )
+
+
+def _return(
+    start: datetime = _START,
+    minutes: int = 15,
+    **changes: object,
+) -> NswNursingRecall:
+    return NswNursingRecall.model_validate(
+        {
+            "recall_id": "one",
+            "left_at": start - timedelta(minutes=10),
+            "starts_at": start,
+            "ends_at": start + timedelta(minutes=minutes),
+        }
+        | changes,
+    )
+
+
+def _series(
+    *recalls: NswNursingRecall,
+    calendar: HolidayCalendar = _CALENDAR,
+) -> NswNursingRecallRequest:
+    return NswNursingRecallRequest(
+        recalls=recalls,
+        calendar=calendar,
+        quantity_kind="observed_use",
+        basis="full_time_cash_38h_salary_only",
+        roster_review="Synthetic reviewed eligibility and separate shifts",
+        eligibility_verified=True,
+        history_complete=True,
+    )
+
+
+def test_separate_returns_inside_a_guarantee(tmp_path: Path) -> None:
+    """Price each eligible return while preserving 25 minutes of real work."""
+    second = _return(_START + timedelta(hours=1), 10, recall_id="two")
+    case = _series(second, _return())
+    payload = case.model_dump_json()
+    args, output = inputs(tmp_path, payload, _wages())
+    assert_that(main(args) == 0)
+    run = TypeAdapter(NswNursingRecallRun).validate_json(output.read_bytes())
+    assert_that(run.request_sha256 == sha256(payload.encode()).hexdigest())
+    result = price_nsw_nursing_recall(_wages(), case)
+    assert_that(run.result == result)
+    assert_that([p.recall_id for p in result.segments] == ["one", "two"])
+    assert_that(sum(p.worked_hours for p in result.segments) == Fraction(25, 60))
+    assert_that(
+        sum(p.minimum_increment_hours for p in result.segments) == 8 - Fraction(25, 60),
+    )
+    assert_that([r.cost for r in result.prices.rows] == [280, 280])
+    assert_that(
+        all(
+            r.quantity.quantity_kind == "analyst_assumption" for r in result.prices.rows
+        ),
+    )
+
+
+def test_holiday_and_sunday_guarantees() -> None:
+    """A reviewed holiday overrides Sunday, without applying both premiums."""
+    sunday = _START - timedelta(days=1)
+    for day, holidays, expected in (
+        (sunday, (), 320),
+        (sunday, (sunday.date(),), 400),
+        (_START, (), 280),
+    ):
+        case = _series(
+            _return(day, 240),
+            calendar=_CALENDAR.model_copy(update={"holidays": holidays}),
+        )
+        result = price_nsw_nursing_recall(_wages(), case)
+        assert_that(result.prices.total == expected)
+        assert_that(result.segments[0].minimum_increment_hours == 0)
+
+
+def test_midnight_change_keeps_one_tier_clock_and_one_minimum() -> None:
+    """Use actual hours before allocating a guarantee across calendar rates."""
+    start = datetime(2026, 6, 30, 23, tzinfo=_ZONE)
+    with pytest.raises(ValueError, match="minimum"):
+        price_nsw_nursing_recall(_wages(), _series(_return(start, 120)))
+    case = _series(_return(start, 120, minimum_at=start + timedelta(hours=1)))
+    result = price_nsw_nursing_recall(_wages(), case)
+    assert_that([r.cost for r in result.prices.rows] == [60, 275])
+    assert_that([p.minimum_increment_hours for p in result.segments] == [0, 2])
+    long = _return(start, 300, meal_review="Paid meal included")
+    paid = price_nsw_nursing_recall(_wages(), _series(long))
+    assert_that([r.cost for r in paid.prices.rows] == [60, 375])
+    assert_that(all(p.minimum_increment_hours == 0 for p in paid.segments))
+
+
+def test_recall_part_day_and_dst() -> None:
+    """Split at both holiday edges and measure elapsed work across repeated time."""
+    holiday = PartDayHoliday(
+        starts_at=_START + timedelta(hours=1),
+        ends_at=_START + timedelta(hours=3),
+    )
+    case = _series(
+        _return(_START, 240),
+        calendar=_CALENDAR.model_copy(update={"part_day_holidays": (holiday,)}),
+    )
+    result = price_nsw_nursing_recall(_wages(), case)
+    assert_that([r.cost for r in result.prices.rows] == [60, 200, 80])
+    fall = datetime(2026, 4, 5, tzinfo=_ZONE)
+    shift = _return(fall, 240, meal_review="Paid meal included")
+    assert_that(
+        price_nsw_nursing_recall(_wages(), _series(shift)).prices.total
+        == Fraction(400),
+    )
+
+
+def test_reject_unqualified_recall_history() -> None:
+    """No new minimum without a fresh departure and complete eligible history."""
+    case = _series(_return())
+    later = _START + timedelta(hours=1)
+    for change in (
+        {"history_complete": False},
+        {"eligibility_verified": False},
+        {"recalls": (_return(), _return(later, recall_id=" one "))},
+        {"recalls": (_return(), _return(later, recall_id="two", left_at=_START))},
+        {"recalls": (_return(left_at=_START),)},
+        {"recalls": (_return(minutes=241),)},
+        {"recalls": (_return(minimum_at=later),)},
+        {"recalls": (_return(datetime(2026, 12, 2, tzinfo=_ZONE)),)},
+    ):
+        with pytest.raises(
+            ValueError,
+            match=r"review|departure|minimum|knowledge|unique",
+        ):
+            price_nsw_nursing_recall(_wages(), case.model_copy(update=change))
+
+
+def test_recall_requires_scoped_calendar_and_weekly_salary() -> None:
+    """Reject stale calendars, substituted salary sources and gaps."""
+    for change in (
+        {"jurisdiction": "ACT"},
+        {"timezone": "UTC"},
+        {"effective_from": date(2026, 3, 1)},
+        {"source_sha256": "b" * 64},
+    ):
+        bad = _CALENDAR.model_copy(update=change)
+        with pytest.raises(ValueError, match="calendar"):
+            price_nsw_nursing_recall(_wages(), _series(_return(), calendar=bad))
+    for wrong in (
+        _wages("f" * 64),
+        _wages().model_copy(update={"quotes": _wages().quotes[1:]}),
+    ):
+        with pytest.raises(ValueError, match="salary"):
+            price_nsw_nursing_recall(wrong, _series(_return()))
+
+
+def test_minimum_uses_only_an_earned_rate_and_no_invented_work() -> None:
+    """Value a short holiday crossover on either reviewed side of its boundary."""
+    edge = _START + timedelta(minutes=30)
+    holiday = PartDayHoliday(starts_at=edge, ends_at=edge + timedelta(hours=1))
+    calendar = _CALENDAR.model_copy(update={"part_day_holidays": (holiday,)})
+    for at, expected in ((_START, 300), (edge, 380)):
+        case = _series(_return(_START, 60, minimum_at=at), calendar=calendar)
+        priced = price_nsw_nursing_recall(_wages(), case)
+        assert_that(priced.prices.total == expected)
+        assert_that(sum(s.worked_hours for s in priced.segments) == 1)
+    with pytest.raises(ValueError, match="minimum"):
+        price_nsw_nursing_recall(
+            _wages(),
+            _series(
+                _return(_START, 60, minimum_at=_START + timedelta(hours=1)),
+                calendar=calendar,
+            ),
         )
