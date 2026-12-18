@@ -292,11 +292,17 @@ def _amount(raw: object, address: str) -> Fraction:
     return value
 
 
-def _compare(wage: PublishedWageCandidate, value: Fraction) -> SalaryComparison:
+def _annual(wage: PublishedWageCandidate) -> tuple[Literal["year", "week"], Fraction]:
     # Prefer the printed annual reference to any other column in the same row.
     unit: Literal["year", "week"] = "year" if "year" in wage.amounts_aud else "week"
     published = Fraction(wage.amounts_aud[unit])
     annual = published if unit == "year" else published * _WEEKS
+    return unit, annual
+
+
+def _compare(wage: PublishedWageCandidate, value: Fraction) -> SalaryComparison:
+    unit, annual = _annual(wage)
+    published = Fraction(wage.amounts_aud[unit])
     return SalaryComparison(
         wage.candidate_id,
         wage.classification,
@@ -364,3 +370,90 @@ def review_salaries(
                 pair.review,
             )
     return rows
+
+
+@dataclass(frozen=True, order=True)
+class SalaryColumn:
+    """A shared source and trigger need not mean a shared classification."""
+
+    source_id: str
+    trigger_on: str
+    date_basis: str
+
+
+@dataclass(frozen=True)
+class SalaryMatch:
+    """Point back to the full published row, including its exact amounts."""
+
+    column: SalaryColumn
+    input_sha256: str
+    candidate_id: str
+    classification: str
+    unit: str
+
+
+@dataclass(frozen=True)
+class SalaryMatches:
+    """Exact matches per endpoint, with no inferred grade or appointment."""
+
+    lower: tuple[SalaryMatch, ...]
+    upper: tuple[SalaryMatch, ...]
+    shared_columns: tuple[SalaryColumn, ...]
+
+
+@dataclass(frozen=True)
+class SalarySearch:
+    """Partition the selected records once, independent of match multiplicity."""
+
+    annual: int
+    weekly: int
+    other_units: int
+    other_jurisdictions: int
+    rows: dict[str, SalaryMatches]
+
+
+def find_salary_matches(
+    salaries: dict[str, SalaryRow],
+    batches: dict[str, PublishedWageCandidates],
+    sources: SourceRegistry,
+) -> SalarySearch:
+    """Search all validated batches for same-state amounts before rounding."""
+    states = {s.source_id: s.jurisdiction for s in sources.records}
+    wanted = {r.jurisdiction for r in salaries.values()}
+    index: dict[tuple[str, Fraction], list[SalaryMatch]] = {}
+    counts = {"year": 0, "week": 0}
+    other_units = other_states = 0
+    for digest, batch in batches.items():
+        for wage in batch.records:
+            state = states[wage.source_id]
+            if state not in wanted:
+                other_states += 1
+                continue
+            if "year" not in wage.amounts_aud and "week" not in wage.amounts_aud:
+                other_units += 1
+                continue
+            unit, amount = _annual(wage)
+            counts[unit] += 1
+            column = SalaryColumn(
+                wage.source_id,
+                wage.trigger_on.isoformat(),
+                wage.date_basis,
+            )
+            index.setdefault((state, amount), []).append(
+                SalaryMatch(
+                    column,
+                    digest,
+                    wage.candidate_id,
+                    wage.classification,
+                    unit,
+                ),
+            )
+    rows: dict[str, SalaryMatches] = {}
+    for cell, row in salaries.items():
+        lower, upper = (
+            tuple(index.get((row.jurisdiction, Fraction(ep.workbook_aud)), ()))
+            for ep in (row.lower, row.upper)
+        )
+        common = {m.column for m in lower} & {m.column for m in upper}
+        rows[cell] = SalaryMatches(lower, upper, tuple(sorted(common)))
+    return SalarySearch(counts["year"], counts["week"], other_units, other_states, rows)

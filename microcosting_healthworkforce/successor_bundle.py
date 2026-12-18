@@ -23,6 +23,7 @@ from microcosting_healthworkforce.workbook_development import review_development
 from microcosting_healthworkforce.workbook_input_lineage import trace_workbook_inputs
 from microcosting_healthworkforce.workbook_salaries import (
     HISTORICAL_WAGES_SHA256,
+    find_salary_matches,
     review_salaries,
 )
 from microcosting_healthworkforce.workbook_superannuation import review_superannuation
@@ -96,9 +97,9 @@ def _wage_changes(wage_candidates: PublishedWageCandidates) -> list[str]:
 def _wage_batches(
     inputs: list[bytes],
     files: CandidateSourceFiles,
-) -> tuple[list[dict[str, object]], list[str]]:
+) -> tuple[dict[str, PublishedWageCandidates], list[str]]:
     """Bind each wage batch to its held sources and reject repeated rows."""
-    batches: list[dict[str, object]] = []
+    batches: dict[str, PublishedWageCandidates] = {}
     identities: set[tuple[str, str]] = set()
     changes: list[str] = []
     for batch_number, raw in enumerate(inputs, start=1):
@@ -113,12 +114,7 @@ def _wage_batches(
             raise ValueError(msg)
         identities.update(batch_ids)
         files.wages(wage_candidates, batch_number)
-        batches.append(
-            {
-                **wage_candidates.model_dump(mode="json"),
-                "input_sha256": sha256(raw).hexdigest(),
-            },
-        )
+        batches[sha256(raw).hexdigest()] = wage_candidates
         for change in _wage_changes(wage_candidates):
             if change not in changes:
                 changes.append(change)
@@ -224,7 +220,15 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         action="store_true",
         help="compare salary endpoints with the selected historical wage file",
     )
-    return parser.parse_args(argv)
+    parser.add_argument(
+        "--salary-matches",
+        action="store_true",
+        help="search all selected wages for exact same-state salary amounts",
+    )
+    args = parser.parse_args(argv)
+    if args.salary_matches and not args.salary_crosswalk:
+        parser.error("--salary-matches requires --salary-crosswalk")
+    return args
 
 
 def _add_crosswalks(
@@ -258,6 +262,8 @@ def _add_crosswalks(
 
 def _salary_crosswalk(
     raw_wages: list[bytes],
+    search: dict[str, PublishedWageCandidates],
+    changes: list[str],
     catalog: WorkbookCatalog,
     files: CandidateSourceFiles,
 ) -> dict[str, object]:
@@ -277,7 +283,21 @@ def _salary_crosswalk(
     for cell, row in salaries.items():
         for source_id in row.source_ids:
             files.link(source_id, "salary", cell)
-    return {cell: asdict(row) for cell, row in salaries.items()}
+    data: dict[str, object] = {
+        "salary_crosswalk": {cell: asdict(row) for cell, row in salaries.items()},
+    }
+    changes.append("Compare historical salary endpoints without selecting wages.")
+    if search:
+        changes.append(
+            "Find same-state salary matches across the selected wage batches.",
+        )
+        matches = find_salary_matches(salaries, search, files.registry)
+        data["salary_matches"] = asdict(matches)
+        for cell, found in matches.rows.items():
+            ids = {m.column.source_id for m in (*found.lower, *found.upper)}
+            for source_id in sorted(ids):
+                files.link(source_id, "salary_matches", cell)
+    return data
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -302,10 +322,14 @@ def main(argv: list[str] | None = None) -> None:
     }
     changes = ["Bind the historical field dispositions and reviewed source handoff."]
     _add_crosswalks(args, catalog, files, data, changes)
+    validated, wage_changes = _wage_batches(raw_wages, files)
     if args.salary_crosswalk:
-        data["salary_crosswalk"] = _salary_crosswalk(raw_wages, catalog, files)
-        changes.append("Compare historical salary endpoints without selecting wages.")
-    wage_batches, wage_changes = _wage_batches(raw_wages, files)
+        search = validated if args.salary_matches else {}
+        data.update(_salary_crosswalk(raw_wages, search, changes, catalog, files))
+    wage_batches = [
+        {**batch.model_dump(mode="json"), "input_sha256": digest}
+        for digest, batch in validated.items()
+    ]
     changes.extend(wage_changes)
     if len(wage_batches) == 1:
         data["published_wages"] = wage_batches[0]
