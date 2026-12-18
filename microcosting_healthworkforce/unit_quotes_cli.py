@@ -16,6 +16,11 @@ from microcosting_healthworkforce.advancement_effective import (
     Eb12ExperienceRule,
     price_eb12_experience,
 )
+from microcosting_healthworkforce.health_allowances import (
+    HealthWeeklyRequest,
+    HealthWeeklyResult,
+    price_health_weekly,
+)
 from microcosting_healthworkforce.health_overtime import (
     HealthOnCallRequest,
     HealthOnCallResult,
@@ -205,6 +210,7 @@ type QuoteRequest = Annotated[
     | HealthOvertimeRequest
     | HealthRestRequest
     | HealthTimeOffRequest
+    | HealthWeeklyRequest
     | NswNursingOnCallRequest
     | NswNursingRecallRequest
     | NswNursingRestRequest
@@ -279,6 +285,15 @@ class HighestQuoteRun(_QuoteRun):
     mode: Literal["highest"]
     as_of: None
     result: HighestQuoteResult
+
+
+@dataclass(frozen=True)
+class HealthWeeklyRun(_QuoteRun):
+    """Bind weekly allowance limits and activity to the input bytes."""
+
+    mode: Literal["health_weekly_allowances"]
+    as_of: None
+    result: HealthWeeklyResult
 
 
 @dataclass(frozen=True)
@@ -575,6 +590,7 @@ type _NursingOrOnCallRequest = (
     | HealthOvertimeRequest
     | HealthRestRequest
     | HealthTimeOffRequest
+    | HealthWeeklyRequest
     | NTStandbyRequest
 )
 
@@ -584,9 +600,18 @@ def _health_run(
     request: HealthOnCallRequest
     | HealthOvertimeRequest
     | HealthRestRequest
-    | HealthTimeOffRequest,
+    | HealthTimeOffRequest
+    | HealthWeeklyRequest,
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, HealthWeeklyRequest):
+        return HealthWeeklyRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_health_weekly(release, request),
+        )
     if isinstance(request, HealthOnCallRequest):
         return HealthOnCallRun(
             1,
@@ -850,6 +875,7 @@ def main(argv: list[str] | None = None) -> int:
             | HealthOvertimeRequest
             | HealthRestRequest
             | HealthTimeOffRequest
+            | HealthWeeklyRequest
             | NTStandbyRequest,
         ):
             run = _nursing_or_on_call_run(release, request, request_sha256)
