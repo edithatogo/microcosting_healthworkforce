@@ -4396,3 +4396,26 @@ to 576 broad cells. All broad defaults remain excluded. The 328
 source IDs refer to 321 distinct files, of which 289 matched. The
 same 32 missing files still affect 40 targets. The [costing comparison](../workforce-conditions-costing-v2_20261106/plan.md#victorian-advertised-salary-comparisons--18-december-2026)
 does not establish applicability.
+
+### NSW nursing ordinary shift evidence — 18 December 2026
+
+- [x] Check the held C10152 shift bands, substitutions, hours and employment restrictions.
+
+Checked 26 passages and table entries on 11 pages in both retained
+text extractions of the [C10152 award](https://www.health.nsw.gov.au/careers/conditions/Awards/nurses.pdf#page=30).
+The held PDF still matched the registered digest. Clause 4(ii), (iv)
+and (viii)–(x) on pages 10–11 distinguishes roster averages, shifts
+and breaks. Clause 15 on page 30 fixes the shift bands by start.
+The weekend rate replaces the shift premium. The night change uses
+a first full pay period. Clause 27(i) on page 39 identifies the
+fortnightly cycle. The weekly figures on page 95 instead use the July
+dates in 59(v) on page 94.
+
+Clause 29 Parts I and II A on pages 40–42 and clause 30(i)–(ii) on
+pages 44–45 distinguish ordinary starts, casual additions, seven-day
+employment and the holiday election. The [installed comparisons](../workforce-conditions-costing-v2_20261106/plan.md#nsw-nursing-ordinary-shifts--18-december-2026)
+use a fictional calendar and the existing first-year weekly quotes.
+The source record stays unresolved. Check management exclusions,
+salary additions, employment basis, payroll dates, paid breaks,
+holiday substitutions and actual elections before applying any amount.
+The comparison excludes special rosters, saved terms and overtime.
