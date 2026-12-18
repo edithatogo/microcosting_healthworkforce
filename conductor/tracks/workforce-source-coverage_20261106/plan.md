@@ -4769,3 +4769,23 @@ For clause 23.2(a), check the timing of each measured change across
 40°C or 46°C. Keep consecutive work in the same band together before
 rounding. Record the boundary between bands so each rate and the
 time above 46°C can be checked independently.
+
+### Health industry expense evidence — 19 December 2026
+
+Checked the retained text of clause 23.3 in the
+[registered MA000027 consolidation](../../reviews/workforce-national-award-sources.json)
+for the [assignment comparison](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-expense-replay--19-december-2026).
+These expenses use the reviewed cost incurred. No Schedule D unit price
+substitutes for the underlying account.
+
+| Clause | Evidence to review |
+| --- | --- |
+| 23.3(a) | Radiation hazard at work, need for the blood count and expense left to the employee. |
+| 23.3(b)(v) | Required purchase of rubber gloves, special clothing or safety equipment. Exclude items supplied by the employer. |
+| 23.3(c)(i)–(ii) | Work damage or soiling, immediate notice and no employee negligence. Check the exclusion for female hosiery and the cost of replacement, repair or cleaning. |
+| 23.3(f) | On-call requirement and receipted installation or rental. |
+| 23.3(h)(ii)–(iii) | Duty travel without suitable employer transport, reasonable cost within the agreed mode or standard, and receipts or other evidence accepted by the employer. |
+
+The calculations require separate confirmation of the appointment,
+scope, amount and supporting evidence. Keep private accounts outside
+the repository. The public source record remains unresolved.

@@ -971,6 +971,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [installed grid](#health-industry-schedule-d-import--19-december-2026).
   - [x] Compare MA000027 heat, meal, tool, travel and board amounts.
     See the [activity replay](#health-industry-activity-replay--19-december-2026).
+  - [x] Check MA000027 expense evidence at the assignment in effect when incurred.
+    See the [installed expense comparison](#health-industry-expense-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5372,3 +5374,33 @@ gave AUD 2.68 and no rest. One extra minute at 47°C gave AUD 3.41
 and 20 minutes of paid rest. Overlaps, same-band splits and adjacent
 meal groups still failed as required. Corrected private replay SHA-256
 `81bc31d18a3e2ce0da611eb82d87475431149d40ffe00d8d383ce32558335d8f`.
+
+### Health industry expense replay — 19 December 2026
+
+Implementation `18b57ba6c285` checks
+[five clause 23.3 expense types](../workforce-source-coverage_20261106/plan.md#health-industry-expense-evidence--19-december-2026)
+through the existing [assignment expense ledger](../../../docs/assignment_costing.md#health-industry-expenses).
+The original request failed on unknown claim evidence. Two more tests
+exposed numeric values passing as booleans. All three passed after
+the fixes. The focused assignment, request and reimbursement run passed
+102 tests on Python 3.15.2.
+
+The clean installation matched 18 variants in each of two modes.
+The test changed the hourly rate from AUD 50 to AUD 60 at local
+midnight. Only the second assignment had fictional award coverage.
+All expenses arose at midnight and posted a day later. The snapshot
+priced two hours at AUD 60. Dated activity priced one hour at each rate.
+
+| Fictional claims | Expenses (AUD) | Snapshot total (AUD) | Dated total (AUD) |
+| --- | ---: | ---: | ---: |
+| One per clause group | 55/3 | 415/3 | 385/3 |
+| All 18 variants | 66 | 186 | 176 |
+
+All four CLI totals matched the API exactly. Five requests failed
+without output for an uncovered instant, missing telephone receipt,
+travel above the agreed standard, unequal amounts or early posting.
+Four earlier assignment outputs and eight health activity outputs
+matched byte for byte. This exercise covers declared expenses only.
+Workbook lineage, source applicability and PSA assumptions are unchanged.
+Private comparison SHA-256
+`317857ca6c066b7d50e9aad3371bde7ce52f5924de844d93a965476657e30639`.

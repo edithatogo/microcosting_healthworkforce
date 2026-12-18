@@ -38,8 +38,8 @@ from microcosting_healthworkforce.unit_quotes import (
 )
 lazy from microcosting_healthworkforce.roster_costing import HolidayCalendar
 
-_AWARD = "ma000027-official-award-source-20261201"
-_DIGEST = "0a35755a0bd01020ff71218b29a7c10e6240a4b4cccfd53d0ae3c6967b5dff74"
+HEALTH_AWARD_ID = "ma000027-official-award-source-20261201"
+HEALTH_AWARD_SHA256 = "0a35755a0bd01020ff71218b29a7c10e6240a4b4cccfd53d0ae3c6967b5dff74"
 _MINIMUM = timedelta(hours=2)
 _BREAK = timedelta(hours=4)
 
@@ -171,7 +171,8 @@ def health_price(
     )
     if (
         price is None
-        or (price.source_id, price.source_sha256) != (_AWARD, _DIGEST)
+        or (price.source_id, price.source_sha256)
+        != (HEALTH_AWARD_ID, HEALTH_AWARD_SHA256)
         or price.amount <= 0
     ):
         msg = f"Require a published {component} quote on {day}"
@@ -840,8 +841,8 @@ def health_allowance_start(
         classification=release.classification,
         timezone=zone.key,
         trigger_at=datetime(2026, 7, 1, tzinfo=zone),
-        source_id=_AWARD,
-        source_sha256=_DIGEST,
+        source_id=HEALTH_AWARD_ID,
+        source_sha256=HEALTH_AWARD_SHA256,
         citation="MA000027 clause 23, July 2026 boundary, PR799308 and PR799465",
         reviewed=True,
     )

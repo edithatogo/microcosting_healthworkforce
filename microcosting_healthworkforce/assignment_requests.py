@@ -138,8 +138,8 @@ def cost_assignment_with_reimbursements(
     if timeline.subject_id != reviewed_subject_id:
         msg = "Reimbursements require the reviewed assignment subject"
         raise ValueError(msg)
-    expenses = build_reimbursement_ledger(period)
     assignment = run_assignment_request(timeline, request)
+    expenses = build_reimbursement_ledger(period, timeline=assignment.timeline)
     if expenses.period.currency != assignment.currency:
         msg = "Assignment and reimbursements require the same currency"
         raise ValueError(msg)

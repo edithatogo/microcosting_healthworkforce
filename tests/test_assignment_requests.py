@@ -12,6 +12,7 @@ from pydantic import TypeAdapter, ValidationError
 
 from microcosting_healthworkforce.assignment_costing import (
     AssignmentCost,
+    AssignmentTimeline,
     cost_assignment_activities,
     cost_assignment_snapshot,
 )
@@ -35,10 +36,12 @@ from microcosting_healthworkforce.reimbursement import (
     ReimbursementClaim,
     ReimbursementPeriod,
     ReimbursementSubcap,
+    build_reimbursement_ledger,
 )
 from tests.checks import assert_that
 from tests.test_assignment_costing import CHANGE, activity, timeline
 from tests.test_reimbursement import directed_expense, sa_expense
+from tests.test_source_registry import source
 
 
 def files(tmp_path: Path, mode: str) -> tuple[list[str], Path]:
@@ -316,6 +319,7 @@ def test_assignment_and_reviewed_expenses_keep_separate_ledgers(
         == json.loads(TypeAdapter(AssignmentCostWithReimbursements).dump_json(result)),
     )
     assert_that("sa_salaried_2021" not in claims_path.read_text())
+    assert_that("health_2026" not in output.read_text())
 
 
 def test_assignment_cli_uses_the_shared_reimbursement_subcap(tmp_path: Path) -> None:
@@ -501,3 +505,234 @@ def test_sa_expense_at_local_midnight_with_no_worked_hours(tmp_path: Path) -> No
     assert_that(Fraction(result["total"]) == Fraction("70.25"))
     review = result["reimbursements"]["rows"][0]["claim"]["sa_salaried_2021"]
     assert_that(review["item"] == "travel")
+
+
+_HEALTH_ITEMS: tuple[dict[str, object], ...] = (
+    {
+        "clause": "23.3(a)",
+        "radiation_exposure": "Fictional hazard",
+        "blood_count_necessary": True,
+    },
+    {
+        "clause": "23.3(b)(v)",
+        "item": "rubber_gloves",
+        "required": True,
+        "employer_supplied": False,
+    },
+    {
+        "clause": "23.3(c)",
+        "item": "other_personal_effects",
+        "action": "cleaning",
+        "work_incident": "Fictional soiling",
+        "immediate_notice": True,
+        "employee_negligence": False,
+    },
+    {
+        "clause": "23.3(f)",
+        "item": "rental",
+        "on_call_requirement": "Fictional direction",
+        "receipted": True,
+    },
+    {
+        "clause": "23.3(h)(ii)-(iii)",
+        "item": "fare",
+        "on_duty": True,
+        "transport_unavailable": True,
+        "reasonable": True,
+        "proof": "employer_accepted",
+        "agreed_standard": "Fictional rail fare",
+        "within_standard": True,
+    },
+)
+
+
+def _health_claim(number: int, facts: dict[str, object]) -> dict[str, object]:
+    return {
+        "claim_id": f"claim-{number}",
+        "charged_on": "2026-12-02",
+        "eligible_amount": "11/3",
+        "approval_evidence": "Fictional approval",
+        "health_2026": {
+            "expense_id": f"line-{number}",
+            "incurred_at": "2026-12-01T22:00:00+10:00",
+            "state_id": "second",
+            "out_of_pocket": "11/3",
+            **facts,
+        },
+    }
+
+
+def _health_period(*items: dict[str, object]) -> ReimbursementPeriod:
+    return ReimbursementPeriod.model_validate_json(
+        json.dumps(
+            {
+                "currency": "AUD",
+                "starts_on": "2026-12-01",
+                "ends_on": "2026-12-11",
+                "cap": None,
+                "prior_use": "0",
+                "applicability_evidence": "Fictional expenditure",
+                "claims": [_health_claim(i, facts) for i, facts in enumerate(items)],
+            },
+        ),
+    )
+
+
+def _health_path(
+    digest: str = "0a35755a0bd01020ff71218b29a7c10e6240a4b4cccfd53d0ae3c6967b5dff74",
+) -> AssignmentTimeline:
+    data = json.loads(timeline().model_dump_json())
+    data["as_known_on"] = "2026-12-10"
+    for state in data["states"]:
+        for key in ("starts_at", "ends_at"):
+            state[key] = state[key].replace("2026-06", "2026-12")
+        state["timezone"] = "Australia/Brisbane"
+    data["states"][1]["release"]["sources"]["records"].append(
+        source(
+            source_id="ma000027-official-award-source-20261201",
+            sha256=digest,
+            classifications=("step-two",),
+            kind="synthetic",
+            effective_from=date(2026, 12, 1),
+        ).model_dump(mode="json"),
+    )
+    return AssignmentTimeline.model_validate_json(json.dumps(data))
+
+
+@pytest.mark.parametrize(("mode", "labour"), [("snapshot", 120), ("activities", 110)])
+def test_health_expenses_follow_the_dated_state(
+    tmp_path: Path,
+    mode: str,
+    labour: int,
+) -> None:
+    """Only the second state covers the expense at the instant of the change."""
+    args, output = files(tmp_path, mode)
+    path = _health_path()
+    Path(args[1]).write_text(path.model_dump_json())
+    request_file = Path(args[3])
+    request_file.write_text(request_file.read_text().replace("2026-06", "2026-12"))
+    request = TypeAdapter(AssignmentRequest).validate_json(request_file.read_bytes())
+    period = _health_period(*_HEALTH_ITEMS)
+    combined = cost_assignment_with_reimbursements(
+        path,
+        request,
+        period,
+        reviewed_subject_id=path.subject_id,
+    )
+    assert_that(combined.assignment.total == labour)
+    assert_that(combined.reimbursements.total == Fraction(55, 3))
+    assert_that(combined.total == labour + Fraction(55, 3))
+    claims = tmp_path / "expenses.json"
+    claims.write_text(
+        json.dumps(
+            {
+                "reviewed_subject_id": path.subject_id,
+                "period": period.model_dump(mode="json"),
+            },
+        ),
+    )
+    args.extend(["--reimbursements", str(claims)])
+    Path(args[1]).write_text(_health_path("a" * 64).model_dump_json())
+    with pytest.raises(ValueError, match="MA000027"):
+        main(args)
+    assert_that(not output.exists())
+    Path(args[1]).write_text(path.model_dump_json())
+    assert_that(main(args) == 0)
+    expected = TypeAdapter(AssignmentCostWithReimbursements).dump_json(combined)
+    assert_that(json.loads(output.read_bytes()) == json.loads(expected))
+
+
+@pytest.mark.parametrize(
+    ("item", "change"),
+    [
+        (0, {"blood_count_necessary": False}),
+        (0, {"blood_count_necessary": 1}),
+        (1, {"employer_supplied": 0}),
+        (1, {"employer_supplied": True}),
+        (2, {"employee_negligence": True}),
+        (2, {"immediate_notice": False}),
+        (2, {"item": "female_hosiery"}),
+        (3, {"receipted": False}),
+        (4, {"within_standard": False}),
+        (4, {"transport_unavailable": False}),
+        (4, {"proof": "unverified"}),
+        (4, {"agreed_standard": " "}),
+        (4, {"out_of_pocket": "10/3"}),
+    ],
+)
+def test_health_expense_requires_the_clause_evidence(
+    item: int,
+    change: dict[str, object],
+) -> None:
+    """Only reviewable covered costs may enter the ledger."""
+    with pytest.raises(ValidationError):
+        _health_period(_HEALTH_ITEMS[item] | change)
+
+
+def test_health_expense_refuses_unbound_or_reduced_claims() -> None:
+    """No scope substitution, prior reimbursement, truncation or future claims."""
+    period = _health_period(_HEALTH_ITEMS[0])
+    path = _health_path()
+    with pytest.raises(ValueError, match="assignment"):
+        build_reimbursement_ledger(period)
+    with pytest.raises(ValueError, match="MA000027"):
+        build_reimbursement_ledger(
+            period.model_copy(update={"cap": Decimal(1)}),
+            timeline=path,
+        )
+    with pytest.raises(ValueError, match="MA000027"):
+        build_reimbursement_ledger(
+            period.model_copy(update={"currency": "USD"}),
+            timeline=path,
+        )
+    for change, error in (
+        ({"state_id": "first"}, "MA000027"),
+        ({"incurred_at": "2026-12-01T21:59:59+10:00"}, "verified source"),
+        ({"incurred_at": "2026-12-02T10:00:00+10:00"}, "assignment coverage"),
+    ):
+        with pytest.raises(ValueError, match=error):
+            build_reimbursement_ledger(
+                _health_period(_HEALTH_ITEMS[0] | change),
+                timeline=path,
+            )
+    with pytest.raises(ValueError, match="expense"):
+        build_reimbursement_ledger(
+            _health_period(
+                _HEALTH_ITEMS[0],
+                _HEALTH_ITEMS[1] | {"expense_id": " line-0 "},
+            ),
+            timeline=path,
+        )
+    claim = period.claims[0]
+    future = claim.model_copy(update={"charged_on": date(2026, 12, 11)})
+    with pytest.raises(ValueError, match="MA000027"):
+        build_reimbursement_ledger(
+            period.model_copy(
+                update={"ends_on": date(2026, 12, 12), "claims": (future,)},
+            ),
+            timeline=path,
+        )
+    limit = ReimbursementSubcap(
+        subcap_id="fictional",
+        cap=Decimal(1),
+        prior_use=Decimal(0),
+        claim_ids=(claim.claim_id,),
+        applicability_evidence="Unrelated program",
+    )
+    with pytest.raises(ValueError, match="uncapped"):
+        build_reimbursement_ledger(
+            period.model_copy(update={"subcaps": (limit,)}),
+            timeline=path,
+        )
+    incompatible = claim.model_copy(
+        update={
+            "sa_salaried_2021": sa_expense(directed_expense("travel"), date(2026, 6, 2))
+            .claims[0]
+            .sa_salaried_2021,
+        },
+    )
+    with pytest.raises(ValueError, match="MA000027"):
+        build_reimbursement_ledger(
+            period.model_copy(update={"claims": (incompatible,)}),
+            timeline=path,
+        )

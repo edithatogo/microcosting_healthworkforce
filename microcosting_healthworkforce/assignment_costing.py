@@ -131,6 +131,15 @@ class AssignmentTimeline(QuoteModel):
             previous = state
         return self
 
+    def state_at(self, when: datetime) -> AssignmentState:
+        """Select one state at an aware instant without bridging a gap."""
+        instant = _instant(when)
+        for state in self.states:
+            if state.starts_at <= instant < state.ends_at:
+                return state
+        msg = "No assignment coverage for the requested instant"
+        raise ValueError(msg)
+
 
 @dataclass(frozen=True)
 class AssignmentCostRow:
@@ -166,15 +175,6 @@ class AssignmentCost:
 def _validated(timeline: AssignmentTimeline) -> AssignmentTimeline:
     """Reject unchecked copies at every nested state, release and source level."""
     return AssignmentTimeline.model_validate(timeline.model_dump())
-
-
-def _state_at(timeline: AssignmentTimeline, when: datetime) -> AssignmentState:
-    """Select exactly one half-open state without carrying one across a gap."""
-    for state in timeline.states:
-        if state.starts_at <= when < state.ends_at:
-            return state
-    msg = "No assignment coverage for the requested instant"
-    raise ValueError(msg)
 
 
 def _result(
@@ -215,7 +215,7 @@ def cost_assignment_snapshot(
     timeline = _validated(timeline)
     instant = _instant(when)
     quantity = SnapshotQuantity(hours=hours)
-    state = _state_at(timeline, instant)
+    state = timeline.state_at(instant)
     day = instant.astimezone(ZoneInfo(state.timezone)).date()
     exact_hours = Fraction(quantity.hours)
     conditions, components = price_validated_condition_hours(
@@ -291,7 +291,7 @@ def cost_assignment_activities(
             raise ValueError(msg)
         previous_end = end
         while cursor < end:
-            state = _state_at(timeline, cursor)
+            state = timeline.state_at(cursor)
             stop = min(end, state.ends_at)
             clip = activity.model_copy(update={"starts_at": cursor, "ends_at": stop})
             rows.extend(_activity_rows(state, clip))
