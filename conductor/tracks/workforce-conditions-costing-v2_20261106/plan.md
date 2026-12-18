@@ -4665,3 +4665,41 @@ incomplete date coverage, overlapping windows and a missing eligibility
 fact. These checks assume comparability and eligibility for the example.
 No live appointment, payroll credit or retrospective entitlement was
 selected. The wider source and method review remains open.
+
+### Allowances without a verified unit — 18 December 2026
+
+- [x] Retain printed amounts without inventing a denominator or permitting a quote.
+
+Implementation `5df004d0b0f7`. The workbook comparison for `Labour - Prices`
+R22–R25 now checks both [HPDO3 clause 64](https://www.qirc.qld.gov.au/sites/default/files/2020_cb55.pdf#page=25)
+and the [June 2022 C42 edition](../workforce-source-coverage_20261106/plan.md#historical-queensland-development-table--18-december-2026)
+by digest. All four figures match $1,826 from 17 April 2022 numerically.
+The policy's annual example concerns October 2021. Each comparison retains
+`same_number`, a null reference unit and difference, unresolved applicability
+and default exclusion. Check the duties and employment stream before
+distinguishing the technician from a clinical assistant under clause 69.
+
+The [worked-example comparison](../../../docs/condition_release_history.md#when-a-printed-allowance-has-no-verified-unit)
+used four policy examples and three explicit divisors per example. All 12
+fictional CLI and API calculations agreed with independent rational
+arithmetic. Direct and calendar quoting each rejected all ten unqualified
+amounts in the two private tables (nine HPDO3 entries and one Category D
+entry). Eligibility, facility, protected amounts, ordinary hours, service
+and the payroll denominator still require evidence.
+
+On Python 3.15.2 the four new failing tests passed after the fix and 103
+focused tests passed across condition candidates, development, portfolio
+and bundle export. Ruff, strict type checks and Bandit passed. The clean
+installed wheel exported the following candidate sets against the source
+distribution. Counts are schedule rows, not distinct entitlements.
+
+| Candidate | Wage rows | Allowance rows | Costing files | File check exit |
+| --- | ---: | ---: | --- | ---: |
+| Full | 4,291 | 247 | 94 matched, AE534347 absent | 1 |
+| With matched files only | 4,144 | 205 | 94 matched | 0 |
+
+Both exports returned 0 and retained workbook lineage. Recomputing each
+data digest and comparing the payloads with the previous exports isolated
+the four source records, their indexing and input hash, the four workbook
+citations and the two allowance batches. The two additional costing files
+are the 2022 and 2024 policies. Retain the earlier editions for comparison.

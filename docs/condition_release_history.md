@@ -725,6 +725,30 @@ minimum year passes the year check. A missing required year or a blocked
 advance raises an error. Keep the decision with the result to retain
 the allowance terms even when no allowance line was priced.
 
+### When a printed allowance has no verified unit
+
+Set `unit` to `"unresolved"` and `payment_basis` to `"review_required"`
+on the published row. Keep the citation and amounts. The candidate export
+retains the evidence while direct and calendar quotes reject the row.
+Payment every fortnight does not identify the period covered by a table
+amount. Check the exact column before assigning a unit.
+
+For example, the [Queensland C42 editions](../conductor/tracks/workforce-source-coverage_20261106/plan.md#historical-queensland-development-table--18-december-2026)
+illustrate 30.4 ordinary hours out of 76. Divide the stated part-time
+annual amount by each trial divisor and round half up to cents only for
+comparison with the printed fortnightly figure.
+
+| Example | Part-time annual | Printed fortnightly | Matches among 26, 313/12 and 26.089 |
+| --- | ---: | ---: | --- |
+| 2017, repeated in two editions | $662.00 | $25.37 | 26.089 |
+| 2021 | $712.40 | $27.31 | 313/12 and 26.089 |
+| 2023 | $790.00 | $30.38 | 26 |
+
+For annual amount `A` and displayed fortnightly amount `F`, a positive
+divisor must be greater than `A / (F + 0.005)` and at most
+`A / (F - 0.005)`. These intervals have no common value. Retain the
+published examples and obtain the dated payroll rule before costing.
+
 ### Select an annual allowance by calendar date
 
 Use `calendar_allowance_candidate` for a published annual amount paid
