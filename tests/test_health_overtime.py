@@ -15,12 +15,20 @@ from pydantic import TypeAdapter
 from microcosting_healthworkforce.health_overtime import (
     HealthDuty,
     HealthOvertimeRequest,
+    HealthPaidInterval,
+    HealthRestRequest,
+    HealthRestRoster,
     price_health_overtime,
+    price_health_rest,
 )
 from microcosting_healthworkforce.roster_costing import HolidayCalendar, PartDayHoliday
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
-from microcosting_healthworkforce.unit_quotes_cli import HealthOvertimeRun, main
+from microcosting_healthworkforce.unit_quotes_cli import (
+    HealthOvertimeRun,
+    HealthRestRun,
+    main,
+)
 from tests.checks import assert_that
 from tests.test_source_registry import source
 from tests.test_unit_quotes import quote
@@ -296,4 +304,185 @@ def test_crossing_requires_exact_placement_and_covers_both_dates() -> None:
         price_health_overtime(
             rates.model_copy(update={"quotes": rates.quotes[:1]}),
             _series(_duty(start, 120)),
+        )
+
+
+_MIDNIGHT = _START + timedelta(hours=9)
+
+
+def _interval(start: int, end: int) -> HealthPaidInterval:
+    return HealthPaidInterval(
+        starts_at=_MIDNIGHT + timedelta(hours=start),
+        ends_at=_MIDNIGHT + timedelta(hours=end),
+        shiftwork=False,
+    )
+
+
+def _rest(**changes: object) -> HealthRestRequest:
+    roster = HealthRestRoster.model_validate(
+        {
+            "previous_workday": _START.date(),
+            "action": "released",
+            "ordinary_basis": "rostered_schedule_c",
+            "review": "Fictional next roster, direction and breaks checked",
+            "history_complete": True,
+            "intervals": (_interval(13, 17), _interval(8, 12)),
+        }
+        | changes,
+    )
+    return HealthRestRequest(
+        overtime=_series(_duty(_MIDNIGHT - timedelta(minutes=30))),
+        roster=roster,
+    )
+
+
+def test_rest_cli_resets_clock_at_release(tmp_path: Path) -> None:
+    """Two directed hours replace ordinary pay and restart a full ten hours."""
+    case = _rest(action="directed", directed_until=_MIDNIGHT + timedelta(hours=10))
+    rates = _release()
+    payload = case.model_dump_json()
+    args, output = inputs(tmp_path, payload, rates)
+    assert_that(main(args) == Fraction(0))
+    run = TypeAdapter(HealthRestRun).validate_json(output.read_bytes())
+    assert_that(run.request_sha256 == sha256(payload.encode()).hexdigest())
+    result = run.result
+    assert_that(result == price_health_rest(rates, case))
+    assert_that(result.off_duty_hours == Fraction(8) and not result.sufficient)
+    assert_that(result.rest_until == _MIDNIGHT + timedelta(hours=20))
+    assert_that(
+        [s.kind for s in result.segments] == ["directed", "protected", "protected"],
+    )
+    assert_that([r.cost for r in result.prices.rows] == [160, 80, 160])
+    assert_that(
+        result.overtime.prices.total == Fraction(120) and result.total == Fraction(520),
+    )
+
+
+def test_rest_uses_last_actual_end_and_exact_threshold() -> None:
+    """Two recalls do not extend elapsed work, and unpaid meals cost nothing."""
+    case = _rest()
+    history = _series(*case.overtime.duties, _duty(duty_id="earlier"))
+    result = price_health_rest(
+        _release(),
+        case.model_copy(update={"overtime": history}),
+    )
+    assert_that(
+        result.off_duty_hours == Fraction(8)
+        and result.rest_until == _MIDNIGHT + timedelta(hours=10),
+    )
+    assert_that(
+        [(s.kind, s.hours) for s in result.segments]
+        == [("protected", 2), ("ordinary", 2), ("ordinary", 4)],
+    )
+    assert_that(result.total == Fraction(560))
+    at_limit = _interval(10, 12)
+    normal = price_health_rest(
+        _release(),
+        _rest(intervals=(at_limit,), action="normal"),
+    )
+    assert_that(
+        normal.sufficient
+        and normal.off_duty_hours == Fraction(10)
+        and normal.total == Fraction(200),
+    )
+    early = at_limit.model_copy(
+        update={"starts_at": at_limit.starts_at - timedelta.resolution},
+    )
+    short = price_health_rest(_release(), _rest(intervals=(early,)))
+    assert_that(short.segments[0].hours == Fraction(1, 3600000000))
+    assert_that(short.segments[1].hours == Fraction(2))
+
+
+def _columns(**amounts: str) -> UnitQuoteRelease:
+    rates = _release()
+    columns = tuple(
+        rates.quotes[0].model_copy(
+            update={
+                "quote_id": name,
+                "component": f"ma000027-ordinary-{name}",
+                "amount": Decimal(value),
+                "ends_on": _CALENDAR.effective_to,
+            },
+        )
+        for name, value in amounts.items()
+    )
+    return rates.model_copy(update={"quotes": (*rates.quotes, *columns)})
+
+
+def test_casual_direction_and_paid_absence_cross_holiday() -> None:
+    """Do not stack casual, shift and holiday premiums, or pay an unpaid gap."""
+    part = PartDayHoliday(
+        starts_at=_MIDNIGHT + timedelta(hours=9),
+        ends_at=_MIDNIGHT + timedelta(hours=11),
+    )
+    shift = _interval(8, 12).model_copy(update={"shiftwork": True})
+    case = _rest(
+        intervals=(shift,),
+        action="directed",
+        directed_until=_MIDNIGHT + timedelta(hours=10),
+    )
+    ot = _series(
+        *case.overtime.duties,
+        employment="casual",
+        calendar=_CALENDAR.model_copy(update={"part_day_holidays": (part,)}),
+    )
+    updated = case.model_copy(update={"overtime": ot})
+    for rates in (_release(), _columns(public_holiday="109.99", weekday_shift="56")):
+        with pytest.raises(ValueError, match="published"):
+            price_health_rest(rates, updated)
+    result = price_health_rest(
+        _columns(public_holiday="110", weekday_shift="56"),
+        updated,
+    )
+    assert_that([r.cost for r in result.prices.rows] == [100, 100, 110, 56])
+    assert_that(result.total == Fraction(516))
+
+
+def test_clock_change_and_weekend_price() -> None:
+    """Sydney spring change removes one elapsed hour from the ten shown."""
+    zone = ZoneInfo("Australia/Sydney")
+    end = datetime(2026, 10, 4, 0, tzinfo=zone)
+    paid = HealthPaidInterval(
+        starts_at=end + timedelta(hours=10),
+        ends_at=end + timedelta(hours=12),
+        shiftwork=True,
+    )
+    case = _rest(previous_workday=date(2026, 10, 3), intervals=(paid,))
+    ot = _series(
+        _duty(end - timedelta(minutes=30)),
+        calendar=_CALENDAR.model_copy(update={"timezone": zone.key}),
+    )
+    result = price_health_rest(
+        _columns(weekend="60"),
+        case.model_copy(update={"overtime": ot}),
+    )
+    assert_that(result.off_duty_hours == Fraction(9))
+    assert_that([s.kind for s in result.segments] == ["protected", "ordinary"])
+    assert_that([r.cost for r in result.prices.rows] == [60, 60])
+
+
+def test_reviewed_rest_refuses_inconsistent_rosters() -> None:
+    """Require complete, adjacent paid time and consistent direction evidence."""
+    for changes in (
+        {"history_complete": False},
+        {"review": " "},
+        {"previous_workday": _MIDNIGHT.date()},
+        {"action": "normal"},
+        {"intervals": (_interval(10, 12),)},
+        {"intervals": (_interval(-1, 4),)},
+        {"intervals": (_interval(8, 12), _interval(11, 14))},
+        {"intervals": (_interval(8, 19),)},
+        {"action": "directed"},
+        {"directed_until": _MIDNIGHT + timedelta(hours=9)},
+        *(
+            {"action": "directed", "directed_until": _MIDNIGHT + timedelta(minutes=n)}
+            for n in (480, 750, 1080)
+        ),
+    ):
+        with pytest.raises(ValueError, match=r"roster|direct|rest|blank"):
+            price_health_rest(_release(), _rest(**changes))
+    with pytest.raises(ValueError, match="knowledge"):
+        price_health_rest(
+            _release().model_copy(update={"as_known_on": _START.date()}),
+            _rest(),
         )
