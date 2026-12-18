@@ -814,8 +814,9 @@ an amount does not prove that either advertisement was the workbook's source.
 · [Finance analyst, 25 August 2022](https://www.ethicaljobs.com.au/members/mcrijobs/finance-analyst)
 
 A separate 23 June 2021 VCGS software engineer or bioinformatician
-advertisement gives AUD 112,982–131,815 per annum plus super; its attached
-position description names Professional and Administrative Levels 8–9.
+advertisement gives AUD 112,982–131,815 plus super. The posting does
+not state the pay period. Its position description names Professional
+and Administrative Levels 8–9.
 This earlier senior-role comparator does not supply the 2022 Level 5–8
 salary schedule or either endpoint step for the study.
 [Advertisement](https://www.ethicaljobs.com.au/members/MurdochVCGS/software-engineer-bioinformatician)
@@ -849,6 +850,40 @@ distinct from the Professional and Administrative scale. Neither reference
 resolves the study's technician employer or bioinformatics endpoint steps.
 The captured source bytes and four exact price replays using synthetic
 quantities remain in private evidence. Existing broad-cell defaults remain excluded.
+
+## Victorian advertised ranges
+
+The [advertised roles](workforce-victorian-fine-scopes.json) have
+separate identities from the five study roles. The
+[register](workforce-victorian-scope-sources.json) dates each posting
+from its publication metadata. For the 14 new records, retrieval time
+records when the retained copy was read for this review. A posting date
+cannot establish a wage start date. Linked descriptions supply the
+classification only where they identify it.
+
+The [September 2021 VCGS lead software posting](https://www.ethicaljobs.com.au/members/MurdochVCGS/lead-software-engineer)
+also links to [Professional and Administrative Levels 8–9](https://static.ethicaljobs.com.au/media/1631151850_3SCin_.pdf).
+Its amounts differ from the June posting. Neither 2021 ad nor the 2022
+research assistant ad identifies a pay period. These three ranges remain
+available for review and are omitted from annual comparisons.
+
+For the project officer, laboratory technician and communications
+coordinator, the employer's stated range differs from the recruitment
+site's search band. Use the employer text. The project officer figure
+is subject to pro rata payment for 0.4 to 0.6 FTE. The comparison uses
+the quoted figures before any adjustment or superannuation.
+
+| Workbook cell | Role | Same amount in an annual posting |
+| --- | --- | --- |
+| V4 | Laboratory technician | Project officer and finance analyst, lower bound |
+| V7 | Bioinformatics | Project officer and finance analyst, lower bound |
+| X6 | Administration | Finance analyst, upper bound |
+
+The other three unmatched Victorian cells (X4, V6 and X7) have no
+corresponding endpoint in these six annual ads. The ads cannot
+establish the original employer, classification or source. Recover
+the study's position descriptions and salary schedules before
+attributing a wage. See the [comparison command](../../docs/source_candidate_links.md#compare-historical-salary-endpoints).
 
 ## ACT salary-table candidates
 

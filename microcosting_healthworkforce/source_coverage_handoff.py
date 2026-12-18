@@ -34,6 +34,7 @@ if TYPE_CHECKING:
     from microcosting_healthworkforce.source_fine_scopes import FineScopePortfolio
     from microcosting_healthworkforce.source_gaps import GapTarget, ScopeDecision
     from microcosting_healthworkforce.source_scope_report import ScopeSummary
+    from microcosting_healthworkforce.workbook_salaries import SalaryRow
 
 MANIFEST = "conductor/reviews/workforce-coverage-source-batches.json"
 
@@ -276,9 +277,39 @@ def load_coverage_handoff(root: Path) -> SourceCoverageHandoff:
     )
 
 
+def _advertised_matches(
+    salaries: dict[str, SalaryRow],
+    portfolio: FineScopePortfolio,
+) -> list[dict[str, str]]:
+    """Match annual quotations by state and exact cents, separately from selections."""
+    by_amount: dict[tuple[str, str], list[str]] = {}
+    for salary in salaries.values():
+        for endpoint in (salary.lower, salary.upper):
+            by_amount.setdefault(
+                (salary.jurisdiction, endpoint.workbook_aud),
+                [],
+            ).append(endpoint.cell)
+    matches: list[dict[str, str]] = []
+    for target in portfolio.inventory.targets:
+        ad = target.advertised_salary
+        if ad is None or ad.period != "year":
+            continue
+        for bound, value in (("lower", ad.lower_aud), ("upper", ad.upper_aud)):
+            matches.extend(
+                {
+                    "scope_id": target.scope_id,
+                    "source_id": ad.source_id,
+                    "bound": bound,
+                    "cell": cell,
+                }
+                for cell in by_amount.get((target.jurisdiction, value), ())
+            )
+    return matches
+
+
 def _link_salaries(
     report: dict[str, object],
-    sources: SourceRegistry,
+    portfolio: FineScopePortfolio,
     root: Path,
     workbook: Path,
 ) -> None:
@@ -288,7 +319,7 @@ def _link_salaries(
         msg = "Historical wages must be within the coverage root"
         raise ValueError(msg)
     catalog = read_workbook_catalog(workbook, sheet_names=(LABOUR_PRICES_SHEET,))
-    salaries = review_salaries(catalog, path.read_bytes(), sources)
+    salaries = review_salaries(catalog, path.read_bytes(), portfolio.sources)
     rows = TypeAdapter(list[dict[str, object]]).validate_python(
         report["workbook_references"],
     )
@@ -316,6 +347,7 @@ def _link_salaries(
         row["salary"] = asdict(salary)
         row["depends_on"] = salary.source_ids
     report["workbook_references"] = rows
+    report["advertised_salary_matches"] = _advertised_matches(salaries, portfolio)
     report["salary_workbook_sha256"] = catalog.sha256
     inputs = TypeAdapter(dict[str, str]).validate_python(report["input_sha256"])
     report["input_sha256"] = inputs | {HISTORICAL_WAGES: HISTORICAL_WAGES_SHA256}
@@ -358,7 +390,7 @@ def main() -> None:
     if args.salary_workbook is not None:
         _link_salaries(
             payload,
-            handoff.portfolio.sources,
+            handoff.portfolio,
             args.root,
             args.salary_workbook,
         )

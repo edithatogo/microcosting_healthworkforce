@@ -57,6 +57,191 @@
         "victorian-workforce-study-table-s2",
         "vic-medical-specialists-agreement-2022-2026"
       ]
+    },
+    {
+      "scope_id": "vic-vcgs-senior-bioinformatics",
+      "jurisdiction": "VIC",
+      "employer_class": "VCGS advertised role",
+      "occupation": "Lead Software Engineer / Senior Bioinformatician",
+      "classification": "Professional and Administrative Levels 8–9",
+      "employment_type": "Ongoing",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "vcgs-senior-bioinformatics-ad-2021",
+        "vcgs-2021-bioinformatics-comparator"
+      ],
+      "advertised_salary": {
+        "source_id": "vcgs-senior-bioinformatics-ad-2021",
+        "source_sha256": "e6c2759828f1aab043fa12c5bde0e2944f40e746c0c9253039a81c17d6ad23ea",
+        "lower_aud": "112982.00",
+        "upper_aud": "131815.00",
+        "period": "unstated",
+        "pro_rata": false
+      }
+    },
+    {
+      "scope_id": "vic-vcgs-software-lead",
+      "jurisdiction": "VIC",
+      "employer_class": "VCGS advertised role",
+      "occupation": "Lead Software Engineer",
+      "classification": "Professional and Administrative Levels 8–9",
+      "employment_type": "Negotiable one to three years",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "vcgs-software-lead-ad-2021",
+        "vcgs-software-lead-description-2021"
+      ],
+      "advertised_salary": {
+        "source_id": "vcgs-software-lead-ad-2021",
+        "source_sha256": "d306e1a747796e34da38a75a2241101cd7503d54f67f1b7ea7b69e95670d4886",
+        "lower_aud": "115807.00",
+        "upper_aud": "135111.00",
+        "period": "unstated",
+        "pro_rata": false
+      }
+    },
+    {
+      "scope_id": "vic-vcgs-scientist",
+      "jurisdiction": "VIC",
+      "employer_class": "VCGS advertised role",
+      "occupation": "Clinical Genomics Specialist (Scientist)",
+      "classification": "Medical Scientist Grade 4 Years 1 and 2 to Year 5",
+      "employment_type": "Two years, possible extension",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "vcgs-scientist-ad-2022",
+        "vcgs-scientist-description-2022"
+      ],
+      "advertised_salary": {
+        "source_id": "vcgs-scientist-ad-2022",
+        "source_sha256": "cf7c2b5579aaa9353373916823ea4f0f49e1647f2912b3261e0e946b9a643466",
+        "lower_aud": "117826.80",
+        "upper_aud": "136344.00",
+        "period": "year",
+        "pro_rata": false
+      }
+    },
+    {
+      "scope_id": "vic-vcgs-communications",
+      "jurisdiction": "VIC",
+      "employer_class": "VCGS advertised role",
+      "occupation": "Communications Coordinator",
+      "classification": "Professional and Administrative Levels 5–6",
+      "employment_type": "12 months",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "vcgs-communications-ad-2022",
+        "vcgs-communications-description-2022"
+      ],
+      "advertised_salary": {
+        "source_id": "vcgs-communications-ad-2022",
+        "source_sha256": "39f6ed128c994054c436bb0a347d249fa6b32daac438c17907e3e1b98a587963",
+        "lower_aud": "82030.00",
+        "upper_aud": "97063.00",
+        "period": "year",
+        "pro_rata": false
+      }
+    },
+    {
+      "scope_id": "vic-mcri-bioinformatician",
+      "jurisdiction": "VIC",
+      "employer_class": "MCRI advertised role",
+      "occupation": "Bioinformatician",
+      "classification": "Research Level A Step 6 to Level B Step 2",
+      "employment_type": "Two years",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "mcri-bioinformatician-ad-2022",
+        "mcri-bioinformatician-description-2022"
+      ],
+      "advertised_salary": {
+        "source_id": "mcri-bioinformatician-ad-2022",
+        "source_sha256": "2d2479a2d44d71f1a31628b954d6d41a54820864e63951dad8497f83b811ce0f",
+        "lower_aud": "98092.00",
+        "upper_aud": "114992.00",
+        "period": "year",
+        "pro_rata": false
+      }
+    },
+    {
+      "scope_id": "vic-vcgs-technician",
+      "jurisdiction": "VIC",
+      "employer_class": "VCGS advertised role",
+      "occupation": "Medical Laboratory Technician",
+      "classification": "Professional and Administrative Levels 3–4",
+      "employment_type": "12 months, possible extension",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "vcgs-technician-ad-2022",
+        "vcgs-2022-technician-comparator"
+      ],
+      "advertised_salary": {
+        "source_id": "vcgs-technician-ad-2022",
+        "source_sha256": "d41cbe0d9a8b28ef6b0446da248a027b294f2ed0f8ad45fee3652467cfa8a9ee",
+        "lower_aud": "61845.00",
+        "upper_aud": "72921.00",
+        "period": "year",
+        "pro_rata": false
+      }
+    },
+    {
+      "scope_id": "vic-mcri-research-assistant",
+      "jurisdiction": "VIC",
+      "employer_class": "MCRI advertised role",
+      "occupation": "Research Assistant (Bioinformatics)",
+      "classification": "Research Level A Steps 1–5",
+      "employment_type": "Two years",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "mcri-research-assistant-ad-2022",
+        "mcri-research-assistant-description-2022"
+      ],
+      "advertised_salary": {
+        "source_id": "mcri-research-assistant-ad-2022",
+        "source_sha256": "4f7b1ce2c01ceeb32559ecff767082dd5d3d7a3498c3550456929ec112ae4fad",
+        "lower_aud": "79920.00",
+        "upper_aud": "97330.00",
+        "period": "unstated",
+        "pro_rata": false
+      }
+    },
+    {
+      "scope_id": "vic-mcri-finance-analyst",
+      "jurisdiction": "VIC",
+      "employer_class": "MCRI advertised role",
+      "occupation": "Finance Analyst",
+      "employment_type": "24 months",
+      "work_pattern": "Full time",
+      "source_ids": [
+        "mcri-finance-analyst-ad-2022"
+      ],
+      "advertised_salary": {
+        "source_id": "mcri-finance-analyst-ad-2022",
+        "source_sha256": "bcb2b35c1f9a4377ee67fbedd290bd1e317b8713ae8d8a9342afc0b694ce8f89",
+        "lower_aud": "79624.00",
+        "upper_aud": "91460.00",
+        "period": "year",
+        "pro_rata": false
+      }
+    },
+    {
+      "scope_id": "vic-mcri-project-officer",
+      "jurisdiction": "VIC",
+      "employer_class": "MCRI advertised role",
+      "occupation": "Project Officer",
+      "employment_type": "12 months",
+      "work_pattern": "Part time, 0.4 to 0.6 FTE",
+      "source_ids": [
+        "mcri-project-officer-ad-2022"
+      ],
+      "advertised_salary": {
+        "source_id": "mcri-project-officer-ad-2022",
+        "source_sha256": "babefee910ea783dfa5f495ad3f7a627072655e0395f20064e27f2e64bbc4c83",
+        "lower_aud": "79624.00",
+        "upper_aud": "86181.00",
+        "period": "year",
+        "pro_rata": true
+      }
     }
   ],
   "links": [
@@ -114,6 +299,78 @@
         "jurisdiction": "VIC",
         "profession_family": "medical",
         "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-vcgs-senior-bioinformatics",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-vcgs-software-lead",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-vcgs-scientist",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "health_science_pathology",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-vcgs-communications",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "administrative_managerial",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-mcri-bioinformatician",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-vcgs-technician",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "technical_assistant",
+        "sector": "not_for_profit"
+      }
+    },
+    {
+      "scope_id": "vic-mcri-research-assistant",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "research_academic",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-mcri-finance-analyst",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "administrative_managerial",
+        "sector": "research_academic"
+      }
+    },
+    {
+      "scope_id": "vic-mcri-project-officer",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "administrative_managerial",
+        "sector": "research_academic"
       }
     }
   ]
