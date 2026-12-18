@@ -4379,3 +4379,20 @@ still needs the original calculation, explanation of the higher
 technical and scientist grades, and confirmation of duties, employer,
 scheme and pay cycles. The first full pay period can start later than
 the calendar date used here.
+
+### Victorian job advertisements — 18 December 2026
+
+- [x] Bind the retained employer postings and position descriptions to distinct review targets.
+
+The [Victorian review](../../reviews/workforce-costing-scope-20261130.md#victorian-advertised-ranges)
+bound nine postings and seven linked position descriptions. All 16
+files matched the retained fingerprints. Two descriptions were already
+registered. Seven ads have classification evidence. No grade was
+assigned to the project officer or finance analyst. The five study
+targets retain their original source dependencies.
+
+The installed register now has 489 detailed targets and 719 links
+to 576 broad cells. All broad defaults remain excluded. The 328
+source IDs refer to 321 distinct files, of which 289 matched. The
+same 32 missing files still affect 40 targets. The [costing comparison](../workforce-conditions-costing-v2_20261106/plan.md#victorian-advertised-salary-comparisons--18-december-2026)
+does not establish applicability.

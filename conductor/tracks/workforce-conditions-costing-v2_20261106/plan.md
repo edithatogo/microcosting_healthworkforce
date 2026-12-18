@@ -5028,3 +5028,23 @@ whole-day count from zero to 365. Both focused tests passed on Python
 were unchanged. The [adjacent sources](../workforce-source-coverage_20261106/plan.md#south-australian-adjacent-columns--18-december-2026)
 support the comparison. It does not establish the original method or
 change prices, classification, payment dates or the direct match count.
+
+### Victorian advertised salary comparisons — 18 December 2026
+
+- [x] Compare explicitly annual advertised amounts with the original salary cells.
+
+The installed [follow-up command](../../../docs/source_candidate_links.md#compare-historical-salary-endpoints)
+from `8ee0438` compared the 12 endpoints of six explicitly annual
+advertisements against the workbook by state and exact cents. All
+five matches across V4, V7 and X6 came from other jobs. Three ads
+with no stated period stayed outside this comparison. See the
+[retained source review](../workforce-source-coverage_20261106/plan.md#victorian-job-advertisements--18-december-2026)
+for the outstanding evidence.
+
+All 50 focused tests passed on Python 3.15.2. The 25 historical
+comparisons stayed identical, including all selected grades and
+alternatives. The source metadata changed the candidate hashes.
+Removing only that metadata reproduced all other fields in both
+exports. The file-verified selection retained 4,396 wage rows,
+209 allowance rows and 99 matched files. The full candidate still
+has one missing file. No wage or employment condition was approved.

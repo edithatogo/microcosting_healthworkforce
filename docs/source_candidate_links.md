@@ -411,6 +411,16 @@ The latter writes a file report instead of the candidate. Look up
 `uses[source_id].salary` for the D addresses that depend on a file.
 Keep both reports private.
 
+The follow-up report also lists `advertised_salary_matches` separately.
+Each entry gives the workbook cell, the advertised bound and the
+`scope_id` and `source_id` of an employer posting. Join the scope ID to
+`fine_scopes` to see `advertised_salary`, including the period and
+pro rata flag. Join the source ID to `source_editions` for the posting
+date and fingerprint. Only explicitly annual amounts in the same state
+are compared. Equal amounts can occur across jobs. The
+[Victorian review](../conductor/reviews/workforce-costing-scope-20261130.md#victorian-advertised-ranges)
+shows why these matches stay outside the historical selection.
+
 ### Find exact amounts in additional wage tables
 
 Add `--salary-matches` to the [salary comparison](#compare-historical-salary-endpoints)
