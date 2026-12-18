@@ -1454,3 +1454,207 @@ def test_overtime_requires_cash_scope_and_paid_meal_review() -> None:
         price_nsw_nursing_shifts(_wages(), _roster(base, late)).prices.total
         == Fraction(200),
     )
+
+
+def _overtime_window(
+    start: datetime,
+    end: datetime,
+    **changes: object,
+) -> NswRestWindow:
+    return NswRestWindow.model_validate(
+        {
+            "basis": "standard_roster",
+            "scope": "between_shifts",
+            "starts_at": start,
+            "ends_at": end,
+            "history_complete": True,
+            "review": "Reviewed synthetic gap between ordinary shifts",
+            "other_duty": (),
+        }
+        | changes,
+    )
+
+
+def test_rest_after_extension_prices_the_following_shift_once(tmp_path: Path) -> None:
+    """One hour of directed work restarts the full break at release."""
+    end = _START.replace(hour=20)
+    start = end + timedelta(hours=12)
+    case = _roster(
+        _ordinary(end - timedelta(hours=4), 240),
+        _ordinary(
+            end,
+            180,
+            shift_id="extra",
+            overtime="cash_after",
+            meal_review="Paid",
+        ),
+        night_periods=_NIGHT_PERIODS,
+        rest_window=_overtime_window(
+            end,
+            start,
+            next_shift={
+                "starts_at": start,
+                "ends_at": start + timedelta(hours=4),
+                "action": "directed",
+                "directed_until": start + timedelta(hours=1),
+                "evidence": "Fictional direction to work the first hour",
+            },
+        ),
+    )
+    result = price_nsw_nursing_shifts(_shift_release(), case)
+    args, output = inputs(tmp_path, case.model_dump_json(), _shift_release())
+    assert_that(main(args) == 0)
+    run = TypeAdapter(NswNursingShiftsRun).validate_json(output.read_bytes())
+    assert_that(run.result == result)
+    assert_that(result.prices.total == Fraction(392))
+    rest = result.rest
+    assert_that(rest is not None)
+    if rest is not None:
+        assert_that(not rest.sufficient and rest.longest_hours == Fraction(9))
+        assert_that(rest.rest_until == start + timedelta(hours=1))
+        payment = rest.payment
+        assert_that(payment is not None)
+        if payment is not None:
+            assert_that(
+                payment.protected_hours == Fraction(3) and payment.directed_hours == 1,
+            )
+            assert_that(payment.rest_until == start + timedelta(hours=11))
+            assert_that(payment.prices.total == Fraction(200))
+
+
+def test_rest_after_day_off_clips_work_and_ignores_cancellation() -> None:
+    """Only the portion inside the lookback counts, even across Sunday midnight."""
+    end = _START.replace(hour=8)
+    start = end - timedelta(days=1)
+    prior = _ordinary(start - timedelta(hours=1), 300, overtime="cash_day_off")
+    cancelled = start + timedelta(hours=9)
+    last = start + timedelta(hours=14)
+    duties = (
+        prior,
+        _ordinary(
+            cancelled,
+            shift_id="withdrawn",
+            cancellation=_cancel(cancelled, "rostered_overtime", 10),
+        ),
+        _ordinary(last, 60, shift_id="late", overtime="cash_day_off"),
+    )
+    window = _overtime_window(start, end, scope="nonordinary_weekend_or_holiday")
+    result = price_nsw_nursing_shifts(
+        _shift_release(),
+        _roster(*duties, rest_window=window),
+    )
+    assert_that(result.rest is not None and result.rest.sufficient)
+    assert_that(result.rest is not None and result.rest.longest_hours == Fraction(10))
+    split = {"starts_at": cancelled, "ends_at": cancelled + timedelta(hours=1)}
+    window = _overtime_window(start, end, scope="rostered_day_off", other_duty=(split,))
+    response = price_nsw_nursing_shifts(
+        _shift_release(),
+        _roster(*duties, rest_window=window),
+    )
+    assert_that(
+        response.rest is not None and response.rest.longest_hours == Fraction(9),
+    )
+    assert_that(response.rest is not None and not response.rest.sufficient)
+
+
+def test_rest_after_day_off_uses_paid_segments_and_reviewed_exception() -> None:
+    """An unpaid break at the edge of the window does not interrupt rest."""
+    start = _START.replace(hour=8)
+    end = start + timedelta(days=1)
+    meal = {
+        "starts_at": start - timedelta(minutes=15),
+        "ends_at": start + timedelta(minutes=45),
+    }
+    first = _ordinary(
+        start - timedelta(hours=1),
+        180,
+        overtime="cash_day_off",
+        unpaid_meals=(meal,),
+        meal_review="Reviewed unpaid meal",
+    )
+    last = _ordinary(
+        start + timedelta(hours=10),
+        360,
+        shift_id="late",
+        overtime="cash_day_off",
+        meal_review="Paid intervals",
+    )
+    window = _overtime_window(
+        start,
+        end,
+        scope="rostered_day_off",
+        exception="shift_exchange",
+        exception_evidence="Reviewed exchange",
+    )
+    result = price_nsw_nursing_shifts(
+        _shift_release(),
+        _roster(first, last, rest_window=window),
+    )
+    assert_that(result.rest is not None and result.rest.sufficient)
+    assert_that(result.rest is not None and result.rest.required_hours == Fraction(8))
+    with pytest.raises(ValueError, match="weekend or holiday"):
+        price_nsw_nursing_shifts(
+            _shift_release(),
+            _roster(
+                first,
+                last,
+                rest_window=window.model_copy(
+                    update={"scope": "nonordinary_weekend_or_holiday"},
+                ),
+            ),
+        )
+
+
+def test_rest_after_overtime_requires_the_right_work_and_window() -> None:
+    """An ordinary block or another payment must never count as overtime."""
+    start = _START.replace(hour=20)
+    end = start + timedelta(hours=12)
+    normal = _ordinary(start - timedelta(hours=2))
+    extra = _ordinary(start, 120, shift_id="extra", overtime="cash_after")
+    day = _ordinary(start, 120, overtime="cash_day_off")
+    window = _overtime_window(start, end)
+    for case in (
+        _roster(normal, rest_window=window),
+        _roster(day, rest_window=window),
+        _roster(
+            normal,
+            extra,
+            rest_window=_overtime_window(start + timedelta(hours=1), end),
+        ),
+        _roster(
+            normal,
+            extra,
+            rest_window=_overtime_window(start, start + timedelta(hours=1)),
+        ),
+        _roster(
+            normal,
+            extra,
+            _ordinary(end, shift_id="duplicate"),
+            rest_window=window,
+        ),
+        _roster(
+            normal,
+            extra,
+            rest_window=_overtime_window(
+                start,
+                end,
+                other_duty=(
+                    {"starts_at": start, "ends_at": start + timedelta(hours=1)},
+                ),
+            ),
+        ),
+        _roster(
+            normal,
+            extra,
+            rest_window=_overtime_window(
+                end - timedelta(hours=24),
+                end,
+                scope="rostered_day_off",
+            ),
+        ),
+    ):
+        with pytest.raises(ValueError, match=r"window|overlap"):
+            price_nsw_nursing_shifts(
+                _shift_release(),
+                case.model_copy(update={"night_periods": _NIGHT_PERIODS}),
+            )

@@ -596,9 +596,35 @@ For example, at a fictional AUD 40 base rate, a Monday 08:00–16:00
 shift with eight paid hours costs AUD 320. An hour before the shift
 adds AUD 60. Three hours after it including a paid meal add AUD 200.
 The total is AUD 580. A separate return after departure belongs in
-the recall calculation. Review rest protection and meal money
-separately. Exclude special rosters, multiple assignments, time off
-in lieu and part-time or casual overtime from this comparison.
+the recall calculation. Review meal money separately. Exclude special
+rosters, multiple assignments, time off in lieu and part-time or casual
+overtime from this comparison.
+
+## NSW nursing rest after worked overtime
+
+On `nsw_nursing_shifts`, add `rest_window` to check the next ordinary
+start. Use the same [window and response fields](#nsw-nursing-rest-after-recall)
+as for a recall. Select the window that matches the actual work.
+
+- For `between_shifts`, start at the end of the ordinary shift where
+  `cash_after` begins. End at the next ordinary start.
+- For `rostered_day_off` or `nonordinary_weekend_or_holiday`, supply
+  `cash_day_off` and the 24 elapsed hours before the next ordinary
+  start. Only work inside the window counts. The latter scope requires
+  worked time on a weekend or holiday.
+
+List any other actual duty once in `other_duty`. Leave cancellations,
+unpaid meals and availability out of that list. End the worked roster
+before the next ordinary shift. Put any reviewed response in
+`rest_window.next_shift` only. Assess pre-shift extensions separately.
+
+Read `result.rest` for the longest break and any deadline. The original
+roster total stays in `result.prices`. A priced following shift appears
+once in `result.rest.payment.prices`. For example, an extension ending
+at 23:00 leaves nine hours before an 08:00 start. With a ten-hour
+requirement, release protects the first hour. If directed to work
+until 09:00, that hour pays double and the break restarts at 09:00.
+Omit `rest_window` to leave the rest question open.
 
 ## NSW nursing on-call periods
 
