@@ -5094,3 +5094,26 @@ output. Six previous shift results remained byte-identical.
 The examples use the first two scheduled paid hours for a late
 casual cancellation and require review of any unallocated balance.
 No source, workbook or PSA input changed.
+
+### NSW nursing worked overtime — 18 December 2026
+
+- [x] Price actual full-time overtime before or after an ordinary shift and on rostered days off, carrying paid time through calendar changes.
+
+Implementation `6ab66e751d89` adds [full-time cash overtime](../../../docs/unit_quote_cli.md#nsw-nursing-worked-overtime)
+to the shift request. It reuses the recall calculation for elapsed
+tiers, Sunday and holiday rates without the return minimum. The
+[source review](../workforce-source-coverage_20261106/plan.md#nsw-nursing-worked-overtime-evidence--18-december-2026)
+keeps eligibility and payroll decisions separate.
+
+All 99 focused tests passed on Python 3.15.2. Ruff, strict type
+checks and Bandit passed. Independent minute-by-minute calculations
+matched every interval and total from the installed wheel across
+482 fictional rosters. These comprised 210 paired extensions with
+normal duty, 252 overnight day-off shifts, ten July salary changes,
+two clock changes and eight part-day holiday cases. Each comparison
+checked paid duration and absence of unworked additions.
+
+The CLI and API agreed on nine examples. A post-shift extension with
+no normal shift failed without output. Seven previous minimum and
+cancellation files and one recall result remained byte-identical.
+No workbook, PSA or source inputs changed.

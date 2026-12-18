@@ -561,7 +561,44 @@ and base-only cancellations.
 Payment rows have equal start and end instants and zero `worked_hours`.
 A positive `guaranteed_hours` records unworked pay. The separate
 `holiday_top_up_hours` attracts the extra holiday premium only.
-The cancellation option does not price overtime actually worked.
+For hours actually worked, use [worked overtime](#nsw-nursing-worked-overtime).
+
+## NSW nursing worked overtime
+
+Use `nsw_nursing_shifts` for reviewed full-time cash overtime with
+either full-time basis. Check the [held terms](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nsw-nursing-worked-overtime-evidence--18-december-2026).
+Record authorisation, ordinary hours, break decisions and the grouping
+of overtime in `roster_review`. Keep the ordinary shift at its normal
+start and end so that the extension cannot change its shift band.
+Enter each overtime interval once with its own `shift_id` and set
+`overtime` on that interval only.
+
+| Value | Required position in the roster |
+| --- | --- |
+| `cash_before` | Ends at the start of a worked ordinary shift |
+| `cash_after` | Begins at the end of a worked ordinary shift |
+| `cash_day_off` | Separate overtime shift on a rostered day off |
+
+Extensions must touch only their normal shift. Keep any paid meal
+time inside the interval. Include `meal_review` for more than two
+hours after normal duty. The review requirement for shifts over five
+hours still applies. Only day-off overtime accepts `unpaid_meals`.
+Omit `minimum`, `holiday_election` and `cancellation` on overtime.
+
+Each overtime interval starts its own two-hour count. Unpaid meals
+pause it. A salary change, midnight or part-day holiday does not
+reset it. Sunday pays twice the base rate and holiday time pays
+2.5 times. Other time pays 1.5 times for the first two paid hours
+and twice thereafter. The `overtime` segments report actual work.
+No shift loading, holiday minimum or recall guarantee is added.
+
+For example, at a fictional AUD 40 base rate, a Monday 08:00–16:00
+shift with eight paid hours costs AUD 320. An hour before the shift
+adds AUD 60. Three hours after it including a paid meal add AUD 200.
+The total is AUD 580. A separate return after departure belongs in
+the recall calculation. Review rest protection and meal money
+separately. Exclude special rosters, multiple assignments, time off
+in lieu and part-time or casual overtime from this comparison.
 
 ## NSW nursing on-call periods
 
