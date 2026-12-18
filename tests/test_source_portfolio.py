@@ -1639,3 +1639,142 @@ def test_nt_nursing_training_and_student_columns() -> None:
         ]
         == ["55367", "57028", "58739", "60501"],
     )
+
+
+def test_checked_follow_up_keeps_shared_files_and_missing_history(
+    tmp_path: Path,
+) -> None:
+    """Distinguish a missing predecessor from an unheld or unlinked source."""
+    root = Path(__file__).resolve().parents[1]
+    linked = GapTarget("QLD", "nursing", "public")
+    empty = GapTarget("QLD", "nursing", "private")
+    decisions = {
+        target: ScopeDecision("route", "source", "reason", None, "scope")
+        for target in (linked, empty)
+    }
+    digest = sha256(b"shared").hexdigest()
+    old = sha256(b"earlier").hexdigest()
+    sources = SourceRegistry(
+        records=(
+            source(source_id="old", sha256=old),
+            source(source_id="new", sha256=digest, supersedes=("old",)),
+            source(source_id="alias", sha256=digest),
+            source(
+                source_id="restricted",
+                holding="restricted",
+                sha256=None,
+                retrieved_at=None,
+                applicability="unresolved",
+            ),
+        ),
+    )
+    inventory = FineScopeInventory(
+        targets=(
+            FineScope(scope_id="a", jurisdiction="QLD", source_ids=("new",)),
+            FineScope(
+                scope_id="b",
+                jurisdiction="QLD",
+                source_ids=("alias", "restricted"),
+            ),
+        ),
+        links=tuple(FineScopeLink(scope_id=i, broad=linked) for i in ("a", "b")),
+    )
+    handoff = SourceCoverageHandoff(
+        {},
+        decisions,
+        summarize_scope_review(decisions),
+        review_fine_scope_batches(decisions, {"sample": (inventory, sources)}),
+    )
+    index = tmp_path / "index.csv"
+    private = tmp_path / "confidential.bin"
+    private.write_bytes(b"shared")
+    index.write_text(f"expected_sha256,verified_path\n{digest},{private.name}\n")
+    report = handoff.verify_files(index, follow_up_root=root)
+    assert_that(report["status"] == "incomplete_held_files")
+    assert_that(report["affected_scopes"] == {"a": ("old",)})
+    assert_that(private.name not in json.dumps(report))
+    rows = TypeAdapter(list[dict[str, JsonValue]]).validate_json(
+        json.dumps(report["broad_scopes"]),
+    )
+    assert_that(
+        rows[0]["file_check"]
+        == {
+            "held_files": 2,
+            "matched_files": 1,
+            "unmatched_sources": ["old"],
+            "unheld_sources": ["restricted"],
+        },
+    )
+    assert_that(
+        rows[1]["file_check"]
+        == {
+            "held_files": 0,
+            "matched_files": 0,
+            "unmatched_sources": [],
+            "unheld_sources": [],
+        },
+    )
+    assert_that(all(r["default_costing"] == "excluded" for r in rows))
+    assert_that("file_check" not in json.dumps(build_source_follow_up(handoff, root)))
+    recovery = TypeAdapter(dict[str, dict[str, JsonValue]]).validate_json(
+        json.dumps(report["file_recovery"]),
+    )
+    assert_that(list(recovery) == [old])
+    assert_that(recovery[old]["owner_role"] == "evidence_custodian")
+    assert_that(recovery[old]["source_ids"] == ["old"])
+    private.write_bytes(b"changed")
+    changed = handoff.verify_files(index, follow_up_root=root)
+    actions = TypeAdapter(dict[str, dict[str, JsonValue]]).validate_json(
+        json.dumps(changed["file_recovery"]),
+    )
+    assert_that(actions[digest]["source_ids"] == ["alias", "new"])
+    assert_that(actions[digest]["next_action"] != recovery[old]["next_action"])
+    private.write_bytes(b"shared")
+    earlier = tmp_path / "earlier"
+    with index.open("a") as stream:
+        stream.write(f"{old},{earlier.name}\n")
+    missing = handoff.verify_files(index, follow_up_root=root)
+    assert_that(missing["file_status"] == {old: "unreadable", digest: "matched"})
+    earlier.write_bytes(b"earlier")
+    complete = handoff.verify_files(index, follow_up_root=root)
+    assert_that(complete["status"] == "all_held_files_matched")
+    assert_that(complete["file_recovery"] == {})
+    assert_that(complete["affected_scopes"] == {})
+    assert_that(complete["summary"] == report["summary"])
+
+
+def test_cli_combines_source_verification_and_follow_up(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Write a complete action report even when the supplied index is empty."""
+    root = Path(__file__).resolve().parents[1]
+    index = tmp_path / "index.csv"
+    index.write_text("expected_sha256,verified_path\n")
+    output = tmp_path / "checked.json"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "handoff",
+            "--root",
+            str(root),
+            "--verify-files",
+            str(index),
+            "--follow-up",
+            "--output",
+            str(output),
+        ],
+    )
+    with pytest.raises(SystemExit) as exc:
+        main()
+    assert_that(exc.value.code == 1)
+    report = TypeAdapter(dict[str, JsonValue]).validate_json(output.read_bytes())
+    expected = build_source_follow_up(load_coverage_handoff(root), root)
+    assert_that(report["input_sha256"] == expected["input_sha256"])
+    assert_that(report["status"] == "incomplete_held_files")
+    assert_that(
+        set(report) == {*expected, "file_status", "affected_scopes", "file_recovery"},
+    )
+    with pytest.raises(FileExistsError):
+        main()

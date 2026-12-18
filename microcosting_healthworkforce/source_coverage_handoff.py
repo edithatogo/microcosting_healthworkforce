@@ -77,7 +77,12 @@ class SourceCoverageHandoff:
             },
         }
 
-    def verify_files(self, index: Path) -> dict[str, object]:
+    def verify_files(
+        self,
+        index: Path,
+        *,
+        follow_up_root: Path | None = None,
+    ) -> dict[str, object]:
         """Check each held digest once without accepting any costing scope."""
         portfolio = self.portfolio
         groups = portfolio.held_fingerprints
@@ -88,19 +93,75 @@ class SourceCoverageHandoff:
             if status[digest] != "matched"
             for identity in identities
         }
-        affected = {}
-        for scope_id in portfolio.review.scope_ids:
-            gaps = missing.intersection(portfolio.related_source_chain(scope_id))
-            if gaps:
-                affected[scope_id] = tuple(sorted(gaps))
-        return {
+        chains = {
+            scope_id: portfolio.related_source_chain(scope_id)
+            for scope_id in portfolio.review.scope_ids
+        }
+        report: dict[str, object] = {
             "schema_version": 1,
-            "status": "incomplete_held_files" if missing else "all_held_files_matched",
             "input_sha256": self.input_sha256,
             "held_fingerprints": groups,
-            "file_status": status,
-            "affected_scopes": affected,
         }
+        if follow_up_root is not None:
+            report = build_source_follow_up(
+                self,
+                follow_up_root,
+                file_checks=self._file_checks(chains, status),
+            )
+            report["file_recovery"] = {
+                digest: {
+                    "source_ids": tuple(sorted(groups[digest])),
+                    "owner_role": "evidence_custodian",
+                    "next_action": _FILE_ACTIONS[result],
+                }
+                for digest, result in status.items()
+                if result != "matched"
+            }
+        return {
+            **report,
+            "status": "incomplete_held_files" if missing else "all_held_files_matched",
+            "file_status": status,
+            "affected_scopes": {
+                scope_id: tuple(sorted(gaps))
+                for scope_id, chain in chains.items()
+                if (gaps := missing.intersection(chain))
+            },
+        }
+
+    def _file_checks(
+        self,
+        chains: dict[str, tuple[str, ...]],
+        status: dict[str, str],
+    ) -> dict[GapTarget, dict[str, object]]:
+        """Count distinct held files per cell, including supersession ancestors."""
+        linked: dict[GapTarget, set[str]] = {target: set() for target in self.decisions}
+        for link in self.portfolio.inventory.links:
+            linked[link.broad].update(chains[link.scope_id])
+        digests = {
+            source_id: digest
+            for digest, ids in self.portfolio.held_fingerprints.items()
+            for source_id in ids
+        }
+        checks: dict[GapTarget, dict[str, object]] = {}
+        for target, ids in linked.items():
+            held = ids.intersection(digests)
+            files = {digests[i] for i in held}
+            checks[target] = {
+                "held_files": len(files),
+                "matched_files": sum(status[d] == "matched" for d in files),
+                "unmatched_sources": sorted(
+                    i for i in held if status[digests[i]] != "matched"
+                ),
+                "unheld_sources": sorted(ids - held),
+            }
+        return checks
+
+
+_FILE_ACTIONS = {
+    "not_supplied": "Locate the registered edition and supply its verified path.",
+    "unreadable": "Check the supplied path and authorised read access.",
+    "mismatch": "Preserve the differing file and recover the exact registered edition.",
+}
 
 
 def verify_source_files(
@@ -213,22 +274,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument(
+    parser.add_argument(
         "--verify-files",
         type=Path,
         metavar="CSV",
         help="check held files from a private CSV and exit 1 if incomplete",
     )
-    mode.add_argument(
+    parser.add_argument(
         "--follow-up",
         action="store_true",
-        help="write source and applicability follow-up actions",
+        help="write follow-up actions, optionally with --verify-files",
     )
     args = parser.parse_args()
     handoff = load_coverage_handoff(args.root)
     if args.verify_files is not None:
-        payload = handoff.verify_files(args.verify_files)
+        payload = handoff.verify_files(
+            args.verify_files,
+            follow_up_root=args.root if args.follow_up else None,
+        )
     elif args.follow_up:
         payload = build_source_follow_up(handoff, args.root)
     else:
