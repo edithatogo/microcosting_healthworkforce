@@ -24,6 +24,7 @@ _ZONE = ZoneInfo("Australia/Brisbane")
 _FORTNIGHT = timedelta(weeks=2)
 _BASE_HOURS = 76
 _MINIMUM = 2
+_FIRST_SENIOR_STEP = 6
 _SATURDAY = 5
 _SUNDAY = 6
 _WAGE_SHA = "ac20c39fbb9e8a9ee4316b18e1da940e6cdcc2362c457b0056257c587fe47395"
@@ -354,6 +355,99 @@ def price_qas_ordinary(
         price_units(release, quantities),
         calendar,
         _CALENDAR_SHA if calendar else None,
+    )
+
+
+class QasIncrementRequest(QuoteModel):
+    """One reviewed change at the start of a full-time ordinary fortnight."""
+
+    mode: Literal["qas_increment"]
+    roster: QasOrdinaryRequest
+    current_since: date
+    effective_on: date
+    review: Literal["manager_certified_continuous_full_time"]
+    requirements: Literal["qualified_acp", "senior_acp"]
+    next_release: UnitQuoteRelease
+    next_quote_id: str
+
+
+@dataclass(frozen=True)
+class QasIncrementResult:
+    """One total with separate scoped ledgers on either side of the change."""
+
+    rule_id: str
+    current_since: date
+    effective_on: date
+    requirements: str
+    before: QasOrdinaryResult
+    after: QasOrdinaryResult
+    total: Fraction
+
+
+def _increment_boundary(request: QasIncrementRequest) -> int:
+    periods = request.roster.periods
+    if any(p.pattern not in {"full_time_40", "requested_38"} for p in periods) or any(
+        b.starts_on - a.starts_on != _FORTNIGHT for a, b in pairwise(periods)
+    ):
+        msg = "An increment requires consecutive full-time fortnights"
+        raise ValueError(msg)
+    for index, period in enumerate(periods[1:], 1):
+        if period.starts_on == request.effective_on:
+            return index
+    msg = "Increment date must be a boundary between supplied fortnights"
+    raise ValueError(msg)
+
+
+def price_qas_increment(
+    release: UnitQuoteRelease,
+    request: QasIncrementRequest,
+) -> QasIncrementResult:
+    """Cost one certified step under QASCA clause 21 and Schedule 3."""
+    request = QasIncrementRequest.model_validate(request.model_dump())
+    split = _increment_boundary(request)
+    roster = request.roster
+    before = price_qas_ordinary(
+        release,
+        roster.model_copy(update={"periods": roster.periods[:split]}),
+    )
+    after = price_qas_ordinary(
+        request.next_release,
+        roster.model_copy(
+            update={
+                "periods": roster.periods[split:],
+                "quote_id": request.next_quote_id,
+            },
+        ),
+    )
+    if (
+        before.ledger.as_known_on != after.ledger.as_known_on
+        or before.ledger.release_id == after.ledger.release_id
+        or roster.quote_id == request.next_quote_id
+    ):
+        msg = "Use distinct releases and quotes with the same knowledge date"
+        raise ValueError(msg)
+    # Both references have passed the held September-December window.
+    when = request.effective_on
+    if request.current_since > when.replace(year=when.year - 1):
+        msg = "At least 12 months at the current increment are required"
+        raise ValueError(msg)
+    steps = tuple(_RATES)
+    current = steps.index(before.classification) + 1
+    target = steps.index(after.classification) + 1
+    if target != current + 1:
+        msg = "Only the next increment in Level 2 Band 2 is supported"
+        raise ValueError(msg)
+    if (target >= _FIRST_SENIOR_STEP) != (request.requirements == "senior_acp"):
+        msg = "Confirm Schedule 3 requirements for the destination increment"
+        raise ValueError(msg)
+    return QasIncrementResult(
+        "qas_acp_increment_20260901_v1",
+        request.current_since,
+        when,
+        request.requirements,
+        before,
+        after,
+        before.ledger.total + after.ledger.total,
     )
 
 

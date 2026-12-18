@@ -4300,3 +4300,24 @@ hours on page 177 are different. A 36.75-hour appointment cannot use
 the [38-hour calculation](../workforce-conditions-costing-v2_20261106/plan.md#nt-shiftworker-salary-allowance--18-december-2026).
 Verify the appointment, instrument, cycles and salary inclusions
 separately. No employer coverage or source status changed.
+
+### QAS increment evidence — 18 December 2026
+
+- [x] Reconcile the updated schedule by pay point, date and unit.
+
+The [held editions](../../reviews/workforce-qas-instruments.json)
+matched all three PDF fingerprints. A second extraction of the
+[updated schedule](https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0034/484918/Schedule-1-Updated-Wage-rates-2026.pdf)
+matched the current verified export by page, level, band, increment,
+date and unit. All 50 pay points across three dates matched both
+columns, including all 150 rounded annual references. The
+[full-time calculation](../../../docs/unit_quote_cli.md#queensland-ambulance-full-time-increment)
+uses only the seven September 2026 Band 2 fortnight prices at Level 2.
+
+The [agreement](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb140.pdf#page=11)
+at clause 21 and Schedule 3 (PDF pp. 11, 48 and 53) distinguishes
+time served from the manager's assessment and occupational requirements.
+Senior increments 6 and 7 add leadership and service improvement.
+Review higher duties, unavailable training and backdating separately.
+The three award pay points do not establish a one-to-one mapping to
+seven steps. No new appointment or retrospective payment was established.

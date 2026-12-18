@@ -83,10 +83,13 @@ from microcosting_healthworkforce.nt_standby import (
     price_nt_standby,
 )
 from microcosting_healthworkforce.qas_ordinary import (
+    QasIncrementRequest,
+    QasIncrementResult,
     QasNightRequest,
     QasNightResult,
     QasOrdinaryRequest,
     QasOrdinaryResult,
+    price_qas_increment,
     price_qas_night_coverage,
     price_qas_ordinary,
 )
@@ -174,6 +177,7 @@ class QuoteMajorPortionRequest(QuoteModel):
 
 type QuoteRequest = Annotated[
     QuoteSnapshotRequest
+    | QasIncrementRequest
     | QasNightRequest
     | QasOrdinaryRequest
     | QuoteEventsRequest
@@ -217,6 +221,15 @@ class UnitQuoteRun(_QuoteRun):
 
     mode: Literal["snapshot", "events", "nt_medical_meals"]
     result: UnitQuoteResult
+
+
+@dataclass(frozen=True)
+class QasIncrementRun(_QuoteRun):
+    """One reviewed ACP increment with the complete input digest."""
+
+    mode: Literal["qas_increment"]
+    as_of: None
+    result: QasIncrementResult
 
 
 @dataclass(frozen=True)
@@ -595,9 +608,17 @@ def _nt_duty_run(
 
 def _qas_run(
     release: UnitQuoteRelease,
-    request: QasNightRequest | QasOrdinaryRequest,
+    request: QasIncrementRequest | QasNightRequest | QasOrdinaryRequest,
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, QasIncrementRequest):
+        return QasIncrementRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_qas_increment(release, request),
+        )
     if isinstance(request, QasNightRequest):
         return QasNightRun(
             1,
@@ -670,7 +691,10 @@ def main(argv: list[str] | None = None) -> int:
         request = TypeAdapter(QuoteRequest).validate_json(request_bytes)
         request_sha256 = sha256(request_bytes).hexdigest()
         run: _QuoteRun
-        if isinstance(request, QasNightRequest | QasOrdinaryRequest):
+        if isinstance(
+            request,
+            QasIncrementRequest | QasNightRequest | QasOrdinaryRequest,
+        ):
             run = _qas_run(release, request, request_sha256)
         elif isinstance(request, QuoteHighestRequest):
             run = HighestQuoteRun(
