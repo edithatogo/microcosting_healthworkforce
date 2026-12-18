@@ -4691,3 +4691,24 @@ eligible clause 25.6 return are explicit assumptions. Confirm the
 employer's direction, actual dates, mixed-period treatment, recall
 eligibility and interaction before use. The [installed comparison](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-on-call-replay--19-december-2026)
 does not establish appointment coverage or change the source register.
+
+### Health industry weekly allowance evidence — 19 December 2026
+
+In both retained extractions of the
+[registered edition](../../reviews/workforce-national-award-sources.json),
+the eight [activity and weekly prices](../../../docs/unit_quote_cli.md#health-industry-weekly-allowances)
+matched clauses 23.2(b)–(c), 23.3(b) and Schedules D.1 and D.2.
+Check the first full pay period from 1 July 2026 under PR799308
+and PR799465. Confirm the actual seven-day week separately.
+
+Check qualifying linen and sealed-container exclusions or work that
+is unusually dirty or offensive for the classification. Check required
+interpreting duties and the exclusion for a full-time interpreter.
+Verify an agreed payment in place of uniforms, who pays for washing
+and the uniform payments immediately before leave. Clause 23.3(b)(iv)
+distinguishes uniform from laundry during leave and excludes long
+service leave and personal or carer's leave longer than 21 days.
+
+The [comparison](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-weekly-allowance-replay--19-december-2026)
+keeps grouping, partial leave shares and actual eligibility subject
+to review. No appointment or source status changed.

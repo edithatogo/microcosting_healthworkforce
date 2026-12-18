@@ -965,6 +965,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [agreement replay](#health-industry-time-off--19-december-2026).
   - [x] Price MA000027 on-call periods, mixed days and separately eligible recalls.
     See the [roster replay](#health-industry-on-call-replay--19-december-2026).
+  - [x] Apply MA000027 weekly allowance limits and uniform leave history.
+    See the [weekly calculations](#health-industry-weekly-allowance-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5286,3 +5288,23 @@ rest and time-off CLI outputs matched byte for byte. A missing mixed
 selection failed without creating a result. The grouping and interaction
 remain scenario choices. Private replay receipt SHA-256
 `1964a93cdd8166a7d78a7fc6bab74ec4138e098d072e8e1214aa44226be0ed64`.
+
+### Health industry weekly allowance replay — 19 December 2026
+
+Implementation `1e5d77551fe2` compares
+[weekly prices and activity](../../../docs/unit_quote_cli.md#health-industry-weekly-allowances)
+using [eight checked amounts](../workforce-source-coverage_20261106/plan.md#health-industry-weekly-allowance-evidence--19-december-2026).
+All 54 focused tests passed on Python 3.15.2. A clean wheel matched
+384 synthetic weeks covering eight shift counts, four interpreting
+counts, six exposure histories and two rounding choices.
+
+Separate periods of 301 minutes and one minute produced AUD 3.66
+when rounded together and AUD 4.27 when rounded separately. The
+four preceding weekly uniform payments averaged AUD 3.15 for the
+21-day personal leave example. The 22-day and long service cases
+excluded the allowance. All seven CLI examples matched the API, and
+all 21 earlier health CLI results matched byte for byte. An activity
+in the wrong week failed without creating output. The comparison
+does not decide grouping or partial leave treatment for a worker.
+Private replay receipt SHA-256
+`3e315b3c49be1dcf1274924d0319d41287135286044288f071db5bf06e9d305b`.

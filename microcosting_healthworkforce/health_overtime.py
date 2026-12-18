@@ -152,12 +152,13 @@ def _segments(
     ]
 
 
-def _published_price(
+def health_price(
     release: UnitQuoteRelease,
     day: date,
     component: str,
     unit: str = "hour",
 ) -> UnitQuote:
+    """Require a positive quote in the correct unit from the held award."""
     price = next(
         (
             q
@@ -185,7 +186,7 @@ def _checked_column(
     component: str,
     percent: Fraction,
 ) -> UnitQuote:
-    printed = _published_price(release, day, component)
+    printed = health_price(release, day, component)
     cents = nearest_nonnegative_units(Fraction(minimum.amount) * percent, "half_up")
     if Fraction(printed.amount) * 100 != cents:
         msg = "The published column disagrees with the minimum hourly rate"
@@ -202,7 +203,7 @@ def _quantity(
     if request.quantity_kind == "observed_use" and day > release.as_known_on:
         msg = "Observed duty exceeds the knowledge date"
         raise ValueError(msg)
-    price = _published_price(release, day, "ma000027-minimum-hourly")
+    price = health_price(release, day, "ma000027-minimum-hourly")
     units = row.weighted_hours
     if request.rate_basis == "published_hourly":
         units = row.worked_hours + row.minimum_increment_hours
@@ -233,7 +234,8 @@ def price_health_overtime(
     return _cash_overtime(release, request, split_tiers=False)
 
 
-def _health_zone(release: UnitQuoteRelease, calendar: HolidayCalendar) -> ZoneInfo:
+def health_zone(release: UnitQuoteRelease, calendar: HolidayCalendar) -> ZoneInfo:
+    """Check currency, time zone and holiday source for this appointment."""
     if release.currency != "AUD" or not calendar.timezone.startswith("Australia/"):
         msg = "Require AUD and an Australian holiday calendar"
         raise ValueError(msg)
@@ -257,7 +259,7 @@ def _cash_overtime(
     if request.rate_basis == "published_hourly" and request.employment_type == "casual":
         msg = "Use exact multipliers for casual overtime without a printed schedule"
         raise ValueError(msg)
-    _health_zone(release, request.calendar)
+    health_zone(release, request.calendar)
     segments = tuple(
         row
         for duty in request.checked_duties()
@@ -415,7 +417,7 @@ def _rest_quantity(
     if history.quantity_kind == "observed_use" and day > release.as_known_on:
         msg = "Observed roster exceeds the knowledge date"
         raise ValueError(msg)
-    price = _published_price(release, day, "ma000027-minimum-hourly")
+    price = health_price(release, day, "ma000027-minimum-hourly")
     casual = history.employment_type == "casual"
     units = row.hours
     if row.kind == "directed":
@@ -812,11 +814,12 @@ class HealthOnCallResult:
     method_id: Literal["ma000027_on_call_v1"] = "ma000027_on_call_v1"
 
 
-def _on_call_start(
+def health_allowance_start(
     release: UnitQuoteRelease,
     periods: PeriodCalendar,
     zone: ZoneInfo,
 ) -> datetime:
+    """Resolve the shared July 2026 allowance pay-period boundary."""
     local = [b.astimezone(zone) for b in periods.boundaries]
     gaps = {b - a for a, b in pairwise(local)}
     monthly = all(
@@ -831,7 +834,7 @@ def _on_call_start(
         msg = "Require reviewed weekly, fortnightly or agreed monthly pay periods"
         raise ValueError(msg)
     rule = FirstFullPeriodRule(
-        rule_id="ma000027-on-call",
+        rule_id="ma000027-july-allowances",
         jurisdiction=release.jurisdiction,
         employer=release.employer,
         classification=release.classification,
@@ -839,7 +842,7 @@ def _on_call_start(
         trigger_at=datetime(2026, 7, 1, tzinfo=zone),
         source_id=_AWARD,
         source_sha256=_DIGEST,
-        citation="MA000027 clause 23.2(d), PR799308",
+        citation="MA000027 clauses 23.2 and 23.3(b), PR799308 and PR799465",
         reviewed=True,
     )
     return first_full_period(rule, periods, release.sources).starts_at
@@ -853,7 +856,7 @@ def _on_call_quote(
     day = when.astimezone(ZoneInfo(calendar.timezone)).date()
     premium = day.weekday() == SUNDAY or holiday_at(when, calendar)
     rate = "sunday_or_public_holiday" if premium else "monday_to_saturday"
-    price = _published_price(release, day, f"ma000027-on-call-{rate}", _ON_CALL_UNIT)
+    price = health_price(release, day, f"ma000027-on-call-{rate}", _ON_CALL_UNIT)
     if Fraction(price.amount) != _ON_CALL_RATES[rate]:
         msg = "Require the published on-call amount for this edition"
         raise ValueError(msg)
@@ -918,8 +921,8 @@ def price_health_on_call(
     release = UnitQuoteRelease.model_validate(release.model_dump())
     request = HealthOnCallRequest.model_validate(request.model_dump())
     periods = request.checked_periods()
-    zone = _health_zone(release, request.calendar)
-    effective = _on_call_start(release, request.pay_periods, zone)
+    zone = health_zone(release, request.calendar)
+    effective = health_allowance_start(release, request.pay_periods, zone)
     if periods[0].starts_at < effective:
         msg = "On-call period begins before the first full pay period"
         raise ValueError(msg)

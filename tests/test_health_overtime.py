@@ -12,6 +12,13 @@ lazy from pathlib import Path
 import pytest
 from pydantic import TypeAdapter
 
+from microcosting_healthworkforce.health_allowances import (
+    HealthAllowanceShift,
+    HealthAllowanceWeek,
+    HealthUniformLeave,
+    HealthWeeklyRequest,
+    price_health_weekly,
+)
 from microcosting_healthworkforce.health_overtime import (
     HealthAgreement,
     HealthDuty,
@@ -37,6 +44,7 @@ from microcosting_healthworkforce.unit_quotes_cli import (
     HealthOvertimeRun,
     HealthRestRun,
     HealthTimeOffRun,
+    HealthWeeklyRun,
     main,
 )
 from tests.checks import assert_that
@@ -754,16 +762,20 @@ def _call(
     )
 
 
-def _on_call(*periods: HealthOnCallPeriod, **changes: object) -> HealthOnCallRequest:
+def _weekly_payroll() -> PeriodCalendar:
     payroll = datetime(2026, 6, 29, tzinfo=_ZONE)
+    return PeriodCalendar(
+        calendar_id="weekly",
+        complete=True,
+        boundaries=tuple(payroll + timedelta(weeks=i) for i in range(3)),
+    )
+
+
+def _on_call(*periods: HealthOnCallPeriod, **changes: object) -> HealthOnCallRequest:
     return HealthOnCallRequest.model_validate(
         {
             "calendar": _CALENDAR,
-            "pay_periods": PeriodCalendar(
-                calendar_id="weekly",
-                complete=True,
-                boundaries=tuple(payroll + timedelta(weeks=i) for i in range(3)),
-            ),
+            "pay_periods": _weekly_payroll(),
             "periods": periods,
             "quantity_kind": "observed_use",
             "eligibility_verified": True,
@@ -965,3 +977,215 @@ def test_on_call_requires_complete_price_and_payroll_evidence() -> None:
     )
     with pytest.raises(ValueError, match="pay periods"):
         price_health_on_call(rates, _on_call(mixed, pay_periods=wrong))
+
+
+def _weekly_prices() -> UnitQuoteRelease:
+    rates = _release()
+    terms = (
+        ("nauseous", "hour_or_part", "0.61", "3.29"),
+        ("interpreting", "occasion", "1.34", "15.49"),
+        ("uniform", "shift", "1.26", "6.41"),
+        ("laundry", "shift", "0.33", "1.53"),
+    )
+    prices = tuple(
+        rates.quotes[0].model_copy(
+            update={
+                "quote_id": f"{key}-{unit}",
+                "component": f"ma000027-{key}",
+                "unit": unit,
+                "amount": Decimal(value),
+                "ends_on": _CALENDAR.effective_to,
+            },
+        )
+        for key, denominator, amount, limit in terms
+        for unit, value in ((denominator, amount), ("week", limit))
+    )
+    return rates.model_copy(update={"quotes": prices})
+
+
+def _week(**changes: object) -> HealthAllowanceWeek:
+    return HealthAllowanceWeek.model_validate(
+        {
+            "starts_on": _START.date(),
+            "shifts": (),
+            "nauseous": (),
+            "interpreting": (),
+        }
+        | changes,
+    )
+
+
+def _weekly(*weeks: HealthAllowanceWeek, **changes: object) -> HealthWeeklyRequest:
+    return HealthWeeklyRequest.model_validate(
+        {
+            "weeks": weeks,
+            "calendar": _CALENDAR,
+            "pay_periods": _weekly_payroll(),
+            "quantity_kind": "analyst_assumption",
+            "history_complete": True,
+            "eligibility_verified": True,
+            "nauseous_grouping": "weekly_elapsed",
+            "review": "Fictional eligible work, agreed uniform and separate laundry",
+        }
+        | changes,
+    )
+
+
+def _shifts(count: int) -> tuple[HealthAllowanceShift, ...]:
+    return tuple(
+        HealthAllowanceShift(
+            shift_id=f"s{i}",
+            starts_at=_START + timedelta(days=i),
+            ends_at=_START + timedelta(days=i, hours=6),
+            uniform=True,
+            laundry=True,
+        )
+        for i in range(count)
+    )
+
+
+def test_weekly_limits_cli_and_reset(tmp_path: Path) -> None:
+    """Compare all four amounts and show the adjustment once per week."""
+    active = _week(
+        shifts=_shifts(6),
+        nauseous=(_span(_START, 1),),
+        interpreting=tuple(_START + timedelta(minutes=i) for i in range(12)),
+    )
+    case = _weekly(_week(starts_on=date(2026, 12, 8)), active)
+    rates = _weekly_prices()
+    payload = case.model_dump_json()
+    args, output = inputs(tmp_path, payload, rates)
+    assert_that(main(args) == 0)
+    run = TypeAdapter(HealthWeeklyRun).validate_json(output.read_bytes())
+    assert_that(run.request_sha256 == sha256(payload.encode()).hexdigest())
+    result = run.result
+    assert_that(result == price_health_weekly(rates, case))
+    assert_that(
+        [row.paid for row in result.rows]
+        == [Fraction(x) for x in ("3.29", "15.49", "6.41", "1.53", "0", "0", "0", "0")],
+    )
+    assert_that(result.total == Fraction("26.72"))
+    assert_that(
+        result.raw.total + sum(row.adjustment for row in result.rows) == result.total,
+    )
+
+
+def test_weekly_rounding_and_unlimited_amounts() -> None:
+    """One extra minute changes a single started hour, before any weekly floor."""
+    work = (_span(_START, 301), _span(_START + timedelta(days=1), 1))
+    week = _week(shifts=_shifts(4), nauseous=work, interpreting=(_START,))
+    for grouping, amount in (("weekly_elapsed", "3.66"), ("per_period", "4.27")):
+        result = price_health_weekly(
+            _weekly_prices(),
+            _weekly(week, nauseous_grouping=grouping),
+        )
+        assert_that(
+            [r.paid for r in result.rows]
+            == [Fraction(x) for x in (amount, "1.34", "5.04", "1.32")],
+        )
+        assert_that(result.total == result.raw.total)
+
+
+def _leave(**changes: object) -> HealthUniformLeave:
+    return HealthUniformLeave.model_validate(
+        {
+            "kind": "personal_carer",
+            "starts_on": _START.date(),
+            "ends_before": date(2026, 12, 22),
+            "share": Decimal(1),
+            "basis": "prior_four",
+            "prior_payments": tuple(
+                Decimal(v) for v in ("1.26", "2.52", "3.78", "5.04")
+            ),
+        }
+        | changes,
+    )
+
+
+def test_weekly_leave_exclusions_history_and_laundry() -> None:
+    """At 21 days preserve the prior mean. At 22 exclude the full spell."""
+    for leave, amount in (
+        (_leave(), "3.15"),
+        (_leave(basis="weekly", prior_payments=()), "6.41"),
+        (_leave(kind="long_service", basis="excluded", prior_payments=()), "0"),
+        (
+            _leave(ends_before=date(2026, 12, 23), basis="excluded", prior_payments=()),
+            "0",
+        ),
+    ):
+        result = price_health_weekly(_weekly_prices(), _weekly(_week(leave=leave)))
+        assert_that(result.total == Fraction(amount) and result.rows[3].paid == 0)
+        assert_that(result.rows[2].leave == Fraction(amount))
+    partial = _leave(starts_on=date(2026, 12, 5), share=Decimal("0.5"))
+    result = price_health_weekly(
+        _weekly_prices(),
+        _weekly(_week(shifts=_shifts(4), leave=partial)),
+    )
+    assert_that(result.total == Fraction("7.73"))
+    assert_that(result.rows[2].leave == Fraction("1.575"))
+
+
+def test_weekly_rejects_incomplete_or_duplicate_activity() -> None:
+    """Enforce local weeks, complete exposure, leave history and source support."""
+    rates = _weekly_prices()
+    for week in (
+        _week(shifts=(_shifts(1)[0],) * 2),
+        _week(nauseous=(_span(_START, 30),) * 2),
+        _week(interpreting=(_START, _START)),
+        _week(interpreting=(_START + timedelta(weeks=1),)),
+        _week(nauseous=(_span(_START + timedelta(days=6), 600),)),
+        _week(leave=_leave(), shifts=_shifts(1)),
+        _week(leave=_leave(prior_payments=(Decimal(1),))),
+        _week(leave=_leave(kind="long_service")),
+        _week(leave=_leave(share=Decimal("0.5"))),
+        _week(leave=_leave(starts_on=date(2026, 12, 11))),
+    ):
+        with pytest.raises(ValueError, match=r"week|leave|history|overlap|shift"):
+            price_health_weekly(rates, _weekly(week))
+    for case in (
+        _weekly(_week(), _week()),
+        _weekly(_week(), _week(starts_on=date(2026, 12, 6))),
+        _weekly(_week(), history_complete=False),
+        _weekly(_week(), eligibility_verified=False),
+        _weekly(_week(starts_on=date(2026, 12, 7)), quantity_kind="observed_use"),
+        _weekly(_week(starts_on=date(2026, 7, 1))),
+        _weekly(_week(starts_on=date(2026, 12, 27))),
+    ):
+        with pytest.raises(
+            ValueError,
+            match=r"week|history|eligibility|knowledge|period|calendar",
+        ):
+            price_health_weekly(rates, case)
+    for changes in ({"amount": Decimal("0.62")}, {"ends_on": _BOUNDARY}):
+        mutated = rates.quotes[0].model_copy(update=changes)
+        with pytest.raises(ValueError, match=r"published|week"):
+            price_health_weekly(
+                rates.model_copy(update={"quotes": (mutated, *rates.quotes[1:])}),
+                _weekly(_week()),
+            )
+
+
+def test_weekly_history_is_consistent_across_weeks() -> None:
+    """Prevent resetting prior payments or splitting continuous exposures."""
+    rates = _weekly_prices()
+    first = _week(leave=_leave())
+    second = _week(starts_on=date(2026, 12, 8), leave=_leave())
+    assert_that(
+        price_health_weekly(rates, _weekly(first, second)).total == Fraction("6.30"),
+    )
+    for case in (
+        _weekly(first, second.model_copy(update={"leave": None})),
+        _weekly(
+            first,
+            second.model_copy(
+                update={"leave": _leave(basis="weekly", prior_payments=())},
+            ),
+        ),
+        _weekly(first, quantity_kind="observed_use"),
+        _weekly(
+            _week(nauseous=(_span(_START, 1), _span(_START + timedelta(minutes=1), 1))),
+            nauseous_grouping="per_period",
+        ),
+    ):
+        with pytest.raises(ValueError, match=r"leave|knowledge|exposure"):
+            price_health_weekly(rates, case)

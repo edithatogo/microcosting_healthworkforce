@@ -1868,3 +1868,130 @@ result records nine standard and fifteen premium hours in either case.
   The start selects its block, even if work finishes later. The combined
   total includes the full allowance and each return once. No minimum
   extends on-call duty. See the [repeat-return test](../tests/test_health_overtime.py).
+
+## Health industry weekly allowances
+
+Use `price_health_weekly(release, request)` from
+[`health_allowances`](../microcosting_healthworkforce/health_allowances.py)
+or CLI mode `health_weekly_allowances`. Supply an accepted AUD release
+with two quotes for each component. All eight prices must cover each
+complete week in the request. Use the [reviewed edition](../conductor/tracks/workforce-source-coverage_20261106/plan.md#health-industry-weekly-allowance-evidence--19-december-2026)
+and confirm each applicable activity and pay cycle first.
+
+| Component | Activity unit | AUD per unit | Limit in AUD per `week` |
+| --- | --- | ---: | ---: |
+| `ma000027-nauseous` | `hour_or_part` | 0.61 | 3.29 minimum with positive use |
+| `ma000027-interpreting` | `occasion` | 1.34 | 15.49 maximum |
+| `ma000027-uniform` | `shift` | 1.26 | 6.41 maximum |
+| `ma000027-laundry` | `shift` | 0.33 | 1.53 maximum |
+
+Use the [on-call example's calendars](#health-industry-on-call-allowance)
+for the local zone and first full pay period. Here is a complete
+fictional request for two weeks.
+
+```json
+{
+  "calendar": {
+    "calendar_id": "fictional-calendar",
+    "citation": "Synthetic holiday for testing",
+    "complete": true,
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-01-01",
+    "holidays": [
+      "2026-12-07"
+    ],
+    "jurisdiction": "QLD",
+    "locality": "Brisbane",
+    "source_id": "calendar",
+    "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "timezone": "Australia/Brisbane"
+  },
+  "eligibility_verified": true,
+  "history_complete": true,
+  "mode": "health_weekly_allowances",
+  "nauseous_grouping": "weekly_elapsed",
+  "pay_periods": {
+    "boundaries": [
+      "2026-06-29T00:00:00+10:00",
+      "2026-07-06T00:00:00+10:00",
+      "2026-07-13T00:00:00+10:00"
+    ],
+    "calendar_id": "weekly",
+    "complete": true
+  },
+  "quantity_kind": "analyst_assumption",
+  "review": "Fictional weekly exposures, interpreting and agreed uniform and laundry eligibility reviewed.",
+  "weeks": [
+    {
+      "interpreting": [
+        "2026-12-01T08:00:00+10:00"
+      ],
+      "nauseous": [
+        {
+          "ends_at": "2026-12-01T08:01:00+10:00",
+          "starts_at": "2026-12-01T08:00:00+10:00"
+        }
+      ],
+      "shifts": [
+        {
+          "ends_at": "2026-12-01T16:00:00+10:00",
+          "laundry": true,
+          "shift_id": "work-1",
+          "starts_at": "2026-12-01T08:00:00+10:00",
+          "uniform": true
+        }
+      ],
+      "starts_on": "2026-12-01"
+    },
+    {
+      "interpreting": [],
+      "nauseous": [],
+      "shifts": [],
+      "starts_on": "2026-12-08"
+    }
+  ]
+}
+```
+
+The first week pays AUD 6.22. One minute of eligible work reaches
+the AUD 3.29 minimum. Interpreting, uniform and laundry contribute
+AUD 1.34, AUD 1.26 and AUD 0.33. The second week pays zero.
+Use `total` once. Each row's signed `adjustment` includes any uniform
+leave amount and the effect of the limit. The sum of adjustments plus
+`raw.total` reproduces the paid total.
+
+Provide complete consecutive local weeks. Enter distinct interpreting
+events, uninterrupted exposure intervals and unique shifts. The method
+rejects a shift spanning weeks. Resolve its allocation separately
+without counting it twice. Select `weekly_elapsed` to round the total
+exposure up once or `per_period` to round each separate exposure up
+before applying the weekly minimum. Record the reason in `review`.
+
+For uniform leave, supply one complete spell per affected week. Keep
+the dates, basis and payment history consistent. For example, this
+`leave` object gives AUD 3.15 per full week with no laundry payment.
+
+```json
+{
+  "basis": "prior_four",
+  "ends_before": "2026-12-22",
+  "kind": "personal_carer",
+  "prior_payments": [
+    "1.26",
+    "2.52",
+    "3.78",
+    "5.04"
+  ],
+  "share": "1",
+  "starts_on": "2026-12-01"
+}
+```
+
+Use `prior_four` with the four actual payments immediately before
+leave in chronological order, or `weekly` without a history for a
+weekly allowance. Supply `excluded` without a history for `long_service`
+or a `personal_carer` spell longer than 21 days. Use `other` for other
+eligible leave. The end date is exclusive. The reviewed `share` is one
+for full weeks. For partial weeks the model adds the reviewed fraction
+to the shift amount before applying the uniform cap. Confirm this
+treatment for the appointment. Keep all activity outside leave.
