@@ -4635,3 +4635,33 @@ The full successor has 4,291 wages and 243 allowances. The selection
 with 92 matched files has 4,144 wages and 201 allowances. The
 NT medical source for the other 147 wages and 42 allowances is still
 missing. All earlier wage and allowance records remain unchanged.
+
+### Queensland operational rate comparisons — 18 December 2026
+
+- [x] Check one whole fortnight and two half-fortnights for every
+  operational point with a matching stream, level and numbered point.
+
+The installed wheel at `d2be4d8155f0` used the existing
+[highest comparable rate rule](../../../docs/unit_quote_cli.md) with
+[66 matched points](../workforce-source-coverage_20261106/plan.md#queensland-operational-source-comparison--18-december-2026).
+Each fictional September 2026 appointment had two comparisons with the
+same award. The first used the certified EB12 schedule before later
+adjustments. The second used the published employer amount.
+
+| Comparator | Award higher | Equal | Comparator higher |
+| --- | ---: | ---: | ---: |
+| Certified schedule | 31 | 0 | 35 |
+| Published employer rate | 0 | 20 | 46 |
+
+Of the 31 points where the award exceeded the certified amount, the
+published rate matched the award at 20 and exceeded it at 11. Every tie
+retained both quotes and paid once per exposure. Across all 132 cases,
+the two explicit half quantities in reverse input order gave the same
+exact total as the whole fortnight. Eight installed CLI runs covered
+each stream and observed outcome for both comparisons.
+
+Each case rejected candidate status, a different classification,
+incomplete date coverage, overlapping windows and a missing eligibility
+fact. These checks assume comparability and eligibility for the example.
+No live appointment, payroll credit or retrospective entitlement was
+selected. The wider source and method review remains open.
