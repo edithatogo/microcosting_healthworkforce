@@ -167,7 +167,7 @@ Keep the four shared fields `expense_id`, `state_id`, `incurred_at` and
 | `23.3(a)` | Give a `radiation_exposure` reference and set `blood_count_necessary` to true. |
 | `23.3(b)(v)` | Use `item` of `rubber_gloves`, `special_clothing` or `safety_equipment`, with `required` true and `employer_supplied` false. |
 | `23.3(c)` | Use `item` of `clothing_except_female_hosiery` or `other_personal_effects` and `action` of `replacement`, `repair` or `cleaning`. Record `work_incident`, `immediate_notice` true and `employee_negligence` false. |
-| `23.3(f)` | Use the example above for `rental` or change `item` to `installation`. |
+| `23.3(f)` | Use the example above for `installation` or change `item` to `rental`. |
 | `23.3(h)(ii)-(iii)` | Use `item` of `fare`, `meal` or `accommodation` and `proof` of `receipt` or `employer_accepted`. Record the `agreed_standard` and confirm `on_duty`, `transport_unavailable`, `reasonable` and `within_standard` as true. |
 
 Check the [underlying conditions](../conductor/tracks/workforce-source-coverage_20261106/plan.md#health-industry-expense-evidence--19-december-2026)
