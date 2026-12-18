@@ -355,6 +355,50 @@ quote = published_wage_quote(
 )
 ```
 
+### Follow a pay point across rate changes
+
+`published_wage_quotes` takes a complete wage batch and a half-open
+interval for one source, classification and price unit. The following
+example uses a held nursing table imported with `wage_csv`. The table and
+the [extraction record](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nsw-nursing-and-pharmacist-salary-tables--18-december-2026)
+describe the historical edition. Keep source files and payroll evidence
+in the approved private location.
+
+```python
+from datetime import date
+from microcosting_healthworkforce.condition_candidates import published_wage_quotes
+
+quotes = published_wage_quotes(
+    nursing_batch,
+    "week",
+    source_id="nsw-public-nurses-midwives-award-2025",
+    classification="Registered Nurse / Midwife, 1st Year",
+    sources=registry,
+    component="salary",
+    period=(date(2026, 6, 24), date(2026, 7, 8)),
+    known_from=date(2026, 12, 18),
+)
+```
+
+The first quote ends on 1 July, when the second begins. With an explicit
+quarter week at AUD 1,521.10 and half week at AUD 1,566.70, the example
+costs exactly AUD 1,163.625 before rounding. The caller allocates the
+quantities and checks eligibility before using an accepted release.
+
+For a pay-period table, pass `pay_period_reviews` with exactly one
+`ReviewedWageStart` for each matching payroll trigger before the end
+date. Include the earlier columns and any increase deferred beyond the
+requested interval. Use the [payroll calendar](#bind-a-first-full-pay-period-to-a-wage)
+for first-full-period rows. A fictional pharmacist fortnight starting
+8 July keeps the old weekly price through 7 July, even if the printed
+trigger is 1 July. A request ending on 8 July contains only the old price.
+
+The function checks the source fingerprint, knowledge date, unique triggers,
+increasing starts, interval coverage and printed units. It can only check
+columns supplied in the batch. Retain the complete table, inputs and
+reviews with the candidate quotes. Check successors, progression and any
+change of classification separately.
+
 ### Bind a first full pay period to a wage
 
 For a `first_full_pay_period` row, use the existing payroll calendar and
