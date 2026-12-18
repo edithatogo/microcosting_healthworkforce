@@ -1781,3 +1781,90 @@ in `taken`. The model applies the following explicit assumptions.
   ordinary next-period assignment. Review final payment separately.
 
 See [agreement evidence and limits](../conductor/tracks/workforce-source-coverage_20261106/plan.md#health-industry-time-off-evidence--19-december-2026).
+
+## Health industry on-call allowance
+
+Use `price_health_on_call(release, request)` or pass a `health_on_call`
+request to the units CLI. For one reviewed appointment supply accepted
+AUD prices from the [held MA000027 edition](../conductor/tracks/workforce-source-coverage_20261106/plan.md#health-industry-on-call-evidence--19-december-2026).
+Each component uses the unit `24_hours_or_part`. Cover every date and
+rate encountered, including both sides of a mixed block.
+
+| Component | AUD | When to use |
+| --- | ---: | --- |
+| `ma000027-on-call-monday_to_saturday` | 26.34 | Monday to Saturday outside public holidays |
+| `ma000027-on-call-sunday_or_public_holiday` | 52.56 | Sunday or public holiday, including part-day hours |
+
+Provide a complete payroll calendar around 1 July 2026 to resolve
+the first full qualifying period. Confirm weekly, fortnightly or
+agreed monthly boundaries with the employer. Monthly boundaries use
+the first supplied day of month, shortened when the month ends earlier.
+Check the terms, groupings and holiday substitutions before declaring
+eligibility. The following fictional request selects the Sunday rate.
+
+```json
+{
+  "calendar": {
+    "calendar_id": "fictional-calendar",
+    "citation": "Synthetic holiday for testing",
+    "complete": true,
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-01-01",
+    "holidays": [
+      "2026-12-07"
+    ],
+    "jurisdiction": "QLD",
+    "locality": "Brisbane",
+    "source_id": "calendar",
+    "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "timezone": "Australia/Brisbane"
+  },
+  "eligibility_verified": true,
+  "grouping": "elapsed_24h_per_period",
+  "history_complete": true,
+  "mode": "health_on_call",
+  "pay_periods": {
+    "boundaries": [
+      "2026-06-29T00:00:00+10:00",
+      "2026-07-06T00:00:00+10:00",
+      "2026-07-13T00:00:00+10:00"
+    ],
+    "calendar_id": "weekly",
+    "complete": true
+  },
+  "periods": [
+    {
+      "ends_at": "2026-12-06T15:00:00+10:00",
+      "mixed_at": [
+        "2026-12-06T00:00:00+10:00"
+      ],
+      "period_id": "weekend",
+      "starts_at": "2026-12-05T15:00:00+10:00"
+    }
+  ],
+  "quantity_kind": "analyst_assumption",
+  "recall_interaction": "no_returns",
+  "roster_review": "Fictional employer direction. Review selects the day at each supplied instant."
+}
+```
+
+The Saturday 15:00 to Sunday 15:00 roster costs AUD 52.56 under that
+selection. Selecting Saturday 15:00 instead gives AUD 26.34. The
+result records nine standard and fifteen premium hours in either case.
+
+- Use one period per uninterrupted direction. Join contiguous periods.
+  The selected grouping starts a block at the beginning of the period
+  and every 24 elapsed hours thereafter. Each block costs one unit,
+  including a final part. Midnight and clock changes do not restart it.
+- If a block spans both rates, supply one `mixed_at` instant within it.
+  List choices in block order, excluding blocks with a single rate.
+  End times are exclusive. Record why the selected rate applies in
+  `roster_review`. Without a supported choice, leave the case unresolved.
+- With `no_returns`, omit `recalls`. To model retaining the allowance
+  alongside eligible cash recalls, select `allowance_plus_recalls` and
+  supply a [cash overtime request](#health-industry-overtime-and-recall)
+  as `recalls`. Use the same calendar and quantity kind. Every return
+  requires a fresh departure and must start inside an on-call period.
+  The start selects its block, even if work finishes later. The combined
+  total includes the full allowance and each return once. No minimum
+  extends on-call duty. See the [repeat-return test](../tests/test_health_overtime.py).

@@ -963,6 +963,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [rest replay](#health-industry-rest-after-overtime--19-december-2026).
   - [x] Value agreed MA000027 time off, outstanding hours and payment triggers.
     See the [agreement replay](#health-industry-time-off--19-december-2026).
+  - [x] Price MA000027 on-call periods, mixed days and separately eligible recalls.
+    See the [roster replay](#health-industry-on-call-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5266,3 +5268,21 @@ two-hour minimum for a 30-minute recall without writing output.
 The calculation excludes ordinary pay during leave and settlement
 of past payments. Private replay receipt SHA-256
 `54ccae21523c38e0513a8451c7e38af30a1c7fca6e0d86c40591a394c9d23469`.
+
+### Health industry on-call replay — 19 December 2026
+
+Implementation `8a0a470631fc` prices
+[on-call periods and cash returns](../../../docs/unit_quote_cli.md#health-industry-on-call-allowance)
+with the [reviewed allowance terms](../workforce-source-coverage_20261106/plan.md#health-industry-on-call-evidence--19-december-2026).
+The Python 3.15.2 checks passed 49 focused tests and two additional
+standby CLI cases. A clean installed wheel matched 450 synthetic rosters
+across 45 pay points, five employment and price combinations and two
+mixed-period choices. Each roster included four started blocks, five
+separate returns, a Sunday and a fictional public holiday.
+
+All 225 paired comparisons differed by AUD 26.22 in the allowance
+alone. All six new CLI results matched the API. Fifteen previous cash,
+rest and time-off CLI outputs matched byte for byte. A missing mixed
+selection failed without creating a result. The grouping and interaction
+remain scenario choices. Private replay receipt SHA-256
+`1964a93cdd8166a7d78a7fc6bab74ec4138e098d072e8e1214aa44226be0ed64`.
