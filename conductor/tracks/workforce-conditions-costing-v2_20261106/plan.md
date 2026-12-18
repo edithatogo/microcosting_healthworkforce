@@ -4573,3 +4573,37 @@ pre-operation starts, eight unresolved selections and eight uses
 on the exclusive end date. Earlier casual service remains outside
 this comparison. All 89 focused tests passed. The matched selection
 still covers 4,019 wages and 201 allowances in 91 files.
+
+### WA PACTS salary history and ordinary hours — 18 December 2026
+
+- [x] Bind ordinary hours at import and check the salary history across four agreements. `0b688c83e286`
+
+The [source review](../workforce-source-coverage_20261106/plan.md#wa-pacts-salary-history-and-ordinary-hours--18-december-2026)
+links four editions. A clean Python 3.15.2 wheel loaded the private
+successor bundle and priced two fictional histories per classification.
+One starts each column at the later of registration and 1 July. The
+second starts at the printed 1 July with explicit continuing-service
+assumptions. Its knowledge boundary includes the later correcting orders.
+The comparisons use an exclusive end, at latest 18 December 2026.
+
+Each history matched 606 snapshots at 76 hours and 537 two-hour
+activities across Perth midnight. Of those changes, 335 were within an
+agreement and 202 crossed editions. Both hourly segments retained the
+expected row IDs. The independent hourly reference was annual salary
+times 12 divided by 313 and 76. The installed CLI matched both scenarios
+at the final agreement change for G-1/2.1. The checks rejected all 606
+unresolved selections, conflicting weeks and conflicting shares. Each
+of the 271 early starts failed with missing or short authority.
+
+For each of the 202 continuing rows the comparison reconciled one
+fictional fortnight against the preceding dated amount. Separately,
+clause 21.10 on PDF page 54 supplied five junior adjustment comparisons.
+Each old grade stops at registration in the registration scenario.
+The July scenario stops those grades on 1 July 2024. A separate check
+compared a single fortnight of the printed increase and the switch to
+G-1/2.1 on 19 March 2025. No automatic progression, actual credits or
+back pay were inferred.
+
+All five importer tests passed. The matched bundle retained 4,019 wage
+and 201 allowance rows across 91 files. The full bundle still needs one
+source. No published wage amount or date changed.
