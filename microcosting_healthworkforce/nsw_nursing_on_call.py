@@ -747,13 +747,17 @@ class NswCancellation(QuoteModel):
 
 
 class NswOrdinaryShift(TimedExposure):
-    """An ordinary shift or an explicitly cancelled roster commitment."""
+    """One ordinary shift, worked overtime interval or cancelled commitment."""
 
     shift_id: str
     unpaid_meals: tuple[TimedExposure, ...] = ()
     meal_review: str | None = None
     holiday_election: Literal["cash", "leave"] | None = None
     minimum: NswStartMinimum | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
+    overtime: Literal["cash_before", "cash_after", "cash_day_off"] | None = Field(
         default=None,
         exclude_if=lambda value: value is None,
     )
@@ -764,7 +768,7 @@ class NswOrdinaryShift(TimedExposure):
 
 
 class NswNursingShiftsRequest(QuoteModel):
-    """Price ordinary work and cancellations, excluding worked overtime."""
+    """Price ordinary work, full-time cash overtime and cancellations."""
 
     mode: Literal["nsw_nursing_shifts"] = "nsw_nursing_shifts"
     basis: Literal[
@@ -896,7 +900,7 @@ def _shift_parts(
     ]
     duration = sum((b - a for a, b in paid), timedelta())
     day = time(6) <= shift.starts_at.astimezone(_SYDNEY).time() < time(16)
-    if duration > timedelta(hours=10 if day else 11):
+    if shift.overtime is None and duration > timedelta(hours=10 if day else 11):
         msg = "Check standard shift hours"
         raise ValueError(msg)
     return paid
@@ -1132,14 +1136,82 @@ def _cancelled_payment(
     ]
 
 
-def _ordinary_segments(
+def _check_overtime(request: NswNursingShiftsRequest, index: int) -> None:
+    """Keep each overtime interval whole and attached only to its normal shift."""
+    shifts = request.shifts
+    shift = shifts[index]
+    if (
+        request.short_week
+        or shift.minimum
+        or shift.cancellation
+        or shift.holiday_election
+    ):
+        msg = "Require full-time cash overtime without other shift payments"
+        raise ValueError(msg)
+    before = shift.overtime == "cash_before"
+    after = shift.overtime == "cash_after"
+    left = shifts[index - 1] if index else None
+    right = shifts[index + 1] if index + 1 < len(shifts) else None
+    for other, touches, required in (
+        (left, left is not None and left.ends_at == shift.starts_at, after),
+        (right, right is not None and right.starts_at == shift.ends_at, before),
+    ):
+        if touches != required or (
+            required and other and (other.overtime or other.cancellation)
+        ):
+            msg = "Require overtime contiguous only with its worked normal shift"
+            raise ValueError(msg)
+    if (before or after) and shift.unpaid_meals:
+        msg = "Do not deduct unpaid meals from continuous overtime"
+        raise ValueError(msg)
+    if (
+        after
+        and shift.ends_at - shift.starts_at > _TIER * _HOUR
+        and not shift.meal_review
+    ):
+        msg = "Require paid meal review for overtime over two hours after duty"
+        raise ValueError(msg)
+
+
+def _overtime_segments(
+    shift: NswOrdinaryShift,
+    calendar: HolidayCalendar,
+) -> list[NswShiftSegment]:
+    """Use the same tier clock as recall, without any return guarantee."""
+    rows: list[NswShiftSegment] = []
+    paid = timedelta()
+    for start, end in _shift_parts(shift, calendar):
+        boundary = start + (_TIER * _HOUR - paid)
+        cuts = (start, boundary, end) if start < boundary < end else (start, end)
+        for a, b in pairwise(cuts):
+            hours = _hours(b - a)
+            weighted = _weighted(hours, _hours(paid), a, calendar)
+            rows.append(
+                NswShiftSegment(
+                    shift.shift_id,
+                    a,
+                    b,
+                    "overtime",
+                    weighted / hours,
+                    hours,
+                    Fraction(),
+                ),
+            )
+            paid += b - a
+    return rows
+
+
+def _roster_segments(
     request: NswNursingShiftsRequest,
     change: datetime | None,
 ) -> list[NswShiftSegment]:
     elected_dates: set[date] = set()
     rows: list[NswShiftSegment] = []
-    for shift in request.shifts:
-        if shift.cancellation is not None:
+    for index, shift in enumerate(request.shifts):
+        if shift.overtime is not None:
+            _check_overtime(request, index)
+            rows.extend(_overtime_segments(shift, request.calendar))
+        elif shift.cancellation is not None:
             rows.extend(_cancelled_payment(request, shift, shift.cancellation, change))
         else:
             parts = _paid_segments(request, shift, change, elected_dates)
@@ -1152,12 +1224,12 @@ def price_nsw_nursing_shifts(
     release: UnitQuoteRelease,
     request: NswNursingShiftsRequest,
 ) -> NswNursingShiftsResult:
-    """Apply C10152 ordinary shift rates without stacking weekend or holiday pay."""
+    """Apply C10152 roster rates without stacking overtime and shift premiums."""
     release = UnitQuoteRelease.model_validate(release.model_dump())
     request = NswNursingShiftsRequest.model_validate(request.model_dump())
     _check_calendar(release, request.calendar)
     change = _night_change(release, request.night_periods)
-    segments = _ordinary_segments(request, change)
+    segments = _roster_segments(request, change)
     quantities = tuple(
         _salary_quantity(
             release,

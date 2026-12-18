@@ -1265,3 +1265,192 @@ def test_no_minimum_valuation_during_unpaid_meal() -> None:
     )
     with pytest.raises(ValueError, match="valuation"):
         price_nsw_nursing_shifts(_wages(), _roster(shift, basis="permanent_part_time"))
+
+
+def test_worked_overtime_keeps_normal_shift_and_no_recall_floor(tmp_path: Path) -> None:
+    """Price the two extensions independently without changing the ordinary band."""
+    start = _START.replace(hour=8)
+    case = _roster(
+        _ordinary(
+            start - timedelta(hours=1),
+            60,
+            shift_id="early",
+            overtime="cash_before",
+        ),
+        _ordinary(start, 480, meal_review="Reviewed paid hours"),
+        _ordinary(
+            start + timedelta(hours=8),
+            180,
+            shift_id="late",
+            overtime="cash_after",
+            meal_review="Paid twenty minutes included",
+        ),
+    )
+    x = price_nsw_nursing_shifts(_wages(), case)
+    assert_that([r.cost for r in x.prices.rows] == [60, 320, 120, 80])
+    assert_that([s.worked_hours for s in x.segments] == [1, 8, 2, 1])
+    assert_that(all(not s.guaranteed_hours for s in x.segments))
+    assert_that(
+        [s.rate for s in x.segments]
+        == ["overtime", "ordinary", "overtime", "overtime"],
+    )
+    args, output = inputs(tmp_path, case.model_dump_json(), _wages())
+    assert_that(main(args) == 0)
+    assert_that(
+        TypeAdapter(NswNursingShiftsRun).validate_json(output.read_bytes()).result == x,
+    )
+
+
+def test_overtime_rate_year_change_keeps_elapsed_tier() -> None:
+    """A pay change during an extension changes salary but not the tier."""
+    start = datetime(2026, 6, 30, 23, tzinfo=_ZONE)
+    case = _roster(
+        _ordinary(start - timedelta(hours=2)),
+        _ordinary(
+            start,
+            180,
+            shift_id="late",
+            overtime="cash_after",
+            meal_review="Included",
+        ),
+        night_periods=_NIGHT_PERIODS,
+    )
+    x = price_nsw_nursing_shifts(_shift_release(), case)
+    assert_that([r.cost for r in x.prices.rows] == [96, 60, 75, 100])
+
+
+def test_overtime_on_day_off_excludes_meal_and_carries_holiday_time() -> None:
+    """Unpaid breaks pause accumulation and a holiday during the shift does not."""
+    start = _START.replace(day=7, hour=12)
+    holiday = PartDayHoliday(
+        starts_at=start + timedelta(hours=1),
+        ends_at=start + timedelta(hours=2),
+    )
+    case = _roster(
+        _ordinary(
+            start,
+            240,
+            overtime="cash_day_off",
+            unpaid_meals=(
+                {
+                    "starts_at": start + timedelta(minutes=45),
+                    "ends_at": start + timedelta(minutes=75),
+                },
+            ),
+            meal_review="Unpaid lunch",
+        ),
+        calendar=_CALENDAR.model_copy(update={"part_day_holidays": (holiday,)}),
+        basis="full_time_four_week",
+    )
+    x = price_nsw_nursing_shifts(_wages(), case)
+    assert_that([r.cost for r in x.prices.rows] == [45, 75, 30, 120])
+    assert_that(sum(s.worked_hours for s in x.segments) == Fraction(7, 2))
+    assert_that(all(not s.holiday_top_up_hours for s in x.segments))
+
+
+def test_overtime_sunday_into_monday_and_clock_changes() -> None:
+    """Sunday and elapsed hours take priority over clock labels and shift bands."""
+    start = _START.replace(day=8, hour=23)
+    case = _roster(_ordinary(start, 180, overtime="cash_day_off"))
+    x = price_nsw_nursing_shifts(_wages(), case)
+    assert_that([r.cost for r in x.prices.rows] == [80, 60, 80])
+    for month, day, hours, total in [(4, 5, 5, 400), (10, 4, 3, 300)]:
+        work = _ordinary(
+            datetime(2026, month, day, tzinfo=_ZONE),
+            240,
+            overtime="cash_day_off",
+        )
+        x = price_nsw_nursing_shifts(_wages(), _roster(work))
+        assert_that(sum(s.worked_hours for s in x.segments) == hours)
+        assert_that(x.prices.total == total)
+
+
+def test_overtime_cannot_reset_a_tier_or_attach_to_cancelled_duty() -> None:
+    """Require a contiguous worked anchor or a distinct day-off attendance."""
+    start = _START.replace(hour=8)
+    base = _ordinary(start)
+    late = _ordinary(start + timedelta(hours=2), shift_id="late", overtime="cash_after")
+    early = _ordinary(
+        start - timedelta(hours=2),
+        shift_id="early",
+        overtime="cash_before",
+    )
+    cancelled = _ordinary(start, cancellation=_cancel(start, "rostered_overtime", 10))
+    for shifts in (
+        (early,),
+        (late,),
+        (cancelled, late),
+        (early, cancelled),
+        (
+            base,
+            _ordinary(
+                start + timedelta(hours=3),
+                shift_id="gap",
+                overtime="cash_after",
+            ),
+        ),
+        (
+            base,
+            late,
+            _ordinary(
+                start + timedelta(hours=4),
+                shift_id="tail",
+                overtime="cash_after",
+            ),
+        ),
+        (early.model_copy(update={"overtime": "cash_day_off"}), base),
+        (early, _ordinary(start, shift_id="next", overtime="cash_after")),
+    ):
+        with pytest.raises(ValueError, match="overtime"):
+            price_nsw_nursing_shifts(_wages(), _roster(*shifts))
+
+
+def test_overtime_requires_cash_scope_and_paid_meal_review() -> None:
+    """Exclude unreviewed, short-week, minimum, leave and overlapping cases."""
+    start = _START.replace(hour=8)
+    base = _ordinary(start)
+    after = start + timedelta(hours=2)
+    late = _ordinary(after, shift_id="late", overtime="cash_after")
+    for basis in ("permanent_part_time", "casual_under_38h"):
+        with pytest.raises(ValueError, match="overtime"):
+            price_nsw_nursing_shifts(_wages(), _roster(base, late, basis=basis))
+    for changes in (
+        {"minimum": _minimum()},
+        {"holiday_election": "cash"},
+        {"cancellation": _cancel(after, "rostered_overtime", 10)},
+        {
+            "unpaid_meals": (
+                {
+                    "starts_at": after + timedelta(minutes=30),
+                    "ends_at": after + timedelta(hours=1),
+                },
+            ),
+            "meal_review": "Unpaid",
+        },
+    ):
+        with pytest.raises(ValueError, match="overtime"):
+            price_nsw_nursing_shifts(
+                _wages(),
+                _roster(
+                    base,
+                    _ordinary(
+                        after,
+                        120,
+                        shift_id="late",
+                        overtime="cash_after",
+                        **changes,
+                    ),
+                ),
+            )
+    with pytest.raises(ValueError, match="meal"):
+        price_nsw_nursing_shifts(
+            _wages(),
+            _roster(
+                base,
+                _ordinary(after, 121, shift_id="late", overtime="cash_after"),
+            ),
+        )
+    assert_that(
+        price_nsw_nursing_shifts(_wages(), _roster(base, late)).prices.total
+        == Fraction(200),
+    )
