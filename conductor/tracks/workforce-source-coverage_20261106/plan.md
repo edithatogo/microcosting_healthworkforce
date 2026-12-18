@@ -4632,3 +4632,22 @@ Clause 25.7 calls for a paid 20-minute break after each four hours
 when work must continue. Check that the supplied paid interval includes
 those breaks. Clauses 25.4–25.5 need separate rest and time-off review.
 No appointment, payroll ruling or new source acquisition is recorded.
+
+### Health industry rest evidence — 19 December 2026
+
+Checked clauses 11.5, 13.1, 25.1(d), 25.4 and 26 with Schedule C in
+the [same edition](#health-industry-overtime-evidence--19-december-2026).
+Both retained text extractions agreed on the rest, release and payment
+terms. The ten-hour period starts at the end of actual work. Under
+clause 25.4(b) an instructed early return pays 200% for full-time
+and part-time employees or 250% for casuals until release, using the
+minimum hourly rate. Clause 25.4(c) starts a new ten hours on release.
+Neither percentage needs another casual loading.
+
+The [worked example](../../../docs/unit_quote_cli.md#health-industry-rest-after-overtime)
+prices protected ordinary hours using the scheduled column as an
+explicit assumption. Check loss of ordinary pay, late recall attribution,
+the instruction and the actual release against the individual roster.
+[Installed checks](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-rest-after-overtime--19-december-2026)
+use fictional appointments. Applicability stays unresolved. No new
+source, employment decision or time-off agreement was recorded.

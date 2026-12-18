@@ -959,6 +959,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [installed replay](#health-industry-ordinary-hours--19-december-2026).
   - [x] Price MA000027 overtime and eligible after-departure recalls in the API and CLI.
     See the [installed calculations](#health-industry-overtime-and-recall--19-december-2026).
+  - [x] Price MA000027 rest after overtime, directed work and protected ordinary hours.
+    See the [rest replay](#health-industry-rest-after-overtime--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5223,3 +5225,22 @@ shortfalls do not count as work. This does not resolve actual eligibility,
 short-rest payments or the employer's rounding convention.
 Private replay receipt SHA-256
 `715a2596ec87c1dc3b09acc8474eb3059689a00fda268c10ad31751d3f650e78`.
+
+### Health industry rest after overtime — 19 December 2026
+
+Implementation `ae6dea2e0e0d` adds
+[one following roster](../../../docs/unit_quote_cli.md#health-industry-rest-after-overtime)
+to the cash overtime result. It uses the last actual duty end, checks
+elapsed rest and separates directed, protected and ordinary time.
+The [source review](../workforce-source-coverage_20261106/plan.md#health-industry-rest-evidence--19-december-2026)
+identifies the limits of the ordinary pay assumption.
+
+On Python 3.15.2, 37 focused tests passed. A clean wheel matched all
+1,620 synthetic rosters across 45 pay points, three employment types,
+four Schedule C columns and three rest outcomes. All four CLI examples
+matched the API. A release in an unpaid gap failed without writing a
+result. Five prior overtime CLI outputs matched byte for byte.
+The replay does not decide individual entitlement, another interruption
+of protected rest or arrangements for time off instead of payment.
+Private replay receipt SHA-256
+`74a925edb5161b1b742785e223b9fe4e985e68ad5eb4f8f3c309bf7d351fda3d`.

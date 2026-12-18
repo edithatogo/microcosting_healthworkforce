@@ -1632,5 +1632,72 @@ during one attendance do not establish separate duties. For a return
 shorter than two hours crossing a date or holiday boundary, set
 `minimum_at` to a reviewed instant inside that return to value the
 balance. Otherwise omit it. No extra worked interval is created.
-Review short rest, time off in lieu, travel and other payments separately.
+For the following roster see [rest after overtime](#health-industry-rest-after-overtime).
+Review time off in lieu, travel and other payments separately.
 [Worked examples and refusal cases](../tests/test_health_overtime.py)
+
+## Health industry rest after overtime
+
+Use `price_health_rest(release, request)` or the same units CLI with
+`mode` set to `health_rest`. Supply the complete
+[health overtime request](#health-industry-overtime-and-recall) as
+`overtime` and the next planned shift as `roster`. Use this for one
+reviewed appointment where the last overtime duty is the last work
+before that shift. Include all separately qualifying recalls.
+
+For a worked example, change the departure, start and end of the
+part-time recall above to 23:00 and 23:30 on 2 December and midnight
+at the start of 3 December, all at UTC+10. Use this `roster` object.
+
+```json
+{
+  "previous_workday": "2026-12-02",
+  "action": "directed",
+  "directed_until": "2026-12-03T10:00:00+10:00",
+  "ordinary_basis": "rostered_schedule_c",
+  "review": "Synthetic roster, rest, day and release reviewed including meal gap",
+  "history_complete": true,
+  "intervals": [
+    {
+      "starts_at": "2026-12-03T08:00:00+10:00",
+      "ends_at": "2026-12-03T12:00:00+10:00",
+      "shiftwork": false
+    },
+    {
+      "starts_at": "2026-12-03T13:00:00+10:00",
+      "ends_at": "2026-12-03T17:00:00+10:00",
+      "shiftwork": false
+    }
+  ]
+}
+```
+
+The two-hour recall minimum pays AUD 87.33. Actual duty ended at
+midnight, leaving eight hours before the roster. At AUD 29.11 per
+hour the two directed hours pay AUD 116.44. Release at 10:00 starts
+ten hours of rest until 20:00. Six protected hours pay AUD 174.66.
+The meal gap is unpaid. The combined `total` is AUD 378.43 and already
+includes both `overtime.prices.total` and the roster's `prices.total`.
+
+- Use `normal` after at least ten consecutive elapsed hours off.
+  With less rest use `released` for protected absence until ten hours
+  have elapsed, or `directed` for an instructed return at roster start.
+  Only `directed` requires `directed_until`, the actual release within
+  or at the end of a paid interval. Each paid instant has one price.
+- Record how any overnight duty belongs to `previous_workday`. The
+  next shift must start on the following local date. Supply one shift
+  spanning at most 24 elapsed hours with at most ten paid hours. Omit
+  unpaid breaks and retain paid ones. Review all intervening duty,
+  shift eligibility, direction and absence before asserting completeness.
+  A further interruption during protected rest needs separate review.
+- `rostered_schedule_c` values protected and worked ordinary hours
+  as rostered. Check this assumption for the appointment. Supply
+  `ma000027-minimum-hourly` and the accepted hourly columns used by
+  this roster. For full-time and part-time weekday base hours the
+  minimum suffices. Other columns use `ma000027-ordinary-` followed by
+  `weekday` (casual), `weekday_shift`, `weekend` or `public_holiday`.
+  Set `shiftwork` from the planned shift. Holiday rates take precedence
+  over weekend rates and both replace weekday shift rates. Directed
+  hours use the applicable minimum multiplied by 2 or 2.5 for casuals.
+
+See [source and limits](../conductor/tracks/workforce-source-coverage_20261106/plan.md#health-industry-rest-evidence--19-december-2026).
