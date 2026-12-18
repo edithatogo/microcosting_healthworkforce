@@ -368,6 +368,49 @@ context remain references for those investigations. An individual's appointment
 and eligibility require separate review when costing that person.
 [Source qualification](../conductor/reviews/workforce-package-qualification-20261202.md#source-gap-follow-up)
 
+### Compare historical salary endpoints
+
+Use the original workbook and the [reviewed historical wage file](../conductor/reviews/workforce-historical-wage-source-rates.json)
+from the source archive. The workbook stays outside the package. Set
+`root` to the extracted project, `book` to the retained workbook and
+`out` to a private directory with unused filenames.
+
+```sh
+python -m microcosting_healthworkforce.source_coverage_handoff \
+  --root "$root" --follow-up --salary-workbook "$book" \
+  --output "$out/review.json"
+python -m microcosting_healthworkforce.successor_bundle \
+  --root "$root" --workbook "$book" --salary-crosswalk \
+  --wage-candidates conductor/reviews/workforce-historical-wage-source-rates.json \
+  --output "$out/candidate.json"
+jq '.workbook_references[] | select(.cell == "Labour - Prices!D18")
+  | {depends_on, salary}' "$out/review.json"
+```
+
+The report uses each column D address as the reference key, even when
+the original citation is blank. Its `depends_on` lists the source IDs
+for both endpoints and all alternatives. The candidate contains the same
+comparison at `data.salary_crosswalk["Labour - Prices!D18"]`. The two
+options are independent. Omitting them preserves the original outputs.
+
+Read `lower` (V) and `upper` (X) once per row. The workbook uses annual
+literals and weekly amounts multiplied by 52. The comparison uses the
+published annual column where present, otherwise the printed weekly
+amount times 52. `difference_aud` is the annual comparison less the
+workbook amount. Each `selected` entry reproduces the [retained comparison](../conductor/reviews/workforce-package-qualification-20261202.md#victorian-historical-salary-schedules).
+An exact match in `alternatives` leaves the selection in place. For
+example, the NSW administration lower amount matches an earlier year.
+The comparison covers only these [dated candidates](condition_release_history.md#historical-wage-candidates).
+It cannot establish the original document, effective payroll date,
+grade or eligibility.
+
+Add `--verify-files` with the corresponding private inventory to check
+the [screening register](#check-the-retained-source-files) or the
+[costing selection](#check-the-files-used-by-a-costing-candidate).
+The latter writes a file report instead of the candidate. Look up
+`uses[source_id].salary` for the D addresses that depend on a file.
+Keep both reports private.
+
 ## Queensland nursing vehicle costs
 
 For excess private-vehicle travel, use EB12 clause 22 to establish the

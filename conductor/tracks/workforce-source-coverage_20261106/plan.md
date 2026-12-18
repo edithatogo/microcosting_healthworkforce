@@ -4321,3 +4321,24 @@ Senior increments 6 and 7 add leadership and service improvement.
 Review higher duties, unavailable training and backdating separately.
 The three award pay points do not establish a one-to-one mapping to
 seven steps. No new appointment or retrospective payment was established.
+
+### Salary reference dependencies — 18 December 2026
+
+- [x] Link each historical workbook reference to its reviewed wage comparisons and source editions.
+
+The installed [salary comparison](../../../docs/source_candidate_links.md#compare-historical-salary-endpoints)
+matched all 25 workbook addresses to both annual endpoints. Across
+the 67 wage candidates, 30 links connect the 25 rows to 17 distinct
+source editions. All 17 files matched their recorded hashes. Each
+address retains its six sector links and a specific evidence question.
+The technician employer and grade at D4 and the dated MCRI schedule
+and classification at D7 remain unresolved. The D18 award is still blank.
+
+The [endpoint results](../workforce-conditions-costing-v2_20261106/plan.md#historical-salary-comparison--18-december-2026)
+use a fixed comparison set. For example, the separate
+[NSW transferred-staff review](../../reviews/nsw-2022-workbook-source-reconciliation-20261106.md#bioinformatics-candidate-and-date-mismatch)
+identifies an earlier lower column outside that set. Across the wider
+register the same 32 files remain absent. The CLI returned the expected
+incomplete status with 275 of 307 files matched, 40 affected detailed
+scopes and all 576 default exclusions unchanged. No appointment was
+accepted or original source inferred.
