@@ -172,6 +172,13 @@ _HPDO3 = _Edition(
     "clinical assistant incentive.",
 )
 
+_C42_2022 = _Edition(
+    "qld-health-c42-2022-06",
+    "9ae346adba27b152b25158325147ead33b6bbf32c4f46bc495e1e17e77ee8e12",
+    "June 2022 C42 section 1.1, PDF p. 2. The April 2022 amount matches. "
+    "Section 1.3 on p. 3 illustrates the annual basis for October 2021 only.",
+)
+
 
 def _references() -> tuple[_Reference, ...]:
     """Each state block ends with a pathologist after the same four roles."""
@@ -187,7 +194,7 @@ def _references() -> tuple[_Reference, ...]:
                     f"{_QLD_SCOPE[role]} Verify practitioner or dental officer "
                     "coverage, the dated C42 category, unit, hours, service and "
                     "protected amount. A matching figure alone cannot establish these.",
-                    (_HPDO3,),
+                    (_HPDO3, _C42_2022),
                     role,
                 )
             else:

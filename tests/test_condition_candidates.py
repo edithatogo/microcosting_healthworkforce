@@ -367,6 +367,57 @@ def training_period() -> tuple[FirstFullPeriodRule, PeriodCalendar]:
     return rule, calendar
 
 
+def test_unresolved_allowance_unit_cannot_be_priced() -> None:
+    """A payment frequency cannot supply a missing price denominator."""
+    row = PublishedAllowanceRate(
+        allowance_id="training",
+        label="Training",
+        scope="Printed amount only",
+        citation="Table 2",
+        unit="unresolved",
+        payment_basis="review_required",
+        amounts_aud=("1234.50",),
+    )
+    for basis in ("fortnightly", "lump_sum", "per_unit", "per_duty"):
+        with pytest.raises(ValueError, match="payment basis"):
+            PublishedAllowanceRate.model_validate(
+                {**row.model_dump(), "payment_basis": basis},
+            )
+    start, end = date(2026, 1, 1), date(2026, 1, 15)
+    grid = PublishedAllowanceCandidates(
+        source_id=source().source_id,
+        source_sha256="a" * 64,
+        schedules=(
+            PublishedAllowanceSchedule(
+                schedule_id="synthetic",
+                columns=(
+                    PublishedAllowanceDate(trigger_on=start, date_basis="calendar"),
+                ),
+                rates=(row,),
+            ),
+        ),
+    )
+    grid = PublishedAllowanceCandidates.model_validate_json(grid.model_dump_json())
+    assert_that(grid.schedules[0].rates == (row,))
+    registry = SourceRegistry(records=(source(),))
+    with pytest.raises(ValueError, match="column"):
+        published_allowance_quote(
+            grid,
+            row.allowance_id,
+            period=(start, end),
+            known_from=end,
+            sources=registry,
+        )
+    with pytest.raises(ValueError, match="column"):
+        calendar_allowance_candidate(
+            grid,
+            row.allowance_id,
+            period=(start, end),
+            scope=("QLD", "Synthetic employer", "Synthetic grade"),
+            sources=registry,
+        )
+
+
 def test_calendar_allowance_candidate() -> None:
     """Bind a calendar rate to a reviewed period without treating it as cash."""
     period = allowance_period(portion("leave", "38", "1", "0.5"))

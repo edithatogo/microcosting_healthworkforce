@@ -4046,3 +4046,37 @@ The [pricing comparison](../workforce-conditions-costing-v2_20261106/plan.md#que
 excludes all four 4E rates and the unmatched hospital Level 2 point 5.
 Equal amounts do not establish a classification match. Actual coverage,
 age, experience and eligibility remain appointment decisions.
+
+### Historical Queensland development table — 18 December 2026
+
+- [x] Check the earlier allowance grid and its dated relationship to the successor.
+
+Implementation `5df004d0b0f7`. The four C42 records in the
+[public source register](../../reviews/workforce-public-sector-sources.json)
+link document editions. Archive timestamps and edition order do not determine
+which agreement applied on a particular day. The three archived PDFs matched
+their capture index digests. Each record pins the PDF by SHA-256.
+
+| C42 edition | Table on PDF p. 2 | Part-time illustration |
+| --- | --- | --- |
+| [October 2018](https://web.archive.org/web/20190316123950id_/https://www.health.qld.gov.au/__data/assets/pdf_file/0037/395893/qh-pol-146.pdf#page=2) | 6 amounts, October 2017 and 2018 | 2017, p. 3 |
+| [June 2020](https://web.archive.org/web/20220119162004id_/https://www.health.qld.gov.au/__data/assets/pdf_file/0037/395893/qh-pol-146.pdf#page=2) | Same 6 amounts | Same 2017 example, p. 3 |
+| [June 2022](https://web.archive.org/web/20230605101219id_/https://www.health.qld.gov.au/__data/assets/pdf_file/0037/395893/qh-pol-146.pdf#page=2) | 9 amounts, October 2019, October 2021 and April 2022 | October 2021, p. 3 |
+| [October 2024](https://www.health.qld.gov.au/__data/assets/pdf_file/0037/395893/qh-pol-146.pdf#page=2) | 9 amounts from HPDO4 | October 2023, p. 4 |
+
+Poppler and MuPDF agreed on all 30 table entries. The last two grids
+matched all nine amounts in each corresponding agreement. Keep the joint
+facility table on pp. 8–11 of the 2022 policy distinct from the two
+occupation lists in the 2024 attachments. The latter policy also prints
+a [Category D practitioner amount](https://www.health.qld.gov.au/__data/assets/pdf_file/0037/395893/qh-pol-146.pdf#page=4)
+of $3,512. Keep it separate from dental coverage and from the extra leave
+days. No assumption about stacking or cash conversion was made.
+
+On a clean install the combined source check returned 1 with the expected
+missing-file report. The register now has 311 source IDs and 272 of 304
+distinct files matched. The same 32 missing files affect 40 detailed
+scopes. The 480 detailed scopes and all 576 broad screening decisions
+were unchanged. None of the 576 defaults became eligible.
+
+See the [workbook comparison](../workforce-conditions-costing-v2_20261106/plan.md#allowances-without-a-verified-unit--18-december-2026)
+and [uncertainty check](../workforce-modernization_20261106/plan.md#queensland-development-allowance-assumptions--18-december-2026).

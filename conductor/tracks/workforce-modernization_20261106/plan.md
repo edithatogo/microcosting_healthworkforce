@@ -825,3 +825,26 @@ check verified the archive and receipt hash using the unchanged DSA parity
 evidence from Phase 1. The PSA remains conditional on the declared inputs.
 The journal's annual table and the scientific assumptions still require
 the documented original run and model-owner evidence.
+
+### Queensland development allowance assumptions — 18 December 2026
+
+- [x] Compare the support of the exploratory draw with the earlier printed amounts.
+
+Implementation `5df004d0b0f7`. The [June 2022 grid](../workforce-source-coverage_20261106/plan.md#historical-queensland-development-table--18-december-2026)
+gives a sensitivity check for the professional development allowance in
+[the exploratory scenarios](../../../data/psa_scenarios.json). Assume for
+this check alone that the table and draw both represent annual full-time
+dollars. Only the three amounts for the other eligible practitioners and
+dental officers lie inside the triangular range $0 to $2,000. All six
+higher-category amounts exceed the upper endpoint.
+
+For a mode of $500 the probability of drawing at least $1,826 is
+`(2000 - 1826)^2 / (2000 * (2000 - 500)) = 2523/250000` (1.0092%).
+Integration of the linear density gave the same fraction. Three draws
+with seed 77 matched the installed sampler. With a shared draw the four
+equal workbook entries represent one event. They provide no independent
+replicates for estimating the distribution.
+
+Leave the scenario unchanged. Establish the dated category, denominator,
+eligible time and shared versus individual variation before reweighting.
+This check does not recover the original annual PSA or qualify its fits.
