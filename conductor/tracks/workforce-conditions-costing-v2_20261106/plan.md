@@ -5361,3 +5361,14 @@ They covered unresolved meal provision, overlapping weeks and a
 future observation. Workbook inputs, candidate eligibility and
 historical payroll status are unchanged. Private replay SHA-256
 `ad79722d289f6a190804ae288c0381a23e0c3c306784a42495a50e1b01addc11`.
+
+Review found that adjacent heat groups failed even when the rate
+changed. The regression failed before `d26c6d058510` and passed
+afterwards. All eight selected activity tests passed. The corrected
+installation reproduced the original 159 comparisons and 28 prior
+CLI outputs. Two additional CLI checks brought the total to 161.
+After two hours at 45°C, moving directly to 47°C for two hours
+gave AUD 2.68 and no rest. One extra minute at 47°C gave AUD 3.41
+and 20 minutes of paid rest. Overlaps, same-band splits and adjacent
+meal groups still failed as required. Corrected private replay SHA-256
+`81bc31d18a3e2ce0da611eb82d87475431149d40ffe00d8d383ce32558335d8f`.

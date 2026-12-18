@@ -2120,6 +2120,9 @@ The request retains its original evidence type. The quantities
 derived under these scenario rules are analyst assumptions.
 
 - **Heat.** Use one employer-measured temperature per reviewed group.
+  Keep continuous work in one band together. Groups may touch when
+  the temperature moves between bands (40°C or below, over 40°C
+  through 46°C, and over 46°C). Groups must never overlap.
   For service at this site before 8 August 1991, artificial heat in
   shade above 40°C and over one hour of work, `all_started_hours`
   counts every started hour from the beginning. The higher band starts

@@ -4764,3 +4764,8 @@ meals before applying a result. Actual fares, accommodation and meals
 under 23.3(h)(ii)–(iii) need separate evidence of the agreed standard
 and reasonable expense. No eligibility, payment or safety decision
 follows from the fictional comparisons.
+
+For clause 23.2(a), check the timing of each measured change across
+40°C or 46°C. Keep consecutive work in the same band together before
+rounding. Record the boundary between bands so each rate and the
+time above 46°C can be checked independently.
