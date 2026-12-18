@@ -1167,6 +1167,63 @@ and `claim` are null. Do not add penalties again. Assess leave-period
 payments, termination and automatic cash-out separately under the
 [dated rules](../conductor/tracks/workforce-source-coverage_20261106/plan.md#january-nt-recreation-sources--18-december-2026).
 
+## NT ordinary service increments
+
+Use `nt_increments` or `price_nt_increments` to select an ordinary
+salary point for a reviewed full-time or part-time appointment in AO2
+through AO7 or T1 through T6. Check the
+[agreement and exclusions](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-service-and-salary-points--18-december-2026).
+For a [dental assistant](#nt-dental-assistant-progression), use
+`nt_dental` so the qualification rules also apply.
+
+Supply an accepted NT release in AUD with the grade as classification,
+the point as component (for example `T1.2`) and `year` as unit. The
+calculator checks the edition, scope and applicable quote. Review
+the amount and effective interval against the actual pay calendar.
+Split events at every price, point or appointment change. Each event
+costs the annual salary times 12/313 times its share of a full-time
+fortnight. Keep premiums, allowances, back pay and on-costs separate.
+
+Record the credited service at the opening point, including any
+reviewed higher duties once. Combine adjacent spells. Only the final
+spell has no `ends_before`. Earlier spells require whole calendar
+months. The explicit `clamp_last_day` assumption keeps the anniversary
+day where possible and uses the last day in a shorter month. Rebase
+the history after special advancement or a change of grade.
+
+Use `deferrals` only for reviewed written decisions. Give `due_on`,
+`until` and `evidence`. A further decision after six months requires
+`extension_until` and `extension_evidence`. Include only decisions due
+by the final valuation date. Review interruptions separately. See the
+[dated examples](../tests/test_nt_increments.py).
+
+In this fictional example the anniversary and the printed salary
+change coincide. A quarter fortnight at T1.2 on the new column
+costs exactly 195,774/313 AUD.
+
+```json
+{
+  "mode": "nt_increments",
+  "history": {
+    "grade": "T1",
+    "employment": "part_time",
+    "opening_point": 1,
+    "service": [{"starts_on": "2025-08-13"}],
+    "deferrals": [],
+    "month_rule": "clamp_last_day",
+    "review": "Fictional ordinary appointment, credited service and calendar checked",
+    "reviewed": true
+  },
+  "events": [{
+    "quantity_id": "part0",
+    "valued_on": "2026-08-13",
+    "fortnight_share": "1/4",
+    "quantity_kind": "analyst_assumption",
+    "basis": "Fictional quarter fortnight"
+  }]
+}
+```
+
 ## NT dental assistant progression
 
 Use `nt_dental` for reviewed ordinary minutes of a full-time NT Health
@@ -1178,10 +1235,12 @@ for each required point. The release must verify the employer and
 classification against the cited agreement. A candidate alone cannot
 supply this approval.
 
-Use one case per date and assessment. Enter the ordinary increment
-already established under clause 36 as `baseline_point`. Use whole
-completed years of recognised service. Confirm recognition of experience
-and equivalent qualifications by the Commissioner or delegate.
+Use one case per date and assessment. For `baseline_point`, give
+the established point as an integer or the full-time T1 history
+object described above. Rebase at any earlier special advancement
+or change in qualification. Use whole completed years of recognised
+service. Confirm recognition of experience and equivalent qualifications
+by the Commissioner or delegate.
 
 - `certificate` means the Dental Assistants’ Association of Australia
   Certificate of Proficiency. This or a `recognised_equivalent` sets a
