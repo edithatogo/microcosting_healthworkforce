@@ -4607,3 +4607,31 @@ back pay were inferred.
 All five importer tests passed. The matched bundle retained 4,019 wage
 and 201 allowance rows across 91 files. The full bundle still needs one
 source. No published wage amount or date changed.
+
+### SA interim award and reviewed pay periods — 18 December 2026
+
+- [x] Review first pay period boundaries and check four minimum salary schedules. `ebe34b1e11ca`
+
+The [salary calculation](../../../docs/condition_release_history.md#use-a-reviewed-first-pay-period-for-a-salary)
+accepts a reviewed start for a first pay period without inferring a
+full-period rule. The release retains the payroll review date and rejects
+a knowledge date before that review.
+
+The [four SA schedules](../workforce-source-coverage_20261106/plan.md#sa-interim-award-and-reviewed-pay-periods--18-december-2026)
+provided 500 private salary candidates. For each row, the installed
+Python 3.15.2 wheel used two fictional starts (the trigger and six days
+later) and two ordinary weeks (37.5 and 38 hours). Across 2,000 cases
+the one-hour and fortnight snapshots and two-hour Adelaide midnight
+activities matched exact rational references. The installed CLI matched
+the four pairs of snapshots and activities for the first 2026
+Administrative Services Level V row.
+
+All 500 rows rejected unresolved sources, missing or mismatched reviews,
+early starts and premature release knowledge. All 2,000 cases rejected
+the exclusive end date. The earlier WA comparison retained all 138
+release hashes and identical CLI files. The 70 focused tests passed.
+
+The full successor has 4,291 wages and 243 allowances. The selection
+with 92 matched files has 4,144 wages and 201 allowances. The
+NT medical source for the other 147 wages and 42 allowances is still
+missing. All earlier wage and allowance records remain unchanged.

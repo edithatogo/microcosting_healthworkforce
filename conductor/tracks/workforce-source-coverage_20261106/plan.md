@@ -3981,3 +3981,27 @@ comparison discrepancies (P-1.1 and G-1/2.7) remain open. Check continued
 service at registration under 18.2, 20.2 or 21.2, appointment, grade,
 actual hours and payment history before applying a rate. No real scope
 was approved. Source verification still matched 268 of 300 distinct files.
+
+### SA interim award and reviewed pay periods — 18 December 2026
+
+- [x] Review first pay period boundaries and check four minimum salary schedules. `ebe34b1e11ca`
+
+The [three historical extracts](#sa-salaried-interim-award-editions--4-december-2026)
+retain their 375 annual minima. The [2026 reprint](https://www.saet.sa.gov.au/app/uploads/2026/10/427p.pdf#page=77)
+adds 125 more from the same held file used for the Administrative
+Services Level V comparison. That role link remains limited to Level V.
+
+Poppler and MuPDF matched every amount in order on PDF pages 77–80.
+The schedule layout and labels agreed across editions after excluding
+the amounts and trigger dates. Each schedule has 33 administrative,
+28 operational, 38 technical and 20 professional rows plus three manager
+rows for each of administrative and professional services. The first
+pay period triggers are 1 July in 2019, 2021, 2022 and 2026. These are
+four distinct schedule checks. They do not fill intervening years.
+
+Clause 1.5.9 on PDF page 6 supplies the [hourly comparison](../../../docs/condition_release_history.md#use-a-reviewed-first-pay-period-for-a-salary).
+Check exceptions, the applicable agreement, appointment, stream, entry
+point, age restrictions, weekly hours and actual payroll boundary.
+The original workbook endpoints remain unresolved. No classification
+or default price was approved. The register still matches 268 of 300
+file fingerprints. All 576 screening cells retain their exclusions.

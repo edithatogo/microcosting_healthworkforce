@@ -466,6 +466,48 @@ a snapshot or activity. The helper checks competing rows within the
 supplied batch. Confirm external variations, coverage and the employer's
 actual pay calendar separately. It does not award overtime or back pay.
 
+### Use a reviewed first pay period for a salary
+
+When the table says *first pay period* without *full*, keep the
+`first_pay_period` basis. Use the same `ReviewedWageStart` as for the
+[printed wage quote](#select-a-published-column). Supply the payroll decision explicitly.
+A full-period calendar cannot decide this wording.
+
+```python
+from microcosting_healthworkforce.condition_candidates import CalendarSalaryRule
+
+rule = CalendarSalaryRule(
+    rule_id=selected_wage.candidate_id,
+    wage_sha256=selected_wage.sha256(),
+    jurisdiction="SA",
+    employer=reviewed_employer,
+    starts_on=review.effective_on,
+    ends_on=effective_to,
+    pay_period_review=review,
+    citation="Reviewed payroll interval and applicable weekly hours",
+    reviewed=True,
+)
+salary = fortnightly_salary_candidate(
+    wage_batch, rule=rule, sources=applicable_sources, basis=reviewed_basis
+)
+```
+
+Use the actual employer and a separately reviewed salary basis. The review
+must identify the exact published row, including the edition. Its boundary
+must fall on or after the printed trigger and no later than the interval
+start. Keep the review with the source and record a reference in
+`evidence`. The condition carries the review date. The release knowledge
+date must include it. As with a fixed start, stop at the exclusive end and
+check subsequent changes before extending the interval.
+
+For the [SA interim award comparison](../conductor/tracks/workforce-source-coverage_20261106/plan.md#sa-interim-award-and-reviewed-pay-periods--18-december-2026),
+clause 1.5.9 gives an ordinary hourly calculation where no exception
+applies. Multiplying the annual amount by 6/313 and dividing by weekly
+hours is equivalent to a fortnightly share of `Fraction(12, 313)` divided
+by twice those hours. Use 2,250 minutes for 37.5 hours or 2,280 for 38
+only after checking the appointment. An award minimum alone cannot select
+the applicable agreement or prove an employee's rate.
+
 ### Select an NT nursing rate
 
 For re-entry training use the listed annual amount. Applying 75% again
