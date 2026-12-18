@@ -34,6 +34,7 @@ from microcosting_healthworkforce.condition_candidates import (
     fortnightly_salary_candidate,
     published_allowance_quote,
     published_wage_quote,
+    published_wage_quotes,
     review_first_full_wage_start,
 )
 from microcosting_healthworkforce.condition_history import (
@@ -2474,3 +2475,124 @@ def test_salary_requires_review_for_first_pay_period() -> None:
         other = wage.model_copy(update={"date_basis": wording})
         with pytest.raises(ValueError, match=r"calendar|pay-period review"):
             select(rule.model_copy(update={"wage_sha256": other.sha256()}), other)
+
+
+def weekly_row(day: int, amount: str) -> PublishedWageCandidate:
+    """One fictional pay point with several published columns."""
+    return PublishedWageCandidate(
+        candidate_id=f"column-{day}",
+        classification="Synthetic grade",
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        citation=f"Fictional weekly table, column {day}",
+        trigger_on=date(2026, 1, day),
+        date_basis="calendar",
+        amounts_aud={"week": amount},
+    )
+
+
+def weekly_quotes(
+    *rows: PublishedWageCandidate,
+    reviews: tuple[ReviewedWageStart, ...] = (),
+    known: date = date(2026, 2, 1),
+) -> tuple[UnitQuote, ...]:
+    """Price a period starting inside the first column."""
+    return published_wage_quotes(
+        PublishedWageCandidates(records=rows),
+        "week",
+        source_id="synthetic-award-1",
+        classification="Synthetic grade",
+        sources=SourceRegistry(records=(source(),)),
+        component="salary",
+        period=(date(2026, 1, 5), date(2026, 1, 26)),
+        known_from=known,
+        pay_period_reviews=reviews,
+    )
+
+
+def test_weekly_quotes_follow_calendar_columns_without_changing_grade() -> None:
+    """A different grade, an expired column and the exclusive end add no quote."""
+    first = weekly_row(1, "100.12")
+    other = first.model_copy(
+        update={"candidate_id": "other", "classification": "Other"},
+    )
+    middle = weekly_row(4, "125.25")
+    last = weekly_row(12, "134.42")
+    quotes = weekly_quotes(last, weekly_row(26, "160"), middle, first, other)
+    assert_that(
+        [(q.starts_on.day, q.ends_on.day, q.amount) for q in quotes]
+        == [(5, 12, Decimal("125.25")), (12, 26, Decimal("134.42"))],
+    )
+    assert_that(all(q.status == "candidate" and q.unit == "week" for q in quotes))
+    assert_that([q.citation for q in quotes] == [middle.citation, last.citation])
+    with pytest.raises(ValueError, match="retrieval"):
+        weekly_quotes(first, known=date(2025, 12, 31))
+    with pytest.raises(ValueError, match="cover the start"):
+        weekly_quotes(last)
+    with pytest.raises(ValueError, match="distinct triggers"):
+        weekly_quotes(first, first.model_copy(update={"candidate_id": "conflict"}))
+    with pytest.raises(ValueError, match="last published day"):
+        weekly_quotes(
+            first.model_copy(update={"last_published_day": date(2026, 1, 9)}),
+            last,
+        )
+    with pytest.raises(ValueError, match="held primary"):
+        weekly_quotes(first, last.model_copy(update={"source_sha256": "f" * 64}))
+    with pytest.raises(ValueError, match="unit was not published"):
+        weekly_quotes(first, last.model_copy(update={"amounts_aud": {"year": "7735"}}))
+
+
+def payroll_start(row: PublishedWageCandidate, day: int) -> ReviewedWageStart:
+    """One reviewed date tied to the exact fictional row."""
+    return ReviewedWageStart(
+        candidate_id=row.candidate_id,
+        candidate_sha256=row.sha256(),
+        effective_on=date(2026, 1, day),
+        reviewed_on=date(2026, 1, 28),
+        reviewed=True,
+        evidence="Fictional payroll calendar",
+    )
+
+
+@pytest.mark.parametrize("basis", ["first_pay_period", "first_full_pay_period"])
+def test_weekly_quotes_follow_reviewed_period_starts(basis: str) -> None:
+    """Retain the existing amount until the reviewed payroll boundary."""
+    first = weekly_row(1, "101.90").model_copy(update={"date_basis": basis})
+    next_row = weekly_row(10, "123.50").model_copy(update={"date_basis": basis})
+    initial = payroll_start(first, 2)
+    later = payroll_start(next_row, 16)
+    with pytest.raises(ValueError, match="boundary"):
+        weekly_quotes(
+            first,
+            next_row,
+            reviews=(initial, later),
+            known=date(2026, 1, 27),
+        )
+    a, b = weekly_quotes(next_row, first, reviews=(later, initial))
+    assert_that(a.ends_on == b.starts_on == later.effective_on)
+    assert_that(a.amount == Decimal("101.90") and b.amount == Decimal("123.50"))
+    (only,) = weekly_quotes(
+        first,
+        next_row,
+        reviews=(initial, payroll_start(next_row, 26)),
+    )
+    assert_that(only.ends_on == date(2026, 1, 26) and only.amount == a.amount)
+    for reviews in ((initial,), (later,), (initial, initial, later)):
+        with pytest.raises(ValueError, match="one review"):
+            weekly_quotes(first, next_row, reviews=reviews)
+    with pytest.raises(ValueError, match="one review"):
+        weekly_quotes(weekly_row(1, "10"), reviews=(initial,))
+    with pytest.raises(ValueError, match="boundary"):
+        weekly_quotes(first, next_row, reviews=(initial, payroll_start(next_row, 9)))
+    with pytest.raises(ValueError, match="increasing"):
+        weekly_quotes(first, next_row, reviews=(payroll_start(first, 16), later))
+    changed = next_row.model_copy(update={"amounts_aud": {"week": "456.78"}})
+    with pytest.raises(ValueError, match="boundary"):
+        weekly_quotes(
+            first,
+            changed,
+            reviews=(
+                initial,
+                later.model_copy(update={"effective_on": date(2026, 1, 30)}),
+            ),
+        )

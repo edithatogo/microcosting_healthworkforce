@@ -548,6 +548,100 @@ class PublishedWageCandidates(BaseModel):
         )
 
 
+def _wage_starts(
+    rows: list[PublishedWageCandidate],
+    reviews: dict[str, ReviewedWageStart],
+    known_from: date,
+) -> list[date]:
+    """Validate even a boundary that defers a pending increase past the request."""
+    if len({row.trigger_on for row in rows}) != len(rows):
+        msg = "Wage columns for one classification require distinct triggers"
+        raise ValueError(msg)
+    required = {r.candidate_id for r in rows if r.date_basis != "calendar"}
+    if reviews.keys() != required:
+        msg = (
+            "Supply exactly one review per payroll trigger and none for calendar dates"
+        )
+        raise ValueError(msg)
+    starts: list[date] = []
+    for row in rows:
+        review = reviews.get(row.candidate_id)
+        if review is None:
+            starts.append(row.trigger_on)
+        else:
+            review.check_boundary(
+                row.candidate_id,
+                row.sha256(),
+                row.trigger_on,
+                review.effective_on,
+                known_from,
+            )
+            starts.append(review.effective_on)
+    if any(a >= b for a, b in pairwise(starts)):
+        msg = "Reviewed wage starts must be strictly increasing in table order"
+        raise ValueError(msg)
+    return starts
+
+
+def published_wage_quotes(  # noqa: PLR0913 - Name the edition, grade and interval explicitly.
+    batch: PublishedWageCandidates,
+    unit: _WageUnit,
+    *,
+    source_id: str,
+    classification: str,
+    sources: SourceRegistry,
+    component: str,
+    period: tuple[date, date],
+    known_from: date,
+    pay_period_reviews: tuple[ReviewedWageStart, ...] = (),
+) -> tuple[UnitQuote, ...]:
+    """Split one candidate price at successive columns of the same pay point.
+
+    Supply the complete table and a review for each payroll trigger before
+    the exclusive end, including any increase deferred beyond it. Retain the
+    input table and reviews with the quotes. No progression or unit conversion
+    is implied.
+    """
+    batch = PublishedWageCandidates.model_validate(batch.model_dump())
+    batch.check_sources(sources)
+    start, end = period
+    rows = sorted(
+        (
+            row
+            for row in batch.records
+            if row.source_id == source_id
+            and row.classification == classification
+            and row.trigger_on < end
+        ),
+        key=lambda row: row.trigger_on,
+    )
+    reviews = {
+        r.candidate_id: ReviewedWageStart.model_validate(dict(r))
+        for r in pay_period_reviews
+    }
+    if len(reviews) != len(pay_period_reviews):
+        msg = "Only one review per payroll trigger is allowed"
+        raise ValueError(msg)
+    starts = _wage_starts(rows, reviews, known_from)
+    if start >= end or not starts or starts[0] > start:
+        msg = "A nonempty period needs a wage to cover the start"
+        raise ValueError(msg)
+    source = next(s for s in sources.records if s.source_id == source_id)
+    source.require_published_by(known_from).require_retrieved_by(known_from)
+    return tuple(
+        published_wage_quote(
+            row,
+            unit,
+            component=component,
+            period=(max(start, left), min(end, right)),
+            known_from=known_from,
+            pay_period_review=reviews.get(row.candidate_id),
+        )
+        for row, left, right in zip(rows, starts, [*starts[1:], end], strict=True)
+        if left < end and right > start
+    )
+
+
 class CandidateGap(BaseModel):
     """Retain a condition that still lacks a scoped and typed value."""
 
