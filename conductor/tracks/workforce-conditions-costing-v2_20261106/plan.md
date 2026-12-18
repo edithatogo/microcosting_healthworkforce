@@ -5071,3 +5071,26 @@ paid holiday hours used four, four and five premium hours respectively.
 The second start on the same elected holiday failed without output.
 Five prior availability, recall and rest outputs were byte-identical.
 No historical workbook amount, source decision or PSA input changed.
+
+### NSW nursing minimum payments — 18 December 2026
+
+- [x] Separate worked time from the reviewed minimum balance and cancelled engagements across dated rates.
+
+Implementation `364b5dd11925` separates [minimum payments](../../../docs/unit_quote_cli.md#nsw-nursing-minimum-payments)
+from actual work and holiday premiums in the existing shift comparison.
+The [source evidence](../workforce-source-coverage_20261106/plan.md#nsw-nursing-minimum-payment-evidence--18-december-2026)
+leaves real eligibility and allocation decisions open.
+
+All 93 focused tests passed on Python 3.15.2. Ruff, strict type
+checks and Bandit passed. A clean installed wheel matched independent
+calculations for 135 starts, 144 cancellation notices and four July
+salary crossings. Notice checks covered the exact cutoff and one
+microsecond on either side. All ten earlier ordinary minimum cases
+matched for both worked value and pay.
+
+The installed API and CLI agreed on seven fictional examples.
+A missing allocation instant on a split short start failed without
+output. Six previous shift results remained byte-identical.
+The examples use the first two scheduled paid hours for a late
+casual cancellation and require review of any unallocated balance.
+No source, workbook or PSA input changed.

@@ -470,8 +470,8 @@ band. Supply `unpaid_meals` as disjoint internal intervals of 30 to
 60 minutes. Include `meal_review` whenever there is an unpaid meal or
 the shift spans over five hours. Check paid breaks separately. Pricing
 uses elapsed paid time, up to ten hours for day and afternoon starts or
-eleven for night starts. Use at least two paid hours per permanent
-part-time or casual start. Shorter starts require separate minimum review.
+eleven for night starts. For shorter engagements and cancellations
+see [minimum payments](#nsw-nursing-minimum-payments).
 
 | Sydney start on a weekday | Extra on ordinary hours |
 | --- | --- |
@@ -514,6 +514,54 @@ pays a casual worker AUD 40 per base hour from Friday 21:00 to Saturday
 costs AUD 143 and Saturday costs AUD 165. The two price rows correspond
 to 5.5 hours worked. Each `segments` entry records the paid interval,
 total multiplier and any separate holiday minimum balance.
+
+## NSW nursing minimum payments
+
+Use the same `nsw_nursing_shifts` request and weekly salary basis.
+Check the [held provisions](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nsw-nursing-minimum-payment-evidence--18-december-2026)
+and record the payroll decision in a nonblank `review` on each
+`minimum` or `cancellation`. These are comparison inputs. Confirm the
+applicable pay treatment before using either calculation.
+
+For a worked `permanent_part_time` or `casual_under_38h` start with
+less than two paid hours after unpaid meals, supply `minimum`.
+Omit it for all other starts. Choose its `rate` for the balance only.
+
+- `ordinary` uses base pay plus the weekday casual loading where
+  applicable. Weekend and holiday balances use base pay.
+- `segment` uses a paid segment's multiplier. A worked holiday rate
+  cannot be extended to this balance.
+
+If the paid time splits into multiple segments, include an offset-aware
+`at` inside the chosen paid segment. A meal or the exclusive end is
+invalid. Omit `at` for a single segment. For example, a fictional
+part-time worker earning AUD 40 per hour who works one holiday hour
+with `cash` and an ordinary balance receives AUD 80 in base pay and
+AUD 240 in holiday premium. Only one hour counts as work.
+
+For an employer cancellation, supply `cancellation` instead of
+`minimum` or `holiday_election`. Keep the scheduled start and end.
+Include offset-aware `rostered_at` and `notified_at` in that order,
+both strictly before the start. Notice uses elapsed time. At or above
+the threshold the result is a zero payment.
+
+| Cancellation `kind` | Reviewed employment | Notice below | Payment in this comparison |
+| --- | --- | --- | --- |
+| `rostered_overtime` | Full-time, either basis | 24 hours | Four base hours at the scheduled start |
+| `additional_part_time` | Permanent part-time additional shift | 24 hours | Four base hours at the scheduled start |
+| `casual_engagement` | Casual under 38 hours | Two hours | Two hours at scheduled rates |
+
+For a late casual cancellation, count the first two scheduled paid
+hours, excluding planned unpaid meals. Apply the ordinary meal review
+rules to the schedule. If fewer than two paid hours were scheduled
+and they split across segments, include `balance_at` inside the chosen
+paid segment. Omit it otherwise. Omit meal inputs for timely notices
+and base-only cancellations.
+
+Payment rows have equal start and end instants and zero `worked_hours`.
+A positive `guaranteed_hours` records unworked pay. The separate
+`holiday_top_up_hours` attracts the extra holiday premium only.
+The cancellation option does not price overtime actually worked.
 
 ## NSW nursing on-call periods
 
