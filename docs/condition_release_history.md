@@ -205,6 +205,36 @@ date or accept a rate. Retain the source, CSV, hashes and review evidence in
 their authorised location, and check redistribution rights before sharing
 either the source or derived data.
 
+To link many rows to one reviewed hours clause, add
+`--ordinary-hours /private/hours.json` to the import command. The JSON file
+must contain the lowercase SHA-256 digests of the exact source and CSV bytes
+and a nonempty array of hours rules. Replace the placeholders and use your
+own citations, identifiers and reviewed terms. This example is fictional.
+
+```json
+{
+  "source_sha256": "<source digest>",
+  "csv_sha256": "<CSV digest>",
+  "ordinary_hours": [{
+    "source_id": "example-source",
+    "wage_candidate_ids": ["grade-a-1", "grade-a-2"],
+    "citation": "Example hours and salary clause",
+    "scope": "Full-time ordinary hours for these rows only",
+    "basis": "full_time_ordinary",
+    "minutes_per_week": 2280,
+    "fortnightly_share": "12/313"
+  }]
+}
+```
+
+Use an exact quoted fraction when the source provides a fixed fortnightly
+share of annual salary. Omit the share for hours alone. A share requires
+annual amounts and full-time ordinary hours. Link a row at most once and
+only within its source. Unlisted rows inherit nothing. File changes require
+a fresh review. Retain the hours file and its digest alongside the inputs.
+The salary calculation separately checks the selected conversion against
+linked full-time terms. The import leaves all rows as candidates.
+
 The successor command reads selected candidate files within its supplied
 source root. For private material, use a private extracted source distribution
 containing the matching registry and candidate; retain it outside the public

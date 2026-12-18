@@ -3955,3 +3955,29 @@ See also clause 21 and Schedule 1 clauses 1.2.1 and 1.2.3.
 The [cost comparison](../workforce-conditions-costing-v2_20261106/plan.md#nt-training-advanced-practice-and-undergraduate-rates--18-december-2026)
 keeps the program, classification, supervision, student year and
 individual eligibility open. No wage value or trigger changed.
+
+### WA PACTS salary history and ordinary hours — 18 December 2026
+
+- [x] Bind ordinary hours at import and check the salary history across four agreements. `0b688c83e286`
+
+The [wage importer](../../../docs/condition_release_history.md#import-a-private-wage-table)
+now binds a reviewed hours file to the source and CSV bytes. Four private
+imports preserved the 138, 138, 138 and 192 dated annual rows for the
+2018, 2020, 2022 and 2024 agreements respectively. Without the hours file
+the same imports returned the original wage rows without any hours links.
+
+The [2018 order and agreement](https://downloads.wairc.wa.gov.au/agreements/wah024.pdf#page=43)
+and [2020 agreement](https://downloads.wairc.wa.gov.au/agreements/wah028.pdf#page=55)
+give the conversion in clause 18.8(b)–(c). The rendered 2018 page
+confirmed the fractional divisor despite a text extraction error.
+The [2022 agreement](https://downloads.wairc.wa.gov.au/agreements/wah036.pdf#page=50)
+uses 20.8(b)–(c) and the [2024 agreement](https://fsfhg.health.wa.gov.au/~/media/Corp/Documents/Health-for/Industrial-relations/Awards-and-agreements/Salaried-officers/WA-HEALTH-SYSTEM---HSUWA---PACTS-INDUSTRIAL-AGREEMENT-2024.pdf#page=53)
+uses 21.8(b)–(c). Each review links the 38-hour week, the 12/313 share
+and the printed hourly divisor of 76 to its edition.
+
+The corrected editions retain the orders of 15 November 2018 and
+28 May 2021. The comparison uses only dated amounts. Both earlier
+comparison discrepancies (P-1.1 and G-1/2.7) remain open. Check continued
+service at registration under 18.2, 20.2 or 21.2, appointment, grade,
+actual hours and payment history before applying a rate. No real scope
+was approved. Source verification still matched 268 of 300 distinct files.

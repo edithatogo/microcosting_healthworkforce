@@ -1,6 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Import synthetic wage columns while retaining their source and review state."""
 
+import json
 from hashlib import sha256
 lazy from pathlib import Path
 
@@ -12,6 +13,7 @@ from microcosting_healthworkforce.wage_csv import import_wages, main
 from tests.checks import assert_that
 from tests.test_source_registry import source
 
+WEEKLY_MINUTES = 2280
 CSV = (
     b"candidate_id,classification,citation,trigger_on,date_basis,year,fortnight,hour\n"
     b"salary-1,Synthetic grade,Synthetic table row 1,2026-01-01,calendar,"
@@ -115,3 +117,102 @@ def test_import_keeps_first_pay_period_distinct(tmp_path: Path) -> None:
     assert_that(
         PublishedWageCandidates.model_validate_json(batch.model_dump_json()) == batch,
     )
+
+
+def test_import_hours_binds_one_review_to_exact_inputs(tmp_path: Path) -> None:
+    """Import explicit links without changing printed rates or inferring hours."""
+    held = tmp_path / "source.bin"
+    held.write_bytes(b"fictional wage instrument")
+    digest = sha256(held.read_bytes()).hexdigest()
+    registry = SourceRegistry(records=(source(sha256=digest),))
+    sources = tmp_path / "sources.json"
+    sources.write_text(registry.model_dump_json())
+    wages = tmp_path / "wages.csv"
+    wages.write_bytes(CSV)
+    hours = tmp_path / "hours.json"
+    hours.write_bytes(_hours_review(digest))
+    output = tmp_path / "candidates.json"
+    args = [
+        "--input",
+        str(wages),
+        "--sources",
+        str(sources),
+        "--source-id",
+        "synthetic-award-1",
+        "--source-file",
+        str(held),
+        "--ordinary-hours",
+        str(hours),
+        "--output",
+        str(output),
+    ]
+    wages.write_bytes(CSV.replace(b"2700", b"2800"))
+    with pytest.raises(ValueError, match="CSV"):
+        main(args)
+    assert_that(not output.exists())
+    wages.write_bytes(CSV)
+    main(args)
+    batch = PublishedWageCandidates.model_validate_json(output.read_bytes())
+    baseline = import_wages(CSV, registry, "synthetic-award-1", held)
+    assert_that(not baseline.ordinary_hours)
+    assert_that(batch.records == baseline.records)
+    assert_that(batch.status == "candidate")
+    (term,) = batch.ordinary_hours
+    assert_that(term.wage_candidate_ids == ("salary-1",))
+    assert_that(term.minutes_per_week == WEEKLY_MINUTES)
+    assert_that(str(term.fortnightly_share) == "12/313")
+    with pytest.raises(FileExistsError):
+        main(args)
+
+
+def _hours_review(digest: str, **changes: object) -> bytes:
+    term = {
+        "source_id": "synthetic-award-1",
+        "wage_candidate_ids": ["salary-1"],
+        "citation": "Synthetic hours and conversion clause",
+        "scope": "Fictional ordinary hours",
+        "basis": "full_time_ordinary",
+        "minutes_per_week": WEEKLY_MINUTES,
+        "fortnightly_share": "12/313",
+        **changes,
+    }
+    return json.dumps(
+        {
+            "source_sha256": digest,
+            "csv_sha256": sha256(CSV).hexdigest(),
+            "ordinary_hours": [term],
+        },
+    ).encode()
+
+
+def test_import_hours_rejects_mismatched_or_inexact_reviews(tmp_path: Path) -> None:
+    """A shared condition is neither an approval nor a default for all rows."""
+    held = tmp_path / "source.bin"
+    held.write_bytes(b"fictional wage instrument")
+    digest = sha256(held.read_bytes()).hexdigest()
+    registry = SourceRegistry(records=(source(sha256=digest),))
+    review = json.loads(_hours_review(digest))
+    for invalid, expected in (
+        (_hours_review("0" * 64), "source"),
+        (_hours_review(digest, source_id="other"), "own source"),
+        (_hours_review(digest, wage_candidate_ids=["missing"]), "distinct"),
+        (_hours_review(digest, wage_candidate_ids=["casual-1"]), "annual salaries"),
+        (_hours_review(digest, fortnightly_share=0.1), "string"),
+        (_hours_review(digest, minutes_per_week=0), "greater than"),
+        (json.dumps(review | {"status": "accepted"}).encode(), "extra"),
+        (json.dumps(review | {"ordinary_hours": []}).encode(), "at least"),
+        (
+            json.dumps(
+                review | {"ordinary_hours": review["ordinary_hours"] * 2},
+            ).encode(),
+            "distinct",
+        ),
+    ):
+        with pytest.raises(ValueError, match=expected):
+            import_wages(
+                CSV,
+                registry,
+                "synthetic-award-1",
+                held,
+                ordinary_hours=invalid,
+            )
