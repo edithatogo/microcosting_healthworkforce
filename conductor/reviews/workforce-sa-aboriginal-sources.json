@@ -50,7 +50,7 @@
       "source_id": "sa-salaried-interim-award-2026-floor",
       "title": "S.A. Public Sector Salaried Employees Interim Award",
       "uri": "https://www.saet.sa.gov.au/app/uploads/2026/10/427p.pdf",
-      "edition": "July 2026 reprint, Schedule 4, Administrative Services Stream Level V",
+      "edition": "July 2026 reprint, clause 1.5.9 and Schedule 4, PDF pages 6 and 77-80",
       "jurisdiction": "SA",
       "kind": "state award",
       "holding": "held",
@@ -58,7 +58,7 @@
       "applicability": "unresolved",
       "sha256": "d57b2fc32e9773d28ba3190eedf2e2aa67c4cab31aa9e01eab0c32a388a85e9a",
       "retrieved_at": "2026-12-02T12:14:56Z",
-      "reason": "Schedule 4 supplies the Level V adult annual award comparison from the first pay period on or after 1 July 2026. The assumed same-step costing case does not establish a particular appointment or pay-period start."
+      "reason": "Schedule 4 gives annual minima from the first pay period on or after 1 July 2026. The role comparison uses only Administrative Services Level V. Verify the applicable weekly hours and any exception to clause 1.5.9. The assumed same-step costing case does not establish a particular appointment or pay-period start."
     }
   ]
 }

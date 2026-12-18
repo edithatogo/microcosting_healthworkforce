@@ -141,6 +141,7 @@ class Condition(BaseModel):
     included_components: tuple[str, ...] = ()
     workbook_origin: WorkbookConditionOrigin | None = None
     payroll_salary_divisor: PayrollSalaryDivisor | None = None
+    pay_period_reviewed_on: date | None = Field(default=None, exclude_if=_is_none)
     allowance_divisor: Literal["payroll_salary"] | None = Field(
         default=None,
         exclude_if=_is_none,
@@ -311,6 +312,11 @@ class ConditionRelease(BaseModel):
             and item.employment_basis != self.employment_basis
         ):
             msg = "Condition employment basis does not match the release"
+            raise ValueError(msg)
+        if item.pay_period_reviewed_on is not None and (
+            self.as_known_at is None or self.as_known_at < item.pay_period_reviewed_on
+        ):
+            msg = "Release knowledge must include the pay-period review"
             raise ValueError(msg)
         self._validate_reference(item, item)
         divisor = item.payroll_salary_divisor

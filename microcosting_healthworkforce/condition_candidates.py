@@ -956,7 +956,7 @@ def _salary_basis_citation(
 
 
 class CalendarSalaryRule(BaseModel):
-    """A reviewed part of a fixed-date salary column, with an exclusive end."""
+    """A salary interval with a fixed or explicitly reviewed start."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     rule_id: str = Field(pattern=r"\S")
@@ -969,6 +969,38 @@ class CalendarSalaryRule(BaseModel):
     reviewed: Literal[True]
     retrospective: RetrospectiveAuthority | None = None
     next_rule: FirstFullPeriodRule | None = None
+    pay_period_review: ReviewedWageStart | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
+
+
+def _check_salary_start(
+    wage: PublishedWageCandidate,
+    rule: CalendarSalaryRule,
+    sources: SourceRegistry,
+) -> None:
+    """Require a row-bound decision only for ambiguous first-period wording."""
+    review = rule.pay_period_review
+    if wage.date_basis != "first_pay_period":
+        if wage.date_basis != "calendar" or review is not None:
+            msg = "Expected a calendar salary without a pay-period review"
+            raise ValueError(msg)
+        return
+    if review is None:
+        msg = "A first pay period salary requires a pay-period review"
+        raise ValueError(msg)
+    review.check_boundary(
+        wage.candidate_id,
+        wage.sha256(),
+        wage.trigger_on,
+        rule.starts_on,
+        rule.retrospective.as_known_at if rule.retrospective else review.reviewed_on,
+    )
+    source = next(r for r in sources.records if r.source_id == wage.source_id)
+    source.require_published_by(review.reviewed_on).require_retrieved_by(
+        review.reviewed_on,
+    )
 
 
 def _calendar_salary_scope(
@@ -978,11 +1010,8 @@ def _calendar_salary_scope(
 ) -> None:
     """Check the printed row and any earlier service before pricing it."""
     start, end = rule.starts_on, rule.ends_on
-    if (
-        wage.date_basis != "calendar"
-        or rule.wage_sha256 != wage.sha256()
-        or not wage.trigger_on <= start < end
-    ):
+    _check_salary_start(wage, rule, sources)
+    if rule.wage_sha256 != wage.sha256() or not wage.trigger_on <= start < end:
         msg = "Expected the matching calendar salary and a valid interval"
         raise ValueError(msg)
     authority = rule.retrospective
@@ -1126,6 +1155,12 @@ def fortnightly_salary_candidate(
     start, end, digest = _salary_interval(batch, wage, rule, calendar, sources)
     minutes = basis.full_time_minutes_per_week
     citation = _salary_basis_citation(batch, wage.candidate_id, basis)
+    review = rule.pay_period_review if isinstance(rule, CalendarSalaryRule) else None
+    if review:
+        citation = (
+            f"First pay period {review.effective_on}, reviewed {review.reviewed_on}. "
+            f"{review.evidence} {citation}"
+        )
     _check_published_sources(
         ((ref.source_id, ref.source_sha256) for ref in basis.sources),
         sources,
@@ -1151,6 +1186,7 @@ def fortnightly_salary_candidate(
                     f"{citation} {minutes} minutes/week, {factor} "
                     f"of annual pay per fortnight. Period SHA-256 {digest}"
                 ),
+                pay_period_reviewed_on=review.reviewed_on if review else None,
                 payroll_salary_divisor=PayrollSalaryDivisor(
                     numerator=divisor.numerator,
                     denominator=divisor.denominator,

@@ -41,6 +41,7 @@ from microcosting_healthworkforce.condition_history import (
     ReleaseEdition,
 )
 from microcosting_healthworkforce.conditions import (
+    ConditionRelease,
     PayrollDivisorEvidence,
     cost_condition_activity,
     cost_condition_snapshot,
@@ -2318,3 +2319,107 @@ def check_salary_transition(
         Fraction(result.exact_total_numerator, result.exact_total_denominator)
         == (Fraction("80000.45") + 83000) * 12 / (313 * 76),
     )
+
+
+def test_salary_requires_review_for_first_pay_period() -> None:
+    """A manually resolved period has its own evidence and knowledge date."""
+    wage = PublishedWageCandidate(
+        candidate_id="salary",
+        classification="Synthetic grade",
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        citation="Fictional award minimum",
+        trigger_on=date(2026, 1, 1),
+        date_basis="first_pay_period",
+        last_published_day=date(2026, 1, 20),
+        amounts_aud={"year": "76543.21"},
+    )
+    boundary = ReviewedWageStart(
+        candidate_id=wage.candidate_id,
+        candidate_sha256=wage.sha256(),
+        effective_on=date(2026, 1, 7),
+        reviewed_on=date(2026, 2, 1),
+        evidence="Fictional payroll decision",
+        reviewed=True,
+    )
+    rule = CalendarSalaryRule(
+        rule_id=wage.candidate_id,
+        wage_sha256=wage.sha256(),
+        jurisdiction="QLD",
+        employer="Synthetic employer",
+        starts_on=boundary.effective_on,
+        ends_on=date(2026, 1, 21),
+        citation="Synthetic scope",
+        reviewed=True,
+        pay_period_review=boundary,
+    )
+
+    def select(
+        terms: CalendarSalaryRule = rule,
+        row: PublishedWageCandidate = wage,
+    ) -> ConditionCandidateSet:
+        return fortnightly_salary_candidate(
+            PublishedWageCandidates(records=(row,)),
+            rule=terms,
+            sources=SourceRegistry(records=(source(),)),
+            basis=FortnightlySalaryBasis(
+                full_time_minutes_per_week=2250,
+                annual_share=Fraction(12, 313),
+                citation="Fictional ordinary rate",
+            ),
+        )
+
+    draft = select()
+    (item,) = draft.conditions
+    assert_that(item.status == "candidate")
+    assert_that(item.effective_from == boundary.effective_on)
+    assert_that(item.pay_period_reviewed_on == boundary.reviewed_on)
+    assert_that(boundary.evidence in item.citation)
+    changed = boundary.model_copy(update={"evidence": "Other payroll evidence"})
+    assert_that(
+        select(rule.model_copy(update={"pay_period_review": changed})).sha256()
+        != draft.sha256(),
+    )
+    decision = review(draft)
+    decision = decision.model_copy(update={"decisions": decision.decisions[:1]})
+    release, _ = build_condition_subset(draft, decision)
+    assert_that(release.conditions[0].pay_period_reviewed_on == boundary.reviewed_on)
+    with pytest.raises(ValueError, match="pay-period review"):
+        build_condition_subset(
+            draft,
+            decision.model_copy(update={"knowledge_date": date(2026, 1, 31)}),
+        )
+    with pytest.raises(ValueError, match="pay-period review"):
+        ConditionRelease.model_validate(release.model_dump() | {"as_known_at": None})
+    authority = RetrospectiveAuthority(
+        entitlement_from=date(2026, 1, 1),
+        entitlement_to=date(2026, 1, 15),
+        known_from=date(2026, 1, 15),
+        as_known_at=date(2026, 1, 31),
+        citation="Earlier fictional cutoff",
+        reviewed=True,
+    )
+    with pytest.raises(ValueError, match="boundary"):
+        select(rule.model_copy(update={"retrospective": authority}))
+    with pytest.raises(ValueError, match="pay-period review"):
+        select(rule.model_copy(update={"pay_period_review": None}))
+    for update in (
+        {"effective_on": date(2025, 12, 31)},
+        {"effective_on": date(2026, 1, 8)},
+        {"candidate_sha256": "b" * 64},
+        {"candidate_id": "other"},
+        {"reviewed_on": date(2025, 12, 31)},
+        {"reviewed": False},
+    ):
+        with pytest.raises(ValueError, match=r"boundary|retrieval|True"):
+            select(
+                rule.model_copy(
+                    update={"pay_period_review": boundary.model_copy(update=update)},
+                ),
+            )
+    with pytest.raises(ValueError, match="table ends"):
+        select(rule.model_copy(update={"ends_on": date(2026, 1, 22)}))
+    for wording in ("first_full_pay_period", "calendar"):
+        other = wage.model_copy(update={"date_basis": wording})
+        with pytest.raises(ValueError, match=r"calendar|pay-period review"):
+            select(rule.model_copy(update={"wage_sha256": other.sha256()}), other)
