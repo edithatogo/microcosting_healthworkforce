@@ -7,7 +7,7 @@ from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from fractions import Fraction
 from itertools import pairwise
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 from zoneinfo import ZoneInfo
 
 from pydantic import AwareDatetime, Field, model_validator
@@ -728,17 +728,43 @@ def price_nsw_nursing_rest(
     )
 
 
+class NswStartMinimum(QuoteModel):
+    """Reviewed rate for the unworked part of a short engagement."""
+
+    rate: Literal["ordinary", "segment"]
+    review: str
+    at: AwareDatetime | None = None
+
+
+class NswCancellation(QuoteModel):
+    """An employer withdrawal of an earlier rostered commitment."""
+
+    kind: Literal["additional_part_time", "casual_engagement", "rostered_overtime"]
+    rostered_at: AwareDatetime
+    notified_at: AwareDatetime
+    review: str
+    balance_at: AwareDatetime | None = None
+
+
 class NswOrdinaryShift(TimedExposure):
-    """A complete ordinary shift, including any unpaid meal intervals."""
+    """An ordinary shift or an explicitly cancelled roster commitment."""
 
     shift_id: str
     unpaid_meals: tuple[TimedExposure, ...] = ()
     meal_review: str | None = None
     holiday_election: Literal["cash", "leave"] | None = None
+    minimum: NswStartMinimum | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
+    cancellation: NswCancellation | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
 
 
 class NswNursingShiftsRequest(QuoteModel):
-    """Reviewed ordinary work, excluding overtime and all-purpose additions."""
+    """Price ordinary work and cancellations, excluding worked overtime."""
 
     mode: Literal["nsw_nursing_shifts"] = "nsw_nursing_shifts"
     basis: Literal[
@@ -756,6 +782,11 @@ class NswNursingShiftsRequest(QuoteModel):
     eligibility_verified: bool
     history_complete: bool
 
+    @property
+    def short_week(self) -> bool:
+        """Identify the two reviewed under-38-hour employment cases."""
+        return self.basis in ("permanent_part_time", "casual_under_38h")
+
     @model_validator(mode="after")
     def reviewed_shifts(self) -> Self:
         """Require a single chronological roster with distinct starts."""
@@ -772,7 +803,7 @@ class NswNursingShiftsRequest(QuoteModel):
 
 @dataclass(frozen=True)
 class NswShiftSegment:
-    """The multiplier includes base time. Any cash minimum adds premium only."""
+    """Separate paid work, unworked guarantees and holiday premium balances."""
 
     shift_id: str
     starts_at: datetime
@@ -781,14 +812,15 @@ class NswShiftSegment:
     multiplier: Fraction
     worked_hours: Fraction
     holiday_top_up_hours: Fraction
+    guaranteed_hours: Annotated[Fraction, Field(exclude_if=lambda h: not h)] = (
+        Fraction()
+    )
 
     @property
     def weighted_hours(self) -> Fraction:
         """Add only the extra 1.5 holiday premium to an unworked balance."""
-        return (
-            self.worked_hours * self.multiplier
-            + self.holiday_top_up_hours * Fraction(3, 2)
-        )
+        paid = self.worked_hours + self.guaranteed_hours
+        return paid * self.multiplier + self.holiday_top_up_hours * Fraction(3, 2)
 
 
 @dataclass(frozen=True)
@@ -855,8 +887,6 @@ def _shift_premium(
 def _shift_parts(
     shift: NswOrdinaryShift,
     calendar: HolidayCalendar,
-    *,
-    short_week: bool,
 ) -> list[tuple[datetime, datetime]]:
     cuts = _meal_cuts(shift, calendar, shift.starts_at)
     paid = [
@@ -866,10 +896,8 @@ def _shift_parts(
     ]
     duration = sum((b - a for a, b in paid), timedelta())
     day = time(6) <= shift.starts_at.astimezone(_SYDNEY).time() < time(16)
-    if duration > timedelta(hours=10 if day else 11) or (
-        short_week and duration < 2 * _HOUR
-    ):
-        msg = "Check shift length and the two paid hours per short-week start"
+    if duration > timedelta(hours=10 if day else 11):
+        msg = "Check standard shift hours"
         raise ValueError(msg)
     return paid
 
@@ -897,48 +925,226 @@ def _holiday_balance(
     return max(Fraction(), 4 - sum(holidays.values(), Fraction()))
 
 
+def _paid_segments(
+    request: NswNursingShiftsRequest,
+    shift: NswOrdinaryShift,
+    change: datetime | None,
+    elected_dates: set[date],
+) -> list[NswShiftSegment]:
+    casual = request.basis == "casual_under_38h"
+    rows: list[NswShiftSegment] = []
+    paid = _shift_parts(shift, request.calendar)
+    holidays = {a: _hours(b - a) for a, b in paid if _holiday_at(a, request.calendar)}
+    extra_hours = _holiday_balance(request, shift, holidays, elected_dates)
+    remaining = 2 * _HOUR
+    for start, finish in paid:
+        end = finish
+        if shift.cancellation is not None:
+            if not remaining:
+                break
+            end = min(end, start + remaining)
+            remaining -= end - start
+        day = start.astimezone(_SYDNEY).weekday()
+        extra = Fraction()
+        if start in holidays:
+            cash = shift.holiday_election == "cash"
+            kind = "holiday"
+            factor = Fraction(5 if casual or cash else 3, 2)
+            if start == next(reversed(holidays)):
+                extra = extra_hours
+        elif day == SUNDAY:
+            kind, factor = "sunday", Fraction(7, 4)
+        elif day == SATURDAY:
+            kind, factor = "saturday", Fraction(3, 2)
+        else:
+            premium = _shift_premium(
+                shift,
+                short_week=request.short_week,
+                change=change,
+            )
+            kind = "shift" if premium else "ordinary"
+            factor = 1 + premium + Fraction(casual, 10)
+        rows.append(
+            NswShiftSegment(
+                shift.shift_id,
+                start,
+                end,
+                kind,
+                factor,
+                _hours(end - start),
+                extra,
+            ),
+        )
+    return rows
+
+
+_START_MINIMUM = Fraction(2)
+
+
+def _payment(
+    shift: NswOrdinaryShift,
+    instant: datetime,
+    hours: Fraction,
+    multiplier: Fraction,
+    rate: str,
+) -> NswShiftSegment:
+    """Value a payment at one reviewed instant without extending attendance."""
+    return NswShiftSegment(
+        shift.shift_id,
+        instant,
+        instant,
+        rate,
+        multiplier,
+        Fraction(),
+        Fraction(),
+        hours,
+    )
+
+
+def _balance_segment(
+    parts: list[NswShiftSegment],
+    at: datetime | None,
+) -> NswShiftSegment:
+    """Select a reviewed rate from a paid portion of a split start."""
+    if (at is not None) != (len(parts) > 1):
+        msg = "Specify a minimum valuation instant only for a split balance"
+        raise ValueError(msg)
+    if at is None:
+        return parts[0]
+    when = at.astimezone(UTC)
+    for part in parts:
+        if part.starts_at <= when < part.ends_at:
+            return part
+    msg = "The minimum valuation instant must fall inside a paid segment"
+    raise ValueError(msg)
+
+
+def _start_balance(
+    shift: NswOrdinaryShift,
+    parts: list[NswShiftSegment],
+    request: NswNursingShiftsRequest,
+) -> None:
+    """Apply the two-hour minimum once, apart from worked holiday premiums."""
+    worked = sum((part.worked_hours for part in parts), Fraction())
+    minimum = shift.minimum
+    if not request.short_week or worked >= _START_MINIMUM:
+        if minimum is not None:
+            msg = "No start minimum applies to this employment basis or duration"
+            raise ValueError(msg)
+        return
+    if minimum is None:
+        msg = "A short shift needs a reviewed minimum rate"
+        raise ValueError(msg)
+    part = _balance_segment(parts, minimum.at)
+    if minimum.rate == "segment":
+        if part.rate == "holiday":
+            msg = "Do not extend a worked holiday premium to a start minimum"
+            raise ValueError(msg)
+        multiplier = part.multiplier
+    else:
+        weekday_loading = request.basis == "casual_under_38h" and part.rate in (
+            "ordinary",
+            "shift",
+        )
+        multiplier = Fraction(11 if weekday_loading else 10, 10)
+    parts.append(
+        _payment(
+            shift,
+            part.starts_at,
+            _START_MINIMUM - worked,
+            multiplier,
+            "start_minimum",
+        ),
+    )
+
+
+def _cancelled_casual(
+    shift: NswOrdinaryShift,
+    parts: list[NswShiftSegment],
+    at: datetime | None,
+) -> list[NswShiftSegment]:
+    """Compare the first two scheduled paid hours, never a worked start."""
+    scheduled = sum((part.worked_hours for part in parts), Fraction())
+    balance = max(Fraction(), _START_MINIMUM - scheduled)
+    if not balance and at is not None:
+        msg = "No unallocated cancellation balance"
+        raise ValueError(msg)
+    chosen = _balance_segment(parts, at) if balance else None
+    return [
+        _payment(
+            shift,
+            part.starts_at,
+            part.worked_hours + (balance if part is chosen else 0),
+            part.multiplier,
+            "cancelled_" + part.rate,
+        )
+        for part in parts
+    ]
+
+
+def _cancelled_payment(
+    request: NswNursingShiftsRequest,
+    shift: NswOrdinaryShift,
+    notice: NswCancellation,
+    change: datetime | None,
+) -> list[NswShiftSegment]:
+    """Separate the two employer notice thresholds and their salary bases."""
+    _check_dates(shift, request.calendar)
+    casual = request.basis == "casual_under_38h"
+    if casual:
+        expected = "casual_engagement"
+    elif request.basis == "permanent_part_time":
+        expected = "additional_part_time"
+    else:
+        expected = "rostered_overtime"
+    if (
+        notice.kind != expected
+        or shift.minimum is not None
+        or shift.holiday_election is not None
+    ):
+        msg = (
+            "Require a matching cancellation without a worked minimum or holiday choice"
+        )
+        raise ValueError(msg)
+    cancelled = notice.notified_at.astimezone(UTC)
+    if not notice.rostered_at.astimezone(UTC) < cancelled < shift.starts_at:
+        msg = "Require employer notice after rostering and before the scheduled start"
+        raise ValueError(msg)
+    late = shift.starts_at - cancelled < (2 * _HOUR if casual else _PRIOR_DAY)
+    if casual and late:
+        parts = _paid_segments(request, shift, change, set())
+        return _cancelled_casual(shift, parts, notice.balance_at)
+    if (
+        notice.balance_at is not None
+        or shift.unpaid_meals
+        or shift.meal_review is not None
+    ):
+        msg = "No balance or meal allocation for base-only or timely cancellations"
+        raise ValueError(msg)
+    return [
+        _payment(
+            shift,
+            shift.starts_at,
+            Fraction(4 if late else 0),
+            Fraction(1),
+            "cancelled_base" if late else "timely_notice",
+        ),
+    ]
+
+
 def _ordinary_segments(
     request: NswNursingShiftsRequest,
     change: datetime | None,
 ) -> list[NswShiftSegment]:
-    casual = request.basis == "casual_under_38h"
-    short_week = casual or request.basis == "permanent_part_time"
     elected_dates: set[date] = set()
     rows: list[NswShiftSegment] = []
     for shift in request.shifts:
-        paid = _shift_parts(shift, request.calendar, short_week=short_week)
-        holidays = {
-            a: _hours(b - a) for a, b in paid if _holiday_at(a, request.calendar)
-        }
-        extra_hours = _holiday_balance(request, shift, holidays, elected_dates)
-        for start, end in paid:
-            day = start.astimezone(_SYDNEY).weekday()
-            extra = Fraction()
-            if start in holidays:
-                cash = shift.holiday_election == "cash"
-                kind = "holiday"
-                factor = Fraction(5 if casual or cash else 3, 2)
-                if start == next(reversed(holidays)):
-                    extra = extra_hours
-            elif day == SUNDAY:
-                kind, factor = "sunday", Fraction(7, 4)
-            elif day == SATURDAY:
-                kind, factor = "saturday", Fraction(3, 2)
-            else:
-                premium = _shift_premium(shift, short_week=short_week, change=change)
-                kind = "shift" if premium else "ordinary"
-                factor = 1 + premium + Fraction(casual, 10)
-            rows.append(
-                NswShiftSegment(
-                    shift.shift_id,
-                    start,
-                    end,
-                    kind,
-                    factor,
-                    _hours(end - start),
-                    extra,
-                ),
-            )
+        if shift.cancellation is not None:
+            rows.extend(_cancelled_payment(request, shift, shift.cancellation, change))
+        else:
+            parts = _paid_segments(request, shift, change, elected_dates)
+            _start_balance(shift, parts, request)
+            rows.extend(parts)
     return rows
 
 
@@ -953,7 +1159,13 @@ def price_nsw_nursing_shifts(
     change = _night_change(release, request.night_periods)
     segments = _ordinary_segments(request, change)
     quantities = tuple(
-        _salary_quantity(release, request, s.shift_id, s.starts_at, s.weighted_hours)
+        _salary_quantity(
+            release,
+            request,
+            s.shift_id if s.worked_hours else f"payment:{s.shift_id}",
+            s.starts_at,
+            s.weighted_hours,
+        )
         for s in segments
     )
     return NswNursingShiftsResult(

@@ -4419,3 +4419,27 @@ The source record stays unresolved. Check management exclusions,
 salary additions, employment basis, payroll dates, paid breaks,
 holiday substitutions and actual elections before applying any amount.
 The comparison excludes special rosters, saved terms and overtime.
+
+### NSW nursing minimum payment evidence — 18 December 2026
+
+- [x] Check the held edition for short starts, cancellations, notice boundaries and interaction with premiums.
+
+Checked 15 passages and table entries on seven pages in both retained
+extractions of the [held C10152 edition](https://www.health.nsw.gov.au/careers/conditions/Awards/nurses.pdf#page=40).
+The PDF matched the registered digest. Clause 29 Part I(iii) and
+Part II A(ii) on pages 40–42 distinguish two hours of minimum pay
+per start from actual attendance. Part I(v) and Part II A(v) separate
+holiday work and elections. Clause 15(iv) on page 30 covers weekend
+substitution. The comparison uses the same weekly row on page 95.
+
+Clause 25(x) on page 38 and clause 29 Part I(xi) on page 41 cover
+cancellation of rostered overtime and an additional part-time shift.
+Both use less than 24 hours of notice and four hours of ordinary pay.
+Part II A(vi) on page 42 uses less than two hours of notice and two
+hours at the rates that would have applied to the casual engagement.
+
+The [costing cases](../workforce-conditions-costing-v2_20261106/plan.md#nsw-nursing-minimum-payments--18-december-2026)
+use reviewed assumptions for allocating a balance across rate changes.
+The held wording alone does not select an instant for a split balance.
+Confirm the employer, engagement, notice history, payroll treatment and
+any saved terms under Part IV on page 44. Source status is unchanged.
