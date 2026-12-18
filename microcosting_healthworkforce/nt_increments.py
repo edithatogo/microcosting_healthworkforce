@@ -268,3 +268,73 @@ def price_nt_increments(
             ),
         )
     return NTIncrementResult(request, steps, price_units(release, tuple(quantities)))
+
+
+_FULL_MINUTES = 38 * 60 * 2
+_FORTNIGHT_DAYS = 14
+
+
+class NTShiftRoster(QuoteModel):
+    """One reviewed 38-hour role under clauses 35.6-7, 69 and 70."""
+
+    starts_on: date
+    weekly_role_minutes: Literal[2280]
+    contracted_minutes: int = Field(gt=0, le=_FULL_MINUTES)
+    shiftworker: bool
+    salary_basis: Literal["schedule_11_only"]
+    evidence: str
+
+
+class NTShiftSalaryRequest(QuoteModel):
+    """Ordinary shares already include the part-time fraction."""
+
+    mode: Literal["nt_shift_salary"]
+    roster: NTShiftRoster
+    ordinary: NTIncrementRequest
+
+    @model_validator(mode="after")
+    def allocation(self) -> Self:
+        """Reject mismatched appointments and excess or out-of-period shares."""
+        roster = self.roster
+        full = self.ordinary.history.employment == "full_time"
+        if not roster.shiftworker or full != (
+            roster.contracted_minutes == _FULL_MINUTES
+        ):
+            msg = "Require a shiftworker roster matching the employment basis"
+            raise ValueError(msg)
+        allocated = Fraction()
+        for event in self.ordinary.events:
+            if not 0 <= (event.valued_on - roster.starts_on).days < _FORTNIGHT_DAYS:
+                msg = "Ordinary salary must fall within the reviewed fortnight"
+                raise ValueError(msg)
+            allocated += event.fortnight_share
+        if allocated * _FULL_MINUTES > roster.contracted_minutes:
+            msg = "Allocated salary exceeds contracted minutes for this fortnight"
+            raise ValueError(msg)
+        return self
+
+
+@dataclass(frozen=True)
+class NTShiftSalaryResult:
+    """Keep the salary ledger and shift allowance separate from penalties."""
+
+    roster: NTShiftRoster
+    ordinary: NTIncrementResult
+    allowance: Fraction
+    total: Fraction
+
+
+def price_nt_shift_salary(
+    release: UnitQuoteRelease,
+    request: NTShiftSalaryRequest,
+) -> NTShiftSalaryResult:
+    """Calculate 3.4% once on the allocated salary, including any point changes."""
+    request = NTShiftSalaryRequest.model_validate_json(request.model_dump_json())
+    ordinary = price_nt_increments(release, request.ordinary)
+    allowance = ordinary.prices.total * Fraction(17, 500)
+    return NTShiftSalaryResult(
+        request.roster,
+        ordinary,
+        allowance,
+        ordinary.prices.total + allowance,
+    )

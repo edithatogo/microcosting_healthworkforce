@@ -13,9 +13,15 @@ from microcosting_healthworkforce.nt_dental import price_nt_dental
 from microcosting_healthworkforce.nt_increments import (
     NTIncrementHistory,
     NTIncrementRequest,
+    NTShiftSalaryRequest,
     price_nt_increments,
+    price_nt_shift_salary,
 )
-from microcosting_healthworkforce.unit_quotes_cli import NTIncrementRun, main
+from microcosting_healthworkforce.unit_quotes_cli import (
+    NTIncrementRun,
+    NTShiftSalaryRun,
+    main,
+)
 from tests.checks import assert_that
 from tests.test_nt_dental import dental_case, dental_rates, dental_request
 from tests.test_unit_quotes_cli import inputs
@@ -301,3 +307,93 @@ def test_different_edition_cannot_supply_the_salary() -> None:
     )
     with pytest.raises(ValueError, match="Schedule 11"):
         price_nt_increments(other, _events())
+
+
+def _shift(**changes: object) -> NTShiftSalaryRequest:
+    return NTShiftSalaryRequest.model_validate(
+        {
+            "mode": "nt_shift_salary",
+            "ordinary": _events(),
+            "roster": {
+                "starts_on": _DAY_BEFORE,
+                "weekly_role_minutes": 2280,
+                "contracted_minutes": 2280,
+                "shiftworker": True,
+                "salary_basis": "schedule_11_only",
+                "evidence": "Fictional reviewed roster and salary basis",
+                **changes,
+            },
+        },
+    )
+
+
+def test_shift_salary_split_at_increment(tmp_path: Path) -> None:
+    """A half-time appointment splits across two salaries without another FTE factor."""
+    request = _shift()
+    body = request.model_dump_json()
+    args, path = inputs(tmp_path, body, _technical())
+    main(args)
+    run = TypeAdapter(NTShiftSalaryRun).validate_json(path.read_bytes())
+    assert_that(run.request_sha256 == sha256(body.encode()).hexdigest())
+    assert_that(run.result == price_nt_shift_salary(_technical(), request))
+    expected = Fraction((63957 + 65258) * 3, 313)
+    assert_that(run.result.ordinary.prices.total == expected)
+    assert_that(run.result.allowance == expected * Fraction(34, 1000))
+    assert_that(run.result.total == expected * Fraction(1034, 1000))
+
+
+def test_shift_salary_full_time_and_partial_cost() -> None:
+    """Use only the allocated salary even for a full-time appointment."""
+    req = _shift()
+    partial = req.ordinary.model_copy(update={"history": _history()})
+    roster = req.roster.model_copy(update={"contracted_minutes": 4560})
+    full = req.model_copy(update={"ordinary": partial, "roster": roster})
+    result = price_nt_shift_salary(_technical(), full)
+    assert_that(
+        result.allowance == price_nt_shift_salary(_technical(), _shift()).allowance,
+    )
+    event = partial.events[0].model_copy(update={"fortnight_share": Fraction(1)})
+    whole = partial.model_copy(update={"events": (event,)})
+    result = price_nt_shift_salary(
+        _technical(),
+        full.model_copy(update={"ordinary": whole}),
+    )
+    assert_that(result.allowance == Fraction(63957 * 12 * 34, 313 * 1000))
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"shiftworker": False},
+        {"weekly_role_minutes": 2205},
+        {"weekly_role_minutes": 2250},
+        {"contracted_minutes": 2279},
+        {"contracted_minutes": 4560},
+        {"contracted_minutes": 0},
+        {"contracted_minutes": 4561},
+        {"salary_basis": "loaded"},
+        {"evidence": " "},
+        {"starts_on": _DUE},
+        {"starts_on": date(2026, 8, 18)},
+    ],
+)
+def test_shift_salary_requires_reviewed_fortnight(change: dict[str, object]) -> None:
+    """Reject a wrong role, excess share, unsafe base or out-of-period allocation."""
+    with pytest.raises(
+        ValueError,
+        match=r"shift|roster|review|salary|fortnight|minutes|blank|employment",
+    ):
+        price_nt_shift_salary(_technical(), _shift(**change))
+
+
+def test_shift_salary_rechecks_copied_roster() -> None:
+    """A copied roster cannot bypass the rule or the contract cap."""
+    req = _shift()
+    for change in (
+        {"weekly_role_minutes": 2205},
+        {"shiftworker": False},
+        {"evidence": " "},
+    ):
+        edited = req.model_copy(update={"roster": req.roster.model_copy(update=change)})
+        with pytest.raises(ValueError, match=r"shift|roster|blank|minutes"):
+            price_nt_shift_salary(_technical(), edited)

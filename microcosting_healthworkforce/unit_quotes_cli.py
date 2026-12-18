@@ -46,7 +46,10 @@ from microcosting_healthworkforce.nt_dental import (
 from microcosting_healthworkforce.nt_increments import (
     NTIncrementRequest,
     NTIncrementResult,
+    NTShiftSalaryRequest,
+    NTShiftSalaryResult,
     price_nt_increments,
+    price_nt_shift_salary,
 )
 from microcosting_healthworkforce.nt_medical_meals import (
     NTMedicalMealRequest,
@@ -186,6 +189,7 @@ type QuoteRequest = Annotated[
     | SaMedicareRecallRequest
     | NTDentalRequest
     | NTIncrementRequest
+    | NTShiftSalaryRequest
     | NTAnnualRequest
     | NTRuralRetentionRequest
     | NTCallbackRequest
@@ -333,6 +337,15 @@ class NTIncrementRun(_QuoteRun):
 
 
 @dataclass(frozen=True)
+class NTShiftSalaryRun(_QuoteRun):
+    """Retain the fortnight, reviewed ordinary salary and separate allowance."""
+
+    mode: Literal["nt_shift_salary"]
+    as_of: None
+    result: NTShiftSalaryResult
+
+
+@dataclass(frozen=True)
 class NTDentalRun(_QuoteRun):
     """Keep reviewed dental assessments with the ordinary time ledger."""
 
@@ -445,9 +458,17 @@ def _advancement_run(
 
 def _nt_allowance_run(
     release: UnitQuoteRelease,
-    request: NTAnnualRequest | NTRuralRetentionRequest,
+    request: NTAnnualRequest | NTRuralRetentionRequest | NTShiftSalaryRequest,
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, NTShiftSalaryRequest):
+        return NTShiftSalaryRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_shift_salary(release, request),
+        )
     if isinstance(request, NTAnnualRequest):
         return NTAnnualRun(
             1,
@@ -692,7 +713,10 @@ def main(argv: list[str] | None = None) -> int:
             ),
         ):
             run = _nt_duty_run(release, request, request_sha256)
-        elif isinstance(request, NTAnnualRequest | NTRuralRetentionRequest):
+        elif isinstance(
+            request,
+            NTAnnualRequest | NTRuralRetentionRequest | NTShiftSalaryRequest,
+        ):
             run = _nt_allowance_run(release, request, request_sha256)
         elif isinstance(
             request,
