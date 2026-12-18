@@ -2149,3 +2149,72 @@ derived under these scenario rules are analyst assumptions.
 - **Trips.** Enter each positive distance once. The minimum applies
   only when all four travel facts hold. Keep other reimbursements
   and any higher agreed amount separate.
+
+## Health industry annual leave
+
+Use `health_leave` with the units CLI, or call `price_health_leave`
+with a reviewed release and `HealthLeaveRequest`. Supply one complete
+period of paid annual leave for a full-time or part-time appointment.
+Enter the roster that would have applied, excluding unpaid breaks.
+Set `shiftworker` from the reviewed appointment. Mark each paid portion
+with `shiftwork` according to the original shift. Check the
+[clause references](../conductor/tracks/workforce-source-coverage_20261106/plan.md#health-industry-annual-leave-evidence--19-december-2026)
+before choosing those flags.
+
+```json
+{
+  "calendar": {
+    "calendar_id": "fictional-calendar",
+    "citation": "Fictional December calendar",
+    "complete": true,
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-01-01",
+    "holidays": [],
+    "jurisdiction": "QLD",
+    "locality": "Brisbane",
+    "source_id": "calendar",
+    "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "timezone": "Australia/Brisbane"
+  },
+  "eligibility_verified": true,
+  "employment_type": "full_time",
+  "history_complete": true,
+  "intervals": [
+    {
+      "ends_at": "2026-12-05T02:00:00+10:00",
+      "shiftwork": true,
+      "starts_at": "2026-12-04T22:00:00+10:00"
+    }
+  ],
+  "mode": "health_leave",
+  "ordinary_basis": "quoted_base",
+  "quantity_kind": "analyst_assumption",
+  "rate_basis": "published_hourly",
+  "review": "Fictional complete roster and approved annual leave",
+  "shiftworker": true
+}
+```
+
+- Supply `ma000027-minimum-hourly` for every leave date. Use
+  `ordinary_basis` of `minimum` when it is also the employee's base.
+  For `quoted_base`, supply a dated `ma000027-base-hourly` quote at
+  least equal to the minimum, with its own verified source.
+- With `published_hourly`, the example needs the
+  `ma000027-ordinary-weekday_shift` and `ma000027-ordinary-weekend`
+  hourly columns. Only the excess over the minimum enters the comparison.
+  With `exact_multipliers`, use 15% of the minimum for qualifying weekday
+  shifts and 50% for weekend hours. These premiums never stack.
+- The calculation splits elapsed time at local midnight and holiday
+  boundaries. Settle `excluded_holiday_hours` separately. A request
+  must have at least one eligible portion. Observed periods must be
+  known by the release date.
+- The result includes ordinary pay once. For a shiftworker, the higher
+  of the two amounts across the whole period sets `loading`. Otherwise
+  only the 17.5% loading applies. Add only `loading` to an existing
+  ledger that already includes ordinary leave pay.
+
+In this fictional [installed example](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#health-industry-annual-leave-replay--19-december-2026),
+four hours at AUD 32.50 give AUD 130 ordinary pay. At the AUD 29.11
+minimum the percentage loading is AUD 20.377. Two weekday shift hours
+and two Saturday hours give AUD 37.86 using the printed columns.
+The total is AUD 167.86. No additional leave balance is inferred.

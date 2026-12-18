@@ -4789,3 +4789,21 @@ substitutes for the underlying account.
 The calculations require separate confirmation of the appointment,
 scope, amount and supporting evidence. Keep private accounts outside
 the repository. The public source record remains unresolved.
+
+### Health industry annual leave evidence — 19 December 2026
+
+Rechecked the [retained MA000027 consolidation](../../reviews/workforce-national-award-sources.json)
+for the [annual leave comparison](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-annual-leave-replay--19-december-2026).
+Confirm the applicable scope, classification, first full pay period
+and roster before using any figures. The record remains unresolved.
+
+| Reference | Evidence for the comparison |
+| --- | --- |
+| Definition of shiftworker and 13.2 | Check regular work outside the applicable day-worker span. Record the reviewed status used for 27.3. The additional-week test in 27.2 is separate. |
+| 26.1(a), 26.3(a) and (c) | Review the original shift start and finish. The weekend column replaces the weekday shift column. Keep public holidays separate. |
+| 27.3(a)–(b) and note | Keep any higher base in ordinary leave pay. Apply 17.5% to the minimum. For a shiftworker compare that amount once against the weekend and shift premiums forgone during the period. |
+| C.1.1, general support Level 3 | Minimum AUD 29.11, weekend AUD 43.67 and weekday shift AUD 33.48 per hour. The printed and exact percentage methods can differ. |
+
+Review the choice of penalty basis, any contractual offsets and the
+holiday calendar independently. The fictional comparisons do not
+establish additional leave, holiday pay or an entitlement to payment.
