@@ -344,6 +344,38 @@ duty. Casual holiday work remains unresolved. Clauses 42.2(c) and 42.3(i)
 specify a casual rate while clause 51.3 has a different rate and minimum.
 Obtain the authoritative interpretation before applying either to a casual.
 
+### Queensland Ambulance full-time increment
+
+Use `qas_increment` to cost one reviewed advance within Level 2 Band 2.
+For a single rate, keep using [ordinary fortnights](#queensland-ambulance-ordinary-fortnights).
+For two rates, pass the current release to the units CLI or to
+`microcosting_healthworkforce.qas_ordinary.price_qas_increment`.
+The request needs the following fields.
+
+| Field | Input |
+| --- | --- |
+| `mode` | `qas_increment` |
+| `roster` | One complete `qas_ordinary` request with the current quote ID. Use consecutive `full_time_40` or `requested_38` fortnights and one calendar where needed. Record the reviewed assumptions in `basis`. |
+| `current_since` | First day of continuous full-time service at the current step. The change needs at least 12 months there. |
+| `effective_on` | Reviewed first day at the next step. Supply at least one whole fortnight on each side. |
+| `review` | `manager_certified_continuous_full_time` assumes certified ordinary service, performance and conduct. |
+| `requirements` | Confirm the destination requirements with `qualified_acp` for steps 2–5 or `senior_acp` for 6–7. |
+| `next_release`, `next_quote_id` | Separately scoped release and fortnight quote for the next step. Use distinct IDs, the same knowledge date and the same held wage edition. |
+
+In the [fictional step 5 to 6 case](../tests/test_qas_ordinary.py), the
+second fortnight starts on 5 October 2026. Eight holiday hours add 12
+ordinary-rate hours under the [reviewed calendar](#queensland-ambulance-holiday-calendar).
+The two fortnights cost `3941 + 4031 × 88/76` AUD. Each credits four
+hours separately. Use `result.total` once. Its two components are
+`result.before.ledger.total` and `result.after.ledger.total`.
+
+Confirm the appointment, service, assessment and date independently.
+The [agreement](https://www.qirc.qld.gov.au/sites/default/files/2025-12/2025_cb140.pdf#page=11)
+covers progression in clause 21 and Schedule 3 (PDF pp. 48 and 53).
+The boundary is a costing restriction. This method cannot decide
+eligibility, infer advancement, split a fortnight, credit higher duties
+or calculate deferred or backdated changes.
+
 ### Queensland Ambulance night coverage
 
 Use `qas_night_coverage` for the standalone clause 26.2 allowance on a

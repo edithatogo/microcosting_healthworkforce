@@ -4935,3 +4935,22 @@ contract boundaries. Four invalid requests produced no output.
 Earlier ordinary, deferred and dental results matched byte for byte.
 The guide example returned an allowance of exactly 1,664,079/78,250
 AUD. Workbook and source export hashes were unchanged.
+
+### QAS full-time increment — 18 December 2026
+
+- [x] Cost one reviewed Band 2 step between complete full-time fortnights.
+
+Commit `b83dc5733be857071cd8abb9700ddc80537a8fd1` reuses
+[ordinary pricing for both rates](../../../docs/unit_quote_cli.md#queensland-ambulance-full-time-increment).
+The request binds one calendar and two scoped releases. The
+[service and assessment inputs](../workforce-source-coverage_20261106/plan.md#qas-increment-evidence--18-december-2026)
+are assumptions for a fictional appointment. Split periods, backdating
+and actual eligibility remain outside this method.
+
+On Python 3.15.2, 70 focused tests passed. The installed CLI and API
+matched independent fractions for all six adjacent steps under both
+leave treatments. Each comparison priced three fortnights with a
+holiday on the change date. Fourteen invalid CLI cases wrote no result.
+The prior ordinary, holiday and night outputs remained byte-identical.
+The installed package reproduced the 99-file report without changing
+the workbook, source releases or screening decisions.
