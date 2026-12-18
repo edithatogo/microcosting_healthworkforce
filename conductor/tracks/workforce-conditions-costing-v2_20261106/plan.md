@@ -957,6 +957,8 @@ reproduced the documented synthetic receipt and the three source examples.
     workbook lineage. No comparison authorises a payment or PSA prior.
   - [x] Link the MA000027 ordinary-hour and penalty tables to five pay points.
     See the [installed replay](#health-industry-ordinary-hours--19-december-2026).
+  - [x] Price MA000027 overtime and eligible after-departure recalls in the API and CLI.
+    See the [installed calculations](#health-industry-overtime-and-recall--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5197,3 +5199,27 @@ multipliers after rounding the hourly product to cents with half
 cents rounded up. There were 52 half-cent ties across 26 rows.
 This comparison leaves the exact ledger and payroll rounding policy
 unchanged. No ordinary penalty was added to an overtime price.
+
+### Health industry overtime and recall — 19 December 2026
+
+Implementation `f0a1546ceec6` prices
+[eligible overtime](../workforce-source-coverage_20261106/plan.md#health-industry-overtime-evidence--19-december-2026)
+through the [Python and CLI interfaces](../../../docs/unit_quote_cli.md#health-industry-overtime-and-recall).
+The NSW and national calculations share elapsed-time, holiday and tier
+arithmetic. Each retains its source, wage basis and recall minimum.
+
+On Python 3.15.2, 127 focused tests passed. A clean wheel reproduced
+225 synthetic series of five duties across 45 pay points. Each series
+included two separate returns, Saturday overtime, Sunday and a fictional
+holiday. All 1,125 duty totals matched independent calculations. All five
+CLI comparisons matched the API. The CLI rejected a casual request for
+a printed table without creating output. Nineteen retained NSW CLI
+outputs matched byte for byte.
+
+For the two-hour weekday recall, 26 of 45 printed-price comparisons
+were one cent higher than exact multiplication. The other 19 matched.
+The selected grouping requires review of each fresh departure. Paid
+shortfalls do not count as work. This does not resolve actual eligibility,
+short-rest payments or the employer's rounding convention.
+Private replay receipt SHA-256
+`715a2596ec87c1dc3b09acc8474eb3059689a00fda268c10ad31751d3f650e78`.

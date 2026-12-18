@@ -4601,3 +4601,34 @@ Both transitional tables end on 31 December 2026. The
 [installed replay](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-ordinary-hours--19-december-2026)
 preserves all 576 default exclusions. The 16 reception references still
 require employer and duties review.
+
+### Health industry overtime evidence — 19 December 2026
+
+Rechecked the [held MA000027 consolidation](../../reviews/workforce-national-award-sources.json)
+against two text extractions. The register keeps applicability unresolved.
+For each appointment review the employment basis and clause 25.1
+trigger, including agreed changes to part-time hours. The
+[ordinary-hour comparisons](#health-industry-hourly-evidence--19-december-2026)
+use separate columns.
+
+| Input to the cost comparison | Full-time and part-time | Casual |
+| --- | ---: | ---: |
+| Monday to Saturday, first two hours | 150% | 187.5% |
+| Monday to Saturday, later hours | 200% | 250% |
+| Sunday | 200% | 250% |
+| Public holiday | 250% | 312.5% |
+
+Clauses 25.2–25.3 give total percentages of the minimum hourly rate.
+The casual column equals the first column multiplied by 1.25. The
+[calculation](../../../docs/unit_quote_cli.md#health-industry-overtime-and-recall)
+does not add clause 26 penalties. C.1.4–C.1.6 and C.2.2 supply 180
+full-time and part-time comparison amounts. The casual comparison uses
+the clause percentages alone.
+
+Clause 25.6 gives a two-hour payment minimum for an eligible return
+after leaving the premises. The separate-return grouping and the
+allocation of a shortfall across price changes are modelling decisions.
+Clause 25.7 calls for a paid 20-minute break after each four hours
+when work must continue. Check that the supplied paid interval includes
+those breaks. Clauses 25.4–25.5 need separate rest and time-off review.
+No appointment, payroll ruling or new source acquisition is recorded.
