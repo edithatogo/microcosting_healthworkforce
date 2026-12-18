@@ -65,6 +65,22 @@
       "amounts_aud": {
         "week": "1308.80",
         "hour": "34.44"
+      },
+      "ordinary_rates": {
+        "full_time_and_part_time": {
+          "citation": "Schedule C.2.1, AQF Level 7—1st year.",
+          "weekday": "34.44",
+          "weekend": "51.66",
+          "public_holiday": "86.10",
+          "weekday_shift": "39.61"
+        },
+        "casual": {
+          "citation": "Schedule C.2.3, AQF Level 7—1st year.",
+          "weekday": "43.05",
+          "weekend": "60.27",
+          "public_holiday": "94.71",
+          "weekday_shift": "48.22"
+        }
       }
     },
     {
@@ -79,7 +95,23 @@
         "week": "1106.20",
         "hour": "29.11"
       },
-      "last_published_day": "2026-12-31"
+      "last_published_day": "2026-12-31",
+      "ordinary_rates": {
+        "full_time_and_part_time": {
+          "citation": "Schedule C.1.2, Level 3.",
+          "weekday": "29.11",
+          "weekend": "43.67",
+          "public_holiday": "72.78",
+          "weekday_shift": "33.48"
+        },
+        "casual": {
+          "citation": "Schedule C.1.8, Level 3.",
+          "weekday": "36.39",
+          "weekend": "50.94",
+          "public_holiday": "80.05",
+          "weekday_shift": "40.75"
+        }
+      }
     },
     {
       "candidate_id": "ma000027-pathology-collector-level5-20260701",
@@ -93,7 +125,23 @@
         "week": "1157.20",
         "hour": "30.45"
       },
-      "last_published_day": "2026-12-31"
+      "last_published_day": "2026-12-31",
+      "ordinary_rates": {
+        "full_time_and_part_time": {
+          "citation": "Schedule C.1.3, Level 5.",
+          "weekday": "30.45",
+          "weekend": "45.68",
+          "public_holiday": "76.13",
+          "weekday_shift": "35.02"
+        },
+        "casual": {
+          "citation": "Schedule C.1.9, Level 5.",
+          "weekday": "38.06",
+          "weekend": "53.29",
+          "public_holiday": "83.74",
+          "weekday_shift": "42.63"
+        }
+      }
     },
     {
       "candidate_id": "ma000027-health-industry-cleaner-level1-20260701",
@@ -106,6 +154,51 @@
       "amounts_aud": {
         "week": "1024.70",
         "hour": "26.97"
+      },
+      "ordinary_rates": {
+        "full_time_and_part_time": {
+          "citation": "Schedule C.1.1, Level 1.",
+          "weekday": "26.97",
+          "weekend": "40.46",
+          "public_holiday": "67.43",
+          "weekday_shift": "31.02"
+        },
+        "casual": {
+          "citation": "Schedule C.1.7, Level 1.",
+          "weekday": "33.71",
+          "weekend": "47.20",
+          "public_holiday": "74.17",
+          "weekday_shift": "37.76"
+        }
+      }
+    },
+    {
+      "candidate_id": "ma000027-receptionist-level3-20260701",
+      "classification": "Health-industry receptionist, Support Services Level 3",
+      "source_id": "ma000027-official-award-source-20261201",
+      "source_sha256": "0a35755a0bd01020ff71218b29a7c10e6240a4b4cccfd53d0ae3c6967b5dff74",
+      "citation": "Clause 16.2(a), Level 3, and Schedule A.1.3(b)–(c), routine clerical duties and indicative receptionist role.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1106.20",
+        "hour": "29.11"
+      },
+      "ordinary_rates": {
+        "full_time_and_part_time": {
+          "citation": "Schedule C.1.1, Level 3.",
+          "weekday": "29.11",
+          "weekend": "43.67",
+          "public_holiday": "72.78",
+          "weekday_shift": "33.48"
+        },
+        "casual": {
+          "citation": "Schedule C.1.7, Level 3.",
+          "weekday": "36.39",
+          "weekend": "50.94",
+          "public_holiday": "80.05",
+          "weekday_shift": "40.75"
+        }
       }
     },
     {
@@ -209,7 +302,8 @@
         "ma000027-physiotherapist-aqf7-year1-20261001",
         "ma000027-dental-assistant-level3-20260701",
         "ma000027-pathology-collector-level5-20260701",
-        "ma000027-health-industry-cleaner-level1-20260701"
+        "ma000027-health-industry-cleaner-level1-20260701",
+        "ma000027-receptionist-level3-20260701"
       ],
       "minutes_per_week": 2280,
       "basis": "full_time_ordinary",
@@ -300,7 +394,8 @@
         "ma000027-physiotherapist-aqf7-year1-20261001",
         "ma000027-dental-assistant-level3-20260701",
         "ma000027-pathology-collector-level5-20260701",
-        "ma000027-health-industry-cleaner-level1-20260701"
+        "ma000027-health-industry-cleaner-level1-20260701",
+        "ma000027-receptionist-level3-20260701"
       ],
       "rate": "7/40",
       "basis": "minimum_rate",
@@ -395,7 +490,8 @@
           "ma000027-physiotherapist-aqf7-year1-20261001",
           "ma000027-dental-assistant-level3-20260701",
           "ma000027-pathology-collector-level5-20260701",
-          "ma000027-health-industry-cleaner-level1-20260701"
+          "ma000027-health-industry-cleaner-level1-20260701",
+          "ma000027-receptionist-level3-20260701"
         ],
         "citation": "Clause 24.2.",
         "scope": "Employer contributions refer to the guarantee legislation for the linked health professional and support-service classifications."
@@ -588,7 +684,8 @@
           "ma000027-physiotherapist-aqf7-year1-20261001",
           "ma000027-dental-assistant-level3-20260701",
           "ma000027-pathology-collector-level5-20260701",
-          "ma000027-health-industry-cleaner-level1-20260701"
+          "ma000027-health-industry-cleaner-level1-20260701",
+          "ma000027-receptionist-level3-20260701"
         ],
         "basis": "minimum_hourly_rate",
         "day_profiles": {
@@ -667,7 +764,8 @@
         "ma000027-physiotherapist-aqf7-year1-20261001",
         "ma000027-dental-assistant-level3-20260701",
         "ma000027-pathology-collector-level5-20260701",
-        "ma000027-health-industry-cleaner-level1-20260701"
+        "ma000027-health-industry-cleaner-level1-20260701",
+        "ma000027-receptionist-level3-20260701"
       ],
       "citation": "MA000027 on-call allowance provisions.",
       "scope": "Employer-required on-call duty. Review the applicable day and the 24-hour or part-period allocation.",
@@ -868,7 +966,8 @@
       "wage_candidate_ids": [
         "ma000027-physiotherapist-aqf7-year1-20261001",
         "ma000027-dental-assistant-level3-20260701",
-        "ma000027-pathology-collector-level5-20260701"
+        "ma000027-pathology-collector-level5-20260701",
+        "ma000027-receptionist-level3-20260701"
       ],
       "citation": "Clauses 11.1–11.4.",
       "scope": "Review the 38 ordinary hours limit and pay point. Check the applicable transitional table and any retained minimum separately.",
