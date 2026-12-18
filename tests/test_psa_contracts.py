@@ -191,6 +191,9 @@ def test_api_and_runner_agree_on_seeded_valid_model(
         == {
             "parameter_sampling": "independent",
             "sharing": "common_across_rows",
+            "baseline_support": {
+                "rate": {"below": 0, "within": 2, "above": 0, "unknown": 0},
+            },
         },
     )
     assert_that(receipt["seed"] == simulation["seed"])
@@ -242,6 +245,21 @@ def test_workbook_reports_sampled_columns_without_retaining_draws(
         == {
             "parameter_sampling": "independent",
             "sharing": "common_across_rows",
+            "baseline_support": {
+                "super_rate": {"below": 0, "within": 1, "above": 1, "unknown": 0},
+                "productive_time_factor": {
+                    "below": 0,
+                    "within": 2,
+                    "above": 0,
+                    "unknown": 0,
+                },
+                "professional_development_allowance": {
+                    "below": 1,
+                    "within": 0,
+                    "above": 1,
+                    "unknown": 0,
+                },
+            },
             "productive_time_above_one_draws": 2,
             "productive_time_nonpositive_draws": 1,
             "allowance_positive_draws": 4,
@@ -251,6 +269,70 @@ def test_workbook_reports_sampled_columns_without_retaining_draws(
     )
     assert_that("draws_file" not in receipt)
     assert_that(not list(tmp_path.glob("*.jsonl")))
+
+
+@pytest.mark.parametrize(
+    ("distribution", "expected"),
+    [
+        ({"type": "triangular", "min": 0, "mode": 500, "max": 2000}, (1, 3, 1)),
+        ({"type": "gamma", "shape": 2, "scale": 50}, (1, 4, 0)),
+        ({"type": "uniform", "min": 500, "max": 500}, (2, 1, 2)),
+    ],
+)
+def test_baseline_support_counts_selected_inputs_once(
+    simulation: dict[str, Any],
+    tmp_path: Path,
+    distribution: dict[str, object],
+    expected: tuple[int, int, int],
+) -> None:
+    """Include endpoints and distinguish replaced null or nonfinite values."""
+    simulation["frame"] = pl.DataFrame(
+        {
+            "salary": [1.0] * 8,
+            "rate": [
+                -1.0,
+                0.0,
+                500.0,
+                2000.0,
+                2000.01,
+                None,
+                float("nan"),
+                float("inf"),
+            ],
+        },
+    )
+    simulation["scenarios"][0]["distribution"] = distribution
+    simulation["iterations"] = 3
+    assert_that(
+        execute("runner", simulation, tmp_path).equals(
+            execute("api", simulation, tmp_path),
+        ),
+    )
+    receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
+    below, within, above = expected
+    assert_that(
+        receipt["draw_application"]["baseline_support"]["rate"]
+        == {"below": below, "within": within, "above": above, "unknown": 3},
+    )
+
+
+def test_missing_baselines_do_not_count_as_zero(
+    scoped: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """An untyped missing column can be replaced but supplies no prior amounts."""
+    scoped["frame"] = scoped["frame"].with_columns(pl.lit(None).alias("training"))
+    allowance = scoped["scenarios"][1]
+    allowance.pop("application")
+    allowance["sharing"] = sharing("jurisdiction")
+    execute("runner", scoped, tmp_path)
+    receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
+    info = receipt["draw_application"]
+    assert_that(
+        info["baseline_support"]["professional_development_allowance"]
+        == {"below": 0, "within": 0, "above": 0, "unknown": 3},
+    )
+    assert_that("allowance_zero_baseline_rows" not in info)
 
 
 def test_builtin_psa_reuses_a_plan_per_declared_model(
@@ -430,6 +512,10 @@ def test_scoped_application_matches_by_identity_and_reports_affected_rows(
     application = receipt["draw_application"]
     assert_that(application["sharing"] == "common_across_selected_rows")
     assert_that(application["allowance_zero_baseline_rows"] == 1)
+    assert_that(
+        application["baseline_support"]["professional_development_allowance"]
+        == {"below": 1, "within": 0, "above": 0, "unknown": 0},
+    )
     assert_that(application["distinct_baseline_super_rates"] == 1)
     assert_that(
         application["scopes"]["super_rate"]
@@ -643,6 +729,24 @@ def test_productive_time_multiplier_preserves_rows_and_raw_draws(
     assert_that(
         [json.loads(s)["values_by_column"]["time"] for s in archive.splitlines()]
         == factors.tolist(),
+    )
+
+
+def test_productive_time_compares_multiplier_with_one(
+    productivity: dict[str, Any],
+    tmp_path: Path,
+) -> None:
+    """A multiplier of one preserves either baseline even when both are below 0.95."""
+    productivity["scenarios"][0]["distribution"] = {
+        "type": "uniform",
+        "min": 0.95,
+        "max": 1.05,
+    }
+    execute("runner", productivity, tmp_path)
+    receipt = json.loads((tmp_path / "psa_provenance.json").read_text())
+    assert_that(
+        receipt["draw_application"]["baseline_support"]["productive_time_factor"]
+        == {"below": 0, "within": 2, "above": 0, "unknown": 0},
     )
 
 
