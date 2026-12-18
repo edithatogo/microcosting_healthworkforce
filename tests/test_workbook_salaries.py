@@ -9,6 +9,7 @@ import pytest
 from pydantic import JsonValue, TypeAdapter
 
 from microcosting_healthworkforce import source_coverage_handoff
+from microcosting_healthworkforce.condition_candidates import PublishedWageCandidates
 from microcosting_healthworkforce.source_coverage_handoff import (
     load_coverage_handoff,
 )
@@ -23,6 +24,8 @@ from microcosting_healthworkforce.workbook_catalog import (
 from microcosting_healthworkforce.workbook_salaries import (
     HISTORICAL_WAGES,
     SalaryRow,
+    SalarySearch,
+    find_salary_matches,
     review_salaries,
 )
 from tests.checks import assert_that
@@ -166,6 +169,7 @@ def test_same_salary_links_in_both_reports(
         follow_data["workbook_references"],
     )
     data = _DOC.validate_python(_DOC.validate_json(bundle.read_bytes())["data"])
+    assert_that("salary_matches" not in data)
     crosswalk = TypeAdapter(dict[str, SalaryRow]).validate_python(
         data["salary_crosswalk"],
     )
@@ -220,3 +224,82 @@ def test_reject_wrong_screening_links(
         with pytest.raises(ValueError, match=error):
             coverage_main()
         assert_that(not output.exists())
+
+
+def test_salary_search_options(tmp_path: Path) -> None:
+    """The search requires the crosswalk and never fills a missing year."""
+    path = tmp_path / "candidate.json"
+    args = [
+        "--root",
+        str(_ROOT),
+        "--workbook",
+        str(_BOOK),
+        "--output",
+        str(path),
+        "--wage-candidates",
+        HISTORICAL_WAGES,
+        "--salary-matches",
+    ]
+    with pytest.raises(SystemExit):
+        main(args)
+    assert_that(not path.exists())
+    main([*args, "--salary-crosswalk"])
+    data = _DOC.validate_python(_DOC.validate_json(path.read_bytes())["data"])
+    search = TypeAdapter(SalarySearch).validate_python(data["salary_matches"])
+    assert_that(set(search.rows) == set(_DOC.validate_python(data["salary_crosswalk"])))
+    assert_that((search.annual, search.weekly) == (51, 16))
+    assert_that(search.other_units == search.other_jurisdictions == 0)
+    assert_that(not search.rows["Labour - Prices!D19"].lower)
+    admin = search.rows["Labour - Prices!D18"]
+    assert_that(admin.lower[0].unit == "week")
+    assert_that(admin.lower[0].column.trigger_on == "2021-07-01")
+    assert_that(admin.upper[0].column.trigger_on == "2022-07-01")
+    assert_that(not admin.shared_columns)
+    wa = search.rows["Labour - Prices!D30"]
+    assert_that((len(wa.upper), len(wa.shared_columns)) == (2, 1))
+
+
+def test_exact_salary_search(catalog: WorkbookCatalog, sources: SourceRegistry) -> None:
+    """Use synthetic collisions to check units, jurisdiction and trigger basis."""
+    salaries = review_salaries(catalog, _INPUT, sources)
+    cell = "Labour - Prices!D18"
+    row = salaries[cell]
+    historical = PublishedWageCandidates.model_validate_json(_INPUT)
+    by_id = {w.candidate_id: w for w in historical.records}
+    later = by_id[row.lower.selected.candidate_id]
+    earlier = by_id[row.lower.alternatives[0].candidate_id]
+    interstate = by_id[salaries["Labour - Prices!D4"].lower.selected.candidate_id]
+    amount = row.lower.workbook_aud
+    near = later.model_copy(
+        update={"amounts_aud": {"year": amount + "1", **earlier.amounts_aud}},
+    )
+    same = later.model_copy(
+        update={"candidate_id": "synthetic", "amounts_aud": {"year": amount}},
+    )
+    changed = same.model_copy(update={"date_basis": "calendar"})
+    wrong = interstate.model_copy(update={"amounts_aud": {"year": amount}})
+    hourly = later.model_copy(
+        update={"candidate_id": "hourly", "amounts_aud": {"hour": amount}},
+    )
+    base = PublishedWageCandidates(
+        records=(earlier, by_id[row.upper.selected.candidate_id]),
+    )
+    batches = {
+        "original": base,
+        "extra": PublishedWageCandidates(records=(near, changed, wrong, hourly)),
+    }
+    result = find_salary_matches({cell: row}, batches, sources)
+    matched = result.rows[cell]
+    assert_that((len(matched.lower), matched.shared_columns) == (2, ()))
+    assert_that((result.other_units, result.other_jurisdictions) == (1, 1))
+    assert_that(
+        matched.lower[-1].input_sha256 == "extra"
+        and matched.lower[-1].candidate_id == "synthetic",
+    )
+    batches["extra"] = PublishedWageCandidates(records=(same,))
+    joined = find_salary_matches({cell: row}, batches, sources).rows[cell]
+    assert_that(joined.shared_columns == (joined.upper[0].column,))
+    assert_that(
+        row.lower.selected.difference_aud != "0.00"
+        and row.applicability == "unresolved",
+    )

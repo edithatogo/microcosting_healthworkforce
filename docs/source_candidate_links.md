@@ -411,6 +411,40 @@ The latter writes a file report instead of the candidate. Look up
 `uses[source_id].salary` for the D addresses that depend on a file.
 Keep both reports private.
 
+### Find exact amounts in additional wage tables
+
+Add `--salary-matches` to the [salary comparison](#compare-historical-salary-endpoints)
+and repeat `--wage-candidates` for each additional reviewed table. For
+example, use these two packaged files with the retained workbook.
+
+```sh
+python -m microcosting_healthworkforce.successor_bundle \
+  --root "$root" --workbook "$book" --salary-crosswalk --salary-matches \
+  --wage-candidates conductor/reviews/workforce-historical-wage-source-rates.json \
+  --wage-candidates conductor/reviews/workforce-held-public-wage-source-rates.json \
+  --output "$out/matches.json"
+jq '.data.salary_matches.rows["Labour - Prices!D18"]' "$out/matches.json"
+```
+
+The second file illustrates the jurisdiction filter. All 598 of its
+records fall outside the five states. The search counts rows
+outside the workbook states in `other_jurisdictions`, then rows with
+neither annual nor weekly pay in `other_units`. The remaining `annual`
+and `weekly` counts sum to the number compared. A printed annual amount
+takes precedence over weekly pay times 52. Comparisons use exact values
+before rounding.
+
+Each D address keeps every `lower` and `upper` match, including equal
+amounts at different grades. Follow `input_sha256`, `column.source_id`
+and `candidate_id` to the published wage row and its citation. The file
+report lists each matching address once in `uses[source_id].salary_matches`.
+
+A `shared_columns` entry means both amounts occur under the same source
+ID, trigger date and date basis. Different streams can share all three.
+An empty list can mean a missing amount or matches confined to different
+columns. Inspect both lists before drawing conclusions. The search never
+changes a selection, prices a role or establishes an appointment.
+
 ## Queensland nursing vehicle costs
 
 For excess private-vehicle travel, use EB12 clause 22 to establish the

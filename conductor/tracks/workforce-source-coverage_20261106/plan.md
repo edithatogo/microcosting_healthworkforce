@@ -4342,3 +4342,22 @@ register the same 32 files remain absent. The CLI returned the expected
 incomplete status with 275 of 307 files matched, 40 affected detailed
 scopes and all 576 default exclusions unchanged. No appointment was
 accepted or original source inferred.
+
+### Additional salary sources — 18 December 2026
+
+- [x] Trace exact matches to the selected source editions and wage dates.
+
+The [installed search](../../../docs/source_candidate_links.md#find-exact-amounts-in-additional-wage-tables)
+used 4,396 wage records. Of these, 1,582 were outside the five workbook
+jurisdictions and 491 had neither annual nor weekly pay. The remaining
+1,901 annual and 422 weekly amounts yielded 22 distinct links from
+workbook addresses to 14 source editions. All 99 files used by the
+selected costing inputs matched their recorded hashes.
+
+The [NSW transferred-staff comparison](../../reviews/nsw-2022-workbook-source-reconciliation-20261106.md#bioinformatics-candidate-and-date-mismatch)
+now reproduces the earlier grade 1 year 1 amount at V19 when the
+additional table is supplied. The packaged example uses only two
+tables. The [full comparison](../workforce-conditions-costing-v2_20261106/plan.md#salary-matches-across-batches--18-december-2026)
+used the retained private selection. Transferred status and the original
+appointments remain unresolved. The register still has 32 files missing
+out of 307 and 40 affected detailed scopes.
