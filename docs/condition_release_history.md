@@ -730,6 +730,26 @@ overlap with other payments before accepting a quote in a scoped
 or `events` for dated quantities. It prices the supplied quantities only.
 [Source and period checks](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-allowance-determination-and-nursing-rates--18-december-2026)
 
+### Keep weekly conditions separate from unit prices
+
+Use one `PublishedAllowanceRate` per printed row with its own
+`allowance_id`. Preserve `hour_or_part`, `24_hours_or_part` and
+`occasion` as distinct units with a `per_unit` payment basis.
+For a reviewed on-call block of 25 elapsed hours, for example,
+the [on-call calculation](unit_quote_cli.md#health-industry-on-call-allowance)
+can identify two started blocks. A direct unit quote takes the
+supplied count and does no rounding or day selection.
+
+A `week` row can carry a `per_unit` price or a `minimum`, `maximum`
+or `deduction` condition. Only the price can be selected directly.
+For example, keep the per-shift price for a uniform and the weekly
+maximum under different IDs. Adding both would overstate the cost.
+Apply the [weekly calculation](unit_quote_cli.md#health-industry-weekly-allowances)
+with separately reviewed activity and limit quotes. The importer
+does not pair rows by name, subtract board charges or decide
+eligibility. Keep private schedules outside the repository.
+See the [Schedule D comparison](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#health-industry-schedule-d-import--19-december-2026).
+
 ### Check progression and a weekly qualification allowance
 
 Use `price_progression_week` when you have reviewed a service-year

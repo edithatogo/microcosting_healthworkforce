@@ -290,9 +290,58 @@ def test_allowance_first_pay_period_requires_the_reviewed_grid_and_column(
             quote(review.model_copy(update=update))
 
 
+def _expense_grid(unit: str, basis: str) -> PublishedAllowanceCandidates:
+    """Keep the published denominator and payment basis independent."""
+    start = date(2026, 1, 1)
+    row = {
+        "allowance_id": "expense",
+        "label": "Synthetic expense",
+        "scope": "Reviewed quantities",
+        "citation": "Table 4",
+        "unit": unit,
+        "payment_basis": basis,
+        "amounts_aud": ("0.675",),
+    }
+    return PublishedAllowanceCandidates(
+        source_id="synthetic-award-1",
+        source_sha256="a" * 64,
+        schedules=(
+            PublishedAllowanceSchedule(
+                schedule_id="rates",
+                columns=(
+                    PublishedAllowanceDate(trigger_on=start, date_basis="calendar"),
+                ),
+                rates=(PublishedAllowanceRate.model_validate(row),),
+            ),
+        ),
+    )
+
+
+@pytest.mark.parametrize("basis", ["minimum", "maximum", "deduction"])
+def test_weekly_condition_is_not_a_direct_payment(basis: str) -> None:
+    """Round-trip the rule without turning it into an extra payment."""
+    with pytest.raises(ValueError, match="payment basis"):
+        _expense_grid("shift", basis)
+    grid = _expense_grid("week", basis)
+    restored = PublishedAllowanceCandidates.model_validate_json(grid.model_dump_json())
+    assert_that(restored.schedules[0].rates[0].payment_basis == basis)
+    end = date(2026, 1, 8)
+    with pytest.raises(ValueError, match="covering the allowance"):
+        published_allowance_quote(
+            restored,
+            "expense",
+            period=(date(2026, 1, 1), end),
+            known_from=end,
+            sources=SourceRegistry(records=(source(),)),
+        )
+
+
 @pytest.mark.parametrize(
     "unit",
     [
+        "hour_or_part",
+        "24_hours_or_part",
+        "occasion",
         "accommodation_night",
         "meal",
         "day",
@@ -308,28 +357,7 @@ def test_measured_allowance_units(unit: str) -> None:
     """Keep each measured price separate from duty and annual payment bases."""
     start = date(2026, 1, 1)
     end = date(2026, 1, 2)
-    row = {
-        "allowance_id": "expense",
-        "label": "Synthetic expense",
-        "scope": "Reviewed quantities",
-        "citation": "Table 4",
-        "unit": unit,
-        "payment_basis": "per_unit",
-        "amounts_aud": ("0.675",),
-    }
-    grid = PublishedAllowanceCandidates(
-        source_id="synthetic-award-1",
-        source_sha256="a" * 64,
-        schedules=(
-            PublishedAllowanceSchedule(
-                schedule_id="rates",
-                columns=(
-                    PublishedAllowanceDate(trigger_on=start, date_basis="calendar"),
-                ),
-                rates=(PublishedAllowanceRate.model_validate(row),),
-            ),
-        ),
-    )
+    grid = _expense_grid(unit, "per_unit")
     quote = published_allowance_quote(
         grid,
         "expense",
@@ -341,7 +369,7 @@ def test_measured_allowance_units(unit: str) -> None:
     assert_that(quote.status == "candidate")
     for basis in ("per_duty", "fortnightly"):
         with pytest.raises(ValueError, match="payment basis"):
-            PublishedAllowanceRate.model_validate({**row, "payment_basis": basis})
+            _expense_grid(unit, basis)
 
 
 def training_period() -> tuple[FirstFullPeriodRule, PeriodCalendar]:

@@ -816,7 +816,7 @@ class PublishedAllowanceDate(BaseModel):
 
 
 class PublishedAllowanceRate(BaseModel):
-    """Keep an unresolved denominator out of every pricing path."""
+    """Preserve the printed unit and distinguish weekly rules from payable rates."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     allowance_id: str = Field(pattern=r"\S")
@@ -832,6 +832,9 @@ class PublishedAllowanceRate(BaseModel):
         "day_and_night",
         "break",
         "hour",
+        "hour_or_part",
+        "24_hours_or_part",
+        "occasion",
         "accommodation_night",
         "meal",
         "day",
@@ -847,6 +850,9 @@ class PublishedAllowanceRate(BaseModel):
         "lump_sum",
         "per_duty",
         "per_unit",
+        "minimum",
+        "maximum",
+        "deduction",
         "review_required",
     ]
     amounts_aud: tuple[_PublishedDecimal, ...] = Field(min_length=1)
@@ -858,6 +864,8 @@ class PublishedAllowanceRate(BaseModel):
             allowed = ("review_required",)
         elif self.unit == "year":
             allowed = ("fortnightly", "lump_sum", "review_required")
+        elif self.unit == "week":
+            allowed = ("per_unit", "minimum", "maximum", "deduction")
         elif self.unit in {
             "night",
             "night_or_part_day",

@@ -4712,3 +4712,33 @@ service leave and personal or carer's leave longer than 21 days.
 The [comparison](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-weekly-allowance-replay--19-december-2026)
 keeps grouping, partial leave shares and actual eligibility subject
 to review. No appointment or source status changed.
+
+### Health industry Schedule D evidence — 19 December 2026
+
+Matched all 19 amounts in clause 23 of the
+[held MA000027 edition](../../reviews/workforce-national-award-sources.json)
+to the three monetary tables in Schedule D. Checked the extracted table
+cells against the retained clause text. The eight D.1.1 percentages
+applied to the stated AUD 1,308.80 standard rate reproduced all eight
+printed amounts to the cent. Keep the printed amounts for this edition.
+
+| Table | Unit prices | Weekly limits | Weekly deductions |
+| --- | ---: | ---: | ---: |
+| D.1.1 wage-related | 6 | 2 | 0 |
+| D.2.1 expenses | 6 | 2 | 0 |
+| D.2.2 board and lodging | 0 | 0 | 3 |
+
+The private grid separates the tool rate under clause 23.3(g)
+(PR774080, July 2024) from the July 2026 entries under PR799308
+and PR799465. The standard-rate note cites PR814029 from October
+2026. Check the first full pay period and intervening variations
+before using any rate for an appointment. The held consolidation
+alone cannot establish the full historical series.
+
+Confirm the service, exposure and temperature conditions for heat,
+meal provision and return-home exclusions for overtime, missing tools
+for a chef or cook, and required authorised travel in a personal
+vehicle. For board, distinguish the adult and trainee alternatives and
+review the additional cafeteria deduction separately. The
+[installed check](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-schedule-d-import--19-december-2026)
+preserves those questions and leaves eligibility unresolved.
