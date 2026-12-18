@@ -4213,3 +4213,45 @@ the standard day shift and meal provisions in 4(iv)(a) and 4(ix) on
 pages 10–11. Check the separate 12-hour system in clause 5 on page 20
 and the shift and weekend premiums in clause 15 on page 30 before use.
 This review adds no employer, salary rate or calendar approval.
+
+### Price source check — 18 December 2026
+
+- [x] Locate the retained amounts and check selected salary tables by row and date.
+
+At `c5a3af3426d6`, all 99 files in the
+[file-matched selection](../workforce-conditions-costing-v2_20261106/plan.md#cost-candidate-comparison--18-december-2026)
+matched their registered SHA-256 digests. The 5,176 wage and allowance
+amounts draw on 82 of those files. The wider inventory still has 32
+unavailable files.
+
+| How the amount was located | Amounts |
+| --- | ---: |
+| Text on a cited PDF page | 3,467 |
+| Printed spaces separating thousands | 283 |
+| Hourly rates printed in cents | 7 |
+| OCR on a cited page | 511 |
+| Direct inspection of 16 rendered pages | 62 |
+| HTML source | 507 |
+| Queensland Health table captures | 339 |
+
+The screen used Python 3.15.2, Poppler 26.12.0 and Tesseract 5.5.5.
+For example, the Queensland HP1 point 4 and operational level 2 point 1
+rates carry a superscript footnote. The NT third-year undergraduate
+casual rate on page 122 lost its decimal in text extraction. The
+rendered amounts matched the stored values.
+
+Two additional comparisons checked row and column identity within
+those counts.
+
+- The [NT tables](#held-public-wage-schedules--3-december-2026) on PDF
+  pages 236 and 238 matched 65 salary points across four columns. Check
+  the printed column and the clause 35.3 trigger separately. The August
+  2026 and 2027 headings differ from the first-full-pay-period triggers.
+- The [Queensland tables](#queensland-health-support-wage-schedules--3-december-2026)
+  matched all 339 fortnightly amounts across nine captured tables by
+  table, classification, pay point and date. This leaves the earlier
+  comparison with the certified schedules unchanged.
+
+Finding a number in the source alone cannot establish the correct row,
+appointment, applicable period or payment. The wider rule review remains
+open. No source or rate was replaced.
