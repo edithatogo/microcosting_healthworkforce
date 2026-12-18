@@ -1,7 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""MA000027 clauses 25.2-25.6 for reviewed overtime and time off."""
+"""MA000027 on-call duty, overtime, rest and time off under clauses 23 and 25."""
 
-from calendar import SATURDAY, monthrange
+from calendar import SATURDAY, SUNDAY, monthrange
 from collections import deque
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -22,6 +22,11 @@ from microcosting_healthworkforce.overtime_intervals import (
     holiday_at,
     overtime_portions,
 )
+from microcosting_healthworkforce.pay_period_effective import (
+    FirstFullPeriodRule,
+    PeriodCalendar,
+    first_full_period,
+)
 from microcosting_healthworkforce.started_units import TimedExposure
 from microcosting_healthworkforce.unit_quotes import (
     QuoteModel,
@@ -31,7 +36,6 @@ from microcosting_healthworkforce.unit_quotes import (
     UnitQuoteResult,
     price_units,
 )
-lazy from microcosting_healthworkforce.pay_period_effective import PeriodCalendar
 lazy from microcosting_healthworkforce.roster_costing import HolidayCalendar
 
 _AWARD = "ma000027-official-award-source-20261201"
@@ -148,13 +152,18 @@ def _segments(
     ]
 
 
-def _hourly(release: UnitQuoteRelease, day: date, component: str) -> UnitQuote:
+def _published_price(
+    release: UnitQuoteRelease,
+    day: date,
+    component: str,
+    unit: str = "hour",
+) -> UnitQuote:
     price = next(
         (
             q
             for q in release.quotes
             if q.component == component
-            and q.unit == "hour"
+            and q.unit == unit
             and q.starts_on <= day < q.ends_on
         ),
         None,
@@ -176,7 +185,7 @@ def _checked_column(
     component: str,
     percent: Fraction,
 ) -> UnitQuote:
-    printed = _hourly(release, day, component)
+    printed = _published_price(release, day, component)
     cents = nearest_nonnegative_units(Fraction(minimum.amount) * percent, "half_up")
     if Fraction(printed.amount) * 100 != cents:
         msg = "The published column disagrees with the minimum hourly rate"
@@ -193,7 +202,7 @@ def _quantity(
     if request.quantity_kind == "observed_use" and day > release.as_known_on:
         msg = "Observed duty exceeds the knowledge date"
         raise ValueError(msg)
-    price = _hourly(release, day, "ma000027-minimum-hourly")
+    price = _published_price(release, day, "ma000027-minimum-hourly")
     units = row.weighted_hours
     if request.rate_basis == "published_hourly":
         units = row.worked_hours + row.minimum_increment_hours
@@ -224,6 +233,19 @@ def price_health_overtime(
     return _cash_overtime(release, request, split_tiers=False)
 
 
+def _health_zone(release: UnitQuoteRelease, calendar: HolidayCalendar) -> ZoneInfo:
+    if release.currency != "AUD" or not calendar.timezone.startswith("Australia/"):
+        msg = "Require AUD and an Australian holiday calendar"
+        raise ValueError(msg)
+    try:
+        zone = ZoneInfo(calendar.timezone)
+    except ZoneInfoNotFoundError as error:
+        msg = "Require a known calendar timezone"
+        raise ValueError(msg) from error
+    check_calendar_source(release, calendar)
+    return zone
+
+
 def _cash_overtime(
     release: UnitQuoteRelease,
     request: HealthOvertimeRequest,
@@ -235,16 +257,7 @@ def _cash_overtime(
     if request.rate_basis == "published_hourly" and request.employment_type == "casual":
         msg = "Use exact multipliers for casual overtime without a printed schedule"
         raise ValueError(msg)
-    calendar = request.calendar
-    if release.currency != "AUD" or not calendar.timezone.startswith("Australia/"):
-        msg = "Require AUD and an Australian holiday calendar"
-        raise ValueError(msg)
-    try:
-        ZoneInfo(calendar.timezone)
-    except ZoneInfoNotFoundError as error:
-        msg = "Require a known calendar timezone"
-        raise ValueError(msg) from error
-    check_calendar_source(release, calendar)
+    _health_zone(release, request.calendar)
     segments = tuple(
         row
         for duty in request.checked_duties()
@@ -402,7 +415,7 @@ def _rest_quantity(
     if history.quantity_kind == "observed_use" and day > release.as_known_on:
         msg = "Observed roster exceeds the knowledge date"
         raise ValueError(msg)
-    price = _hourly(release, day, "ma000027-minimum-hourly")
+    price = _published_price(release, day, "ma000027-minimum-hourly")
     casual = history.employment_type == "casual"
     units = row.hours
     if row.kind == "directed":
@@ -707,3 +720,227 @@ def price_health_time_off(
         cash + triggered,
         banked,
     )
+
+
+_ON_CALL_UNIT = "24_hours_or_part"
+_DAY = timedelta(hours=24)
+_ON_CALL_RATES = {
+    "monday_to_saturday": Fraction("26.34"),
+    "sunday_or_public_holiday": Fraction("52.56"),
+}
+
+
+class HealthOnCallPeriod(TimedExposure):
+    """A complete uninterrupted direction and one choice per mixed block."""
+
+    period_id: str
+    mixed_at: tuple[AwareDatetime, ...] = ()
+
+
+class HealthOnCallRequest(QuoteModel):
+    """Review roster boundaries, allowance eligibility and any eligible returns."""
+
+    mode: Literal["health_on_call"] = "health_on_call"
+    periods: tuple[HealthOnCallPeriod, ...] = Field(min_length=1)
+    calendar: HolidayCalendar
+    pay_periods: PeriodCalendar
+    quantity_kind: Literal["observed_use", "analyst_assumption"]
+    grouping: Literal["elapsed_24h_per_period"]
+    recall_interaction: Literal["no_returns", "allowance_plus_recalls"]
+    recalls: HealthOvertimeRequest | None = None
+    eligibility_verified: bool
+    history_complete: bool
+    roster_review: str
+
+    def checked_periods(self) -> list[HealthOnCallPeriod]:
+        """Forbid duplicate or contiguous periods that restart the 24-hour clock."""
+        if not self.eligibility_verified or not self.history_complete:
+            msg = "Require verified on-call eligibility and complete history"
+            raise ValueError(msg)
+        ordered = sorted(self.periods, key=lambda p: p.starts_at)
+        if len({p.period_id.strip() for p in ordered}) != len(ordered) or any(
+            a.ends_at >= b.starts_at for a, b in pairwise(ordered)
+        ):
+            msg = "Use unique on-call periods and combine continuous duty"
+            raise ValueError(msg)
+        return ordered
+
+    def checked_recalls(self, release: UnitQuoteRelease) -> HealthOvertimeResult | None:
+        """Match each separately priced return to the roster in effect at its start."""
+        if self.recalls is None and self.recall_interaction == "no_returns":
+            return None
+        if (
+            self.recalls is None
+            or self.recall_interaction != "allowance_plus_recalls"
+            or self.recalls.calendar != self.calendar
+            or self.recalls.quantity_kind != self.quantity_kind
+            or any(
+                d.kind != "recall_after_leaving"
+                or not any(p.starts_at <= d.starts_at < p.ends_at for p in self.periods)
+                for d in self.recalls.duties
+            )
+        ):
+            msg = "Require eligible recalls starting on call with matching evidence"
+            raise ValueError(msg)
+        return price_health_overtime(release, self.recalls)
+
+
+@dataclass(frozen=True)
+class HealthOnCallBlock:
+    """A single charge with elapsed hours on both sides of the rate decision."""
+
+    period_id: str
+    starts_at: datetime
+    ends_at: datetime
+    standard_hours: Fraction
+    premium_hours: Fraction
+    valued_at: datetime
+    quote_id: str
+    recall_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class HealthOnCallResult:
+    """Preserve allowance rows separately from any cash recall guarantees."""
+
+    request: HealthOnCallRequest
+    effective_at: datetime
+    blocks: tuple[HealthOnCallBlock, ...]
+    prices: UnitQuoteResult
+    recalls: HealthOvertimeResult | None
+    total: Fraction
+    method_id: Literal["ma000027_on_call_v1"] = "ma000027_on_call_v1"
+
+
+def _on_call_start(
+    release: UnitQuoteRelease,
+    periods: PeriodCalendar,
+    zone: ZoneInfo,
+) -> datetime:
+    local = [b.astimezone(zone) for b in periods.boundaries]
+    gaps = {b - a for a, b in pairwise(local)}
+    monthly = all(
+        (b.year - a.year) * 12 + b.month - a.month == 1
+        and b.time() == a.time()
+        and b.day == min(local[0].day, monthrange(b.year, b.month)[1])
+        for a, b in pairwise(local)
+    )
+    if not periods.calendar_id.strip() or (
+        gaps not in ({timedelta(weeks=1)}, {timedelta(weeks=2)}) and not monthly
+    ):
+        msg = "Require reviewed weekly, fortnightly or agreed monthly pay periods"
+        raise ValueError(msg)
+    rule = FirstFullPeriodRule(
+        rule_id="ma000027-on-call",
+        jurisdiction=release.jurisdiction,
+        employer=release.employer,
+        classification=release.classification,
+        timezone=zone.key,
+        trigger_at=datetime(2026, 7, 1, tzinfo=zone),
+        source_id=_AWARD,
+        source_sha256=_DIGEST,
+        citation="MA000027 clause 23.2(d), PR799308",
+        reviewed=True,
+    )
+    return first_full_period(rule, periods, release.sources).starts_at
+
+
+def _on_call_quote(
+    release: UnitQuoteRelease,
+    when: datetime,
+    calendar: HolidayCalendar,
+) -> tuple[UnitQuote, bool]:
+    day = when.astimezone(ZoneInfo(calendar.timezone)).date()
+    premium = day.weekday() == SUNDAY or holiday_at(when, calendar)
+    rate = "sunday_or_public_holiday" if premium else "monday_to_saturday"
+    price = _published_price(release, day, f"ma000027-on-call-{rate}", _ON_CALL_UNIT)
+    if Fraction(price.amount) != _ON_CALL_RATES[rate]:
+        msg = "Require the published on-call amount for this edition"
+        raise ValueError(msg)
+    return price, premium
+
+
+def _on_call_blocks(
+    release: UnitQuoteRelease,
+    request: HealthOnCallRequest,
+    period: HealthOnCallPeriod,
+) -> list[HealthOnCallBlock]:
+    calendar = request.calendar
+    choices = iter(period.mixed_at)
+    duties = (
+        sorted(request.recalls.duties, key=lambda d: d.starts_at)
+        if request.recalls
+        else []
+    )
+    rows: list[HealthOnCallBlock] = []
+    start = period.starts_at
+    while start < period.ends_at:
+        end = start + min(_DAY, period.ends_at - start)
+        cuts = duty_cuts(TimedExposure(starts_at=start, ends_at=end), calendar)
+        # Check every date and band, including the part not selected for payment.
+        slices = [
+            (a, b, *_on_call_quote(release, a, calendar)) for a, b in pairwise(cuts)
+        ]
+        premium = sum((b - a for a, b, _, high in slices if high), timedelta())
+        standard = end - start - premium
+        at = start
+        if premium and standard:
+            choice = next(choices, None)
+            if choice is None or not start <= choice.astimezone(UTC) < end:
+                msg = "Supply one valuation instant within each mixed block in order"
+                raise ValueError(msg)
+            at = choice.astimezone(UTC)
+        ids = tuple(d.duty_id for d in duties if start <= d.starts_at < end)
+        rows.append(
+            HealthOnCallBlock(
+                period.period_id,
+                start,
+                end,
+                _hours(standard),
+                _hours(premium),
+                at,
+                next(q.quote_id for a, b, q, _ in slices if a <= at < b),
+                ids,
+            ),
+        )
+        start = end
+    if next(choices, None) is not None:
+        msg = "Supply valuation choices only for mixed blocks"
+        raise ValueError(msg)
+    return rows
+
+
+def price_health_on_call(
+    release: UnitQuoteRelease,
+    request: HealthOnCallRequest,
+) -> HealthOnCallResult:
+    """Price each started 24 hours once and add separately reviewed recalls once."""
+    release = UnitQuoteRelease.model_validate(release.model_dump())
+    request = HealthOnCallRequest.model_validate(request.model_dump())
+    periods = request.checked_periods()
+    zone = _health_zone(release, request.calendar)
+    effective = _on_call_start(release, request.pay_periods, zone)
+    if periods[0].starts_at < effective:
+        msg = "On-call period begins before the first full pay period"
+        raise ValueError(msg)
+    last = (periods[-1].ends_at - timedelta.resolution).astimezone(zone).date()
+    if request.quantity_kind == "observed_use" and last > release.as_known_on:
+        msg = "Observed on-call duty exceeds the knowledge date"
+        raise ValueError(msg)
+    recalls = request.checked_recalls(release)
+    blocks = tuple(row for p in periods for row in _on_call_blocks(release, request, p))
+    quantities = tuple(
+        QuoteQuantity(
+            quantity_id=f"{row.period_id}:{row.starts_at.isoformat()}",
+            quote_id=row.quote_id,
+            unit=_ON_CALL_UNIT,
+            quantity=Fraction(1),
+            valued_on=row.valued_at.astimezone(zone).date(),
+            quantity_kind="analyst_assumption",
+            basis=request.roster_review,
+        )
+        for row in blocks
+    )
+    prices = price_units(release, quantities)
+    total = prices.total + recalls.prices.total if recalls else prices.total
+    return HealthOnCallResult(request, effective, blocks, prices, recalls, total)

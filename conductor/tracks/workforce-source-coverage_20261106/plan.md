@@ -4672,3 +4672,22 @@ explicitly selects oldest-first use, the anniversary boundary and cash
 for the unworked recall guarantee. These choices need review for a
 real appointment. The [replay](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-time-off--19-december-2026)
 records no change in source applicability or payroll status.
+
+### Health industry on-call evidence — 19 December 2026
+
+Compared the [registered prices](../../reviews/workforce-national-award-source-rates.json)
+with clause 23.2(d) and Schedule D.1 of the held MA000027 edition
+in both retained text extractions. The two rates match AUD 26.34
+for Monday to Saturday and AUD 52.56 for Sundays or public holidays
+per 24 hours or part. PR799308 gives a 1 July 2026 trigger. Use the
+first full pay period starting on or after it and check clause 21.1
+for the applicable cycle.
+
+The wording provides no selector here for a period spanning both
+categories. The [costing interface](../../../docs/unit_quote_cli.md#health-industry-on-call-allowance)
+requires a reviewed choice for each such block. Grouping by elapsed
+hours from roster start and keeping the allowance during a separately
+eligible clause 25.6 return are explicit assumptions. Confirm the
+employer's direction, actual dates, mixed-period treatment, recall
+eligibility and interaction before use. The [installed comparison](../workforce-conditions-costing-v2_20261106/plan.md#health-industry-on-call-replay--19-december-2026)
+does not establish appointment coverage or change the source register.

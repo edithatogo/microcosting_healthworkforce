@@ -15,11 +15,14 @@ from pydantic import TypeAdapter
 from microcosting_healthworkforce.health_overtime import (
     HealthAgreement,
     HealthDuty,
+    HealthOnCallPeriod,
+    HealthOnCallRequest,
     HealthOvertimeRequest,
     HealthPaidInterval,
     HealthRestRequest,
     HealthRestRoster,
     HealthTimeOffRequest,
+    price_health_on_call,
     price_health_overtime,
     price_health_rest,
     price_health_time_off,
@@ -30,6 +33,7 @@ from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.started_units import TimedExposure
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from microcosting_healthworkforce.unit_quotes_cli import (
+    HealthOnCallRun,
     HealthOvertimeRun,
     HealthRestRun,
     HealthTimeOffRun,
@@ -714,3 +718,250 @@ def test_use_spanning_first_expiry_and_late_agreement() -> None:
                 _release(),
                 case.model_copy(update={"agreement": late}),
             )
+
+
+def _on_call_rates() -> UnitQuoteRelease:
+    release = _release()
+    prices = tuple(
+        release.quotes[0].model_copy(
+            update={
+                "quote_id": key,
+                "component": f"ma000027-on-call-{key}",
+                "amount": Decimal(value),
+                "unit": "24_hours_or_part",
+                "ends_on": _CALENDAR.effective_to,
+            },
+        )
+        for key, value in (
+            ("monday_to_saturday", "26.34"),
+            ("sunday_or_public_holiday", "52.56"),
+        )
+    )
+    return release.model_copy(update={"quotes": (*release.quotes, *prices)})
+
+
+def _call(
+    start: datetime,
+    duration: timedelta,
+    *choices: datetime,
+    name: str = "one",
+) -> HealthOnCallPeriod:
+    return HealthOnCallPeriod(
+        period_id=name,
+        starts_at=start,
+        ends_at=start + duration,
+        mixed_at=choices,
+    )
+
+
+def _on_call(*periods: HealthOnCallPeriod, **changes: object) -> HealthOnCallRequest:
+    payroll = datetime(2026, 6, 29, tzinfo=_ZONE)
+    return HealthOnCallRequest.model_validate(
+        {
+            "calendar": _CALENDAR,
+            "pay_periods": PeriodCalendar(
+                calendar_id="weekly",
+                complete=True,
+                boundaries=tuple(payroll + timedelta(weeks=i) for i in range(3)),
+            ),
+            "periods": periods,
+            "quantity_kind": "observed_use",
+            "eligibility_verified": True,
+            "history_complete": True,
+            "grouping": "elapsed_24h_per_period",
+            "recall_interaction": "no_returns",
+            "roster_review": "Fictional direction, allocation and recall review",
+        }
+        | changes,
+    )
+
+
+def test_on_call_cli_with_repeat_returns(tmp_path: Path) -> None:
+    """Keep the full allowance and two separate qualifying recall guarantees."""
+    request = _on_call(
+        _call(_START, timedelta(hours=2)),
+        recall_interaction="allowance_plus_recalls",
+        recalls=_series(_duty(), _duty(_START + timedelta(hours=1), 15, duty_id="two")),
+    )
+    rates = _on_call_rates()
+    payload = request.model_dump_json()
+    args, output = inputs(tmp_path, payload, rates)
+    assert_that(main(args) == 0)
+    run = TypeAdapter(HealthOnCallRun).validate_json(output.read_bytes())
+    assert_that(run.request_sha256 == sha256(payload.encode()).hexdigest())
+    result = run.result
+    assert_that(result == price_health_on_call(rates, request))
+    assert_that(
+        result.recalls is not None and result.recalls.prices.total == Fraction(240),
+    )
+    assert_that(
+        result.prices.total == Fraction("26.34") and result.total == Fraction("266.34"),
+    )
+    assert_that(result.blocks[0].recall_ids == ("one", "two"))
+
+
+def test_on_call_24_hours_and_part_day_choice() -> None:
+    """Preserve the elapsed clock and require the reviewed side of a mixed period."""
+    start = _START + timedelta(days=4)
+    midnight = start + timedelta(hours=9)
+    day = timedelta(days=1)
+    rates = _on_call_rates()
+    for choice, total in ((start, "26.34"), (midnight, "52.56")):
+        result = price_health_on_call(rates, _on_call(_call(start, day, choice)))
+        (block,) = result.blocks
+        assert_that((block.standard_hours, block.premium_hours) == (9, 15))
+        assert_that(result.total == Fraction(total))
+    longer = price_health_on_call(
+        rates,
+        _on_call(_call(start, day + timedelta.resolution, start)),
+    )
+    assert_that(
+        [r.cost for r in longer.prices.rows] == [Fraction("26.34"), Fraction("52.56")],
+    )
+    part = PartDayHoliday(
+        starts_at=_START + timedelta(hours=1),
+        ends_at=_START + timedelta(hours=2),
+    )
+    calendar = _CALENDAR.model_copy(update={"part_day_holidays": (part,)})
+    for at, amount in ((part.starts_at, "52.56"), (part.ends_at, "26.34")):
+        case = _on_call(_call(_START, timedelta(hours=3), at), calendar=calendar)
+        result = price_health_on_call(rates, case)
+        assert_that(result.total == Fraction(amount))
+        assert_that(result.blocks[0].premium_hours == 1)
+
+
+def test_on_call_separate_periods_and_multiple_choices() -> None:
+    """Price two mixed windows in one stretch and order separate duties by time."""
+    start = _START + timedelta(days=4)
+    day = timedelta(days=1)
+    first = _call(start, 2 * day, start, start + day)
+    last = _call(start + 3 * day, timedelta(minutes=1), name="last")
+    result = price_health_on_call(_on_call_rates(), _on_call(last, first))
+    assert_that(
+        [row.quote.quote_id for row in result.prices.rows]
+        == ["monday_to_saturday", "sunday_or_public_holiday", "monday_to_saturday"],
+    )
+    assert_that(
+        [(b.standard_hours, b.premium_hours) for b in result.blocks]
+        == [(9, 15), (15, 9), (Fraction(1, 60), 0)],
+    )
+    for choices in (
+        (),
+        (start,),
+        (start, start),
+        (start + day, start),
+        (start, start + 2 * day),
+        (start, start + day, start + day),
+    ):
+        with pytest.raises(ValueError, match="mixed"):
+            price_health_on_call(
+                _on_call_rates(),
+                _on_call(_call(start, 2 * day, *choices)),
+            )
+
+
+def test_on_call_effective_date_and_spring_clock() -> None:
+    """Exclude a straddling pay period and price a 23-hour local Sunday."""
+    first = datetime(2026, 7, 6, tzinfo=_ZONE)
+    duration = timedelta(minutes=1)
+    rates = _on_call_rates()
+    with pytest.raises(ValueError, match="first full"):
+        price_health_on_call(
+            rates,
+            _on_call(_call(first - timedelta.resolution, duration)),
+        )
+    result = price_health_on_call(rates, _on_call(_call(first, duration)))
+    assert_that(result.effective_at == first)
+    zone = ZoneInfo("Australia/Sydney")
+    start = datetime(2026, 10, 4, tzinfo=zone)
+    period = HealthOnCallPeriod(
+        period_id="spring",
+        starts_at=start,
+        ends_at=start + timedelta(days=1),
+    )
+    calendar = _CALENDAR.model_copy(update={"timezone": zone.key})
+    result = price_health_on_call(rates, _on_call(period, calendar=calendar))
+    assert_that([b.premium_hours for b in result.blocks] == [23])
+
+
+def test_on_call_rejects_unsupported_prices_and_rosters() -> None:
+    """Reject unmatched rates, incomplete evidence and decisions outside the roster."""
+    duty = _call(_START, timedelta(hours=1))
+    case = _on_call(duty)
+    rates = _on_call_rates()
+    for changes in (
+        {"amount": Decimal("26.35")},
+        {"unit": "hour"},
+        {"source_id": "calendar", "source_sha256": "c" * 64},
+    ):
+        altered = rates.quotes[2].model_copy(update=changes)
+        with pytest.raises(ValueError, match="published"):
+            price_health_on_call(
+                rates.model_copy(update={"quotes": (*rates.quotes[:2], altered)}),
+                case,
+            )
+    for changes in (
+        {"currency": "USD"},
+        {"as_known_on": date(2026, 12, 1)},
+    ):
+        with pytest.raises(ValueError, match=r"AUD|knowledge"):
+            price_health_on_call(
+                rates.model_copy(update=changes),
+                _on_call(_call(_START, timedelta(hours=10))),
+            )
+    for changes in (
+        {"history_complete": False},
+        {"eligibility_verified": False},
+        {"periods": (duty, duty)},
+        {"periods": (duty, _call(duty.ends_at, timedelta(hours=1), name="two"))},
+        {"periods": (_call(_START, timedelta(hours=1), _START),)},
+        {"recall_interaction": "allowance_plus_recalls"},
+        {"recalls": _series(_duty())},
+    ):
+        with pytest.raises(ValueError, match=r"period|mixed|recall|eligibility"):
+            price_health_on_call(rates, _on_call(duty, **changes))
+    for recalls in (
+        _series(_duty(duty.ends_at)),
+        _series(_duty(kind="overtime", left_at=None)),
+        _series(
+            _duty(),
+            calendar=_CALENDAR.model_copy(update={"holidays": (_START.date(),)}),
+        ),
+        _series(_duty()).model_copy(update={"quantity_kind": "analyst_assumption"}),
+    ):
+        with pytest.raises(ValueError, match="recall"):
+            price_health_on_call(
+                rates,
+                _on_call(
+                    duty,
+                    recalls=recalls,
+                    recall_interaction="allowance_plus_recalls",
+                ),
+            )
+
+
+def test_on_call_requires_complete_price_and_payroll_evidence() -> None:
+    """Check even the unselected day and reject inconsistent pay cycles."""
+    rates = _on_call_rates()
+    saturday = _START + timedelta(days=4)
+    mixed = _call(saturday, timedelta(hours=12), saturday)
+    with pytest.raises(ValueError, match="published"):
+        price_health_on_call(
+            rates.model_copy(update={"quotes": rates.quotes[:-1]}),
+            _on_call(mixed),
+        )
+    june = datetime(2026, 6, 1, tzinfo=_ZONE)
+    july = june.replace(month=7)
+    august = june.replace(month=8)
+    periods = PeriodCalendar(
+        calendar_id="agreed monthly",
+        boundaries=(june, july, august),
+        complete=True,
+    )
+    monthly = price_health_on_call(rates, _on_call(mixed, pay_periods=periods))
+    assert_that(monthly.effective_at == july)
+    wrong = periods.model_copy(
+        update={"boundaries": (june, july, august + timedelta(hours=1))},
+    )
+    with pytest.raises(ValueError, match="pay periods"):
+        price_health_on_call(rates, _on_call(mixed, pay_periods=wrong))

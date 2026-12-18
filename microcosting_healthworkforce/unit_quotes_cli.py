@@ -17,12 +17,15 @@ from microcosting_healthworkforce.advancement_effective import (
     price_eb12_experience,
 )
 from microcosting_healthworkforce.health_overtime import (
+    HealthOnCallRequest,
+    HealthOnCallResult,
     HealthOvertimeRequest,
     HealthOvertimeResult,
     HealthRestRequest,
     HealthRestResult,
     HealthTimeOffRequest,
     HealthTimeOffResult,
+    price_health_on_call,
     price_health_overtime,
     price_health_rest,
     price_health_time_off,
@@ -198,6 +201,7 @@ type QuoteRequest = Annotated[
     | QuoteHighestRequest
     | QuoteEb12ExperienceRequest
     | QuoteMajorPortionRequest
+    | HealthOnCallRequest
     | HealthOvertimeRequest
     | HealthRestRequest
     | HealthTimeOffRequest
@@ -275,6 +279,15 @@ class HighestQuoteRun(_QuoteRun):
     mode: Literal["highest"]
     as_of: None
     result: HighestQuoteResult
+
+
+@dataclass(frozen=True)
+class HealthOnCallRun(_QuoteRun):
+    """Bind allowance blocks and separately priced recalls to the input bytes."""
+
+    mode: Literal["health_on_call"]
+    as_of: None
+    result: HealthOnCallResult
 
 
 @dataclass(frozen=True)
@@ -558,6 +571,7 @@ type _NursingOrOnCallRequest = (
     | NswNursingRecallRequest
     | NswNursingRestRequest
     | NswNursingShiftsRequest
+    | HealthOnCallRequest
     | HealthOvertimeRequest
     | HealthRestRequest
     | HealthTimeOffRequest
@@ -567,9 +581,20 @@ type _NursingOrOnCallRequest = (
 
 def _health_run(
     release: UnitQuoteRelease,
-    request: HealthOvertimeRequest | HealthRestRequest | HealthTimeOffRequest,
+    request: HealthOnCallRequest
+    | HealthOvertimeRequest
+    | HealthRestRequest
+    | HealthTimeOffRequest,
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, HealthOnCallRequest):
+        return HealthOnCallRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_health_on_call(release, request),
+        )
     if isinstance(request, HealthTimeOffRequest):
         return HealthTimeOffRun(
             1,
@@ -632,18 +657,15 @@ def _nursing_or_on_call_run(
             request_sha256,
             price_nsw_nursing_on_call(release, request),
         )
-    if isinstance(
-        request,
-        HealthOvertimeRequest | HealthRestRequest | HealthTimeOffRequest,
-    ):
-        return _health_run(release, request, request_sha256)
-    return NTStandbyRun(
-        1,
-        request.mode,
-        None,
-        request_sha256,
-        price_nt_standby(release, request),
-    )
+    if isinstance(request, NTStandbyRequest):
+        return NTStandbyRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_standby(release, request),
+        )
+    return _health_run(release, request, request_sha256)
 
 
 def _nt_duty_run(
@@ -824,6 +846,7 @@ def main(argv: list[str] | None = None) -> int:
             | NswNursingRecallRequest
             | NswNursingRestRequest
             | NswNursingShiftsRequest
+            | HealthOnCallRequest
             | HealthOvertimeRequest
             | HealthRestRequest
             | HealthTimeOffRequest
