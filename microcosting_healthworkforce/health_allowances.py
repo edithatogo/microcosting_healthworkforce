@@ -384,6 +384,13 @@ class HealthHeatGroup(_WorkGroup):
     rounding: Literal["all_started_hours"]
     rest_basis: Literal["continuing_work", "completed_pairs"]
 
+    @property
+    def band(self) -> str | None:
+        """Distinguish genuine band changes from a split at the same rate."""
+        if self.celsius > _HIGH_HEAT:
+            return "heat-over-46"
+        return "heat-40-to-46" if self.celsius > _LOW_HEAT else None
+
     def amounts(self, day: date) -> tuple[str, int, int]:
         """Count qualifying started hours and independently model paid rest."""
         if not self.employer_measured or self.site_since > day:
@@ -392,21 +399,21 @@ class HealthHeatGroup(_WorkGroup):
             )
             raise ValueError(msg)
         elapsed = self.elapsed()
-        high = self.celsius > _HIGH_HEAT
+        band = self.band
         paid = (
             self.shade
             and self.artificial
             and self.site_since < _SITE_CUTOFF
-            and self.celsius > _LOW_HEAT
+            and band is not None
             and elapsed > _HOUR
         )
         rests = 0
-        if high and elapsed > 2 * _HOUR:
+        if band == "heat-over-46" and elapsed > 2 * _HOUR:
             rests, remainder = divmod(elapsed, 2 * _HOUR)
             if self.rest_basis == "continuing_work" and not remainder:
                 rests -= 1
         return (
-            "heat-over-46" if high else "heat-40-to-46",
+            band or "heat-40-to-46",
             started_unit_count(elapsed, _HOUR) if paid else 0,
             rests * _REST_MINUTES,
         )
@@ -469,6 +476,18 @@ class HealthTrip(QuoteModel):
         return Fraction()
 
 
+def _work_conflict(a: _WorkGroup, b: _WorkGroup) -> bool:
+    """Adjacent work can change heat bands without a gap or a new shift."""
+    end, start = a.work[-1].ends_at, b.work[0].starts_at
+    if (
+        end == start
+        and isinstance(a, HealthHeatGroup)
+        and isinstance(b, HealthHeatGroup)
+    ):
+        return a.band == b.band
+    return end >= start
+
+
 class HealthActivityRequest(QuoteModel):
     """Reviewed clause 23 activity for one appointment and one source edition."""
 
@@ -495,10 +514,8 @@ class HealthActivityRequest(QuoteModel):
             raise ValueError(msg)
         for groups in (self.heat, self.meals):
             ordered = sorted(groups, key=lambda g: g.work[0].starts_at)
-            if any(
-                a.work[-1].ends_at >= b.work[0].starts_at for a, b in pairwise(ordered)
-            ):
-                msg = "Review overlapping groups and join continuous work"
+            if any(_work_conflict(a, b) for a, b in pairwise(ordered)):
+                msg = "Review overlapping groups and join continuous work in one band"
                 raise ValueError(msg)
         days = sorted(w.starts_on for w in self.weeks)
         if any(a == b or (b - a) % _WEEK for a, b in pairwise(days)):

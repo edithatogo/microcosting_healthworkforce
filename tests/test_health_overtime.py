@@ -1463,3 +1463,34 @@ def test_activity_uses_elapsed_time_and_groups_before_rounding() -> None:
         result = price_health_activity(rates, case)
         assert_that(result.total == Fraction(cost))
         assert_that(result.rest_minutes == {"exposure": 0})
+
+
+def test_adjacent_heat_bands_preserve_each_rate_and_rest() -> None:
+    """Rate-band changes permit a shared boundary but never overlapping charges."""
+    rates = _activity_prices()
+    warm = _heat(120, celsius=Decimal(45))
+    start = _START + timedelta(hours=2)
+    hot = _heat(120, entry_id="second", work=(_span(start, 120),))
+    result = price_health_activity(rates, _activity(heat=(warm, hot)))
+    assert_that(
+        [r.cost for r in result.prices.rows] == [Fraction("1.22"), Fraction("1.46")],
+    )
+    assert_that(result.rest_minutes == {"exposure": 0, "second": 0})
+    cool = _heat(
+        1,
+        entry_id="cool",
+        celsius=Decimal(40),
+        work=(_span(_START - timedelta(minutes=1), 1),),
+    )
+    extended = _heat(121, entry_id="second", work=(_span(start, 121),))
+    reverse = price_health_activity(rates, _activity(heat=(extended, warm, cool)))
+    assert_that(reverse.total == Fraction("3.41"))
+    assert_that(reverse.rest_minutes == {"cool": 0, "exposure": 0, "second": 20})
+    for first in (_heat(120, celsius=Decimal(48)), _heat(121, celsius=Decimal(45))):
+        with pytest.raises(ValueError, match="overlapping groups"):
+            price_health_activity(rates, _activity(heat=(first, hot)))
+    with pytest.raises(ValueError, match="overlapping groups"):
+        price_health_activity(
+            rates,
+            _activity(meals=(_meal(120), _meal(120, entry_id="again", work=hot.work))),
+        )
