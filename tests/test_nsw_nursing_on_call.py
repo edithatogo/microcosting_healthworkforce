@@ -1028,3 +1028,240 @@ def test_overnight_weekend_needs_no_weekday_premium() -> None:
         [r.cost for r in price_nsw_nursing_shifts(_wages(), case).prices.rows]
         == [60, 70],
     )
+
+
+def _minimum(rate: str = "ordinary", at: datetime | None = None) -> dict[str, object]:
+    return {"rate": rate, "at": at, "review": "Fictional minimum allocation"}
+
+
+def _cancel(
+    start: datetime,
+    kind: str,
+    minutes: int,
+    **changes: object,
+) -> dict[str, object]:
+    return {
+        "kind": kind,
+        "rostered_at": start - timedelta(days=3),
+        "notified_at": start - timedelta(minutes=minutes),
+        "review": "Synthetic employer cancellation and payroll review",
+    } | changes
+
+
+def test_two_starts_preserve_duty_and_meal_time(tmp_path: Path) -> None:
+    """Pay the balance once per start without manufacturing paid duty."""
+    start = _START.replace(hour=8)
+    case = _roster(
+        _ordinary(start, 90, minimum=_minimum()),
+        _ordinary(
+            start + timedelta(days=1),
+            120,
+            shift_id="B",
+            meal_review="Half hour unpaid",
+            unpaid_meals=(
+                {
+                    "starts_at": start + timedelta(days=1, minutes=45),
+                    "ends_at": start + timedelta(days=1, minutes=75),
+                },
+            ),
+            minimum=_minimum(at=start + timedelta(days=1, minutes=75)),
+        ),
+        basis="casual_under_38h",
+    )
+    result = price_nsw_nursing_shifts(_wages(), case)
+    assert_that([r.cost for r in result.prices.rows] == [66, 22, 33, 33, 22])
+    assert_that(
+        [s.guaranteed_hours for s in result.segments]
+        == [0, Fraction(1, 2), 0, 0, Fraction(1, 2)],
+    )
+    assert_that(sum(s.worked_hours for s in result.segments) == Fraction(3))
+    assert_that(
+        all(s.starts_at == s.ends_at for s in result.segments if s.guaranteed_hours),
+    )
+    args, output = inputs(tmp_path, case.model_dump_json(), _wages())
+    assert_that(main(args) == 0)
+    assert_that(
+        TypeAdapter(NswNursingShiftsRun).validate_json(output.read_bytes()).result
+        == result,
+    )
+
+
+def test_short_start_split_uses_reviewed_paid_instant() -> None:
+    """Select a covered price without moving the end of the attendance."""
+    start = datetime(2026, 6, 30, 23, 30, tzinfo=_ZONE)
+    for offset, extra in [(0, 24), (30, 30)]:
+        shift = _ordinary(
+            start,
+            90,
+            minimum=_minimum("segment", start + timedelta(minutes=offset)),
+        )
+        case = _roster(shift, basis="permanent_part_time", night_periods=_NIGHT_PERIODS)
+        result = price_nsw_nursing_shifts(_shift_release(), case)
+        assert_that([row.cost for row in result.prices.rows] == [24, 60, extra])
+    start = _START.replace(day=7, hour=8)
+    for mode, extra in [("ordinary", 40), ("segment", 60)]:
+        case = _roster(
+            _ordinary(start, 60, minimum=_minimum(mode)),
+            basis="casual_under_38h",
+        )
+        assert_that(
+            [r.cost for r in price_nsw_nursing_shifts(_wages(), case).prices.rows]
+            == [60, extra],
+        )
+
+
+def test_holiday_and_start_guarantees_do_not_compound() -> None:
+    """Keep the four-hour premium separate from the two-hour base."""
+    start = _START.replace(hour=8)
+    holiday = _CALENDAR.model_copy(update={"holidays": (start.date(),)})
+    for basis, election, total in [
+        ("permanent_part_time", "cash", 320),
+        ("permanent_part_time", "leave", 100),
+        ("casual_under_38h", None, 140),
+    ]:
+        shift = _ordinary(start, 60, minimum=_minimum(), holiday_election=election)
+        result = price_nsw_nursing_shifts(
+            _wages(),
+            _roster(shift, basis=basis, calendar=holiday),
+        )
+        assert_that(result.prices.total == total)
+        assert_that(sum(s.worked_hours for s in result.segments) == Fraction(1))
+        assert_that(
+            [s.holiday_top_up_hours for s in result.segments]
+            == [3 if election == "cash" else 0, 0],
+        )
+
+
+@pytest.mark.parametrize(
+    ("kind", "basis", "minutes", "paid"),
+    [
+        ("additional_part_time", "permanent_part_time", 1440, 160),
+        ("rostered_overtime", "full_time_four_week", 1440, 160),
+        ("casual_engagement", "casual_under_38h", 120, 140),
+    ],
+)
+def test_cancelled_shift_thresholds(
+    kind: str,
+    basis: str,
+    minutes: int,
+    paid: int,
+) -> None:
+    """No weekend premium for the base-only cancellation paths."""
+    start = _START.replace(day=8, hour=8)
+    for delta, want in [(-1, paid), (0, 0), (1, 0)]:
+        shift = _ordinary(
+            start,
+            180,
+            cancellation=_cancel(start, kind, minutes + delta),
+        )
+        result = price_nsw_nursing_shifts(_wages(), _roster(shift, basis=basis))
+        assert_that(result.prices.total == want)
+        assert_that(all(s.worked_hours == 0 for s in result.segments))
+
+
+def test_cancelled_casual_uses_scheduled_rates_only() -> None:
+    """Allocate the first two paid hours on the cancelled roster."""
+    start = _START.replace(day=7, hour=23)
+    note = _cancel(start, "casual_engagement", 30)
+    for length, balance, amounts in [
+        (180, None, [60, 70]),
+        (90, start, [90, 35]),
+        (30, None, [120]),
+    ]:
+        shift = _ordinary(start, length, cancellation=note | {"balance_at": balance})
+        result = price_nsw_nursing_shifts(
+            _wages(),
+            _roster(shift, basis="casual_under_38h"),
+        )
+        assert_that([r.cost for r in result.prices.rows] == amounts)
+        assert_that(sum(s.guaranteed_hours for s in result.segments) == Fraction(2))
+    holiday = _CALENDAR.model_copy(update={"holidays": (start.date(),)})
+    shift = _ordinary(start, 60, cancellation=note)
+    paid = price_nsw_nursing_shifts(
+        _wages(),
+        _roster(shift, basis="casual_under_38h", calendar=holiday),
+    )
+    assert_that(paid.prices.total == Fraction(200))
+
+
+def test_refuse_unsupported_or_duplicated_guarantees() -> None:
+    """Do not let the caller combine unrelated or out-of-scope payments."""
+    start = _START.replace(day=7, hour=23)
+    end = start + timedelta(minutes=90)
+    casual = _cancel(start, "casual_engagement", 90)
+    for change in (
+        {"minimum": _minimum()},
+        {"minimum": _minimum(at=end)},
+        {"minimum": _minimum(at=start), "cancellation": casual},
+        {"cancellation": casual},
+        {"cancellation": casual | {"balance_at": end}},
+        {"cancellation": casual | {"kind": "rostered_overtime"}},
+        {"cancellation": casual | {"notified_at": start}},
+        {"cancellation": casual | {"rostered_at": start}},
+        {
+            "cancellation": casual
+            | {"notified_at": start - timedelta(hours=2), "balance_at": start},
+        },
+        {"cancellation": casual, "holiday_election": "cash"},
+    ):
+        with pytest.raises(
+            ValueError,
+            match=r"minimum|cancell|valuation|notice|balance",
+        ):
+            price_nsw_nursing_shifts(
+                _wages(),
+                _roster(_ordinary(start, 90, **change), basis="casual_under_38h"),
+            )
+    holiday = _CALENDAR.model_copy(update={"holidays": (start.date(),)})
+    for case in (
+        _roster(_ordinary(start, 120, minimum=_minimum()), basis="permanent_part_time"),
+        _roster(_ordinary(start, 60, minimum=_minimum())),
+        _roster(
+            _ordinary(start, 60, minimum=_minimum("segment")),
+            calendar=holiday,
+            basis="casual_under_38h",
+        ),
+    ):
+        with pytest.raises(ValueError, match=r"minimum|holiday"):
+            price_nsw_nursing_shifts(_wages(), case)
+
+
+def test_cancellation_uses_elapsed_notice_and_only_the_payable_window() -> None:
+    """A clock change affects notice. A later night band need not be priced."""
+    for start, expected in [
+        (datetime(2026, 4, 5, 3, 30, tzinfo=_ZONE), 0),
+        (datetime(2026, 10, 4, 3, 30, tzinfo=_ZONE), 175),
+    ]:
+        note = _cancel(start, "casual_engagement", 120)
+        case = _roster(
+            _ordinary(start, 180, cancellation=note),
+            basis="casual_under_38h",
+        )
+        assert_that(price_nsw_nursing_shifts(_wages(), case).prices.total == expected)
+    start = _START.replace(day=8, hour=21)
+    note = _cancel(start, "casual_engagement", 90)
+    case = _roster(_ordinary(start, 240, cancellation=note), basis="casual_under_38h")
+    assert_that(price_nsw_nursing_shifts(_wages(), case).prices.total == Fraction(140))
+    with pytest.raises(ValueError, match="balance"):
+        price_nsw_nursing_shifts(
+            _wages(),
+            _roster(
+                _ordinary(start, 240, cancellation=note | {"balance_at": start}),
+                basis="casual_under_38h",
+            ),
+        )
+
+
+def test_no_minimum_valuation_during_unpaid_meal() -> None:
+    """A review cannot select time outside the paid segments."""
+    start = _START.replace(hour=8)
+    lunch = start + timedelta(minutes=30)
+    shift = _ordinary(
+        start,
+        90,
+        minimum=_minimum(at=lunch),
+        meal_review="Reviewed",
+        unpaid_meals=({"starts_at": lunch, "ends_at": lunch + timedelta(minutes=30)},),
+    )
+    with pytest.raises(ValueError, match="valuation"):
+        price_nsw_nursing_shifts(_wages(), _roster(shift, basis="permanent_part_time"))
