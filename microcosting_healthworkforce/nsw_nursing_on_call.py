@@ -610,28 +610,39 @@ class NswNursingRestResult:
     payment: NswRestPayment | None
 
 
+@dataclass(frozen=True)
+class NswRestAssessment:
+    """Break finding and any separately priced response on the next shift."""
+
+    longest_hours: Fraction
+    required_hours: int
+    sufficient: bool
+    rest_until: datetime | None
+    payment: NswRestPayment | None
+
+
 def _hours(elapsed: timedelta) -> Fraction:
     return Fraction(elapsed // timedelta.resolution, _HOUR_US)
 
 
 def _rest_gaps(
-    recall: NswNursingRecallResult,
+    request: NswNursingRecallRequest | NswNursingShiftsRequest,
+    segments: tuple[NswRecallSegment | NswShiftSegment, ...],
     window: NswRestWindow,
 ) -> tuple[timedelta, datetime]:
-    """Use only actual work. No recall minimum becomes an interval."""
+    """Check holiday edges by segment and measure only actual duty."""
     if window.scope == "nonordinary_weekend_or_holiday" and not any(
         segment.ends_at > window.starts_at
         and (
             segment.starts_at.astimezone(_SYDNEY).weekday() >= SATURDAY
-            or _holiday_at(segment.starts_at, recall.request.calendar)
+            or _holiday_at(segment.starts_at, request.calendar)
         )
-        for segment in recall.segments
+        for segment in segments
     ):
-        msg = "Require weekend or holiday recall duty within the selected window"
+        msg = "Require weekend or holiday overtime within the selected window"
         raise ValueError(msg)
-    intervals = sorted(
-        (r.starts_at, r.ends_at) for r in (*recall.request.recalls, *window.other_duty)
-    )
+    duty = request.recalls if isinstance(request, NswNursingRecallRequest) else segments
+    intervals = sorted((r.starts_at, r.ends_at) for r in (*duty, *window.other_duty))
     cursor = window.starts_at
     longest = timedelta(0)
     for start, end in intervals:
@@ -653,11 +664,11 @@ def _rest_gaps(
 
 def _rest_payment(
     release: UnitQuoteRelease,
-    request: NswNursingRestRequest,
+    request: NswNursingRecallRequest | NswNursingShiftsRequest,
+    shift: NswRestShift | None,
     until: datetime | None,
     required: timedelta,
 ) -> NswRestPayment | None:
-    shift = request.window.next_shift
     if shift is None:
         return None
     if until is None:
@@ -668,7 +679,7 @@ def _rest_payment(
     if shift.directed_until is not None:
         resumed_until = shift.directed_until.astimezone(UTC)
         until = resumed_until + required
-    calendar = request.recall.calendar
+    calendar = request.calendar
     cuts = shift.paid_cuts(calendar, resumed_until, until)
     rows: list[QuoteQuantity] = []
     protected = Fraction()
@@ -687,12 +698,40 @@ def _rest_payment(
             protected += hours
         else:
             kind = "ordinary"
-        rows.append(_salary_quantity(release, request.recall, kind, a, hours))
+        rows.append(_salary_quantity(release, request, kind, a, hours))
     return NswRestPayment(
         until,
         _hours(resumed_until - start),
         protected,
         price_units(release, tuple(rows)),
+    )
+
+
+def _assess_rest(
+    release: UnitQuoteRelease,
+    request: NswNursingRecallRequest | NswNursingShiftsRequest,
+    window: NswRestWindow,
+    segments: tuple[NswRecallSegment | NswShiftSegment, ...],
+) -> NswRestAssessment:
+    end = window.next_shift.ends_at if window.next_shift else window.ends_at
+    if (
+        request.quantity_kind == "observed_use"
+        and (end - timedelta.resolution).astimezone(_SYDNEY).date()
+        > release.as_known_on
+    ):
+        msg = "Observed rest history exceeds the knowledge date"
+        raise ValueError(msg)
+    _check_dates(window, request.calendar)
+    longest, last_end = _rest_gaps(request, segments, window)
+    hours = 8 if window.exception else 10
+    required = timedelta(hours=hours)
+    until = None if longest >= required else last_end + required
+    return NswRestAssessment(
+        _hours(longest),
+        hours,
+        until is None,
+        until,
+        _rest_payment(release, request, window.next_shift, until, required),
     )
 
 
@@ -704,27 +743,15 @@ def price_nsw_nursing_rest(
     request = NswNursingRestRequest.model_validate(request.model_dump())
     recall = price_nsw_nursing_recall(release, request.recall)
     window = request.window
-    end = window.next_shift.ends_at if window.next_shift else window.ends_at
-    if (
-        request.recall.quantity_kind == "observed_use"
-        and (end - timedelta.resolution).astimezone(_SYDNEY).date()
-        > release.as_known_on
-    ):
-        msg = "Observed rest history exceeds the knowledge date"
-        raise ValueError(msg)
-    _check_dates(window, request.recall.calendar)
-    longest, last_end = _rest_gaps(recall, window)
-    hours = 8 if window.exception else 10
-    required = timedelta(hours=hours)
-    until = None if longest >= required else last_end + required
+    result = _assess_rest(release, request.recall, window, recall.segments)
     return NswNursingRestResult(
         recall,
         window,
-        _hours(longest),
-        hours,
-        until is None,
-        until,
-        _rest_payment(release, request, until, required),
+        result.longest_hours,
+        result.required_hours,
+        result.sufficient,
+        result.rest_until,
+        result.payment,
     )
 
 
@@ -781,6 +808,10 @@ class NswNursingShiftsRequest(QuoteModel):
     shifts: tuple[NswOrdinaryShift, ...] = Field(min_length=1)
     calendar: HolidayCalendar
     night_periods: PeriodCalendar | None = None
+    rest_window: NswRestWindow | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
     quantity_kind: Literal["observed_use", "analyst_assumption"]
     roster_review: str
     eligibility_verified: bool
@@ -835,6 +866,10 @@ class NswNursingShiftsResult:
     night_change: datetime | None
     segments: tuple[NswShiftSegment, ...]
     prices: UnitQuoteResult
+    rest: Annotated[
+        NswRestAssessment | None,
+        Field(exclude_if=lambda value: value is None),
+    ] = None
 
 
 def _night_change(
@@ -1220,6 +1255,36 @@ def _roster_segments(
     return rows
 
 
+def _roster_rest(
+    release: UnitQuoteRelease,
+    request: NswNursingShiftsRequest,
+    segments: tuple[NswShiftSegment, ...],
+) -> NswRestAssessment | None:
+    """Bind the break to a worked extension or the preceding day off."""
+    window = request.rest_window
+    if window is None:
+        return None
+    for shift in request.shifts:
+        if shift.cancellation or shift.ends_at <= window.starts_at:
+            continue
+        if window.scope == "between_shifts":
+            valid = (
+                shift.overtime == "cash_after" and shift.starts_at == window.starts_at
+            )
+        else:
+            valid = shift.overtime == "cash_day_off"
+        if not valid or shift.ends_at > window.ends_at:
+            msg = "Require only matching overtime within the rest window"
+            raise ValueError(msg)
+    duty = tuple(
+        s for s in segments if s.rate == "overtime" and s.ends_at > window.starts_at
+    )
+    if not duty:
+        msg = "Require worked overtime within the rest window"
+        raise ValueError(msg)
+    return _assess_rest(release, request, window, duty)
+
+
 def price_nsw_nursing_shifts(
     release: UnitQuoteRelease,
     request: NswNursingShiftsRequest,
@@ -1229,7 +1294,7 @@ def price_nsw_nursing_shifts(
     request = NswNursingShiftsRequest.model_validate(request.model_dump())
     _check_calendar(release, request.calendar)
     change = _night_change(release, request.night_periods)
-    segments = _roster_segments(request, change)
+    segments = tuple(_roster_segments(request, change))
     quantities = tuple(
         _salary_quantity(
             release,
@@ -1243,6 +1308,7 @@ def price_nsw_nursing_shifts(
     return NswNursingShiftsResult(
         request,
         change,
-        tuple(segments),
+        segments,
         price_units(release, quantities),
+        _roster_rest(release, request, segments),
     )
