@@ -1546,3 +1546,91 @@ T1.1 at AUD 62,094 and T1.3 at AUD 66,575. Together they cost exactly
   ]
 }
 ```
+
+## Health industry overtime and recall
+
+Use `price_health_overtime(release, request)` in
+[`health_overtime`](../microcosting_healthworkforce/health_overtime.py)
+or pass the same `HealthOvertimeRequest` as JSON to
+`microcosting-healthworkforce-units --release prices.json --request duty.json --output result.json`.
+The [source review](../conductor/tracks/workforce-source-coverage_20261106/plan.md#health-industry-overtime-evidence--19-december-2026)
+identifies the held MA000027 edition. The calculator prices already
+eligible cash overtime for one appointment. Check coverage, pay-period
+starts, contractual hours and the applicable clause 25.1 trigger first.
+
+Supply an accepted AUD price release for the employer, classification
+and jurisdiction. Each date needs a positive `hour` quote with component
+`ma000027-minimum-hourly` from the held edition. Use the unloaded minimum,
+including for casuals. Keep ordinary shift, weekend, on-call and casual
+payments out of that price. Choose `rate_basis` explicitly.
+
+- `exact_multipliers` applies the clause percentages without rounding the
+  hourly product. Casual multipliers already include the loading.
+- `published_hourly` uses accepted `hour` quotes for the relevant
+  `ma000027-overtime-150`, `ma000027-overtime-200` or
+  `ma000027-overtime-250` column from the same edition. Each must match
+  the corresponding hourly product to cents with half cents rounded up.
+  This comparison covers the full-time and part-time tables only.
+
+For example, use the following fictional request with the corresponding
+price and calendar sources. At AUD 29.11 per hour, the 30-minute return
+adds 90 minutes of guaranteed pay. The exact total is AUD 87.33.
+Selecting the printed AUD 43.67 rate instead gives AUD 87.34.
+Keep that difference visible when deciding which basis applies.
+
+```json
+{
+  "mode": "health_overtime",
+  "employment_type": "part_time",
+  "rate_basis": "exact_multipliers",
+  "grouping": "separate_duties",
+  "roster_review": "Fictional single cash recall after departure",
+  "eligibility_verified": true,
+  "history_complete": true,
+  "quantity_kind": "analyst_assumption",
+  "calendar": {
+    "calendar_id": "fictional-calendar",
+    "jurisdiction": "QLD",
+    "locality": "Brisbane",
+    "timezone": "Australia/Brisbane",
+    "effective_from": "2026-12-01",
+    "effective_to": "2026-12-04",
+    "holidays": [],
+    "source_id": "calendar",
+    "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "citation": "Fictional three-day calendar",
+    "complete": true
+  },
+  "duties": [{
+    "duty_id": "one",
+    "kind": "recall_after_leaving",
+    "left_at": "2026-12-02T15:30:00+10:00",
+    "starts_at": "2026-12-02T16:00:00+10:00",
+    "ends_at": "2026-12-02T16:30:00+10:00"
+  }]
+}
+```
+
+Use `full_time`, `part_time` or `casual` and a complete versioned
+`HolidayCalendar` covering the roster. Include agreed substitutions
+and part-day holidays. Use `observed_use` only for work known by the
+release cutoff. Derived units remain assumptions. The result preserves
+the input, actual duration, minimum increment, rate-weighted hours,
+dated price rows and exact total.
+
+Each entry is a complete paid duty with an exclusive end. For
+`overtime`, omit `left_at` and no recall minimum applies. For
+`recall_after_leaving`, supply a new departure at or after the prior
+duty ended and before the return. Include paid breaks and supply
+`break_review` for duties over four hours. Join contiguous work.
+The first two hours carry through midnight and holiday boundaries.
+
+Use `separate_duties` only after reviewing the grouping. Each distinct
+qualifying return starts its own minimum, even within two hours of a
+previous return. This is an explicit scenario choice. Multiple calls
+during one attendance do not establish separate duties. For a return
+shorter than two hours crossing a date or holiday boundary, set
+`minimum_at` to a reviewed instant inside that return to value the
+balance. Otherwise omit it. No extra worked interval is created.
+Review short rest, time off in lieu, travel and other payments separately.
+[Worked examples and refusal cases](../tests/test_health_overtime.py)

@@ -12,18 +12,21 @@ from zoneinfo import ZoneInfo
 
 from pydantic import AwareDatetime, Field, model_validator
 
+from microcosting_healthworkforce.overtime_intervals import (
+    FIRST_TIER_HOURS,
+    check_calendar_source,
+    duty_cuts,
+    holiday_at,
+    overtime_hours,
+    overtime_portions,
+)
 from microcosting_healthworkforce.pay_period_effective import (
     FirstFullPeriodRule,
     PeriodCalendar,
     first_full_period,
 )
-from microcosting_healthworkforce.recall_quantities import (
-    RecallQuantityPolicy,
-    quantify_recall,
-)
 from microcosting_healthworkforce.started_units import (
     TimedExposure,
-    local_day_portions,
     started_unit_count,
 )
 from microcosting_healthworkforce.unit_quotes import (
@@ -233,15 +236,7 @@ def price_nsw_nursing_on_call(
     return NswNursingOnCallResult(request, price_units(release, quantities))
 
 
-_RECALL_POLICY = RecallQuantityPolicy(
-    policy_id="C10152-25-iii-each-return",
-    travel_cap_each_way=timedelta(0),
-    rounding_quantum=timedelta.resolution,
-    rounding_ties="half_up",
-    minimum=timedelta(hours=4),
-    method="cap_travel_sum_round_then_minimum_v1",
-)
-_TIER = 2
+_RECALL_MINIMUM = timedelta(hours=4)
 _WEEKLY_HOURS = 38
 
 
@@ -281,7 +276,7 @@ class NswNursingRecallRequest(QuoteModel):
             if left >= r.starts_at or (previous is not None and left < previous):
                 msg = "Require a new departure before each return"
                 raise ValueError(msg)
-            if r.ends_at - r.starts_at > _RECALL_POLICY.minimum and not r.meal_review:
+            if r.ends_at - r.starts_at > _RECALL_MINIMUM and not r.meal_review:
                 msg = "Require paid meal review for a return over four hours"
                 raise ValueError(msg)
             previous = r.ends_at
@@ -318,20 +313,7 @@ def _check_calendar(release: UnitQuoteRelease, calendar: HolidayCalendar) -> Non
     ) != ("NSW", "AUD", "NSW", _SYDNEY.key):
         msg = "Require NSW AUD and a Sydney holiday calendar"
         raise ValueError(msg)
-    for day in (calendar.effective_from, calendar.effective_to - timedelta(days=1)):
-        source = release.sources.require_applicable(
-            calendar.source_id,
-            day,
-            release.jurisdiction,
-            release.employer,
-            release.classification,
-        )
-        source.require_published_by(release.as_known_on).require_retrieved_by(
-            release.as_known_on,
-        )
-        if source.sha256 != calendar.source_sha256:
-            msg = "Holiday calendar hash mismatch"
-            raise ValueError(msg)
+    check_calendar_source(release, calendar)
 
 
 def _check_dates(r: TimedExposure, calendar: HolidayCalendar) -> None:
@@ -347,77 +329,15 @@ def _check_dates(r: TimedExposure, calendar: HolidayCalendar) -> None:
 
 def _duty_cuts(r: TimedExposure, calendar: HolidayCalendar) -> list[datetime]:
     _check_dates(r, calendar)
-    cuts = {r.starts_at}
-    cursor = r.starts_at
-    for part in local_day_portions(r, _SYDNEY):
-        cursor += timedelta(microseconds=part.microseconds)
-        cuts.add(cursor)
-    cuts.update(
-        boundary
-        for holiday in calendar.part_day_holidays
-        for boundary in (holiday.starts_at, holiday.ends_at)
-        if r.starts_at < boundary < r.ends_at
-    )
-    return sorted(cuts)
-
-
-def _holiday_at(when: datetime, calendar: HolidayCalendar) -> bool:
-    return when.astimezone(_SYDNEY).date() in calendar.holidays or any(
-        p.starts_at <= when < p.ends_at for p in calendar.part_day_holidays
-    )
-
-
-def _weighted(
-    hours: Fraction,
-    prior: Fraction,
-    when: datetime,
-    calendar: HolidayCalendar,
-) -> Fraction:
-    day = when.astimezone(_SYDNEY).date()
-    if _holiday_at(when, calendar):
-        return hours * Fraction(5, 2)
-    if day.weekday() == SUNDAY:
-        return hours * 2
-    first = min(hours, max(Fraction(), _TIER - prior))
-    return hours * 2 - first / 2
+    return duty_cuts(r, calendar)
 
 
 def _segments(r: NswNursingRecall, calendar: HolidayCalendar) -> list[NswRecallSegment]:
     cuts = _duty_cuts(r, calendar)
-    quantity = quantify_recall(
-        r.recall_id,
-        r.ends_at - r.starts_at,
-        timedelta(0),
-        timedelta(0),
-        _RECALL_POLICY,
-    )
-    worked = Fraction(quantity.worked_microseconds, _HOUR_US)
-    extra = quantity.payable_hours - worked
-    # Value the balance after actual duty, without fabricating a worked interval.
-    mixed = cuts[1] != r.ends_at
-    if (r.minimum_at is not None) != bool(extra and mixed):
-        msg = "Specify minimum_at only for a split recall under four hours"
-        raise ValueError(msg)
-    at = r.starts_at if r.minimum_at is None else r.minimum_at.astimezone(UTC)
-    if not r.starts_at <= at < r.ends_at:
-        msg = "The minimum valuation instant must lie inside this recall"
-        raise ValueError(msg)
-    rows: list[NswRecallSegment] = []
-    prior = Fraction()
-    for start, end in pairwise(cuts):
-        hours = _hours(end - start)
-        increment = extra if start <= at < end else Fraction()
-        weighted = _weighted(hours, prior, start, calendar) + _weighted(
-            increment,
-            worked,
-            start,
-            calendar,
-        )
-        rows.append(
-            NswRecallSegment(r.recall_id, start, end, hours, increment, weighted),
-        )
-        prior += hours
-    return rows
+    return [
+        NswRecallSegment(r.recall_id, *row)
+        for row in overtime_portions(cuts, calendar, _RECALL_MINIMUM, r.minimum_at)
+    ]
 
 
 def _salary_quantity(
@@ -635,7 +555,7 @@ def _rest_gaps(
         segment.ends_at > window.starts_at
         and (
             segment.starts_at.astimezone(_SYDNEY).weekday() >= SATURDAY
-            or _holiday_at(segment.starts_at, request.calendar)
+            or holiday_at(segment.starts_at, request.calendar)
         )
         for segment in segments
     ):
@@ -686,7 +606,7 @@ def _rest_payment(
     for a, b in pairwise(cuts):
         if any(m.starts_at <= a < m.ends_at for m in shift.unpaid_meals):
             continue
-        if a.astimezone(_SYDNEY).weekday() >= SATURDAY or _holiday_at(a, calendar):
+        if a.astimezone(_SYDNEY).weekday() >= SATURDAY or holiday_at(a, calendar):
             msg = "Use a reviewed ordinary weekday shift without other premiums"
             raise ValueError(msg)
         hours = _hours(b - a)
@@ -973,7 +893,7 @@ def _paid_segments(
     casual = request.basis == "casual_under_38h"
     rows: list[NswShiftSegment] = []
     paid = _shift_parts(shift, request.calendar)
-    holidays = {a: _hours(b - a) for a, b in paid if _holiday_at(a, request.calendar)}
+    holidays = {a: _hours(b - a) for a, b in paid if holiday_at(a, request.calendar)}
     extra_hours = _holiday_balance(request, shift, holidays, elected_dates)
     remaining = 2 * _HOUR
     for start, finish in paid:
@@ -1201,7 +1121,7 @@ def _check_overtime(request: NswNursingShiftsRequest, index: int) -> None:
         raise ValueError(msg)
     if (
         after
-        and shift.ends_at - shift.starts_at > _TIER * _HOUR
+        and shift.ends_at - shift.starts_at > FIRST_TIER_HOURS * _HOUR
         and not shift.meal_review
     ):
         msg = "Require paid meal review for overtime over two hours after duty"
@@ -1216,11 +1136,11 @@ def _overtime_segments(
     rows: list[NswShiftSegment] = []
     paid = timedelta()
     for start, end in _shift_parts(shift, calendar):
-        boundary = start + (_TIER * _HOUR - paid)
+        boundary = start + (FIRST_TIER_HOURS * _HOUR - paid)
         cuts = (start, boundary, end) if start < boundary < end else (start, end)
         for a, b in pairwise(cuts):
             hours = _hours(b - a)
-            weighted = _weighted(hours, _hours(paid), a, calendar)
+            weighted = overtime_hours(hours, _hours(paid), a, calendar)
             rows.append(
                 NswShiftSegment(
                     shift.shift_id,
