@@ -29,9 +29,12 @@ from microcosting_healthworkforce.nsw_nursing_on_call import (
     NswNursingRecallResult,
     NswNursingRestRequest,
     NswNursingRestResult,
+    NswNursingShiftsRequest,
+    NswNursingShiftsResult,
     price_nsw_nursing_on_call,
     price_nsw_nursing_recall,
     price_nsw_nursing_rest,
+    price_nsw_nursing_shifts,
 )
 from microcosting_healthworkforce.nt_annual import (
     NTAnnualRequest,
@@ -187,6 +190,7 @@ type QuoteRequest = Annotated[
     | NswNursingOnCallRequest
     | NswNursingRecallRequest
     | NswNursingRestRequest
+    | NswNursingShiftsRequest
     | SaFirstAidRequest
     | SaRemoteContactRequest
     | SaRecallVehicleRequest
@@ -257,6 +261,15 @@ class HighestQuoteRun(_QuoteRun):
     mode: Literal["highest"]
     as_of: None
     result: HighestQuoteResult
+
+
+@dataclass(frozen=True)
+class NswNursingShiftsRun(_QuoteRun):
+    """Bind ordinary shifts and prices to the reviewed input."""
+
+    mode: Literal["nsw_nursing_shifts"]
+    as_of: None
+    result: NswNursingShiftsResult
 
 
 @dataclass(frozen=True)
@@ -499,20 +512,29 @@ def _nt_allowance_run(
     )
 
 
-type _OnCallRequest = (
+type _NursingOrOnCallRequest = (
     NswNursingOnCallRequest
     | NswNursingRecallRequest
     | NswNursingRestRequest
+    | NswNursingShiftsRequest
     | NTCallbackRequest
     | NTStandbyRequest
 )
 
 
-def _on_call_run(
+def _nursing_or_on_call_run(
     release: UnitQuoteRelease,
-    request: _OnCallRequest,
+    request: _NursingOrOnCallRequest,
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, NswNursingShiftsRequest):
+        return NswNursingShiftsRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nsw_nursing_shifts(release, request),
+        )
     if isinstance(request, NswNursingRestRequest):
         return NswNursingRestRun(
             1,
@@ -722,10 +744,11 @@ def main(argv: list[str] | None = None) -> int:
             NswNursingOnCallRequest
             | NswNursingRecallRequest
             | NswNursingRestRequest
+            | NswNursingShiftsRequest
             | NTCallbackRequest
             | NTStandbyRequest,
         ):
-            run = _on_call_run(release, request, request_sha256)
+            run = _nursing_or_on_call_run(release, request, request_sha256)
         elif isinstance(
             request,
             (

@@ -1,5 +1,5 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""NSW public nurses C10152 clauses 4, 12 and 25."""
+"""NSW public nurses C10152 clauses 4, 12, 15, 25, 29 and 30."""
 
 from calendar import SATURDAY, SUNDAY
 from dataclasses import dataclass
@@ -12,6 +12,11 @@ from zoneinfo import ZoneInfo
 
 from pydantic import AwareDatetime, Field, model_validator
 
+from microcosting_healthworkforce.pay_period_effective import (
+    FirstFullPeriodRule,
+    PeriodCalendar,
+    first_full_period,
+)
 from microcosting_healthworkforce.recall_quantities import (
     RecallQuantityPolicy,
     quantify_recall,
@@ -417,7 +422,7 @@ def _segments(r: NswNursingRecall, calendar: HolidayCalendar) -> list[NswRecallS
 
 def _salary_quantity(
     release: UnitQuoteRelease,
-    request: NswNursingRecallRequest,
+    request: NswNursingRecallRequest | NswNursingShiftsRequest,
     label: str,
     start: datetime,
     weighted_hours: Fraction,
@@ -492,27 +497,9 @@ class NswRestShift(TimedExposure):
         ) or self.ends_at - self.starts_at > timedelta(hours=10):
             msg = "Require a standard day shift of at most ten hours"
             raise ValueError(msg)
-        if (
-            self.unpaid_meals or self.ends_at - self.starts_at > timedelta(hours=5)
-        ) and not self.meal_review:
-            msg = "Require meal review and all unpaid intervals for this shift"
-            raise ValueError(msg)
-        cuts = {*_duty_cuts(self, calendar), released, min(self.ends_at, until)}
-        prior = released
-        for meal in sorted(self.unpaid_meals, key=lambda m: m.starts_at):
-            if not (
-                self.starts_at < meal.starts_at
-                and prior <= meal.starts_at
-                and meal.ends_at < self.ends_at
-                and timedelta(minutes=30) <= meal.ends_at - meal.starts_at <= _HOUR
-            ):
-                msg = (
-                    "Require disjoint unpaid meals inside the shift after directed duty"
-                )
-                raise ValueError(msg)
-            cuts.update((meal.starts_at, meal.ends_at))
-            prior = meal.ends_at
-        return sorted(cuts)
+        return sorted(
+            {*_meal_cuts(self, calendar, released), released, min(self.ends_at, until)},
+        )
 
     @model_validator(mode="after")
     def check_instruction(self) -> Self:
@@ -527,6 +514,32 @@ class NswRestShift(TimedExposure):
             msg = "Directed work must end within the supplied shift"
             raise ValueError(msg)
         return self
+
+
+def _meal_cuts(
+    shift: NswRestShift | NswOrdinaryShift,
+    calendar: HolidayCalendar,
+    released: datetime,
+) -> list[datetime]:
+    if (
+        shift.unpaid_meals or shift.ends_at - shift.starts_at > timedelta(hours=5)
+    ) and not shift.meal_review:
+        msg = "Require meal review and all unpaid intervals for this shift"
+        raise ValueError(msg)
+    cuts = set(_duty_cuts(shift, calendar))
+    prior = released
+    for meal in sorted(shift.unpaid_meals, key=lambda m: m.starts_at):
+        if not (
+            shift.starts_at < meal.starts_at
+            and prior <= meal.starts_at
+            and meal.ends_at < shift.ends_at
+            and timedelta(minutes=30) <= meal.ends_at - meal.starts_at <= _HOUR
+        ):
+            msg = "Require disjoint unpaid meals inside the shift outside directed work"
+            raise ValueError(msg)
+        cuts.update((meal.starts_at, meal.ends_at))
+        prior = meal.ends_at
+    return sorted(cuts)
 
 
 class NswRestWindow(TimedExposure):
@@ -712,4 +725,240 @@ def price_nsw_nursing_rest(
         until is None,
         until,
         _rest_payment(release, request, until, required),
+    )
+
+
+class NswOrdinaryShift(TimedExposure):
+    """A complete ordinary shift, including any unpaid meal intervals."""
+
+    shift_id: str
+    unpaid_meals: tuple[TimedExposure, ...] = ()
+    meal_review: str | None = None
+    holiday_election: Literal["cash", "leave"] | None = None
+
+
+class NswNursingShiftsRequest(QuoteModel):
+    """Reviewed ordinary work, excluding overtime and all-purpose additions."""
+
+    mode: Literal["nsw_nursing_shifts"] = "nsw_nursing_shifts"
+    basis: Literal[
+        "full_time_seven_day",
+        "full_time_four_week",
+        "permanent_part_time",
+        "casual_under_38h",
+    ]
+    pay_basis: Literal["weekly_salary_only_38h"]
+    shifts: tuple[NswOrdinaryShift, ...] = Field(min_length=1)
+    calendar: HolidayCalendar
+    night_periods: PeriodCalendar | None = None
+    quantity_kind: Literal["observed_use", "analyst_assumption"]
+    roster_review: str
+    eligibility_verified: bool
+    history_complete: bool
+
+    @model_validator(mode="after")
+    def reviewed_shifts(self) -> Self:
+        """Require a single chronological roster with distinct starts."""
+        if not self.eligibility_verified or not self.history_complete:
+            msg = "Require reviewed eligibility and complete shift history"
+            raise ValueError(msg)
+        if len({s.shift_id.strip() for s in self.shifts}) != len(self.shifts) or any(
+            a.ends_at > b.starts_at for a, b in pairwise(self.shifts)
+        ):
+            msg = "Require distinct shift IDs and ordered disjoint shifts"
+            raise ValueError(msg)
+        return self
+
+
+@dataclass(frozen=True)
+class NswShiftSegment:
+    """The multiplier includes base time. Any cash minimum adds premium only."""
+
+    shift_id: str
+    starts_at: datetime
+    ends_at: datetime
+    rate: str
+    multiplier: Fraction
+    worked_hours: Fraction
+    holiday_top_up_hours: Fraction
+
+    @property
+    def weighted_hours(self) -> Fraction:
+        """Add only the extra 1.5 holiday premium to an unworked balance."""
+        return (
+            self.worked_hours * self.multiplier
+            + self.holiday_top_up_hours * Fraction(3, 2)
+        )
+
+
+@dataclass(frozen=True)
+class NswNursingShiftsResult:
+    """The calendar selection and one dated price per paid segment."""
+
+    request: NswNursingShiftsRequest
+    night_change: datetime | None
+    segments: tuple[NswShiftSegment, ...]
+    prices: UnitQuoteResult
+
+
+def _night_change(
+    release: UnitQuoteRelease,
+    periods: PeriodCalendar | None,
+) -> datetime | None:
+    if periods is None:
+        return None
+    local = [b.astimezone(_SYDNEY) for b in periods.boundaries]
+    if not periods.calendar_id.strip() or any(
+        a.time() != time.min or b != a + timedelta(weeks=2) for a, b in pairwise(local)
+    ):
+        msg = "Require complete Sydney fortnightly pay periods from midnight"
+        raise ValueError(msg)
+    rule = FirstFullPeriodRule(
+        rule_id="nsw-nursing-night",
+        jurisdiction=release.jurisdiction,
+        employer=release.employer,
+        classification=release.classification,
+        timezone=_SYDNEY.key,
+        trigger_at=datetime(_FIRST_YEAR, _JULY, 1, tzinfo=_SYDNEY),
+        source_id=_AWARD,
+        source_sha256=_DIGEST,
+        citation="C10152 cl 15(i), p 30",
+        reviewed=True,
+    )
+    return first_full_period(rule, periods, release.sources).starts_at
+
+
+def _shift_premium(
+    shift: NswOrdinaryShift,
+    *,
+    short_week: bool,
+    change: datetime | None,
+) -> Fraction:
+    start = shift.starts_at.astimezone(_SYDNEY)
+    finish = shift.ends_at.astimezone(_SYDNEY)
+    if (
+        short_week
+        and start.time() >= time(6)
+        and finish <= start.replace(hour=18, minute=0, second=0, microsecond=0)
+    ):
+        return Fraction()
+    if time(6) <= start.time() < time(10):
+        return Fraction()
+    if time(4) <= start.time() < time(16):
+        return Fraction(1, 8) if start.time() >= time(13) else Fraction(1, 10)
+    if change is None:
+        msg = "Night shifts starting from 16:00 to before 04:00 require the pay periods"
+        raise ValueError(msg)
+    return Fraction(1, 5) if shift.starts_at >= change else Fraction(3, 20)
+
+
+def _shift_parts(
+    shift: NswOrdinaryShift,
+    calendar: HolidayCalendar,
+    *,
+    short_week: bool,
+) -> list[tuple[datetime, datetime]]:
+    cuts = _meal_cuts(shift, calendar, shift.starts_at)
+    paid = [
+        (a, b)
+        for a, b in pairwise(cuts)
+        if not any(m.starts_at <= a < m.ends_at for m in shift.unpaid_meals)
+    ]
+    duration = sum((b - a for a, b in paid), timedelta())
+    day = time(6) <= shift.starts_at.astimezone(_SYDNEY).time() < time(16)
+    if duration > timedelta(hours=10 if day else 11) or (
+        short_week and duration < 2 * _HOUR
+    ):
+        msg = "Check shift length and the two paid hours per short-week start"
+        raise ValueError(msg)
+    return paid
+
+
+def _holiday_balance(
+    request: NswNursingShiftsRequest,
+    shift: NswOrdinaryShift,
+    holidays: dict[datetime, Fraction],
+    elected_dates: set[date],
+) -> Fraction:
+    """Check a single cash or leave choice for a worked holiday."""
+    elects = request.basis in ("full_time_four_week", "permanent_part_time")
+    if (shift.holiday_election is not None) != (elects and bool(holidays)):
+        msg = "Require a holiday election only for eligible holiday work"
+        raise ValueError(msg)
+    if shift.holiday_election is None:
+        return Fraction()
+    days = {a.astimezone(_SYDNEY).date() for a in holidays}
+    if len(days) != 1 or days & elected_dates:
+        msg = "Review multiple holiday dates or shifts before applying an election"
+        raise ValueError(msg)
+    elected_dates.update(days)
+    if shift.holiday_election == "leave":
+        return Fraction()
+    return max(Fraction(), 4 - sum(holidays.values(), Fraction()))
+
+
+def _ordinary_segments(
+    request: NswNursingShiftsRequest,
+    change: datetime | None,
+) -> list[NswShiftSegment]:
+    casual = request.basis == "casual_under_38h"
+    short_week = casual or request.basis == "permanent_part_time"
+    elected_dates: set[date] = set()
+    rows: list[NswShiftSegment] = []
+    for shift in request.shifts:
+        paid = _shift_parts(shift, request.calendar, short_week=short_week)
+        holidays = {
+            a: _hours(b - a) for a, b in paid if _holiday_at(a, request.calendar)
+        }
+        extra_hours = _holiday_balance(request, shift, holidays, elected_dates)
+        for start, end in paid:
+            day = start.astimezone(_SYDNEY).weekday()
+            extra = Fraction()
+            if start in holidays:
+                cash = shift.holiday_election == "cash"
+                kind = "holiday"
+                factor = Fraction(5 if casual or cash else 3, 2)
+                if start == next(reversed(holidays)):
+                    extra = extra_hours
+            elif day == SUNDAY:
+                kind, factor = "sunday", Fraction(7, 4)
+            elif day == SATURDAY:
+                kind, factor = "saturday", Fraction(3, 2)
+            else:
+                premium = _shift_premium(shift, short_week=short_week, change=change)
+                kind = "shift" if premium else "ordinary"
+                factor = 1 + premium + Fraction(casual, 10)
+            rows.append(
+                NswShiftSegment(
+                    shift.shift_id,
+                    start,
+                    end,
+                    kind,
+                    factor,
+                    _hours(end - start),
+                    extra,
+                ),
+            )
+    return rows
+
+
+def price_nsw_nursing_shifts(
+    release: UnitQuoteRelease,
+    request: NswNursingShiftsRequest,
+) -> NswNursingShiftsResult:
+    """Apply C10152 ordinary shift rates without stacking weekend or holiday pay."""
+    release = UnitQuoteRelease.model_validate(release.model_dump())
+    request = NswNursingShiftsRequest.model_validate(request.model_dump())
+    _check_calendar(release, request.calendar)
+    change = _night_change(release, request.night_periods)
+    segments = _ordinary_segments(request, change)
+    quantities = tuple(
+        _salary_quantity(release, request, s.shift_id, s.starts_at, s.weighted_hours)
+        for s in segments
+    )
+    return NswNursingShiftsResult(
+        request,
+        change,
+        tuple(segments),
+        price_units(release, quantities),
     )

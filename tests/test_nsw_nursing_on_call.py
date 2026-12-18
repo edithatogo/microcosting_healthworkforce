@@ -16,12 +16,16 @@ from microcosting_healthworkforce.nsw_nursing_on_call import (
     NswNursingRecall,
     NswNursingRecallRequest,
     NswNursingRestRequest,
+    NswNursingShiftsRequest,
     NswOnCallPeriod,
+    NswOrdinaryShift,
     NswRestWindow,
     price_nsw_nursing_on_call,
     price_nsw_nursing_recall,
     price_nsw_nursing_rest,
+    price_nsw_nursing_shifts,
 )
+from microcosting_healthworkforce.pay_period_effective import PeriodCalendar
 from microcosting_healthworkforce.roster_costing import HolidayCalendar, PartDayHoliday
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
@@ -29,6 +33,7 @@ from microcosting_healthworkforce.unit_quotes_cli import (
     NswNursingOnCallRun,
     NswNursingRecallRun,
     NswNursingRestRun,
+    NswNursingShiftsRun,
     main,
 )
 from tests.checks import assert_that
@@ -729,3 +734,297 @@ def test_rest_history_respects_knowledge_date_and_clips_prior_duty() -> None:
             wages,
             _rest(_series(_return()), ends_at=_START + timedelta(days=1, hours=1)),
         )
+
+
+def _ordinary(
+    start: datetime,
+    minutes: int = 120,
+    **changes: object,
+) -> NswOrdinaryShift:
+    return NswOrdinaryShift.model_validate(
+        {
+            "shift_id": "example",
+            "starts_at": start,
+            "ends_at": start + timedelta(minutes=minutes),
+        }
+        | changes,
+    )
+
+
+def _roster(*shifts: NswOrdinaryShift, **changes: object) -> NswNursingShiftsRequest:
+    return NswNursingShiftsRequest.model_validate(
+        {
+            "shifts": shifts,
+            "calendar": _CALENDAR,
+            "basis": "full_time_seven_day",
+            "pay_basis": "weekly_salary_only_38h",
+            "quantity_kind": "observed_use",
+            "roster_review": "Fictional eligibility, meal and calendar review",
+            "eligibility_verified": True,
+            "history_complete": True,
+        }
+        | changes,
+    )
+
+
+_NIGHT_PERIODS = PeriodCalendar(
+    calendar_id="synthetic",
+    complete=True,
+    boundaries=tuple(
+        datetime(2025, 6, 25, tzinfo=_ZONE) + timedelta(weeks=i) for i in (0, 2, 4)
+    ),
+)
+
+
+def _shift_release() -> UnitQuoteRelease:
+    prices = _wages()
+    held = prices.sources.records[0].model_copy(
+        update={"effective_from": date(2025, 7, 1)},
+    )
+    return prices.model_copy(
+        update={"sources": SourceRegistry(records=(held, prices.sources.records[1]))},
+    )
+
+
+@pytest.mark.parametrize(
+    ("hour", "expected"),
+    [
+        (0, 96),
+        (3, 96),
+        (4, 88),
+        (5, 88),
+        (6, 80),
+        (9, 80),
+        (10, 88),
+        (12, 88),
+        (13, 90),
+        (15, 90),
+        (16, 96),
+        (22, 96),
+    ],
+)
+def test_ordinary_shift_start_bands(hour: int, expected: int) -> None:
+    """The start fixes the weekday band for the whole shift."""
+    case = _roster(_ordinary(_START.replace(hour=hour)), night_periods=_NIGHT_PERIODS)
+    assert_that(
+        price_nsw_nursing_shifts(_shift_release(), case).prices.total == expected,
+    )
+
+
+def test_weekend_replaces_shift_and_casual_additions(tmp_path: Path) -> None:
+    """Friday night crosses midnight without duplicating rates or meal time."""
+    begin = _START.replace(day=6, hour=21)
+    case = _roster(
+        _ordinary(
+            begin,
+            360,
+            meal_review="Half hour unpaid",
+            unpaid_meals=(
+                {
+                    "starts_at": begin + timedelta(hours=2, minutes=45),
+                    "ends_at": begin + timedelta(hours=3, minutes=15),
+                },
+            ),
+        ),
+        _ordinary(begin + timedelta(days=1, hours=2), shift_id="next"),
+        basis="casual_under_38h",
+        night_periods=_NIGHT_PERIODS,
+    )
+    result = price_nsw_nursing_shifts(_shift_release(), case)
+    assert_that([r.cost for r in result.prices.rows] == [143, 165, 60, 70])
+    assert_that(
+        [s.rate for s in result.segments]
+        == ["shift", "saturday", "saturday", "sunday"],
+    )
+    payload = case.model_dump_json()
+    args, output = inputs(tmp_path, payload, _shift_release())
+    assert_that(main(args) == 0)
+    run = TypeAdapter(NswNursingShiftsRun).validate_json(output.read_bytes())
+    assert_that(run.request_sha256 == sha256(payload.encode()).hexdigest())
+    assert_that(run.result == result)
+
+
+@pytest.mark.parametrize(
+    ("basis", "at_six", "later"),
+    [
+        ("permanent_part_time", 80, 90),
+        ("casual_under_38h", 88, 98),
+        ("full_time_four_week", 90, 90),
+    ],
+)
+def test_short_week_evening_cutoff(basis: str, at_six: int, later: int) -> None:
+    """Exactly 18:00 differs from a later finish for short weeks."""
+    for minute, total in [(0, at_six), (1, later)]:
+        # Start before 16:00 on both sides of the threshold.
+        case = _roster(
+            _ordinary(_START.replace(hour=15, minute=59), 121 + minute),
+            basis=basis,
+        )
+        assert_that(
+            price_nsw_nursing_shifts(_wages(), case).prices.total
+            == Fraction(total * (121 + minute), 120),
+        )
+
+
+@pytest.mark.parametrize(
+    ("basis", "choice", "expected"),
+    [
+        ("full_time_seven_day", None, 120),
+        ("permanent_part_time", "leave", 120),
+        ("full_time_four_week", "cash", 320),
+        ("casual_under_38h", None, 200),
+    ],
+)
+def test_ordinary_holiday_replaces_sunday(
+    basis: str,
+    choice: str | None,
+    expected: int,
+) -> None:
+    """Cash minimum adds premium hours without inventing duty."""
+    start = _START.replace(day=8, hour=8)
+    case = _roster(
+        _ordinary(start, 240, holiday_election=choice),
+        basis=basis,
+        calendar=_CALENDAR.model_copy(
+            update={
+                "part_day_holidays": (
+                    PartDayHoliday(
+                        starts_at=start + timedelta(hours=1),
+                        ends_at=start + timedelta(hours=3),
+                    ),
+                ),
+            },
+        ),
+    )
+    result = price_nsw_nursing_shifts(_wages(), case)
+    assert_that([r.cost for r in result.prices.rows] == [70, expected, 70])
+    assert_that([s.worked_hours for s in result.segments] == [1, 2, 1])
+    assert_that(
+        result.segments[1].holiday_top_up_hours == (2 if choice == "cash" else 0),
+    )
+
+
+def test_shift_date_and_clock_changes() -> None:
+    """Split weekly prices at July and use real elapsed hours in Sydney."""
+    for begin, minutes, costs in [
+        (datetime(2026, 6, 30, 22, tzinfo=_ZONE), 240, [96, 120]),
+        (datetime(2026, 4, 5, 1, tzinfo=_ZONE), 120, [210]),
+        (datetime(2026, 10, 4, 1, tzinfo=_ZONE), 180, [175]),
+    ]:
+        case = _roster(_ordinary(begin, minutes), night_periods=_NIGHT_PERIODS)
+        assert_that(
+            [
+                r.cost
+                for r in price_nsw_nursing_shifts(_shift_release(), case).prices.rows
+            ]
+            == costs,
+        )
+
+
+def test_reject_incomplete_ordinary_review() -> None:
+    """Require source, pay period, election, paid time and disjoint shifts."""
+    shift = _ordinary(_START.replace(hour=8))
+    night = _ordinary(_START)
+    reviewed = _roster(shift)
+    for case in (
+        reviewed.model_copy(update={"eligibility_verified": False}),
+        reviewed.model_copy(update={"history_complete": False}),
+        reviewed.model_copy(update={"shifts": (shift, shift)}),
+        reviewed.model_copy(
+            update={"shifts": (shift, shift.model_copy(update={"shift_id": "other"}))},
+        ),
+        _roster(night),
+        _roster(
+            night,
+            night_periods=_NIGHT_PERIODS.model_copy(
+                update={"boundaries": _NIGHT_PERIODS.boundaries[::2]},
+            ),
+        ),
+        _roster(_ordinary(_START.replace(hour=8), 119), basis="permanent_part_time"),
+        _roster(_ordinary(_START.replace(hour=8), 601, meal_review="Reviewed")),
+        _roster(_ordinary(_START.replace(hour=8), 360)),
+        _roster(shift.model_copy(update={"holiday_election": "cash"})),
+        _roster(
+            shift,
+            basis="full_time_four_week",
+            calendar=_CALENDAR.model_copy(update={"holidays": (_START.date(),)}),
+        ),
+    ):
+        with pytest.raises(
+            ValueError,
+            match=r"review|shift|period|hours|meal|election",
+        ):
+            price_nsw_nursing_shifts(_shift_release(), case)
+    with pytest.raises(ValueError, match="salary"):
+        price_nsw_nursing_shifts(_wages("f" * 64), _roster(shift))
+
+
+def test_first_complete_night_period_uses_shift_start() -> None:
+    """A new weekly salary does not switch the night percentage early."""
+    wages = _shift_release()
+    begin = date(2025, 7, 1)
+    calendar = _CALENDAR.model_copy(update={"effective_from": begin})
+    source_calendar = wages.sources.records[1].model_copy(
+        update={"effective_from": begin},
+    )
+    release_2025 = wages.model_copy(
+        update={
+            "quotes": (wages.quotes[0].model_copy(update={"starts_on": begin}),),
+            "sources": SourceRegistry(
+                records=(wages.sources.records[0], source_calendar),
+            ),
+        },
+    )
+    start = datetime(2025, 7, 8, 23, tzinfo=_ZONE)
+    case = _roster(
+        _ordinary(start),
+        _ordinary(start + timedelta(days=1), shift_id="next"),
+        night_periods=_NIGHT_PERIODS,
+        calendar=calendar,
+    )
+    priced = price_nsw_nursing_shifts(release_2025, case)
+    assert_that(priced.night_change == datetime(2025, 7, 9, tzinfo=_ZONE))
+    assert_that([row.cost for row in priced.prices.rows] == [46, 46, 48, 48])
+
+
+def test_cash_minimum_follows_meals_once_per_holiday() -> None:
+    """A second attendance cannot generate another minimum for the same date."""
+    start = _START.replace(hour=8)
+    meal = {
+        "starts_at": start + timedelta(hours=2),
+        "ends_at": start + timedelta(hours=3),
+    }
+    shift = _ordinary(
+        start,
+        300,
+        holiday_election="cash",
+        unpaid_meals=(meal,),
+        meal_review="Reviewed",
+    )
+    request = _roster(
+        shift,
+        basis="permanent_part_time",
+        calendar=_CALENDAR.model_copy(update={"holidays": (start.date(),)}),
+    )
+    priced = price_nsw_nursing_shifts(_wages(), request)
+    assert_that([row.cost for row in priced.prices.rows] == [200, 200])
+    later = _ordinary(
+        start + timedelta(hours=14),
+        shift_id="later",
+        holiday_election="cash",
+    )
+    with pytest.raises(ValueError, match="multiple holiday"):
+        price_nsw_nursing_shifts(
+            _wages(),
+            request.model_copy(update={"shifts": (shift, later)}),
+        )
+
+
+def test_overnight_weekend_needs_no_weekday_premium() -> None:
+    """Pay the Saturday and Sunday hours without guessing a night date."""
+    saturday = _START.replace(day=7, hour=23)
+    case = _roster(_ordinary(saturday), basis="casual_under_38h")
+    assert_that(
+        [r.cost for r in price_nsw_nursing_shifts(_wages(), case).prices.rows]
+        == [60, 70],
+    )
