@@ -967,6 +967,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [roster replay](#health-industry-on-call-replay--19-december-2026).
   - [x] Apply MA000027 weekly allowance limits and uniform leave history.
     See the [weekly calculations](#health-industry-weekly-allowance-replay--19-december-2026).
+  - [x] Bind MA000027 Schedule D units and isolate weekly limits and deductions.
+    See the [installed grid](#health-industry-schedule-d-import--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5308,3 +5310,32 @@ in the wrong week failed without creating output. The comparison
 does not decide grouping or partial leave treatment for a worker.
 Private replay receipt SHA-256
 `3e315b3c49be1dcf1274924d0319d41287135286044288f071db5bf06e9d305b`.
+
+### Health industry Schedule D import — 19 December 2026
+
+Implementation `1ee8725d707a` retains the
+[19 checked entries](../workforce-source-coverage_20261106/plan.md#health-industry-schedule-d-evidence--19-december-2026)
+through the [existing allowance importer](../../../docs/condition_release_history.md#keep-weekly-conditions-separate-from-unit-prices).
+Four regression cases reproduced the missing units and weekly bases.
+The candidate and successor tests passed 69 cases on Python 3.15.2.
+After splitting out a shared test fixture, all 16 affected cases passed.
+
+In a clean installation, the fictional appointment reproduced the 12
+unit prices with a reviewed first full period. Each attempt one day
+early failed. The CLI matched the API for a snapshot and the dated
+unit checks. The four weekly limits and three deductions could not
+be quoted as positive payments. With the actual unresolved registry
+none of the 19 entries yielded a direct quote.
+
+| Private selection | Wage rows | Allowance rows | Matched files |
+| --- | ---: | ---: | ---: |
+| File-matched | 4,397 | 228 | 99 of 99 |
+| All schedules | 4,544 | 270 | 99 of 100 |
+
+The broader check returned the expected incomplete status. NT AE534347
+remains missing. All earlier rows, 576 screening decisions, workbook
+lineage and the default export stayed unchanged. The grid retains
+rates and constraints. Heat and meal thresholds, tools, travel and
+board still need appointment-specific decisions and rule checks.
+Private comparison SHA-256
+`7c00e99e65f2f732375b84f7d7b1dee2d3d3d20dac834c9f3d7ed2179abcc9cb`.
