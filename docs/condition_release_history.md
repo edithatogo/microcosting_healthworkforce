@@ -944,6 +944,76 @@ The other 20 rows have no comparable annual reference. Their
   identifies what to check for each role. A file match does not establish
   that the employee received an allowance.
 
+### South Australian salaried development
+
+For R10–R13, first check the appointment, relevant duties, dates and
+[2021 agreement, clauses 21–22](https://www.saet.sa.gov.au/app/uploads/2021/12/SA-Public-Sector-EA-Salaried-2021-ET-21-05787.pdf#page=25).
+Keep the four recorded zeros. A development application alone establishes
+neither a paid day nor an annual allowance. For R11, review scientist
+study leave separately and account for the same hours only once.
+
+An approved claim can include `sa_salaried_2021`. Use the same claim
+with [either assignment mode](assignment_costing.md#expenses-for-a-single-assignment).
+For example, the following fictional clause 21 review supports an approved
+`eligible_amount` of AUD 75.25 on a mixed invoice.
+
+```json
+{
+  "clause": "21",
+  "qualification_basis": "Fictional covered professional classification",
+  "compulsory_registration": "Fictional mandatory accreditation activity",
+  "agency_requirement": "Fictional agency requirement for the duties",
+  "completion": "Fictional completion certificate",
+  "registration_status": "active",
+  "incurred": "110",
+  "during_duties": "87.25",
+  "part_approval": "Fictional agency approval for the covered share"
+}
+```
+
+Check the listed classification or essential qualification, the recognised
+body's requirement and the agency's explicit requirement. Record successful
+completion and current registration or accreditation. Use `cleared` only
+after a potentially disqualifying process ends without an adverse finding.
+Withhold lost, pending or adverse cases. The approved reasonable amount
+cannot exceed the share incurred during covered duties. A mixed charge
+requires agency agreement. Exclude wholly earlier costs.
+
+For a direction to miss an event under [clause 22.4](https://www.saet.sa.gov.au/app/uploads/2021/12/SA-Public-Sector-EA-Salaried-2021-ET-21-05787.pdf#page=27),
+use this alternative for each original item. Enter the incurred amount
+in full as `eligible_amount`. Valid items are `travel`, `accommodation`
+and `conference_fee`. Keep membership requests and unapproved applications
+separate. A withdrawal creates no attendance hours.
+
+```json
+{
+  "clause": "22.4",
+  "item": "travel",
+  "incurred_in_request": "70.25",
+  "participation_approval": "Fictional approved event",
+  "agreed_contribution": "Fictional agreed employee contribution",
+  "employer_direction": "Fictional instruction to cancel",
+  "request_evidence": "Fictional travel item in the original request"
+}
+```
+
+The ledger rejects a cap that would reduce a reviewed SA amount or a
+currency other than AUD. Assignment costing requires a priced SA state.
+The caller verifies the documents and the connection to that assignment.
+Claims without this optional review keep their existing format.
+
+For approved qualifying attendance, `sa_development_leave_balance` in
+`leave_pricing` subtracts days used in the reviewed two years from five.
+Additional leave needs a separate decision. `sa_development_travel_balance`
+takes prior use in the reviewed year and three road distances including
+ferries. Measure `headquarters_km` from Adelaide GPO and both necessary
+travel routes from headquarters. The one-day tier requires headquarters
+and `safest_direct_km` both above 100 km. The two-day tier requires
+headquarters and `safest_km` both above 200 km. Use the higher qualifying
+tier once and subtract prior use, with a minimum result of zero.
+Convert only approved time taken to rostered hours. Keep those hours
+separate from cash expenses and avoid adding salary twice.
+
 ### Review development leave in hours
 
 For a health professional confirmed under [PACTS 2020 clause 48.1](https://downloads.wairc.wa.gov.au/agreements/wah028.pdf#page=124)

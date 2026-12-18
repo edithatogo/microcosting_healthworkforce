@@ -4730,3 +4730,25 @@ comparisons. The two VCGS comparators and PD2022_006 join the costing
 file check. The selected 4,144 wages and 205 allowances matched 97 files
 (exit 0). The complete 4,291 wages and 247 allowances still require
 AE534347 (97 matched and one missing, exit 1).
+
+### South Australian salaried development costs — 18 December 2026
+
+- [x] Separate the reviewed expense routes and time limits for R10–R13 and qualify expenses for both assignment modes.
+
+Implementation `9d578bb0404e`. The [historical SA review](../../../docs/condition_release_history.md#south-australian-salaried-development)
+keeps a qualifying registration expense separate from a directed withdrawal.
+Leave uses a two-year balance. Travel uses a separate annual balance.
+[Assignment costing](../../../docs/assignment_costing.md#expenses-for-a-single-assignment)
+retains both ledgers, including when a cancelled event has zero hours.
+
+On Python 3.15.2, 141 focused tests passed along with Ruff, strict type
+checks and Bandit. A clean installed wheel matched the API and CLI on
+four fictional cases. Two hours at AUD 60 with AUD 75.25 expenses cost
+AUD 195.25 in both modes. A rate change reduced the dated result to
+AUD 185.25. A withdrawal retained exactly AUD 471/7 in expenses only.
+An independent calculation agreed for 1,080 travel and 41 leave inputs.
+
+Both candidate exports preserved workbook lineage, the complete data
+and source checks. R10–R13 remain unassessed and excluded. The selected
+4,144 wage rows and 205 allowances matched all 97 files. The full export
+still needs AE534347. No individual application or appointment was inferred.
