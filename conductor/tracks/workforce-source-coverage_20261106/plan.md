@@ -4281,3 +4281,22 @@ covered 54 ordinary points across four columns. Keep the printed
 pay periods distinct from clause 35.3 trigger dates. Confirm the
 calendar, any CPI adjustment and the individual appointment before use.
 No employer, rate, source or blanket coverage was added.
+
+### NT shiftworker salary basis — 18 December 2026
+
+- [x] Distinguish the weekly role hours from part-time salary and shift penalties.
+
+The held [NTPS agreement](https://ocpe.nt.gov.au/__data/assets/pdf_file/0008/1590713/ntps-2025-2029-enterprise-agreement.pdf#page=39)
+on PDF page 39 sets the fortnightly conversion in 35.5. Clause 35.6
+specifies 3.4% for shiftworkers on 38 hours a week. Clause 35.7 uses
+the part-time salary where the role is 38 hours a week. Do not infer
+eligibility from hours worked in a single week.
+
+Check ordinary hours and averaging on pages 59–60, the shiftworker
+definition and roster on page 70 and separate shift penalties and
+consolidation on page 71. For example, review Schedule 3 coverage
+on page 165. Its shift cycle on page 176 and the dental assistant
+hours on page 177 are different. A 36.75-hour appointment cannot use
+the [38-hour calculation](../workforce-conditions-costing-v2_20261106/plan.md#nt-shiftworker-salary-allowance--18-december-2026).
+Verify the appointment, instrument, cycles and salary inclusions
+separately. No employer coverage or source status changed.

@@ -1224,6 +1224,43 @@ costs exactly 195,774/313 AUD.
 }
 ```
 
+## NT shiftworker salary allowance
+
+Use `nt_shift_salary` or `price_nt_shift_salary` for a reviewed
+38-hour shiftworker role. Check [the salary basis](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-shiftworker-salary-basis--18-december-2026)
+including the schedule, roster, any consolidation and whether other
+payments count as salary. This mode covers Schedule 11 base salary alone.
+
+Put the [ordinary request](#nt-ordinary-service-increments) in
+`ordinary`, retaining its own mode. Set the outer `mode` to
+`nt_shift_salary` and supply the following `roster` object for the
+fictional example above.
+
+```json
+{
+  "starts_on": "2026-08-06",
+  "weekly_role_minutes": 2280,
+  "contracted_minutes": 2280,
+  "shiftworker": true,
+  "salary_basis": "schedule_11_only",
+  "evidence": "Fictional 38-hour role, roster and pay schedule reviewed"
+}
+```
+
+The role is 2,280 minutes per week. Use one regular 14-day period
+with 4,560 contracted minutes for full-time service or fewer for
+part-time service. Use shares of the full-time fortnight throughout.
+Their sum cannot exceed the employee’s contract. Split them at
+point and rate changes. Review other roster cycles separately.
+
+In this half-time example the event allocates a quarter of a full-time
+fortnight. The allowance is 3.4% of that event’s salary, exactly
+1,664,079/78,250 AUD. The result includes the ordinary ledger,
+the separate allowance and their sum. Do not apply the contract share
+again or add the ordinary ledger to the total. Shift penalties,
+overtime and leave require separate calculations. See the
+[allocation checks](../tests/test_nt_increments.py).
+
 ## NT dental assistant progression
 
 Use `nt_dental` for reviewed ordinary minutes of a full-time NT Health

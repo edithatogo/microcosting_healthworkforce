@@ -4914,3 +4914,24 @@ request reproduced the previous CLI output byte for byte.
 Verified the unchanged workbook and both export receipts by hash.
 These fictional assessments leave payroll approval, special advancement,
 employer-specific conditions and the annual PSA open.
+
+### NT shiftworker salary allowance — 18 December 2026
+
+- [x] Apply the 38-hour role allowance to reviewed salary shares once per fortnight.
+
+Commit `2af87313bef44758121d77a122901a05b782da4a` reuses
+[dated ordinary salary](../../../docs/unit_quote_cli.md#nt-shiftworker-salary-allowance)
+and returns the allowance separately. Each share already reflects
+the time allocated. The contract limits the sum of those shares.
+The method assumes one regular fortnight and Schedule 11 base
+salary alone. Other salary inclusions, roster cycles, penalties,
+overtime and leave remain separate.
+
+On Python 3.15.2, 50 focused tests passed. In the installed wheel
+the CLI and API matched independent fractions for 12 fictional
+two-rate fortnights across all supported grades. Twelve comparisons
+covered the first and last days, zero and partial allocations and
+contract boundaries. Four invalid requests produced no output.
+Earlier ordinary, deferred and dental results matched byte for byte.
+The guide example returned an allowance of exactly 1,664,079/78,250
+AUD. Workbook and source export hashes were unchanged.
