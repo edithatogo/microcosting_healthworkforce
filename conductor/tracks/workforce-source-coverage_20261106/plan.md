@@ -4361,3 +4361,21 @@ tables. The [full comparison](../workforce-conditions-costing-v2_20261106/plan.m
 used the retained private selection. Transferred status and the original
 appointments remain unresolved. The register still has 32 files missing
 out of 307 and 40 affected detailed scopes.
+
+### South Australian adjacent columns — 18 December 2026
+
+- [x] Verify adjacent columns for the 15 South Australian comparisons.
+
+Checked the August 2021 column of the salaried agreement for the
+11 retained August 2022 candidates. Checked April 2023 for the four
+April 2022 medical comparisons across both schemes. The installed
+[replay](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#financial-year-hypothesis--18-december-2026)
+verified both original PDF fingerprints, the workbook, the historical
+file and the private transcription. It used the original registered
+source IDs. No new file or appointment was accepted.
+
+The [calendar comparison](../workforce-conditions-costing-v2_20261106/plan.md#south-australian-financial-year-replay--18-december-2026)
+still needs the original calculation, explanation of the higher
+technical and scientist grades, and confirmation of duties, employer,
+scheme and pay cycles. The first full pay period can start later than
+the calendar date used here.

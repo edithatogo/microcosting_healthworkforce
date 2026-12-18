@@ -5010,3 +5010,21 @@ reviewed alternatives. For D18 and D19 the lower amount matches July
 Both bounds remain unmatched for Victoria D4, D6 and D7 and South
 Australia D10 through D14. None of these comparisons changes prices,
 grade selection or eligibility.
+
+### South Australian financial year replay — 18 December 2026
+
+- [x] Compare nominal and printed changes across all ten workbook bounds.
+
+The installed [calendar replay](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#financial-year-hypothesis--18-december-2026)
+from `d12f39a` compared 15 candidates at ten cells. Applying a nominal
+1.5% increase for 334 days (August) or 78 days (April) and rounding
+once reproduced eight cells with the retained selections. Including
+the higher grades at X10 and X11 reproduced all ten. Weighting the
+two printed amounts instead reproduced eight including alternatives.
+
+An independent integer calculation checked both methods at every
+whole-day count from zero to 365. Both focused tests passed on Python
+3.15.2. All 122 previous installed modules and the retained data inputs
+were unchanged. The [adjacent sources](../workforce-source-coverage_20261106/plan.md#south-australian-adjacent-columns--18-december-2026)
+support the comparison. It does not establish the original method or
+change prices, classification, payment dates or the direct match count.

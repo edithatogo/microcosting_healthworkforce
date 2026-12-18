@@ -150,6 +150,74 @@ above have no common scaling factor that reproduces every workbook
 amount under nearest-dollar rounding. [Signed Schedule 1](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=44)
 · [Award clause 4.3.3.2](https://www.saet.sa.gov.au/app/uploads/2026/10/0394p.pdf#page=12)
 
+## Financial year hypothesis — 18 December 2026
+
+One calculation reproduces all ten bounds **if two higher grades are
+allowed**. This is a retrospective fit. The workbook stores literals
+and the calculation that produced them remains unknown.
+
+Start with the annual salary at 1 July 2022. Assume a nominal 1.5%
+increase applies for the remaining calendar days from the next schedule
+date through 30 June 2023 inclusive. Round to the nearest whole dollar
+only at the end. There were no half-dollar ties in the replay.
+
+```text
+nominal = round(opening × (1 + 3/200 × days/365))
+printed_mix = round(opening + (following − opening) × days/365)
+```
+
+| Cells | Opening and following columns | Days | Nominal matches | Printed mix matches |
+| --- | --- | ---: | ---: | ---: |
+| V10–V13 and X10–X13 | August 2021 to August 2022 | 334 | 8/8 | 6/8 |
+| V14 and X14 | April 2022 to April 2023 | 78 | 2/2 | 2/2 |
+
+- The printed mix falls one dollar short at both V12 and X12.
+  At the assumed nominal rate, testing every whole-day count from
+  zero through 365 yielded only the day counts above for the matching
+  candidates. The consultant results also fit the earlier `313/312`
+  calculation. Matching rounded values cannot distinguish all methods.
+- The selected comparisons reproduce only eight cells with the nominal
+  method. TGO3 and MeS4 fall short at X10 and X11 by AUD 14,845 and
+  AUD 14,506. TGO5 and MeS5 reproduce the values but exceed the stated
+  ranges. Both reviewed entry grades reproduce V10.
+- Schedule 1 reproduces both consultant values. Schedule 2 misses both.
+  Neither the salary sacrifice scheme nor an actual appointment follows
+  from these results.
+
+The [salaried agreement](https://www.saet.sa.gov.au/app/uploads/2021/12/SA-Public-Sector-EA-Salaried-2021-ET-21-05787.pdf#page=11)
+clause 7.2 and the [medical schedules](#salaried-medical-officer-agreement-edition-and-salary-basis)
+use the first full pay period starting on or after the trigger. This
+comparison uses 1 August 2022 and 14 April 2023 directly. Neither
+calendar proration nor the assumed 1.5% is a payroll rule inferred from
+those clauses. The ten cells remain unmatched as direct published rates.
+
+### Reproduce the comparison privately
+
+Use the installed package, the extracted source root, the original
+workbook and the two signed PDFs identified above. For `adjacent` use
+a private JSON object keyed by the 15 South Australian `candidate_id`
+values in the [historical table](workforce-historical-wage-source-rates.json).
+Enter whole-dollar integers for the same grades and steps from the
+following pages. Keep every alternative.
+
+| Source | PDF pages | Column | Entries |
+| --- | --- | --- | ---: |
+| Salaried 2021 | 53, 72, 78, 79 | 1 August 2021 | 11 |
+| Signed SMOEA 2022 | 44, 47 | 14 April 2023 | 4 |
+
+The command checks the original workbook, wage file, source editions
+and a digest of the sorted transcription. Use a new private output path.
+
+```sh
+python -m microcosting_healthworkforce.sa_salary_year \
+  --root "$root" --workbook "$book" --salaried "$salaried" \
+  --medical "$medical" --adjacent "$adjacent" --output "$out/replay.json"
+```
+
+Read `comparisons` by cell, keeping `selected` separate from
+`nominal_match` and `printed_mix_match`. Multiple matching grades count
+once per cell. No workbook or wage data is updated.
+
 ## Dated scientist and medical officer awards — 18 December 2026
 
 The [April 2022 scientist edition](https://web.archive.org/web/20221018160447id_/https://www.saet.sa.gov.au/app/uploads/2022/05/279p-Award-April-2022.pdf)
