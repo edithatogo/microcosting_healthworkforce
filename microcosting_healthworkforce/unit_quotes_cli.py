@@ -17,8 +17,11 @@ from microcosting_healthworkforce.advancement_effective import (
     price_eb12_experience,
 )
 from microcosting_healthworkforce.health_allowances import (
+    HealthActivityRequest,
+    HealthActivityResult,
     HealthWeeklyRequest,
     HealthWeeklyResult,
+    price_health_activity,
     price_health_weekly,
 )
 from microcosting_healthworkforce.health_overtime import (
@@ -210,6 +213,7 @@ type QuoteRequest = Annotated[
     | HealthOvertimeRequest
     | HealthRestRequest
     | HealthTimeOffRequest
+    | HealthActivityRequest
     | HealthWeeklyRequest
     | NswNursingOnCallRequest
     | NswNursingRecallRequest
@@ -285,6 +289,15 @@ class HighestQuoteRun(_QuoteRun):
     mode: Literal["highest"]
     as_of: None
     result: HighestQuoteResult
+
+
+@dataclass(frozen=True)
+class HealthActivityRun(_QuoteRun):
+    """Bind the signed expense comparison to its input bytes."""
+
+    mode: Literal["health_activity"]
+    as_of: None
+    result: HealthActivityResult
 
 
 @dataclass(frozen=True)
@@ -590,6 +603,7 @@ type _NursingOrOnCallRequest = (
     | HealthOvertimeRequest
     | HealthRestRequest
     | HealthTimeOffRequest
+    | HealthActivityRequest
     | HealthWeeklyRequest
     | NTStandbyRequest
 )
@@ -601,9 +615,18 @@ def _health_run(
     | HealthOvertimeRequest
     | HealthRestRequest
     | HealthTimeOffRequest
+    | HealthActivityRequest
     | HealthWeeklyRequest,
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, HealthActivityRequest):
+        return HealthActivityRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_health_activity(release, request),
+        )
     if isinstance(request, HealthWeeklyRequest):
         return HealthWeeklyRun(
             1,
@@ -875,6 +898,7 @@ def main(argv: list[str] | None = None) -> int:
             | HealthOvertimeRequest
             | HealthRestRequest
             | HealthTimeOffRequest
+            | HealthActivityRequest
             | HealthWeeklyRequest
             | NTStandbyRequest,
         ):

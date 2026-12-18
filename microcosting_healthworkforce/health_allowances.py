@@ -1,5 +1,5 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""MA000027 weekly allowance comparisons for reviewed activities and leave."""
+"""MA000027 activity, weekly allowance and leave comparisons."""
 
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
@@ -9,7 +9,7 @@ from typing import Annotated, Literal
 lazy from decimal import Decimal
 lazy from zoneinfo import ZoneInfo
 
-from pydantic import AwareDatetime, Field
+from pydantic import AwareDatetime, Field, field_validator
 
 from microcosting_healthworkforce.health_overtime import (
     health_allowance_start,
@@ -258,14 +258,15 @@ class HealthWeeklyResult:
 
 def _price(
     release: UnitQuoteRelease,
-    day: date,
+    period: tuple[date, date],
     component: str,
     unit: str,
     expected: str,
 ) -> UnitQuote:
+    day, end = period
     price = health_price(release, day, component, unit)
-    if price.ends_on < day + _WEEK or Fraction(price.amount) != Fraction(expected):
-        msg = f"Require the published {component} {unit} amount for the full week"
+    if price.ends_on < end or Fraction(price.amount) != Fraction(expected):
+        msg = f"Require the published {component} {unit} amount for the full interval"
         raise ValueError(msg)
     return price
 
@@ -284,10 +285,11 @@ def price_health_weekly(
     for week in weeks:
         counts = week.counts(request.nauseous_grouping)
         day = week.starts_on
+        period = (day, day + _WEEK)
         for key, unit, amount, bound in _TERMS:
             component = f"ma000027-{key}"
-            price = _price(release, day, component, unit, amount)
-            limit = _price(release, day, component, "week", bound)
+            price = _price(release, period, component, unit, amount)
+            limit = _price(release, period, component, "week", bound)
             threshold = Fraction(limit.amount)
             units = counts[key]
             quantities.append(
@@ -322,3 +324,339 @@ def price_health_weekly(
         tuple(rows),
         sum((r.paid for r in rows), Fraction()),
     )
+
+
+_SITE_CUTOFF = date(1991, 8, 8)
+_LOW_HEAT = 40
+_HIGH_HEAT = 46
+_REST_MINUTES = 20
+_ACTIVITY_PRICES = {
+    "heat-40-to-46": ("hour_or_part", "0.61"),
+    "heat-over-46": ("hour_or_part", "0.73"),
+    "meal": ("occasion", "17.30"),
+    "further-meal": ("occasion", "15.60"),
+    "tools": ("week", "13.41"),
+    "vehicle": ("km", "1.01"),
+}
+_BOARD = {
+    "adult": Fraction("-36.83"),
+    "trainee": Fraction("-16.64"),
+    "none": Fraction(),
+}
+
+
+class _WorkGroup(QuoteModel):
+    """A single reviewed group of work intervals, excluding gaps and guarantees."""
+
+    entry_id: str
+    work: tuple[TimedExposure, ...] = Field(min_length=1)
+
+    @field_validator("work")
+    @classmethod
+    def ordered(cls, work: tuple[TimedExposure, ...]) -> tuple[TimedExposure, ...]:
+        """Keep only the actual time spent working, counted once."""
+        ordered = sorted(work, key=lambda w: w.starts_at)
+        if any(a.ends_at > b.starts_at for a, b in pairwise(ordered)):
+            msg = "Remove overlapping work intervals"
+            raise ValueError(msg)
+        return tuple(ordered)
+
+    def elapsed(self, after: datetime | None = None) -> int:
+        """Return exact working microseconds after an optional local finish."""
+        return sum(
+            max(
+                0,
+                (w.ends_at - max(w.starts_at, after or w.starts_at))
+                // timedelta.resolution,
+            )
+            for w in self.work
+        )
+
+
+class HealthHeatGroup(_WorkGroup):
+    """One employer-measured temperature group, with paid rest kept separate."""
+
+    celsius: Decimal = Field(allow_inf_nan=False)
+    employer_measured: bool
+    site_since: date
+    artificial: bool
+    shade: bool
+    rounding: Literal["all_started_hours"]
+    rest_basis: Literal["continuing_work", "completed_pairs"]
+
+    @property
+    def band(self) -> str | None:
+        """Distinguish genuine band changes from a split at the same rate."""
+        if self.celsius > _HIGH_HEAT:
+            return "heat-over-46"
+        return "heat-40-to-46" if self.celsius > _LOW_HEAT else None
+
+    def amounts(self, day: date) -> tuple[str, int, int]:
+        """Count qualifying started hours and independently model paid rest."""
+        if not self.employer_measured or self.site_since > day:
+            msg = (
+                "Require employer measurement and service at the site by the work date"
+            )
+            raise ValueError(msg)
+        elapsed = self.elapsed()
+        band = self.band
+        paid = (
+            self.shade
+            and self.artificial
+            and self.site_since < _SITE_CUTOFF
+            and band is not None
+            and elapsed > _HOUR
+        )
+        rests = 0
+        if band == "heat-over-46" and elapsed > 2 * _HOUR:
+            rests, remainder = divmod(elapsed, 2 * _HOUR)
+            if self.rest_basis == "continuing_work" and not remainder:
+                rests -= 1
+        return (
+            band or "heat-40-to-46",
+            started_unit_count(elapsed, _HOUR) if paid else 0,
+            rests * _REST_MINUTES,
+        )
+
+
+class HealthMealShift(_WorkGroup):
+    """One shift's actual overtime, with the alternative meal provision recorded."""
+
+    required: bool
+    shiftworker: bool
+    usual_finish: AwareDatetime | None = None
+    provision: Literal["cash", "supplied", "return_home"]
+    further_after_supply: bool | None = None
+    same_day_requested: bool
+
+    def counts(self) -> tuple[int, int]:
+        """Apply the one-hour trigger and the separate four-hour threshold."""
+        if self.shiftworker == (self.usual_finish is not None):
+            msg = "Supply a usual finish only for a non-shiftworker"
+            raise ValueError(msg)
+        qualifies = (
+            self.required
+            and self.provision != "return_home"
+            and self.elapsed(self.usual_finish) > _HOUR
+        )
+        further = qualifies and self.elapsed() > 4 * _HOUR
+        supplied = self.provision == "supplied"
+        if (further and supplied) != (self.further_after_supply is not None):
+            msg = "Review the further payment only after a qualifying supplied meal"
+            raise ValueError(msg)
+        return int(qualifies and not supplied), int(
+            further and (not supplied or self.further_after_supply is True),
+        )
+
+
+class HealthExpenseWeek(QuoteModel):
+    """One complete week of reviewed tools and employer-provided board and lodging."""
+
+    starts_on: date
+    tools: Literal["chef_or_cook_missing_tools", "tools_provided", "other_role"]
+    board: Literal["adult", "trainee", "none"]
+    cafeteria: bool
+
+
+class HealthTrip(QuoteModel):
+    """Actual journey and evidence for the minimum own-vehicle rate."""
+
+    entry_id: str
+    day: date
+    km: Decimal = Field(gt=0, allow_inf_nan=False)
+    own_vehicle: bool
+    required: bool
+    authorised: bool
+    on_duty: bool
+
+    def distance(self) -> Fraction:
+        """Keep the reviewed distance exact even at fractional kilometres."""
+        if self.own_vehicle and self.required and self.authorised and self.on_duty:
+            return Fraction(self.km)
+        return Fraction()
+
+
+def _work_conflict(a: _WorkGroup, b: _WorkGroup) -> bool:
+    """Adjacent work can change heat bands without a gap or a new shift."""
+    end, start = a.work[-1].ends_at, b.work[0].starts_at
+    if (
+        end == start
+        and isinstance(a, HealthHeatGroup)
+        and isinstance(b, HealthHeatGroup)
+    ):
+        return a.band == b.band
+    return end >= start
+
+
+class HealthActivityRequest(QuoteModel):
+    """Reviewed clause 23 activity for one appointment and one source edition."""
+
+    mode: Literal["health_activity"] = "health_activity"
+    heat: tuple[HealthHeatGroup, ...]
+    meals: tuple[HealthMealShift, ...]
+    weeks: tuple[HealthExpenseWeek, ...]
+    trips: tuple[HealthTrip, ...]
+    calendar: HolidayCalendar
+    pay_periods: PeriodCalendar
+    quantity_kind: Literal["analyst_assumption", "observed_use"]
+    history_complete: bool
+    eligibility_verified: bool
+    review: str
+
+    def check_history(self) -> None:
+        """Prevent duplicate billing within each kind of work or week."""
+        if not self.eligibility_verified or not self.history_complete:
+            msg = "Require reviewed eligibility and complete activity history"
+            raise ValueError(msg)
+        ids = [item.entry_id.strip() for item in (*self.heat, *self.meals, *self.trips)]
+        if (not ids and not self.weeks) or len(ids) != len(set(ids)):
+            msg = "Require activity with unique entry IDs"
+            raise ValueError(msg)
+        for groups in (self.heat, self.meals):
+            ordered = sorted(groups, key=lambda g: g.work[0].starts_at)
+            if any(_work_conflict(a, b) for a, b in pairwise(ordered)):
+                msg = "Review overlapping groups and join continuous work in one band"
+                raise ValueError(msg)
+        days = sorted(w.starts_on for w in self.weeks)
+        if any(a == b or (b - a) % _WEEK for a, b in pairwise(days)):
+            msg = "Require distinct, aligned expense weeks"
+            raise ValueError(msg)
+
+
+@dataclass(frozen=True)
+class HealthBoardReduction:
+    """Signed clause 23.3(d) reductions from the same checked weekly edition."""
+
+    starts_on: date
+    board: Fraction
+    cafeteria: Fraction
+    source_id: str
+    source_sha256: str
+    citation: str = "MA000027 clause 23.3(d), Schedule D.2.2"
+
+
+@dataclass(frozen=True)
+class HealthActivityResult:
+    """Only the signed adjustment is added to other independently reviewed costs."""
+
+    request: HealthActivityRequest
+    effective_from: datetime
+    prices: UnitQuoteResult
+    reductions: tuple[HealthBoardReduction, ...]
+    rest_minutes: dict[str, int]
+    total: Fraction
+    method_id: Literal["ma000027_activity_v1"] = "ma000027_activity_v1"
+
+
+@dataclass
+class _ActivityLedger:
+    release: UnitQuoteRelease
+    request: HealthActivityRequest
+    zone: ZoneInfo
+    effective: datetime
+    entries: list[QuoteQuantity]
+
+    def add(
+        self,
+        item: _WorkGroup | HealthExpenseWeek | HealthTrip,
+        key: str,
+        units: int | Fraction,
+    ) -> UnitQuote:
+        first, last, entry = self._window(item)
+        unit, expected = _ACTIVITY_PRICES[key]
+        price = _price(
+            self.release,
+            (first, last + timedelta(days=1)),
+            f"ma000027-{key}",
+            unit,
+            expected,
+        )
+        self.entries.append(
+            QuoteQuantity(
+                quantity_id=f"{key}:{entry}",
+                quote_id=price.quote_id,
+                unit=unit,
+                quantity=Fraction(units),
+                valued_on=first,
+                quantity_kind="analyst_assumption",
+                basis=self.request.review,
+            ),
+        )
+        return price
+
+    def _window(
+        self,
+        item: _WorkGroup | HealthExpenseWeek | HealthTrip,
+    ) -> tuple[date, date, str]:
+        if isinstance(item, _WorkGroup):
+            start = item.work[0].starts_at
+            last = (
+                (item.work[-1].ends_at - timedelta.resolution)
+                .astimezone(self.zone)
+                .date()
+            )
+            entry = item.entry_id
+        else:
+            week = isinstance(item, HealthExpenseWeek)
+            day = item.starts_on if week else item.day
+            start = datetime.combine(day, time.min, self.zone)
+            last = day + _WEEK - timedelta(days=1) if week else day
+            entry = str(day) if week else item.entry_id
+        first = start.astimezone(self.zone).date()
+        calendar = self.request.calendar
+        if (
+            start < self.effective
+            or not calendar.effective_from <= first <= last < calendar.effective_to
+        ):
+            msg = "Require a covered activity after the first full pay period starts"
+            raise ValueError(msg)
+        if (
+            self.request.quantity_kind == "observed_use"
+            and last > self.release.as_known_on
+        ):
+            msg = "Observed activity exceeds the release knowledge date"
+            raise ValueError(msg)
+        return first, last, entry
+
+    def expense_week(self, week: HealthExpenseWeek) -> HealthBoardReduction:
+        if week.cafeteria and week.board == "none":
+            msg = "The cafeteria reduction requires board and lodging"
+            raise ValueError(msg)
+        rate = self.add(week, "tools", int(week.tools == "chef_or_cook_missing_tools"))
+        return HealthBoardReduction(
+            week.starts_on,
+            _BOARD[week.board],
+            Fraction("-22.93") if week.cafeteria else Fraction(),
+            rate.source_id,
+            rate.source_sha256,
+        )
+
+
+def price_health_activity(
+    release: UnitQuoteRelease,
+    request: HealthActivityRequest,
+) -> HealthActivityResult:
+    """Compare heat, meals, tools and distance offset by board, without wages."""
+    release = UnitQuoteRelease.model_validate(release.model_dump())
+    request = HealthActivityRequest.model_validate(request.model_dump())
+    request.check_history()
+    zone = health_zone(release, request.calendar)
+    effective = health_allowance_start(release, request.pay_periods, zone)
+    ledger = _ActivityLedger(release, request, zone, effective, [])
+    rest: dict[str, int] = {}
+    for group in request.heat:
+        key, hours, minutes = group.amounts(
+            group.work[0].starts_at.astimezone(zone).date(),
+        )
+        ledger.add(group, key, hours)
+        rest[group.entry_id] = minutes
+    for shift in request.meals:
+        first, further = shift.counts()
+        ledger.add(shift, "meal", first)
+        ledger.add(shift, "further-meal", further)
+    for trip in request.trips:
+        ledger.add(trip, "vehicle", trip.distance())
+    reductions = tuple(ledger.expense_week(w) for w in request.weeks)
+    prices = price_units(release, tuple(ledger.entries))
+    total = prices.total + sum(r.board + r.cafeteria for r in reductions)
+    return HealthActivityResult(request, effective, prices, reductions, rest, total)

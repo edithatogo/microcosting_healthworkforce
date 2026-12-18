@@ -969,6 +969,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [weekly calculations](#health-industry-weekly-allowance-replay--19-december-2026).
   - [x] Bind MA000027 Schedule D units and isolate weekly limits and deductions.
     See the [installed grid](#health-industry-schedule-d-import--19-december-2026).
+  - [x] Compare MA000027 heat, meal, tool, travel and board amounts.
+    See the [activity replay](#health-industry-activity-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5339,3 +5341,34 @@ rates and constraints. Heat and meal thresholds, tools, travel and
 board still need appointment-specific decisions and rule checks.
 Private comparison SHA-256
 `7c00e99e65f2f732375b84f7d7b1dee2d3d3d20dac834c9f3d7ed2179abcc9cb`.
+
+### Health industry activity replay — 19 December 2026
+
+Implementation `4f639186de22` prices the
+[reviewed activities](../../../docs/unit_quote_cli.md#health-industry-activity-and-board)
+using [nine Schedule D entries](../workforce-source-coverage_20261106/plan.md#health-industry-activity-evidence--19-december-2026).
+All 60 focused health and units CLI tests passed on Python 3.15.2.
+The clean installation matched 159 independent comparisons using the
+retained grid. These comprised 96 heat cases, 26 meal cases, 15 tool
+and board combinations, 16 travel cases and six CLI comparisons.
+
+The combined example produced AUD 61.125 in positive amounts and
+AUD 59.76 in reductions, leaving AUD 1.365. The 20 minutes of paid
+rest remained separate. A shift crossing the spring clock change
+used elapsed time. All 28 earlier health CLI outputs matched byte
+for byte. Three invalid CLI requests failed without creating output.
+They covered unresolved meal provision, overlapping weeks and a
+future observation. Workbook inputs, candidate eligibility and
+historical payroll status are unchanged. Private replay SHA-256
+`ad79722d289f6a190804ae288c0381a23e0c3c306784a42495a50e1b01addc11`.
+
+Review found that adjacent heat groups failed even when the rate
+changed. The regression failed before `d26c6d058510` and passed
+afterwards. All eight selected activity tests passed. The corrected
+installation reproduced the original 159 comparisons and 28 prior
+CLI outputs. Two additional CLI checks brought the total to 161.
+After two hours at 45°C, moving directly to 47°C for two hours
+gave AUD 2.68 and no rest. One extra minute at 47°C gave AUD 3.41
+and 20 minutes of paid rest. Overlaps, same-band splits and adjacent
+meal groups still failed as required. Corrected private replay SHA-256
+`81bc31d18a3e2ce0da611eb82d87475431149d40ffe00d8d383ce32558335d8f`.
