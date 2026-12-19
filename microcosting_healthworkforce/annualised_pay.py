@@ -1,14 +1,14 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Exact complete-window wage comparisons and separate reviewed settlement periods."""
 
+from calendar import monthrange
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from fractions import Fraction
 from hashlib import sha256
 from itertools import pairwise
 from typing import Literal, Self
 from zoneinfo import ZoneInfo
-lazy from datetime import date
 
 from pydantic import Field, field_validator, model_validator
 
@@ -24,7 +24,7 @@ class AnnualisedPayRule(QuoteModel):
     rule_id: str
     currency: str = Field(pattern=r"^[A-Z]{3}$")
     comparison_periods: int = Field(gt=0)
-    period_unit: Literal["fortnight"]
+    period_unit: Literal["fortnight", "pay_period", "roster_cycle"]
     annualised_components: tuple[str, ...] = Field(min_length=1)
     agreement_components: tuple[str, ...] = Field(min_length=1)
     component_basis: str
@@ -65,6 +65,60 @@ class ReviewSettlement(QuoteModel):
     convention_basis: str
 
 
+class AnnualisedYear(QuoteModel):
+    """One review window anchored to commencement, with exclusive end dates."""
+
+    commenced_on: date
+    year_number: int = Field(ge=1)
+    employment_ends_before: date | None
+    arrangement_ends_before: date | None
+    leap_day: Literal["february_28", "march_1"] | None = None
+    basis: str
+
+    def _anniversary(self, offset: int) -> date:
+        start = self.commenced_on
+        year = start.year + offset
+        last = monthrange(year, start.month)[1]
+        if start.day <= last:
+            return start.replace(year=year)
+        if self.leap_day is None:
+            msg = "Choose the reviewed leap day convention for this anniversary"
+            raise ValueError(msg)
+        return date(year, start.month, last) + timedelta(
+            days=self.leap_day == "march_1",
+        )
+
+    def bounds(self) -> tuple[date, date]:
+        """Stop at the next anniversary or the earliest recorded termination."""
+        start = self._anniversary(self.year_number - 1)
+        stop = self._anniversary(self.year_number)
+        for end in (self.employment_ends_before, self.arrangement_ends_before):
+            if end is not None:
+                stop = min(stop, end)
+        if stop <= start:
+            msg = "Employment or the arrangement ended before this review year"
+            raise ValueError(msg)
+        return start, stop
+
+    def clip(self, calendar: PeriodCalendar, local_timezone: str) -> PeriodCalendar:
+        """Intersect supplied periods with local dates without prorating money."""
+        zone = ZoneInfo(local_timezone)
+        start, stop = (
+            datetime.combine(day, time.min, tzinfo=zone).astimezone(UTC)
+            for day in self.bounds()
+        )
+        periods = PeriodCalendar.model_validate(calendar.model_dump())
+        edges = periods.boundaries
+        if edges[0] > start or edges[-1] < stop:
+            msg = "Pay periods must cover the entire review year or earlier end"
+            raise ValueError(msg)
+        return PeriodCalendar(
+            calendar_id=periods.calendar_id,
+            boundaries=(start, *(t for t in edges if start < t < stop), stop),
+            complete=True,
+        )
+
+
 class AnnualisedPayRequest(QuoteModel):
     """One eligible case with complete comparison history and review status."""
 
@@ -75,6 +129,10 @@ class AnnualisedPayRequest(QuoteModel):
     earnings_complete: bool
     review_requested: bool
     settlement: ReviewSettlement | None
+    year: AnnualisedYear | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
 
     @model_validator(mode="after")
     def complete_request(self) -> Self:
@@ -244,7 +302,8 @@ def compare_annualised_pay(
 ) -> AnnualisedPayComparison:
     """Compare complete wage alternatives once after summing the whole window.
 
-    Every component and pay period must be explicitly supplied. Counterfactual
+    Supply one exact amount per component and interval, including partial
+    intervals at either edge of an annual review. Counterfactual
     wage calculations and paid-amount evidence are upstream inputs, not inferred
     from an annualised salary or a roster average. A pending/unrequested review
     leaves payment timing unknown. A completed review uses the declared strict
@@ -254,8 +313,21 @@ def compare_annualised_pay(
     request = AnnualisedPayRequest.model_validate(request.model_dump())
     earnings = tuple(WagePeriodEvidence.model_validate(dict(r)) for r in earnings)
     zone = ZoneInfo(rule.local_timezone)
-    _fortnights(request.calendar, zone)
-    intervals = tuple(pairwise(request.calendar.boundaries))
+    calendar = request.calendar
+    if rule.period_unit == "fortnight":
+        if request.year is not None:
+            msg = "A fixed fortnight comparison cannot use a review year"
+            raise ValueError(msg)
+        _fortnights(calendar, zone)
+    else:
+        if request.year is None:
+            msg = "Pay periods and roster cycles require an explicit review year"
+            raise ValueError(msg)
+        if request.settlement is not None:
+            msg = "Next-fortnight settlement does not apply to annual reviews"
+            raise ValueError(msg)
+        calendar = request.year.clip(calendar, rule.local_timezone)
+    intervals = tuple(pairwise(calendar.boundaries))
     if len(intervals) != rule.comparison_periods:
         msg = "Comparison calendar has the wrong number of pay periods"
         raise ValueError(msg)
@@ -281,7 +353,9 @@ def compare_annualised_pay(
         or request.settlement.convention_kind == "source_reviewed"
     )
     return AnnualisedPayComparison(
-        "complete_window_annualised_comparison_v1",
+        "complete_window_annualised_comparison_v1"
+        if request.year is None
+        else "annualised_review_year_v1",
         rule,
         sha256(rule.model_dump_json().encode()).hexdigest(),
         request,

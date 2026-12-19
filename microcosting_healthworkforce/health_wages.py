@@ -1,9 +1,10 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""Reviewed wage selection under MA000027 clauses 17 and J.4."""
+"""Reviewed wage selection under MA000027 clauses 17, 22 and J.4."""
 
 from bisect import bisect_right
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
+from fractions import Fraction
 from typing import Literal, Self
 
 from pydantic import Field, model_validator
@@ -19,7 +20,11 @@ from microcosting_healthworkforce.health_overtime import (
     HEALTH_AWARD_SHA256,
 )
 from microcosting_healthworkforce.source_registry import SourceRegistry
-from microcosting_healthworkforce.unit_quotes import QuoteModel, UnitQuote
+from microcosting_healthworkforce.unit_quotes import (
+    NonnegativeQuantity,
+    QuoteModel,
+    UnitQuote,
+)
 
 _BANDS = ("1st year", "2nd \u2013 3rd year", "4th \u2013 6th year", "7th year+")
 _LEVEL_ONE = {
@@ -208,4 +213,151 @@ class HealthMinimumComparison:
             self.retained
             if self.retained.amount > self.translated.amount
             else self.translated
+        )
+
+
+class HealthCycleHours(QuoteModel):
+    """Acknowledged totals for one complete pay period or roster cycle."""
+
+    record_id: str
+    cycle: Literal["pay_period", "roster_cycle"]
+    arrangement_id: str
+    starts_on: date
+    ends_before: date
+    penalty_hours: NonnegativeQuantity
+    overtime_hours: NonnegativeQuantity
+    acknowledged: bool
+    records_complete: bool
+
+
+class HealthAnnualisedLimits(QuoteModel):
+    """Independent limits from one reviewed MA000027 written agreement."""
+
+    arrangement_id: str
+    commenced_on: date
+    ends_before: date | None
+    employment_type: Literal["full_time"]
+    classification: Literal[
+        "support_8",
+        "support_9",
+        "professional_2",
+        "professional_3",
+        "professional_4",
+        "previous_professional_2",
+    ]
+    previous_level_two_on: date | None
+    written_agreement_reviewed: bool
+    cycle: Literal["pay_period", "roster_cycle"]
+    penalty_hours: NonnegativeQuantity
+    overtime_hours: NonnegativeQuantity
+    basis: str
+
+    @model_validator(mode="after")
+    def reviewed_scope(self) -> Self:
+        """Keep the J.4.4 route separate from current classification evidence."""
+        if not self.written_agreement_reviewed:
+            msg = "Require a reviewed written annualised agreement"
+            raise ValueError(msg)
+        if self.ends_before is not None and self.ends_before <= self.commenced_on:
+            msg = "Require a nonempty agreement term"
+            raise ValueError(msg)
+        prior = self.previous_level_two_on
+        if (self.classification == "previous_professional_2") != (
+            prior is not None
+        ) or (prior is not None and max(self.commenced_on, prior) > date(2026, 9, 30)):
+            msg = "Check the continuing Level 2 arrangement by 30 September 2026"
+            raise ValueError(msg)
+        return self
+
+    def check(
+        self,
+        records: tuple[HealthCycleHours, ...],
+        sources: SourceRegistry,
+        *,
+        as_known_on: date,
+    ) -> tuple[HealthCycleExcess, ...]:
+        """Keep excess hours separate for upstream pricing, without netting."""
+        limits = HealthAnnualisedLimits.model_validate(dict(self))
+        sources = SourceRegistry.model_validate(sources.model_dump())
+        source = next(
+            (s for s in sources.records if s.source_id == HEALTH_AWARD_ID),
+            None,
+        )
+        if (
+            source is None
+            or source.sha256 != HEALTH_AWARD_SHA256
+            or source.holding != "held"
+            or source.applicability in {"not_applicable", "conflicting"}
+        ):
+            msg = "Require the held MA000027 edition for the cycle check"
+            raise ValueError(msg)
+        source.require_published_by(as_known_on).require_retrieved_by(as_known_on)
+        rows = tuple(HealthCycleHours.model_validate(dict(r)) for r in records)
+        if not rows or len({row.record_id.strip() for row in rows}) != len(rows):
+            msg = "Require distinct cycle records"
+            raise ValueError(msg)
+        result: list[HealthCycleExcess] = []
+        for row in rows:
+            if (
+                row.arrangement_id != limits.arrangement_id
+                or row.cycle != limits.cycle
+                or row.starts_on < limits.commenced_on
+                or (
+                    limits.ends_before is not None
+                    and row.ends_before > limits.ends_before
+                )
+                or (
+                    limits.previous_level_two_on is not None
+                    and row.starts_on < date(2026, 10, 1)
+                )
+            ):
+                msg = "Cycle outside the reviewed agreement or transition"
+                raise ValueError(msg)
+            if not row.acknowledged or not row.records_complete:
+                msg = "Require complete acknowledged time and unpaid break records"
+                raise ValueError(msg)
+            if row.ends_before <= row.starts_on or (
+                result and result[-1].record.ends_before != row.starts_on
+            ):
+                msg = "Require consecutive nonempty cycles in date order"
+                raise ValueError(msg)
+            if row.ends_before - timedelta(days=1) > as_known_on:
+                msg = "Cycle exceeds the knowledge date"
+                raise ValueError(msg)
+            result.append(
+                HealthCycleExcess(
+                    limits,
+                    row,
+                    as_known_on,
+                    source.source_id,
+                    source.sha256,
+                ),
+            )
+        return tuple(result)
+
+
+@dataclass(frozen=True)
+class HealthCycleExcess:
+    """Hours outside the annualised arrangement. No amount or payment is inferred."""
+
+    limits: HealthAnnualisedLimits
+    record: HealthCycleHours
+    as_known_on: date
+    source_id: str
+    source_sha256: str
+
+    @property
+    def penalty_excess(self) -> Fraction:
+        """Ordinary hours attracting penalty rates above the agreed limit."""
+        return max(
+            Fraction(0),
+            Fraction(self.record.penalty_hours) - Fraction(self.limits.penalty_hours),
+        )
+
+    @property
+    def overtime_excess(self) -> Fraction:
+        """Overtime hours above their own independent limit."""
+        return max(
+            Fraction(0),
+            Fraction(self.record.overtime_hours) - Fraction(self.limits.overtime_hours),
         )

@@ -11,9 +11,18 @@ import pytest
 from microcosting_healthworkforce.annualised_pay import (
     AnnualisedPayRequest,
     AnnualisedPayRule,
+    AnnualisedYear,
     ReviewSettlement,
     WagePeriodEvidence,
     compare_annualised_pay,
+)
+from microcosting_healthworkforce.health_overtime import (
+    HEALTH_AWARD_ID,
+    HEALTH_AWARD_SHA256,
+)
+from microcosting_healthworkforce.health_wages import (
+    HealthAnnualisedLimits,
+    HealthCycleHours,
 )
 from microcosting_healthworkforce.pay_period_effective import PeriodCalendar
 from microcosting_healthworkforce.source_registry import SourceRegistry
@@ -375,3 +384,212 @@ def test_missing_case_qualification_fails_before_pricing(field: str) -> None:
     """A complete mathematical ledger does not establish individual eligibility."""
     with pytest.raises(ValueError, match="eligibility and complete"):
         request(**{field: False})
+
+
+def year(**changes: object) -> AnnualisedYear:
+    """Start an explicitly reviewed year in the supplied service history."""
+    return AnnualisedYear.model_validate(
+        {
+            "commenced_on": date(2026, 1, 1),
+            "year_number": 1,
+            "employment_ends_before": None,
+            "arrangement_ends_before": None,
+            "basis": "Fictional written arrangement and checked end dates",
+            **changes,
+        },
+    )
+
+
+def test_year_clips_both_edges_and_compares_only_the_supplied_slices() -> None:
+    """A 365-day review straddles payroll dates even when pay is fortnightly."""
+    start = datetime(2025, 12, 30, tzinfo=ZoneInfo("Australia/Sydney"))
+    periods = PeriodCalendar(
+        calendar_id="actual",
+        complete=True,
+        boundaries=tuple(start + timedelta(weeks=2 * i) for i in range(28)),
+    )
+    window = year()
+    clipped = window.clip(periods, "Australia/Sydney")
+    assert_that(clipped.boundaries[1:-1] == periods.boundaries[1:-1])
+    assert_that(clipped.boundaries[0] == calendar().boundaries[0])
+    assert_that(
+        clipped.boundaries[-1]
+        == datetime(2027, 1, 1, tzinfo=ZoneInfo("Australia/Sydney")),
+    )
+    rows = list(earnings(clipped))
+    rows[-1] = rows[-1].model_copy(
+        update={"agreement": {"salary": Fraction(951), "premium": Fraction(50)}},
+    )
+    annual = rule(period_unit="pay_period", comparison_periods=len(rows))
+    case = request(calendar=periods, year=window)
+    result = compare_annualised_pay(annual, case, tuple(reversed(rows)))
+    assert_that(result.shortfall == 1 and result.payment_period is None)
+    assert_that(result.request.year == window and result.request.calendar == periods)
+    assert_that(result.method_id == "annualised_review_year_v1")
+    with pytest.raises(ValueError, match="record"):
+        compare_annualised_pay(annual, case, earnings(periods))
+
+
+def test_early_end_uses_first_event_and_keeps_the_partial_cycle() -> None:
+    """A later agreement end cannot extend employment or truncate the final amount."""
+    window = year(
+        employment_ends_before=date(2026, 3, 15),
+        arrangement_ends_before=date(2026, 3, 20),
+    )
+    clipped = window.clip(calendar(), "Australia/Sydney")
+    assert_that(clipped.boundaries[-1] == calendar().boundaries[-2] + timedelta(days=3))
+    annual = rule(period_unit="roster_cycle")
+    result = compare_annualised_pay(annual, request(year=window), earnings(clipped))
+    assert_that(result.shortfall == 0)
+    with pytest.raises(ValueError, match="settlement"):
+        compare_annualised_pay(
+            annual,
+            request(year=window, settlement=settlement()),
+            earnings(clipped),
+        )
+    with pytest.raises(ValueError, match="review year"):
+        compare_annualised_pay(annual, request(), earnings())
+    with pytest.raises(ValueError, match="fortnight"):
+        compare_annualised_pay(rule(), request(year=window), earnings(clipped))
+
+
+def test_original_anniversary_does_not_drift_and_requires_a_leap_choice() -> None:
+    """A leap-day start needs a declared convention, anchored in the original year."""
+    start = date(2024, 2, 29)
+    with pytest.raises(ValueError, match="leap"):
+        year(commenced_on=start).bounds()
+    assert_that(
+        year(commenced_on=start, year_number=4, leap_day="february_28").bounds()
+        == (date(2027, 2, 28), date(2028, 2, 29)),
+    )
+    assert_that(
+        year(commenced_on=start, leap_day="march_1").bounds()
+        == (start, date(2025, 3, 1)),
+    )
+    assert_that(
+        year(
+            arrangement_ends_before=date(2026, 3, 15),
+            employment_ends_before=date(2026, 3, 25),
+        ).bounds()
+        == (date(2026, 1, 1), date(2026, 3, 15)),
+    )
+    with pytest.raises(ValueError, match="ended"):
+        year(year_number=2, arrangement_ends_before=date(2027, 1, 1)).bounds()
+
+
+def test_incomplete_review_year_is_not_26_fortnights() -> None:
+    """A declaration of completeness cannot make a missing last day disappear."""
+    start = calendar().boundaries[0].astimezone(ZoneInfo("Australia/Sydney"))
+    periods = PeriodCalendar(
+        calendar_id="short",
+        complete=True,
+        boundaries=tuple(start + timedelta(weeks=2 * i) for i in range(27)),
+    )
+    with pytest.raises(ValueError, match="cover"):
+        year().clip(periods, "Australia/Sydney")
+    with pytest.raises(ValueError, match="cover"):
+        year(commenced_on=date(2025, 12, 31)).clip(periods, "Australia/Sydney")
+
+
+def limits(**changes: object) -> HealthAnnualisedLimits:
+    """Supply a reviewed fictional full-time agreement and independent hour caps."""
+    return HealthAnnualisedLimits.model_validate(
+        {
+            "arrangement_id": "fictional",
+            "commenced_on": date(2026, 9, 30),
+            "ends_before": None,
+            "employment_type": "full_time",
+            "classification": "support_8",
+            "previous_level_two_on": None,
+            "written_agreement_reviewed": True,
+            "cycle": "pay_period",
+            "penalty_hours": Fraction(4),
+            "overtime_hours": Fraction(2),
+            "basis": "Signed synthetic agreement and reviewed time records",
+            **changes,
+        },
+    )
+
+
+def test_excess_is_separate_by_kind_and_by_cycle() -> None:
+    """Spare overtime cannot cancel penalty hours or transfer between cycles."""
+    registry = SourceRegistry(
+        records=(source(source_id=HEALTH_AWARD_ID, sha256=HEALTH_AWARD_SHA256),),
+    )
+    when = date(2026, 12, 19)
+    first = HealthCycleHours(
+        starts_on=date(2026, 10, 1),
+        ends_before=date(2026, 10, 15),
+        penalty_hours=Fraction(13, 3),
+        overtime_hours=Fraction(0),
+        acknowledged=True,
+        records_complete=True,
+        record_id="one",
+        cycle="pay_period",
+        arrangement_id="fictional",
+    )
+    second = first.model_copy(
+        update={
+            "starts_on": first.ends_before,
+            "ends_before": date(2026, 10, 29),
+            "penalty_hours": Decimal(0),
+            "overtime_hours": Decimal("2.01"),
+            "record_id": "two",
+        },
+    )
+    rows = limits().check((first, second), registry, as_known_on=when)
+    assert_that(
+        rows[0].penalty_excess == Fraction(1, 3) and rows[0].overtime_excess == 0,
+    )
+    assert_that(
+        rows[1].penalty_excess == 0 and rows[1].overtime_excess == Fraction(1, 100),
+    )
+    assert_that(rows[0].record == first and rows[0].limits == limits())
+    prior = limits(
+        classification="previous_professional_2",
+        previous_level_two_on=date(2026, 9, 30),
+    )
+    assert_that(
+        prior.check((first,), registry, as_known_on=when)[0].penalty_excess
+        == Fraction(1, 3),
+    )
+    with pytest.raises(ValueError, match="Level 2"):
+        limits(
+            classification="previous_professional_2",
+            previous_level_two_on=date(2026, 10, 1),
+        )
+    with pytest.raises(ValueError, match="Level 2"):
+        limits(previous_level_two_on=date(2026, 9, 30))
+    with pytest.raises(ValueError, match="agreement"):
+        limits(ends_before=date(2026, 10, 9)).check(
+            (first,),
+            registry,
+            as_known_on=when,
+        )
+    with pytest.raises(ValueError, match="agreement"):
+        limits(arrangement_id="other").check((first,), registry, as_known_on=when)
+    with pytest.raises(ValueError, match="agreement"):
+        limits(cycle="roster_cycle").check((first,), registry, as_known_on=when)
+    with pytest.raises(ValueError, match="term"):
+        limits(ends_before=date(2026, 9, 30))
+    with pytest.raises(ValueError, match="written"):
+        limits(written_agreement_reviewed=False)
+    with pytest.raises(ValueError, match="edition"):
+        limits().check((first,), SourceRegistry(records=(source(),)), as_known_on=when)
+    with pytest.raises(ValueError, match="knowledge"):
+        limits().check((first,), registry, as_known_on=first.starts_on)
+    for invalid in (
+        (),
+        (second, first),
+        (first, first),
+        (first, second.model_copy(update={"record_id": "one"})),
+    ):
+        with pytest.raises(ValueError, match="cycle"):
+            limits().check(invalid, registry, as_known_on=when)
+    for field in ("acknowledged", "records_complete"):
+        with pytest.raises(ValueError, match="acknowledged"):
+            limits().check(
+                (first.model_copy(update={field: False}),),
+                registry,
+                as_known_on=when,
+            )

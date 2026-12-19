@@ -981,6 +981,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [installed minimum comparison](#health-professional-retained-minimum-replay--19-december-2026).
   - [x] Check credited hours against the published threshold for the current pay point.
     See the [installed progression check](#credited-progression-replay--19-december-2026).
+  - [x] Compare annual and shortened pay windows and check the two cycle limits under MA000027.
+    See the [installed review](#annualised-wage-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5522,3 +5524,28 @@ unchanged. The full candidate retains the outstanding NT file gap.
 The default export was byte-identical.
 Private comparison SHA-256
 `3788f7ad5edcbed71c4c95f34f414153a02c436d6f211e4f0afbc905f0f8e2cd`.
+
+### Annualised wage replay — 19 December 2026
+
+Commit `6ee86ee` applies the existing whole-window comparison to
+[annual or shortened intervals](../../../docs/annualised_pay.md#annual-and-shortened-reviews).
+The first regression check exposed the missing entry point. All 41
+affected tests passed and the two affected tests passed again after
+the cycle and end-date checks changed. Ruff, strict typing and Bandit passed.
+
+An installed Python 3.15.2 wheel matched 48 independently grouped daily
+fixtures across Brisbane and Sydney, two cycle types and two alignments.
+They included 365 and 366 days, the fourth anniversary of a leap-day
+start, both early-end causes and a one-day review. No period amount
+was prorated. The fixed fortnight settlement convention stayed separate.
+
+The [held-edition check](../workforce-source-coverage_20261106/plan.md#annualised-wage-evidence--19-december-2026)
+matched 108 pairs of excess-hour results across six classification
+routes and two cycle types. Explicit fictional unit prices reproduced
+the exact separate amounts. The installed run rejected 20 unsupported
+requests, including an attempt to price against the unresolved award.
+The default export, both private successor exports and both source-file
+reports were byte-identical to the preceding replay. Actual coverage,
+allocation of excess hours to rates and settlement remain unverified.
+Private comparison SHA-256
+`73d306d3457f6a720d9b82d2fb940714e01e6824d7a688208935d04fc63eded6`.
