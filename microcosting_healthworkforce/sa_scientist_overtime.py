@@ -33,6 +33,7 @@ lazy from microcosting_healthworkforce.started_units import (
 _ZONE = ZoneInfo("Australia/Adelaide")
 _SOURCE = "sa-medical-scientists-nov-2025"
 _DIGEST = "faa30cedf6dd3f95dee4ae2dba54b02c51c7aa88d47242a44448f163b32c7624"
+_EDITION_START = date(2025, 11, 6)
 _MS1_MAX = 77712  # Schedule 4, PDF p. 38, sixth increment
 _MS1 = {f"MS1 increment {n}" for n in range(1, 7)}
 _MS2 = {f"MS2 increment {n}" for n in range(1, 5)} | {"MS2 Scientific Excellence"}
@@ -121,6 +122,21 @@ def elapsed_hours(delta: timedelta) -> Fraction:
     return Fraction(delta // timedelta.resolution, _HOUR // timedelta.resolution)
 
 
+def _eligible_appointment(
+    release: ConditionRelease,
+    day: date,
+    expected: str | None = None,
+) -> bool:
+    return (
+        release.jurisdiction == "SA"
+        and release.classification in _MS1 | _MS2
+        and release.employment_basis is not None
+        and release.employment_basis.kind in {"full_time", "part_time"}
+        and (expected is None or release.employment_basis.kind == expected)
+        and day >= _EDITION_START
+    )
+
+
 def check_scientist_scope(
     release: ConditionRelease,
     window: StartedUnitWindow,
@@ -130,18 +146,12 @@ def check_scientist_scope(
 ) -> None:
     """Verify scope and knowledge at a reviewed Adelaide valuation date."""
     day = window.valued_on
-    if (
-        release.jurisdiction != "SA"
-        or release.employment_basis is None
-        or release.employment_basis.kind != expected
-        or release.classification not in _MS1 | _MS2
-    ):
+    if not _eligible_appointment(release, day, expected):
         label = expected.replace("_", "-")
-        msg = f"Expected an SA {label} MS1 or MS2 pay point"
+        msg = f"Expected an SA {label} MS1 or MS2 pay point on a covered day"
         raise ValueError(msg)
     if (
-        day < date(2025, 11, 6)
-        or release.as_known_at is None
+        release.as_known_at is None
         or window.known_on > release.as_known_at
         or (window.input_kind == "observed_case_evidence" and window.known_on < day)
     ):
@@ -338,26 +348,36 @@ class ScientistRates:
     basis: Fraction
 
 
+def scientist_salary(
+    release: ConditionRelease,
+    day: date,
+) -> tuple[tuple[Condition, ...], dict[str, Fraction], Condition]:
+    """Identify the active salary for one reviewed November 2025 appointment."""
+    if not _eligible_appointment(release, day) or release.as_known_at is None:
+        msg = "Require a dated SA MS1 or MS2 salary appointment"
+        raise ValueError(msg)
+    conditions, rates = price_validated_condition_hours(release, day, Fraction(1))
+    salary = next(c for c in conditions if c.kind == "salary")
+    if (
+        salary.source_id != _SOURCE
+        or salary.source_sha256 != _DIGEST
+        or salary.value <= 0
+        or (release.classification in _MS2) != (salary.value > _MS1_MAX)
+    ):
+        msg = "Verify the unbundled salary, pay point and November 2025 award edition"
+        raise ValueError(msg)
+    return conditions, rates, salary
+
+
 def scientist_rates(
     release: ConditionRelease,
     window: StartedUnitWindow,
     review: PayrollBasisReview | None,
 ) -> ScientistRates:
     """Use the same reviewed divisor for counted salary and the MS1 maximum."""
-    conditions, rates = price_validated_condition_hours(
-        release,
-        window.valued_on,
-        Fraction(1),
-    )
-    salary = next(c for c in conditions if c.kind == "salary")
-    if (
-        salary.condition_id != window.quote_id
-        or salary.source_id != _SOURCE
-        or salary.source_sha256 != _DIGEST
-        or salary.value <= 0
-        or (release.classification in _MS2) != (salary.value > _MS1_MAX)
-    ):
-        msg = "Verify the unbundled salary, pay point and November 2025 award edition"
+    conditions, rates, salary = scientist_salary(release, window.valued_on)
+    if salary.condition_id != window.quote_id:
+        msg = "Verify the salary identity for this overtime window"
         raise ValueError(msg)
     check_capped_salary_basis(release, salary, review)
     rate = rates[salary.component]

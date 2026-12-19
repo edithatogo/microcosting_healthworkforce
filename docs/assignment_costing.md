@@ -175,6 +175,48 @@ before costing an expense. Reconcile travel against
 [mileage and overtime meals](unit_quote_cli.md#health-industry-activity-and-board)
 to avoid counting a cost twice. A declaration cannot authenticate a receipt.
 
+### SA scientist first aid courses
+
+Use the same [assignment expense request](#expenses-for-a-single-assignment)
+for a reviewed MS1 or MS2 full-time or part-time appointment under
+the [November 2025 edition](../conductor/tracks/workforce-source-coverage_20261106/plan.md#scientist-certificate-evidence--19-december-2026).
+For example, include this fictional claim in an uncapped AUD period.
+
+```json
+{
+  "claim_id": "course",
+  "charged_on": "2026-06-02",
+  "eligible_amount": "95.25",
+  "approval_evidence": "Fictional paid invoice",
+  "sa_first_aid": {
+    "clause": "5.3.2.1",
+    "expense_id": "invoice",
+    "state_id": "current",
+    "incurred_at": "2026-06-01T23:30:00+09:30",
+    "out_of_pocket": "95.25",
+    "required_from": "2026-06-01T08:00:00+09:30",
+    "attained_at": "2026-06-02T11:00:00+09:30",
+    "training_review": "Fictional reviewed course during paid duty"
+  }
+}
+```
+
+For initial acquisition, confirm the qualification was required for
+the duties. Check `attained_at` against the exact `required_from`
+instant. For an officer who agreed to renew, use clause `5.3.2.2`,
+omit `required_from` and give the agreement in `renewal_agreement`.
+Record when ordinary-hours training was available and how it was
+costed in `training_review`. Both the expense and attainment must
+fall in the named Adelaide assignment and occur by the accounting
+date. Check any changes of appointment separately.
+
+Use only the full, positive amount still owed. Check prior payments
+across periods and keep each invoice line unique. The usual paid
+hours belong in the labour request once. At AUD 51 per hour, two
+paid hours and this invoice total AUD 197.25. The [weekly or hourly
+allowance](unit_quote_cli.md#sa-medical-scientist-first-aid) for required
+availability has its own eligibility and quantity checks.
+
 ## Cumulative overtime across assignments
 
 `cost_assignment_overtime(timeline, request)` composes the dated assignment

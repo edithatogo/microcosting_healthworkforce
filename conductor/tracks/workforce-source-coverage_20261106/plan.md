@@ -978,6 +978,7 @@ records the candidate extraction and its limits.
     schedules are linked to a dated replay. The original workbook
     calculation and other source and appointment evidence remain open.
     [SA medical comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#casual-consultant-costing-and-the-workbook-salary-comparison)
+    - [x] [Check scientist certificate costs and the prior qualification exclusion](#scientist-certificate-evidence--19-december-2026).
     - [x] [Verify scientist meal allowances and holiday roster conditions](#scientist-meal-and-holiday-evidence--19-december-2026).
     - [x] [Check scientist shifts and weekend and holiday breaks](#scientist-duty-evidence--19-december-2026).
     - [x] [Check part-time salary, agreement and the two daily thresholds](#scientist-part-time-evidence--19-december-2026).
@@ -5668,3 +5669,16 @@ requires review of the governing terms, actual roster, direction,
 meal necessity, supply, payment basis and any agreement. The clauses
 alone do not establish the appointment, the components of a day's
 pay or that leave was taken. Earlier editions remain separate.
+
+### Scientist certificate evidence — 19 December 2026
+
+Both retained readings of [page 8](https://www.saet.sa.gov.au/app/uploads/2025/11/279p.pdf#page=8)
+in the [November 2025 edition](#scientist-overtime-evidence--19-december-2026)
+distinguish required initial training in 5.3.2.1 from an agreed
+officer renewal in 5.3.2.2. Clause 5.3.2.3 excludes the cost of
+gaining a qualification held before the requirement arose.
+The opportunity to train in ordinary hours depends on availability.
+The [expense example](../../../docs/assignment_costing.md#sa-scientist-first-aid-courses)
+keeps that decision separate from the availability allowance
+in 5.3.2.4. Confirm the applicable terms, role, training requirement,
+dates, agreement and unreimbursed expense for each appointment.

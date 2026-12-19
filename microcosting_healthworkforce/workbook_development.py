@@ -582,7 +582,8 @@ def cost_development_claims(
         msg = "Reject duplicate expense identities"
         raise ValueError(msg)
     if any(
-        c.sa_salaried_2021 is not None or c.health_2026 is not None for c in case.claims
+        c.sa_salaried_2021 is not None or c.dated_expense is not None
+        for c in case.claims
     ):
         msg = "Keep other instruments separate from development claims"
         raise ValueError(msg)
