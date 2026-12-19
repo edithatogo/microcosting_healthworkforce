@@ -247,6 +247,30 @@
       "source_ids": [
         "vic-fwo-ma000157-20261219"
       ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacy-student",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Student Pharmacist",
+      "classification": "Student Pharmacist",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacy-intern",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist Intern",
+      "classification": "Pharmacist Intern",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
     }
   ],
   "links": [
@@ -404,6 +428,22 @@
     },
     {
       "scope_id": "vic-state-reference-pharmacist-in-charge-group1a",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacy-student",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacy-intern",
       "broad": {
         "jurisdiction": "VIC",
         "profession_family": "pharmacy",

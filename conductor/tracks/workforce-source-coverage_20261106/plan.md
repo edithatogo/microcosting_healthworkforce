@@ -1232,6 +1232,7 @@ interpretation and need applicable case review.
     identify separate awards, agreements, policies and wage schedules as needed.
     - [x] [Link all specialist grades and both WA arrangements to source review](#specialist-review-targets--19-december-2026).
     - [x] [Link all 15 weekly pharmacy rows in MA000157](#victorian-pharmacy-table--19-december-2026).
+    - [x] [Identify the student and intern pharmacy references](#pharmacy-training-references--19-december-2026).
   - [ ] Record permanent/part-time/casual, trainee, executive, on-call/visiting and
     other relevant employment bases; do not imply every cell is applicable.
 - [x] Task: Deliver verified public-sector batches with remaining-gap receipts.
@@ -5518,3 +5519,21 @@ source records. It returned 1 for the same 32 missing originals and
 40 affected targets. The 14 new targets brought the total to 529 with
 801 links. Only the Victorian public pharmacy screen changed.
 All 576 broad screens remain excluded from default costing.
+
+### Pharmacy training references — 19 December 2026
+
+The [19 December capture](#victorian-pharmacy-table--19-december-2026)
+also supports two conditional training roles. Schedule C.5.1 and C.5.2
+of [MA000157](https://awards.fairwork.gov.au/MA000157.html) use the
+first Grade I rate. The [two review targets](../../reviews/workforce-vic-public-role-fine-scopes.json)
+have no independent published pay point. Confirm the appointment, training
+status and rounding provision separately. Clause 12.4(f) does not give a
+separate student definition in this capture. Higher qualifications also
+require evidence of the recognised qualification and the applicable band.
+No automatic equivalence or choice among qualifications is assumed.
+
+The installed source check retained all 529 earlier targets and added
+two, bringing the total to 531 targets and 803 links. Only the Victorian
+public pharmacy screen changed. All 576 broad screens remain excluded.
+File verification returned 1 with 290 of 322 fingerprints matched.
+The same 32 missing originals affect 40 targets.

@@ -1012,6 +1012,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] [Cost approved development expenses against three historical limits](#development-claim-replay--19-december-2026).
   - [x] [Compare paid development and salary together for R26 and R32](#specialist-pay-replay--19-december-2026).
   - [x] [Compare all 15 Victorian pharmacy weekly rates across both modes](#victorian-pharmacy-replay--19-december-2026).
+  - [x] [Derive two training wages and four qualification amounts](#pharmacy-percentages--19-december-2026).
   - [x] [Price NT clinical advice periods and assess exceptional workplace returns](#nt-clinical-advice-replay--19-december-2026).
   - [x] [Price a reviewed minimum engagement directly from an hourly quote](#direct-hourly-minimum-replay--19-december-2026).
   - [x] [Bind a dated annual example to one allowance amount](#dated-allowance-example-replay--19-december-2026).
@@ -6093,3 +6094,35 @@ review before capture, a 5 July start, selection of an unpublished
 hourly column and release of an unaccepted quote. Only the fictional
 comparison used explicit acceptance. See the
 [source limits](../workforce-source-coverage_20261106/plan.md#victorian-pharmacy-table--19-december-2026).
+
+### Pharmacy percentages — 19 December 2026
+
+The installed Python function `vic_pharmacy.pharmacy_weekly_candidate`
+uses one of the first two rows from the [weekly table](../../reviews/workforce-vic-pharmacy-wage-source-rates.json).
+Supply the exact row, the term below, a half-open date interval,
+the knowledge date and that row's reviewed pay-period boundary.
+The function returns an unaccepted weekly quote. Confirm
+[eligibility](../workforce-source-coverage_20261106/plan.md#pharmacy-training-references--19-december-2026)
+and review the release before pricing.
+
+| Term | Schedule | Grade I basis | Share | Weekly AUD |
+|---|---|---|---:|---:|
+| `student` | C.5.1 | Year 1 | 27% | 320.70 |
+| `intern` | C.5.2 | Year 1 | 80% | 950.30 |
+| `certificate` | C.5.10(a)(i) | Year 2 | 4% | 49.648 |
+| `diploma` | C.5.10(a)(ii) | Year 2 | 6.5% | 80.678 |
+| `masters` | C.5.10(a)(iii) | Year 2 | 7.5% | 93.09 |
+| `doctorate` | C.5.10(a)(iv) | Year 2 | 10% | 124.12 |
+
+Apply C.5.2 ten-cent rounding to both training wages, with exact
+five-cent ties down. The four allowance terms retain the full product
+and share one component to prevent overlap under C.5.10(b).
+The terms identify reviewed bands. They do not classify credentials.
+
+At `4c195b5`, 51 focused tests passed. Using the clean Python 3.15.2
+wheel and the [same fictional cycle](#victorian-pharmacy-replay--19-december-2026),
+an independent fraction calculation using the six source percentages
+matched every weekly amount. Six half-week snapshots matched six pairs
+of quarter-week events exactly. All 40 rejection checks passed, including
+four attempts to stack allowances. The workbook lineage, three historical
+crosswalks and both published wage batches were unchanged.
