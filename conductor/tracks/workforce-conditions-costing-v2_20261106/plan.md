@@ -1001,6 +1001,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [roster comparison](#nt-roster-replay--19-december-2026).
   - [x] Check NT PH2 ordinary shift premiums, weekends and holiday minima.
     See the [ordinary shift comparison](#nt-ordinary-shift-replay--19-december-2026).
+  - [x] Check NT PH2 short-notice changes against the original roster.
+    See the [short-notice comparison](#nt-short-notice-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5798,3 +5800,27 @@ The calculator requires the decision and preserves paid hours.
 
 Private comparison SHA-256
 `598bbdd32e6bfdb1b63c0bc87ee6b26fcbc23f73dec3ee257b986bdccef72e80`.
+
+### NT short-notice replay — 19 December 2026
+
+Commit `4b788e308227` extends [ordinary shifts](../../../docs/unit_quote_cli.md#nt-short-notice-shift-changes)
+with a comparison against the original roster. The [source review](../workforce-source-coverage_20261106/plan.md#nt-short-notice-evidence--19-december-2026)
+sets out the decisions that still require confirmation.
+
+Two change cases failed before implementation. A further test exposed
+a holiday balance priced before a salary rise. The corrected calculation
+uses the first retained actual holiday portion when available. All 102
+focused tests passed on Python 3.15.2. Ruff, strict typing and Bandit
+passed. A clean installation reproduced the 14 earlier ordinary shift
+CLI results byte for byte.
+
+An independent minute calculation matched prices and hours in 17
+fictional scenarios at three salary points and two weekly bases.
+The 102 comparisons included 17 CLI runs. They covered both sides
+of a roster, an unpaid gap, successive changes, agency knowledge,
+the seven-day boundary, midnight, weekend and holiday rates, a salary
+change and both holiday minimum choices. The two-day example produced
+three substituted hours on the first day and none on the second.
+
+Private comparison SHA-256
+`f91d957fe20186377411480401e9d9b959323e7111ea18b86ed722c83b4fadfb`.

@@ -1158,3 +1158,178 @@ def test_invalid_shift_histories() -> None:
     ):
         with pytest.raises(ValidationError):
             _premium(standard, **{key: False})
+
+
+def _changed(day: str = "13", **updates: object) -> dict[str, object]:
+    shift = _shift(f"{day}T09:00", f"{day}T17:00")
+    shift["change"] = {
+        "original": _shift(f"{day}T12:00", f"{day}T20:00", shift_id=shift["shift_id"]),
+        "notified_at": "2026-08-06T09:00:00.000001+09:30",
+        "reason": "essential",
+        "approval": "prior_direction",
+        "usual_band": "original",
+        "review": "Fictional directed change and notice review",
+        **updates,
+    }
+    return shift
+
+
+def test_essential_roster_change(tmp_path: Path) -> None:
+    """A single decision changes only the shifts still inside seven days."""
+    raw = _shifts(_changed(), _changed("14"))
+    args, out = inputs(tmp_path, raw, _shift_release())
+    assert_that(main(args) == 0)
+    result = TypeAdapter(NTHealthShiftsRun).validate_json(out.read_bytes()).result
+    assert_that(result.prices.total == _HOUR * Fraction(15, 4))
+    assert_that(
+        [(s.premium, s.paid_hours) for s in result.segments]
+        == [("roster_change", 3), ("afternoon", 5), ("day", 8)],
+    )
+    assert_that(
+        [c.outcome for c in result.changes] == ["substitution", "sufficient_notice"],
+    )
+    assert_that(result.changes[0].substituted_hours == Fraction(3))
+    assert_that(_premium(_changed(usual_band="worked")) == _HOUR * 3)
+    assert_that(_premium(_changed(notified_at="2026-08-06T09:00:00+09:30")) == 0)
+
+
+def test_sickness_or_absence_notice() -> None:
+    """Distinguish the agency's knowledge from the employee's notice."""
+    unknown = _changed(
+        reason="absence",
+        absence_known_at="2026-08-06T09:00:00.000001+09:30",
+    )
+    known = _changed(reason="absence", absence_known_at="2026-08-06T09:00:00+09:30")
+    assert_that(_premium(unknown) == 0)
+    assert_that(_premium(known) == _HOUR * Fraction(15, 4))
+    with pytest.raises(ValidationError, match="absence"):
+        _premium(_changed(reason="absence"))
+    with pytest.raises(ValidationError, match="absence"):
+        _premium(
+            _changed(reason="absence", absence_known_at="2026-08-12T09:00:00+09:30"),
+        )
+
+
+def _move(
+    start: str,
+    end: str,
+    original_start: str,
+    original_end: str,
+    **extra: object,
+) -> dict[str, object]:
+    return _shift(
+        start,
+        end,
+        shift_id="a",
+        change={
+            "original": _shift(original_start, original_end, shift_id="a"),
+            "notified_at": "2026-08-12T02:00:00Z",
+            "reason": "essential",
+            "approval": "prior_direction",
+            "review": "Fictional prior direction and ordinary roster",
+            "usual_band": "original",
+            **extra,
+        },
+    )
+
+
+def test_change_both_edges() -> None:
+    """Keep the original band on the overlap, removing an unpaid gap only once."""
+    duty = _move("13T08:00", "13T19:00", "13T10:00", "13T18:00")
+    duty.update(
+        variation_evidence="Fictional longer duty",
+        unpaid_breaks=[_period("13T09:00", "13T09:30")],
+    )
+    assert_that(_premium(duty) == _HOUR * (Fraction(5, 2) + Fraction(6, 5)))
+    assert_that(
+        _premium(_move("15T08:00", "15T16:00", "15T10:00", "15T18:00")) == _HOUR * 5,
+    )
+    short = _move("13T09:00", "13T17:00", "13T10:00", "13T18:00")
+    short.update(
+        **_period("13T10:30", "13T15:00"),
+        variation_evidence="Fictional shorter duty",
+    )
+    assert_that(_premium(short) == _HOUR * Fraction(27, 40))
+
+
+def test_changed_overnight_divisor() -> None:
+    """Carry the opening holiday rate, price salary and credit ordinary time by day."""
+    duty = _move("18T20:00", "19T04:00", "18T10:00", "18T18:00")
+    duty["night_basis"] = "ordinary"
+    assert_that(_premium(duty) == _HOUR * 12)
+    short_hour = Fraction(65468 * 360, 313 * 2205)
+    assert_that(
+        _premium(duty, weekly_minutes=2205)
+        == 4 * (Fraction(3, 2) * short_hour + Fraction(5, 2) * _HOUR - short_hour),
+    )
+    change = _move("12T22:00", "13T06:00", "12T12:00", "12T20:00")
+    change["night_basis"] = "ordinary"
+    assert_that(_premium(change) == _HOUR * 6 + Fraction(63561 * 12, 313 * 38))
+
+
+def test_mixed_holiday_floor() -> None:
+    """Require the floor decision only when retained holiday time falls below four."""
+    times = ("18T06:00", "18T14:00", "18T12:00", "18T20:00")
+    with pytest.raises(ValueError, match="holiday floor"):
+        _premium(_move(*times))
+    assert_that(_premium(_move(*times, holiday_floor="retained_only")) == 15 * _HOUR)
+    assert_that(_premium(_move(*times, holiday_floor="all_credited")) == 12 * _HOUR)
+    with pytest.raises(ValueError, match="holiday floor"):
+        _premium(_changed(holiday_floor="all_credited"))
+
+
+def test_change_scope_and_chronology() -> None:
+    """Reject conflicting identities, identical duties and retroactive notices."""
+    with pytest.raises(ValidationError, match="approval"):
+        _premium(_changed(approval="pending"))
+    with pytest.raises(ValueError, match="night history"):
+        _premium(dict(_changed(), night_basis="ordinary"))
+    with pytest.raises(ValueError, match="night history"):
+        _premium(
+            _changed(
+                usual_band="worked",
+                original=_shift(
+                    "13T12:00",
+                    "13T20:00",
+                    shift_id="13T09:00",
+                    night_basis="ordinary",
+                ),
+            ),
+        )
+    with pytest.raises(ValidationError, match="same shift ID"):
+        _premium(_changed(original=_shift("13T06:00", "13T14:00")))
+    with pytest.raises(ValidationError, match="changed start"):
+        _premium(_move("13T09:00", "13T17:00", "13T09:00", "13T17:00"))
+    with pytest.raises(ValidationError, match="either shift start"):
+        _premium(
+            _move(
+                "13T12:00",
+                "13T20:00",
+                "13T08:00",
+                "13T16:00",
+                notified_at="2026-08-13T09:00:00+09:30",
+            ),
+        )
+    with pytest.raises(ValidationError, match="original roster"):
+        _premium(
+            _shift("13T06:00", "13T14:00"),
+            _move("14T08:00", "14T16:00", "13T13:00", "13T21:00"),
+        )
+
+
+def test_changed_holiday_balance_uses_actual_date() -> None:
+    """Value a short holiday balance on retained holiday duty after the raise."""
+    duty = _move(
+        "12T22:30",
+        "13T01:30",
+        "12T23:00",
+        "13T07:00",
+        original=_shift("12T23:00", "13T07:00", shift_id="a", night_basis="ordinary"),
+        holiday_floor="retained_only",
+    )
+    duty.update(variation_evidence="Fictional shorter duty", night_basis="ordinary")
+    calendar = dict(json.loads(_shifts())["holidays"], holidays=["2026-08-13"])
+    before = Fraction(63561 * 6, 313 * 38)
+    assert_that(
+        _premium(duty, holidays=calendar) == before * 2 + _HOUR * Fraction(9, 2),
+    )
