@@ -998,8 +998,12 @@ reproduced the documented synthetic receipt and the three source examples.
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
-  - [ ] Preserve original wording/context privately, verify OCR against the page
+  - [~] Preserve original wording/context privately, verify OCR against the page
     where needed, and record method/reviewer/uncertainty and ambiguous eligibility.
+    - [x] Check every OCR and image exception in the 99-file selection and
+      record the [source context](../workforce-source-coverage_20261106/plan.md#price-checks-against-page-images--19-december-2026).
+    - [ ] Review the remaining rule wording and eligibility against each
+      appointment before treating the corresponding rate as applicable.
   - [x] Reuse frozen GHA evidence after hash/rights checks; category-specific QLD
     development allowance and WA Arrangement A evidence do not establish universal
     eligibility. No empirical prior/dependence calibration is inferred.
@@ -5689,3 +5693,30 @@ CLI outputs, three exports and two file reports were byte-identical.
 Cross-midnight and tiered series still require review.
 Private comparison SHA-256
 `1dc6524cf3b35619bf11bf1f8c4db48f6cd513760172771eac6045b65d5b88f0`.
+
+### Price comparison with the same options — 19 December 2026
+
+- [x] Isolate missing sources from optional workbook comparisons.
+
+At `dca1ecf10b0f`, the installed Python 3.15.2 command reproduced the
+[earlier exclusion](#cost-candidate-comparison--18-december-2026).
+With the same crosswalk options, removing the three batches for the
+missing NT medical agreement AE534347 reproduced the selected data
+exactly after recomputing the digest. Removing the corresponding
+dependencies and updating the digest and status also reproduced the
+file report. All 89 retained wage and allowance batches matched.
+
+| Selection | Wage rows | Wage amounts | Allowance rows | Allowance amounts |
+| --- | ---: | ---: | ---: | ---: |
+| Full | 4,556 | 4,957 | 270 | 616 |
+| File-matched | 4,409 | 4,810 | 228 | 411 |
+| Excluded | 147 | 147 | 42 | 205 |
+
+The file-matched data digest starts with `0b1f0cdf52e4`. Adding
+`--salary-crosswalk --salary-matches` changes it to `55df4ba313a8`.
+The two historical comparisons add workbook references to 18 existing
+sources. They change no file status, wage or allowance. The
+[price review](../workforce-source-coverage_20261106/plan.md#price-checks-against-page-images--19-december-2026)
+covers both selections of the same 5,221 amounts. Continue to withhold
+the ten [amounts with unresolved units](#allowances-without-a-verified-unit--18-december-2026)
+from direct pricing.
