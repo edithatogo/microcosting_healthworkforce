@@ -109,6 +109,8 @@ from microcosting_healthworkforce.nt_rural_retention import (
 from microcosting_healthworkforce.nt_specialist_callback import (
     NTCallbackRequest,
     NTCallbackResult,
+    NTClinicalAdviceRequest,
+    NTClinicalAdviceResult,
     NTEmergencyDutyRequest,
     NTEmergencyDutyResult,
     NTExcessTravelCashRequest,
@@ -117,6 +119,7 @@ from microcosting_healthworkforce.nt_specialist_callback import (
     NTImmediateRosterResult,
     NTMedicalOvertimeRequest,
     NTMedicalOvertimeResult,
+    price_nt_clinical_advice,
     price_nt_emergency_duty,
     price_nt_excess_travel_cash,
     price_nt_immediate_roster,
@@ -263,6 +266,7 @@ type QuoteRequest = Annotated[
     | NTHealthEventsRequest
     | NTRuralRetentionRequest
     | NTCallbackRequest
+    | NTClinicalAdviceRequest
     | NTStandbyRequest
     | NTImmediateRosterRequest
     | NTEmergencyDutyRequest
@@ -569,6 +573,15 @@ class NTCallbackRun(_QuoteRun):
 
 
 @dataclass(frozen=True)
+class NTClinicalAdviceRun(_QuoteRun):
+    """Retain the input digest, telephone periods and exceptional returns."""
+
+    mode: Literal["nt_clinical_advice"]
+    as_of: None
+    result: NTClinicalAdviceResult
+
+
+@dataclass(frozen=True)
 class NTMedicalOvertimeRun(_QuoteRun):
     """Keep the exact request identity and assessed salary-based payment."""
 
@@ -684,6 +697,7 @@ def _nt_ph2_run(
 def _nt_allowance_run(
     release: UnitQuoteRelease,
     request: NTAnnualRequest
+    | NTClinicalAdviceRequest
     | NTRuralRetentionRequest
     | NTShiftSalaryRequest
     | NTHealthEventsRequest
@@ -692,6 +706,14 @@ def _nt_allowance_run(
 ) -> _QuoteRun:
     if isinstance(request, _PH2_REQUEST):
         return _nt_ph2_run(release, request, request_sha256)
+    if isinstance(request, NTClinicalAdviceRequest):
+        return NTClinicalAdviceRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_clinical_advice(release, request),
+        )
     if isinstance(request, NTHealthEventsRequest):
         return UnitQuoteRun(
             1,
@@ -1044,6 +1066,7 @@ def main(argv: list[str] | None = None) -> int:
         elif isinstance(
             request,
             NTAnnualRequest
+            | NTClinicalAdviceRequest
             | NTRuralRetentionRequest
             | NTShiftSalaryRequest
             | NTHealthEventsRequest

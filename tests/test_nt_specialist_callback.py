@@ -3,6 +3,7 @@
 
 import json
 from datetime import date
+from decimal import Decimal
 from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
@@ -11,6 +12,7 @@ from typing import Literal
 import pytest
 from pydantic import TypeAdapter
 
+from microcosting_healthworkforce import nt_specialist_callback as nt
 from microcosting_healthworkforce.condition_candidates import (
     PublishedAllowanceCandidates,
     PublishedWageCandidates,
@@ -29,9 +31,10 @@ from microcosting_healthworkforce.nt_specialist_callback import (
     price_nt_specialist_callback,
 )
 from microcosting_healthworkforce.source_registry import SourceRegistry
-from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
+from microcosting_healthworkforce.unit_quotes import UnitQuote, UnitQuoteRelease
 from microcosting_healthworkforce.unit_quotes_cli import (
     NTCallbackRun,
+    NTClinicalAdviceRun,
     NTEmergencyDutyRun,
     NTExcessTravelCashRun,
     NTImmediateRosterRun,
@@ -449,7 +452,8 @@ def _span(start: str, end: str) -> dict[str, str]:
 def _duty_cli(
     tmp_path: Path,
     release: UnitQuoteRelease,
-    request: NTImmediateRosterRequest
+    request: nt.NTClinicalAdviceRequest
+    | NTImmediateRosterRequest
     | NTEmergencyDutyRequest
     | NTExcessTravelCashRequest,
 ) -> bytes:
@@ -729,3 +733,215 @@ def test_nt_excess_travel_cash_requires_a_valid_unpaid_claim(
                 salary_release,
                 request.model_copy(update=change),
             )
+
+
+@pytest.fixture
+def advice_release(
+    salary_release: UnitQuoteRelease,
+    registry: SourceRegistry,
+) -> UnitQuoteRelease:
+    """Bind the two printed duty prices to the same fictional appointment."""
+    grid = PublishedAllowanceCandidates.model_validate_json(
+        (_REVIEWS / "workforce-nt-medical-allowance-source-rates.json").read_bytes(),
+    )
+    grid.check_sources(registry)
+    source = next(r for r in registry.records if r.source_id == grid.source_id)
+    scoped = source.model_copy(
+        update={
+            "applicability": "verified",
+            "classifications": ("MO1",),
+            "verified_through": date(2027, 2, 1),
+            "reason": "Fictional MO1 duty review",
+        },
+    )
+    quotes = tuple(
+        UnitQuote(
+            quote_id=row.unit,
+            component=row.allowance_id,
+            unit=row.unit,
+            amount=Decimal(row.amounts_aud[1]),
+            starts_on=date(2026, 10, 20),
+            ends_on=date(2027, 1, 14),
+            known_from=date(2026, 11, 6),
+            source_id=grid.source_id,
+            source_sha256=grid.source_sha256,
+            citation=row.citation,
+            status="accepted",
+        )
+        for table in grid.schedules
+        for row in table.rates
+        if row.allowance_id.startswith("telephone-advice-")
+    )
+    return salary_release.model_copy(
+        update={
+            "quotes": salary_release.quotes + quotes,
+            "sources": SourceRegistry(
+                records=(*salary_release.sources.records, scoped),
+            ),
+        },
+    )
+
+
+def _advice(release: UnitQuoteRelease) -> nt.NTClinicalAdviceRequest:
+    return nt.NTClinicalAdviceRequest.model_validate_json(
+        json.dumps(
+            {
+                "mode": "nt_clinical_advice",
+                "source_sha256": release.quotes[-1].source_sha256,
+                "quantity_kind": "analyst_assumption",
+                "approval_evidence": "Fictional CEO direction and roster check",
+                "periods": [
+                    _span("2026-11-27T18:00:00", "2026-11-28T08:00:00")
+                    | {
+                        "interval_id": "one",
+                        "unit": "night",
+                        "quote_id": "night",
+                        "calls": 0,
+                    },
+                    _span("2026-11-28T08:00:00", "2026-11-29T08:00:00")
+                    | {
+                        "interval_id": "two",
+                        "unit": "day_or_night",
+                        "quote_id": "day_or_night",
+                        "calls": 6,
+                    },
+                ],
+                "workplace_returns": None,
+            },
+        ),
+    )
+
+
+def test_nt_advice_prices_periods_not_calls(advice_release: UnitQuoteRelease) -> None:
+    """Both no calls and many calls earn one unit of the selected type."""
+    result = nt.price_nt_clinical_advice(advice_release, _advice(advice_release))
+    assert_that([r.cost for r in result.advice.rows] == [195, 235])
+    assert_that(result.total == Fraction(430) and result.overtime is None)
+
+
+def test_nt_advice_retains_return_minimum(
+    advice_release: UnitQuoteRelease,
+    tmp_path: Path,
+) -> None:
+    """Use the salary route even when the required return involved no work."""
+    overtime = _overtime_request(
+        advice_release,
+        (("2026-11-28T08:00:00", "2026-11-28T08:00:00", "clinical_advice"),),
+        holidays=("2026-11-28",),
+    )
+    req = _advice(advice_release).model_copy(update={"workplace_returns": overtime})
+    result = nt.price_nt_clinical_advice(advice_release, req)
+    expected = Fraction(92584 * 6 * 15, 313 * 38 * 2)
+    assert_that(result.overtime == price_nt_medical_overtime(advice_release, overtime))
+    assert_that(result.total == 430 + expected)
+    run = TypeAdapter(NTClinicalAdviceRun).validate_json(
+        _duty_cli(tmp_path, advice_release, req),
+    )
+    assert_that(run.result == result)
+    assert_that(
+        run.request_sha256 == sha256(req.model_dump_json().encode()).hexdigest(),
+    )
+
+
+def test_nt_advice_rejects_unmatched_prices_and_duplicate_duties(
+    advice_release: UnitQuoteRelease,
+) -> None:
+    """Require one applicable quote and distinct, disjoint periods."""
+    request = _advice(advice_release)
+    one, two = request.periods
+    for periods, message in (
+        ((one, two.model_copy(update={"interval_id": " one "})), "distinct"),
+        ((two, one), "ordered"),
+        ((one, two.model_copy(update={"starts_at": one.starts_at})), "overlapping"),
+        ((one.model_copy(update={"quote_id": "day_or_night"}),), "denominator"),
+    ):
+        with pytest.raises(ValueError, match=message):
+            nt.price_nt_clinical_advice(
+                advice_release,
+                request.model_copy(update={"periods": periods}),
+            )
+    with pytest.raises(ValueError, match="matching Schedule"):
+        nt.price_nt_clinical_advice(
+            advice_release,
+            request.model_copy(update={"source_sha256": "1" * 64}),
+        )
+    with pytest.raises(ValueError, match="NT AUD"):
+        nt.price_nt_clinical_advice(
+            advice_release.model_copy(update={"currency": "USD"}),
+            request,
+        )
+
+
+def test_nt_advice_uses_whole_local_period(advice_release: UnitQuoteRelease) -> None:
+    """Allow an exact local midnight end but no unsourced tail beyond it."""
+    request = _advice(advice_release)
+    night = request.periods[0]
+
+    def at_end(end: str) -> nt.NTClinicalAdviceRequest:
+        period = nt.NTAdvicePeriod.model_validate_json(
+            json.dumps(
+                night.model_dump(mode="json") | _span("2027-01-13T19:00:00", end),
+            ),
+        )
+        return request.model_copy(update={"periods": (period,)})
+
+    result = nt.price_nt_clinical_advice(advice_release, at_end("2027-01-14T00:00:00"))
+    assert_that(result.total == Fraction(195))
+    with pytest.raises(ValueError, match="entire advice period"):
+        nt.price_nt_clinical_advice(advice_release, at_end("2027-01-14T00:00:01"))
+
+
+def test_nt_advice_rejects_unrelated_return_series(
+    advice_release: UnitQuoteRelease,
+) -> None:
+    """Do not import another agreement, duty, quantity kind or time interval."""
+    req = _advice(advice_release)
+    overtime = _overtime_request(
+        advice_release,
+        (("2026-11-28T09:00:00", "2026-11-28T09:30:00", "clinical_advice"),),
+    )
+    for changes in ({"source_sha256": "0" * 64}, {"quantity_kind": "observed_use"}):
+        with pytest.raises(ValueError, match="same agreement"):
+            nt.price_nt_clinical_advice(
+                advice_release,
+                req.model_copy(
+                    update={"workplace_returns": overtime.model_copy(update=changes)},
+                ),
+            )
+    spans: tuple[tuple[str, str, OvertimeDuty], ...] = (
+        ("2026-11-28T09:00:00", "2026-11-28T09:30:00", "first_roster"),
+        ("2026-11-28T07:30:00", "2026-11-28T09:30:00", "clinical_advice"),
+        ("2026-11-29T08:00:00", "2026-11-29T08:00:00", "clinical_advice"),
+    )
+    for span in spans:
+        returns = _overtime_request(advice_release, (span,))
+        with pytest.raises(ValueError, match="within one restriction"):
+            nt.price_nt_clinical_advice(
+                advice_release,
+                req.model_copy(update={"workplace_returns": returns}),
+            )
+
+
+def test_nt_advice_duplicate_return_identity(advice_release: UnitQuoteRelease) -> None:
+    """A second copy of a return cannot create another minimum."""
+    overtime = _overtime_request(
+        advice_release,
+        (
+            ("2026-11-27T20:00:00", "2026-11-27T20:30:00", "clinical_advice"),
+            ("2026-11-28T18:00:00", "2026-11-28T19:00:00", "clinical_advice"),
+        ),
+    )
+    a, b = overtime.attendances
+    duplicate = overtime.model_copy(
+        update={
+            "attendances": (
+                a,
+                b.model_copy(update={"attendance_id": " " + a.attendance_id}),
+            ),
+        },
+    )
+    with pytest.raises(ValueError, match="distinct identity"):
+        nt.price_nt_clinical_advice(
+            advice_release,
+            _advice(advice_release).model_copy(update={"workplace_returns": duplicate}),
+        )

@@ -948,6 +948,7 @@ records the candidate extraction and its limits.
     inventory. All employer and scheme assignments remain open.
   - [x] [Reconcile the historical and successor general superannuation cap windows](#general-cap-evidence--19-december-2026).
   - [x] [Verify the prior-year target and separate it from recurring contributions](#queensland-adjustment-evidence--19-december-2026).
+  - [x] [Compare NT telephone and Second Roster columns with the retained clauses](#nt-advice-and-second-roster-evidence--19-december-2026).
   - [x] Link the [September 2021 medical award](https://www.qirc.qld.gov.au/sites/default/files/medical_officers_010921.pdf#page=20)
     and the two medical agreements to the [three staff specialist comparisons](../../reviews/qld-eb11-workbook-reconciliation-20261106.md#staff-specialist-pay-points-and-award-floors).
     The inventory now holds 277 source records and 272 distinct fingerprints.
@@ -5272,3 +5273,29 @@ date or evidence of payment. Require the earnings statement, disjoint
 employer and adjustment credits, scheme and appointment review, and
 evidence for any assumed dates. Keep all eight historical sources and
 both successor records unresolved for actual workers.
+
+### NT advice and Second Roster evidence — 19 December 2026
+
+Rechecked the [NT medical allowance schedules](#northern-territory-medical-allowance-schedules--3-december-2026)
+against the retained AE534347 text and prior extraction. All 352 amounts
+agree with those derivatives across 147 wage, 160 callback and 45 other
+allowance entries. The registered PDF remains unavailable. Keep all
+three grids unresolved and 2025 for comparison only.
+
+* PDF pp. 66–68, clauses 51.8(c), 51.9(c) and 51.10(a), (e)–(f),
+  and p. 146, paragraph 3.1.3 distinguish a directed advice period from
+  exceptional workplace returns. Use the published whole-dollar Night
+  or Day/Night rate on p. 139 once per period. Confirm approval, the
+  restriction and absence of a different approved payment arrangement.
+* PDF pp. 61–63, clauses 48.4, 48.15–16 and 48.20–23 distinguish the
+  salary-based return guarantee and ceiling from specialist First Roster
+  fees. Keep the [advice calculation](../workforce-conditions-costing-v2_20261106/plan.md#nt-clinical-advice-replay--19-december-2026)
+  separate from both the fixed fee and Second Roster.
+* For Second Roster, clauses 51.8(d) and 51.9(d) cover advice, returns,
+  travel and incidentals in the annual allowance. Subtracting 20% of
+  SMO1.1 (p. 138) from the printed amount (p. 139) gives AUD +1.00,
+  +0.80, +0.40, 0.00 and +0.20 for 2025 through 2029 respectively.
+  Retain both bases for review. Do not infer a rounding rule, add a
+  telephone or overtime payment, or assume a CEO variation.
+
+The missing edition and individual appointment checks stay open.

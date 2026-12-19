@@ -108,7 +108,7 @@ class _NTAttendanceRequest[Mode: str, Attendance: NTCallbackAttendance](QuoteMod
     @model_validator(mode="after")
     def check_sequence(self) -> Self:
         """Require separately assessed attendances in chronological order."""
-        if len({item.attendance_id for item in self.attendances}) != len(
+        if len({item.attendance_id.strip() for item in self.attendances}) != len(
             self.attendances,
         ):
             msg = "Use a distinct identity for each callback attendance"
@@ -155,6 +155,52 @@ class NTMedicalOvertimeRequest(
         ):
             msg = "Zero-work attendance requires reviewed restrictive duty"
             raise ValueError(msg)
+        return self
+
+
+class NTAdvicePeriod(ExposureInterval):
+    """One directed roster period, including any number of telephone calls."""
+
+    unit: Literal["night", "day_or_night"]
+    quote_id: str
+    calls: int = Field(ge=0)
+
+
+class NTClinicalAdviceRequest(QuoteModel):
+    """One reviewed telephone roster and its complete exceptional return series."""
+
+    mode: Literal["nt_clinical_advice"]
+    source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    quantity_kind: Literal["observed_use", "analyst_assumption"]
+    approval_evidence: str
+    periods: tuple[NTAdvicePeriod, ...] = Field(min_length=1)
+    workplace_returns: NTMedicalOvertimeRequest | None
+
+    @model_validator(mode="after")
+    def check_periods(self) -> Self:
+        """Bind each workplace attendance to a single directed restriction."""
+        if len({p.interval_id.strip() for p in self.periods}) != len(
+            self.periods,
+        ) or any(a.ends_at > b.starts_at for a, b in pairwise(self.periods)):
+            msg = "Require distinct, ordered and non-overlapping advice periods"
+            raise ValueError(msg)
+        returns = self.workplace_returns
+        if returns is None:
+            return self
+        if (
+            returns.source_sha256 != self.source_sha256
+            or returns.quantity_kind != self.quantity_kind
+        ):
+            msg = "Advice and returns require the same agreement and quantity kind"
+            raise ValueError(msg)
+        for visit in returns.attendances:
+            if visit.duty != "clinical_advice" or not any(
+                p.starts_at <= visit.starts_at < p.ends_at
+                and visit.ends_at <= p.ends_at
+                for p in self.periods
+            ):
+                msg = "Require clinical advice returns within one restriction period"
+                raise ValueError(msg)
         return self
 
 
@@ -706,6 +752,57 @@ def price_nt_medical_overtime(
             tuple(_DUTY_MINIMUMS[item.duty] for item in request.attendances),
         ),
     )
+
+
+@dataclass(frozen=True)
+class NTClinicalAdviceResult:
+    """Count the duty once and keep the separately assessed workplace returns."""
+
+    request: NTClinicalAdviceRequest
+    advice: UnitQuoteResult
+    overtime: NTMedicalOvertimeResult | None
+    total: Fraction
+
+
+def price_nt_clinical_advice(
+    release: UnitQuoteRelease,
+    request: NTClinicalAdviceRequest,
+) -> NTClinicalAdviceResult:
+    """Use one Schedule 1.2 unit per direction and clause 48 for actual returns."""
+    request = NTClinicalAdviceRequest.model_validate_json(request.model_dump_json())
+    if release.jurisdiction != "NT" or release.currency != "AUD":
+        msg = "Clinical advice requires a reviewed NT AUD release"
+        raise ValueError(msg)
+    quantities = tuple(
+        QuoteQuantity(
+            quantity_id=p.interval_id,
+            quote_id=p.quote_id,
+            unit=p.unit,
+            quantity=Fraction(1),
+            valued_on=p.starts_at.astimezone(_DARWIN).date(),
+            quantity_kind=request.quantity_kind,
+            basis=request.approval_evidence,
+        )
+        for p in request.periods
+    )
+    advice = price_units(release, quantities)
+    for period, row in zip(request.periods, advice.rows, strict=True):
+        quote = row.quote
+        component = "telephone-advice-" + period.unit.replace("_", "-")
+        if (
+            quote.component != component
+            or quote.source_id != "nt-medical-2026-schedule-1-2"
+            or quote.source_sha256 != request.source_sha256
+            or period.ends_at > datetime.combine(quote.ends_on, time.min, _DARWIN)
+        ):
+            msg = "Require one matching Schedule 1.2 price for the entire advice period"
+            raise ValueError(msg)
+    overtime = None
+    total = advice.total
+    if request.workplace_returns is not None:
+        overtime = price_nt_medical_overtime(release, request.workplace_returns)
+        total += overtime.payable
+    return NTClinicalAdviceResult(request, advice, overtime, total)
 
 
 def _medical_duty_prices[Request: _SalaryDutyRequest](

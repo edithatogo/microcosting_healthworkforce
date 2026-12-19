@@ -934,6 +934,66 @@ in `basis`. Unresolved cases require review outside this method. See the
 at PDF pages 51, 62 and 139 and the
 [reissued determination](https://ocpe.nt.gov.au/__data/assets/pdf_file/0010/1605979/determination1-2026-re-issued-annual-review-allowances.PDF#page=2).
 
+## NT clinical advice by telephone
+
+Use `nt_clinical_advice` for a reviewed, after-hours restriction under
+clauses 51.8(c) and 51.9(c). Select Night or Day/Night from the approved
+roster. Each period costs one unit, including all calls. Record the
+CEO direction or permitted subsequent written approval. Check eligibility
+and any alternative payment arrangements before using this mode. A roster
+with routine workplace recalls needs separate review.
+
+Use an accepted NT AUD release. Match `source_sha256` and both the unit
+and component of each selected `nt-medical-2026-schedule-1-2` quote.
+The `night` unit selects `telephone-advice-night` and `day_or_night`
+selects `telephone-advice-day-or-night`. Supply distinct IDs, ordered
+periods without overlap, offset-aware times and nonnegative call counts.
+One quote must cover the full period in Darwin time. Review a rate change
+within a period before pricing it. Splitting the period could pay it twice.
+
+In this fictional request the first period costs AUD 195 for zero calls
+and the second AUD 235 for seven calls. With those accepted quotes the
+total is **AUD 430**. Use the quote IDs of your reviewed release.
+
+```json
+{
+  "mode": "nt_clinical_advice",
+  "source_sha256": "2e7a4f330c6debc74fbfa9468f61cc7abf4222a34ab1cf3832c19e4d8397c9b3",
+  "quantity_kind": "analyst_assumption",
+  "approval_evidence": "Hypothetical approved direction for the indicated periods",
+  "periods": [
+    {
+      "starts_at": "2026-11-16T08:30:00Z",
+      "ends_at": "2026-11-16T22:30:00Z",
+      "interval_id": "night",
+      "unit": "night",
+      "quote_id": "allowance:nt-medical-2026-schedule-1-2:telephone-advice-night:night:2026-11-16",
+      "calls": 0
+    },
+    {
+      "starts_at": "2026-11-16T22:30:00Z",
+      "ends_at": "2026-11-17T22:30:00Z",
+      "interval_id": "day_or_night",
+      "unit": "day_or_night",
+      "quote_id": "allowance:nt-medical-2026-schedule-1-2:telephone-advice-day-or-night:day_or_night:2026-11-16",
+      "calls": 7
+    }
+  ],
+  "workplace_returns": null
+}
+```
+
+Supply `workplace_returns` as `null` for no required attendance.
+Otherwise supply one complete [medical overtime request](#nt-medical-salary-based-overtime)
+with matching agreement digest and quantity kind. Each attendance must
+use `duty` of `clinical_advice`, start within one restriction period and
+finish by its end. A required return with zero work can still attract
+the minimum. Keeping repeat returns together lets the overtime calculator
+apply the continuous-duty ceiling once. The result retains the request,
+`advice`, `overtime` and their combined `total`. Exclude ordinary pay
+and keep [Second Roster](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-advice-and-second-roster-evidence--19-december-2026)
+separate.
+
 ## NT medical salary-based overtime
 
 Use `mode: "nt_medical_overtime"` for an assessed series of authorised
