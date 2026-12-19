@@ -33,6 +33,7 @@ from microcosting_healthworkforce.pay_period_effective import (
     first_full_period,
 )
 from microcosting_healthworkforce.unit_quotes import UnitQuote
+lazy from microcosting_healthworkforce.advancement_effective import CreditedHoursHistory
 lazy from microcosting_healthworkforce.source_registry import SourceRegistry
 lazy from microcosting_healthworkforce.superannuation import (
     GeneralSuperannuationSchedule,
@@ -695,6 +696,55 @@ class PublishedWageCandidates(BaseModel):
             ),
             sources,
         )
+
+
+class PublishedProgressionCheck(NamedTuple):
+    """An hours threshold check, independent of an actual pay change."""
+
+    wage: PublishedWageCandidate
+    term: PublishedProgression
+    history: CreditedHoursHistory
+    as_known_on: date
+    reached_on: date | None
+
+
+def check_credited_progression(
+    batch: PublishedWageCandidates,
+    sources: SourceRegistry,
+    history: CreditedHoursHistory,
+    *,
+    wage_candidate_id: str,
+    as_known_on: date,
+) -> PublishedProgressionCheck:
+    """Use the selected wage's published part-time or casual hours threshold.
+
+    The caller reviews similar experience, skills, eligibility and the actual
+    payroll date separately. A missing date means the supplied credits fell short.
+    """
+    batch = PublishedWageCandidates.model_validate_json(batch.model_dump_json())
+    sources = SourceRegistry.model_validate(sources.model_dump())
+    batch.check_sources(sources)
+    if history.pay_point != wage_candidate_id:
+        msg = "The credit history must identify the current pay point"
+        raise ValueError(msg)
+    if history.employment_basis not in {"part_time", "casual"}:
+        msg = "Employment basis requires part-time or casual service"
+        raise ValueError(msg)
+    term = next(
+        (t for t in batch.progression if wage_candidate_id in t.wage_candidate_ids),
+        None,
+    )
+    if term is None or term.part_time_or_casual_hours is None:
+        msg = "The selected wage has no published hours threshold"
+        raise ValueError(msg)
+    wage = next(w for w in batch.records if w.candidate_id == wage_candidate_id)
+    source = next(s for s in sources.records if s.source_id == wage.source_id)
+    source.require_published_by(as_known_on).require_retrieved_by(as_known_on)
+    day = history.threshold_day(
+        term.part_time_or_casual_hours,
+        as_known_on=as_known_on,
+    )
+    return PublishedProgressionCheck(wage, term, history, as_known_on, day)
 
 
 def _wage_starts(

@@ -4851,3 +4851,24 @@ use J.4.3(a) and (b) and record the first full pay period on or after
 arrangement under J.4.4 for a previous Level 2 employee. The replay
 provides computational evidence only. Actual duties, appointment
 history, pay cycle and instrument applicability remain unresolved.
+
+### Credited progression evidence — 19 December 2026
+
+The [held editions](../../reviews/workforce-national-award-sources.json)
+support six candidate links for this [hours comparison](../workforce-conditions-costing-v2_20261106/plan.md#credited-progression-replay--19-december-2026).
+The source bytes matched their registered digests. The exercise checked
+the printed conditions and pay points without determining individual
+employment coverage.
+
+| Instrument | Selected pay points | Part-time or casual threshold |
+| --- | --- | ---: |
+| MA000027, 16.1 and 16.2(a) | Support services Levels 8 and 9, points 1 to 2 and 2 to 3 within each level | 1,824 hours of similar experience |
+| MA000031, 16.2 | Resident medical practitioner point 1 to 2 | 1,824 hours of similar experience |
+| MA000034, 15.2 | Non-aged-care nursing Level 1 point 1 to 2 | 1,786 hours of experience |
+
+The four new private links matched the existing six support-services
+rows, including each destination's weekly and hourly amounts. No step
+between levels was created. These clauses use annual movement for
+full-time staff. Check acquired and used skills and, for the nursing
+case, knowledge gained in practice. Preserve any employer-specific
+evidence about credited service and the effective date.

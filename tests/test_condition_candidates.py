@@ -11,6 +11,10 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
+from microcosting_healthworkforce.advancement_effective import (
+    CreditedHoursHistory,
+    DailyServiceCredit,
+)
 from microcosting_healthworkforce.condition_candidates import (
     CalendarSalaryRule,
     CandidateDecision,
@@ -31,6 +35,7 @@ from microcosting_healthworkforce.condition_candidates import (
     ReviewedWageStart,
     build_condition_subset,
     calendar_allowance_candidate,
+    check_credited_progression,
     first_full_allowance_candidate,
     fortnightly_salary_candidate,
     published_allowance_quote,
@@ -2913,3 +2918,153 @@ def test_health_schedule_columns_follow_each_published_classification() -> None:
             )
             assert_that(values == expected)
     assert_that(not tables)
+
+
+def _national_wages() -> tuple[PublishedWageCandidates, SourceRegistry]:
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    return (
+        PublishedWageCandidates.model_validate_json(
+            (root / "workforce-national-award-source-rates.json").read_bytes(),
+        ),
+        SourceRegistry.model_validate_json(
+            (root / "workforce-national-award-sources.json").read_bytes(),
+        ),
+    )
+
+
+def _experience(point: str, basis: str = "part_time") -> CreditedHoursHistory:
+    start = date(2026, 1, 1)
+    return CreditedHoursHistory(
+        pay_point=point,
+        employment_basis=basis,
+        evidence_id="Synthetic experience",
+        evidence_sha256="b" * 64,
+        known_on=date(2026, 12, 1),
+        reviewed=True,
+        complete=True,
+        credits=tuple(
+            DailyServiceCredit(day=start + timedelta(days=d), hours=Decimal(8))
+            for d in reversed(range(228))
+        ),
+    )
+
+
+def test_credited_progression_uses_the_selected_wage_threshold() -> None:
+    """The same hours reach different printed thresholds on different days."""
+    batch, sources = _national_wages()
+    known = date(2026, 12, 18)
+    for prefix, days in (("ma000031", 227), ("ma000034", 223)):
+        term = next(p for p in batch.progression if p.source_id.startswith(prefix))
+        (point,) = term.wage_candidate_ids
+        for basis in ("casual", "part_time"):
+            history = _experience(point, basis)
+            result = check_credited_progression(
+                batch,
+                sources,
+                history,
+                wage_candidate_id=point,
+                as_known_on=known,
+            )
+            assert_that(result.reached_on == date(2026, 1, 1) + timedelta(days=days))
+            assert_that(result.term == term and result.wage.candidate_id == point)
+            assert_that(result.history == history and result.as_known_on == known)
+            short = history.model_copy(update={"credits": history.credits[-days:]})
+            assert_that(
+                check_credited_progression(
+                    batch,
+                    sources,
+                    short,
+                    wage_candidate_id=point,
+                    as_known_on=known,
+                ).reached_on
+                is None,
+            )
+
+
+def test_credited_progression_requires_the_right_point_and_a_published_term() -> None:
+    """Never transfer hours across wage rows or infer hours from a different rule."""
+    batch, sources = _national_wages()
+    known = date(2026, 12, 18)
+    ids = {p.source_id[:8]: p.wage_candidate_ids[0] for p in batch.progression}
+    point = ids["ma000031"]
+    history = _experience(point)
+    with pytest.raises(ValueError, match="pay point"):
+        check_credited_progression(
+            batch,
+            sources,
+            history,
+            wage_candidate_id=ids["ma000034"],
+            as_known_on=known,
+        )
+    with pytest.raises(ValueError, match="held primary"):
+        check_credited_progression(
+            batch,
+            SourceRegistry(records=(source(),)),
+            history,
+            wage_candidate_id=point,
+            as_known_on=known,
+        )
+    for other in (ids["ma000027"], ids["ma000115"], "absent"):
+        with pytest.raises(ValueError, match="hours threshold"):
+            check_credited_progression(
+                batch,
+                sources,
+                _experience(other),
+                wage_candidate_id=other,
+                as_known_on=known,
+            )
+    with pytest.raises(ValueError, match="retrieval"):
+        check_credited_progression(
+            batch,
+            sources,
+            history,
+            wage_candidate_id=point,
+            as_known_on=date(2026, 1, 1),
+        )
+
+
+def test_credited_progression_checks_all_credits_before_returning_the_crossing() -> (
+    None
+):
+    """Check the full history, including credits after the threshold."""
+    batch, sources = _national_wages()
+    point = next(
+        p.wage_candidate_ids[0]
+        for p in batch.progression
+        if p.source_id.startswith("ma000034")
+    )
+    history = _experience(point)
+    for changes, match in (
+        ({"employment_basis": "full_time"}, "basis"),
+        ({"complete": False}, "complete"),
+        ({"reviewed": False}, "reviewed"),
+        ({"credits": (*history.credits, history.credits[0])}, "one total"),
+        (
+            {
+                "credits": (
+                    *history.credits,
+                    DailyServiceCredit(day=date(2026, 12, 2), hours=Decimal(2)),
+                ),
+            },
+            "horizon",
+        ),
+        ({"known_on": date(2026, 12, 19)}, "horizon"),
+    ):
+        with pytest.raises(ValueError, match=match):
+            check_credited_progression(
+                batch,
+                sources,
+                history.model_copy(update=changes),
+                wage_candidate_id=point,
+                as_known_on=date(2026, 12, 18),
+            )
+
+
+def test_credited_threshold_must_be_finite_and_positive() -> None:
+    """Reject invalid thresholds before looking at a daily credit."""
+    history = _experience("Synthetic")
+    with pytest.raises(ValueError, match="positive finite"):
+        history.threshold_day(threshold_hours=True, as_known_on=history.known_on)
+    for amount in ("0", "-1", "NaN", "Infinity"):
+        with pytest.raises(ValueError, match="positive finite"):
+            history.threshold_day(Decimal(amount), as_known_on=history.known_on)

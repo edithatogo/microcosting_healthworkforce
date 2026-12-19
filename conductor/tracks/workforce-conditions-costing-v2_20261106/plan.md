@@ -979,6 +979,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [installed wage comparison](#health-professional-wage-replay--19-december-2026).
   - [x] Compare retained and translated MA000027 minimum rates under J.4.3.
     See the [installed minimum comparison](#health-professional-retained-minimum-replay--19-december-2026).
+  - [x] Check credited hours against the published threshold for the current pay point.
+    See the [installed progression check](#credited-progression-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5496,3 +5498,27 @@ unchanged. The other-jurisdictions count increased by 12 and the default
 export remained byte-identical. No candidate was accepted for payroll.
 Private comparison SHA-256
 `8d8b3cdf384c8e758e625b91357fbb25a599641dea689c2e5abeb21889d9489e`.
+
+### Credited progression replay — 19 December 2026
+
+The [published hours check](../../../docs/condition_release_history.md#check-credited-hours-for-a-pay-point)
+in commit `ca6edfc` shares the exact cumulative calculation with the
+existing same-day commencement rule. It reports a threshold date.
+The separate commencement rule retains its own applicability checks.
+
+The clean Python 3.15.2 wheel exercised six [published steps](../workforce-source-coverage_20261106/plan.md#credited-progression-evidence--19-december-2026)
+for part-time and casual appointments. The 36 fictional histories
+covered 0.01 hours below, exactly at and 0.01 hours above the published
+threshold. All 24 earlier support comparisons matched. For credits
+starting on 1 January on weekdays only, the nursing threshold was
+reached on 10 November and the other thresholds on 16 November.
+The 22 refusals included wrong points, incomplete histories, full-time
+service, final pay points and rules based on qualifications or continuous
+service. No automatic promotion or change in wage was applied.
+
+The private candidate adds four progression links. The previous 4,409
+file-matched wage rows, 228 allowance rows and all salary matches stayed
+unchanged. The full candidate retains the outstanding NT file gap.
+The default export was byte-identical.
+Private comparison SHA-256
+`3788f7ad5edcbed71c4c95f34f414153a02c436d6f211e4f0afbc905f0f8e2cd`.
