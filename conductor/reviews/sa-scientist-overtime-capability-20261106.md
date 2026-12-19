@@ -300,3 +300,62 @@ recall cash, other components on actual work and the following
 paid roster once, preserving fixed components during protection.
 It excludes the earlier shift. Do not add a daily overtime calculation
 or a second roster charge for the same intervals.
+
+## Part-time scientist days — 19 December 2026
+
+Use the existing [daily command](#submit-one-complete-day) with
+`--sa-scientist-overtime`. For part-time MS1 or MS2 work, supply the
+**whole day** of actual paid work, including ordinary time. Exclude
+unpaid gaps. Separate mixed duties, shift premiums, break compliance,
+recalls and interrupted rest for review. The full-time request continues
+to take eligible overtime intervals only.
+
+Use a reviewed `part_time` release with the actual employment fraction.
+Supply the full-time annual salary and corresponding full-time hours
+for conversion. [Clause 4.2.4](https://www.saet.sa.gov.au/app/uploads/2025/11/279p.pdf#page=6)
+ties salary to actual time. The calculator uses those hours once.
+Applying the employment fraction to the hourly rate again would reduce
+the cost twice. Verify the rate, pay point and hours on the release.
+
+For a fictional four-hour contract on a longer day, include these
+fields alongside `window`, `calendar` and `settlement`.
+
+```json
+{
+  "scope": "authorised_part_time_full_rate_no_recall_or_rest_override",
+  "part_time": {
+    "contract_minutes": 240,
+    "overtime_from": "after_7h30_if_over_8h",
+    "agreement_evidence": "Synthetic overtime agreement for the example day"
+  }
+}
+```
+
+Report contract minutes actually worked, from 0 to 450. Pay additional
+work at the ordinary rate until total work reaches 7½ hours. [Clause 6.2.12](https://www.saet.sa.gov.au/app/uploads/2025/11/279p.pdf#page=14)
+sets a strict trigger above eight hours. The example retains ordinary
+pay through eight hours if the trigger is never crossed.
+
+For longer days, supply nonblank `agreement_evidence` and document the
+chosen interpretation in the window basis. Both conventions require
+review. The clause leaves the start of payable time open to interpretation.
+
+- `after_7h30_if_over_8h` counts overtime from 7½ hours once total work
+  passes eight hours.
+- `after_8h` counts only the excess over eight hours. If that produces
+  less than 30 minutes for `daily_cash`, specify `short_cash` as
+  `retain_salary` to keep the base salary for that time or `no_cash`
+  to remove it. Both produce zero overtime cash. Omit this field in
+  every other case.
+
+Only overtime advances the [daily tiers](#reconcile-the-payment)
+and earns time off. The output separates contract hours, extensions
+through 7½, ordinary time above that point and actual overtime before
+rounding. Base components cover all actual hours. The salary adjustment
+replaces only the overtime portion, subject to the short cash decision.
+
+For example, work from 08:00 to noon and 12:30 to 17:00 totals 8½ hours.
+With fictional hourly rates of AUD 50 ordinary, AUD 40 capped and AUD 1
+extra per worked hour, the first convention gives AUD 375 ordinary salary,
+AUD 60 overtime and AUD 8.50 extra. The second gives AUD 400, AUD 30
+and AUD 8.50. The totals are AUD 443.50 and AUD 438.50 respectively.
