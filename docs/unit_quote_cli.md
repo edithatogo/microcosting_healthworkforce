@@ -1735,6 +1735,23 @@ The total including base cost is `9131187/23788` AUD.
   for `unrelieved` and exclude holidays. Review separate attendances,
   cross-midnight work, time off and other inclusions independently.
 
+#### Standard breaks after ordinary duty
+
+For a [reviewed standard extension](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-roster-evidence--19-december-2026)
+add `break_review` inside `overtime`. Enter active whole minutes as
+`worked_minutes`, set `standard_verified` to true and give the decision
+in `evidence`. Leave the object out to retain the existing calculation
+from supplied blocks alone.
+
+For 241 minutes worked, supply 261 minutes of overtime blocks. These
+include one paid 20-minute crib after four hours. At exactly four
+hours there is no further work and no crib. Keep paid cribs in the
+reviewed duty sequence so the overtime tier runs through them.
+At two hours or more, leave the preceding 20-minute meal out of both
+sets of blocks. The calculator adds it once at the ordinary PH2 rate
+or the PH3 rate for a mixed day. The row's `breaks` shows the minutes
+and included meal cost. Check any agreed variation separately.
+
 ### NT separate overtime
 
 Use `nt_separate_overtime` for a complete series of separate returns
@@ -1855,6 +1872,51 @@ the base overtime hourly rate, actual work costs 4.5. Continuous work
 from 08:00 to 11:30 costs 6 (two hours at 1.5 and 1.5 hours at 2).
 The four-hour guarantee costs 7. The payable factors are 6 under
 `actual_time` and 7 under `one_minimum`.
+
+### NT health roster
+
+Use `nt_health_roster` for one PH2 series. Put the entire
+[separate overtime request](#nt-separate-overtime) in `overtime`.
+Supply `standby`, `rest` or both. The total includes the capped
+overtime and each supplied component once. Check the
+[scope and decisions](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-roster-evidence--19-december-2026)
+before using this comparison.
+
+- For `standby`, nest the [standby request](#nt-health-standby) for
+  `nt-general-2025-2029-schedule-3-health`. Use one period covering
+  all restricted returns with the same quantity kind and weekly basis.
+  Supply all other paid intervals, including any time separately
+  attributed to travel or minimum payments. The calculator adds the
+  actual visits as `return-0`, `return-1` and so on. Reserve those IDs.
+  The standby result shows this combined history. Overlaps count once.
+- For `rest`, give the prior ordinary finish as `previous_end` and the
+  next Darwin day's ordered paid `intervals` with `starts_at` and
+  `ends_at`. Include offsets. Retain paid meals. Omit only unpaid breaks.
+  Confirm `history_complete` and `plain_ordinary_rate_verified` and explain
+  the choice in `review`. Keep separate visits strictly between duties.
+  Confirm that the gaps count as time off and that the next shift has
+  the same PH2 point with no other loadings.
+- Select `rule` from `standard`, `rotating_change`, `rotating_absence`
+  or `employee_arrangement`. Use `action` of `normal` when no relief
+  applies, `released` for immediate relief or `directed` for an
+  instructed return. Only the last needs `directed_until`, the
+  release instant during paid duty or at its end. The rest result
+  prices the **whole following roster**. Do not add another base shift.
+
+In this [fictional replay](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-roster-replay--19-december-2026)
+ordinary work ends at 16:00. Standby runs from 18:00 to 06:00, with
+an 08:00 anchor and a reviewed AUD 40 hourly basis. A workplace return
+from 20:00 to 23:00 overlaps another paid period from 22:30 to 23:30.
+Two hours before 22:00 and 6.5 hours after remain. Standby costs
+`40 × (2 × 3/8 + 6.5 × 1/8)`, or AUD 62.50.
+
+The next shift runs from 08:00 to 16:30. Its eight paid hours include
+a 30-minute meal. Assume a separately agreed unpaid gap from 12:00
+to 12:30. Nine consecutive hours off leave one protected hour until 09:00
+under the standard rule. At PH2.2 on 13–14 August 2026 with a 38-hour
+week and double overtime, the total is `6242687/11894` AUD. A direction
+to work until 09:00 instead gives one double hour and seven protected
+hours, raising the total to `6635495/11894` AUD.
 
 ### January recreation loading
 

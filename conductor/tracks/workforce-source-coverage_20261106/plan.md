@@ -5109,3 +5109,35 @@ the daily pay basis and the relevant schedule under 68.2(b) (pp. 69–70),
 74.7 (p. 73) or Schedule 3 clause 12.5 (p. 179) before operational use.
 The comparison covers up to two consecutive dates. It leaves standby
 offsets, meal breaks, rest and individual eligibility for separate review.
+
+### NT roster evidence — 19 December 2026
+
+Poppler and MuPDF reproduced the earlier 12 page comparisons for the
+[NTPS agreement](#nt-separate-attendance-evidence--19-december-2026).
+Use these checks with the [PH2 roster](../../../docs/unit_quote_cli.md#nt-health-roster).
+
+- Both readers also agreed on PDF p. 176. Schedule 3 clause 9.2(c)
+  includes a 30-minute paid meal in the ordinary eight-hour shift.
+  Keep it in the paid intervals. Review any additional unpaid gap
+  and any agreed change to the shift separately.
+- Schedule 3 clauses 12.2–4 (PDF p. 178) concern consecutive time
+  off between ordinary duties. Test each 59.8 recall against three
+  actual hours. If all are shorter, exclude the series. For a mixed
+  series this comparison uses every visit once any reaches three
+  hours. Verify that interpretation and all off-duty gaps. Employee
+  arrangements are exempt. Use eight hours only for rotating shifts
+  on a roster change or a missing shiftworker. Otherwise use ten.
+  Preserve ordinary pay during relief. An instructed resumption pays
+  double until release and rest starts again at release.
+- Clause 12.6 (p. 179) covers the pre-overtime meal and paid cribs.
+  The [standard comparison](../../../docs/unit_quote_cli.md#standard-breaks-after-ordinary-duty)
+  assumes full ordinary duty, no agreed variation, active minutes
+  for the four-hour test and continuous paid minutes for tiers.
+- Under 14.2–5 (pp. 180–181), verify the [standby conditions](#nt-health-standby-evidence--18-december-2026)
+  and the applicable minimum under 14.5(c), 59.8 and 62.5. Check
+  other payments for the same time. A monetary guarantee alone
+  cannot identify a paid interval. Review its treatment explicitly.
+
+No real appointment, By-law 38 ceiling, holiday interaction or
+additional allowance was approved. The next roster comparison ends
+with that roster even if the required rest extends beyond it.

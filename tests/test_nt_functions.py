@@ -12,14 +12,17 @@ from pydantic import TypeAdapter, ValidationError
 
 from microcosting_healthworkforce.nt_functions import (
     NTFunctionsRequest,
+    NTRosterRequest,
     NTSeparateRequest,
     price_nt_functions,
+    price_nt_roster,
     price_nt_separate,
 )
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from microcosting_healthworkforce.unit_quotes_cli import (
     NTFunctionsRun,
+    NTRosterRun,
     NTSeparateRun,
     main,
 )
@@ -654,3 +657,293 @@ def test_fractional_tier_across_midnight() -> None:
     result = price_nt_separate(_release(), req)
     assert_that(result.actual == _HOURLY * (3 + Fraction(1, 1_800_000_000)))
     assert_that(result.payable == 7 * _HOURLY)
+
+
+def _roster_release() -> UnitQuoteRelease:
+    base = _release()
+    path = (
+        Path(__file__).resolve().parents[1]
+        / "conductor/reviews/workforce-public-sector-sources.json"
+    )
+    record = next(
+        r
+        for r in SourceRegistry.model_validate_json(path.read_bytes()).records
+        if r.source_id == _HEALTH
+    )
+    reviewed = record.model_copy(
+        update={
+            "applicability": "verified",
+            "employers": ("Synthetic",),
+            "classifications": ("PH2",),
+            "verified_through": date(2027, 1, 1),
+        },
+    )
+    hourly = quote(
+        quote_id="fictional-hour",
+        component="nt-standby-ordinary",
+        unit="hour",
+        amount=Decimal(40),
+        starts_on=date(2026, 8, 13),
+        ends_on=date(2026, 8, 15),
+        source_id=record.source_id,
+        source_sha256=record.sha256,
+        known_from=base.as_known_on,
+    )
+    return base.model_copy(
+        update={
+            "sources": SourceRegistry(records=(*base.sources.records, reviewed)),
+            "quotes": (*base.quotes, hourly),
+        },
+    )
+
+
+_HEALTH = "nt-general-2025-2029-schedule-3-health"
+_NEXT = "2026-08-14T"
+_OVERNIGHT_GAP = 9
+_HOUR = Fraction(65468 * 6, 313 * 38)
+
+
+def _period(start: str, end: str) -> dict[str, str]:
+    return {
+        "starts_at": f"2026-08-{start}:00+09:30",
+        "ends_at": f"2026-08-{end}:00+09:30",
+    }
+
+
+def _roster(*visits: dict[str, str], **changes: object) -> str:
+    return json.dumps(
+        {
+            "mode": "nt_health_roster",
+            "overtime": json.loads(
+                _separate(
+                    *(visits or (_visit("20:00", "23:00", "restricted_workplace"),)),
+                    restrictive_evidence="Fictional restriction",
+                ),
+            ),
+            "standby": {
+                "mode": "nt_health_standby",
+                "source_id": _HEALTH,
+                "normal_start": "2026-08-13T08:00:00+09:30",
+                "last_start": "2026-08-13T07:30:00+09:30",
+                "standby": _period("13T18:00", "14T06:00"),
+                "other_paid_periods": [
+                    dict(_period("13T22:30", "13T23:30"), interval_id="travel"),
+                ],
+                "eligibility_verified": True,
+                "paid_history_complete": True,
+                "ceiling_evidence": "Fictional reviewed hourly ceiling",
+                "quantity_kind": "analyst_assumption",
+                "basis": "Fictional paid history",
+            },
+            "rest": {
+                "previous_end": "2026-08-13T16:00:00+09:30",
+                "intervals": [
+                    _period("14T08:00", "14T12:00"),
+                    _period("14T12:30", "14T16:30"),
+                ],
+                "rule": "standard",
+                "action": "released",
+                "review": "Fictional eligibility and roster decision",
+                "history_complete": True,
+                "plain_ordinary_rate_verified": True,
+                **changes,
+            },
+        },
+    )
+
+
+def test_roster_run(tmp_path: Path) -> None:
+    """Remove overlapping travel only once and preserve pay across an unpaid meal."""
+    release = _roster_release()
+    raw = _roster()
+    args, out = inputs(tmp_path, raw, release)
+    assert_that(main(args) == 0)
+    result = TypeAdapter(NTRosterRun).validate_json(out.read_bytes()).result
+    assert_that(
+        result == price_nt_roster(release, NTRosterRequest.model_validate_json(raw)),
+    )
+    assert_that(
+        result.standby is not None and result.standby.prices.total == Fraction(125, 2),
+    )
+    assert_that(result.rest is not None and result.rest.protected_hours == 1)
+    assert_that(result.overtime.payable == 6 * _HOUR)
+    assert_that(result.total == 14 * _HOUR + Fraction(125, 2))
+
+
+@pytest.mark.parametrize(
+    ("worked", "crib", "meal"),
+    [
+        (119, 0, 0),
+        (120, 0, 20),
+        (240, 0, 20),
+        (241, 20, 20),
+        (480, 20, 20),
+        (481, 40, 20),
+    ],
+)
+def test_continuous_breaks(worked: int, crib: int, meal: int) -> None:
+    """Tier paid minutes once and keep the meal outside overtime."""
+    review = {
+        "worked_minutes": worked,
+        "standard_verified": True,
+        "evidence": "Fictional ordinary extension",
+    }
+    paid = worked + crib
+    ot = dict(_OT, break_review=review, blocks=[{"duty": "usual", "minutes": paid}])
+    result = price_nt_functions(_release(), _request(dict(_ONE, overtime=ot)))
+    row = result.rows[0]
+    assert_that(
+        row.breaks is not None
+        and (row.breaks.crib_minutes, row.breaks.meal_minutes) == (crib, meal),
+    )
+    assert_that(
+        row.base_cost
+        == _HOUR * Fraction(450 + meal + 2 * paid, 60)
+        - _HOUR * Fraction(min(120, paid), 120),
+    )
+    with pytest.raises(ValidationError, match="crib"):
+        _request(
+            dict(
+                _ONE,
+                overtime=dict(ot, blocks=[{"duty": "usual", "minutes": paid + 1}]),
+            ),
+        )
+
+
+@pytest.mark.parametrize(
+    ("rule", "action", "end", "protected", "double"),
+    [
+        ("standard", "directed", "09:00", 7, 1),
+        ("standard", "directed", "13:30", 3, 5),
+        ("rotating_change", "normal", None, 0, 0),
+        ("rotating_absence", "normal", None, 0, 0),
+        ("employee_arrangement", "normal", None, 0, 0),
+    ],
+)
+def test_roster_exceptions(
+    rule: str,
+    action: str,
+    end: str | None,
+    protected: int,
+    double: int,
+) -> None:
+    """Count only rostered time before and after a directed release."""
+    until = f"{_NEXT}{end}:00+09:30" if end else None
+    request = NTRosterRequest.model_validate_json(
+        _roster(rule=rule, action=action, directed_until=until),
+    )
+    result = price_nt_roster(_roster_release(), request).rest
+    assert_that(result is not None and result.longest_gap_hours == _OVERNIGHT_GAP)
+    assert_that(
+        result is not None
+        and (result.protected_hours, result.double_hours, result.prices.total)
+        == (protected, double, (8 + double) * _HOUR),
+    )
+
+
+def test_short_returns_and_partial_requests() -> None:
+    """Minimum pay and summed hours cannot turn two short recalls into one long one."""
+    request = NTRosterRequest.model_validate_json(
+        _roster(
+            _visit("18:00", "20:30", "restricted_workplace"),
+            _visit("21:00", "23:30", "restricted_workplace"),
+            action="normal",
+        ),
+    )
+    release = _roster_release()
+    roster = price_nt_roster(release, request.model_copy(update={"standby": None}))
+    assert_that(roster.rest is not None and roster.rest.protected_until is None)
+    assert_that(roster.total == roster.overtime.payable + 8 * _HOUR)
+    restricted = price_nt_roster(release, request.model_copy(update={"rest": None}))
+    assert_that(
+        restricted.standby is not None
+        and restricted.total
+        == restricted.overtime.payable + restricted.standby.prices.total,
+    )
+    with pytest.raises(ValidationError, match="assessment"):
+        price_nt_roster(
+            release,
+            request.model_copy(update={"rest": None, "standby": None}),
+        )
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"action": "normal"},
+        {"action": "directed"},
+        {"directed_until": _NEXT + "09:00:00+09:30"},
+        {"action": "directed", "directed_until": _NEXT + "12:10:00+09:30"},
+        {"history_complete": False},
+        {"plain_ordinary_rate_verified": False},
+        {"previous_end": "2026-08-13T18:30:00+09:30"},
+        {
+            "intervals": [
+                _period("14T08:00", "14T12:00"),
+                _period("14T11:00", "14T16:00"),
+            ],
+        },
+        {"intervals": [_period("15T08:00", "15T12:00")]},
+    ],
+)
+def test_reject_inconsistent_roster(changes: dict[str, object]) -> None:
+    """Reject overlapping time, missing evidence and incompatible actions."""
+    with pytest.raises(
+        ValueError,
+        match=r"roster action|release within|True|between ordinary|ordered paid",
+    ):
+        price_nt_roster(
+            _roster_release(),
+            NTRosterRequest.model_validate_json(_roster(**changes)),
+        )
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"source_id": "nt-ahp-2025-2029-approved-agreement"},
+        {"full_time_minutes_per_week": 2250},
+        {"quantity_kind": "observed_use"},
+        {"standby": _period("13T21:00", "14T06:00")},
+        {"paid_history_complete": False},
+        {
+            "other_paid_periods": [
+                dict(_period("13T19:00", "13T19:30"), interval_id="return-0"),
+            ],
+        },
+    ],
+)
+def test_reject_inconsistent_standby(changes: dict[str, object]) -> None:
+    """Reject an incompatible standby review or a collision with generated IDs."""
+    raw = json.loads(_roster())
+    raw["standby"].update(changes)
+    with pytest.raises(ValidationError):
+        price_nt_roster(
+            _roster_release(),
+            NTRosterRequest.model_validate_json(json.dumps(raw)),
+        )
+
+
+def test_mixed_meal_and_day_limit() -> None:
+    """Pay the meal at the mixed-day rate and include it in the day limit."""
+    ot = dict(
+        _OT,
+        break_review={
+            "worked_minutes": 150,
+            "standard_verified": True,
+            "evidence": "Fictional standard terms",
+        },
+    )
+    day = dict(
+        _ONE,
+        mixed_duty_evidence="Fictional assignment",
+        ordinary=[{"duty": "higher_class", "minutes": 450}],
+        overtime=ot,
+    )
+    row = price_nt_functions(_release(), _request(day)).rows[0]
+    assert_that(
+        row.breaks is not None
+        and row.breaks.meal_cost == Fraction(67945 * 2, 313 * 38),
+    )
+    with pytest.raises(ValidationError, match="Darwin"):
+        _request(dict(day, ordinary=[{"duty": "higher_class", "minutes": 1290}]))

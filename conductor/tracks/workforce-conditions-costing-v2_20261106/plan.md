@@ -997,6 +997,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [separate attendance replay](#nt-separate-attendance-replay--19-december-2026).
   - [x] Price repeated PH2 overtime across tiers and Darwin midnight.
     See the [overnight comparison](#nt-overnight-attendance-replay--19-december-2026).
+  - [x] Reconcile NT PH2 standby, next-roster rest and paid breaks with overtime.
+    See the [roster comparison](#nt-roster-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5750,3 +5752,25 @@ The comparison included 22 installed CLI runs.
 
 Private comparison SHA-256
 `69e8ad3222e9bb07f15f0bc5d4c135bbfbb598b2c2a77d05f8b5e29096d4d493`.
+
+### NT roster replay — 19 December 2026
+
+Commit `1459a090c63c` combines the [standby and next-duty comparison](../../../docs/unit_quote_cli.md#nt-health-roster)
+with existing overtime limits. A separate option checks paid breaks
+on continuous extensions. The [source review](../workforce-source-coverage_20261106/plan.md#nt-roster-evidence--19-december-2026)
+records the exclusions. Appointment and operational review remain open.
+
+Seven new cases failed before implementation. All 90 focused tests
+passed on Python 3.15.2. Ruff, strict typing and Bandit passed. The
+clean wheel reproduced 109 previous CLI outputs byte for byte.
+
+- An independent half-hour calendar matched 75 synthetic roster
+  comparisons, including a salary change, short and mixed returns,
+  overlapping exclusions, directed work and unpaid time.
+- A minute calculation matched 22 standard break cases at the
+  ordinary and mixed-day rates. The 97 comparisons included 14 CLI
+  runs. In the worked roster, direction until 09:00 added one base
+  hour. The protected absence preserved the remaining seven hours.
+
+Private comparison SHA-256
+`4f5166132b9e4488bc6c77cb2f72fde639384b2dfb86c7a433fa0c8083c9d62e`.
