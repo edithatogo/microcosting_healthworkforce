@@ -4972,3 +4972,26 @@ Keep the qualified assistant’s 8.8(b) annual allowance separate.
 The [example](../../../docs/unit_quote_cli.md#nt-health-events) and
 [replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-health-event-replay--19-december-2026)
 use fictional approval records. The source register remains unresolved.
+
+### NT hourly and weekly evidence — 19 December 2026
+
+The retained [NT general agreement](../../reviews/workforce-nt-public-role-sources.json)
+matched its registered digest. Poppler and MuPDF agreed on the five
+column dates and all 40 prices for the eight hourly and weekly rows on
+PDF p. 243. Use the [Schedule 3 scope](#nt-health-duty-evidence--19-december-2026)
+and split the 2026 quotes at 13 August. Keep each printed denominator.
+
+- PDF p. 173, clauses 8.2 and 8.3. Review the PH2 leading hand
+  appointment and team size for the full week. Check any all-purpose
+  and overtime consequences separately. Exclude window entitlement
+  before applying the high cleaning rate. The additional height rule
+  covers any part of a further nine metres. Check the part-hour
+  treatment for grease traps and work behind stoves separately.
+- PDF p. 175, clauses 8.11 and 8.12. Obtain an agency decision covering
+  the unusually dirty or offensive work, or required toxic substance
+  handling, outside normal duties. Their units differ.
+
+The [calculator](../../../docs/unit_quote_cli.md#nt-hourly-groups-and-weeks)
+requires an explicit day grouping or verified week. These choices and
+the independent [synthetic replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-hourly-and-weekly-replay--19-december-2026)
+leave actual payroll conventions and appointment eligibility open.

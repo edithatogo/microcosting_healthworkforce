@@ -1546,6 +1546,89 @@ key across duties and dates, even if the price changes.
   and set `access` to `scaffold` or `similar_device`. Combine qualifying
   work on one local date into a single entry, including a partial day.
 
+### NT hourly groups and weeks
+
+The [health events command](#nt-health-events) also accepts reviewed
+time groups. Keep the same scope, calendar and price split. Prefix each
+component below with `nt-2026-` and check the
+[Schedule 3 conditions](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-hourly-and-weekly-evidence--19-december-2026).
+The two amounts in each row are AUD before and from 13 August 2026.
+
+| Event kind | Component suffix | Unit | Before | From |
+| --- | --- | --- | ---: | ---: |
+| `high_cleaning` | `high-cleaning` | hour | 0.56 | 0.58 |
+| `high_cleaning` | `high-cleaning-extra` | hour | 0.56 | 0.58 |
+| `grease_trap` | `grease-trap` | hour | 0.80 | 0.82 |
+| `confined_space` | `confined-space` | hour | 1.13 | 1.16 |
+| `dirty_work` | `dirty-work` | hour | 0.80 | 0.82 |
+| `leading_hand` | `leading-2-to-10` | week | 46.90 | 48.30 |
+| `leading_hand` | `leading-over-10` | week | 70.00 | 72.10 |
+| `toxic` | `toxic` | week | 10.40 | 10.70 |
+
+For an hourly group supply all disjoint intervals for one duty on
+one Darwin day. Review the grouping convention before setting
+`single_day_group_verified`. The method supports one group per duty
+and day. Keep other groupings and changes of height under review.
+For high cleaning use the height above the nearest horizontal plane.
+A window allowance on the same day precludes this calculation.
+
+```json
+{
+  "calendar": {
+    "calendar_id": "NT",
+    "boundaries": [
+      "2026-07-30T00:00:00+09:30",
+      "2026-08-13T00:00:00+09:30",
+      "2026-08-27T00:00:00+09:30"
+    ],
+    "complete": true
+  },
+  "health_and_union_coverage_verified": true,
+  "commencement_eligibility_verified": true,
+  "mode": "nt_health_events",
+  "employee_key": "worker1",
+  "no_agency_override": true,
+  "eligibility_evidence": "Fictional duties, interaction and prior payment review",
+  "quantity_kind": "analyst_assumption",
+  "prior_quantity_ids": [],
+  "events": [
+    {
+      "day": "2026-08-13",
+      "intervals": [
+        {
+          "starts_at": "2026-08-13T08:00:00+09:30",
+          "ends_at": "2026-08-13T08:30:00+09:30"
+        }
+      ],
+      "grouping_evidence": "Fictional review of one whole group",
+      "single_day_group_verified": true,
+      "kind": "high_cleaning",
+      "height_mm": 18001,
+      "no_window_entitlement_verified": true
+    }
+  ]
+}
+```
+
+In this [installed example](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-hourly-and-weekly-replay--19-december-2026)
+the first 9 metres earn half an hour. The next full band and the
+remaining millimetre add two half-hour units. The exact price is
+AUD 0.87. Time itself stays fractional. Carry forward both quantity IDs.
+
+- For grease traps set `required_cleaning_verified`. For confined
+  spaces set `behind_stove_verified` only for the specified cleaning
+  or scraping duty. Round the group’s combined elapsed time up once.
+- For dirty work supply `agency_decision` and confirm
+  `outside_normal_duties_verified`. The calculator retains exact elapsed
+  hours. Check any interaction with another rate independently.
+- For a whole week use its reviewed first local date and set
+  `full_week_verified`. Leading hands require PH2, an
+  `appointment_verified` decision and a stable `employees` count of
+  at least two. Toxic handling requires `agency_decision` and
+  `required_outside_normal_duties`. The seven dates must use one quote.
+  The method rejects overlapping weeks for the same duty. It does not
+  infer the employer’s week, partial payments or all-purpose additions.
+
 ### January recreation loading
 
 Use `nt_annual` with `kind` set to `recreation` only for **1 January

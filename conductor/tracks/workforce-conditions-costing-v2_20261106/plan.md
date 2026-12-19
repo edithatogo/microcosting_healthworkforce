@@ -989,6 +989,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [installed health duty replay](#nt-health-duty-replay--19-december-2026).
   - [x] Check NT Schedule 3 rates per shift, body, examination and window cleaning day.
     See the [installed health event replay](#nt-health-event-replay--19-december-2026).
+  - [x] Check NT Schedule 3 hourly and weekly payments across the eight remaining rows.
+    See the [installed hourly and weekly replay](#nt-hourly-and-weekly-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5621,3 +5623,25 @@ Duplicate checks cover this request and the supplied prior IDs.
 No persistent payroll history, salary interaction or high-cleaning
 entitlement was inferred. Private comparison SHA-256
 `ce89e709c2d9348a33045f41365adb19ce59171416bd906f680a4e1c4e5cb8c8`.
+
+### NT hourly and weekly replay — 19 December 2026
+
+Commit `688ecc7` extends [NT events](../../../docs/unit_quote_cli.md#nt-hourly-groups-and-weeks)
+using the existing exposure interval, started-unit and quote calculators.
+The [eight time rows](../workforce-source-coverage_20261106/plan.md#nt-hourly-and-weekly-evidence--19-december-2026),
+[four occurrence rows](#nt-health-event-replay--19-december-2026)
+and [two annual rows](#nt-health-duty-replay--19-december-2026)
+now have bounded 2026 calculations for all 14 Schedule 3 rows in the
+retained Schedule 11 Part B table. This count excludes salary top-ups,
+other schedules and any broader interaction or payroll determination.
+
+Seven initial cases failed before the change. After implementation
+101 focused tests, strict typing, Ruff and Bandit passed. On Python
+3.15.2 the clean wheel matched 35 amounts in 18 CLI runs across the
+eight rows, including commencement, the August boundary and year end.
+All 52 invalid requests failed, including four CLI duplicate cases
+without output. Both comparison pricing routes still refused all 40
+entries. The 28 prior annual, language and event CLI results, three
+exports and two file reports remained byte-identical.
+Private comparison SHA-256
+`dbc3c374a4445317f05eb7cee2b7b93877a7136e1021056af73260efb3d095c5`.

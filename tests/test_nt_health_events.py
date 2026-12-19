@@ -57,6 +57,14 @@ _RATES = (
     ("post-mortem", "post_mortem", "17.30", "17.80"),
     ("security-shift", "shift", "6.63", "6.83"),
     ("window-cleaning", "day", "7.70", "7.93"),
+    ("leading-2-to-10", "week", "46.90", "48.30"),
+    ("leading-over-10", "week", "70.00", "72.10"),
+    ("toxic", "week", "10.40", "10.70"),
+    ("high-cleaning", "hour", "0.56", "0.58"),
+    ("high-cleaning-extra", "hour", "0.56", "0.58"),
+    ("grease-trap", "hour", "0.80", "0.82"),
+    ("confined-space", "hour", "1.13", "1.16"),
+    ("dirty-work", "hour", "0.80", "0.82"),
 )
 
 
@@ -254,3 +262,145 @@ def test_keep_separate_units_and_review_label() -> None:
     assert_that(
         all(r.quantity.quantity_kind == "analyst_assumption" for r in result.rows),
     )
+
+
+def _span(start: str, end: str) -> dict[str, str]:
+    return {
+        "starts_at": f"2026-08-13T{start}+09:30",
+        "ends_at": f"2026-08-13T{end}+09:30",
+    }
+
+
+_GROUP: dict[str, object] = {
+    "day": "2026-08-13",
+    "intervals": [_span("11:00", "11:15"), _span("09:00", "09:15")],
+    "grouping_evidence": "Fictional review of one complete day group",
+    "single_day_group_verified": True,
+}
+_HEIGHT = dict(
+    _GROUP,
+    kind="high_cleaning",
+    height_mm=9000,
+    no_window_entitlement_verified=True,
+)
+_LEAD: dict[str, object] = {
+    "day": "2026-08-13",
+    "kind": "leading_hand",
+    "employees": 10,
+    "appointment_verified": True,
+    "full_week_verified": True,
+}
+_TOXIC: dict[str, object] = {
+    "day": "2026-08-13",
+    "kind": "toxic",
+    "full_week_verified": True,
+    "agency_decision": "Fictional approval",
+    "required_outside_normal_duties": True,
+}
+
+
+def _cost(*items: dict[str, object], **changes: object) -> list[Fraction]:
+    request = NTHealthEventsRequest.model_validate_json(_request(*items, **changes))
+    return [row.cost for row in price_nt_health_events(_release(), request).rows]
+
+
+def test_reviewed_week_and_threshold() -> None:
+    """Separate a reviewed PH2 leading hand week from toxic handling."""
+    assert_that(_cost(_LEAD, _TOXIC) == [Fraction("48.30"), Fraction("10.70")])
+    prior = dict(_LEAD, day="2026-08-06", employees=11)
+    assert_that(_cost(prior, _LEAD) == [Fraction(70), Fraction("48.30")])
+    with pytest.raises(ValueError, match="overlap"):
+        _cost(_LEAD, dict(_LEAD, day="2026-08-19", employees=11))
+    with pytest.raises(ValueError, match="overlap"):
+        _cost(_TOXIC, prior_quantity_ids=["worker1:toxic:2026-08-14"])
+    with pytest.raises(ValueError, match="PH2"):
+        price_nt_health_events(
+            _release("PH3"),
+            NTHealthEventsRequest.model_validate_json(_request(_LEAD)),
+        )
+    for day in ("2026-08-07", "2026-12-26"):
+        with pytest.raises(ValueError, match="week"):
+            _cost(dict(_LEAD, day=day))
+    for item in (
+        dict(_LEAD, employees=1),
+        dict(_LEAD, appointment_verified=False),
+        dict(_TOXIC, full_week_verified=1),
+        dict(_TOXIC, agency_decision=" "),
+    ):
+        with pytest.raises(ValidationError):
+            _cost(item)
+
+
+@pytest.mark.parametrize(
+    ("height", "expected"),
+    [(9000, [29]), (9001, [29, 29]), (18000, [29, 29]), (18001, [29, 58])],
+)
+def test_height_bands(height: int, expected: list[int]) -> None:
+    """Round only the additional height bands, preserving the half hour."""
+    assert_that(
+        _cost(dict(_HEIGHT, height_mm=height)) == [Fraction(v, 100) for v in expected],
+    )
+
+
+def test_cleaning_exclusions() -> None:
+    """Exclude a window day even when it was already billed in another run."""
+    window = dict(_WINDOW, day="2026-08-13")
+    for pair in [(_HEIGHT, window), (window, _HEIGHT)]:
+        with pytest.raises(ValueError, match="window"):
+            _cost(*pair)
+    with pytest.raises(ValueError, match="window"):
+        _cost(window, prior_quantity_ids=["worker1:high_cleaning:2026-08-13"])
+    changes: tuple[dict[str, object], ...] = (
+        {"height_mm": 8999},
+        {"no_window_entitlement_verified": False},
+        {"intervals": [_span("09:00", "10:00"), _span("09:59", "10:30")]},
+        {"day": "2026-08-12"},
+        {"intervals": []},
+        {"single_day_group_verified": 0},
+    )
+    for change in changes:
+        with pytest.raises(ValidationError):
+            _cost(_HEIGHT | change)
+
+
+def test_grouped_started_hours_and_exact_dirty_work() -> None:
+    """Charge a started hour once per reviewed group, never per fragment."""
+    grease = dict(_GROUP, kind="grease_trap", required_cleaning_verified=True)
+    stove = dict(_GROUP, kind="confined_space", behind_stove_verified=True)
+    dirty = dict(
+        _GROUP,
+        kind="dirty_work",
+        agency_decision="Fictional review",
+        outside_normal_duties_verified=True,
+    )
+    assert_that(_cost(grease) == [Fraction("0.82")])
+    assert_that(_cost(stove) == [Fraction("1.16")])
+    assert_that(_cost(dirty) == [Fraction("0.41")])
+    assert_that(
+        _cost(dict(grease, intervals=[_span("09:00", "10:00:00.000001")]))
+        == [Fraction("1.64")],
+    )
+    with pytest.raises(ValueError, match="already counted"):
+        _cost(grease, grease)
+
+
+def test_week_price_and_prior_group_ids() -> None:
+    """The correct start price alone cannot support an entire week."""
+    release = _release()
+    lead = next(q for q in release.quotes if q.amount == Decimal("48.30"))
+    short = lead.model_copy(update={"ends_on": date(2026, 8, 19)})
+    request = NTHealthEventsRequest.model_validate_json(_request(_LEAD))
+    with pytest.raises(ValueError, match="event quote"):
+        price_nt_health_events(release.model_copy(update={"quotes": (short,)}), request)
+    with pytest.raises(ValueError, match="overlap"):
+        _cost(
+            dict(_LEAD, employees=11),
+            prior_quantity_ids=["worker1:leading_hand:2026-08-13"],
+        )
+    with pytest.raises(ValidationError):
+        _cost(_HEIGHT, prior_quantity_ids=["worker1:high_cleaning:20260813"])
+    with pytest.raises(ValueError, match="already counted"):
+        _cost(
+            dict(_HEIGHT, height_mm=9001),
+            prior_quantity_ids=["worker1:high_cleaning_extra:2026-08-13"],
+        )
