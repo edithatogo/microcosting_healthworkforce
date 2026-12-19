@@ -1019,6 +1019,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
+    - [x] [Price directed-duty meals and rostered holiday alternatives](#sa-scientist-meals-and-days-off--19-december-2026).
     - [x] [Reconcile ordinary duty, shift premiums, overtime and breaks](#sa-scientist-duty-costs--19-december-2026).
     - [x] [Price part-time ordinary hours, extensions and agreed overtime](#sa-scientist-part-time-costs--19-december-2026).
     - [x] [Link repeat recall guarantees, actual work and next-shift recovery](#sa-scientist-recall-costs--19-december-2026).
@@ -6315,3 +6316,22 @@ and pinned MS2 increment 1 output agreed. A stale pin, early knowledge
 date, 29-minute gap and unverified history failed without output.
 See the [source review](../workforce-source-coverage_20261106/plan.md#scientist-duty-evidence--19-december-2026)
 for the remaining applicability checks. All rosters were synthetic.
+
+### SA scientist meals and days off — 19 December 2026
+
+At `895b6d4`, 45 focused tests passed on Python 3.15.2 along with
+Ruff, strict typing and Bandit. A failing regression exposed a
+holiday falling entirely inside an unpaid gap. Exceptional meals
+now require qualifying work immediately before and after the gap.
+
+The [installed examples](../../reviews/sa-scientist-overtime-capability-20261106.md#scientist-meals-and-rostered-holidays--19-december-2026)
+matched 143 exact calculations at 11 pay points. Each included
+seven duty comparisons with equal snapshot and dated activity
+base costs and six day-off comparisons covering both cash bases,
+shorter hours and three agreed dates. All 66 invalid inputs failed.
+All 22 new CLI results agreed with the API and the previous 44
+outputs remained byte-identical. Dated and pinned results matched
+for both commands at MS2 increment 1 and reproduced the direct
+outputs. A stale pin, premature date, missing election and unverified
+window each failed without output. All appointments were synthetic.
+See the [source limits](../workforce-source-coverage_20261106/plan.md#scientist-meal-and-holiday-evidence--19-december-2026).

@@ -6,13 +6,18 @@ from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 from fractions import Fraction
 from itertools import pairwise
-from typing import Literal
+from typing import Annotated, Literal
 from zoneinfo import ZoneInfo
 
 from pydantic import Field
 
 from microcosting_healthworkforce.conditions import ConditionRelease
 from microcosting_healthworkforce.overtime_intervals import duty_cuts, holiday_at
+from microcosting_healthworkforce.sa_scientist_allowances import (
+    MealPayment,
+    ScientistMeal,
+    scientist_meal_payments,
+)
 from microcosting_healthworkforce.sa_scientist_overtime import (
     SaScientistCost,
     SaScientistDay,
@@ -50,6 +55,7 @@ class SaScientistDuty(QuoteModel):
         | None
     ) = None
     holiday_leave_agreement: str | None = None
+    meals: tuple[ScientistMeal, ...] = Field(default=(), exclude_if=lambda v: not v)
 
 
 @dataclass(frozen=True)
@@ -80,6 +86,7 @@ class SaScientistDutyCost:
     premium: Fraction
     time_off_hours: Fraction
     total: Fraction
+    meals: Annotated[tuple[MealPayment, ...], Field(exclude_if=lambda v: not v)] = ()
 
 
 def _timeline(
@@ -269,6 +276,12 @@ def cost_sa_scientist_duty(
     ordinary, work = _timeline(request, prepared)
     _check_roster(request, ordinary)
     longest = _breaks(work, request.days[0].calendar)
+    meals = scientist_meal_payments(
+        request.meals,
+        ordinary,
+        work,
+        request.days[0].calendar,
+    )
     days = tuple(price_scientist_day(row) for row in prepared)
     rates = {row.day.window.valued_on: row.rates for row in prepared}
     parts = _portions(request, ordinary, rates)
@@ -287,5 +300,6 @@ def cost_sa_scientist_duty(
         longest,
         premium,
         sum((d.time_off_hours for d in days), leave),
-        total,
+        total + sum((meal.amount for meal in meals), Fraction()),
+        meals,
     )

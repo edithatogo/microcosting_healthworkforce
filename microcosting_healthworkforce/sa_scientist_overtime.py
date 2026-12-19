@@ -153,21 +153,16 @@ def check_scientist_scope(
         raise ValueError(msg)
 
 
-def _validate_day(release: ConditionRelease, request: SaScientistDay) -> None:
-    window = request.window
+def check_scientist_day_window(
+    release: ConditionRelease,
+    window: StartedUnitWindow,
+    calendar: HolidayCalendar,
+    *,
+    expected: Literal["full_time", "part_time"],
+) -> None:
+    """Require a complete local day on the selected appointment and calendar."""
+    check_scientist_scope(release, window, calendar, expected=expected)
     day = window.valued_on
-    part_time = (
-        request.scope == "authorised_part_time_full_rate_no_recall_or_rest_override"
-    )
-    if part_time != (request.part_time is not None):
-        msg = "Part-time terms must match the day scope"
-        raise ValueError(msg)
-    check_scientist_scope(
-        release,
-        window,
-        request.calendar,
-        expected="part_time" if part_time else "full_time",
-    )
     if window.starts_at != datetime.combine(
         day,
         time.min,
@@ -179,6 +174,22 @@ def _validate_day(release: ConditionRelease, request: SaScientistDay) -> None:
     ):
         msg = "Require one complete Adelaide day"
         raise ValueError(msg)
+
+
+def _validate_day(release: ConditionRelease, request: SaScientistDay) -> None:
+    window = request.window
+    part_time = (
+        request.scope == "authorised_part_time_full_rate_no_recall_or_rest_override"
+    )
+    if part_time != (request.part_time is not None):
+        msg = "Part-time terms must match the day scope"
+        raise ValueError(msg)
+    check_scientist_day_window(
+        release,
+        window,
+        request.calendar,
+        expected="part_time" if part_time else "full_time",
+    )
 
 
 def scientist_multiplier(
