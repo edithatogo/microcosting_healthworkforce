@@ -12,11 +12,17 @@ from pydantic import TypeAdapter, ValidationError
 
 from microcosting_healthworkforce.nt_functions import (
     NTFunctionsRequest,
+    NTSeparateRequest,
     price_nt_functions,
+    price_nt_separate,
 )
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
-from microcosting_healthworkforce.unit_quotes_cli import NTFunctionsRun, main
+from microcosting_healthworkforce.unit_quotes_cli import (
+    NTFunctionsRun,
+    NTSeparateRun,
+    main,
+)
 from tests.checks import assert_that
 from tests.test_unit_quotes import quote
 from tests.test_unit_quotes_cli import ARGUMENT_ERROR, inputs
@@ -290,3 +296,178 @@ def test_rejected_day_does_not_write_a_partial_result(tmp_path: Path) -> None:
     with pytest.raises(SystemExit) as exc:
         main(args)
     assert_that(exc.value.code == ARGUMENT_ERROR and not out.exists())
+
+
+def _visit(start: str, end: str, duty: str = "separate") -> dict[str, str]:
+    return {
+        "attendance_id": start,
+        "starts_at": f"2026-08-13T{start}:00+09:30",
+        "ends_at": f"2026-08-13T{end}:00+09:30",
+        "duty": duty,
+    }
+
+
+def _separate(*visits: dict[str, str], **changes: object) -> str:
+    raw: dict[str, object] = json.loads(_payload())
+    for key in ("role", "area", "days"):
+        del raw[key]
+    raw.update(
+        mode="nt_separate_overtime",
+        day="2026-08-13",
+        base_point=2,
+        placement_evidence="Fictional PH2 placement",
+        separate_series_verified=True,
+        eligibility_evidence="Fictional eligibility, continuity and exclusions review",
+        continuous_comparator="actual_time",
+        comparator_evidence="Fictional overtime decision",
+        restrictive_evidence=None,
+        attendances=visits,
+        rate={
+            "rule": "shift",
+            "public_holiday": False,
+            "approval": "prior_direction",
+            "rate_evidence": "Fictional shift",
+        },
+    )
+    return json.dumps(raw | changes)
+
+
+def test_nt_repeat_attendance_limits(tmp_path: Path) -> None:
+    """Do not double-count the same gap when putting three returns together."""
+    req = _separate(
+        _visit("08:00", "08:30"),
+        _visit("09:00", "09:30"),
+        _visit("10:00", "10:30"),
+    )
+    release = _release()
+    args, out = inputs(tmp_path, req, release)
+    assert_that(main(args) == 0)
+    result = TypeAdapter(NTSeparateRun).validate_json(out.read_bytes()).result
+    assert_that(
+        result
+        == price_nt_separate(release, NTSeparateRequest.model_validate_json(req)),
+    )
+    hourly = Fraction(65468 * 12, 313 * 38)
+    assert_that(result.actual == hourly * Fraction(3, 2))
+    assert_that(result.before_ceilings == 12 * hourly)
+    assert_that(result.payable == hourly * Fraction(5, 2))
+    assert_that(
+        [c.ceiling for c in result.ceilings]
+        == [hourly * Fraction(3, 2), hourly * Fraction(5, 2), hourly * Fraction(3, 2)],
+    )
+    assert_that(
+        all(
+            v.work.prices.rows[0].quote.component == "PH2.2" for v in result.attendances
+        ),
+    )
+
+
+@pytest.mark.parametrize(
+    ("duty", "floor"),
+    [("separate", 4), ("restricted_workplace", 3), ("restricted_remote", 1)],
+)
+def test_nt_separate_minimum(duty: str, floor: int) -> None:
+    """Use one reviewed comparator and preserve actual work over a guarantee."""
+    evidence = None if duty == "separate" else "Fictional restriction review"
+    req = NTSeparateRequest.model_validate_json(
+        _separate(
+            _visit("06:00", "06:30", duty),
+            _visit("07:00", "07:30", duty),
+            continuous_comparator="one_minimum",
+            restrictive_evidence=evidence,
+        ),
+    )
+    result = price_nt_separate(_release(), req)
+    hourly = Fraction(65468 * 12, 313 * 38)
+    assert_that(result.payable == hourly * max(Fraction(3, 2), Fraction(floor)))
+    assert_that(result.before_ceilings == 2 * floor * hourly)
+    long = NTSeparateRequest.model_validate_json(
+        _separate(_visit("05:00", "10:00", duty), restrictive_evidence=evidence),
+    )
+    assert_that(price_nt_separate(_release(), long).payable == 5 * hourly)
+
+
+def test_nt_restricted_and_rates() -> None:
+    """Check both restriction minima, the holiday divisor and the five-day basis."""
+    data = _separate(
+        _visit("10:00", "10:30", "restricted_workplace"),
+        _visit("20:00", "20:45", "restricted_remote"),
+        restrictive_evidence="Fictional restriction decision",
+    )
+    item: dict[str, object] = json.loads(data)
+    for rule, holiday, multiplier, week in [
+        ("shift", True, Fraction(5, 2), 2205),
+        ("five_day", False, Fraction(3, 2), 2280),
+    ]:
+        item.update(
+            weekly_minutes=2205,
+            rate={
+                "rule": rule,
+                "public_holiday": holiday,
+                "approval": "subsequent_written",
+                "rate_evidence": "Fictional schedule",
+            },
+        )
+        request = NTSeparateRequest.model_validate_json(json.dumps(item))
+        result = price_nt_separate(_release(), request)
+        assert_that(
+            result.payable == 4 * multiplier * Fraction(65468 * 360, 313 * week),
+        )
+
+
+def test_nt_separate_guards(tmp_path: Path) -> None:
+    """Refuse tiers, unverified controls, mixed scope and non-separate intervals."""
+    v = _visit("08:00", "08:30")
+    r = _visit("09:00", "09:30", "restricted_remote")
+    for seq in [
+        (v, v),
+        (v, dict(_visit("09:00", "09:30"), attendance_id=v["attendance_id"])),
+        (v, dict(_visit("09:00", "09:30"), attendance_id="gap-0")),
+        (v, _visit("08:30", "09:00")),
+        (v, _visit("08:15", "09:00")),
+        (v, r),
+        (r,),
+        (_visit("08:00", "08:00"),),
+    ]:
+        with pytest.raises(ValidationError):
+            NTSeparateRequest.model_validate_json(_separate(*seq))
+    for change in [
+        {"continuous_comparator": None},
+        {"restrictive_evidence": "unneeded"},
+        {"separate_series_verified": False},
+        {"day": "2026-08-14"},
+        {"weekly_minutes": 2250},
+        {"weekly_minutes": 2280.0},
+        {
+            "rate": {
+                "rule": "general_day",
+                "public_holiday": False,
+                "approval": "prior_direction",
+                "rate_evidence": "Fictional weekday",
+            },
+        },
+    ]:
+        with pytest.raises(ValidationError):
+            NTSeparateRequest.model_validate_json(_separate(v, **change))
+    args, out = inputs(tmp_path, _separate(v, base_point=3), _release())
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    assert_that(exc.value.code == ARGUMENT_ERROR and not out.exists())
+
+
+def test_nt_separate_local_date_and_fraction() -> None:
+    """UTC inputs may end exactly at midnight, never after the local day."""
+    v = {
+        "attendance_id": "end",
+        "duty": "separate",
+        "starts_at": "2026-08-13T14:29:59.500000Z",
+        "ends_at": "2026-08-13T14:30:00Z",
+    }
+    request = NTSeparateRequest.model_validate_json(_separate(v))
+    result = price_nt_separate(_release(), request)
+    assert_that(result.actual == Fraction(65468 * 12, 313 * 38 * 7200))
+    assert_that(result.payable == Fraction(65468 * 48, 313 * 38))
+    with pytest.raises(ValidationError):
+        NTSeparateRequest.model_validate_json(
+            _separate(dict(v, ends_at="2026-08-13T14:30:00.000001Z")),
+        )

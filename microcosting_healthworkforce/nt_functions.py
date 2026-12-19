@@ -1,14 +1,15 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""NTPS Schedule 3 physical duties, salary differences and continuous overtime."""
+"""NTPS Schedule 3 physical duties, salary differences and overtime."""
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import UTC, date, datetime, time, timedelta
 from fractions import Fraction
 from hashlib import sha256
 from itertools import pairwise
 from typing import Annotated, Literal, Self
+from zoneinfo import ZoneInfo
 
-from pydantic import Field, StrictBool, model_validator
+from pydantic import AfterValidator, Field, StrictBool, model_validator
 
 from microcosting_healthworkforce.nt_health import (
     AGREEMENT,
@@ -17,10 +18,18 @@ from microcosting_healthworkforce.nt_health import (
     NTHealthScope,
     Verified,
 )
+from microcosting_healthworkforce.nt_specialist_callback import (
+    NTCallbackAttendance,
+    NTCallbackInterval,
+    NTOvertimeSeries,
+    assess_nt_series,
+)
 from microcosting_healthworkforce.unit_quotes import (
     QuoteModel,
+    QuoteQuantity,
     UnitQuote,
     UnitQuoteRelease,
+    price_units,
 )
 
 # Schedule 11 Part A, PDF p. 239. Reviewed rows are independent across grades.
@@ -34,6 +43,16 @@ _DAY = 1440
 _SHORT_WEEK = 2205
 _STANDARD_WEEK = 2280
 _WEEK_OPTIONS = (_SHORT_WEEK, 2250, _STANDARD_WEEK)
+
+
+def _review_week(minutes: int) -> int:
+    if minutes not in _WEEK_OPTIONS:
+        msg = "Expected a reviewed weekly basis under 56.1"
+        raise ValueError(msg)
+    return minutes
+
+
+type _Week = Annotated[int, AfterValidator(_review_week)]
 type _Point = Annotated[int, Field(ge=1, le=3)]
 
 
@@ -44,22 +63,15 @@ class _Block(QuoteModel):
     minutes: int = Field(gt=0, le=_DAY)
 
 
-class _Overtime(QuoteModel):
-    """One cash extension of ordinary duty on the same Darwin date."""
+class _Rate(QuoteModel):
+    """Reviewed NTPS basis for cash overtime on one local date."""
 
     rule: Literal["general_day", "five_day", "shift", "unrelieved"]
     public_holiday: StrictBool
     approval: Literal["prior_direction", "subsequent_written"]
-    continuous_cash_verified: Verified
-    rate_evidence: str
-    unrelieved_exclusions_verified: Verified | None = None
-    blocks: tuple[_Block, ...] = Field(min_length=1)
 
     def check_rule(self, day: date, week: int) -> None:
         """Require an unambiguous choice of general or schedule-specific terms."""
-        if (self.rule == "unrelieved") != (self.unrelieved_exclusions_verified is True):
-            msg = "Review the exclusions in 74.7(e)(ii) for an unrelieved shift only"
-            raise ValueError(msg)
         if self.public_holiday and self.rule in {"unrelieved", "five_day"}:
             msg = "Review the holiday interaction before choosing a special rate"
             raise ValueError(msg)
@@ -79,20 +91,42 @@ class _Overtime(QuoteModel):
             return _SHORT_WEEK
         return _STANDARD_WEEK
 
+    def first_tier_minutes(self, day: date) -> int:
+        """Return the duration at time and a half, including any earlier blocks."""
+        if self.public_holiday:
+            return 0
+        if self.rule == "unrelieved":
+            return 480
+        if self.rule == "five_day":
+            return 180 if day.weekday() == _SATURDAY else _DAY
+        if self.rule == "shift" or day.weekday() == _SUNDAY:
+            return 0
+        return 120
+
     def weighted(self, day: date, elapsed: int, minutes: int) -> Fraction:
         """Apply the approved tier without resetting at a change of duty."""
         if self.public_holiday:
             return Fraction(5 * minutes, 2)
-        if self.rule == "unrelieved":
-            limit = 480
-        elif self.rule == "five_day":
-            limit = 180 if day.weekday() == _SATURDAY else _DAY
-        elif self.rule == "shift" or day.weekday() == _SUNDAY:
-            limit = 0
-        else:
-            limit = 120
+        limit = self.first_tier_minutes(day)
         first = min(minutes, max(0, limit - elapsed))
         return 2 * minutes - Fraction(first, 2)
+
+
+class _Overtime(_Rate):
+    """One cash extension of ordinary duty on the same Darwin date."""
+
+    continuous_cash_verified: Verified
+    rate_evidence: str
+    unrelieved_exclusions_verified: Verified | None = None
+    blocks: tuple[_Block, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def review_exclusions(self) -> Self:
+        """Only the specific unrelieved rate requires the additional review."""
+        if (self.rule == "unrelieved") != (self.unrelieved_exclusions_verified is True):
+            msg = "Review the exclusions in 74.7(e)(ii) for an unrelieved shift only"
+            raise ValueError(msg)
+        return self
 
 
 class NTFunctionsDay(QuoteModel):
@@ -139,7 +173,7 @@ class NTFunctionsRequest(NTHealthScope):
     mode: Literal["nt_special_functions"]
     role: Literal["orderly", "theatre_orderly", "hospital_assistant"]
     area: Literal["theatre", "intensive_care", "ecg", "plaster"]
-    weekly_minutes: int
+    weekly_minutes: _Week
     full_time_verified: Verified
     no_agency_override: Verified
     other_salary_inclusions_excluded: Verified
@@ -149,9 +183,6 @@ class NTFunctionsRequest(NTHealthScope):
     @model_validator(mode="after")
     def ordered(self) -> Self:
         """Keep one complete record per day and require a reviewed weekly basis."""
-        if self.weekly_minutes not in _WEEK_OPTIONS:
-            msg = "Expected a reviewed weekly basis under 56.1"
-            raise ValueError(msg)
         if any(a.day >= b.day for a, b in pairwise(self.days)):
             msg = "Provide each local day once in chronological order"
             raise ValueError(msg)
@@ -254,6 +285,13 @@ def _row(release: UnitQuoteRelease, item: NTFunctionsDay, week: int) -> NTFuncti
     )
 
 
+def _check_ph2(release: UnitQuoteRelease, request: NTHealthScope) -> None:
+    request.check_scope(release)
+    if release.classification != "PH2":
+        msg = "Require a PH2 appointment for this comparison"
+        raise ValueError(msg)
+
+
 def price_nt_functions(
     release: UnitQuoteRelease,
     request: NTFunctionsRequest,
@@ -261,10 +299,7 @@ def price_nt_functions(
     """Apply clauses 5, 8.4 and 12.1 without adding a second salary."""
     release = UnitQuoteRelease.model_validate(release.model_dump())
     request = NTFunctionsRequest.model_validate(request.model_dump())
-    request.check_scope(release)
-    if release.classification != "PH2":
-        msg = "Require a PH2 appointment for the special functions comparison"
-        raise ValueError(msg)
+    _check_ph2(release, request)
     rows = tuple(_row(release, item, request.weekly_minutes) for item in request.days)
     return NTFunctionsResult(
         request,
@@ -273,4 +308,122 @@ def price_nt_functions(
         rows,
         sum((row.adjustment for row in rows), Fraction(0)),
         sum((row.total for row in rows), Fraction(0)),
+    )
+
+
+_DARWIN = ZoneInfo("Australia/Darwin")
+_MINIMUM = {"separate": 4, "restricted_workplace": 3, "restricted_remote": 1}
+
+
+class _SeparateRate(_Rate):
+    """One rate throughout actual, minimum and comparison hours."""
+
+    rate_evidence: str
+
+    def constant_multiplier(self, day: date) -> Fraction:
+        """Reject unrelieved extensions and any basis with a rate transition."""
+        if self.first_tier_minutes(day) not in {0, _DAY}:
+            msg = "Separate attendance requires a constant rate, without tiers"
+            raise ValueError(msg)
+        return self.weighted(day, 0, 1)
+
+
+class _Visit(NTCallbackAttendance):
+    """A return after leaving duty or a distinct restricted remote assignment."""
+
+    duty: Literal["separate", "restricted_workplace", "restricted_remote"]
+
+
+class NTSeparateRequest(NTHealthScope):
+    """Reviewed complete same-day PH2 series under 59.8 and 62.5."""
+
+    mode: Literal["nt_separate_overtime"]
+    day: date = Field(ge=date(2026, 2, 6), lt=date(2027, 1, 1))
+    base_point: _Point
+    placement_evidence: str
+    weekly_minutes: _Week
+    full_time_verified: Verified
+    no_agency_override: Verified
+    other_salary_inclusions_excluded: Verified
+    separate_series_verified: Verified
+    eligibility_evidence: str
+    rate: _SeparateRate
+    restrictive_evidence: str | None
+    continuous_comparator: Literal["actual_time", "one_minimum"]
+    comparator_evidence: str
+    quantity_kind: Literal["analyst_assumption", "observed_use"]
+    attendances: tuple[_Visit, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def check_series(self) -> Self:
+        """Do not create separate minima at midnight or within a single visit."""
+        self.rate.check_rule(self.day, self.weekly_minutes)
+        self.rate.constant_multiplier(self.day)
+        start = datetime.combine(self.day, time.min, _DARWIN)
+        end = start + timedelta(days=1)
+        # Gap quantities share the ledger with payable work.
+        ids = {f"gap-{index}" for index in range(len(self.attendances) - 1)}
+        last = None
+        for item in self.attendances:
+            left, right = item.starts_at.astimezone(UTC), item.ends_at.astimezone(UTC)
+            if not start <= left < right <= end or (last is not None and left <= last):
+                msg = "Provide positive, separate, ordered visits within one Darwin day"
+                raise ValueError(msg)
+            if item.attendance_id in ids:
+                msg = "Require distinct identities outside the gap series"
+                raise ValueError(msg)
+            if (item.duty == "separate") != (self.restrictive_evidence is None):
+                msg = "Use one restriction basis with evidence for restricted work only"
+                raise ValueError(msg)
+            ids.add(item.attendance_id)
+            last = right
+        return self
+
+
+@dataclass(frozen=True)
+class NTSeparateResult(NTOvertimeSeries[NTSeparateRequest]):
+    """Keep actual minutes and hypothetical paid gaps distinct."""
+
+    request: NTSeparateRequest
+
+
+def price_nt_separate(
+    release: UnitQuoteRelease,
+    request: NTSeparateRequest,
+) -> NTSeparateResult:
+    """Price separate PH2 overtime with every contiguous attendance cap."""
+    release = UnitQuoteRelease.model_validate(release.model_dump())
+    request = NTSeparateRequest.model_validate(request.model_dump())
+    _check_ph2(release, request)
+    day = request.day
+    quote = _salary(release, "PH2", request.base_point, day)
+    divisor = request.rate.divisor(day, request.weekly_minutes)
+    per_hour = Fraction(360, 313 * divisor) * request.rate.constant_multiplier(day)
+
+    def interval(start: datetime, end: datetime, identity: str) -> NTCallbackInterval:
+        duration = end.astimezone(UTC) - start.astimezone(UTC)
+        hours = Fraction(duration // timedelta(microseconds=1), 3_600_000_000)
+        quantity = QuoteQuantity(
+            quantity_id=f"{identity}-{day}",
+            quote_id=quote.quote_id,
+            unit=quote.unit,
+            quantity=hours * per_hour,
+            valued_on=day,
+            quantity_kind=request.quantity_kind,
+            basis=request.eligibility_evidence,
+        )
+        return NTCallbackInterval(
+            price_units(release, (quantity,)),
+            per_hour * Fraction(quote.amount),
+        )
+
+    return NTSeparateResult(
+        request,
+        *assess_nt_series(
+            release,
+            request.attendances,
+            interval,
+            request.continuous_comparator,
+            tuple(_MINIMUM[item.duty] for item in request.attendances),
+        ),
     )

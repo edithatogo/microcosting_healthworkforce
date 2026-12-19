@@ -1,6 +1,7 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Cost reviewed NT medical overtime, standby, emergency duty and excess travel."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 from fractions import Fraction
@@ -74,7 +75,7 @@ def _require_distinct_components(salary: str, additions: tuple[str, ...]) -> Non
 
 
 class NTCallbackAttendance(QuoteModel):
-    """One reviewed First Roster workplace attendance and actual overtime interval."""
+    """One reviewed attendance with an actual overtime interval."""
 
     attendance_id: str
     starts_at: AwareDatetime
@@ -305,7 +306,9 @@ class NTCallbackCeiling:
 
 
 @dataclass(frozen=True)
-class _NTOvertimeResult[Request]:
+class NTOvertimeSeries[Request]:
+    """Actual work, standalone guarantees and the capped series total."""
+
     request: Request
     attendances: tuple[NTCallbackAttendanceCost, ...]
     gaps: tuple[NTCallbackInterval, ...]
@@ -316,14 +319,14 @@ class _NTOvertimeResult[Request]:
 
 
 @dataclass(frozen=True)
-class NTCallbackResult(_NTOvertimeResult[NTCallbackRequest]):
+class NTCallbackResult(NTOvertimeSeries[NTCallbackRequest]):
     """Retain actual work, hypothetical gap prices and the resulting allowance."""
 
     request: NTCallbackRequest
 
 
 @dataclass(frozen=True)
-class NTMedicalOvertimeResult(_NTOvertimeResult[NTMedicalOvertimeRequest]):
+class NTMedicalOvertimeResult(NTOvertimeSeries[NTMedicalOvertimeRequest]):
     """Retain the dated salary inputs, valued hours, ceilings and exact payment."""
 
     request: NTMedicalOvertimeRequest
@@ -504,14 +507,19 @@ class _NTPrices[Request: _AttendanceRequest | _SalaryDutyRequest]:
         return NTCallbackInterval(price_units(self.release, tuple(quantities)), highest)
 
 
+type _IntervalPrice = Callable[[datetime, datetime, str], NTCallbackInterval]
+
+
 def _reviewed_gaps(
-    pricer: _NTPrices[_AttendanceRequest],
+    release: UnitQuoteRelease,
+    visits: tuple[NTCallbackAttendance, ...],
+    interval: _IntervalPrice,
 ) -> tuple[NTCallbackInterval, ...]:
     return tuple(
-        pricer.interval(left.ends_at, right.starts_at, f"gap-{index}")
+        interval(left.ends_at, right.starts_at, f"gap-{index}")
         if left.ends_at.astimezone(UTC) < right.starts_at.astimezone(UTC)
-        else NTCallbackInterval(price_units(pricer.release, ()), Fraction(0))
-        for index, (left, right) in enumerate(pairwise(pricer.request.attendances))
+        else NTCallbackInterval(price_units(release, ()), Fraction(0))
+        for index, (left, right) in enumerate(pairwise(visits))
     )
 
 
@@ -579,8 +587,11 @@ def _maximum_topup(edges: list[list[tuple[int, Fraction]]]) -> Fraction:
     raise ValueError(msg)
 
 
-def _assess_series(
-    pricer: _NTPrices[_AttendanceRequest],
+def assess_nt_series(
+    release: UnitQuoteRelease,
+    visits: tuple[NTCallbackAttendance, ...],
+    interval: _IntervalPrice,
+    comparator: Literal["actual_time", "one_minimum"],
     minimum_hours: tuple[int, ...],
 ) -> tuple[
     tuple[NTCallbackAttendanceCost, ...],
@@ -592,8 +603,8 @@ def _assess_series(
 ]:
     """Price actual work once and bound the guarantees above it."""
     reviewed: list[NTCallbackAttendanceCost] = []
-    for item, minimum in zip(pricer.request.attendances, minimum_hours, strict=True):
-        work = pricer.interval(item.starts_at, item.ends_at, item.attendance_id)
+    for item, minimum in zip(visits, minimum_hours, strict=True):
+        work = interval(item.starts_at, item.ends_at, item.attendance_id)
         reviewed.append(
             NTCallbackAttendanceCost(
                 item.attendance_id,
@@ -603,12 +614,12 @@ def _assess_series(
         )
     attendances = tuple(reviewed)
     if any(minimum_hours):
-        gaps = _reviewed_gaps(pricer)
+        gaps = _reviewed_gaps(release, visits, interval)
         ceilings, topup = _ceiling_weights(
             attendances,
             gaps,
             minimum_hours,
-            pricer.request.continuous_comparator,
+            comparator,
         )
     else:
         gaps, ceilings, topup = (), (), Fraction(0)
@@ -636,8 +647,11 @@ def price_nt_specialist_callback(
         raise ValueError(msg)
     return NTCallbackResult(
         request,
-        *_assess_series(
-            _NTPrices(release, request),
+        *assess_nt_series(
+            release,
+            request.attendances,
+            _NTPrices(release, request).interval,
+            request.continuous_comparator,
             (_MINIMUM_HOURS,) * len(request.attendances),
         ),
     )
@@ -660,8 +674,11 @@ def price_nt_medical_overtime(
         raise ValueError(msg)
     return NTMedicalOvertimeResult(
         request,
-        *_assess_series(
-            _NTPrices(release, request),
+        *assess_nt_series(
+            release,
+            request.attendances,
+            _NTPrices(release, request).interval,
+            request.continuous_comparator,
             tuple(_DUTY_MINIMUMS[item.duty] for item in request.attendances),
         ),
     )
