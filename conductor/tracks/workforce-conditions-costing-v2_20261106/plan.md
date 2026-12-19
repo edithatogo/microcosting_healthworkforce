@@ -1019,6 +1019,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
+    - [x] [Replay the SA salary tables and test pay-period timing](#south-australian-cycle-replay--19-december-2026).
   - [~] Preserve original wording/context privately, verify OCR against the page
     where needed, and record method/reviewer/uncertainty and ambiguous eligibility.
     - [x] Check every OCR and image exception in the 99-file selection and
@@ -6171,3 +6172,30 @@ After isolating the additional sheets, all eight salary tests passed,
 including rejection of inconsistent counts and incomplete identities.
 The other 15 bundle and role tests passed on the same implementation.
 Ruff, strict typing and Bandit passed on the changed files.
+
+### South Australian cycle replay — 19 December 2026
+
+At `b4ea788`, the installed Python 3.15.2 wheel read two private
+[agreement batches](../workforce-source-coverage_20261106/plan.md#south-australian-pay-points--19-december-2026).
+The [batch replay](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#reuse-the-wage-imports)
+and original mapping reproduced the previous receipt byte for byte.
+Missing and repeated inputs failed before output. Ten focused tests,
+Ruff, strict typing and Bandit passed.
+
+For each of 140 pay points, use a fictional cycle anchored on 1 August
+2022, the 2021 column only as a possible opening balance and the
+[calendar rule](../../../docs/condition_release_history.md#bind-a-first-full-pay-period-to-a-wage)
+for subsequent triggers. Repeat the 15 historical comparisons on the
+other 13 cycles. All 335 pairs agreed with exact arithmetic for a
+one-year unit snapshot on 1 October 2024 and the 2022–23 dated mix.
+The 15 anchor cases also agreed through both CLI modes. A separate
+integer calculation checked 1,960 pay point and cycle combinations.
+The resulting [sensitivity](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#check-the-timing-assumption)
+cannot establish payroll or retrospective entitlement.
+
+The combined export kept 5,116 wage rows in 96 inputs and returned 1
+for the missing NT original. With the three affected batches removed,
+4,969 wage rows remained in 93 inputs and all 100 files matched.
+The additional 545 rows changed neither the individual matches nor the
+enrolment counts. Removing those rows and their uses, restoring the
+annual search count and recomputing the digest restored both prior exports.
