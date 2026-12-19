@@ -4950,3 +4950,25 @@ and a listed classification. Keep actual appointment coverage unresolved.
 The [worked example](../../../docs/unit_quote_cli.md#nt-health-duties)
 uses synthetic reviews. The [installed checks](../workforce-conditions-costing-v2_20261106/plan.md#nt-health-duty-replay--19-december-2026)
 preserve the published comparison rows without granting applicability.
+
+### NT health event evidence — 19 December 2026
+
+Poppler and MuPDF agreed on five dates and all 20 amounts across four
+rows of the [NT general agreement](../../reviews/workforce-nt-public-role-sources.json),
+Schedule 11 Part B, PDF p. 243. Apply the [Schedule 3 scope](#nt-health-duty-evidence--19-december-2026)
+and review the operative text on PDF pp. 173–174 separately.
+
+| Clause | What the reviewer must verify |
+| --- | --- |
+| 8.3(a) | A cleaner worked outside a multi-storey building on scaffolding or similar equipment. Count a day or part once. Exclude the alternative high-cleaning payment in 8.3(b). |
+| 8.5 | An agency PH2 orderly worked a required shift in patient contact areas of a hospital security mental health unit. Check the all-purpose treatment separately when combining costs. |
+| 8.7 | A listed employee had to handle the body. The examining pathologist determined that the exceptional condition applied. Payment requires approval and is limited to once per employee per body. |
+| 8.8(a) | The employee had to help prepare for examination or for burial afterwards and was not performing post mortem assistant duties. Count each examination once. |
+
+The schedule prints 8.7(a) beside **both** the body and the examination
+rates. Retain that citation and require a documented decision connecting
+the second rate with 8.8(a). If unresolved, omit the affected price.
+Keep the qualified assistant’s 8.8(b) annual allowance separate.
+The [example](../../../docs/unit_quote_cli.md#nt-health-events) and
+[replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-health-event-replay--19-december-2026)
+use fictional approval records. The source register remains unresolved.

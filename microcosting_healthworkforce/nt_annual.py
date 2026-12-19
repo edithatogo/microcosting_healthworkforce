@@ -1,7 +1,6 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """NTPS annual references, expenses and recreation leave loading."""
 
-import re
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 from fractions import Fraction
@@ -10,12 +9,15 @@ from itertools import pairwise
 from typing import Annotated, Literal, Self
 from zoneinfo import ZoneInfo
 
-from pydantic import BeforeValidator, Field, StrictBool, TypeAdapter, model_validator
+from pydantic import Field, StrictBool, model_validator
 
-from microcosting_healthworkforce.pay_period_effective import (
-    FirstFullPeriodRule,
-    PeriodCalendar,
-    first_full_period,
+from microcosting_healthworkforce.nt_health import (
+    AGREEMENT,
+    AGREEMENT_SHA256,
+    AUGUST_CHANGE,
+    NTHealthScope,
+    Verified,
+    check_august_calendar,
 )
 from microcosting_healthworkforce.reimbursement import (
     ReimbursementClaim,
@@ -30,11 +32,10 @@ from microcosting_healthworkforce.unit_quotes import (
     UnitQuote,
     UnitQuoteRelease,
 )
+lazy from microcosting_healthworkforce.pay_period_effective import PeriodCalendar
 lazy from microcosting_healthworkforce.source_registry import SourceRecord
 
-_AGREEMENT = "nt-general-2025-2029-schedule-11"
 _PRACTITIONER = "nt-ahp-2025-2029-approved-agreement"
-_AUGUST_CHANGE = date(2026, 8, 13)
 _RATES = "nt-allowances-determination-reissued-held"
 _PRIOR = "nt-general-ae515498-loading"
 _BENCHMARK = "abs-nt-a85005414w-may-2025"
@@ -43,7 +44,7 @@ _EDITIONS = {
     _PRACTITIONER: "17b61be4eb2ff28f6484c22a40fbbc74d843de9e817754fbf22da5faa3a726e3",
     _PRIOR: "8be8063622f008de821b2bfdf81f425815a85f67563a6d38e86c3eb0a701a33e",
     _BENCHMARK: "f8b66678dcb48a9ace5d64f223f4f84c84bbcdc9fd18555964021c47326d5ffe",
-    _AGREEMENT: "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
+    AGREEMENT: AGREEMENT_SHA256,
     _RATES: "7a57e3845c210e1977c2c4d3b25c6f2504d1206569bff4eb0ccc2b701d9ced08",
 }
 # Determination 1 (reissued), pp. 3-4. No default or substitute band.
@@ -62,10 +63,6 @@ _ANNUAL_AUD = {
     # AE515498 cl 88.1 and ABS Table 13G, May 2025, Data1!D72.
     "nt-2026-recreation-loading": 1811,
 }
-type _Verified = Annotated[
-    Literal[True],
-    BeforeValidator(TypeAdapter(StrictBool).validate_python),
-]
 _SIGNED = date(2026, 4, 9)
 _NEXT_YEAR = date(2027, 1, 1)
 _ONE_YEAR = 12
@@ -78,7 +75,7 @@ class NTElectricity(QuoteModel):
     kind: Literal["electricity"]
     category: Literal["special", "1", "2", "3"]
     basis: Literal["basic", "dependant", "shiftworker", "after_hours"]
-    meter_and_charges_verified: _Verified
+    meter_and_charges_verified: Verified
     contracted_hours: Annotated[Fraction, Field(gt=0)]
     full_time_hours: Annotated[Fraction, Field(gt=0)]
     nonservice_unpaid_hours: NonnegativeQuantity
@@ -112,7 +109,7 @@ class NTDevelopment(QuoteModel):
     contracted_share: Annotated[Fraction, Field(gt=0, le=1)]
     other_approved: NonnegativeQuantity
     conference_airfare: NonnegativeQuantity
-    sole_claim: _Verified
+    sole_claim: Verified
     approval_evidence: str
 
     @property
@@ -127,8 +124,8 @@ class NTPreserved(QuoteModel):
 
     kind: Literal["preserved"]
     commenced_on: date = Field(ge=date(1987, 8, 1), le=date(2018, 5, 29))
-    continuous_receipt_since_2018_05_29: _Verified
-    recognised_dependant: _Verified
+    continuous_receipt_since_2018_05_29: Verified
+    recognised_dependant: Verified
     annual_review_evidence: str
 
     @property
@@ -176,8 +173,8 @@ class NTLanguage(QuoteModel):
     eligible_from: date
     review_before: date
     competence_expires_before: date
-    language_and_duties_verified: _Verified
-    commencement_eligibility_verified: _Verified
+    language_and_duties_verified: Verified
+    commencement_eligibility_verified: Verified
     decision_evidence: str
     calendar: PeriodCalendar | None
 
@@ -195,30 +192,6 @@ class NTLanguage(QuoteModel):
         return f"nt-2026-language-{self.tier}"
 
 
-def _check_august_calendar(calendar: PeriodCalendar, release: UnitQuoteRelease) -> None:
-    """Reconcile the general agreement trigger with the printed 2026 boundary."""
-    zone = ZoneInfo("Australia/Darwin")
-    rule = FirstFullPeriodRule(
-        rule_id="ntps-2026",
-        jurisdiction=release.jurisdiction,
-        employer=release.employer,
-        classification=release.classification,
-        timezone=zone.key,
-        trigger_at=datetime(2026, 8, 10, tzinfo=zone),
-        source_id=_AGREEMENT,
-        source_sha256=_EDITIONS[_AGREEMENT],
-        citation="NTPS 35.3(b), Schedule 11 Part B",
-        reviewed=True,
-    )
-    period = first_full_period(rule, calendar, release.sources)
-    start = datetime.combine(_AUGUST_CHANGE, time.min, tzinfo=zone)
-    if period.starts_at != start or period.ends_at != start + timedelta(
-        days=14,
-    ):
-        msg = "Reconcile the printed date with the first full fortnight"
-        raise ValueError(msg)
-
-
 def _language_reference(
     case: NTLanguage,
     release: UnitQuoteRelease,
@@ -226,36 +199,27 @@ def _language_reference(
 ) -> tuple[str, int]:
     """Require agreement-specific commencement and a live tier decision."""
     general = case.authority == "general_direction"
-    identity = _AGREEMENT if general else _PRACTITIONER
+    identity = AGREEMENT if general else _PRACTITIONER
     commencement = date(2026, 2, 6) if general else date(2026, 3, 31)
     stop = min(case.review_before, case.competence_expires_before, _NEXT_YEAR)
     if not max(commencement, case.eligible_from) <= day < stop:
         msg = "Require current language authority, competence and tier review"
         raise ValueError(msg)
     if case.calendar is not None:
-        _check_august_calendar(case.calendar, release)
+        check_august_calendar(case.calendar, release)
     # Schedule 11 Part B and Schedule D. Use the printed amounts without indexation.
     old, new = (1545, 1591) if case.tier == "base" else (2472, 2546)
-    return identity, new if day >= _AUGUST_CHANGE else old
+    return identity, new if day >= AUGUST_CHANGE else old
 
 
-class _HealthDuty(QuoteModel):
+class _HealthDuty(NTHealthScope):
     """One regular full-time Schedule 3 appointment for the entire fortnight."""
 
-    calendar: PeriodCalendar
-    health_and_union_coverage_verified: _Verified
-    commencement_eligibility_verified: _Verified
-    full_time_duties_whole_period_verified: _Verified
+    full_time_duties_whole_period_verified: Verified
 
     def check_period(self, release: UnitQuoteRelease, day: date) -> None:
         """Require a dated Schedule 3 grade and consecutive Darwin midnights."""
-        if not re.fullmatch(
-            r"PH[2-9]|T[1-6]|P[1-3]|SP[12]|AO2",
-            release.classification,
-        ):
-            msg = "Expected a Schedule 3 classification"
-            raise ValueError(msg)
-        _check_august_calendar(self.calendar, release)
+        self.check_scope(release)
         start = datetime.combine(day, time.min, tzinfo=ZoneInfo("Australia/Darwin"))
         bounds = self.calendar.boundaries
         fortnight = timedelta(days=14)
@@ -276,7 +240,7 @@ class NTMortuaryAssistant(_HealthDuty):
     kind: Literal["post_mortem_assistant"]
     qualification: Literal["specified_diploma", "commissioner_equivalent"]
     qualification_evidence: str
-    non_lump_income_verified: _Verified
+    non_lump_income_verified: Verified
 
     @property
     def component(self) -> str:
@@ -317,7 +281,7 @@ class NTSonographer(_HealthDuty):
         if pair is None or (grade == "P2" and self.point < self.minimum_p2_point):
             msg = "Expected a professional pay point at or above the reviewed floor"
             raise ValueError(msg)
-        return pair[int(day >= _AUGUST_CHANGE)]
+        return pair[int(day >= AUGUST_CHANGE)]
 
 
 @dataclass(frozen=True)
@@ -335,7 +299,7 @@ class NTAnnualRequest(QuoteModel):
     mode: Literal["nt_annual"]
     as_of: date
     eligibility_evidence: str
-    no_agency_override: _Verified
+    no_agency_override: Verified
     case: (
         NTElectricity
         | NTDevelopment
@@ -385,7 +349,7 @@ def _annual_terms(
     if isinstance(case, _HealthDuty):
         case.check_period(release, request.as_of)
         rates = (6966, 7175) if isinstance(case, NTSonographer) else (561, 578)
-        return _AGREEMENT, _AGREEMENT, rates[int(request.as_of >= _AUGUST_CHANGE)]
+        return AGREEMENT, AGREEMENT, rates[int(request.as_of >= AUGUST_CHANGE)]
     if isinstance(case, NTLanguage):
         identity, amount = _language_reference(case, release, request.as_of)
         return identity, identity, amount
@@ -397,7 +361,7 @@ def _annual_terms(
     if not _SIGNED <= request.as_of <= request.last_day < _NEXT_YEAR:
         msg = "Expected an NT annual review within the 2026 reissue window"
         raise ValueError(msg)
-    return _AGREEMENT, _RATES, _ANNUAL_AUD[case.component]
+    return AGREEMENT, _RATES, _ANNUAL_AUD[case.component]
 
 
 def _annual_quote(
@@ -452,7 +416,7 @@ def _matched_quote(
         ):
             if (
                 isinstance(request.case, NTLanguage | _HealthDuty)
-                and q.starts_on < _AUGUST_CHANGE < q.ends_on
+                and q.starts_on < AUGUST_CHANGE < q.ends_on
             ):
                 msg = "Split the annual quote at the printed change"
                 raise ValueError(msg)
@@ -518,7 +482,7 @@ def price_nt_annual(
             base = _matched_quote(
                 release,
                 request,
-                _AGREEMENT,
+                AGREEMENT,
                 f"{grade}.{case.point}",
                 case.base_amount(grade, request.as_of),
             )
