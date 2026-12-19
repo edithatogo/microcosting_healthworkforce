@@ -4896,3 +4896,30 @@ The following are evidence requirements for this edition's replay.
 The [replay](../workforce-conditions-costing-v2_20261106/plan.md#annualised-wage-replay--19-december-2026)
 used fictional appointments. Neither the source's unresolved applicability
 nor the agreement-specific evidence requirements changed.
+
+### NT community language evidence — 19 December 2026
+
+The private replay checked the registered digests for the
+[general agreement](../../reviews/workforce-nt-public-role-sources.json)
+and the [Aboriginal Health Practitioner agreement](../../reviews/workforce-public-sector-sources.json).
+Poppler and MuPDF agreed on the ten annual amounts per agreement and
+the printed dates. The first columns differ, starting on 15 August 2024
+and 13 October 2024 respectively. The remaining four dates and both
+five-value series agree. Eight of the 20 entries carry column dates
+earlier than the registered starts of these agreements.
+
+| Agreement | Rate table | Eligibility text | Review for 2026 |
+| --- | --- | --- | --- |
+| NTPS general | Schedule 11 Part B, PDF p. 242 | Clause 47, PDF pp. 52–54 | Registered from 6 February. Check 35.3(b) and 35.8 on PDF pp. 39–40 and the payroll calendar. |
+| Aboriginal Health Practitioner | Schedule D, PDF p. 124, printed reference 52 | Clause 53, PDF pp. 46–48 | Registered from 31 March. Check 37.7 on PDF p. 34 and the Schedule D adjustment note linking to Schedule 11 Part B. |
+
+Preserve both practitioner references. Review the clause 53.1 direction
+and 53.5 approval with the employer. Verify the applicable language
+scope, additional duties, willingness, competence assessment and local
+tier decision. Check paid leave and changed responsibilities separately.
+Expired recognition, alternative tests, discretionary continuation and
+pending assessments need individual review.
+
+The [worked example](../../../docs/unit_quote_cli.md#community-language-allowance)
+uses a fictional appointment. The [replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-community-language-replay--19-december-2026)
+retains both unverified appointment scopes and all comparison flags.

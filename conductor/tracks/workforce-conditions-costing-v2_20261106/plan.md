@@ -983,6 +983,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [installed progression check](#credited-progression-replay--19-december-2026).
   - [x] Compare annual and shortened pay windows and check the two cycle limits under MA000027.
     See the [installed review](#annualised-wage-replay--19-december-2026).
+  - [x] Check the two NT community language allowance references with separate tier and date evidence.
+    See the [installed community language replay](#nt-community-language-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5549,3 +5551,25 @@ reports were byte-identical to the preceding replay. Actual coverage,
 allocation of excess hours to rates and settlement remain unverified.
 Private comparison SHA-256
 `73d306d3457f6a720d9b82d2fb940714e01e6824d7a688208935d04fc63eded6`.
+
+### NT community language replay — 19 December 2026
+
+Commit `b72a108` extends the [annual allowance command](../../../docs/unit_quote_cli.md#community-language-allowance)
+with one tier selector and separate commencement checks for the
+[two agreements](../workforce-source-coverage_20261106/plan.md#nt-community-language-evidence--19-december-2026).
+The initial three regression cases reproduced the unsupported request.
+After separating source and amount selection, the 32 annual allowance
+tests, strict typing, Ruff and Bandit passed.
+
+The installed Python 3.15.2 wheel matched 32 fictional annual references
+across two tiers, two agreements, ordinary additional communication and
+eligible paid leave. The dates were agreement commencement, 12 and
+13 August and 31 December 2026. The CLI matched all eight API checks
+across the August change. There was no inferred payment or claim.
+The run rejected 34 unsupported cases including two CLI failures with
+no output file. Direct and calendar pricing still rejected each of the
+20 comparison entries. The default export, both private successor exports
+and both file reports remained byte-identical. Actual payroll approval,
+testing exceptions and coverage decisions remain outside this result.
+Private comparison SHA-256
+`0561186418a7d8976786564426b927a8b223b08e3e946455977ab472e80e050d`.

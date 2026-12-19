@@ -2,13 +2,19 @@
 """NTPS annual references, expenses and recreation leave loading."""
 
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 from fractions import Fraction
 from hashlib import sha256
 from typing import Annotated, Literal, Self
+from zoneinfo import ZoneInfo
 
 from pydantic import BeforeValidator, Field, StrictBool, TypeAdapter, model_validator
 
+from microcosting_healthworkforce.pay_period_effective import (
+    FirstFullPeriodRule,
+    PeriodCalendar,
+    first_full_period,
+)
 from microcosting_healthworkforce.reimbursement import (
     ReimbursementClaim,
     ReimbursementLedger,
@@ -25,11 +31,14 @@ from microcosting_healthworkforce.unit_quotes import (
 lazy from microcosting_healthworkforce.source_registry import SourceRecord
 
 _AGREEMENT = "nt-general-2025-2029-schedule-11"
+_PRACTITIONER = "nt-ahp-2025-2029-approved-agreement"
+_LANGUAGE_CHANGE = date(2026, 8, 13)
 _RATES = "nt-allowances-determination-reissued-held"
 _PRIOR = "nt-general-ae515498-loading"
 _BENCHMARK = "abs-nt-a85005414w-may-2025"
 _JANUARY = date(2026, 1, 1)
 _EDITIONS = {
+    _PRACTITIONER: "17b61be4eb2ff28f6484c22a40fbbc74d843de9e817754fbf22da5faa3a726e3",
     _PRIOR: "8be8063622f008de821b2bfdf81f425815a85f67563a6d38e86c3eb0a701a33e",
     _BENCHMARK: "f8b66678dcb48a9ace5d64f223f4f84c84bbcdc9fd18555964021c47326d5ffe",
     _AGREEMENT: "893ac4e32e5078581d40dca32bfa438efcedf2ebfb943c3e9f4fa24ec55616ec",
@@ -155,6 +164,74 @@ class NTRecreation(QuoteModel):
         return min(Fraction(self.prior_leave_value) * Fraction(7, 40), ceiling)
 
 
+class NTLanguage(QuoteModel):
+    """One reviewed community language tier under NTPS 47 or practitioner 53."""
+
+    kind: Literal["community_language"]
+    authority: Literal["general_direction", "practitioner_approval"]
+    tier: Literal["base", "high"]
+    service: Literal["additional_communication", "paid_leave_would_receive"]
+    eligible_from: date
+    review_before: date
+    competence_expires_before: date
+    language_and_duties_verified: _Verified
+    commencement_eligibility_verified: _Verified
+    decision_evidence: str
+    calendar: PeriodCalendar | None
+
+    @model_validator(mode="after")
+    def correct_calendar(self) -> Self:
+        """Only the general direction uses the clause 35.3(b) period rule."""
+        if (self.authority == "general_direction") != (self.calendar is not None):
+            msg = "Require a payroll calendar only for the NTPS general direction"
+            raise ValueError(msg)
+        return self
+
+    @property
+    def component(self) -> str:
+        """Both schedules print the same two tiers."""
+        return f"nt-2026-language-{self.tier}"
+
+
+def _language_reference(
+    case: NTLanguage,
+    release: UnitQuoteRelease,
+    day: date,
+) -> tuple[str, int]:
+    """Require agreement-specific commencement and a live tier decision."""
+    general = case.authority == "general_direction"
+    identity = _AGREEMENT if general else _PRACTITIONER
+    commencement = date(2026, 2, 6) if general else date(2026, 3, 31)
+    stop = min(case.review_before, case.competence_expires_before, _NEXT_YEAR)
+    if not max(commencement, case.eligible_from) <= day < stop:
+        msg = "Require current language authority, competence and tier review"
+        raise ValueError(msg)
+    if case.calendar is not None:
+        zone = ZoneInfo("Australia/Darwin")
+        rule = FirstFullPeriodRule(
+            rule_id="ntps-language-2026",
+            jurisdiction=release.jurisdiction,
+            employer=release.employer,
+            classification=release.classification,
+            timezone=zone.key,
+            trigger_at=datetime(2026, 8, 10, tzinfo=zone),
+            source_id=identity,
+            source_sha256=_EDITIONS[identity],
+            citation="NTPS 35.3(b), Schedule 11 Part B",
+            reviewed=True,
+        )
+        period = first_full_period(rule, case.calendar, release.sources)
+        start = datetime.combine(_LANGUAGE_CHANGE, time.min, tzinfo=zone)
+        if period.starts_at != start or period.ends_at != start + timedelta(
+            days=14,
+        ):
+            msg = "Reconcile the printed language date with the first full fortnight"
+            raise ValueError(msg)
+    # Schedule 11 Part B and Schedule D. Use the printed amounts without indexation.
+    old, new = (1545, 1591) if case.tier == "base" else (2472, 2546)
+    return identity, new if day >= _LANGUAGE_CHANGE else old
+
+
 class NTAnnualRequest(QuoteModel):
     """Use reviewed facts for one dated case in 2026."""
 
@@ -162,8 +239,10 @@ class NTAnnualRequest(QuoteModel):
     as_of: date
     eligibility_evidence: str
     no_agency_override: _Verified
-    case: NTElectricity | NTDevelopment | NTPreserved | NTRecreation = Field(
-        discriminator="kind",
+    case: NTElectricity | NTDevelopment | NTPreserved | NTRecreation | NTLanguage = (
+        Field(
+            discriminator="kind",
+        )
     )
 
     @property
@@ -191,6 +270,26 @@ class NTAnnualResult:
     ] = None
 
 
+def _annual_terms(
+    release: UnitQuoteRelease,
+    request: NTAnnualRequest,
+) -> tuple[str, str, int]:
+    """Resolve rule and price editions together with the expected annual value."""
+    case = request.case
+    if isinstance(case, NTLanguage):
+        identity, amount = _language_reference(case, release, request.as_of)
+        return identity, identity, amount
+    if isinstance(case, NTRecreation):
+        if request.as_of != _JANUARY:
+            msg = "This loading requires 1 January 2026"
+            raise ValueError(msg)
+        return _PRIOR, _BENCHMARK, _ANNUAL_AUD[case.component]
+    if not _SIGNED <= request.as_of <= request.last_day < _NEXT_YEAR:
+        msg = "Expected an NT annual review within the 2026 reissue window"
+        raise ValueError(msg)
+    return _AGREEMENT, _RATES, _ANNUAL_AUD[case.component]
+
+
 def _annual_quote(
     release: UnitQuoteRelease,
     request: NTAnnualRequest,
@@ -198,18 +297,9 @@ def _annual_quote(
     if release.jurisdiction != "NT" or release.currency != "AUD":
         msg = "Expected an NT annual review in AUD"
         raise ValueError(msg)
-    if isinstance(request.case, NTRecreation):
-        if request.as_of != _JANUARY:
-            msg = "This loading requires 1 January 2026"
-            raise ValueError(msg)
-        rule, prices = _PRIOR, _BENCHMARK
-    else:
-        if not _SIGNED <= request.as_of <= request.last_day < _NEXT_YEAR:
-            msg = "Expected an NT annual review within the 2026 reissue window"
-            raise ValueError(msg)
-        rule, prices = _AGREEMENT, _RATES
+    rule, prices, expected = _annual_terms(release, request)
     editions: dict[str, SourceRecord] = {}
-    for key in (rule, prices):
+    for key in dict.fromkeys((rule, prices)):
         for day in dict.fromkeys((request.as_of, request.last_day)):
             record = release.sources.require_applicable(
                 key,
@@ -221,18 +311,24 @@ def _annual_quote(
             record.require_published_by(release.as_known_on)
             record.require_retrieved_by(release.as_known_on)
             if record.authority != "primary" or record.sha256 != _EDITIONS[key]:
-                msg = "NT annual review requires both primary editions"
+                msg = "NT annual review requires the selected primary editions"
                 raise ValueError(msg)
             editions[key] = record
     for q in release.quotes:
         if (
             q.component == request.case.component
-            and q.amount == _ANNUAL_AUD[q.component]
+            and q.amount == expected
             and q.source_id == prices
             and q.unit == "year"
             and q.starts_on <= request.as_of
             and request.last_day < q.ends_on
         ):
+            if (
+                isinstance(request.case, NTLanguage)
+                and q.starts_on < _LANGUAGE_CHANGE < q.ends_on
+            ):
+                msg = "Split the annual language quote at the printed change"
+                raise ValueError(msg)
             return editions[rule], q
     msg = "No reviewed annual quote covers the selected case and dates"
     raise ValueError(msg)

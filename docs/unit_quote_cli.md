@@ -1276,8 +1276,8 @@ apply from 9 April through 31 December 2026. For 1 January, see
 first day of the electricity fortnight, the charge date of the single
 development claim or the date of an annual reference check.
 
-The AUD release needs verified source coverage for both
-`nt-general-2025-2029-schedule-11` and
+For development, electricity and preserved cases, the AUD release needs
+verified source coverage for both `nt-general-2025-2029-schedule-11` and
 `nt-allowances-determination-reissued-held`. Supply an accepted quote
 from the determination, with unit `year`, the component below and the
 published amount. The CLI checks both edition hashes and the dates.
@@ -1336,6 +1336,65 @@ The [source review](../conductor/tracks/workforce-source-coverage_20261106/plan.
 records the separate timing and coverage requirements. The caller must
 confirm the applicable instrument and any agency decision. Retain the
 release with the returned fingerprint, case, agreement, quote and ledger.
+
+### Community language allowance
+
+Use `nt_annual` with `kind` set to `community_language` for a reviewed
+2026 annual reference. The result carries the agreement and annual quote.
+Payment and reimbursement fields stay null. Review the
+[agreement and tier evidence](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-community-language-evidence--19-december-2026)
+before selecting a date. The original comparison grids remain excluded
+from direct pricing.
+
+| Authority | Quote source | Date check |
+| --- | --- | --- |
+| `general_direction` | `nt-general-2025-2029-schedule-11` | Supply the actual payroll calendar. The first full fortnight on or after 10 August must agree with the printed 13 August start in Darwin. |
+| `practitioner_approval` | `nt-ahp-2025-2029-approved-agreement` | Check the practitioner approval and Schedule D dates. Supply `calendar` as `null`. |
+
+Use a separately accepted NT quote with unit `year` in AUD. Use component
+`nt-2026-language-base` for `base` or `nt-2026-language-high` for `high`.
+Split quotes at 13 August 2026. In the fictional high-tier example, the
+12 August reference is AUD 2,472 and the 13 August reference is AUD 2,546.
+The [installed comparison](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-community-language-replay--19-december-2026)
+covers both tiers and agreements.
+
+```json
+{
+  "mode": "nt_annual",
+  "as_of": "2026-08-13",
+  "eligibility_evidence": "Fictional appointment",
+  "no_agency_override": true,
+  "case": {
+    "kind": "community_language",
+    "authority": "general_direction",
+    "tier": "high",
+    "service": "additional_communication",
+    "eligible_from": "2026-02-06",
+    "review_before": "2027-01-01",
+    "competence_expires_before": "2027-01-01",
+    "language_and_duties_verified": true,
+    "commencement_eligibility_verified": true,
+    "decision_evidence": "Fictional reviewed scope and tier",
+    "calendar": {
+      "calendar_id": "NT",
+      "complete": true,
+      "boundaries": [
+        "2026-07-30T00:00:00+09:30",
+        "2026-08-13T00:00:00+09:30",
+        "2026-08-27T00:00:00+09:30"
+      ]
+    }
+  }
+}
+```
+
+Use the inclusive `eligible_from` and the first excluded dates for
+`review_before` and `competence_expires_before`. Bound the review by
+any change in role, authority or tier. For paid leave use
+`paid_leave_would_receive` only after checking the employee would
+otherwise receive the allowance. Keep testing exceptions, work already
+requiring the language, written translation and complex interpreting
+outside this example.
 
 ### January recreation loading
 
