@@ -2,8 +2,8 @@
 """Historical superannuation rates are comparisons only."""
 
 from dataclasses import replace
-from datetime import date
-from decimal import Decimal
+from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
 
@@ -12,6 +12,12 @@ from pydantic import JsonValue, TypeAdapter
 
 from microcosting_healthworkforce import workbook_superannuation as historical
 from microcosting_healthworkforce.condition_candidates import PublishedWageCandidates
+from microcosting_healthworkforce.costing import CostRelease
+from microcosting_healthworkforce.period_contributions import (
+    ContributionPayment,
+    ContributionPeriod,
+)
+from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.successor_bundle import main
 from microcosting_healthworkforce.workbook_catalog import (
     WorkbookCatalog,
@@ -19,6 +25,8 @@ from microcosting_healthworkforce.workbook_catalog import (
 )
 from microcosting_healthworkforce.workbook_superannuation import review_superannuation
 from tests.checks import assert_that
+from tests.test_costing import release
+from tests.test_source_registry import source
 
 _ROOT = Path(__file__).resolve().parents[1]
 _WORKBOOK = _ROOT / "data/Labour Model - v3, 20240328.xlsx"
@@ -256,3 +264,166 @@ def test_top_up_requires_complete_supported_scenario(
     """Recheck copied inputs and keep unreviewed cases out of the calculation."""
     with pytest.raises(ValueError, match=message):
         _scenario().model_copy(update={field: invalid}).compare(_SOURCES)
+
+
+_START = datetime(2023, 6, 30, 14, tzinfo=UTC)
+_WEEK = timedelta(days=7)
+
+
+def _prices() -> CostRelease:
+    original = release()
+    registry = SourceRegistry.model_validate_json(_SOURCES)
+    records = tuple(
+        source(source_id=r.source_id, sha256=r.sha256, effective_from=date(2023, 7, 1))
+        for r in registry.records
+        if r.source_id in {"qld-regulation-2023", "ato-sg-tables"}
+    )
+    return CostRelease.model_validate(
+        {
+            **original.model_dump(),
+            "sources": SourceRegistry(
+                records=(source(effective_from=date(2023, 7, 1)), *records),
+            ),
+            "rates": (
+                original.rates[-1].model_copy(
+                    update={
+                        "starts_at": _START,
+                        "local_timezone": "Australia/Brisbane",
+                    },
+                ),
+            ),
+        },
+    )
+
+
+def _period() -> ContributionPeriod:
+    return ContributionPeriod(
+        period_id="first",
+        resource_id="staff",
+        allocation_id="role",
+        starts_at=_START,
+        ends_at=_START + _WEEK,
+        earnings_complete=True,
+    )
+
+
+def _posting(name: str, amount: int) -> ContributionPayment:
+    return ContributionPayment(
+        payment_id=name,
+        component=name,
+        resource_id="staff",
+        allocation_id="role",
+        amount=Decimal(amount),
+        paid_at=_START,
+        evidence="Fictional payslip",
+    )
+
+
+def _terms(**updates: object) -> historical.QueenslandPeriodSalary:
+    return historical.QueenslandPeriodSalary.model_validate(
+        {
+            "arrangement": "part2_comprehensive",
+            "member_percent": 5,
+            "reviewed_on": date(2026, 12, 19),
+            "coverage_evidence": "Synthetic unmodified terms",
+            **updates,
+        },
+    )
+
+
+def test_period_salary_compares_whole_period_bases() -> None:
+    """A loading can change the winner. Never select the larger per payment."""
+    payments = (
+        _posting("ordinary", 800),
+        _posting("paid_leave", 200),
+        _posting("shift_loading", 200),
+        _posting("termination_unused_annual_leave", 400),
+    )
+    with localcontext() as context:
+        context.prec = 3
+        result = _terms().cost_payments(_SOURCES, _prices(), _period(), payments)
+    totals = {t.alternative_id: t.amount for t in result.alternatives}
+    assert_that(totals == {"charge": 132, "member_5": Fraction(255, 2)})
+    assert_that(result.contribution == Fraction(132))
+    assert_that(len(result.payments) == len(payments))
+    assert_that(
+        {r.factor.source_id for r in result.rows}
+        == {"ato-sg-tables", "qld-regulation-2023"},
+    )
+    without_loading = _terms().cost_payments(
+        _SOURCES,
+        _prices(),
+        _period(),
+        payments[:2],
+    )
+    assert_that(without_loading.contribution == Fraction(255, 2))
+
+
+def test_period_salary_fixed_and_basic_arrangements() -> None:
+    """Use the stated salary components and exclude termination payments."""
+    payments = tuple(
+        _posting(c, 100)
+        for c in (
+            "ordinary",
+            "paid_leave",
+            "shift_loading",
+            "over_award",
+            "commission",
+            "termination_unused_sick_leave",
+            "termination_unused_long_service_leave",
+        )
+    )
+    for name, expected in (
+        ("part1_other", Fraction(255, 4)),
+        ("part1_casual", Fraction(255, 4)),
+        ("part2_basic", Fraction(55)),
+    ):
+        case = _terms(arrangement=name, member_percent=None)
+        result = case.cost_payments(_SOURCES, _prices(), _period(), payments)
+        assert_that(result.contribution == expected and len(result.alternatives) == 1)
+
+
+def test_period_salary_requires_matching_arrangement_and_component() -> None:
+    """An unclassified fee is unknown, not an excluded payment."""
+    for changes in (
+        {"member_percent": None},
+        {"member_percent": 6},
+        {"arrangement": "part1_other"},
+    ):
+        with pytest.raises(ValueError, match="member percentage"):
+            _terms(**changes).cost_payments(_SOURCES, _prices(), _period(), ())
+    with pytest.raises(ValueError, match="salary component"):
+        _terms().cost_payments(_SOURCES, _prices(), _period(), (_posting("fee", 10),))
+    with pytest.raises(ValueError, match="retrieval"):
+        _terms(reviewed_on=date(2024, 1, 1)).cost_payments(
+            _SOURCES,
+            _prices(),
+            _period(),
+            (),
+        )
+    later = _period().model_copy(
+        update={"ends_at": datetime(2024, 6, 30, 14, 1, tzinfo=UTC)},
+    )
+    with pytest.raises(ValueError, match="rule dates"):
+        _terms().cost_payments(_SOURCES, _prices(), later, ())
+
+
+def test_period_salary_checks_the_scoped_capture_date() -> None:
+    """A held national table cannot predate a later scoped copy."""
+    original = _prices()
+    records = tuple(
+        r.model_copy(update={"retrieved_at": datetime(2026, 12, 20, tzinfo=UTC)})
+        if r.source_id == "ato-sg-tables"
+        else r
+        for r in original.sources.records
+    )
+    late = original.model_copy(update={"sources": SourceRegistry(records=records)})
+    with pytest.raises(ValueError, match="retrieval"):
+        _terms().cost_payments(_SOURCES, late, _period(), (_posting("ordinary", 100),))
+    result = _terms(arrangement="part1_other", member_percent=None).cost_payments(
+        _SOURCES,
+        late,
+        _period(),
+        (_posting("ordinary", 100),),
+    )
+    assert_that(result.contribution == Fraction(51, 4))
