@@ -302,6 +302,44 @@ made again for each period. This calculation uses the charge percentage
 on salary. It does not add a separate general guarantee, calculate
 employee deductions, set a remittance date or apply a prior-year credit.
 
+## Check a Queensland accumulation row
+
+For an independently reviewed accumulation member, pass `membership`
+to the [period calculation](#queensland-contributions-on-period-salary).
+This checks the employer and arrangement against a specific row of
+the [2023 schedule](../conductor/tracks/workforce-source-coverage_20261106/plan.md#queensland-employer-rows--19-december-2026).
+Omitting the argument leaves the arrangement entirely caller-supplied.
+
+| Evidence declared by `basis` | Non-casual options | Casual options |
+| --- | --- | --- |
+| `statutory_hhs` — statutory Hospital and Health Service | Part 1 other | Part 1 casual |
+| `qas_service_officer` — Queensland Ambulance Service officer | Part 1 other | Part 1 casual |
+| `griffith_approved` — Griffith University approval | Comprehensive | Basic or comprehensive |
+| `cqu_approved` — Central Queensland University approval | Basic or comprehensive | Basic |
+| `cqu_2014_transfer` — qualifying Central Queensland University transfer | Basic or comprehensive | Excluded from this row |
+
+For example, suppose the fictional release and the preceding payment
+example cover an approved non-casual Griffith University member whose
+actual comprehensive rate is 5%.
+
+```python
+from microcosting_healthworkforce.workbook_superannuation import QueenslandAccumulation
+
+row = QueenslandAccumulation(
+    employer="Griffith University", basis="griffith_approved", casual=False
+)
+result = case.cost_payments(raw_sources, release, period, payments, membership=row)
+```
+
+Use the exact legal employer in the rate and the membership record.
+Verify the statutory HHS identity separately. Do not infer it from a
+hospital name. Record the appointment, approvals, membership, election,
+transfers and dates in the review referenced by `coverage_evidence`.
+The `arrangements` property lists candidates. Even a single candidate
+needs evidence of the actual terms. Keep the declaration with the
+result. The rule citation records the schedule page, basis and status.
+Defined benefits and altered terms remain outside this check.
+
 ## Queensland one-off contribution comparison
 
 Use `QueenslandTopUp` for the [historical non-police example](../conductor/reviews/psa-prior-provenance-20261106.md#why-the-queensland-figures-cannot-be-added).

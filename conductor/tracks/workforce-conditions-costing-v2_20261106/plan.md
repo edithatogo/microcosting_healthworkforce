@@ -1008,6 +1008,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] [Reconcile dated general superannuation payments across cap windows](#payments-across-cap-windows--19-december-2026).
   - [x] [Reconcile the one-off Queensland adjustment after employer credits](#queensland-adjustment-replay--19-december-2026).
   - [x] [Price Queensland period salary on the applicable contribution bases](#queensland-period-salary-replay--19-december-2026).
+  - [x] [Check Queensland accumulation arrangements against the employer schedule](#queensland-accumulation-check--19-december-2026).
   - [x] [Price NT clinical advice periods and assess exceptional workplace returns](#nt-clinical-advice-replay--19-december-2026).
   - [x] [Price a reviewed minimum engagement directly from an hourly quote](#direct-hourly-minimum-replay--19-december-2026).
   - [x] [Bind a dated annual example to one allowance amount](#dated-allowance-example-replay--19-december-2026).
@@ -5995,3 +5996,22 @@ unclassified payment. Both the default and combined salary and
 superannuation exports matched the prior installation byte for byte.
 The 65 focused tests, Ruff, strict typing and Bandit passed.
 No real appointment, employee contribution or payment was verified.
+
+### Queensland accumulation check — 19 December 2026
+
+At `d2d23bf` the [optional membership argument](../../../docs/period_contributions.md#check-a-queensland-accumulation-row)
+checks the declaration against the payroll employer and the requested
+arrangement. The existing ledger still checks dates, verified source
+scope and the calculation. It does not infer a member's choice.
+
+A clean Python 3.15.2 wheel crossed nine valid employee categories
+with seven price scenarios. On $1,000 ordinary salary and a $100
+shift loading the 24 compatible cases returned $140.25 for part 1,
+$121 for basic and comprehensive rates through 4%, and $127.50 for
+comprehensive at 5%. All 39 incompatible choices failed. A casual
+transfer declaration failed before pricing. The [source check](../workforce-source-coverage_20261106/plan.md#queensland-employer-rows--19-december-2026)
+retained the distinction between approval and election.
+
+The two workbook exports matched the preceding installation byte
+for byte. The 76 focused tests and one additional Griffith test passed
+with Ruff, strict typing and Bandit. No appointment was qualified.
