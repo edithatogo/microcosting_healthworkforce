@@ -4872,3 +4872,27 @@ between levels was created. These clauses use annual movement for
 full-time staff. Check acquired and used skills and, for the nursing
 case, knowledge gained in practice. Preserve any employer-specific
 evidence about credited service and the effective date.
+
+### Annualised wage evidence — 19 December 2026
+
+The retained [MA000027 edition](../../reviews/workforce-national-award-sources.json)
+matched its registered HTML digest. The review covered clauses 22.1,
+22.2 and J.4.4 for the [cycle and comparison checks](../../../docs/annualised_pay.md#separate-cycle-limits).
+The following are evidence requirements for this edition's replay.
+
+- Check the written arrangement, parties, components, covered provisions,
+  calculation assumptions and the separate limits for ordinary penalty
+  hours and overtime. Check full-time status and the specified support
+  services Levels 8–9 or health professional Levels 2–4.
+- For J.4.4 check the existing arrangement and previous Level 2
+  classification by 30 September 2026. The candidate supports cycles from
+  1 October 2026. Review a cycle crossing the transition separately.
+- Verify actual starts, finishes, unpaid breaks and acknowledgement each
+  pay period or roster cycle. Record extra hours and separate payments.
+- Check each 12-month interval from commencement or the shorter interval
+  to the first applicable end. Retain evidence for any termination date.
+  Review clause 22.2(b)'s 14-day shortfall payment requirement separately.
+
+The [replay](../workforce-conditions-costing-v2_20261106/plan.md#annualised-wage-replay--19-december-2026)
+used fictional appointments. Neither the source's unresolved applicability
+nor the agreement-specific evidence requirements changed.
