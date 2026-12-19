@@ -4923,3 +4923,30 @@ pending assessments need individual review.
 The [worked example](../../../docs/unit_quote_cli.md#community-language-allowance)
 uses a fictional appointment. The [replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-community-language-replay--19-december-2026)
 retains both unverified appointment scopes and all comparison flags.
+
+### NT health duty evidence — 19 December 2026
+
+Checked the retained [NT general agreement](../../reviews/workforce-nt-public-role-sources.json)
+against its registered digest. Schedule 3 (PDF p. 165) requires Department
+of Health employment, United Workers Union membership or eligibility,
+and a listed classification. Keep actual appointment coverage unresolved.
+
+- Schedule 3 clause 8.10 (PDF p. 175) requires sonographer duties and a
+  minimum fifth P2 increment. Confirm the row interpretation and current
+  progression independently. Skills count as salary, including under
+  clause 12.1 (PDF p. 178). Verify overtime eligibility, ceilings and
+  any other inclusions separately.
+- Clause 8.8(b) (PDF p. 174) requires a Post Mortem Assistant with the
+  Diploma in Mortuary Hygiene and Technology from the Royal Institute
+  of Public Health and Hygiene, London, or an equivalent recognised by
+  the Commissioner. Verify income-based, non-lump treatment before using
+  35.5. Keep the separate events in 8.7 and 8.8(a) out of this amount.
+- Poppler and MuPDF agreed on the 24 professional rows across five
+  columns and both five-column annual amounts in Schedule 11 (PDF
+  pp. 237 and 243). For 2026 review clauses 35.3(b), 35.5 and 35.8
+  (PDF pp. 39–40). Reconcile 13 August with the supplied first full
+  fortnight on or after 10 August.
+
+The [worked example](../../../docs/unit_quote_cli.md#nt-health-duties)
+uses synthetic reviews. The [installed checks](../workforce-conditions-costing-v2_20261106/plan.md#nt-health-duty-replay--19-december-2026)
+preserve the published comparison rows without granting applicability.
