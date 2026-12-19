@@ -5056,3 +5056,33 @@ with these additional decisions for the [same-day comparison](../../../docs/unit
 The [two comparison bases](../workforce-conditions-costing-v2_20261106/plan.md#nt-separate-attendance-replay--19-december-2026)
 differ on short returns. Record which basis applies before using an
 amount. The register still leaves actual appointments unresolved.
+
+### Price checks against page images — 19 December 2026
+
+- [x] Verify all OCR and image exceptions and check the 45 added amounts.
+
+At `dca1ecf10b0f`, 99 source files matched their registered hashes.
+The [installed selection](../workforce-conditions-costing-v2_20261106/plan.md#price-comparison-with-the-same-options--19-december-2026)
+uses 82 of them for 5,221 wage and allowance amounts. Each of the
+[previous 5,176 amounts](#price-source-check--18-december-2026)
+retained its source hash, row identifier, trigger, unit, value and citation.
+
+Codex transcribed the 511 OCR results and 62 other image exceptions
+from 36 pages rendered with MuPDF. All 573 matched as decimals in
+row order. For example, the South Australian technical table prints
+the same figure for two different adult steps. The Tasmanian ambulance
+table separates December 2025 salaries from those triggered by
+registration. Both distinctions matter when selecting a rate.
+
+The other 4,603 amounts retain their earlier source checks. A fresh
+extraction of the held MA000027 HTML confirmed 13 weekly and hourly
+pairs and 19 Schedule D amounts against the cited rows, units and
+dates. Twelve pairs are [retained minimum comparisons](#health-professional-retained-minimum-evidence--19-december-2026).
+The tool allowance retains its July 2024 trigger. Board and lodging
+entries are deductions.
+
+The private record links the originals, page images, transcriptions,
+method and unresolved conditions. Its manifest SHA-256 is
+`47fbdb6c6bd90121daac0b20b41c66217ad03e8918d225feb7b0d50f3449469a`.
+This was an AI-assisted source check. Individual eligibility, pay
+periods and wider rule review remain open. No rate changed.
