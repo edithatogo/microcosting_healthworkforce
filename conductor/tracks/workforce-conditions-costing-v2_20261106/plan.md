@@ -1019,6 +1019,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
+    - [x] [Reconcile ordinary duty, shift premiums, overtime and breaks](#sa-scientist-duty-costs--19-december-2026).
     - [x] [Price part-time ordinary hours, extensions and agreed overtime](#sa-scientist-part-time-costs--19-december-2026).
     - [x] [Link repeat recall guarantees, actual work and next-shift recovery](#sa-scientist-recall-costs--19-december-2026).
     - [x] [Combine SA scientist overtime bouts, calendar rates and daily rounding](#sa-scientist-daily-cash--19-december-2026).
@@ -6291,3 +6292,26 @@ and pinned results matched for MS2 increment 1. A stale pin, early
 knowledge date, missing agreement and unverified window each failed
 before output. All appointments, agreements and calendar cases were
 synthetic. Mixed duties and break compliance still need separate work.
+
+### SA scientist duty costs — 19 December 2026
+
+At `624d785`, 37 focused tests passed on Python 3.15.2 along with
+Ruff, strict typing and Bandit. Two initial cases reported a rounding
+decision before the missing break. The combined timeline now checks
+breaks first and shares the checked daily intervals and rates.
+
+The installed wheel matched 176 hand calculations, with 16 scenarios
+at each of 11 pay points. Snapshot and dated base charges agreed.
+The [combined ledger](../../reviews/sa-scientist-overtime-capability-20261106.md#combined-scientist-duty--19-december-2026)
+covered standard and split work, five hours exactly, holiday overlap,
+agreed leave, ordinary and permanent night duty, part-time hours
+and both Adelaide clock changes. All 66 invalid inputs failed.
+The overnight regression also changed salary at midnight while
+preserving the break clock.
+
+All 11 CLI examples matched the API. All 33 earlier full-time,
+part-time and recall outputs were byte-identical. Direct, dated
+and pinned MS2 increment 1 output agreed. A stale pin, early knowledge
+date, 29-minute gap and unverified history failed without output.
+See the [source review](../workforce-source-coverage_20261106/plan.md#scientist-duty-evidence--19-december-2026)
+for the remaining applicability checks. All rosters were synthetic.

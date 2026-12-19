@@ -359,3 +359,71 @@ With fictional hourly rates of AUD 50 ordinary, AUD 40 capped and AUD 1
 extra per worked hour, the first convention gives AUD 375 ordinary salary,
 AUD 60 overtime and AUD 8.50 extra. The second gives AUD 400, AUD 30
 and AUD 8.50. The totals are AUD 443.50 and AUD 438.50 respectively.
+
+## Combined scientist duty — 19 December 2026
+
+Price one complete ordinary roster with any preceding or following
+authorised overtime, or check a duty composed entirely of overtime.
+
+```sh
+microcosting-healthworkforce-v2 --release release.json \
+  --sa-scientist-duty duty.json --output cost.json
+```
+
+Supply `days` in Adelaide date order. Each entry uses the
+[daily request](#submit-one-complete-day) for one calendar day.
+An overnight duty needs two consecutive windows with different IDs,
+the same worker and one calendar covering both dates. Salary conditions
+and overtime tiers follow their own dates. Every date must contain work.
+
+- For full-time work, put only overtime in each daily window and all
+  paid ordinary intervals in `ordinary`. Each ordinary interval has
+  a unique `interval_id`, `starts_at` and `ends_at` with offsets.
+  Confirm an empty overtime window with `no_exposure_confirmed`.
+  A full ordinary shift comprises 7½ actual hours.
+- For a [part-time day](#part-time-scientist-days--19-december-2026),
+  include all actual work in the daily window and supply an empty
+  `ordinary` array. The calculation reuses the ordinary portion and
+  charges the base once.
+- Set `roster` to `standard`, `approved_shift` or `overtime_only`.
+  Use `standard` for weekday ordinary work from 08:00 to 19:00 with
+  a 30 to 60 minute meal gap. Record approval, completeness, any
+  shift classification and payment choices in `review`. Check ordinary
+  hours averaging, appointment scope, paid breaks, recalls, rest
+  overrides and separate meal allowances outside this calculation.
+- Set `gaps` to `all_gaps_unpaid` only when verified. For this
+  comparison, a single unpaid gap of at least 30 minutes starts a
+  new block. Shorter gaps do not add worked minutes or reset the
+  clock. Count the whole block if any work touches a weekend or
+  public holiday, including a partial holiday. A block over five
+  worked hours then stops for review. This conservative check spans
+  midnight and switches between ordinary and overtime work.
+
+### Ordinary premiums and leave
+
+Use the complete approved shift's local start and end to identify
+afternoons and nights under [clause 6.3](https://www.saet.sa.gov.au/app/uploads/2025/11/279p.pdf#page=14).
+Ordinary times within the weekday span alone earn no shift loading.
+A qualifying afternoon can finish at midnight. Night duty finishes
+after midnight by 08:00. The regular loading is 15%. For a reviewed
+permanent night basis, set `permanent_night` to `night_only`,
+`over_four_weeks` or `under_one_third_off` for 30%. Under
+`employee_request` the example keeps 15%. Omit this field on other
+shifts. Check the qualifying history before making that selection.
+
+Weekend ordinary time adds 50%. Holiday time takes precedence and
+adds 150%, or 50% with equal leave when `holiday_leave_agreement`
+records the request and agreement. Select `premium_method` explicitly.
+Use `calendar_first` to apply a weekend or holiday loading alone on
+the affected portion. Use `calendar_plus_shift` to add the shift
+loading as well. These are comparison assumptions. Both use uncapped
+ordinary salary. Only the separate overtime calculation uses the
+MS1 ceiling for MS2. The output retains both daily ledgers and the
+ordinary portions. Use the combined total once.
+
+For example, on Saturday work 08:00 to 12:00 and 12:30 to 16:00,
+then work overtime to 17:30. The second block reaches exactly five
+hours. With a fictional AUD 50 ordinary rate, AUD 40 overtime basis
+and AUD 1 extra per worked hour, the total is AUD 691.50. It includes
+AUD 375 salary, AUD 187.50 weekend premium, AUD 120 overtime and
+AUD 9 extra. One more minute without a qualifying break stops pricing.
