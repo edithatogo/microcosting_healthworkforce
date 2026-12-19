@@ -15,6 +15,7 @@ from microcosting_healthworkforce.costing import (
     CostRelease,
     CostResult,
     FrozenModel,
+    RatePeriod,
     ResourceUse,
     cost_dynamic,
     cost_static,
@@ -135,10 +136,10 @@ class ContributionAlternative(FrozenModel):
         if (
             not self.alternative_id.strip()
             or len(set(self.bases)) != len(self.bases)
-            or any(not name.strip() for name in self.bases)
+            or any(not name or name != name.strip() for name in self.bases)
             or len({f.factor_id for f in self.factors}) != len(self.factors)
         ):
-            msg = "Contribution alternative needs unique nonblank bases and factors"
+            msg = "Contribution alternative needs unique, trimmed bases and factors"
             raise ValueError(msg)
         previous: datetime | None = None
         for factor in sorted(self.factors, key=lambda f: _utc(f.starts_at)):
@@ -278,6 +279,25 @@ def _require_source(
             raise ValueError(msg)
 
 
+def contribution_rates(
+    release: CostRelease,
+    period: ContributionPeriod,
+) -> list[RatePeriod]:
+    """Find the resource's rate scope over the requested contribution period."""
+    start, end = _utc(period.starts_at), _utc(period.ends_at)
+    rates = [
+        r
+        for r in release.rates
+        if r.resource_id == period.resource_id
+        and r.starts_at < end
+        and (r.ends_at is None or r.ends_at > start)
+    ]
+    if not rates:
+        msg = "No resource rate scope for contribution period"
+        raise ValueError(msg)
+    return rates
+
+
 def _prepare(
     release: CostRelease,
     period: ContributionPeriod,
@@ -294,16 +314,7 @@ def _prepare(
         msg = "Match the contribution rule currency and required payment dates"
         raise ValueError(msg)
     start, end = _utc(period.starts_at), _utc(period.ends_at)
-    rates = [
-        r
-        for r in release.rates
-        if r.resource_id == period.resource_id
-        and r.starts_at < end
-        and (r.ends_at is None or r.ends_at > start)
-    ]
-    if not rates:
-        msg = "No resource rate scope for contribution period"
-        raise ValueError(msg)
+    rates = contribution_rates(release, period)
     required = {name for a in rule.alternatives for name in a.bases}
     if not paid_basis and any(required - r.components.keys() for r in rates):
         msg = "Contribution base component is missing; supply explicit zeros if known"
@@ -624,6 +635,30 @@ class PaidContributionCost:
     allowance_reconciliations: tuple[AllowancePaymentReconciliation, ...] = ()
 
 
+def ordered_payments(
+    period: ContributionPeriod,
+    payments: tuple[ContributionPayment, ...],
+) -> tuple[ContributionPayment, ...]:
+    """Validate the whole posting history before splitting it across windows."""
+    start, end = _utc(period.starts_at), _utc(period.ends_at)
+    payments = tuple(
+        ContributionPayment.model_validate(payment.model_dump()) for payment in payments
+    )
+    if len({p.payment_id.strip() for p in payments}) != len(payments):
+        msg = "Duplicate contribution payment identity"
+        raise ValueError(msg)
+    for payment in payments:
+        if (
+            payment.component != payment.component.strip()
+            or payment.resource_id != period.resource_id
+            or payment.allocation_id != period.allocation_id
+            or not start <= _utc(payment.paid_at) < end
+        ):
+            msg = "Payment does not match the contribution period or scope"
+            raise ValueError(msg)
+    return tuple(sorted(payments, key=lambda p: (_utc(p.paid_at), p.payment_id)))
+
+
 def cost_contribution_payments(
     release: CostRelease,
     period: ContributionPeriod,
@@ -643,22 +678,10 @@ def cost_contribution_payments(
         msg = "Allowance jurisdiction, employer or classification differs from payroll"
         raise ValueError(msg)
     payments += tuple(item.payment for item in reconciled)
-    payments = tuple(
-        ContributionPayment.model_validate(payment.model_dump()) for payment in payments
-    )
-    if len({p.payment_id for p in payments}) != len(payments):
-        msg = "Duplicate contribution payment identity"
+    payments = ordered_payments(period, payments)
+    if any(p.component == rule.component for p in payments):
+        msg = "Payment does not match the contribution period or scope"
         raise ValueError(msg)
-    for payment in payments:
-        if (
-            payment.resource_id != period.resource_id
-            or payment.allocation_id != period.allocation_id
-            or not start <= _utc(payment.paid_at) < end
-            or payment.component == rule.component
-        ):
-            msg = "Payment does not match the contribution period or scope"
-            raise ValueError(msg)
-    payments = tuple(sorted(payments, key=lambda p: (_utc(p.paid_at), p.payment_id)))
     rows: list[PaidContributionRow] = []
     totals: list[ContributionTotal] = []
     for alternative in sorted(rule.alternatives, key=lambda a: a.alternative_id):
