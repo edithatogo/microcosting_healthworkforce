@@ -18,11 +18,19 @@ from microcosting_healthworkforce.conditions import (
     EmploymentBasis,
     PayrollSalaryDivisor,
 )
-from microcosting_healthworkforce.conditions_cli import SaScientistRun, main
+from microcosting_healthworkforce.conditions_cli import (
+    SaScientistRecallRun,
+    SaScientistRun,
+    main,
+)
 from microcosting_healthworkforce.roster_costing import HolidayCalendar, PartDayHoliday
 from microcosting_healthworkforce.sa_scientist_overtime import (
     SaScientistDay,
     cost_sa_scientist_overtime,
+)
+from microcosting_healthworkforce.sa_scientist_recall import (
+    SaScientistRecall,
+    cost_sa_scientist_recall,
 )
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.started_units import ExposureInterval
@@ -309,3 +317,218 @@ def test_invalid_mixed_rate_cli_leaves_no_output(tmp_path: Path) -> None:
             ],
         )
     assert_that(not out.exists())
+
+
+_LAST = datetime(2026, 6, 1, 17, tzinfo=_ZONE)
+_NEXT = datetime(2026, 6, 2, 8, tzinfo=_ZONE)
+
+
+def _case(*calls: tuple[int, int], **options: object) -> SaScientistRecall:
+    """Return times in minutes after the end of Monday's ordinary shift."""
+    day = _day(_MON, (600, 30))
+    intervals = tuple(
+        ExposureInterval(
+            interval_id=f"r{i}",
+            starts_at=_LAST + timedelta(minutes=offset),
+            ends_at=_LAST + timedelta(minutes=offset + duration),
+        )
+        for i, (offset, duration) in enumerate(calls)
+    )
+    gap = day.window.model_copy(
+        update={"starts_at": _LAST, "ends_at": _NEXT, "intervals": intervals},
+    )
+    paid = tuple(
+        ExposureInterval(
+            interval_id=f"p{i}",
+            starts_at=_NEXT + timedelta(minutes=a),
+            ends_at=_NEXT + timedelta(minutes=b),
+        )
+        for i, (a, b) in enumerate(((0, 240), (270, 480)))
+    )
+    shift = day.window.model_copy(
+        update={
+            "window_id": "roster",
+            "starts_at": _NEXT,
+            "ends_at": paid[-1].ends_at,
+            "valued_on": _NEXT.date(),
+            "intervals": paid,
+        },
+    )
+    calendar = day.calendar.model_copy(
+        update={"effective_to": _NEXT.date() + timedelta(days=1)},
+    )
+    fields: dict[str, object] = {
+        "gap": gap,
+        "following": shift,
+        "calendar": calendar,
+        "scope": "authorised_full_time_workplace_recalls_only",
+        "minimum": "elapsed_from_start_daily_tail_at_last_rate",
+        "method": "previous_commencement_half_open_v1",
+        "action": "normal",
+    }
+    fields.update(options)
+    return SaScientistRecall.model_validate(fields)
+
+
+def test_rolling_chain_and_anchor_keep_actual_work_and_one_base(tmp_path: Path) -> None:
+    """Three ten-minute calls can yield one or two guarantees."""
+    args = ((500, 10), (260, 10), (380, 10))
+    case = _case(*args)
+    release = _release()
+    result = cost_sa_scientist_recall(release, case)
+    assert_that(result.worked_hours == Fraction(1, 2))
+    assert_that(result.cash == Fraction(180))
+    assert_that(result.salary_adjustment == Fraction(155))
+    assert_that(result.payment_hours == Fraction(3))
+    assert_that(
+        result.rest.ignored_for_rest and result.rest.longest_gap_hours < Fraction(8),
+    )
+    assert_that(result.roster_cost == Fraction(765, 2))
+    assert_that(result.total == Fraction(563))
+    anchored = cost_sa_scientist_recall(
+        release,
+        _case(*args, method="first_commencement_half_open_v1"),
+    )
+    assert_that(anchored.payment_hours == Fraction(6))
+    assert_that(anchored.total - result.total == Fraction(180))
+    assert_that(anchored.rest == result.rest)
+    rates, request, output = (tmp_path / k for k in ("release", "case", "cost"))
+    rates.write_text(release.model_dump_json())
+    request.write_text(case.model_dump_json())
+    assert_that(
+        main(
+            [
+                "--release",
+                str(rates),
+                "--sa-scientist-recall",
+                str(request),
+                "--output",
+                str(output),
+            ],
+        )
+        == 0,
+    )
+    run = TypeAdapter(SaScientistRecallRun).validate_json(output.read_bytes())
+    assert_that(run.request_sha256 == sha256(request.read_bytes()).hexdigest())
+    assert_that(run.result == result)
+
+
+def test_previous_start_equality_and_partial_tail() -> None:
+    """At the exact boundary a new guarantee starts. A repeat earns only its excess."""
+    release = _release()
+    boundary = cost_sa_scientist_recall(release, _case((60, 30), (240, 30)))
+    assert_that(
+        boundary.payment_hours == Fraction(6) and boundary.cash == Fraction(360),
+    )
+    tail = cost_sa_scientist_recall(release, _case((60, 30), (230, 18)))
+    assert_that(tail.worked_hours == Fraction(4, 5))
+    assert_that(tail.payment_hours == Fraction(13, 4))
+    assert_that(tail.cash == Fraction(195))
+
+
+def test_rest_threshold_counts_excluded_work_and_never_the_minimum() -> None:
+    """Two recalls fill three actual hours. Morning release protects only paid time."""
+    release = _release()
+    below = cost_sa_scientist_recall(release, _case((340, 90), (450, 89)))
+    assert_that(below.rest.ignored_for_rest)
+    result = cost_sa_scientist_recall(
+        release,
+        _case((340, 90), (450, 90), action="released"),
+    )
+    assert_that(
+        result.worked_hours == Fraction(3) and result.payment_hours == Fraction(13, 4),
+    )
+    assert_that(result.rest.longest_gap_hours == Fraction(6))
+    assert_that(result.rest.protected_hours == Fraction(2))
+    assert_that(result.rest.ordinary_hours == Fraction(11, 2))
+    assert_that(result.roster_cost == Fraction(765, 2))
+    assert_that(result.cash == Fraction(195))
+    with pytest.raises(ValueError, match="rest"):
+        cost_sa_scientist_recall(release, _case((340, 90), (450, 90)))
+
+
+def test_earlier_eight_hour_gap_is_sufficient() -> None:
+    """A late finish alone cannot establish a missed consecutive rest period."""
+    result = cost_sa_scientist_recall(_release(), _case((480, 200)))
+    assert_that(result.rest.longest_gap_hours == Fraction(8))
+    assert_that(result.rest.protected_hours == 0)
+    assert_that(result.cash == Fraction(200))
+
+
+def test_directed_return_counts_protection_after_release_and_skips_breaks() -> None:
+    """One directed hour replaces one straight-time salary, with 6.5 hours protected."""
+    case = _case(
+        (300, 240),
+        action="directed",
+        directed_until=_NEXT + timedelta(hours=1),
+        directed_basis="ordinary_salary",
+    )
+    result = cost_sa_scientist_recall(_release(), case)
+    assert_that(result.rest.directed_hours == 1)
+    assert_that(result.rest.protected_hours == Fraction(13, 2))
+    assert_that(result.rest.ordinary_hours == 0)
+    assert_that(result.roster_cost == Fraction(865, 2))
+    assert_that(result.cash == Fraction(240))
+    assert_that(result.total == Fraction(1353, 2))
+
+
+def test_only_actual_hours_advance_the_daily_tier() -> None:
+    """The fourth hour of actual work pays double."""
+    result = cost_sa_scientist_recall(_release(), _case((30, 240)))
+    assert_that(result.cash == Fraction(260))
+    assert_that(result.total == Fraction(1293, 2))
+
+
+def test_incomplete_or_conflicting_evidence_fails_before_output() -> None:
+    """Reject continuous duty, crossing a shift and an unsupported direction."""
+    release = _release()
+    for case in (
+        _case((0, 20)),
+        _case((800, 10)),
+        _case((360, 45), (370, 35)),
+        _case((60, 20), action="directed"),
+        _case(
+            (360, 180),
+            action="directed",
+            directed_until=_NEXT + timedelta(minutes=250),
+            directed_basis="ordinary_salary",
+        ),
+    ):
+        with pytest.raises(ValueError, match=r"continuous|overlap|rest|directed"):
+            cost_sa_scientist_recall(release, case)
+    case = _case((60, 20))
+    other = case.following.model_copy(update={"resource_id": "other"})
+    with pytest.raises(ValueError, match="roster"):
+        cost_sa_scientist_recall(release, case.model_copy(update={"following": other}))
+
+
+def test_minimum_reprices_at_midnight_with_dated_salary_and_holiday() -> None:
+    """One actual hour before midnight, two guaranteed holiday hours after it."""
+    release = _release()
+    salary, *other = release.conditions
+    first = salary.model_copy(update={"effective_to": _NEXT.date()})
+    second = salary.model_copy(
+        update={
+            "effective_from": _NEXT.date(),
+            "condition_id": "next-salary",
+            "value": Decimal(116568),
+        },
+    )
+    release = release.model_copy(update={"conditions": (first, second, *other)})
+    case = _case((360, 60))
+    with pytest.raises(ValueError, match="salary"):
+        cost_sa_scientist_recall(release, case)
+    midnight = _NEXT.replace(hour=0)
+    part = PartDayHoliday(starts_at=midnight, ends_at=midnight + timedelta(hours=2))
+    case = case.model_copy(
+        update={
+            "calendar": case.calendar.model_copy(update={"part_day_holidays": (part,)}),
+            "following": case.following.model_copy(update={"quote_id": "next-salary"}),
+        },
+    )
+    result = cost_sa_scientist_recall(release, case)
+    before, after = result.days
+    assert_that(before.worked_hours == 1 and before.cash == Fraction(60))
+    assert_that(after.worked_hours == 0 and after.cash == Fraction(200))
+    assert_that(result.roster_cost == Fraction(915, 2))
+    assert_that(result.total == Fraction(1437, 2))
