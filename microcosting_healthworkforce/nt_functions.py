@@ -1,5 +1,5 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""NTPS Schedule 3 physical duties, salary differences and overtime."""
+"""NTPS Schedule 3 physical duties, salary differences, shifts and overtime."""
 
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
@@ -30,6 +30,11 @@ from microcosting_healthworkforce.nt_standby import (
     NTStandbyResult,
     price_nt_standby,
 )
+from microcosting_healthworkforce.overtime_intervals import (
+    check_calendar_source,
+    duty_cuts,
+    holiday_at,
+)
 from microcosting_healthworkforce.recall_windows import uncovered_intervals
 from microcosting_healthworkforce.started_units import ExposureInterval, TimedExposure
 from microcosting_healthworkforce.unit_quotes import (
@@ -40,6 +45,7 @@ from microcosting_healthworkforce.unit_quotes import (
     UnitQuoteResult,
     price_units,
 )
+lazy from microcosting_healthworkforce.roster_costing import HolidayCalendar
 
 # Schedule 11 Part A, PDF p. 239. Reviewed rows are independent across grades.
 _SALARIES = {
@@ -816,3 +822,274 @@ def price_nt_roster(
         rest = _rest_pay(release, ot, request.rest, visits)
         total += rest.prices.total
     return NTRosterResult(overtime, standby, rest, total)
+
+
+# Only the extra payment under clause 72 and Schedule 3 clauses 9 and 13.
+_MAX_SPECIAL_SHIFTS = 2
+_PREMIUM = {
+    "day": Fraction(),
+    "afternoon": Fraction(3, 20),
+    "night": Fraction(1, 4),
+    "continuous_night": Fraction(3, 10),
+    "saturday": Fraction(1, 2),
+    "sunday": Fraction(1),
+    "holiday": Fraction(3, 2),
+}
+
+
+class _OrdinaryShift(TimedExposure):
+    """A single ordinary attendance including its paid meal."""
+
+    shift_id: str
+    unpaid_breaks: tuple[TimedExposure, ...] = ()
+    variation_evidence: str | None = None
+    night_basis: Literal["ordinary", "over_four_weeks"] | None = None
+
+    @model_validator(mode="after")
+    def review_hours(self) -> Self:
+        """Keep the normal paid break and require agreement for variations."""
+        duration = self.ends_at - self.starts_at
+        if duration >= timedelta(days=1):
+            msg = "Supply an ordinary shift shorter than one day"
+            raise ValueError(msg)
+        if (
+            duration != timedelta(hours=8) or self.unpaid_breaks
+        ) and not self.variation_evidence:
+            msg = "Review any change from eight paid hours including the paid meal"
+            raise ValueError(msg)
+        cursor = self.starts_at
+        for p in self.unpaid_breaks:
+            if p.starts_at <= cursor or p.ends_at >= self.ends_at:
+                msg = "Separate unpaid breaks with work inside the shift"
+                raise ValueError(msg)
+            cursor = p.ends_at
+        return self
+
+
+class NTHealthShiftsRequest(NTHealthScope):
+    """A reviewed PH2 roster with a separate, source-bound holiday calendar."""
+
+    mode: Literal["nt_health_shifts"]
+    base_point: _Point
+    weekly_minutes: Literal[2205, 2280]
+    full_time_verified: Verified
+    no_agency_override: Verified
+    other_salary_inclusions_excluded: Verified
+    quantity_kind: Literal["analyst_assumption", "observed_use"]
+    history_complete: Verified
+    roster_review: str
+    premium_basis: Literal["substitution_holiday_first"]
+    holidays: HolidayCalendar
+    shifts: tuple[_OrdinaryShift, ...] = Field(min_length=1)
+    whole_shift_ids: tuple[str, ...] = ()
+
+    @model_validator(mode="after")
+    def check_shifts(self) -> Self:
+        """Apply a complete Darwin calendar to distinct ordered attendances."""
+        if self.holidays.timezone != _DARWIN.key:
+            msg = "Use an Australia/Darwin holiday calendar"
+            raise ValueError(msg)
+        if (
+            len({s.shift_id.strip() for s in self.shifts}) != len(self.shifts)
+            or len(set(self.whole_shift_ids)) != len(self.whole_shift_ids)
+            or any(a.ends_at >= b.starts_at for a, b in pairwise(self.shifts))
+        ):
+            msg = "Use distinct IDs and separate ordered shifts"
+            raise ValueError(msg)
+        if self.shifts[0].starts_at < datetime(
+            2026,
+            2,
+            6,
+            tzinfo=_DARWIN,
+        ) or self.shifts[-1].ends_at > datetime(2027, 1, 1, tzinfo=_DARWIN):
+            msg = "Require 2026 health shifts within the PH2 comparison window"
+            raise ValueError(msg)
+        return self
+
+
+@dataclass(frozen=True)
+class NTShiftSegment:
+    """One dated ordinary portion with at most one additional rate."""
+
+    shift_id: str
+    starts_at: datetime
+    ends_at: datetime
+    premium: str
+    extra_rate: Fraction
+    paid_hours: Fraction
+    top_up_hours: Fraction
+    whole_shift_day: date | None
+
+
+@dataclass(frozen=True)
+class NTHealthShiftsResult:
+    """Additional pay alone, with the dated quote for every portion."""
+
+    request: NTHealthShiftsRequest
+    segments: tuple[NTShiftSegment, ...]
+    prices: UnitQuoteResult
+
+
+@dataclass(frozen=True)
+class _PaidPart:
+    start: datetime
+    end: datetime
+    day: date
+    kind: str
+
+    @property
+    def duration(self) -> timedelta:
+        return self.end - self.start
+
+
+def _paid_parts(shift: _OrdinaryShift, calendar: HolidayCalendar) -> list[_PaidPart]:
+    cuts = duty_cuts(shift, calendar)
+    breaks = [(p.starts_at, p.ends_at) for p in shift.unpaid_breaks]
+    parts: list[_PaidPart] = []
+    for a, b in pairwise(cuts):
+        for start, end in uncovered_intervals(a, b, breaks):
+            day = start.astimezone(_DARWIN).date()
+            if holiday_at(start, calendar):
+                kind = "holiday"
+            elif day.weekday() == _SUNDAY:
+                kind = "sunday"
+            elif day.weekday() == _SATURDAY:
+                kind = "saturday"
+            else:
+                kind = "weekday"
+            parts.append(_PaidPart(start, end, day, kind))
+    return parts
+
+
+def _weekday_band(shift: _OrdinaryShift, parts: list[_PaidPart]) -> str:
+    night = timedelta()
+    for p in parts:
+        morning = datetime.combine(p.day, time(6), _DARWIN)
+        evening = datetime.combine(p.day, time(18), _DARWIN)
+        night += max(timedelta(), min(p.end, morning) - p.start)
+        night += max(timedelta(), p.end - max(p.start, evening))
+    majority = 2 * night > sum((p.duration for p in parts), timedelta())
+    if majority != (shift.night_basis is not None):
+        msg = "Supply reviewed night history only for a strict night majority"
+        raise ValueError(msg)
+    if majority:
+        return "continuous_night" if shift.night_basis == "over_four_weeks" else "night"
+    start = shift.starts_at.astimezone(_DARWIN).time()
+    if time(6) <= start < time(10):
+        return "day"
+    if time(10) <= start < time(18):
+        return "afternoon"
+    msg = "Shift start and hours do not establish a Schedule 3 band"
+    raise ValueError(msg)
+
+
+def _whole_shifts(
+    request: NTHealthShiftsRequest,
+    roster: dict[str, list[_PaidPart]],
+) -> dict[str, tuple[date, str]]:
+    """Apply the inclusive half-shift rule once per Sunday or holiday."""
+    choices = set(request.whole_shift_ids)
+    candidates: dict[date, dict[str, str]] = {}
+    seen: dict[date, int] = {}
+    for identity, parts in roster.items():
+        special = [p for p in parts if p.kind in {"holiday", "sunday"}]
+        if not special:
+            continue
+        dates = {(p.day, p.kind) for p in special}
+        if len(dates) != 1:
+            msg = "Review competing Sunday or holiday periods separately"
+            raise ValueError(msg)
+        day, kind = dates.pop()
+        seen[day] = seen.get(day, 0) + 1
+        if seen[day] > _MAX_SPECIAL_SHIFTS:
+            msg = "Review more than two shifts on one Sunday or holiday separately"
+            raise ValueError(msg)
+        if 2 * sum((p.duration for p in special), timedelta()) >= sum(
+            (p.duration for p in parts),
+            timedelta(),
+        ):
+            candidates.setdefault(day, {})[identity] = kind
+    eligible: dict[str, tuple[date, str]] = {}
+    for day, options in candidates.items():
+        if len(options) == 1:
+            selected = next(iter(options))
+        else:
+            picked = choices.intersection(options)
+            if len(picked) != 1:
+                msg = "Select one whole shift for competing qualifying attendances"
+                raise ValueError(msg)
+            selected = picked.pop()
+            choices.remove(selected)
+        eligible[selected] = (day, options[selected])
+    if choices:
+        msg = "Provide whole shift IDs only to resolve competing qualifying shifts"
+        raise ValueError(msg)
+    return eligible
+
+
+def price_nt_health_shifts(
+    release: UnitQuoteRelease,
+    request: NTHealthShiftsRequest,
+) -> NTHealthShiftsResult:
+    """Price one PH2 premium per paid interval plus any holiday premium balance."""
+    request = NTHealthShiftsRequest.model_validate(request.model_dump())
+    release = UnitQuoteRelease.model_validate(release.model_dump())
+    _check_ph2(release, request)
+    check_calendar_source(release, request.holidays)
+    roster = {s.shift_id: _paid_parts(s, request.holidays) for s in request.shifts}
+    whole = _whole_shifts(request, roster)
+    segments: list[NTShiftSegment] = []
+    quantities: list[QuoteQuantity] = []
+    unit_per_hour = Fraction(360, 313 * request.weekly_minutes)
+    for shift in request.shifts:
+        parts = roster[shift.shift_id]
+        band = _weekday_band(shift, parts)
+        special = whole.get(shift.shift_id)
+        paid_holiday = sum(
+            (
+                _hours(p.duration)
+                for p in parts
+                if (special[1] if special else p.kind) == "holiday"
+            ),
+            Fraction(),
+        )
+        balance = max(Fraction(), 4 - paid_holiday) if paid_holiday else Fraction()
+        for p in parts:
+            kind = special[1] if special else p.kind
+            if kind == "weekday":
+                kind = band
+            # Attribute a single floor to the first actual holiday portion.
+            top_up = Fraction()
+            if p.kind == "holiday":
+                top_up, balance = balance, Fraction()
+            hours = _hours(p.duration)
+            rate = _PREMIUM[kind]
+            quote = _salary(release, "PH2", request.base_point, p.day)
+            segments.append(
+                NTShiftSegment(
+                    shift.shift_id,
+                    p.start,
+                    p.end,
+                    kind,
+                    rate,
+                    hours,
+                    top_up,
+                    special[0] if special else None,
+                ),
+            )
+            quantities.append(
+                QuoteQuantity(
+                    quantity_id=f"shift-{len(segments)}",
+                    quote_id=quote.quote_id,
+                    unit=quote.unit,
+                    quantity=(hours + top_up) * rate * unit_per_hour,
+                    valued_on=p.day,
+                    quantity_kind=request.quantity_kind,
+                    basis=request.roster_review,
+                ),
+            )
+    return NTHealthShiftsResult(
+        request,
+        tuple(segments),
+        price_units(release, tuple(quantities)),
+    )

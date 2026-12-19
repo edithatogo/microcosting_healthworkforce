@@ -1918,6 +1918,57 @@ week and double overtime, the total is `6242687/11894` AUD. A direction
 to work until 09:00 instead gives one double hour and seven protected
 hours, raising the total to `6635495/11894` AUD.
 
+### NT ordinary shift premiums
+
+Use `nt_health_shifts` for **additional pay only** on reviewed full-time
+PH2 ordinary shifts in 2026. The annual salary, separate
+[38-hour allowance](#nt-shiftworker-salary-allowance), overtime and
+leave remain separate. The CLI returns one `prices` row per paid
+segment, in order. Add `prices.total` once. A zero-premium segment
+still needs a dated salary quote.
+
+1. Reuse the [PH2 scope and payroll calendar](#nt-special-functions).
+   Keep the health, commencement, full-time, agency and salary checks
+   and `quantity_kind`. Give one `base_point` and `weekly_minutes`
+   of 2205 or 2280. Set `history_complete` to true and record the
+   shiftworker, point, paid meal, roster and premium decisions in
+   `roster_review`. Confirm the [substitution assumption](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-ordinary-shift-evidence--19-december-2026)
+   with `premium_basis` set to `substitution_holiday_first`.
+2. Supply `holidays` as a separate complete `HolidayCalendar` for NT
+   in `Australia/Darwin`. Include its ID, locality, effective dates,
+   citation, reviewed source ID and SHA-256 in the release scope.
+   List whole holiday dates in `holidays.holidays` and any timed
+   intervals in `holidays.part_day_holidays`. End dates and times
+   are exclusive.
+3. List distinct `shifts` in time order with `shift_id`, `starts_at`
+   and `ends_at` including offsets. Keep the paid meal in the shift.
+   Include `variation_evidence` for departures from eight hours or
+   any additional `unpaid_breaks`. Give their starts and ends inside
+   the shift. Keep each attendance together and shorter than 24 hours.
+4. When more than half the paid time falls between 18:00 and 06:00,
+   give `night_basis` as `ordinary` or `over_four_weeks` after reviewing
+   the qualifying history. Otherwise omit it. A shift with no supported
+   start band and no night majority needs separate review.
+5. If two shifts both qualify for the same Sunday or holiday, name
+   exactly one of their IDs in `whole_shift_ids`. The other keeps its
+   actual segments. Omit the list when no decision is needed.
+
+In this [fictional example](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-ordinary-shift-replay--19-december-2026)
+18 August is a synthetic holiday. All shifts have ordinary night
+history. The table shows the additional hours at the PH2.2 base rate.
+
+| August 2026 in Darwin | Extra hours | Calculation |
+| --- | ---: | --- |
+| 12th 22:00 to 13th 06:00 | 2 | Apply 25% to two hours before and six after the salary change. |
+| 14th 16:00 to midnight | 2 | Six of eight hours fall in the night window. |
+| 15th 20:00 to 16th 04:00 | 8 | Exactly half falls on Sunday, so the whole shift qualifies. |
+| 17th 19:00 to 18th 03:00 | 7.25 | Five night hours at 25% plus four premium hours at 150% for three holiday hours. |
+
+With a 38-hour week the premium is `7555833/11894` AUD. The first
+half equivalent hour uses AUD 63,561 per year and the other 18.75 use
+AUD 65,468. The one-hour holiday balance appears in `top_up_hours`
+and leaves `paid_hours` unchanged.
+
 ### January recreation loading
 
 Use `nt_annual` with `kind` set to `recreation` only for **1 January

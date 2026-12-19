@@ -5141,3 +5141,37 @@ Use these checks with the [PH2 roster](../../../docs/unit_quote_cli.md#nt-health
 No real appointment, By-law 38 ceiling, holiday interaction or
 additional allowance was approved. The next roster comparison ends
 with that roster even if the required rest extends beyond it.
+
+### NT ordinary shift evidence — 19 December 2026
+
+Two readers agreed on eight pages of the [retained NTPS agreement](#nt-special-functions-evidence--19-december-2026)
+after normalising whitespace, running labels and the position of the
+Port Service Workers heading. Both reproduced all three PH2 rows on
+PDF p. 239. The [shift comparison](../../../docs/unit_quote_cli.md#nt-ordinary-shift-premiums)
+requires the following checks.
+
+- Check 35.5–6 (p. 39) and 69–72 (pp. 70–71). Use the dated annual
+  point times 6 divided by 313 and weekly hours. Keep the 38-hour
+  salary allowance separate. Confirm the shiftworker roster, other
+  penalties and any consolidated arrangement. The weekend additions
+  are 50% Saturday and 100% Sunday. The holiday addition is 150%,
+  with a four-hour minimum for that addition per attendance. Verify
+  the applicable declarations under 91 (p. 118).
+- Schedule 3 clause 9 (pp. 175–176) distinguishes starts from 06:00
+  to before 10:00 and from 10:00 to before 18:00. The latter adds
+  15%. A strict night majority overrides the start band and adds
+  25%. Review continuity exceeding four weeks for 30%, including
+  the provision for a break of up to two shifts. Check rotation,
+  ordinary hours, the paid half-hour meal and any variation.
+- Under 13.1 (p. 179) retain one attendance over a meal. At least
+  half on a Sunday or holiday qualifies the whole shift, limited to
+  one selection for that date. Check both shifts together. Review
+  competing special dates or more than two shifts separately.
+
+Clause 13.1(d) points to 8.10(b), which concerns sonographers on
+p. 175. Clause 72.1(d) points to Schedule 3 clause 9 for shift rates.
+The explicit comparison uses one addition per portion, holiday before
+Sunday, and uses credited holiday hours for the minimum. It counts
+paid time for the duration tests. Resolve the cross-reference, competing
+payments and actual roster facts before any payroll use. No appointment
+or real holiday calendar was approved.
