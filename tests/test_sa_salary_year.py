@@ -11,6 +11,7 @@ import pytest
 from pydantic import JsonValue, TypeAdapter
 
 from microcosting_healthworkforce import sa_salary_year
+from microcosting_healthworkforce.condition_candidates import PublishedWageCandidate
 from microcosting_healthworkforce.workbook_salaries import (
     SalaryComparison,
     SalaryEndpoint,
@@ -122,3 +123,46 @@ def test_private_replay(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
     with pytest.raises(FileExistsError):
         sa_salary_year.main(args)
     assert_that(output.read_bytes() == content)
+
+
+def test_adjacent_wages() -> None:
+    """Join exact schedule identities and retain whole-dollar amounts."""
+    august = _row("a", "2022-08-01", "74094", "74002").lower.selected
+    april = _row("b", "2022-04-14", "73000", "73234").upper.selected
+    earlier = PublishedWageCandidate(
+        candidate_id="earlier",
+        classification=august.classification,
+        source_id="a",
+        source_sha256=august.source_sha256,
+        citation="Synthetic example",
+        trigger_on=date(2021, 8, 1),
+        date_basis="first_full_pay_period",
+        amounts_aud={"year": "73000.00"},
+    )
+    later = earlier.model_copy(
+        update={
+            "candidate_id": "later",
+            "source_id": "b",
+            "source_sha256": april.source_sha256,
+            "trigger_on": date(2023, 4, 14),
+            "amounts_aud": {"year": "74094"},
+        },
+    )
+    wages = [august, april]
+    assert_that(
+        sa_salary_year.adjacent_amounts(wages, [later, earlier])
+        == {"aa": 73000, "bc": 74094},
+    )
+    with pytest.raises(ValueError, match="exactly one"):
+        sa_salary_year.adjacent_amounts(wages, [later, earlier, earlier])
+    for invalid in (
+        earlier.model_copy(update={"classification": "Other"}),
+        earlier.model_copy(update={"source_sha256": april.source_sha256}),
+        earlier.model_copy(update={"source_id": "b"}),
+        earlier.model_copy(update={"date_basis": "calendar"}),
+        earlier.model_copy(update={"trigger_on": date(2021, 8, 2)}),
+        earlier.model_copy(update={"amounts_aud": {"week": "73000"}}),
+        earlier.model_copy(update={"amounts_aud": {"year": "73000.01"}}),
+    ):
+        with pytest.raises(ValueError, match="adjacent"):
+            sa_salary_year.adjacent_amounts(wages, [invalid, later])

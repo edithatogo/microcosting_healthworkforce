@@ -978,6 +978,7 @@ records the candidate extraction and its limits.
     schedules are linked to a dated replay. The original workbook
     calculation and other source and appointment evidence remain open.
     [SA medical comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#casual-consultant-costing-and-the-workbook-salary-comparison)
+    - [x] [Check four dated columns across the six SA tables](#south-australian-pay-points--19-december-2026).
   - [~] Resolve NSW administration's blank award and the technician/scientist/
     specialist classification and determination chains. Five historical
     references and a dated installed replay bind the administration and
@@ -5556,3 +5557,29 @@ with all 100 files matched. The export did not filter missing inputs.
 The [comparison](../workforce-conditions-costing-v2_20261106/plan.md#paired-costing-export--19-december-2026)
 preserved every other dependency and all 25 historical salary results.
 Retain the gap until the registered original matches its fingerprint.
+
+### South Australian pay points — 19 December 2026
+
+Rechecked the two [retained editions](#south-australian-adjacent-columns--18-december-2026).
+The 2021 salaried agreement, clause 7.2 on PDF page 11, specifies the
+August triggers. The signed 2022 medical agreement, clause 6.1 on
+page 8, specifies the April triggers. Both specify the first full pay
+period commencing on or after the trigger.
+
+| PDF page | Schedule | Pay points | Dated amounts |
+| --- | --- | ---: | ---: |
+| 53 | Administrative services and managers | 37 | 148 |
+| 72 | Medical scientists | 27 | 108 |
+| 78 | Professional officers | 20 | 80 |
+| 79 | Technical services | 38 | 152 |
+| 44 and 47 | Consultants under two salary sacrifice schemes | 18 | 72 |
+
+The four dated columns cover 2021 through 2024. Exclude the undated
+current column and the separate management allowances. The page review
+corrected a shift in three PO5 increments before import. All 560 amounts
+then agreed with a separate OCR pass over the rendered rows, including
+the 15 already in the historical file. The additional 477 salaried and
+68 consultant records remain private candidates. None matched a
+workbook endpoint directly in the corresponding stream. The
+[pay cycle comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#check-the-timing-assumption)
+leaves the appointments, grading, protected pay and actual dates open.

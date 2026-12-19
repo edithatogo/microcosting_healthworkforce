@@ -339,3 +339,65 @@ Across the six editions, none of the 270 annual minima on PDF pages
 38–41 equals either salary in `V14` and `X14` on the two pricing sheets.
 The comparisons leave both the original calculation and the identity of
 the study copy open.
+
+## Pay cycle sensitivity — 19 December 2026
+
+No single fortnightly cycle reproduced all ten workbook amounts in
+this comparison. This matters because the [earlier calendar fit](#financial-year-hypothesis--18-december-2026)
+applied both increases on the printed dates. Different payroll calendars
+could give different results.
+
+### Reuse the wage imports
+
+Use the two held editions identified above. The 2021 salaried agreement
+has August columns in Appendix 2 on PDF pages 53, 72, 78 and 79. The signed
+2022 medical agreement has April consultant columns on pages 44 and 47.
+For each pay point, [import the four dated amounts](../../docs/condition_release_history.md#import-a-private-wage-table)
+for 2021 through 2024 with `date_basis=first_full_pay_period` and unit
+`year`. Retain the printed step, scheme and source page. Omit from the
+additional batches the 15 rows already in the [historical input](workforce-historical-wage-source-rates.json).
+Match the classification labels in that input exactly.
+
+Use the existing [private replay inputs](#reproduce-the-comparison-privately)
+with the two additional batches in place of the manual mapping.
+
+```sh
+python -m microcosting_healthworkforce.sa_salary_year \
+  --root "$root" --workbook "$book" --salaried "$salaried" \
+  --medical "$medical" --wage-candidates "$salaried_batch" \
+  --wage-candidates "$medical_batch" --output "$out/from-batches.json"
+```
+
+The command requires exactly one corresponding row per reviewed point,
+from the same source ID, edition and classification. It checks the
+1 August 2021 and 14 April 2023 annual amounts against the original
+transcription digest. The output retains the calendar hypothesis.
+The separate timing comparison below uses all six tables.
+
+### Check the timing assumption
+
+For each of 14 fictional cycles, let the first boundary in August 2022
+fall on day 1 through 14. Place all other boundaries 14 days apart
+at Adelaide midnight. For each role, count days from the first boundary
+on or after the printed change to 1 July 2023 exclusive. Apply the
+two formulas above and compare each result to both workbook endpoints
+within the corresponding stream. Count a matched endpoint once.
+
+| First August boundary | Nominal increase | Mix of printed columns |
+| --- | ---: | ---: |
+| 1 August | 8 of 10 | 6 of 10 |
+| 5 August | 2 of 10 | 2 of 10 |
+| Each of the other 12 starts | 0 of 10 | 0 of 10 |
+
+Only the 5 August cycle puts a boundary on 14 April 2023. The 1 August
+cycle reproduces the eight salaried endpoints under the nominal assumption
+only by including TGO5 and MeS5 at X10 and X11. Restricting those two
+upper grades to the stated ranges leaves six nominal matches. V12 and
+X12 still miss under the printed mix. No other step in these tables
+resolves those discrepancies.
+
+This sensitivity assumes uniform calendar-day shares, unchanged grades
+and uninterrupted cycles for comparison. There is no evidence here
+that the two agreements shared a payroll cycle. The analysis cannot
+identify the original calculation, actual pay periods, retrospective
+authority, individual classification or scheme.
