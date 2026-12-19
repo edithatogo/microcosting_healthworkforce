@@ -1007,6 +1007,7 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [duty comparison](#nt-dental-duty-replay--19-december-2026).
   - [x] [Reconcile dated general superannuation payments across cap windows](#payments-across-cap-windows--19-december-2026).
   - [x] [Reconcile the one-off Queensland adjustment after employer credits](#queensland-adjustment-replay--19-december-2026).
+  - [x] [Price NT clinical advice periods and assess exceptional workplace returns](#nt-clinical-advice-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5897,3 +5898,40 @@ installation.
 
 Private comparison SHA-256
 `6e2786abfe8d32bf602a4cf6a348403461499b78066f1bc9ddb36c06c19203d5`.
+
+### NT clinical advice replay — 19 December 2026
+
+The [telephone mode](../../../docs/unit_quote_cli.md#nt-clinical-advice-by-telephone)
+in `ad89e01358d5` prices one unit per reviewed period.
+It delegates the complete series of workplace returns to the existing
+medical overtime calculator. A review found that surrounding spaces
+could disguise a duplicate attendance ID. The comparison now trims
+spaces and preserves the submitted ID in the result.
+
+The clean Python 3.15.2 wheel matched **744/744** exact comparisons
+across 31 classifications, the four usable schedule columns and six
+fictional attendance patterns. Each combines Night (zero calls) with
+Day/Night (seven calls). Independently add the two printed rates to the
+annual salary times `6 / (313 × 38)` times the following paid hours and
+multipliers.
+
+| Required return | Paid hours | Multiplier |
+| --- | ---: | ---: |
+| None | 0 | 1 |
+| Weekday, no work | 3 | 1.5 |
+| Two half hours within two hours, actual-time ceiling | 2 | 1.5 |
+| Same returns, one minimum retained | 3 | 1.5 |
+| Four hours Saturday | 4 | 2 |
+| Quarter hour on an assumed public holiday | 3 | 2.5 |
+
+Of these, 24 CLI runs matched the complete calculated results for MO1
+and SMO9 across all four columns with no return and both repeat cases.
+Three invalid requests (duplicate period, different digest and unrelated
+duty) each failed without an output. Five existing NT command results
+were byte-identical. The three affected test files passed 71 tests.
+
+Private comparison SHA-256 `19efee12bb21d7f0d68cd572135e817bff2910ea7d6771805a75e7d4ece6b9f6`.
+The [source comparison](../workforce-source-coverage_20261106/plan.md#nt-advice-and-second-roster-evidence--19-december-2026)
+records the missing original and separate annual allowance. These
+examples assume effective dates and eligibility. No default rate,
+workbook result or real appointment was changed.
