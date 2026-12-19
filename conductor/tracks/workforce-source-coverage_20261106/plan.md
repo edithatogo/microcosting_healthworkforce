@@ -1231,6 +1231,7 @@ interpretation and need applicable case review.
   - [ ] Enumerate actual occupational/classification targets within families and
     identify separate awards, agreements, policies and wage schedules as needed.
     - [x] [Link all specialist grades and both WA arrangements to source review](#specialist-review-targets--19-december-2026).
+    - [x] [Link all 15 weekly pharmacy rows in MA000157](#victorian-pharmacy-table--19-december-2026).
   - [ ] Record permanent/part-time/casual, trainee, executive, on-call/visiting and
     other relevant employment bases; do not imply every cell is applicable.
 - [x] Task: Deliver verified public-sector batches with remaining-gap receipts.
@@ -5490,3 +5491,30 @@ The report now has 515 targets and 787 links. Only the two public medical
 screens gained dependencies. All 462 comparisons mapped to exactly one
 of 14 review targets and retained their required source editions. All
 576 broad screens remain excluded from default costing.
+
+### Victorian pharmacy table — 19 December 2026
+
+The [award](https://awards.fairwork.gov.au/MA000157.html) captured on
+19 December consolidates changes through 1 July. Clause 12.4(f) lists
+five Grade I, four Grade 2 and six in-charge rows. The
+[review targets](../../reviews/workforce-vic-public-role-fine-scopes.json)
+keep the two equal weekly amounts at the grade boundary separate.
+The in-charge groups are separate labels. Check clauses 3 and 4,
+Schedule C.5, any applicable agreement, employer, role, classification,
+work pattern and actual pay cycle before applying a rate. The Bendigo
+advertisement remains independent. Group labels do not establish
+automatic progression. Student and intern percentages and allowances
+are outside this weekly table.
+
+The [register](../../reviews/workforce-vic-public-role-sources.json)
+preserves the 2 December capture on the first-year target. Its original
+bytes are still missing. The new capture has a different digest.
+The separate PR799436 PDF returned HTTP 403. The consolidated award
+identifies the variation and the [annual review](https://www.fairwork.gov.au/about-us/workplace-laws/annual-wage-review/annual-wage-review-2026)
+explains the timing used for the [comparison](../workforce-conditions-costing-v2_20261106/plan.md#victorian-pharmacy-replay--19-december-2026).
+
+The installed file check matched 290 of 322 fingerprints across 329
+source records. It returned 1 for the same 32 missing originals and
+40 affected targets. The 14 new targets brought the total to 529 with
+801 links. Only the Victorian public pharmacy screen changed.
+All 576 broad screens remain excluded from default costing.
