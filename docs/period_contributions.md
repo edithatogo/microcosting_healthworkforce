@@ -252,6 +252,56 @@ components and ledgers. These pricing APIs calculate the separate
 charges. Consolidation and verification of matching inter-entity entries
 require a separate accounting step.
 
+## Queensland contributions on period salary
+
+Use `QueenslandPeriodSalary` for a single reviewed pay period in
+2023–24 under the [as-made regulation](../conductor/tracks/workforce-source-coverage_20261106/plan.md#queensland-period-salary-evidence--19-december-2026).
+Check the employer, fund, age, employment and membership terms first.
+The following scenarios assume ordinary unmodified terms. Leave
+compensation in lieu of pay, agreed variations and special categories
+outside this comparison.
+
+| Arrangement | Schedule 1 | Member percentage input | Employer calculation |
+| --- | --- | --- | --- |
+| `part1_casual` | Part 1 item 2, eligible casual | `None` | 12.75% of salary |
+| `part1_other` | Part 1 item 5 | `None` | 12.75% of salary |
+| `part2_basic` | Part 2 item 2 | `None` | 11% of salary |
+| `part2_comprehensive` | Part 2 item 3 | 2, 3, 4 or 5 | Higher of 11% of salary and the corresponding 9.75%, 10.75%, 11.75% or 12.75% of superannuable salary |
+
+Use separate, non-overlapping postings for `ordinary` and `paid_leave`.
+Both count towards both bases. Only salary also includes `over_award`,
+`shift_loading` and `commission`. The ledger retains but excludes
+`termination_unused_sick_leave`, `termination_unused_annual_leave` and
+`termination_unused_long_service_leave`. Other components need separate
+review. An unclassified fee or allowance stops the calculation.
+
+Supply the [historical register](../conductor/reviews/workforce-historical-super-sources.json)
+as bytes and a separately reviewed AUD release for the Queensland
+appointment on Brisbane dates. Scope `qld-regulation-2023` and, for
+part 2, `ato-sg-tables` to the same employer and classification. Both
+the registered and scoped captures must be available by the review date.
+Keep the request and scope evidence with the result.
+
+```python
+from datetime import date
+from microcosting_healthworkforce.workbook_superannuation import QueenslandPeriodSalary
+
+case = QueenslandPeriodSalary(
+    arrangement="part2_comprehensive",
+    member_percent=5,
+    reviewed_on=date(2026, 12, 19),
+    coverage_evidence="Fictional eligible member under 75, unmodified terms",
+)
+result = case.cost_payments(raw_sources, release, period, payments)
+```
+
+For $800 ordinary pay, $200 paid leave and $200 shift loading, the
+two period totals are $132 and $127.50. The employer amount is $132.
+With the loading paid in a different period the comparison must be
+made again for each period. This calculation uses the charge percentage
+on salary. It does not add a separate general guarantee, calculate
+employee deductions, set a remittance date or apply a prior-year credit.
+
 ## Queensland one-off contribution comparison
 
 Use `QueenslandTopUp` for the [historical non-police example](../conductor/reviews/psa-prior-provenance-20261106.md#why-the-queensland-figures-cannot-be-added).

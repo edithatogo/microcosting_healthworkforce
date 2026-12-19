@@ -159,6 +159,7 @@ parity, the conditional precision diagnostic or the migration closure:
     and recovery of the original annual run remain open.
   - [x] [Check historical superannuation timing at all 25 workbook midpoints](#quarterly-payment-timing--19-december-2026).
   - [x] [Separate payment timing and prior-year adjustments on J22 to J26](#prior-year-credit-sensitivity--19-december-2026).
+  - [x] [Compare salary bases and payment timing for J22 to J26](#queensland-loading-timing--19-december-2026).
   - [x] [Check the annual allowance example against the exploratory support](#part-time-allowance-support--19-december-2026).
 - [~] Resolve productive-time semantics and support, including values above one;
   version any scientifically justified model change rather than silently clipping.
@@ -1024,3 +1025,33 @@ Exact integration agreed in all three cases. The installed sampler
 reproduced the three retained seed-77 draws. Keep the time basis
 consistent before comparing amounts. This check leaves the workbook,
 scenario and original annual PSA recovery status unchanged.
+
+### Queensland loading timing — 19 December 2026
+
+At `307b2db` compare the five Queensland salary midpoints under the
+[2023–24 scenarios](../../../docs/period_contributions.md#queensland-contributions-on-period-salary).
+Keep all other rows fixed. Divide annual ordinary pay into 24 periods
+starting on the first and sixteenth of each month. Compare a hypothetical
+10% annual shift loading spread over 24 payments with the same amount
+paid in the first period each month. Divide each annual cents total
+by its payment count and round cumulative cents down before differencing.
+A third scenario omits the loading. Seven arrangements including the four
+member rates give 105 annual comparisons.
+
+Moving the loading to the first payment changes the winning basis for
+comprehensive members at 4% and 5%. With a 4% member rate the unloaded
+period switches to 11.75% of ordinary pay. At 5% the loaded period
+switches to 11% of the sum of ordinary pay and loading. The other five scenarios
+showed no timing difference.
+
+| Member rate | Annual change across five rows | Change in 25-row mean | Change after exploratory time divisor |
+| --- | ---: | ---: | ---: |
+| 4% | $2,131.326 | $85.25 | $85.32 |
+| 5% | $1,278.79625 | $51.15 | $51.19 |
+
+For 4%, multiply unloaded ordinary pay by 0.0075. For 5%, subtract
+0.0175 of loaded-period ordinary pay from 0.11 of the annual loading.
+These independent calculations matched all ten annual differences
+exactly. The final column applies the [existing reciprocal expectation](#quarterly-payment-timing--19-december-2026)
+before rounding. The scenarios isolate timing at fixed annual pay.
+They do not identify a historical scheme, prior or original annual PSA.

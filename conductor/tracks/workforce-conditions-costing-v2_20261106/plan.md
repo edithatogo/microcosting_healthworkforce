@@ -1007,6 +1007,7 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [duty comparison](#nt-dental-duty-replay--19-december-2026).
   - [x] [Reconcile dated general superannuation payments across cap windows](#payments-across-cap-windows--19-december-2026).
   - [x] [Reconcile the one-off Queensland adjustment after employer credits](#queensland-adjustment-replay--19-december-2026).
+  - [x] [Price Queensland period salary on the applicable contribution bases](#queensland-period-salary-replay--19-december-2026).
   - [x] [Price NT clinical advice periods and assess exceptional workplace returns](#nt-clinical-advice-replay--19-december-2026).
   - [x] [Price a reviewed minimum engagement directly from an hourly quote](#direct-hourly-minimum-replay--19-december-2026).
   - [x] [Bind a dated annual example to one allowance amount](#dated-allowance-example-replay--19-december-2026).
@@ -5977,3 +5978,20 @@ Workbook cells R22:R25 still match the later $1,826 numerically.
 Their reference unit and appointment coverage remain unresolved.
 The focused candidate, divisor, bundle and periodic tests passed
 (106 cases). No live release was approved.
+
+### Queensland period salary replay — 19 December 2026
+
+Implementation `307b2db` reuses the [paid contribution ledger](../../../docs/period_contributions.md#queensland-contributions-on-period-salary).
+For comprehensive membership compare both totals once per pay period.
+Keep losing amounts, ties and excluded payments visible. A test caught
+a later employer-scoped capture passing the register's knowledge check.
+The calculation now checks both dates and only the sources used.
+
+On a clean Python 3.15.2 installation all 2,520 period prices in the
+[timing comparison](../workforce-modernization_20261106/plan.md#queensland-loading-timing--19-december-2026)
+matched independent rational arithmetic. Twelve invalid requests failed,
+including unresolved scope, changed source bytes or hashes and an
+unclassified payment. Both the default and combined salary and
+superannuation exports matched the prior installation byte for byte.
+The 65 focused tests, Ruff, strict typing and Bandit passed.
+No real appointment, employee contribution or payment was verified.
