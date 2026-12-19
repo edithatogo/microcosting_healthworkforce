@@ -358,3 +358,136 @@ def test_january_scope() -> None:
     bad = release.quotes[0].model_copy(update={"amount": Decimal("2200.70")})
     with pytest.raises(ValueError, match="annual quote"):
         price_nt_annual(release.model_copy(update={"quotes": (bad,)}), request)
+
+
+_AHP = "nt-ahp-2025-2029-approved-agreement"
+_LANGUAGE: dict[str, object] = {
+    "kind": "community_language",
+    "authority": "general_direction",
+    "tier": "base",
+    "service": "additional_communication",
+    "eligible_from": "2026-04-10",
+    "review_before": "2027-01-01",
+    "competence_expires_before": "2026-12-31",
+    "language_and_duties_verified": True,
+    "commencement_eligibility_verified": True,
+    "decision_evidence": "Fictional current direction, assessment and tier",
+    "calendar": {
+        "calendar_id": "NT",
+        "complete": True,
+        "boundaries": [
+            "2026-07-30T00:00:00+09:30",
+            "2026-08-13T00:00:00+09:30",
+            "2026-08-27T00:00:00+09:30",
+        ],
+    },
+}
+
+
+def _language_release(identity: str, tier: str) -> UnitQuoteRelease:
+    """Bind two synthetic accepted quotes to the selected primary source."""
+    root = Path(__file__).resolve().parents[1] / "conductor/reviews"
+    name = "nt-public-role" if identity == _RULE else "public-sector"
+    registry = SourceRegistry.model_validate_json(
+        (root / f"workforce-{name}-sources.json").read_bytes(),
+    )
+    record = next(s for s in registry.records if s.source_id == identity)
+    assert_that(record.applicability == "unresolved")
+    reviewed = record.model_copy(
+        update={
+            "employers": ("Synthetic",),
+            "classifications": ("Fictional role",),
+            "applicability": "verified",
+            "verified_through": date(2027, 1, 1),
+        },
+    )
+    prices = (1545, 1591) if tier == "base" else (2472, 2546)
+    start = date(2026, 4, 10)
+    change = date(2026, 8, 13)
+    return UnitQuoteRelease(
+        release_id="fictional-language",
+        currency="AUD",
+        as_known_on=_DAY,
+        jurisdiction="NT",
+        employer="Synthetic",
+        classification="Fictional role",
+        sources=SourceRegistry(records=(reviewed,)),
+        quotes=tuple(
+            quote(
+                quote_id=str(amount),
+                component=f"nt-2026-language-{tier}",
+                unit="year",
+                amount=Decimal(amount),
+                source_id=identity,
+                source_sha256=record.sha256,
+                starts_on=left,
+                ends_on=right,
+                known_from=_DAY,
+            )
+            for amount, left, right in [
+                (prices[0], start, change),
+                (prices[1], change, date(2027, 1, 1)),
+            ]
+        ),
+    )
+
+
+@pytest.mark.parametrize(("identity", "tier"), [(_RULE, "base"), (_AHP, "high")])
+def test_language_reference_at_change(identity: str, tier: str) -> None:
+    """Retain the annual quote on both sides of the reviewed boundary."""
+    case = dict(_LANGUAGE, tier=tier)
+    if identity == _AHP:
+        case.update(
+            authority="practitioner_approval",
+            calendar=None,
+            service="paid_leave_would_receive",
+        )
+    release = _language_release(identity, tier)
+    for i, day in enumerate(("2026-08-12", "2026-08-13")):
+        result = price_nt_annual(release, _request(case, as_of=day))
+        assert_that(result.quote == release.quotes[i] and result.payment is None)
+        assert_that(result.agreement.source_id == identity and result.claim is None)
+
+
+def test_language_requires_current_decision_and_correct_edition() -> None:
+    """Expired, wrong-scope, conflicting and pending cases need review."""
+    release = _language_release(_RULE, "base")
+    for change in (
+        {"review_before": "2026-11-15"},
+        {"eligible_from": "2026-11-16"},
+        {"competence_expires_before": "2026-11-15"},
+    ):
+        with pytest.raises(ValueError, match="current"):
+            price_nt_annual(release, _request(_LANGUAGE | change))
+    for change in (
+        {"language_and_duties_verified": False},
+        {"commencement_eligibility_verified": False},
+        {"service": "required_skill"},
+        {"decision_evidence": " "},
+        {"calendar": None},
+        {"authority": "practitioner_approval"},
+    ):
+        with pytest.raises(ValidationError):
+            _request(_LANGUAGE | change)
+    with pytest.raises(ValueError, match="verified source"):
+        price_nt_annual(_language_release(_AHP, "base"), _request(_LANGUAGE))
+    with pytest.raises(ValueError, match="annual quote"):
+        price_nt_annual(_language_release(_RULE, "high"), _request(_LANGUAGE))
+    conflict = dict(
+        _LANGUAGE,
+        calendar={
+            "calendar_id": "different",
+            "complete": True,
+            "boundaries": ["2026-08-10T00:00:00+09:30", "2026-08-24T00:00:00+09:30"],
+        },
+    )
+    with pytest.raises(ValueError, match="printed"):
+        price_nt_annual(release, _request(conflict))
+    combined = release.quotes[1].model_copy(
+        update={"starts_on": release.quotes[0].starts_on},
+    )
+    with pytest.raises(ValueError, match="Split"):
+        price_nt_annual(
+            release.model_copy(update={"quotes": (combined,)}),
+            _request(_LANGUAGE),
+        )
