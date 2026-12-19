@@ -948,6 +948,7 @@ records the candidate extraction and its limits.
     inventory. All employer and scheme assignments remain open.
   - [x] [Reconcile the historical and successor general superannuation cap windows](#general-cap-evidence--19-december-2026).
   - [x] [Verify the prior-year target and separate it from recurring contributions](#queensland-adjustment-evidence--19-december-2026).
+  - [x] [Trace Queensland period salary and the alternative member rates](#queensland-period-salary-evidence--19-december-2026).
   - [x] [Compare NT telephone and Second Roster columns with the retained clauses](#nt-advice-and-second-roster-evidence--19-december-2026).
   - [x] [Check ANU professional casual minimums against the loaded recruitment rate](#anu-professional-engagement-evidence--19-december-2026).
   - [x] [Reconcile the C42 calculation with its exact HPDO3 category and date](#dated-queensland-allowance-evidence--19-december-2026).
@@ -5338,3 +5339,27 @@ October 2024 policy's Category D amount lack this dated evidence.
 All ten remain excluded from direct pricing. The [two-source replay](../workforce-conditions-costing-v2_20261106/plan.md#dated-allowance-example-replay--19-december-2026)
 also refused selection when either source lacked verified coverage.
 The registered scopes and their eligibility decisions are unchanged.
+
+### Queensland period salary evidence — 19 December 2026
+
+At `307b2db` Poppler and MuPDF confirmed the relevant definitions and
+table entries in 13 PDF pages. The [historical source records](../../reviews/workforce-historical-super-sources.json)
+pin the Queensland 2023 regulation as made and the federal rates table.
+
+* Read sections 2, 4 and 5 on pp. 4–5 for commencement, the two bases
+  and the termination exceptions. Check the employer list, scheme and
+  period under sections 6–10 (pp. 6–7). Sections 11–18 (pp. 8–10)
+  cover nomination, compensation and agreements that may change the result.
+* Read Schedule 1 pp. 90–93 by column. The part 1 comparison covers
+  eligible casuals in item 2 and employees under 75 outside items 1–4
+  in item 5. The part 2 scenarios use the scheme's basic or comprehensive
+  accumulation arrangement under 75. Establish the actual contribution
+  percentage separately for comprehensive members.
+* Schedule 2 p. 94 identifies the charge percentage. Table 21 p. 41 of
+  the federal thresholds gives 11% in the 2023–24 general column.
+  Do not substitute a capped quarterly OTE base for period salary.
+
+The [installed replay](../workforce-conditions-costing-v2_20261106/plan.md#queensland-period-salary-replay--19-december-2026)
+used fictional verified scopes. The original eight historical records
+remain unresolved for actual workers. Confirm the applicable notice,
+amendments, membership and employer terms before any real use.

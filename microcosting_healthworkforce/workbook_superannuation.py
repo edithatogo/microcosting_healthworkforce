@@ -1,11 +1,14 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
-"""Compare column J numerically without assigning an employer or payment date."""
+"""Compare column J and price explicit historical contribution scenarios."""
 
 from dataclasses import dataclass
 from datetime import date
+from decimal import Decimal
 from fractions import Fraction
 from hashlib import sha256
-from typing import Literal
+from typing import Literal, Self
+
+from pydantic import model_validator
 
 from microcosting_healthworkforce.adjustment_settlement import (
     AdjustmentBalance,
@@ -14,6 +17,17 @@ from microcosting_healthworkforce.adjustment_settlement import (
     reconcile_adjustment,
 )
 from microcosting_healthworkforce.config import LABOUR_PRICES_SHEET
+from microcosting_healthworkforce.costing import CostRelease
+from microcosting_healthworkforce.period_contributions import (
+    ContributionAlternative,
+    ContributionFactor,
+    ContributionPayment,
+    ContributionPeriod,
+    ContributionRule,
+    PaidContributionCost,
+    contribution_rates,
+    cost_contribution_payments,
+)
 from microcosting_healthworkforce.source_registry import SourceRecord, SourceRegistry
 from microcosting_healthworkforce.unit_quotes import NonnegativeQuantity, QuoteModel
 from microcosting_healthworkforce.workbook_profile import (
@@ -112,6 +126,142 @@ class QueenslandTopUp(QuoteModel):
             lines=(line,),
         )
         return QueenslandTopUpComparison(case, source, reconcile_adjustment(settlement))
+
+
+_SUPERANNUABLE = ("ordinary", "paid_leave")
+_SALARY = (*_SUPERANNUABLE, "over_award", "shift_loading", "commission")
+_TERMINATION = (
+    "termination_unused_sick_leave",
+    "termination_unused_annual_leave",
+    "termination_unused_long_service_leave",
+)
+_MEMBER_BP = {2: 975, 3: 1075, 4: 1175, 5: _QLD_BP}
+
+
+class QueenslandPeriodSalary(QuoteModel):
+    """One reviewed 2023-24 pay period under unmodified Queensland terms.
+
+    Supply the applicable arrangement and actual contribution percentage for
+    comprehensive accumulation. No eligibility follows from a workbook row.
+    """
+
+    arrangement: Literal[
+        "part1_casual",
+        "part1_other",
+        "part2_basic",
+        "part2_comprehensive",
+    ]
+    member_percent: int | None
+    reviewed_on: date
+    coverage_evidence: str
+
+    @model_validator(mode="after")
+    def check_member_rate(self) -> Self:
+        """Only the comprehensive comparison uses a reviewed member rate."""
+        member = self.member_percent
+        if self.arrangement == "part2_comprehensive":
+            if member not in _MEMBER_BP:
+                msg = "Supply the reviewed comprehensive member percentage"
+                raise ValueError(msg)
+        elif member is not None:
+            msg = "Only comprehensive accumulation uses the member percentage"
+            raise ValueError(msg)
+        return self
+
+    def cost_payments(
+        self,
+        raw_sources: bytes,
+        release: CostRelease,
+        period: ContributionPeriod,
+        payments: tuple[ContributionPayment, ...],
+    ) -> PaidContributionCost:
+        """Price disjoint salary components only, including explicit exclusions."""
+        case = type(self).model_validate(dict(self))
+        period = ContributionPeriod.model_validate(period.model_dump())
+        release = CostRelease.model_validate(release.model_dump())
+        zone = "Australia/Brisbane"
+        if any(
+            rate.jurisdiction != "QLD" or rate.local_timezone != zone
+            for rate in contribution_rates(release, period)
+        ):
+            msg = "Use Queensland rates on Brisbane payroll dates"
+            raise ValueError(msg)
+        sources = {s.source_id: s for s in _historical_sources(raw_sources).records}
+        regulation = sources["qld-regulation-2023"]
+        member = case.member_percent
+        item = {
+            "part1_casual": "part 1 item 2",
+            "part1_other": "part 1 item 5",
+            "part2_basic": "part 2 item 2",
+            "part2_comprehensive": "part 2 item 3",
+        }[case.arrangement]
+        reference = f"SL 2023 No. 47, ss 4-10 and schedule 1, {item}"
+
+        def alternative(
+            name: str,
+            bases: tuple[str, ...],
+            bp: int,
+            source: SourceRecord,
+        ) -> ContributionAlternative:
+            factor = ContributionFactor(
+                factor_id=name,
+                fraction=Decimal(f"{bp}e-4"),
+                starts_at=period.starts_at,
+                ends_at=period.ends_at,
+                source_id=source.source_id,
+                source_sha256=source.sha256 or "",
+                citation=reference
+                if source == regulation
+                else "ATO table 21, 2023-24 general charge percentage",
+                reviewed=True,
+            )
+            return ContributionAlternative(
+                alternative_id=name,
+                bases=bases,
+                factors=(factor,),
+            )
+
+        if case.arrangement in ("part1_casual", "part1_other"):
+            alternatives = (alternative("salary", _SALARY, _QLD_BP, regulation),)
+        else:
+            ato = sources["ato-sg-tables"]
+            charge = next(bp for year, _, bp, _ in _GENERAL if year == "2023-24")
+            alternatives = (alternative("charge", _SALARY, charge, ato),)
+            if member is not None:
+                alternatives += (
+                    alternative(
+                        f"member_{member}",
+                        _SUPERANNUABLE,
+                        _MEMBER_BP[member],
+                        regulation,
+                    ),
+                )
+        rule = ContributionRule(
+            rule_id=f"qld-2023-24-{case.arrangement}",
+            component="superannuation",
+            alternatives=alternatives,
+            source_id=regulation.source_id,
+            source_sha256=regulation.sha256 or "",
+            citation=reference,
+            effective_from=date(2023, 7, 1),
+            effective_to=date(2024, 7, 1),
+            reviewed=True,
+            local_timezone=zone,
+            currency="AUD",
+            requires_payment_dates=True,
+        )
+        result = cost_contribution_payments(release, period, rule, payments)
+        if any(p.component not in (*_SALARY, *_TERMINATION) for p in result.payments):
+            msg = "Unsupported Queensland salary component"
+            raise ValueError(msg)
+        # The register and the employer-scoped copy can have different capture dates.
+        used = {rule.source_id, *(f.source_id for a in alternatives for f in a.factors)}
+        for record in release.sources.records:
+            if record.source_id in used:
+                sources[record.source_id].require_retrieved_by(case.reviewed_on)
+                record.require_published_by(case.reviewed_on)
+                record.require_retrieved_by(case.reviewed_on)
+        return result
 
 
 def _row(
