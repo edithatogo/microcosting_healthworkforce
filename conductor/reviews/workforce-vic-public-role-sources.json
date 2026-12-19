@@ -100,6 +100,20 @@
       "sha256": "d073426f9ffaaee705e174517fd40423aa1df1b11c70082f4593cc0611ad3c4c",
       "retrieved_at": "2026-12-02T00:03:07.221377Z",
       "reason": "Coverage is limited to state-reference public-sector employers and listed classifications under clauses 3 and 4. Confirm employer status, exclusions, actual classification, first full pay period and applicable agreement independently."
+    },
+    {
+      "source_id": "vic-fwo-ma000157-20261219",
+      "title": "Health Professionals, Medical Scientists and Support Services (Victoria) State Reference Public Sector Modern Award 2018",
+      "uri": "https://awards.fairwork.gov.au/MA000157.html",
+      "edition": "Consolidated through 1 July 2026, captured 19 December 2026. Clauses 3, 4 and 12.4(f) (PR799436), Schedule C.5.",
+      "jurisdiction": "VIC",
+      "kind": "state reference public sector award",
+      "holding": "held",
+      "authority": "primary",
+      "applicability": "unresolved",
+      "sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "retrieved_at": "2026-12-19T07:47:22Z",
+      "reason": "Check state-reference employer status, exclusions, applicable agreement, appointment, pharmacy grouping and the actual pay cycle. Table labels alone do not establish progression or a hospital assignment."
     }
   ]
 }

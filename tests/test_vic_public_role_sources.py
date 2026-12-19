@@ -1,11 +1,17 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Keep Victorian public role references separate from individual prices."""
 
+from datetime import date
 from fractions import Fraction
 from pathlib import Path
 
+import pytest
 from pydantic import TypeAdapter
 
+from microcosting_healthworkforce.condition_candidates import (
+    PublishedWageCandidates,
+    published_wage_quote,
+)
 from microcosting_healthworkforce.source_fine_scopes import (
     FineScopeInventory,
     review_fine_scopes,
@@ -15,19 +21,38 @@ from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.unit_quotes_cli import UnitQuoteRun, main
 from tests.checks import assert_that
 
+_PHARMACY_SOURCE = "vic-fwo-ma000157-20261219"
+_PHARMACY_WEEKS = {
+    "Pharmacist Grade I, First year of experience after registration": "1187.90",
+    "Pharmacist Grade I, Second year": "1241.20",
+    "Pharmacist Grade I, Third year": "1308.10",
+    "Pharmacist Grade I, Fourth year": "1359.30",
+    "Pharmacist Grade I, Fifth year and thereafter": "1411.10",
+    "Pharmacist Grade 2, On appointment": "1411.10",
+    "Pharmacist Grade 2, Second year": "1472.40",
+    "Pharmacist Grade 2, Third year": "1531.70",
+    "Pharmacist Grade 2, Fourth year and thereafter": "1596.30",
+    "Pharmacist in Charge, On appointment": "1668.10",
+    "Pharmacist in Charge, 2nd year": "1717.70",
+    "Pharmacist in Charge, 3rd year and thereafter": "1755.80",
+    "Pharmacist in Charge, Group 2": "1873.80",
+    "Pharmacist in Charge, Group 1B": "1908.90",
+    "Pharmacist in Charge, Group 1A": "1996.00",
+}
+_REVIEWS = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
+
 
 def test_victorian_roles_are_conditional_and_dated_by_their_sources() -> None:
     """Advertisements identify role examples, not actual workers or pay points."""
-    reviews = Path(__file__).resolve().parents[1] / "conductor" / "reviews"
     inventory = FineScopeInventory.model_validate_json(
-        (reviews / "workforce-vic-public-role-fine-scopes.json").read_text(),
+        (_REVIEWS / "workforce-vic-public-role-fine-scopes.json").read_text(),
     )
     sources = SourceRegistry.model_validate_json(
-        (reviews / "workforce-vic-public-role-sources.json").read_text(),
+        (_REVIEWS / "workforce-vic-public-role-sources.json").read_text(),
     )
     decisions = load_scope_review(
-        reviews / "workforce-source-gap-screening-20261106.csv",
-        reviews / "workforce-costing-scope-20261130.csv",
+        _REVIEWS / "workforce-source-gap-screening-20261106.csv",
+        _REVIEWS / "workforce-costing-scope-20261130.csv",
     )
     report = review_fine_scopes(decisions, inventory, sources)
     expected = {
@@ -61,20 +86,29 @@ def test_victorian_roles_are_conditional_and_dated_by_their_sources() -> None:
             "Pharmacist Grade 1 or Grade 2 (SW5 to SX5 range)",
             "vic-bendigo-pharmacy-4890-2026",
         ),
-        "vic-state-reference-pharmacist-grade1": (
-            "Pharmacist",
-            "pharmacy",
-            "Pharmacist Grade I",
-            "vic-fwo-ma000157-20261202",
-        ),
     }
-    assert_that({item.scope_id for item in inventory.targets} == set(expected))
+    awards = [
+        item for item in inventory.targets if item.instrument_family == "MA000157"
+    ]
+    assert_that(len(awards) == len(_PHARMACY_WEEKS))
+    assert_that(
+        {f"{row.classification}, {row.pay_point}" for row in awards}
+        == set(_PHARMACY_WEEKS),
+    )
+    assert_that(
+        {item.scope_id for item in inventory.targets}
+        == set(expected) | {row.scope_id for row in awards},
+    )
     for item in inventory.targets:
-        occupation, family, classification, source_id = expected[item.scope_id]
+        if item.instrument_family == "MA000157":
+            family, source_id = "pharmacy", _PHARMACY_SOURCE
+            assert_that(item.occupation == "Pharmacist")
+        else:
+            occupation, family, classification, source_id = expected[item.scope_id]
+            assert_that(
+                item.occupation == occupation and item.classification == classification,
+            )
         target = GapTarget("VIC", family, "public")
-        assert_that(
-            item.occupation == occupation and item.classification == classification,
-        )
         assert_that(source_id in item.source_ids)
         assert_that(
             any(
@@ -104,6 +138,10 @@ def test_victorian_roles_are_conditional_and_dated_by_their_sources() -> None:
     assert_that(bendigo.instrument_family is None and bendigo.pay_point is None)
     assert_that(bendigo.source_ids == ("vic-bendigo-pharmacy-4890-2026",))
     assert_that(award.instrument_family == "MA000157")
+    assert_that(award.source_ids == ("vic-fwo-ma000157-20261202", _PHARMACY_SOURCE))
+    assert_that(
+        all(row.source_ids == (_PHARMACY_SOURCE,) for row in awards if row != award),
+    )
     assert_that(award.pay_point == "First year of experience after registration")
     assert_that(
         all(
@@ -114,6 +152,44 @@ def test_victorian_roles_are_conditional_and_dated_by_their_sources() -> None:
         ),
     )
     assert_that(all(item.default_costing == "excluded" for item in decisions.values()))
+
+
+def test_pharmacist_weekly_table_keeps_distinct_appointments_and_groups() -> None:
+    """Equal rates at two grade boundaries must still select different rows."""
+    sources = SourceRegistry.model_validate_json(
+        (_REVIEWS / "workforce-vic-public-role-sources.json").read_bytes(),
+    )
+    wages = PublishedWageCandidates.model_validate_json(
+        (_REVIEWS / "workforce-vic-pharmacy-wage-source-rates.json").read_bytes(),
+    )
+    wages.check_sources(sources)
+    assert_that(len(wages.records) == len(_PHARMACY_WEEKS))
+    assert_that({row.classification for row in wages.records} == set(_PHARMACY_WEEKS))
+    known = date(2026, 12, 19)
+    for row in wages.records:
+        assert_that(row.source_id == _PHARMACY_SOURCE)
+        assert_that(row.trigger_on == date(2026, 7, 1))
+        assert_that(row.date_basis == "first_full_pay_period")
+        assert_that(row.amounts_aud == {"week": _PHARMACY_WEEKS[row.classification]})
+        quote = published_wage_quote(
+            row,
+            "week",
+            component="base_salary",
+            period=(known, date(2026, 12, 26)),
+            known_from=known,
+        )
+        assert_that(quote.status == "candidate")
+        assert_that(
+            Fraction(quote.amount) == Fraction(_PHARMACY_WEEKS[row.classification]),
+        )
+        with pytest.raises(ValueError, match="No verified source coverage"):
+            sources.require_applicable(
+                row.source_id,
+                known,
+                "VIC",
+                "Bendigo Health",
+                row.classification,
+            )
 
 
 def test_hypothetical_pharmacist_quote_prices_explicit_weekly_units(

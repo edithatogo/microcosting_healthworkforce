@@ -1011,6 +1011,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] [Check Queensland accumulation arrangements against the employer schedule](#queensland-accumulation-check--19-december-2026).
   - [x] [Cost approved development expenses against three historical limits](#development-claim-replay--19-december-2026).
   - [x] [Compare paid development and salary together for R26 and R32](#specialist-pay-replay--19-december-2026).
+  - [x] [Compare all 15 Victorian pharmacy weekly rates across both modes](#victorian-pharmacy-replay--19-december-2026).
   - [x] [Price NT clinical advice periods and assess exceptional workplace returns](#nt-clinical-advice-replay--19-december-2026).
   - [x] [Price a reviewed minimum engagement directly from an hourly quote](#direct-hourly-minimum-replay--19-december-2026).
   - [x] [Bind a dated annual example to one allowance amount](#dated-allowance-example-replay--19-december-2026).
@@ -6067,3 +6068,28 @@ paid hours. All 45 two-hour activities across local midnight matched
 the sum of the two snapshots. These illustrative divisors establish
 neither pay-period rules nor private receipts. See the
 [workbook effect](../workforce-modernization_20261106/plan.md#specialist-pay-sensitivity--19-december-2026).
+
+### Victorian pharmacy replay — 19 December 2026
+
+At `d58d88c`, 44 tests passed across `tests/test_vic_public_role_sources.py`
+and `tests/test_source_portfolio.py`. With the clean Python 3.15.2 wheel
+and extracted source distribution, supply the historical wage file and
+the [pharmacy table](../../reviews/workforce-vic-pharmacy-wage-source-rates.json)
+as separate `--wage-candidates` arguments to `successor_bundle`.
+All 15 weekly values and their labels matched the issuer table.
+The workbook lineage, 25 salary entries, 25 development entries and
+six superannuation entries matched the previous candidate.
+
+For each row, use a fictional covered employer with Melbourne pay
+boundaries at midnight on 22 June, 6 July and 20 July 2026. The first
+full period starting on or after 1 July began on 6 July. With knowledge
+dated 19 December, price half a week that day and compare it to two
+quarter weeks on 18 and 19 December. All 15 snapshots and 15 event
+runs returned exactly half the published amount. No hourly conversion
+or employer appointment was inferred.
+
+Each row rejected the unresolved source at period review and release,
+review before capture, a 5 July start, selection of an unpublished
+hourly column and release of an unaccepted quote. Only the fictional
+comparison used explicit acceptance. See the
+[source limits](../workforce-source-coverage_20261106/plan.md#victorian-pharmacy-table--19-december-2026).
