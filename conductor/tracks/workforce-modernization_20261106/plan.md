@@ -162,6 +162,7 @@ parity, the conditional precision diagnostic or the migration closure:
   - [x] [Compare salary bases and payment timing for J22 to J26](#queensland-loading-timing--19-december-2026).
   - [x] [Bound J22 to J26 scenarios by reviewed accumulation choices](#queensland-accumulation-bounds--19-december-2026).
   - [x] [Separate claim costs from the three workbook development limits](#development-expense-sensitivity--19-december-2026).
+  - [x] [Measure linked salary and allowance effects on the workbook mean](#specialist-pay-sensitivity--19-december-2026).
   - [x] [Check the annual allowance example against the exploratory support](#part-time-allowance-support--19-december-2026).
 - [~] Resolve productive-time semantics and support, including values above one;
   version any scientifically justified model change rather than silently clipping.
@@ -1106,3 +1107,32 @@ AUD 0.000000001. Without carry the full-benchmark reduction in the
 A matching balance is a possible explanation only. No recorded
 claims, probabilities, original annual PSA or historical eligibility
 follow from this sensitivity check.
+
+### Specialist pay sensitivity — 19 December 2026
+
+At `aece73d` change only the pathologist salary midpoint and associated
+allowance for one jurisdiction at a time. Preserve all other workbook
+assumptions, including the Queensland retention loading. Use the
+[retained scenarios](#baselines-and-psa-distribution-support--18-december-2026)
+and the [paired inputs](../workforce-conditions-costing-v2_20261106/plan.md#specialist-pay-replay--19-december-2026).
+Across three seed-77 draws the annual 25-row mean changed as follows.
+
+| Alternative | Change in AUD, lowest to highest |
+| --- | ---: |
+| Queensland award endpoints L18 and L27 only | −1,327.10 to −1,269.90 |
+| Queensland L18 on 1 June 2023 | −4,182.40 to −4,002.14 |
+| Queensland L27 on 1 June | +1,500.89 to +1,568.48 |
+| Queensland L29 on 1 June | +4,099.94 to +4,284.59 |
+| Queensland L27 on 2 June | +2,555.33 to +2,670.42 |
+| Queensland L29 on 2 June | +5,258.33 to +5,495.16 |
+| WA Year 6 A | +629.78 to +657.73 |
+| WA Year 6 B | −10,600.92 to −10,147.40 |
+
+The first alternative tests the label alone. The other rows use
+single-grade comparisons. Multiply each salary change by the original
+salary coefficient including the drawn superannuation rate. Add the
+allowance change once, then divide by the productive-time draw and
+25 or five for the pathologist-only mean. The two unchanged series
+matched exactly. All 54 installed results agreed with independent
+changes within AUD 0.000000001. These illustrative ranges do not
+recover the published annual PSA or establish historical appointments.
