@@ -1019,6 +1019,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
+    - [x] [Reconcile first aid acquisition and renewal costs once per invoice](#sa-first-aid-expenses--19-december-2026).
     - [x] [Price directed-duty meals and rostered holiday alternatives](#sa-scientist-meals-and-days-off--19-december-2026).
     - [x] [Reconcile ordinary duty, shift premiums, overtime and breaks](#sa-scientist-duty-costs--19-december-2026).
     - [x] [Price part-time ordinary hours, extensions and agreed overtime](#sa-scientist-part-time-costs--19-december-2026).
@@ -6335,3 +6336,20 @@ for both commands at MS2 increment 1 and reproduced the direct
 outputs. A stale pin, premature date, missing election and unverified
 window each failed without output. All appointments were synthetic.
 See the [source limits](../workforce-source-coverage_20261106/plan.md#scientist-meal-and-holiday-evidence--19-december-2026).
+
+### SA first aid expenses — 19 December 2026
+
+At `e112fb8`, 148 tests passed across the assignment, reimbursement,
+workbook development and scientist cases on Python 3.15.2. Ruff,
+strict typing and Bandit passed. The [assignment ledger](../../../docs/assignment_costing.md#sa-scientist-first-aid-courses)
+uses the active scientist salary source for the cost and completion
+dates and retains the existing expense and labour totals.
+
+The installed wheel matched 88 independent calculations and API
+results across 11 pay points, full-time and part-time appointments,
+initial and renewal fees, snapshots and dated activity. All 132
+invalid cases failed. The executable reproduced four outputs byte
+for byte and rejected six invalid requests without writing a result.
+All 66 previous overtime, recall, duty, meal and day-off examples
+remained byte-identical. The [source review](../workforce-source-coverage_20261106/plan.md#scientist-certificate-evidence--19-december-2026)
+records the eligibility limits. The cases used fictional inputs.
