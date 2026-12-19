@@ -1009,6 +1009,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] [Reconcile the one-off Queensland adjustment after employer credits](#queensland-adjustment-replay--19-december-2026).
   - [x] [Price NT clinical advice periods and assess exceptional workplace returns](#nt-clinical-advice-replay--19-december-2026).
   - [x] [Price a reviewed minimum engagement directly from an hourly quote](#direct-hourly-minimum-replay--19-december-2026).
+  - [x] [Bind a dated annual example to one allowance amount](#dated-allowance-example-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5957,3 +5958,22 @@ previous installed versions byte for byte. All 38 focused tests passed.
 
 Private comparison SHA-256 `eeb0c093e920ae12ef3fbbb7a64b01d4171bea53fe17b0316994188dd398578c`. The simulated eligibility
 decisions cannot establish an actual worker's terms.
+
+### Dated allowance example replay — 19 December 2026
+
+Implementation `369cff67d449`. On a clean installation, a fictional
+eligible appointment from 17 to 31 October 2021 (end excluded) used
+the [dated example](../../../docs/condition_release_history.md#a-dated-annual-example-for-one-allowance).
+The CLI and API both reproduced $712.40 a year for 30.4 of 76 hours.
+With 26 payments the result displays as $27.40. Both 313/12 and
+26.089 reproduce $27.31. The printed cents leave the divisor open.
+
+The original export reproduced byte for byte. Adding the example
+changed only its row and the input and data fingerprints. All 99
+selected files matched and the verification report identified C42 as
+the example source. The new data SHA-256 is
+`66a422de4121dafccb147575cc7871af8e6c036c9b273f2ef65643521c4695a0`.
+Workbook cells R22:R25 still match the later $1,826 numerically.
+Their reference unit and appointment coverage remain unresolved.
+The focused candidate, divisor, bundle and periodic tests passed
+(106 cases). No live release was approved.

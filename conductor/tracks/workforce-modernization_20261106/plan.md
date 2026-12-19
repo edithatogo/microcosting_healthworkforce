@@ -159,6 +159,7 @@ parity, the conditional precision diagnostic or the migration closure:
     and recovery of the original annual run remain open.
   - [x] [Check historical superannuation timing at all 25 workbook midpoints](#quarterly-payment-timing--19-december-2026).
   - [x] [Separate payment timing and prior-year adjustments on J22 to J26](#prior-year-credit-sensitivity--19-december-2026).
+  - [x] [Check the annual allowance example against the exploratory support](#part-time-allowance-support--19-december-2026).
 - [~] Resolve productive-time semantics and support, including values above one;
   version any scientifically justified model change rather than silently clipping.
   - [x] Implement and compare opt-in absolute fractions and baseline
@@ -1010,3 +1011,16 @@ remaining adjustment rises by the same amount. Neither pattern changes
 the combined target. These figures allocate the adjustment to the
 earnings year for comparison. Keep any later cash movement separate.
 The original annual PSA and actual employee eligibility remain open.
+
+### Part-time allowance support — 19 December 2026
+
+Using the [existing triangular scenario](#queensland-development-allowance-assumptions--18-december-2026)
+as full-time annual dollars, the probability of at least $1,781 is
+`219² / (2000 × 1500) = 1.5987%`. Scaling both draw and threshold by
+30.4/76 gives the same probability for the [part-time $712.40](../workforce-conditions-costing-v2_20261106/plan.md#dated-allowance-example-replay--19-december-2026).
+Comparing $712.40 directly with a full-time draw would give 55.263792%.
+
+Exact integration agreed in all three cases. The installed sampler
+reproduced the three retained seed-77 draws. Keep the time basis
+consistent before comparing amounts. This check leaves the workbook,
+scenario and original annual PSA recovery status unchanged.

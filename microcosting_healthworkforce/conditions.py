@@ -85,8 +85,8 @@ def _is_empty(value: tuple[object, ...]) -> bool:
     return not value
 
 
-class PayrollDivisorEvidence(BaseModel):
-    """A separately reviewed source for an annual payroll salary divisor."""
+class _ConditionEvidence(BaseModel):
+    """An independently dated source supporting a condition."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     source_id: str = Field(min_length=1)
@@ -99,11 +99,35 @@ class PayrollDivisorEvidence(BaseModel):
 
     @model_validator(mode="after")
     def valid_citation(self) -> Self:
-        """Require a specific, nonblank reference to the divisor authority."""
+        """Require a specific, nonblank reference to the supporting authority."""
         if not self.source_id.strip() or not self.citation.strip():
-            msg = "Payroll divisor source and citation must not be blank"
+            msg = "Evidence source and citation must not be blank"
             raise ValueError(msg)
         return self
+
+
+class PayrollDivisorEvidence(_ConditionEvidence):
+    """A separately reviewed source for an annual payroll salary divisor."""
+
+
+class AnnualAllowanceExample(_ConditionEvidence):
+    """One dated, exact part-time example stating an annual amount."""
+
+    allowance_id: str = Field(pattern=r"\S")
+    payment_basis: Literal["fortnightly"]
+    trigger_on: date
+    ordinary_hours: Decimal = Field(gt=0, allow_inf_nan=False)
+    full_time_hours: Decimal = Field(gt=0, allow_inf_nan=False)
+    part_time_annual_aud: Decimal = Field(gt=0, allow_inf_nan=False)
+
+    def check_amount(self, amount: Decimal) -> None:
+        """Check the published proportion without rounding or a payroll divisor."""
+        if self.ordinary_hours >= self.full_time_hours or (
+            Fraction(amount) * Fraction(self.ordinary_hours)
+            != Fraction(self.part_time_annual_aud) * Fraction(self.full_time_hours)
+        ):
+            msg = "Amount does not match the annual example"
+            raise ValueError(msg)
 
 
 class PayrollSalaryDivisor(BaseModel):
@@ -142,6 +166,10 @@ class Condition(BaseModel):
     workbook_origin: WorkbookConditionOrigin | None = None
     payroll_salary_divisor: PayrollSalaryDivisor | None = None
     pay_period_reviewed_on: date | None = Field(default=None, exclude_if=_is_none)
+    annual_example: AnnualAllowanceExample | None = Field(
+        default=None,
+        exclude_if=_is_none,
+    )
     allowance_divisor: Literal["payroll_salary"] | None = Field(
         default=None,
         exclude_if=_is_none,
@@ -161,6 +189,20 @@ class Condition(BaseModel):
         ):
             msg = "Condition ID, component and source ID must be nonblank and unpadded"
             raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def check_annual_example(self) -> Self:
+        """Keep an illustration on its dated annual allowance."""
+        if self.annual_example is not None:
+            if (
+                self.kind != "fixed_annual"
+                or self.component != self.annual_example.allowance_id
+                or self.effective_from < self.annual_example.trigger_on
+            ):
+                msg = "Expected a fixed annual allowance from the example date"
+                raise ValueError(msg)
+            self.annual_example.check_amount(self.value)
         return self
 
     @model_validator(mode="after")
@@ -297,9 +339,11 @@ class ConditionRelease(BaseModel):
                 source.require_retrieved_by(knowledge_date)
 
     def _used_source_ids(self) -> set[str]:
-        """Include independently cited divisors in knowledge-date checks."""
+        """Include independent divisor and allowance sources in knowledge checks."""
         used = {item.source_id for item in self.conditions}
         for item in self.conditions:
+            if item.annual_example is not None:
+                used.add(item.annual_example.source_id)
             divisor = item.payroll_salary_divisor
             if divisor is not None:
                 used.update(source.source_id for source in divisor.sources)
@@ -319,6 +363,8 @@ class ConditionRelease(BaseModel):
             msg = "Release knowledge must include the pay-period review"
             raise ValueError(msg)
         self._validate_reference(item, item)
+        if item.annual_example is not None:
+            self._validate_reference(item, item.annual_example)
         divisor = item.payroll_salary_divisor
         if divisor is not None:
             divisor = PayrollSalaryDivisor.model_validate(divisor.model_dump())
@@ -328,7 +374,7 @@ class ConditionRelease(BaseModel):
     def _validate_reference(
         self,
         item: Condition,
-        reference: Condition | PayrollDivisorEvidence,
+        reference: Condition | _ConditionEvidence,
     ) -> None:
         """Check one source across its own entitlement and knowledge dates."""
         effective_from = item.effective_from
@@ -362,11 +408,11 @@ class ConditionRelease(BaseModel):
                 authority.known_from if authority is not None else self.as_known_at,
             )
             if source.sha256 != reference.source_sha256:
-                label = (
-                    "Condition"
-                    if isinstance(reference, Condition)
-                    else "Payroll divisor"
-                )
+                label = "Condition"
+                if isinstance(reference, PayrollDivisorEvidence):
+                    label = "Payroll divisor"
+                elif isinstance(reference, AnnualAllowanceExample):
+                    label = "Allowance example"
                 msg = f"{label} source hash mismatch"
                 raise ValueError(msg)
 

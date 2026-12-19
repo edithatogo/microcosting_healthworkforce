@@ -873,7 +873,8 @@ the allowance terms even when no allowance line was priced.
 
 Set `unit` to `"unresolved"` and `payment_basis` to `"review_required"`
 on the published row. Keep the citation and amounts. The candidate export
-retains the evidence while direct and calendar quotes reject the row.
+retains the evidence and blocks direct quotes. Calendar selection needs
+a dated example for the particular amount.
 Payment every fortnight does not identify the period covered by a table
 amount. Check the exact column before assigning a unit.
 
@@ -892,6 +893,40 @@ For annual amount `A` and displayed fortnightly amount `F`, a positive
 divisor must be greater than `A / (F + 0.005)` and at most
 `A / (F - 0.005)`. These intervals have no common value. Retain the
 published examples and obtain the dated payroll rule before costing.
+
+### A dated annual example for one allowance
+
+Keep the original row and add `annual_example` only where a worked
+calculation supports an annual amount for a specific date. For example,
+the [June 2022 C42 calculation](../conductor/tracks/workforce-source-coverage_20261106/plan.md#dated-queensland-allowance-evidence--19-december-2026)
+supports one column of the HPDO3 row for other eligible employees.
+Use this object as the value of `annual_example` on that row.
+
+```json
+{
+  "allowance_id": "qld-hpdo3-pda-other",
+  "citation": "June 2022 C42, section 1.3, p. 3, part-time calculation for 17 October 2021. Section 1.1, p. 2, other employees and fortnightly payment.",
+  "full_time_hours": "76",
+  "ordinary_hours": "30.4",
+  "part_time_annual_aud": "712.40",
+  "payment_basis": "fortnightly",
+  "source_id": "qld-health-c42-2022-06",
+  "source_sha256": "9ae346adba27b152b25158325147ead33b6bbf32c4f46bc495e1e17e77ee8e12",
+  "trigger_on": "2021-10-17"
+}
+```
+
+The row ID and date identify the amount. Check the proportion exactly
+before rounding. Here $1,781 × 30.4 / 76 gives $712.40 per year. Keep
+the full-time amount on the condition so that the periodic calculator
+applies the hours once. Both the agreement and the policy must cover
+the requested employment and period. Check their hashes and knowledge
+dates when reviewing the release.
+
+Use the calendar selector below. A different column, a comparison
+column or a period spanning a change cannot use the example. The
+example supplies neither eligibility nor a pay-period divisor. Direct
+unit quotes remain unavailable.
 
 ### Select an annual allowance by calendar date
 
