@@ -5175,3 +5175,36 @@ Sunday, and uses credited holiday hours for the minimum. It counts
 paid time for the duration tests. Resolve the cross-reference, competing
 payments and actual roster facts before any payroll use. No appointment
 or real holiday calendar was approved.
+
+### NT short-notice evidence — 19 December 2026
+
+Two text readers agreed on 13 pages of the [retained NTPS agreement](#nt-special-functions-evidence--19-december-2026)
+using the [ordinary shift checks](#nt-ordinary-shift-evidence--19-december-2026).
+The [change comparison](../../../docs/unit_quote_cli.md#nt-short-notice-shift-changes)
+covers full-time PH2 shiftworkers within the same 2026 salary scope.
+
+- Schedule 3 clauses 10.1–4 (PDF p. 176) require review of the regular
+  hours, the week of notice and the essential direction. Compare each
+  changed duty with its original start and finish. For this calculation
+  measure seven elapsed days to the earlier start. The absence exception
+  depends on the agency's own notice. Keep the usual rate inside the
+  original span. Outside it, substitute the overtime rate while notice
+  remains short. Deduct base salary already paid for that time.
+- Check 59.4–6 (pp. 61–63) and 74.1–2, 74.7 (pp. 72–73), including
+  direction or written approval and the applicable roster. Use double
+  time or 2.5 times on a holiday. Use 38 hours for the divisor except
+  for a 36.75-hour employee on actual Sunday or holiday portions.
+  Carry a higher opening multiplier over midnight. Treat each side
+  of the roster as a separate period, continuing across an unpaid
+  meal without paying for the gap. Price each date at its salary.
+- Review the interpretation of usual weekday pay and the holiday
+  minimum under 72 and Schedule 3 clauses 9 and 13 (pp. 71, 175–176
+  and 179). Credit either all holiday hours or just those still paid
+  at the holiday premium when this changes the balance. Date the
+  balance on retained actual holiday work first, otherwise on the
+  first retained portion deemed to be holiday work.
+
+These are explicit comparison assumptions. Check any same-week
+alteration, agency variation, other salary inclusions, mixed claims
+and the actual direction and roster before operational use. This
+review establishes neither appointment coverage nor payroll approval.

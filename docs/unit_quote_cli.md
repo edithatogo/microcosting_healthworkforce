@@ -1969,6 +1969,43 @@ half equivalent hour uses AUD 63,561 per year and the other 18.75 use
 AUD 65,468. The one-hour holiday balance appears in `top_up_hours`
 and leaves `paid_hours` unchanged.
 
+### NT short-notice shift changes
+
+In [ordinary shifts](#nt-ordinary-shift-premiums), add `change` to
+each affected attendance. Keep the shift actually worked at the top
+level. Check the [notice and pay assumptions](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-short-notice-evidence--19-december-2026)
+before using this comparison.
+
+- In `original`, give the rostered shift in the same format, with the
+  same ID and a different start or finish. Keep both sequences ordered
+  and separate. Review any variations, breaks and relevant night history.
+- Give `notified_at` with its offset, no later than the earlier start.
+  Use `reason` of `essential` for an essential change or `absence` for
+  sickness or absence. Only the latter requires `absence_known_at`,
+  when the agency learned of the absence. Record the direction or
+  approval as `approval` of `prior_direction` or `subsequent_written`
+  and put the supporting decisions in `review`.
+- For overlap under short notice set `usual_band` to `original` or
+  `worked` to identify the weekday band. Sunday and holiday assignment
+  uses the work performed. When part of a holiday is replaced and
+  less than four credited hours remain above zero, choose `holiday_floor`
+  of `retained_only` or `all_credited`. Otherwise omit that field.
+
+Each entry in `changes` gives the shift ID, `notice_hours`, `outcome`
+and `substituted_hours`. With `sufficient_notice` or `unexpected_absence`,
+use the ordinary premiums for the work performed. With `substitution`,
+the `roster_change` segments include only the difference between
+overtime and base salary. Keep these hours out of separate overtime.
+
+For a [fictional example](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-short-notice-replay--19-december-2026),
+move both 13 and 14 August 2026 from 12:00–20:00 to 09:00–17:00
+in Darwin. Give notice of both essential changes at
+`2026-08-06T09:00:00.000001+09:30`. On the 13th, the first three
+hours earn one extra base hour each. The five remaining hours keep
+15% under `original`. The 14th has seven days of notice and earns
+no day premium. At PH2.2 and 38 hours, the total addition is
+`736515/5947` AUD, or 3.75 times the hourly base.
+
 ### January recreation loading
 
 Use `nt_annual` with `kind` set to `recreation` only for **1 January
