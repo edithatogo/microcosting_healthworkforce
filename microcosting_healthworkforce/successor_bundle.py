@@ -155,6 +155,12 @@ def _allowance_batches(
                     "allowances",
                     rate.allowance_id,
                 )
+                if rate.annual_example is not None:
+                    files.link(
+                        rate.annual_example.source_id,
+                        "allowance_examples",
+                        rate.allowance_id,
+                    )
         allowance_batches.append(
             {
                 **allowance_candidates.model_dump(mode="json"),

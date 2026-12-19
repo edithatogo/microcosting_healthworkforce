@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from microcosting_healthworkforce.condition_history import ReleasePin, release_sha256
 from microcosting_healthworkforce.conditions import (
+    AnnualAllowanceExample,
     Condition,
     ConditionRelease,
     OptionalEmploymentBasis,
@@ -906,6 +907,10 @@ class PublishedAllowanceRate(BaseModel):
         "review_required",
     ]
     amounts_aud: tuple[_PublishedDecimal, ...] = Field(min_length=1)
+    annual_example: AnnualAllowanceExample | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
 
     @model_validator(mode="after")
     def check_payment_basis(self) -> Self:
@@ -949,6 +954,23 @@ class PublishedAllowanceSchedule(BaseModel):
         if any(len(row.amounts_aud) != len(dates) for row in self.rates):
             msg = "Published allowance rates must match the date columns"
             raise ValueError(msg)
+        for row in self.rates:
+            example = row.annual_example
+            if example is None:
+                continue
+            if (
+                row.unit != "unresolved"
+                or example.allowance_id != row.allowance_id
+                or example.trigger_on not in dates
+            ):
+                msg = "Expected an annual example for an unresolved column"
+                raise ValueError(msg)
+            index = dates.index(example.trigger_on)
+            column = self.columns[index]
+            if column.comparison_only or column.date_basis != "calendar":
+                msg = "An annual example needs a usable calendar column"
+                raise ValueError(msg)
+            example.check_amount(Decimal(row.amounts_aud[index]))
         return self
 
 
@@ -985,7 +1007,16 @@ class PublishedAllowanceCandidates(BaseModel):
 
     def check_sources(self, sources: SourceRegistry) -> None:
         """Bind the allowance schedule to its exact held primary edition."""
-        _check_published_sources(((self.source_id, self.source_sha256),), sources)
+        examples = (
+            (rate.annual_example.source_id, rate.annual_example.source_sha256)
+            for table in self.schedules
+            for rate in table.rates
+            if rate.annual_example is not None
+        )
+        _check_published_sources(
+            ((self.source_id, self.source_sha256), *examples),
+            sources,
+        )
 
 
 def _allowance_start_evidence(  # noqa: PLR0913 - Check the selected cell against the supplied review.
@@ -1165,6 +1196,13 @@ class ConditionCandidateSet(BaseModel):
         for item in self.conditions:
             if item.status != "candidate":
                 msg = "Condition intake requires candidate status"
+                raise ValueError(msg)
+            example = item.annual_example
+            if (
+                example is not None
+                and hashes.get(example.source_id) != example.source_sha256
+            ):
+                msg = "Annual example requires its declared held source hash"
                 raise ValueError(msg)
             if hashes.get(item.source_id) != item.source_sha256:
                 msg = "Candidate value requires its declared held source hash"
@@ -1529,21 +1567,41 @@ def calendar_allowance_candidate(
     """
     grid = PublishedAllowanceCandidates.model_validate(grid.model_dump())
     grid.check_sources(sources)
-    table, rate, index = _allowance_cell(grid, allowance_id, period, ("fortnightly",))
+    table, rate, index = _allowance_cell(
+        grid,
+        allowance_id,
+        period,
+        ("fortnightly", "review_required"),
+    )
     column = table.columns[index]
+    example = rate.annual_example
+    if rate.payment_basis == "review_required" and (
+        example is None or example.trigger_on != column.trigger_on
+    ):
+        msg = "No annual evidence for the selected column"
+        raise ValueError(msg)
     if column.date_basis != "calendar":
         msg = "Expected a calendar allowance column"
         raise ValueError(msg)
     start, end = period
     jurisdiction, employer, classification = scope
-    for when in (start, end - timedelta(days=1)):
-        sources.require_applicable(
-            grid.source_id,
-            when,
-            jurisdiction,
-            employer,
-            classification,
+    evidence = ""
+    source_ids = [grid.source_id]
+    if example is not None:
+        source_ids.append(example.source_id)
+        evidence = (
+            f". Annual example from {example.source_id}, "
+            f"{example.citation} ({example.payment_basis})"
         )
+    for source_id in source_ids:
+        for when in (start, end - timedelta(days=1)):
+            sources.require_applicable(
+                source_id,
+                when,
+                jurisdiction,
+                employer,
+                classification,
+            )
     condition = Condition(
         condition_id=allowance_id,
         component=allowance_id,
@@ -1556,8 +1614,9 @@ def calendar_allowance_candidate(
         source_sha256=grid.source_sha256,
         citation=(
             f"{rate.label} ({rate.scope}), {rate.citation}. "
-            f"{table.schedule_id}, {column.trigger_on}, {rate.payment_basis}"
+            f"{table.schedule_id}, {column.trigger_on}, {rate.payment_basis}{evidence}"
         ),
+        annual_example=example,
         status="candidate",
     )
     return ConditionCandidateSet(

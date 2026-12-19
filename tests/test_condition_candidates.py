@@ -3068,3 +3068,149 @@ def test_credited_threshold_must_be_finite_and_positive() -> None:
     for amount in ("0", "-1", "NaN", "Infinity"):
         with pytest.raises(ValueError, match="positive finite"):
             history.threshold_day(Decimal(amount), as_known_on=history.known_on)
+
+
+def _illustrated_grid(**changes: object) -> PublishedAllowanceCandidates:
+    """Illustrate just the middle column with a separate synthetic policy."""
+    example = {
+        "trigger_on": "2026-02-01",
+        "payment_basis": "fortnightly",
+        "allowance_id": "training",
+        "ordinary_hours": "30.4",
+        "full_time_hours": "76",
+        "part_time_annual_aud": "712.40",
+        "source_id": "policy",
+        "source_sha256": "b" * 64,
+        "citation": "Synthetic worked example, p. 3",
+        **changes,
+    }
+    return PublishedAllowanceCandidates.model_validate_json(
+        json.dumps(
+            {
+                "source_id": "synthetic-award-1",
+                "source_sha256": "a" * 64,
+                "schedules": [
+                    {
+                        "schedule_id": "development",
+                        "columns": [
+                            {
+                                "trigger_on": f"2026-0{month}-01",
+                                "date_basis": "calendar",
+                            }
+                            for month in (1, 2, 3)
+                        ],
+                        "rates": [
+                            {
+                                "allowance_id": "training",
+                                "label": "Training",
+                                "scope": "Synthetic grade",
+                                "citation": "Synthetic table 1",
+                                "amounts_aud": ["1738", "1781", "1826"],
+                                "unit": "unresolved",
+                                "payment_basis": "review_required",
+                                "annual_example": example,
+                            },
+                        ],
+                    },
+                ],
+            },
+        ),
+    )
+
+
+def test_annual_example_applies_only_to_its_column() -> None:
+    """Use the exact annual basis without extending it to adjacent amounts."""
+    grid = _illustrated_grid()
+    sources = SourceRegistry(
+        records=(source(), source(source_id="policy", sha256="b" * 64)),
+    )
+    jan, feb, mar, apr = (date(2026, m, 1) for m in (1, 2, 3, 4))
+
+    def select(start: date, end: date) -> ConditionCandidateSet:
+        return calendar_allowance_candidate(
+            grid,
+            "training",
+            period=(start, end),
+            scope=("QLD", "Synthetic employer", "Synthetic grade"),
+            sources=sources,
+        )
+
+    intake = select(feb, mar)
+    (item,) = intake.conditions
+    assert_that(item.value == Decimal(1781) and item.unit == "AUD/year")
+    assert_that(item.annual_example == grid.schedules[0].rates[0].annual_example)
+    assert_that("Synthetic worked example" in item.citation)
+    for a, b in ((jan, feb), (mar, apr), (feb, apr)):
+        with pytest.raises(ValueError, match="column"):
+            select(a, b)
+    with pytest.raises(ValueError, match="column"):
+        published_allowance_quote(
+            grid,
+            "training",
+            period=(feb, mar),
+            known_from=mar,
+            sources=sources,
+        )
+    with pytest.raises(ValueError, match="held primary"):
+        grid.check_sources(SourceRegistry(records=(source(),)))
+
+
+def test_annual_example_requires_matching_amount_and_date() -> None:
+    """A mistyped amount or unrelated date must fail during intake."""
+    with pytest.raises(ValueError, match="annual example"):
+        _illustrated_grid(part_time_annual_aud="712.41")
+    with pytest.raises(ValueError, match="annual example"):
+        _illustrated_grid(trigger_on="2026-04-01")
+
+
+def test_annual_example_binds_row_and_payment_frequency() -> None:
+    """Keep a different row or payment basis from inheriting a worked example."""
+    with pytest.raises(ValueError, match="annual example"):
+        _illustrated_grid(allowance_id="travel")
+    with pytest.raises(ValueError, match="payment_basis"):
+        _illustrated_grid(payment_basis="lump_sum")
+
+
+def test_annual_example_retains_the_policy_after_approval() -> None:
+    """Require both held editions at intake and check the policy knowledge date."""
+    policy = source(
+        source_id="policy",
+        sha256="b" * 64,
+        retrieved_at=datetime(2026, 4, 1, tzinfo=UTC),
+    )
+    registry = SourceRegistry(records=(source(), policy))
+    intake = calendar_allowance_candidate(
+        _illustrated_grid(),
+        "training",
+        period=(date(2026, 2, 1), date(2026, 2, 15)),
+        scope=("QLD", "Synthetic employer", "Synthetic grade"),
+        sources=registry,
+    )
+    review = CandidateReview(
+        candidate_sha256=intake.sha256(),
+        release_id="illustrated",
+        knowledge_date=date(2026, 4, 1),
+        decisions=(
+            CandidateDecision(
+                condition_id="training",
+                accepted=True,
+                evidence="Fictional scope",
+            ),
+        ),
+    )
+    with pytest.raises(ValueError, match="retrieval"):
+        build_condition_subset(
+            intake,
+            review.model_copy(update={"knowledge_date": date(2026, 3, 31)}),
+        )
+    release, _ = build_condition_subset(intake, review)
+    assert_that(
+        release.conditions[0].annual_example == intake.conditions[0].annual_example,
+    )
+    changed = SourceRegistry(
+        records=(source(), policy.model_copy(update={"sha256": "c" * 64})),
+    )
+    with pytest.raises(ValueError, match="Allowance example source hash"):
+        ConditionRelease.model_validate(release.model_dump() | {"sources": changed})
+    with pytest.raises(ValueError, match="declared held source"):
+        ConditionCandidateSet.model_validate(intake.model_dump() | {"sources": changed})
