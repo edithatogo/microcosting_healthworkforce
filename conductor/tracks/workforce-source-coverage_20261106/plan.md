@@ -1602,6 +1602,7 @@ still need the specific appointment, classification and dated instruments.
   - [x] Update workbook/source documentation, matrix definitions and reproducible
     acquisition/recovery instructions; no automatic recurring acquisition job.
 - [~] Task: Run applicable final qualification and source integration.
+  - [x] [Reconcile the costing selections after adding Victorian pharmacy](#costing-file-reconciliation--19-december-2026).
   - [x] [Check the retained source files](../../../docs/source_candidate_links.md#check-the-retained-source-files)
     and trace missing editions through the declared source chains.
     On 17 December 2026 the installed Python 3.15.2 wheel checked the
@@ -5287,7 +5288,7 @@ both successor records unresolved for actual workers.
 
 Rechecked the [NT medical allowance schedules](#northern-territory-medical-allowance-schedules--3-december-2026)
 against the retained AE534347 text and prior extraction. All 352 amounts
-agree with those derivatives across 147 wage, 160 callback and 45 other
+agree with those derivatives across 147 wage, 45 callback and 160 other
 allowance entries. The registered PDF remains unavailable. Keep all
 three grids unresolved and 2025 for comparison only.
 
@@ -5537,3 +5538,21 @@ two, bringing the total to 531 targets and 803 links. Only the Victorian
 public pharmacy screen changed. All 576 broad screens remain excluded.
 File verification returned 1 with 290 of 322 fingerprints matched.
 The same 32 missing originals affect 40 targets.
+
+### Costing file reconciliation — 19 December 2026
+
+The [combined check](../../../docs/source_candidate_links.md#keep-the-candidate-and-report-together)
+matched 100 of 101 required files across 94 batches. The 19 December
+capture of MA000157 supports all 15 new weekly entries. The main
+register still has 32 missing originals, including the 2 December
+capture. The narrower costing check covers only selected dependencies
+and includes separate superannuation records.
+
+The missing NT medical agreement AE534347 accounts for three source
+IDs and three batches. Schedule 1.1 contributes 147 wage amounts,
+Schedule 1.2 adds 160 allowance amounts and nine callback rows add
+45 amounts. Removing these three batches explicitly left 91 batches
+with all 100 files matched. The export did not filter missing inputs.
+The [comparison](../workforce-conditions-costing-v2_20261106/plan.md#paired-costing-export--19-december-2026)
+preserved every other dependency and all 25 historical salary results.
+Retain the gap until the registered original matches its fingerprint.

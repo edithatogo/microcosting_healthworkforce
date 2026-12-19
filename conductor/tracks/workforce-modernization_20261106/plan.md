@@ -230,6 +230,7 @@ parity, the conditional precision diagnostic or the migration closure:
     priors or reproduce the original annual analysis.
 - [~] Define the target estimand and support any FTE, workload or other weights;
   the legacy result is an equal-weight 25-row basket.
+  - [x] [Measure salary matches under the historical enrolment weights](#historical-weight-on-salary-matches--19-december-2026).
   - [x] Bind caller-supplied statistical weights and their stated basis to
     the resolved workforce identities separately from PSA draws.
     [Weight receipts](../../../docs/costing_v2_foundation.md#statistical-weights-and-uncertainty)
@@ -1136,3 +1137,35 @@ allowance change once, then divide by the productive-time draw and
 matched exactly. All 54 installed results agreed with independent
 changes within AUD 0.000000001. These illustrative ranges do not
 recover the published annual PSA or establish historical appointments.
+
+### Historical weight on salary matches — 19 December 2026
+
+Both [costing selections](../workforce-conditions-costing-v2_20261106/plan.md#paired-costing-export--19-december-2026)
+returned the same 55 numerical matches across 34 of 50 workbook cells.
+A separate calculation checked the original V and X amounts against
+the selected same-state wage inputs, using annual values first and
+otherwise multiplying weekly values by 52. Of 25 rows, 14 had both
+endpoints in a shared source, trigger date and date basis, three matched
+only across years and eight matched neither endpoint.
+
+For each [historical role export](../../../docs/workbook_medicare_method_change.md#compare-a-single-role-in-the-exploratory-psa),
+join the 25 rows by state and personnel type. Count each state's weight
+once, even with multiple matches. Divide each group by the full five-state
+total of 25,542,702 eligible persons. The installed exports matched the
+original Medicare row 19 and the reordered G2 to G6 counts.
+
+| Role | Shared source and date | Different years | Neither endpoint |
+| --- | ---: | ---: | ---: |
+| Lab technician | 66.16% | 0% | 33.84% |
+| Medical scientist | 81.48% | 11.29% | 7.23% |
+| Admin staff | 33.16% | 33.00% | 33.84% |
+| Bioinformatics staff | 33.16% | 33.00% | 33.84% |
+| Pathologists | 92.77% | 0% | 7.23% |
+
+The NSW admin and bioinformatics rows each span two years. The WA
+medical scientist row does too. All five South Australian rows and
+three Victorian rows remain unmatched in this direct search.
+These shares describe the historical comparison only. The search
+cannot establish employer, grade or entitlement, and enrolment counts
+cannot establish workforce or workload shares. Keep all rows and the
+original PSA assumptions pending further evidence.

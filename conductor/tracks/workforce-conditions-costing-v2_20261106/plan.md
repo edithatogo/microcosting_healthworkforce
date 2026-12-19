@@ -1277,6 +1277,7 @@ and hosted qualification are separate checkpoints.
 - [~] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [~] Independently inspect sampled and material numeric/rule citations and full
     release diffs; report source verification separately from model-method acceptance.
+  - [x] [Bind the candidate and its source report in one optional export](#paired-costing-export--19-december-2026).
 
 
 ### Combined source candidates — 3 December 2026
@@ -6126,3 +6127,28 @@ matched every weekly amount. Six half-week snapshots matched six pairs
 of quarter-week events exactly. All 40 rejection checks passed, including
 four attempts to stack allowances. The workbook lineage, three historical
 crosswalks and both published wage batches were unchanged.
+
+### Paired costing export — 19 December 2026
+
+At `73952ce`, 17 focused tests passed on Python 3.15.2. With the
+installed wheel and extracted archive, run `successor_bundle` with the
+three crosswalk options, `--salary-matches` and the
+[combined file check](../../../docs/source_candidate_links.md#keep-the-candidate-and-report-together).
+Both selections used the same pinned workbook and retained 75 private
+inputs outside the distribution. The full selection used 57 wage batches,
+36 allowance batches and one funding input. The smaller selection
+omitted only the [three NT batches](../workforce-source-coverage_20261106/plan.md#costing-file-reconciliation--19-december-2026).
+
+| Selection | Wage rows | Wage amounts | Allowance rows | Allowance amounts | Exit |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Full | 4,571 | 4,972 | 270 | 616 | 1 |
+| File-matched | 4,424 | 4,825 | 228 | 411 | 0 |
+
+For both selections, serialising the nested candidate and the remaining
+report fields separately in canonical form reproduced the prior wheel's
+two standalone outputs byte for byte. The workbook lineage and data
+digest agreed within each pair. Removing the NT rows reduced
+the search count outside the five states by 147. After that adjustment,
+removing their dependencies and recomputing the data digest reproduced
+the smaller result exactly. The ten amounts with unresolved units remain
+outside direct pricing. No candidate became an accepted price.

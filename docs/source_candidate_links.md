@@ -248,10 +248,10 @@ which wage and allowance rows depend on missing files.
 
 ## Check the files used by a costing candidate
 
-Run the [successor export](condition_release_history.md) with the same
-workbook, archive, batch order and crosswalk options. Add `--verify-files`
-and choose a new report path. This mode writes only the report. For
-example, to check one wage batch and the separate NT determination, use
+To check one wage batch and the separate NT determination, run the
+[successor export](condition_release_history.md) with `--verify-files`.
+This writes a file report without the candidate amounts. Use the same
+workbook, archive, batch order and crosswalk options as the candidate.
 
 ```sh
 python -m microcosting_healthworkforce.successor_bundle \
@@ -282,6 +282,32 @@ Exit 1 and `incomplete_cost_sources` mean at least one was missing,
 unreadable or different. The register check above covers the wider
 inventory and supersession history. Neither check establishes eligibility,
 completeness of the model or authority to pay.
+
+### Keep the candidate and report together
+
+Add `--include-candidate` to the file check above and choose a new
+private output path. One run writes the same report fields plus the
+complete export under `candidate`. This includes workbook data and
+amounts even if a source is missing. Keep the file private. The outer
+`status` and process exit code still report missing sources. The nested
+`candidate.status` remains `candidate` even when all files match.
+
+To inspect a saved review without printing amounts, check its status and
+the two pairs of identifiers. Use the path you supplied to `--output`.
+
+```sh
+jq -e '.status == "cost_sources_matched" and
+       .candidate.status == "candidate" and
+       (.data_release_sha256 | length == 64) and
+       (.workbook_lineage_sha256 | length == 64) and
+       .data_release_sha256 == .candidate.data_release_sha256 and
+       .workbook_lineage_sha256 == .candidate.workbook_lineage_sha256' \
+  "/private/path/cost-files.json"
+```
+
+This checks agreement between recorded identifiers. Re-run verification
+against the original inputs to check their contents. Existing output
+paths are never replaced.
 
 ## Review the remaining source gaps
 

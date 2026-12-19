@@ -551,13 +551,23 @@ def test_file_report_traces_unlinked_rates_and_both_funding_documents(
     index = tmp_path / "private.csv"
     index.write_text("expected_sha256,verified_path\n")
     report = tmp_path / "result.json"
-    args = [*options, "--verify-files", str(index), "--output", str(report)]
+    verify = [*options, "--verify-files", str(index)]
+    args = [*verify, "--output", str(report)]
     with pytest.raises(SystemExit) as failure:
         main(args)
     assert_that(failure.value.code == 1)
     result = _OBJECT.validate_json(report.read_bytes())
     assert_that(result["status"] == "incomplete_cost_sources")
     assert_that("data" not in result and str(tmp_path) not in report.read_text())
+    assert_that("candidate" not in result)
+    combined = tmp_path / "private-review.json"
+    with pytest.raises(SystemExit) as incomplete:
+        main([*verify, "--include-candidate", "--output", str(combined)])
+    assert_that(incomplete.value.code == 1)
+    assert_that(
+        _OBJECT.validate_json(combined.read_bytes())
+        == {**result, "candidate": baseline},
+    )
     for key in ("data_release_sha256", "workbook_lineage_sha256"):
         assert_that(result[key] == baseline[key])
     uses = TypeAdapter(dict[str, dict[str, list[str]]]).validate_python(result["uses"])
@@ -642,3 +652,27 @@ def test_on_call_source_required_even_without_a_wage_link(tmp_path: Path) -> Non
         report["file_status"]
         == {digest: "matched", term.source_sha256: "not_supplied"},
     )
+
+
+def test_include_candidate_requires_file_verification(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Reject a request for a paired report before reading any inputs."""
+    output = tmp_path / "review.json"
+    with pytest.raises(SystemExit):
+        main(
+            [
+                "--root",
+                str(tmp_path),
+                "--workbook",
+                str(tmp_path / "missing.xlsx"),
+                "--output",
+                str(output),
+                "--include-candidate",
+            ],
+        )
+    assert_that(
+        "--include-candidate requires --verify-files" in capsys.readouterr().err,
+    )
+    assert_that(not output.exists())
