@@ -19,11 +19,16 @@ from microcosting_healthworkforce.conditions import (
     PayrollSalaryDivisor,
 )
 from microcosting_healthworkforce.conditions_cli import (
+    SaScientistDutyRun,
     SaScientistRecallRun,
     SaScientistRun,
     main,
 )
 from microcosting_healthworkforce.roster_costing import HolidayCalendar, PartDayHoliday
+from microcosting_healthworkforce.sa_scientist_duty import (
+    SaScientistDuty,
+    cost_sa_scientist_duty,
+)
 from microcosting_healthworkforce.sa_scientist_overtime import (
     SaScientistDay,
     cost_sa_scientist_overtime,
@@ -693,3 +698,221 @@ def test_part_time_three_hour_tier_counts_overtime_only() -> None:
     assert_that([r.payable_hours for r in result.tiers] == [3, Fraction(5, 4)])
     assert_that(result.cash == Fraction(280))
     assert_that(result.total == Fraction(375 + 280) + Fraction(698, 60))
+
+
+def _duty(
+    day: SaScientistDay,
+    *ordinary: tuple[int, int],
+    **options: object,
+) -> SaScientistDuty:
+    """Supply paid ordinary intervals relative to the first Adelaide midnight."""
+    start = day.window.starts_at
+    spans = tuple(
+        ExposureInterval(
+            interval_id=f"ordinary-{i}",
+            starts_at=start + timedelta(minutes=a),
+            ends_at=start + timedelta(minutes=a + n),
+        )
+        for i, (a, n) in enumerate(ordinary)
+    )
+    values: dict[str, object] = {
+        "days": (day,),
+        "ordinary": spans,
+        "roster": "approved_shift",
+        "gaps": "all_gaps_unpaid",
+        "premium_method": "calendar_first",
+        "review": "Synthetic complete shift with reviewed ordinary times and breaks",
+    }
+    values.update(options)
+    return SaScientistDuty.model_validate(values)
+
+
+def test_duty_combines_ordinary_and_overtime_once(tmp_path: Path) -> None:
+    """Price the base day once, then add the separately capped overtime result."""
+    duty = _duty(_day(_MON, (960, 60)), (750, 210), (480, 240), roster="standard")
+    release = _release()
+    result = cost_sa_scientist_duty(release, duty)
+    assert_that(result.ordinary_hours == Fraction(15, 2))
+    assert_that(result.worked_hours == Fraction(17, 2))
+    assert_that(result.premium == 0 and result.total == Fraction(887, 2))
+    rates = tmp_path / "release.json"
+    payload = tmp_path / "duty.json"
+    output = tmp_path / "cost.json"
+    rates.write_text(release.model_dump_json())
+    payload.write_text(duty.model_dump_json())
+    args = [
+        "--release",
+        str(rates),
+        "--sa-scientist-duty",
+        str(payload),
+        "--output",
+        str(output),
+    ]
+    assert_that(main(args) == 0)
+    run = TypeAdapter(SaScientistDutyRun).validate_json(output.read_bytes())
+    assert_that(run.request_sha256 == sha256(payload.read_bytes()).hexdigest())
+    assert_that(run.release_sha256 == release_sha256(release) and run.result == result)
+
+
+def test_weekend_break_clock_crosses_the_overtime_boundary() -> None:
+    """Exactly five hours qualifies. One more minute needs a real unpaid gap."""
+    release = _release()
+    duty = _duty(_day(_SAT, (960, 90)), (480, 240), (750, 210))
+    result = cost_sa_scientist_duty(release, duty)
+    assert_that(result.longest_restricted_hours == Fraction(5))
+    assert_that(result.premium == Fraction(375, 2))
+    assert_that(result.total == Fraction(1383, 2))
+    for delay in (0, 29):
+        bad = _duty(_day(_SAT, (960 + delay, 91)), (480, 240), (750, 210))
+        with pytest.raises(ValueError, match="break"):
+            cost_sa_scientist_duty(release, bad)
+    valid = _duty(_day(_SAT, (990, 91)), (480, 240), (750, 210))
+    assert_that(
+        cost_sa_scientist_duty(release, valid).longest_restricted_hours == Fraction(4),
+    )
+
+
+def test_duty_partial_holiday_and_weekend_credit() -> None:
+    """Apply holiday precedence and credit leave only on ordinary holiday time."""
+    day = _day(_SAT, (960, 60))
+    start = datetime(2026, 6, 6, 15, tzinfo=_ZONE)
+    part = PartDayHoliday(starts_at=start, ends_at=start + timedelta(minutes=90))
+    cal = day.calendar.model_copy(update={"part_day_holidays": (part,)})
+    duty = _duty(day.model_copy(update={"calendar": cal}), (480, 240), (750, 210))
+    cash = cost_sa_scientist_duty(_release(), duty)
+    leave = cost_sa_scientist_duty(
+        _release(),
+        duty.model_copy(
+            update={"holiday_leave_agreement": "Synthetic request and agreement"},
+        ),
+    )
+    assert_that(cash.premium == Fraction(475, 2) and cash.time_off_hours == 0)
+    assert_that(leave.time_off_hours == 1 and leave.total == cash.total - Fraction(50))
+    assert_that(cash.days[0].cash == leave.days[0].cash == Fraction(90))
+
+
+def test_duty_part_time_reuses_base_and_checks_partial_holiday_breaks() -> None:
+    """Count the ordinary prefix once even when it ends inside an interval."""
+    day = _part_day(510)
+    start = datetime(2026, 6, 1, 15, tzinfo=_ZONE)
+    part = PartDayHoliday(starts_at=start, ends_at=start + timedelta(hours=2))
+    calendar = day.calendar.model_copy(update={"part_day_holidays": (part,)})
+    duty = _duty(day.model_copy(update={"calendar": calendar}))
+    result = cost_sa_scientist_duty(_part_release(), duty)
+    assert_that(result.ordinary_hours == Fraction(15, 2))
+    assert_that(result.premium == Fraction(75))
+    assert_that(result.total == Fraction(1117, 2))
+    assert_that(result.longest_restricted_hours == Fraction(9, 2))
+    late = _part_day(541).model_copy(update={"calendar": calendar})
+    with pytest.raises(ValueError, match="break"):
+        cost_sa_scientist_duty(_part_release(), _duty(late))
+
+
+def test_duty_shift_overlap_and_night_boundaries() -> None:
+    """Check the afternoon cutoff and permanent night alternatives."""
+    first = _day(_SAT, (900, 60))
+    afternoon = _duty(first, (960, 240), (1230, 210))
+    stacked = afternoon.model_copy(update={"premium_method": "calendar_plus_shift"})
+    release = _release()
+    assert_that(cost_sa_scientist_duty(release, afternoon).premium == Fraction(375, 2))
+    assert_that(cost_sa_scientist_duty(release, stacked).premium == Fraction(975, 4))
+    second = _day(_SUN, (240, 60))
+    cal = first.calendar.model_copy(
+        update={"effective_to": second.calendar.effective_to},
+    )
+    first = first.model_copy(update={"calendar": cal})
+    second = second.model_copy(
+        update={
+            "calendar": cal,
+            "window": second.window.model_copy(update={"window_id": "next"}),
+        },
+    )
+    night = _duty(
+        first,
+        (1200, 240),
+        (1470, 210),
+        days=(first, second),
+        premium_method="calendar_plus_shift",
+    )
+    regular = cost_sa_scientist_duty(release, night)
+    assert_that(regular.premium == Fraction(975, 4))
+    for basis, expected in (
+        ("night_only", 300),
+        ("employee_request", Fraction(975, 4)),
+    ):
+        result = cost_sa_scientist_duty(
+            release,
+            night.model_copy(update={"permanent_night": basis}),
+        )
+        assert_that(result.premium == expected)
+    with pytest.raises(ValueError, match="night"):
+        cost_sa_scientist_duty(
+            release,
+            afternoon.model_copy(update={"permanent_night": "night_only"}),
+        )
+
+
+def test_duty_rejects_conflicting_evidence_and_false_breaks() -> None:
+    """Keep standard meals, observed duty, calendars and agreements consistent."""
+    release = _release()
+    for duty, reason in (
+        (_duty(_day(_MON, (950, 60)), (480, 240), (750, 210)), "overlap"),
+        (_duty(_day(_MON, (960, 60)), (480, 450), roster="standard"), "meal"),
+        (
+            _duty(
+                _day(_MON, (960, 60)),
+                (480, 240),
+                (750, 210),
+                holiday_leave_agreement="Synthetic",
+            ),
+            "holiday",
+        ),
+        (_duty(_day(_SAT, (480, 180), (660, 121)), roster="overtime_only"), "break"),
+        (_duty(_day(_MON, (960, 60)), (480, 240)), "ordinary"),
+    ):
+        with pytest.raises(ValueError, match=reason):
+            cost_sa_scientist_duty(release, duty)
+    with pytest.raises(ValueError, match="part-time"):
+        cost_sa_scientist_duty(_part_release(), _duty(_part_day(510), (180, 45)))
+
+
+def test_duty_overnight_reprices_and_preserves_break_clock() -> None:
+    """A new price date changes both rates, never the consecutive work history."""
+    release = _release()
+    salary, *other = release.conditions
+    change = _MON + timedelta(days=1)
+    initial = salary.model_copy(update={"effective_to": change})
+    following = salary.model_copy(
+        update={
+            "effective_from": change,
+            "condition_id": "next",
+            "value": Decimal(116568),
+        },
+    )
+    release = release.model_copy(update={"conditions": (initial, following, *other)})
+    first = _day(_MON, (1140, 60))
+    second = _day(change, (240, 60))
+    cal = first.calendar.model_copy(
+        update={"effective_to": second.calendar.effective_to, "holidays": (change,)},
+    )
+    first = first.model_copy(update={"calendar": cal})
+    second = second.model_copy(
+        update={
+            "calendar": cal,
+            "window": second.window.model_copy(
+                update={"quote_id": "next", "window_id": "second"},
+            ),
+        },
+    )
+    duty = _duty(first, (1200, 240), (1470, 210), days=(first, second))
+    result = cost_sa_scientist_duty(release, duty)
+    assert_that([p.salary_rate for p in result.portions] == [50, 60])
+    assert_that(result.premium == Fraction(345))
+    assert_that(result.total == Fraction(1849, 2))
+    unbroken = _duty(first, (1200, 450), days=(first, second))
+    with pytest.raises(ValueError, match="break"):
+        cost_sa_scientist_duty(release, unbroken)
+    other_worker = second.window.model_copy(update={"resource_id": "another"})
+    bad = second.model_copy(update={"window": other_worker})
+    with pytest.raises(ValueError, match="worker"):
+        cost_sa_scientist_duty(release, duty.model_copy(update={"days": (first, bad)}))
