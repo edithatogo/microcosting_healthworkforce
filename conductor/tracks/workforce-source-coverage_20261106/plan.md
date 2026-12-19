@@ -946,6 +946,7 @@ records the candidate extraction and its limits.
     Queensland transition, the prior-year top-up target and the later
     recurring rate. The comparison registry is separate from the wage
     inventory. All employer and scheme assignments remain open.
+  - [x] [Reconcile the historical and successor general superannuation cap windows](#general-cap-evidence--19-december-2026).
   - [x] Link the [September 2021 medical award](https://www.qirc.qld.gov.au/sites/default/files/medical_officers_010921.pdf#page=20)
     and the two medical agreements to the [three staff specialist comparisons](../../reviews/qld-eb11-workbook-reconciliation-20261106.md#staff-specialist-pay-points-and-award-floors).
     The inventory now holds 277 source records and 272 distinct fingerprints.
@@ -5230,3 +5231,27 @@ and 165. Keep the qualification, point and pay-period review.
   interaction of the Saturday span and overtime separately for T1.
   The ordinary comparison requires a review reference on Saturday
   and adds no premium. No actual payroll decision was made.
+
+### General cap evidence — 19 December 2026
+
+At `beee4b4`, rechecked all eight held editions against
+`conductor/reviews/workforce-historical-super-sources.json` and the two
+ATO records under `superannuation.commonwealth` in
+`conductor/reviews/workforce-national-award-source-rates.json`.
+Two text readers confirmed tables 21 and 24 on PDF pages 41 and 44 of
+the retained federal thresholds. Both historical pairs agree with the
+successor [general rate and cap tables](../../../docs/period_contributions.md#price-the-australian-general-super-guarantee).
+
+| Financial year | General rate | Maximum base (AUD) | Period |
+| --- | ---: | ---: | --- |
+| 2022–23 | 10.5% | 60,220 | Quarter |
+| 2023–24 | 11% | 62,270 | Quarter |
+| 2024–25 | 11.5% | 65,070 | Quarter |
+| 2025–26 | 12% | 62,500 | Quarter |
+| 2026–27 | 12% | 270,830 | Financial year |
+
+The qualifying earnings guidance and the rates table place the change
+on 1 July 2026. The [installed comparison](../workforce-conditions-costing-v2_20261106/plan.md#payments-across-cap-windows--19-december-2026)
+used local payment dates. All ten source records retain unresolved
+applicability. No workbook year label establishes a payday or identifies
+an employee's scheme.

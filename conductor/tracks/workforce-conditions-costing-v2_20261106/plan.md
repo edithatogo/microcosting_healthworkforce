@@ -1005,6 +1005,7 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [short-notice comparison](#nt-short-notice-replay--19-december-2026).
   - [x] Check NT dental assistant ordinary time against dated day duties.
     See the [duty comparison](#nt-dental-duty-replay--19-december-2026).
+  - [x] [Reconcile dated general superannuation payments across cap windows](#payments-across-cap-windows--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5850,3 +5851,26 @@ week. Eleven of the 59 weeks also ran through the installed CLI.
 
 Private comparison SHA-256
 `b357dc4bb07bb250664c071decc46bf69562c2d763d3649d7090942ee6f637bf`.
+
+### Payments across cap windows — 19 December 2026
+
+The [general superannuation example](../../../docs/period_contributions.md#price-the-australian-general-super-guarantee)
+uses the existing posted-payment ledger once per window. At `beee4b4`
+a clean installation reproduced AUD 6, 7,500 and 32,499.60 across
+the March, April and July windows. The opening balance applies only to
+the first. The test retains earned dates, excluded postings and empty
+windows. It rejects a repeated identity across quarters, padded component
+names, absent scope, conflicting time zones and missing years or bases.
+
+The [dated source comparison](../workforce-source-coverage_20261106/plan.md#general-cap-evidence--19-december-2026)
+and [timing sensitivity](../workforce-modernization_20261106/plan.md#quarterly-payment-timing--19-december-2026)
+used explicit fictional appointments. Each of 1,200 quarters agreed
+exactly with both an independent rational calculation and the original
+one-window API. The default bundle and the combined salary and super
+crosswalk matched the prior installation byte for byte. The 62 focused
+tests passed along with Ruff, strict typing and Bandit. Employer
+provisions, actual payroll evidence and remittance deadlines remain
+separate checks.
+
+Private comparison SHA-256
+`4926e3f8acf4b4a15ced0f6577a705e568b37e4b166b5d1bd4a64502f4a77ea7`.
