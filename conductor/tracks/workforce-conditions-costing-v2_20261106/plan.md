@@ -1008,6 +1008,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] [Reconcile dated general superannuation payments across cap windows](#payments-across-cap-windows--19-december-2026).
   - [x] [Reconcile the one-off Queensland adjustment after employer credits](#queensland-adjustment-replay--19-december-2026).
   - [x] [Price NT clinical advice periods and assess exceptional workplace returns](#nt-clinical-advice-replay--19-december-2026).
+  - [x] [Price a reviewed minimum engagement directly from an hourly quote](#direct-hourly-minimum-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5935,3 +5936,24 @@ The [source comparison](../workforce-source-coverage_20261106/plan.md#nt-advice-
 records the missing original and separate annual allowance. These
 examples assume effective dates and eligibility. No default rate,
 workbook result or real appointment was changed.
+
+### Direct hourly minimum replay — 19 December 2026
+
+Commit `f99576750237` shares source checks, the local-day
+boundary and exact elapsed time with the existing annual salary path.
+The [hourly quote example](../../../docs/unit_quote_cli.md#direct-hourly-minimum)
+uses the published gross cash rate directly. Compare each endpoint with
+both [assumed minimums](../workforce-source-coverage_20261106/plan.md#anu-professional-engagement-evidence--19-december-2026)
+for 20, 60, 150, 180 and 240 minutes. For the last case finish at midnight.
+
+The clean Python 3.15.2 wheel matched 20/20 CLI results using the greater
+of elapsed and guaranteed seconds times the rate divided by 3,600.
+For 150 minutes the unrounded lower and upper amounts were AUD 189.20
+and 198.675 with a one-hour minimum, or AUD 227.04 and 238.41 with a
+three-hour minimum. Eight invalid requests produced no output, including
+one ending a microsecond into the next date. The earlier ANU snapshot
+and events, NSW dental minimum and tiered minimum outputs matched their
+previous installed versions byte for byte. All 38 focused tests passed.
+
+Private comparison SHA-256 `eeb0c093e920ae12ef3fbbb7a64b01d4171bea53fe17b0316994188dd398578c`. The simulated eligibility
+decisions cannot establish an actual worker's terms.

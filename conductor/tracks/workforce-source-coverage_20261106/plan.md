@@ -949,6 +949,7 @@ records the candidate extraction and its limits.
   - [x] [Reconcile the historical and successor general superannuation cap windows](#general-cap-evidence--19-december-2026).
   - [x] [Verify the prior-year target and separate it from recurring contributions](#queensland-adjustment-evidence--19-december-2026).
   - [x] [Compare NT telephone and Second Roster columns with the retained clauses](#nt-advice-and-second-roster-evidence--19-december-2026).
+  - [x] [Check ANU professional casual minimums against the loaded recruitment rate](#anu-professional-engagement-evidence--19-december-2026).
   - [x] Link the [September 2021 medical award](https://www.qirc.qld.gov.au/sites/default/files/medical_officers_010921.pdf#page=20)
     and the two medical agreements to the [three staff specialist comparisons](../../reviews/qld-eb11-workbook-reconciliation-20261106.md#staff-specialist-pay-points-and-award-floors).
     The inventory now holds 277 source records and 272 distinct fingerprints.
@@ -5299,3 +5300,25 @@ three grids unresolved and 2025 for comparison only.
   telephone or overtime payment, or assume a CEO variation.
 
 The missing edition and individual appointment checks stay open.
+
+### ANU professional engagement evidence — 19 December 2026
+
+Verified the registered hashes of the [ANU agreement](../../reviews/workforce-anu-psychology-sources.json)
+and [notice 564034](../../reviews/workforce-research-appointments-sources.json).
+The notice quotes ANU Officer 7 at AUD 75.68–79.47 per hour including
+25% casual loading. Apply each quoted rate once. Clause 22.11 (PDF p. 27)
+distinguishes this professional engagement from casual sessional teaching.
+
+Two PDF readers agreed on clauses 14.15–19 (p. 17). Check the three-hour
+case and the one-hour provisions for a student expected to attend or a
+worker with a primary occupation. Check the teaching calendar and public
+holidays for the student provision. A shorter arrangement under 14.19
+requires a request and supervisor agreement. Resolve overlapping facts
+before selecting a minimum. The advertisement establishes none of these
+personal circumstances.
+
+The notice lists 12.5% superannuation separately. Clause 25.1(b) (p. 30)
+compares that percentage with the statutory minimum. The
+[worked comparison](../workforce-conditions-costing-v2_20261106/plan.md#direct-hourly-minimum-replay--19-december-2026)
+excludes superannuation. The agreement's operation, engagement, rate step
+and other terms remain unresolved. No default price changed.
