@@ -1629,6 +1629,112 @@ AUD 0.87. Time itself stays fractional. Carry forward both quantity IDs.
   The method rejects overlapping weeks for the same duty. It does not
   infer the employer’s week, partial payments or all-purpose additions.
 
+### NT special functions
+
+Use `nt_special_functions` to compare a full-time PH2 day with the
+same day at the usual rate. The [NT health scope](#nt-health-duties)
+and [source checks](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-special-functions-evidence--19-december-2026)
+apply from 6 February through 31 December 2026. Supply a PH2 release
+in AUD with accepted annual quotes (unit `year`) for each required
+point, e.g. `PH2.2` and `PH3.1`. Check both grades against
+`nt-general-2025-2029-schedule-11`. Split quotes at 13 August and
+verify the first full pay period against the Darwin calendar.
+
+In this fictional [worked case](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-special-functions-replay--19-december-2026)
+the annual rates are AUD 65,468 and AUD 67,945. Of 450 ordinary
+minutes, 90 attract the difference. Training alone earns no extra.
+The last 60 overtime minutes straddle the two-hour threshold, so
+30 count at time and a half and 30 at double time. This gives 105
+equivalent overtime minutes at the higher rate. The adjustment is
+`2477 × (90 + 105) × 6 / (313 × 2280)`, or `96603/23788` AUD.
+The total including base cost is `9131187/23788` AUD.
+
+```json
+{
+  "calendar": {
+    "calendar_id": "NT",
+    "boundaries": [
+      "2026-07-30T00:00:00+09:30",
+      "2026-08-13T00:00:00+09:30",
+      "2026-08-27T00:00:00+09:30"
+    ],
+    "complete": true
+  },
+  "health_and_union_coverage_verified": true,
+  "commencement_eligibility_verified": true,
+  "mode": "nt_special_functions",
+  "role": "orderly",
+  "area": "theatre",
+  "weekly_minutes": 2280,
+  "full_time_verified": true,
+  "no_agency_override": true,
+  "other_salary_inclusions_excluded": true,
+  "quantity_kind": "analyst_assumption",
+  "days": [
+    {
+      "day": "2026-08-13",
+      "base_point": 2,
+      "target_point": 1,
+      "placement_evidence": "Fictional PH2 and PH3 placement",
+      "ceo_assessment": "Fictional CEO assessment and direction",
+      "mixed_duty_evidence": null,
+      "ordinary": [
+        {
+          "duty": "usual",
+          "minutes": 300
+        },
+        {
+          "duty": "special",
+          "minutes": 90
+        },
+        {
+          "duty": "training",
+          "minutes": 60
+        }
+      ],
+      "overtime": {
+        "rule": "general_day",
+        "public_holiday": false,
+        "approval": "prior_direction",
+        "continuous_cash_verified": true,
+        "rate_evidence": "Fictional day and tier review",
+        "unrelieved_exclusions_verified": null,
+        "blocks": [
+          {
+            "duty": "usual",
+            "minutes": 90
+          },
+          {
+            "duty": "special",
+            "minutes": 60
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+- Select one role (`orderly`, `theatre_orderly`, `hospital_assistant`)
+  and area (`theatre`, `intensive_care`, `ecg`, `plaster`). Confirm
+  coverage, commencement, no agency override and no other salary
+  additions. Review weekly minutes (2205, 2250 or 2280) separately.
+- Enter each Darwin date once in order, with all payable blocks in
+  sequence. Review point placement (1–3) for each grade independently.
+  Use `special` only for directed work with CEO assessment. A separate
+  competent `higher_class` assignment requires mixed-duty evidence and
+  replaces the whole day at PH3 once, including any special blocks.
+  Use null for inapplicable evidence, absent overtime and an unused
+  target point.
+- Only include one continuous, same-day cash extension after ordinary
+  duty. Check breaks, rest and direction beforehand. Use
+  `subsequent_written` only where prior direction was impracticable.
+  Record the applicable rate basis. `general_day` and `five_day`
+  differ. The latter excludes Sundays and holidays. For `shift` or
+  `unrelieved` use 2205 or 2280. Confirm the specific exclusions
+  for `unrelieved` and exclude holidays. Review separate attendances,
+  cross-midnight work, time off and other inclusions independently.
+
 ### January recreation loading
 
 Use `nt_annual` with `kind` set to `recreation` only for **1 January

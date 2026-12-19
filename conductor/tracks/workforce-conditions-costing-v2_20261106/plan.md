@@ -991,6 +991,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [installed health event replay](#nt-health-event-replay--19-december-2026).
   - [x] Check NT Schedule 3 hourly and weekly payments across the eight remaining rows.
     See the [installed hourly and weekly replay](#nt-hourly-and-weekly-replay--19-december-2026).
+  - [x] Check NT PH2 special functions, mixed duty days and salary inclusion on continuous overtime.
+    See the [special functions replay](#nt-special-functions-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5645,3 +5647,22 @@ entries. The 28 prior annual, language and event CLI results, three
 exports and two file reports remained byte-identical.
 Private comparison SHA-256
 `dbc3c374a4445317f05eb7cee2b7b93877a7136e1021056af73260efb3d095c5`.
+
+### NT special functions replay — 19 December 2026
+
+Commit `1d41820` adds an [installed PH2 comparison](../../../docs/unit_quote_cli.md#nt-special-functions)
+with [point and rule checks](../workforce-source-coverage_20261106/plan.md#nt-special-functions-evidence--19-december-2026).
+The usual cost, ordinary and overtime differences, and final cost
+remain exact. Changing duties preserves elapsed overtime. A separate
+mixed assignment replaces the day once. The comparison excludes
+separate attendance, cross-midnight work and other salary additions.
+
+The missing-module test failed first. After implementation 89
+focused tests, strict typing, Ruff and Bandit passed. On Python
+3.15.2 the clean wheel matched independent minute calculations for
+61 cases, including all nine point pairs at four dates, and 21 CLI
+runs. All 42 invalid requests failed. The 46 earlier CLI results,
+three exports and two file reports remained byte-identical. The
+existing missing-source report remains open.
+Private comparison SHA-256
+`9276ebe8180047f57d485a2ade305c7e2d7e149677417dfbac393fc709d5d7fd`.
