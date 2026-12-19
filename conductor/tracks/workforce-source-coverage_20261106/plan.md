@@ -950,6 +950,7 @@ records the candidate extraction and its limits.
   - [x] [Verify the prior-year target and separate it from recurring contributions](#queensland-adjustment-evidence--19-december-2026).
   - [x] [Trace Queensland period salary and the alternative member rates](#queensland-period-salary-evidence--19-december-2026).
   - [x] [Reconcile later Queensland employer labels with four historical schedule entries](#queensland-employer-rows--19-december-2026).
+  - [x] [Verify the accumulation and device rules for R8, R14 and R20](#development-balances--19-december-2026).
   - [x] [Compare NT telephone and Second Roster columns with the retained clauses](#nt-advice-and-second-roster-evidence--19-december-2026).
   - [x] [Check ANU professional casual minimums against the loaded recruitment rate](#anu-professional-engagement-evidence--19-december-2026).
   - [x] [Reconcile the C42 calculation with its exact HPDO3 category and date](#dated-queensland-allowance-evidence--19-december-2026).
@@ -5393,3 +5394,36 @@ at two grades each and one nursing role at CQUniversity. Even recovery
 would leave the dated appointment, fund, category, actual arrangement
 and rate to establish. The [accumulation check](../../../docs/period_contributions.md#check-a-queensland-accumulation-row)
 promotes none of these later references.
+
+### Development balances — 19 December 2026
+
+At `d60d5af` four primary files matched the hashes used by the
+[development comparison](../../../docs/condition_release_history.md#compare-development-claims-with-workbook-limits).
+Poppler and MuPDF checked 11 pages. The additional scanned SA page
+was checked visually against its retained OCR.
+
+* R8. The [Victorian specialist agreement](https://amavic.com.au/media/rppjzdei/amavic_medical-specialists-enterprise-agreement-2022-2026.pdf#page=65)
+  operated from 3 November 2022. Read clauses 41.1–2, 41.4–6
+  (PDF pp. 65–67, 69–70) with Table 2.1 on p. 133. The March 2022
+  column gives AUD 29,000.16 at 35 hours. Reconcile earlier support
+  within this benchmark. A fractional appointment earns one
+  thirty-fifth per contracted hour. The separate device limit sits
+  inside the benchmark and cannot roll forward. General carry requires
+  qualifying circumstances and evidence. Check repeat restrictions
+  for fractional staff and the overall two-year full-time limit.
+* R14. The [SA agreement](https://www.saet.sa.gov.au/app/uploads/2022/02/ET-22-00216-Orders-and-signed-EA.pdf#page=29)
+  clauses 45.1.2–5 on PDF p. 29 distinguish annual limits of AUD
+  22,000 and 11,000 and two-year limits of AUD 44,000 and 22,000.
+  Confirm non-casual status, nominal half days, first full pay period
+  and manager approval. The illustrative year uses the 14 April
+  anniversary. Clause 45.1.5 prints an end date of 13 April 2018
+  despite the 2022 approval. No transitional amount was inferred.
+* R20. The rescinded [NSW bulletin](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/IB2022_037.pdf#page=2)
+  pp. 2–3 updates the device amount. The [policy](https://www1.health.nsw.gov.au/pds/ArchivePDSDocuments/PD2019_043.pdf#page=15)
+  pp. 15–16 and 18 separates the Level 1 funding ceiling from the
+  three-year device cycle. Verify the private-practice election, part-time
+  fraction, annual allocation date and employer purchase conditions.
+
+All three comparisons require separate evidence of balances and spending.
+The [installed checks](../workforce-conditions-costing-v2_20261106/plan.md#development-claim-replay--19-december-2026)
+qualify the calculation only.

@@ -1538,6 +1538,70 @@ reviewed fictional or actual inputs; the candidate does not do so automatically.
 [Source comparison](../conductor/reviews/nsw-2022-workbook-source-reconciliation-20261106.md#nsw-health-source-counterparts--4-december-2026)
 
 
+## Compare development claims with workbook limits
+
+Use `cost_development_claims` for a historical comparison of approved
+expenses at R8, R14 or R20. A budget alone contributes zero. The
+function checks the selected [source editions](../conductor/tracks/workforce-source-coverage_20261106/plan.md#development-balances--19-december-2026)
+and workbook cell, then passes the reviewed claims to the existing
+[reimbursement ledger](#reimbursements-with-a-shared-sub-limit).
+
+The example assumes a fictional South Australian consultant and a
+verified AUD 4,000 opening carry. Use a price-sheet `catalog` from
+`read_workbook_catalog` and the `portfolio.sources` registry from
+`load_coverage_handoff`.
+
+```python
+from datetime import date
+from fractions import Fraction
+from microcosting_healthworkforce.reimbursement import ReimbursementClaim
+from microcosting_healthworkforce.workbook_development import (
+    SAConsultantClaims,
+    cost_development_claims,
+)
+
+expense = ReimbursementClaim(
+    claim_id="course",
+    charged_on=date(2023, 2, 1),
+    eligible_amount=Fraction(26000),
+    approval_evidence="Fictional manager approval including applicable tax",
+)
+case = SAConsultantClaims(
+    starts_on=date(2023, 1, 1),
+    ends_on=date(2023, 4, 1),
+    reviewed_on=date(2026, 12, 19),
+    nominal_half_days=Fraction(5),
+    carry=Fraction(4000),
+    prior_use=Fraction(0),
+    claims=(expense,),
+    applicability_evidence="Synthetic non-casual consultant and verified balances",
+)
+result = cost_development_claims(catalog, sources, case)
+print(result.reference["cell"], result.annual_credit, result.ledger.total)
+```
+
+This prints `R14 22000 26000`. With zero carry the same claim costs
+AUD 22,000. The source comparison remains unresolved in both cases.
+
+| Scenario | Comparison window, end excluded | Inputs and limits |
+| --- | --- | --- |
+| `VicSpecialistClaims` (R8) | 3 Nov 2022 to 1 Jul 2023 | Supply `weekly_hours` up to 35. The ordinary annual benchmark and the AUD 5,000 device limit scale by hours over 35. Only verified general carry is allowed. Total support cannot exceed two full-time years. |
+| `SAConsultantClaims` (R14) | 14 Apr 2022 to 14 Apr 2023 | Set `nominal_half_days` per week. Below five, both the annual limit and the two-year ceiling halve. |
+| `NSWLevelOneClaims` (R20) | 1 Jul 2022 to 1 Jul 2023 | Set `employment_fraction` within (0, 1]. Add unspent funds to the prorated annual credit up to AUD 76,000. Supply `device_carry` from the reviewed cycle. The active AUD 2,338 allocation and carry together cannot exceed AUD 7,014. |
+
+For Victoria and NSW list `device_claim_ids` and `device_prior_use`,
+even when empty or zero. Include the latter once in overall `prior_use`.
+A device claim consumes both limits. Verify the applicable category,
+including Victoria's separate treatment of portable technological aids.
+NSW's device allocation follows the employment anniversary. Split the
+window when any balance changes and reconcile prior use before continuing.
+
+Supply approved, disjoint amounts in AUD and accounting order, including
+applicable tax. The ledger total covers only the supplied claims. Confirm
+the appointment, rate trigger, approvals, eligible carry and claims before
+use. This comparison excludes special increases, advances, recovery and
+the paid allowances in R26 and R32. It changes no workbook or PSA defaults.
+
 ## Reimbursements with a shared sub-limit
 
 `ReimbursementPeriod` can include explicitly reviewed `subcaps`. Each subcap

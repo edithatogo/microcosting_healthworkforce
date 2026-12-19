@@ -8,9 +8,17 @@ from typing import Literal
 
 from microcosting_healthworkforce.config import LABOUR_PRICES_SHEET
 from microcosting_healthworkforce.reimbursement import (
+    ReimbursementClaim,
+    ReimbursementLedger,
+    ReimbursementPeriod,
+    ReimbursementSubcap,
+    build_reimbursement_ledger,
+    nsw_level_one_tesl_available_funding,
+    nsw_level_one_tesl_funding,
     sa_consultant_development_caps,
     vic_specialist_cme_annual_cap,
 )
+from microcosting_healthworkforce.unit_quotes import NonnegativeQuantity, QuoteModel
 from microcosting_healthworkforce.workbook_profile import (
     PRICE_ROLES,
     load_candidate_profile,
@@ -43,6 +51,7 @@ class _Reference:
     personnel: str = PRICE_ROLES[-1]
 
 
+_NSW_FULL_CREDIT = Fraction(38000)
 _PATHOLOGISTS = (
     _Reference(
         8,
@@ -81,7 +90,7 @@ _PATHOLOGISTS = (
         20,
         "NSW",
         "funding_allocation",
-        Fraction(38000),
+        _NSW_FULL_CREDIT,
         "Confirm Level 1 private-practice election separately from salary grade, "
         "appointment fraction, available funding and approved expenses.",
         (
@@ -352,6 +361,14 @@ def review_development(
     sources: SourceRegistry,
 ) -> list[dict[str, object]]:
     """Return one comparison per historical cell, irrespective of edition count."""
+    return _review_rows(catalog, sources, _references())
+
+
+def _review_rows(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+    references: tuple[_Reference, ...],
+) -> list[dict[str, object]]:
     if catalog.sha256 != load_candidate_profile().workbook_sha256:
         msg = "Development comparison requires the reviewed workbook"
         raise ValueError(msg)
@@ -367,7 +384,7 @@ def review_development(
         for c in sheet.cells
     }
     results: list[dict[str, object]] = []
-    for ref in _references():
+    for ref in references:
         address = f"R{ref.row}"
         if any(
             (ref.jurisdiction, s.source_id, s.sha256) not in held for s in ref.sources
@@ -405,3 +422,151 @@ def review_development(
             },
         )
     return results
+
+
+class _DevelopmentClaims(QuoteModel):
+    """One historical comparison window with independently reviewed balances."""
+
+    starts_on: date
+    ends_on: date
+    reviewed_on: date
+    applicability_evidence: str
+    carry: NonnegativeQuantity
+    prior_use: NonnegativeQuantity
+    claims: tuple[ReimbursementClaim, ...]
+
+
+class SAConsultantClaims(_DevelopmentClaims):
+    """R14, eligible non-casual consultant on a stable appointment."""
+
+    nominal_half_days: NonnegativeQuantity
+
+
+class _DeviceClaims(_DevelopmentClaims):
+    """The device component of prior use must already be in overall prior use."""
+
+    device_prior_use: NonnegativeQuantity
+    device_claim_ids: tuple[str, ...]
+
+    def device_limit(self, cap: Fraction) -> ReimbursementSubcap:
+        """Restrict only the explicitly reviewed subset of approved claims."""
+        if self.device_prior_use > self.prior_use:
+            msg = "Include previous device costs in overall prior use"
+            raise ValueError(msg)
+        return ReimbursementSubcap(
+            subcap_id="device",
+            cap=cap,
+            prior_use=self.device_prior_use,
+            claim_ids=self.device_claim_ids,
+            applicability_evidence=self.applicability_evidence,
+        )
+
+
+class VicSpecialistClaims(_DeviceClaims):
+    """R8, usual full-time or fractional benchmark with no device carry."""
+
+    weekly_hours: NonnegativeQuantity
+
+
+class NSWLevelOneClaims(_DeviceClaims):
+    """R20, approved Level 1 funding with one active device allocation."""
+
+    employment_fraction: NonnegativeQuantity
+    device_carry: NonnegativeQuantity
+
+
+type _Claims = SAConsultantClaims | VicSpecialistClaims | NSWLevelOneClaims
+
+
+@dataclass(frozen=True)
+class DevelopmentComparison:
+    """Keep annual credit, available funds, actual claim costs and R cells distinct."""
+
+    scenario: _Claims
+    reference: dict[str, object]
+    annual_credit: Fraction
+    ledger: ReimbursementLedger
+
+
+def _limits(
+    case: _Claims,
+) -> tuple[str, Fraction, Fraction, tuple[ReimbursementSubcap, ...]]:
+    """Select historical comparisons only. Each window must keep one balance."""
+    carry = Fraction(case.carry)
+    if isinstance(case, SAConsultantClaims):
+        annual, ceiling = sa_consultant_development_caps(case.nominal_half_days)
+        if annual + carry > ceiling:
+            msg = "SA carry exceeds the two-year limit"
+            raise ValueError(msg)
+        return "R14", annual, annual + carry, ()
+    if isinstance(case, VicSpecialistClaims):
+        full = vic_specialist_cme_annual_cap(date(2022, 3, 1))
+        share = Fraction(case.weekly_hours) / 35
+        if not 0 < share <= 1:
+            msg = "Use positive contracted hours up to 35"
+            raise ValueError(msg)
+        annual = full * share
+        if annual + carry > 2 * full:
+            msg = "Victorian carry exceeds two full-time years"
+            raise ValueError(msg)
+        return "R8", annual, annual + carry, (case.device_limit(5000 * share),)
+
+    full = _NSW_FULL_CREDIT
+    annual = nsw_level_one_tesl_funding(full, Fraction(case.employment_fraction))
+    available = nsw_level_one_tesl_available_funding(
+        annual,
+        carry,
+        accumulation_ceiling=2 * full,
+    )
+    credit = Fraction(2338)
+    device = credit + Fraction(case.device_carry)
+    if device > 3 * credit:
+        msg = "NSW device balance exceeds three annual allocations"
+        raise ValueError(msg)
+    return "R20", annual, available, (case.device_limit(device),)
+
+
+def cost_development_claims(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+    scenario: _Claims,
+) -> DevelopmentComparison:
+    """Compare reviewed 2022-23 expenses without assuming the annual amount was paid."""
+    case = type(scenario).model_validate(dict(scenario))
+    cell, annual, cap, subcaps = _limits(case)
+    # Limit the comparison to the historical accounting year and the retained
+    # agreement start. SA uses the April anniversary scenario, not a new uplift.
+    first, last = {
+        "R8": (date(2022, 11, 3), date(2023, 7, 1)),
+        "R14": (date(2022, 4, 14), date(2023, 4, 14)),
+        "R20": (date(2022, 7, 1), date(2023, 7, 1)),
+    }[cell]
+    if case.starts_on < first or case.ends_on > last:
+        msg = "Keep expenses in the reviewed historical window"
+        raise ValueError(msg)
+    ref = next(r for r in _PATHOLOGISTS if f"R{r.row}" == cell)
+    (row,) = _review_rows(catalog, sources, (ref,))
+    by_id = {s.source_id: s for s in sources.records}
+    for edition in ref.sources:
+        source = by_id[edition.source_id]
+        source.require_published_by(case.reviewed_on)
+        source.require_retrieved_by(case.reviewed_on)
+    if len({c.claim_id.strip() for c in case.claims}) != len(case.claims):
+        msg = "Reject duplicate expense identities"
+        raise ValueError(msg)
+    if any(
+        c.sa_salaried_2021 is not None or c.health_2026 is not None for c in case.claims
+    ):
+        msg = "Keep other instruments separate from development claims"
+        raise ValueError(msg)
+    period = ReimbursementPeriod(
+        currency="AUD",
+        starts_on=case.starts_on,
+        ends_on=case.ends_on,
+        cap=cap,
+        prior_use=case.prior_use,
+        applicability_evidence=case.applicability_evidence,
+        claims=case.claims,
+        subcaps=subcaps,
+    )
+    return DevelopmentComparison(case, row, annual, build_reimbursement_ledger(period))
