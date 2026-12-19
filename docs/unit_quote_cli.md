@@ -1460,6 +1460,92 @@ P1–P3, SP1–SP2 or AO2). Only the annual allowance quote is needed.
 The result gives its fortnightly payment at 12/313 of the annual rate.
 It omits the salary breakdown and any per-body or examination charges.
 
+### NT health events
+
+Use `nt_health_events` for one employee and one reviewed NT AUD
+release. Supply one or more occurrences dated from 6 February through
+31 December 2026. Use the same [Schedule 3 scope and calendar](#nt-health-duties)
+as the annual cases. For each component below supply an accepted
+quote covering the event date. Split the two price periods on
+13 August. Review the [eligibility and source references](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-health-event-evidence--19-december-2026)
+including any interaction with other allowances.
+
+| Kind | Component | Unit | Before 13 August | From 13 August |
+| --- | --- | --- | ---: | ---: |
+| `body` | `nt-2026-body` | `body` | 44.00 | 45.30 |
+| `post_mortem` | `nt-2026-post-mortem` | `post_mortem` | 17.30 | 17.80 |
+| `security_shift` | `nt-2026-security-shift` | `shift` | 6.63 | 6.83 |
+| `window_cleaning` | `nt-2026-window-cleaning` | `day` | 7.70 | 7.93 |
+
+Use opaque keys with lowercase letters, digits, underscores or hyphens
+and an alphanumeric first character. Never include names or case details.
+For the same employee, carry forward earlier `quantity_id` values in
+`prior_quantity_ids`. Supply an empty list only after checking there
+are no earlier charges. The command cannot discover claims you omit.
+Keep `analyst_assumption` separate from `observed_use`.
+
+```json
+{
+  "calendar": {
+    "calendar_id": "NT",
+    "boundaries": [
+      "2026-07-30T00:00:00+09:30",
+      "2026-08-13T00:00:00+09:30",
+      "2026-08-27T00:00:00+09:30"
+    ],
+    "complete": true
+  },
+  "health_and_union_coverage_verified": true,
+  "commencement_eligibility_verified": true,
+  "mode": "nt_health_events",
+  "employee_key": "worker1",
+  "no_agency_override": true,
+  "eligibility_evidence": "Fictional duties, interaction and prior payment review",
+  "quantity_kind": "analyst_assumption",
+  "prior_quantity_ids": [],
+  "events": [
+    {
+      "day": "2026-08-12",
+      "kind": "body",
+      "body_key": "b1",
+      "role": "orderly",
+      "required_handling_verified": true,
+      "pathologist_determination": "Fictional qualifying determination",
+      "payment_approved": true
+    },
+    {
+      "day": "2026-08-13",
+      "kind": "post_mortem",
+      "examination_key": "x1",
+      "preparation": "both",
+      "required_preparation_verified": true,
+      "non_assistant_verified": true,
+      "cross_reference_review": "Fictional review of printed 8.7(a) and operative 8.8(a)"
+    }
+  ]
+}
+```
+
+The [installed PH2 example](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-health-event-replay--19-december-2026)
+returns AUD 44.00 and 17.80, totalling AUD 61.80 (`309/5`). Both
+preparations count as one examination. The two IDs are
+`worker1:body:b1` and `worker1:post_mortem:x1`. Reuse the same body
+key across duties and dates, even if the price changes.
+
+- A `body` role must be `orderly`, `clinical_photographer` or
+  `post_mortem_assistant`. Record the examining pathologist’s decision
+  and payment approval separately.
+- For `post_mortem`, select `before_examination`,
+  `burial_after_examination` or `both`. Exclude anyone performing
+  post mortem assistant duties from the preparation payment.
+- A `security_shift` requires a PH2 release, a `shift_key` and true
+  values for `agency_orderly_verified` and
+  `required_security_unit_contact_verified`. Confirm the hospital unit
+  and the worked shift before supplying its valuation day.
+- For `window_cleaning` confirm `exterior_multistorey_cleaner_verified`
+  and set `access` to `scaffold` or `similar_device`. Combine qualifying
+  work on one local date into a single entry, including a partial day.
+
 ### January recreation loading
 
 Use `nt_annual` with `kind` set to `recreation` only for **1 January

@@ -987,6 +987,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [installed community language replay](#nt-community-language-replay--19-december-2026).
   - [x] Check NT Schedule 3 sonographer and post mortem assistant annual allowances.
     See the [installed health duty replay](#nt-health-duty-replay--19-december-2026).
+  - [x] Check NT Schedule 3 rates per shift, body, examination and window cleaning day.
+    See the [installed health event replay](#nt-health-event-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5596,3 +5598,26 @@ byte-identical. No progression, actual payroll, part-period treatment
 or additional overtime was inferred.
 Private comparison SHA-256
 `17a986a29d8f7e70d91f401e571f304c0842cd4bee91c2f6ef179b7a05f437bb`.
+
+### NT health event replay — 19 December 2026
+
+Commit `114dd13` shares the NT payroll calendar and Schedule 3 scope
+with the [annual calculation](#nt-health-duty-replay--19-december-2026).
+The [event command](../../../docs/unit_quote_cli.md#nt-health-events)
+maps each reviewed event to one quantity in the existing pricing ledger.
+The [source review](../workforce-source-coverage_20261106/plan.md#nt-health-event-evidence--19-december-2026)
+records the duplicate printed clause and the separate eligibility text.
+
+The new test first reproduced the missing module. After implementation
+68 event, annual and CLI tests passed, along with Ruff, strict typing and
+Bandit. The clean Python 3.15.2 wheel matched 30 charges across ten
+synthetic CLI runs, including the agreement start, both sides of the
+August change and year end. It rejected 40 invalid requests, including
+four duplicate CLI cases without output. Both original pricing paths
+still rejected all 20 comparison entries. Eighteen prior CLI examples,
+three exports and two file reports remained byte-identical.
+
+Duplicate checks cover this request and the supplied prior IDs.
+No persistent payroll history, salary interaction or high-cleaning
+entitlement was inferred. Private comparison SHA-256
+`ce89e709c2d9348a33045f41365adb19ce59171416bd906f680a4e1c4e5cb8c8`.
