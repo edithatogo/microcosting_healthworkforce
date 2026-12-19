@@ -5116,6 +5116,10 @@ Poppler and MuPDF reproduced the earlier 12 page comparisons for the
 [NTPS agreement](#nt-separate-attendance-evidence--19-december-2026).
 Use these checks with the [PH2 roster](../../../docs/unit_quote_cli.md#nt-health-roster).
 
+- Both readers also agreed on PDF p. 176. Schedule 3 clause 9.2(c)
+  includes a 30-minute paid meal in the ordinary eight-hour shift.
+  Keep it in the paid intervals. Review any additional unpaid gap
+  and any agreed change to the shift separately.
 - Schedule 3 clauses 12.2–4 (PDF p. 178) concern consecutive time
   off between ordinary duties. Test each 59.8 recall against three
   actual hours. If all are shorter, exclude the series. For a mixed

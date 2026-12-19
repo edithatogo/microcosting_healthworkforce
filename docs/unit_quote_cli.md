@@ -1891,8 +1891,8 @@ before using this comparison.
   The standby result shows this combined history. Overlaps count once.
 - For `rest`, give the prior ordinary finish as `previous_end` and the
   next Darwin day's ordered paid `intervals` with `starts_at` and
-  `ends_at`. Include offsets. Omit unpaid breaks. Confirm
-  `history_complete` and `plain_ordinary_rate_verified` and explain
+  `ends_at`. Include offsets. Retain paid meals. Omit only unpaid breaks.
+  Confirm `history_complete` and `plain_ordinary_rate_verified` and explain
   the choice in `review`. Keep separate visits strictly between duties.
   Confirm that the gaps count as time off and that the next shift has
   the same PH2 point with no other loadings.
@@ -1910,8 +1910,9 @@ from 20:00 to 23:00 overlaps another paid period from 22:30 to 23:30.
 Two hours before 22:00 and 6.5 hours after remain. Standby costs
 `40 × (2 × 3/8 + 6.5 × 1/8)`, or AUD 62.50.
 
-The next shift runs from 08:00 to 16:30 with an unpaid half hour at
-noon. Nine consecutive hours off leave one protected hour until 09:00
+The next shift runs from 08:00 to 16:30. Its eight paid hours include
+a 30-minute meal. Assume a separately agreed unpaid gap from 12:00
+to 12:30. Nine consecutive hours off leave one protected hour until 09:00
 under the standard rule. At PH2.2 on 13–14 August 2026 with a 38-hour
 week and double overtime, the total is `6242687/11894` AUD. A direction
 to work until 09:00 instead gives one double hour and seven protected
