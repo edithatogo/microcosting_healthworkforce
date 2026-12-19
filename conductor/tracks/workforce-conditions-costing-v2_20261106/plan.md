@@ -975,6 +975,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [installed expense comparison](#health-industry-expense-replay--19-december-2026).
   - [x] Compare MA000027 annual leave loading with forgone penalties for the whole period.
     See the [installed leave comparison](#health-industry-annual-leave-replay--19-december-2026).
+  - [x] Select MA000027 Level 1 professional wages from reviewed qualification and experience.
+    See the [installed wage comparison](#health-professional-wage-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5436,3 +5438,29 @@ an inconsistent shiftworker declaration. No appointment, source status,
 leave balance, workbook input or uncertainty assumption changed.
 Private comparison SHA-256
 `f4b682f6a020f0a56055c929da992aae83f300dac65f0c1ed3f03853e0e00cdc`.
+
+### Health professional wage replay — 19 December 2026
+
+The [selector](../../../docs/condition_release_history.md#select-a-level-1-health-professional-wage)
+in commit `e1c0125` uses the reviewed Level 1 qualification and completed
+years. It returns a candidate from the existing table. The
+[source review](../workforce-source-coverage_20261106/plan.md#health-professional-wage-evidence--19-december-2026)
+records the separate translation and payroll checks.
+
+On Python 3.15.2 the 64 focused tests passed. A clean installation
+outside the checkout matched the following private comparisons.
+
+- Forty selections covered zero through seven completed years at each
+  of five AQF levels and reached all 20 Level 1 rows.
+- All 280 quotes matched exactly. Each row supplied two printed minimum
+  amounts and four hourly columns for each of full-time, part-time and
+  casual employment. Full-time and part-time used the same printed table.
+- Five requests were rejected for transition review, missing payroll
+  evidence, an early start, a knowledge date before retrieval or a
+  mismatched row fingerprint.
+
+The illustrative first full period began on 5 October. The example
+does not establish an employer's pay calendar. The workbook, candidate
+amounts, source decisions and uncertainty assumptions are unchanged.
+Private comparison SHA-256
+`e4b88048ee6417d7e42767335421d327687130ec899579222a4edff2a05da5ab`.

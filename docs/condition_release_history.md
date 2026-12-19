@@ -355,6 +355,37 @@ quote = published_wage_quote(
 )
 ```
 
+### Select a Level 1 health professional wage
+
+For MA000027 clause 17.1, review the Level 1 classification, the applicable
+Australian Qualifications Framework (AQF) level under Schedule B and
+completed years in this profession at Level 1. Supply the retained wage
+batch and source registry. This fictional review places the worker in
+the fourth year.
+
+```python
+from microcosting_healthworkforce.health_wages import HealthProfessionalLevelOne
+
+review = HealthProfessionalLevelOne(
+    applicable_aqf=7,
+    completed_level_one_years=3,
+    classified_on_30_september_2026=False,
+    evidence="Fictional Schedule B and experience review",
+)
+selected_wage = review.select_wage(batch, registry)
+```
+
+The [retained table](../conductor/tracks/workforce-source-coverage_20261106/plan.md#health-professional-wage-evidence--19-december-2026)
+gives AUD 41.19 hourly and AUD 1,565.30 weekly for this row. Keep the
+review with the row. [Resolve the payroll start](#bind-a-first-full-pay-period-to-a-wage)
+before using the row in a quote. Split the costing period and review
+again when experience or classification changes.
+
+Set the September flag to true for an employee already classified under
+the award as a health professional on that date. Selection then stops
+for Schedule J.4 review. Leave unknown cases pending. The selector
+cannot establish appointment eligibility or infer a promotion from hours.
+
 ### Follow a pay point across rate changes
 
 `published_wage_quotes` takes a complete wage batch and a half-open
