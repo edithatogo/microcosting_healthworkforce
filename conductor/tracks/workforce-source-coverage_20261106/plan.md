@@ -978,6 +978,7 @@ records the candidate extraction and its limits.
     schedules are linked to a dated replay. The original workbook
     calculation and other source and appointment evidence remain open.
     [SA medical comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#casual-consultant-costing-and-the-workbook-salary-comparison)
+    - [x] [Verify scientist meal allowances and holiday roster conditions](#scientist-meal-and-holiday-evidence--19-december-2026).
     - [x] [Check scientist shifts and weekend and holiday breaks](#scientist-duty-evidence--19-december-2026).
     - [x] [Check part-time salary, agreement and the two daily thresholds](#scientist-part-time-evidence--19-december-2026).
     - [x] [Review the scientist recall and recovery clauses together](#scientist-recall-evidence--19-december-2026).
@@ -5652,3 +5653,18 @@ ordinary premiums interact. Confirm those choices, roster approvals,
 permanent night history, eligibility and any separate meal allowances
 before assessing a real appointment. The comparison establishes no
 individual payroll outcome.
+
+### Scientist meal and holiday evidence — 19 December 2026
+
+Both text readings of the [retained November 2025 edition](#scientist-overtime-evidence--19-december-2026)
+agree on clauses 5.3.1.1 to 5.3.1.4 on PDF page 8. They distinguish
+the two-hour extension from exceptional work across an unpaid
+meal break, limit payment for supplied meals and preserve overtime.
+Page 15, clauses 6.4.1 to 6.4.3, ties the additional payment to the
+usual hours on that weekday or an agreed replacement day.
+
+The [historical comparison](../../reviews/sa-scientist-overtime-capability-20261106.md#scientist-meals-and-rostered-holidays--19-december-2026)
+requires review of the governing terms, actual roster, direction,
+meal necessity, supply, payment basis and any agreement. The clauses
+alone do not establish the appointment, the components of a day's
+pay or that leave was taken. Earlier editions remain separate.

@@ -390,7 +390,7 @@ and overtime tiers follow their own dates. Every date must contain work.
   a 30 to 60 minute meal gap. Record approval, completeness, any
   shift classification and payment choices in `review`. Check ordinary
   hours averaging, appointment scope, paid breaks, recalls, rest
-  overrides and separate meal allowances outside this calculation.
+  overrides and eligibility for any optional meals separately.
 - Set `gaps` to `all_gaps_unpaid` only when verified. For this
   comparison, a single unpaid gap of at least 30 minutes starts a
   new block. Shorter gaps do not add worked minutes or reset the
@@ -427,3 +427,60 @@ hours. With a fictional AUD 50 ordinary rate, AUD 40 overtime basis
 and AUD 1 extra per worked hour, the total is AUD 691.50. It includes
 AUD 375 salary, AUD 187.50 weekend premium, AUD 120 overtime and
 AUD 9 extra. One more minute without a qualifying break stops pricing.
+
+## Scientist meals and rostered holidays — 19 December 2026
+
+Use the same reviewed MS1 or MS2 appointment, salary release and
+Adelaide calendar as the [combined duty](#combined-scientist-duty--19-december-2026).
+The following examples use the November 2025 edition from 6 November
+onward. All inputs are fictional.
+
+### Directed meals on a worked duty
+
+Add an optional `meals` array to `--sa-scientist-duty`. Omitting it
+leaves the prior calculation unchanged. For each meal under
+[clause 5.3.1](https://www.saet.sa.gov.au/app/uploads/2025/11/279p.pdf#page=8),
+give a unique `interval_id`, offset-aware `starts_at` and `ends_at`,
+`necessary_away_evidence` and a reviewed `kind`. Use `evening` for
+AUD 19 or `other` for AUD 13.30. Set `employer_charge_cents` to
+null if the employer supplied nothing, zero for a free meal or the
+actual charge in cents. The smaller of the charge and rate applies.
+The total already includes the payment alongside overtime.
+
+Select the `trigger` from the reviewed facts.
+
+- For `directed_early` or `directed_late`, supply the normal ordinary
+  times for that roster. Actual duty must extend at least two hours
+  on the chosen side. Place the meal within that extension.
+- For `directed_exceptional`, place the whole meal in an unpaid
+  gap with weekend or holiday work on both sides. For any weekend
+  or holiday meal, confirm `normal_special_duty` is false. Omit it
+  on other dates. Review split-date meals and changes in eligibility
+  during a partial holiday separately.
+
+For example, start two hours early and finish two hours late.
+A necessary morning meal with no supply and an evening meal supplied
+for AUD 8.45 add AUD 21.75. An earlier start by 119 minutes cannot
+qualify the morning meal through rounding.
+
+### Weekday public holiday on a rostered day off
+
+Use `microcosting-healthworkforce-v2 --release release.json
+--sa-scientist-day-off off.json --output result.json` for
+[clause 6.4](https://www.saet.sa.gov.au/app/uploads/2025/11/279p.pdf#page=15).
+Supply one complete local `window` with no intervals and
+`no_exposure_confirmed` true, a `calendar` with the full holiday,
+`employment` of `full_time` or `part_time`, and `usual_minutes` for
+that weekday. Use `scope` of `seven_day_active_duty_rostered_off`
+only after checking required active duty across all seven days
+including weekends. Document the roster and assumptions in `review`.
+
+Choose exactly one benefit. Set `pay_basis` to `salary_only` or
+`ordinary_components` to compare uncapped straight-time assumptions.
+At AUD 50 an hour, 450 usual minutes give AUD 375 in extra salary.
+Including an assumed AUD 1 per hour adds AUD 7.50. Alternatively,
+supply `alternative` with the `agreement`, `previous_workday`,
+`next_workday` and agreed date `on`. Choose either adjacent working
+day or provide `delay_review` for a later practicable date. That
+election records one replacement day with zero cash. Neither choice
+creates worked time. Check actual leave use separately.
