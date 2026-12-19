@@ -1,11 +1,21 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Compare column J numerically without assigning an employer or payment date."""
 
+from dataclasses import dataclass
+from datetime import date
 from fractions import Fraction
 from hashlib import sha256
+from typing import Literal
 
+from microcosting_healthworkforce.adjustment_settlement import (
+    AdjustmentBalance,
+    AdjustmentLine,
+    AdjustmentSettlement,
+    reconcile_adjustment,
+)
 from microcosting_healthworkforce.config import LABOUR_PRICES_SHEET
-from microcosting_healthworkforce.source_registry import SourceRegistry
+from microcosting_healthworkforce.source_registry import SourceRecord, SourceRegistry
+from microcosting_healthworkforce.unit_quotes import NonnegativeQuantity, QuoteModel
 from microcosting_healthworkforce.workbook_profile import (
     PRICE_ROLES,
     load_candidate_profile,
@@ -21,6 +31,87 @@ _GENERAL = (
     ("2023-24", "2023-07-01", 1100, 62270),
 )
 _QLD_BP = 1275
+
+
+def _historical_sources(raw_sources: bytes) -> SourceRegistry:
+    if sha256(raw_sources).hexdigest() != _SOURCES:
+        msg = "Superannuation comparison requires the reviewed historical sources"
+        raise ValueError(msg)
+    return SourceRegistry.model_validate_json(raw_sources)
+
+
+@dataclass(frozen=True)
+class QueenslandTopUpComparison:
+    """Historical scenario only. Keep the signed difference and the source edition."""
+
+    scenario: QueenslandTopUp
+    source: SourceRecord
+    balance: AdjustmentBalance
+
+    @property
+    def remaining(self) -> Fraction:
+        """Return the uncredited part of the target without assuming a recovery."""
+        return max(Fraction(0), self.balance.net_difference)
+
+
+class QueenslandTopUp(QuoteModel):
+    """Complete annual amounts for one hypothetical Queensland appointment.
+
+    Exclude the one-off adjustment from employer credits and declare its
+    already credited amount separately. Use explicit zero for known absence.
+    """
+
+    case_id: str
+    coverage: Literal["eligible_non_police_scenario"]
+    complete: bool
+    ote_2022_23_aud: NonnegativeQuantity
+    employer_credits_2022_23_aud: NonnegativeQuantity
+    top_up_already_credited_aud: NonnegativeQuantity
+    crystallised_on: date
+    planned_payment_on: date | None
+    reviewed_on: date
+    eligibility_evidence: str
+    earnings_evidence: str
+    credit_evidence: str
+
+    def compare(self, raw_sources: bytes) -> QueenslandTopUpComparison:
+        """Reconcile one 2022-23 total against credits, using the July 2023 update."""
+        case = type(self).model_validate(dict(self))
+        if not case.complete:
+            msg = "Require complete annual earnings and all employer credits"
+            raise ValueError(msg)
+        sources = _historical_sources(raw_sources)
+        source = next(s for s in sources.records if s.source_id == "qld-top-up")
+        source.require_retrieved_by(case.reviewed_on)
+        start = date(2023, 7, 1)
+        end = date(2024, 7, 1)
+        if not start <= case.crystallised_on < end or (
+            case.planned_payment_on is not None and case.planned_payment_on >= end
+        ):
+            msg = "Use the 2023-24 adjustment window"
+            raise ValueError(msg)
+        line = AdjustmentLine(
+            line_id="prior-year-ote",
+            component="superannuation",
+            starts_on=date(2022, 7, 1),
+            ends_on=start,
+            entitled=Fraction(case.ote_2022_23_aud) * _QLD_BP / 10000,
+            credited=Fraction(case.employer_credits_2022_23_aud)
+            + Fraction(case.top_up_already_credited_aud),
+            entitlement_evidence=case.earnings_evidence,
+            credit_evidence=case.credit_evidence,
+        )
+        settlement = AdjustmentSettlement(
+            case_id=case.case_id,
+            currency="AUD",
+            crystallised_on=case.crystallised_on,
+            reviewed_on=case.reviewed_on,
+            as_known_on=case.reviewed_on,
+            planned_payment_on=case.planned_payment_on,
+            review_evidence=case.eligibility_evidence,
+            lines=(line,),
+        )
+        return QueenslandTopUpComparison(case, source, reconcile_adjustment(settlement))
 
 
 def _row(
@@ -65,10 +156,7 @@ def review_superannuation(
     if catalog.sha256 != load_candidate_profile().workbook_sha256:
         msg = "Superannuation comparison requires the reviewed workbook"
         raise ValueError(msg)
-    if sha256(raw_sources).hexdigest() != _SOURCES:
-        msg = "Superannuation comparison requires the reviewed historical sources"
-        raise ValueError(msg)
-    sources = SourceRegistry.model_validate_json(raw_sources)
+    sources = _historical_sources(raw_sources)
     cells: dict[str, Scalar] = {}
     for sheet in catalog.sheets:
         if sheet.name != LABOUR_PRICES_SHEET:

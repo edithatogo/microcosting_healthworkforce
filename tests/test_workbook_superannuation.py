@@ -2,11 +2,15 @@
 """Historical superannuation rates are comparisons only."""
 
 from dataclasses import replace
+from datetime import date
+from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
 from pydantic import JsonValue, TypeAdapter
 
+from microcosting_healthworkforce import workbook_superannuation as historical
 from microcosting_healthworkforce.condition_candidates import PublishedWageCandidates
 from microcosting_healthworkforce.successor_bundle import main
 from microcosting_healthworkforce.workbook_catalog import (
@@ -163,3 +167,92 @@ def test_check_inputs(
             replace(catalog, sheets=(replace(sheet, cells=cells),)),
             _SOURCES,
         )
+
+
+def _scenario() -> historical.QueenslandTopUp:
+    return historical.QueenslandTopUp(
+        case_id="fictional",
+        coverage="eligible_non_police_scenario",
+        complete=True,
+        ote_2022_23_aud=Decimal(100000),
+        employer_credits_2022_23_aud=Decimal(10500),
+        top_up_already_credited_aud=Decimal(250),
+        crystallised_on=date(2023, 8, 1),
+        planned_payment_on=date(2024, 6, 30),
+        reviewed_on=date(2026, 12, 18),
+        eligibility_evidence="Hypothetical appointment",
+        earnings_evidence="Annual earnings statement",
+        credit_evidence="Employer statement including prior adjustments",
+    )
+
+
+def test_top_up_credits_employer_amounts_once() -> None:
+    """Separate the prior-year earnings period from the following payment year."""
+    comparison = _scenario().compare(_SOURCES)
+    assert_that(comparison.source.source_id == "qld-top-up")
+    assert_that(comparison.source.applicability == "unresolved")
+    settlement = comparison.balance.request
+    (line,) = settlement.lines
+    assert_that((line.starts_on, line.ends_on) == (date(2022, 7, 1), date(2023, 7, 1)))
+    assert_that(settlement.planned_payment_on == date(2024, 6, 30))
+    assert_that((line.entitled, line.credited) == (12750, 10750))
+    assert_that(
+        comparison.balance.net_difference == comparison.remaining == Fraction(2000),
+    )
+    assert_that(comparison.scenario == _scenario())
+
+
+def test_top_up_preserves_excess_without_assuming_recovery() -> None:
+    """Count partial settlement without inferring a recovery."""
+    scenario = _scenario().model_copy(
+        update={"top_up_already_credited_aud": Fraction(2250)},
+    )
+    assert_that(scenario.compare(_SOURCES).remaining == 0)
+    extra = scenario.model_copy(update={"top_up_already_credited_aud": Fraction(2251)})
+    result = extra.compare(_SOURCES)
+    assert_that(result.balance.net_difference == -1 and result.remaining == 0)
+
+
+def test_top_up_accepts_exact_zero_and_unplanned_payment() -> None:
+    """Keep fractional cents and preserve unknown timing of settlement."""
+    scenario = _scenario().model_copy(
+        update={
+            "ote_2022_23_aud": Fraction(1, 3),
+            "employer_credits_2022_23_aud": Decimal(0),
+            "top_up_already_credited_aud": Decimal(0),
+            "crystallised_on": date(2023, 7, 1),
+            "planned_payment_on": None,
+        },
+    )
+    result = scenario.compare(_SOURCES)
+    assert_that(result.remaining == Fraction(17, 400))
+    assert_that(result.balance.request.planned_payment_on is None)
+    with pytest.raises(ValueError, match="historical sources"):
+        scenario.compare(_SOURCES.replace(b"unresolved", b"verified"))
+
+
+@pytest.mark.parametrize(
+    ("field", "invalid", "message"),
+    [
+        ("coverage", "police", "coverage"),
+        ("complete", False, "complete annual"),
+        ("complete", 1, "complete"),
+        ("ote_2022_23_aud", Decimal("NaN"), "ote_2022_23_aud"),
+        ("employer_credits_2022_23_aud", Decimal(-1), "employer_credits"),
+        ("top_up_already_credited_aud", None, "top_up_already"),
+        ("credit_evidence", "  ", "blank"),
+        ("reviewed_on", date(2026, 12, 16), "retrieval"),
+        ("crystallised_on", date(2023, 6, 30), "2023-24"),
+        ("crystallised_on", date(2024, 7, 1), "2023-24"),
+        ("planned_payment_on", date(2023, 7, 31), "precede"),
+        ("planned_payment_on", date(2024, 7, 1), "2023-24"),
+    ],
+)
+def test_top_up_requires_complete_supported_scenario(
+    field: str,
+    invalid: object,
+    message: str,
+) -> None:
+    """Recheck copied inputs and keep unreviewed cases out of the calculation."""
+    with pytest.raises(ValueError, match=message):
+        _scenario().model_copy(update={field: invalid}).compare(_SOURCES)
