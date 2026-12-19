@@ -12,9 +12,11 @@ from pydantic import TypeAdapter, ValidationError
 
 from microcosting_healthworkforce.nt_functions import (
     NTFunctionsRequest,
+    NTHealthShiftsRequest,
     NTRosterRequest,
     NTSeparateRequest,
     price_nt_functions,
+    price_nt_health_shifts,
     price_nt_roster,
     price_nt_separate,
 )
@@ -22,11 +24,13 @@ from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.unit_quotes import UnitQuoteRelease
 from microcosting_healthworkforce.unit_quotes_cli import (
     NTFunctionsRun,
+    NTHealthShiftsRun,
     NTRosterRun,
     NTSeparateRun,
     main,
 )
 from tests.checks import assert_that
+from tests.test_source_registry import source
 from tests.test_unit_quotes import quote
 from tests.test_unit_quotes_cli import ARGUMENT_ERROR, inputs
 
@@ -947,3 +951,210 @@ def test_mixed_meal_and_day_limit() -> None:
     )
     with pytest.raises(ValidationError, match="Darwin"):
         _request(dict(day, ordinary=[{"duty": "higher_class", "minutes": 1290}]))
+
+
+def _shift_release() -> UnitQuoteRelease:
+    release = _release()
+    calendar = source(
+        jurisdiction="NT",
+        employers=("Synthetic",),
+        classifications=("PH2",),
+    )
+    return release.model_copy(
+        update={
+            "sources": SourceRegistry(records=(*release.sources.records, calendar)),
+        },
+    )
+
+
+def _shift(start: str, end: str, **changes: object) -> dict[str, object]:
+    return {"shift_id": start, **_period(start, end), **changes}
+
+
+def _shifts(*shifts: dict[str, object], **updates: object) -> str:
+    raw = json.loads(_payload())
+    for key in ("role", "area", "days"):
+        del raw[key]
+    return json.dumps(
+        {
+            **raw,
+            "mode": "nt_health_shifts",
+            "base_point": 2,
+            "holidays": {
+                "calendar_id": "example",
+                "jurisdiction": "NT",
+                "locality": "Synthetic",
+                "timezone": "Australia/Darwin",
+                "effective_from": "2026-08-01",
+                "effective_to": "2026-09-01",
+                "holidays": ["2026-08-18"],
+                "source_id": "synthetic-award-1",
+                "source_sha256": "a" * 64,
+                "citation": "Fictional dates only",
+                "complete": True,
+            },
+            "shifts": shifts,
+            "history_complete": True,
+            "premium_basis": "substitution_holiday_first",
+            "roster_review": "Fictional point, roster, meal and night review",
+            **updates,
+        },
+    )
+
+
+def test_shift_sequence(tmp_path: Path) -> None:
+    """Pay one premium at a time, splitting the night of a salary change."""
+    raw = _shifts(
+        _shift("12T22:00", "13T06:00", night_basis="ordinary"),
+        _shift("14T16:00", "15T00:00", night_basis="ordinary"),
+        _shift("15T20:00", "16T04:00", night_basis="ordinary"),
+        _shift("17T19:00", "18T03:00", night_basis="ordinary"),
+    )
+    release = _shift_release()
+    args, out = inputs(tmp_path, raw, release)
+    assert_that(main(args) == 0)
+    result = TypeAdapter(NTHealthShiftsRun).validate_json(out.read_bytes()).result
+    assert_that(
+        result
+        == price_nt_health_shifts(
+            release,
+            NTHealthShiftsRequest.model_validate_json(raw),
+        ),
+    )
+    assert_that(
+        [s.premium for s in result.segments]
+        == ["night", "night", "night", "sunday", "sunday", "night", "holiday"],
+    )
+    assert_that(result.segments[-1].top_up_hours == 1)
+    before = Fraction(63561 * 6, 313 * 38)
+    assert_that(
+        result.prices.total
+        == before / 2 + _HOUR * (Fraction(3, 2) + 2 + 8 + Fraction(5, 4) + 6),
+    )
+
+
+def _premium(*shifts: dict[str, object], **updates: object) -> Fraction:
+    request = NTHealthShiftsRequest.model_validate_json(_shifts(*shifts, **updates))
+    return price_nt_health_shifts(_shift_release(), request).prices.total
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "basis", "additional"),
+    [
+        ("13T06:00", "13T14:00", None, Fraction()),
+        ("13T10:00", "13T18:00", None, Fraction(6, 5)),
+        ("13T14:00", "13T22:00", None, Fraction(6, 5)),
+        ("13T14:01", "13T22:01", "ordinary", Fraction(2)),
+        ("13T18:00", "14T02:00", "over_four_weeks", Fraction(12, 5)),
+        ("14T22:00", "15T06:00", "ordinary", Fraction(7, 2)),
+        ("15T19:00", "16T03:00", "ordinary", Fraction(11, 2)),
+        ("15T20:00", "16T04:00", "ordinary", Fraction(8)),
+        ("16T21:00", "17T05:00", "ordinary", Fraction(17, 4)),
+        ("17T20:00", "18T04:00", "ordinary", Fraction(12)),
+    ],
+)
+def test_shift_thresholds(
+    start: str,
+    end: str,
+    basis: str | None,
+    additional: Fraction,
+) -> None:
+    """Distinguish a strict night majority from inclusive Sunday and holiday halves."""
+    shift = _shift(start, end, night_basis=basis)
+    assert_that(_premium(shift) == _HOUR * additional)
+
+
+def test_two_sunday_shifts() -> None:
+    """Only the explicitly selected shift receives whole-shift treatment."""
+    early = _shift("15T20:00", "16T04:00", night_basis="ordinary")
+    late = _shift("16T19:00", "17T03:00", night_basis="ordinary")
+    with pytest.raises(ValueError, match="Select one"):
+        _premium(early, late)
+    with pytest.raises(ValueError, match="more than two"):
+        _premium(early, _shift("16T07:00", "16T15:00"), late)
+    with pytest.raises(ValueError, match="Select one"):
+        _premium(early, late, whole_shift_ids=["15T20:00", "16T19:00"])
+    assert_that(
+        _premium(early, late, whole_shift_ids=["15T20:00"]) == _HOUR * Fraction(55, 4),
+    )
+    assert_that(_premium(early, late, whole_shift_ids=["16T19:00"]) == _HOUR * 14)
+
+
+def test_holiday_meal_and_floor() -> None:
+    """Keep a single premium minimum after splitting at an agreed unpaid gap."""
+    shift = _shift(
+        "18T08:00",
+        "18T11:30",
+        variation_evidence="Fictional shorter duty",
+        unpaid_breaks=[_period("18T09:00", "18T09:30")],
+    )
+    assert_that(_premium(shift) == 6 * _HOUR)
+    # End a part-day holiday during an additional unpaid break.
+    calendar = json.loads(_shifts())["holidays"]
+    calendar["part_day_holidays"] = [_period("13T06:00", "13T09:15")]
+    duty = _shift(
+        "13T06:00",
+        "13T14:30",
+        variation_evidence="Fictional extra gap",
+        unpaid_breaks=[_period("13T09:00", "13T09:30")],
+    )
+    assert_that(_premium(duty, holidays=calendar) == 6 * _HOUR)
+    calendar.update(holidays=["2026-08-16"])
+    assert_that(
+        _premium(_shift("16T06:00", "16T14:00"), holidays=calendar) == 12 * _HOUR,
+    )
+
+
+def test_invalid_shift_histories() -> None:
+    """Reject gaps in coverage, unresolved bands, invented choices and overlap."""
+    standard = _shift("13T08:00", "13T16:00")
+    overnight = _shift("13T18:00", "14T02:00")
+    with pytest.raises(ValueError, match="night history"):
+        _premium(overnight)
+    with pytest.raises(ValueError, match="night history"):
+        _premium(dict(standard, night_basis="ordinary"))
+    with pytest.raises(ValueError, match="establish"):
+        _premium(_shift("13T05:00", "13T13:00"))
+    with pytest.raises(ValueError, match="only to resolve"):
+        _premium(standard, whole_shift_ids=["13T08:00"])
+    with pytest.raises(ValueError, match="competing Sunday"):
+        _premium(
+            _shift("16T22:00", "17T06:00", night_basis="ordinary"),
+            holidays=dict(json.loads(_shifts())["holidays"], holidays=["2026-08-17"]),
+        )
+    calendar = json.loads(_shifts())["holidays"]
+    with pytest.raises(ValueError, match="hash mismatch"):
+        _premium(standard, holidays=dict(calendar, source_sha256="f" * 64))
+    with pytest.raises(ValueError, match="exceeds"):
+        _premium(standard, holidays=dict(calendar, effective_from="2026-08-15"))
+    with pytest.raises(ValidationError, match="Darwin"):
+        _premium(standard, holidays=dict(calendar, timezone="UTC"))
+    with pytest.raises(ValidationError, match="2026 health"):
+        _premium(
+            dict(
+                standard,
+                starts_at="2026-01-01T06:00:00Z",
+                ends_at="2026-01-01T14:00:00Z",
+            ),
+        )
+    with pytest.raises(ValidationError, match="ordered"):
+        _premium(standard, _shift("13T15:00", "13T23:00"))
+    with pytest.raises(ValidationError, match="shorter"):
+        _premium(_shift("13T08:00", "14T08:00"))
+    with pytest.raises(ValidationError, match="eight"):
+        _premium(_shift("13T08:00", "13T09:00"))
+    with pytest.raises(ValidationError, match="unpaid breaks"):
+        _premium(
+            dict(
+                standard,
+                variation_evidence="Fictional",
+                unpaid_breaks=[_period("13T12:00", "13T17:00")],
+            ),
+        )
+    for key in (
+        "history_complete",
+        "no_agency_override",
+        "other_salary_inclusions_excluded",
+    ):
+        with pytest.raises(ValidationError):
+            _premium(standard, **{key: False})

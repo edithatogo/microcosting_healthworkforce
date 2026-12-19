@@ -74,11 +74,14 @@ from microcosting_healthworkforce.nt_dental import (
 from microcosting_healthworkforce.nt_functions import (
     NTFunctionsRequest,
     NTFunctionsResult,
+    NTHealthShiftsRequest,
+    NTHealthShiftsResult,
     NTRosterRequest,
     NTRosterResult,
     NTSeparateRequest,
     NTSeparateResult,
     price_nt_functions,
+    price_nt_health_shifts,
     price_nt_roster,
     price_nt_separate,
 )
@@ -229,7 +232,9 @@ _HealthRequest = (
 )
 
 
-_PH2_REQUEST = NTFunctionsRequest | NTRosterRequest | NTSeparateRequest
+_PH2_REQUEST = (
+    NTFunctionsRequest | NTHealthShiftsRequest | NTRosterRequest | NTSeparateRequest
+)
 
 
 type QuoteRequest = Annotated[
@@ -510,6 +515,15 @@ class NTFunctionsRun(_QuoteRun):
 
 
 @dataclass(frozen=True)
+class NTHealthShiftsRun(_QuoteRun):
+    """Bind the PH2 shift additions to their original roster."""
+
+    mode: Literal["nt_health_shifts"]
+    as_of: None
+    result: NTHealthShiftsResult
+
+
+@dataclass(frozen=True)
 class NTRosterRun(_QuoteRun):
     """Bind standby and next-roster pay to the same PH2 return series."""
 
@@ -641,6 +655,14 @@ def _nt_ph2_run(
             None,
             request_sha256,
             price_nt_functions(release, request),
+        )
+    if isinstance(request, NTHealthShiftsRequest):
+        return NTHealthShiftsRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_health_shifts(release, request),
         )
     if isinstance(request, NTRosterRequest):
         return NTRosterRun(
