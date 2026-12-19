@@ -1006,6 +1006,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] Check NT dental assistant ordinary time against dated day duties.
     See the [duty comparison](#nt-dental-duty-replay--19-december-2026).
   - [x] [Reconcile dated general superannuation payments across cap windows](#payments-across-cap-windows--19-december-2026).
+  - [x] [Reconcile the one-off Queensland adjustment after employer credits](#queensland-adjustment-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5874,3 +5875,25 @@ separate checks.
 
 Private comparison SHA-256
 `4926e3f8acf4b4a15ced0f6577a705e568b37e4b166b5d1bd4a64502f4a77ea7`.
+
+### Queensland adjustment replay — 19 December 2026
+
+At `64dbab9` the [prior-year comparison](../../../docs/period_contributions.md#queensland-one-off-contribution-comparison)
+uses the existing adjustment ledger. It distinguishes earnings, employer
+contributions and any earlier credit for the same adjustment. Two failing
+cases first showed that the comparison was unavailable. Review also
+found that a literal true field could accept the integer 1. The strict
+Boolean check now rejects it. All 53 focused tests passed with Ruff,
+strict typing and Bandit on Python 3.15.2.
+
+The clean wheel used the [checked source](../workforce-source-coverage_20261106/plan.md#queensland-adjustment-evidence--19-december-2026)
+and matched all [120 comparisons](../workforce-modernization_20261106/plan.md#prior-year-credit-sensitivity--19-december-2026)
+exactly, even with decimal precision set to four digits. In all 90 cases
+with credits at or below the target, adding the calculated remainder
+as a prior credit gave a zero balance. All 30 excess cases retained the
+negative difference and zero remaining. The default bundle and combined
+salary and superannuation crosswalk were byte-identical to the previous
+installation.
+
+Private comparison SHA-256
+`6e2786abfe8d32bf602a4cf6a348403461499b78066f1bc9ddb36c06c19203d5`.

@@ -251,3 +251,54 @@ earnings base. Keep the recharge and insurer premium in distinct
 components and ledgers. These pricing APIs calculate the separate
 charges. Consolidation and verification of matching inter-entity entries
 require a separate accounting step.
+
+## Queensland one-off contribution comparison
+
+Use `QueenslandTopUp` for the [historical non-police example](../conductor/reviews/psa-prior-provenance-20261106.md#why-the-queensland-figures-cannot-be-added).
+The source describes a total for 2022–23 ordinary time earnings (OTE)
+with a possible one-off payment in 2023–24. Keep the later recurring
+contribution separate. The workbook's state and percentage cannot
+establish eligibility.
+
+Run from the project root or the extracted source archive with the
+package installed. The dates and amounts below are fictional.
+
+```python
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+
+from microcosting_healthworkforce.workbook_superannuation import QueenslandTopUp
+
+registry = Path("conductor/reviews/workforce-historical-super-sources.json")
+case = QueenslandTopUp(
+    case_id="example",
+    coverage="eligible_non_police_scenario",
+    complete=True,
+    ote_2022_23_aud=Decimal("100000"),
+    employer_credits_2022_23_aud=Decimal("10500"),
+    top_up_already_credited_aud=Decimal("250"),
+    crystallised_on=date(2023, 8, 1),
+    planned_payment_on=date(2024, 6, 30),
+    reviewed_on=date(2026, 12, 19),
+    eligibility_evidence="Fictional appointment and adjustment date",
+    earnings_evidence="Example full-year OTE",
+    credit_evidence="Example employer and adjustment statements",
+)
+result = case.compare(registry.read_bytes())
+print(result.remaining)  # 2000
+```
+
+The target is AUD 12,750. Subtract 10,500 in prior-year employer
+contributions and 250 of the same adjustment already credited. Include
+each amount once. Supply disjoint totals for one appointment, exclude
+member contributions and use zero only when confirmed. The caller must
+reconcile the underlying statements. The calculator cannot detect a
+repeated transaction within supplied totals.
+
+The example assumes the adjustment arose on 1 August 2023. Supply the
+reviewed date in that financial year. Use `None` for an unknown payment
+plan. The review must cover the retained source capture. The returned
+`balance.net_difference` keeps the signed difference. An excess leaves
+zero remaining and establishes no right of recovery. The result retains
+the scenario and source and changes no workbook or payroll entry.

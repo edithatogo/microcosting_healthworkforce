@@ -158,6 +158,7 @@ parity, the conditional precision diagnostic or the migration closure:
     differences using the saved prepared input. Scientific qualification
     and recovery of the original annual run remain open.
   - [x] [Check historical superannuation timing at all 25 workbook midpoints](#quarterly-payment-timing--19-december-2026).
+  - [x] [Separate payment timing and prior-year adjustments on J22 to J26](#prior-year-credit-sensitivity--19-december-2026).
 - [~] Resolve productive-time semantics and support, including values above one;
   version any scientifically justified model change rather than silently clipping.
   - [x] Implement and compare opt-in absolute fractions and baseline
@@ -982,3 +983,30 @@ changes the rate for some rows, including all five Queensland entries.
 These scenarios leave the annual PSA inputs and published comparisons
 unchanged. Actual pay dates, applicable schemes, the original annual
 run and scientific selection of the priors remain unresolved.
+
+### Prior-year credit sensitivity — 19 December 2026
+
+The installed [adjustment calculation](../workforce-conditions-costing-v2_20261106/plan.md#queensland-adjustment-replay--19-december-2026)
+reused the 2022–23 [quarterly scenarios](#quarterly-payment-timing--19-december-2026)
+for J22–J26. Use the lower salary, midpoint and upper salary as fictional
+ordinary time earnings, then credit the four calculated general payments.
+For each of the 30 cases, compare no prior adjustment, one third of the
+difference, the full difference and one cent above it. Each example
+assumes eligibility. Count only the remaining amount as an addition.
+
+At the five midpoints with no prior adjustment, divide the sum of the
+differences by **all 25 rows**. The final column shows the overstatement
+from adding another full 12.75% instead of crediting existing payments.
+
+| Quarterly pattern | Addition to mean (AUD) | With legacy time divisor (AUD) | Overstatement before divisor (AUD) |
+| --- | ---: | ---: | ---: |
+| Even | 511.52 | 511.95 | 2,387.08 |
+| Shifted | 554.89 | 555.35 | 2,343.71 |
+
+The legacy column multiplies by `ln(1.05 / 0.95) / 0.10`. Even payments
+give the same expected difference as the [earlier rate sensitivity](../../reviews/psa-prior-provenance-20261106.md#reproduce-the-queensland-sensitivity).
+Only J26 has a smaller general contribution after shifting pay. Its
+remaining adjustment rises by the same amount. Neither pattern changes
+the combined target. These figures allocate the adjustment to the
+earnings year for comparison. Keep any later cash movement separate.
+The original annual PSA and actual employee eligibility remain open.
