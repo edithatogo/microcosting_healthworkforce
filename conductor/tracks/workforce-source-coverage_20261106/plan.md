@@ -4807,3 +4807,24 @@ and roster before using any figures. The record remains unresolved.
 Review the choice of penalty basis, any contractual offsets and the
 holiday calendar independently. The fictional comparisons do not
 establish additional leave, holiday pay or an entitlement to payment.
+
+### Health professional wage evidence — 19 December 2026
+
+Checked [MA000027](../../reviews/workforce-national-award-sources.json)
+against the [installed selector](../workforce-conditions-costing-v2_20261106/plan.md#health-professional-wage-replay--19-december-2026).
+The held edition remains unresolved for actual appointments.
+
+- A.2.1, B.2 and B.3 require review of the profession, the applicable
+  entry qualification and any higher employer requirement. Record the
+  resulting AQF level. A person's highest credential alone is insufficient.
+- Clause 17.1(a)–(e) has five AQF levels, each with four experience
+  bands. Zero completed Level 1 years selects the first year, one or two
+  selects years two to three, three to five selects years four to six,
+  and six or more selects year seven onward. The support services hours
+  threshold in 16.1 does not apply to this comparison.
+- PR814029 gives a first full pay period trigger on or after 1 October
+  2026. Check Schedule J.4 translation and the retained minimum before
+  pricing employees classified as health professionals on 30 September.
+- Schedules C.2.1 and C.2.3 give the ordinary, weekend, holiday and
+  weekday shift columns. The review compared all 160 printed cells.
+  Levels 2 to 4 under 17.2 require separate classification evidence.
