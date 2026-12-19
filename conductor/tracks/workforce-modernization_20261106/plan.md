@@ -157,6 +157,7 @@ parity, the conditional precision diagnostic or the migration closure:
     wheel matched all three retained seed-77 draws and the independent
     differences using the saved prepared input. Scientific qualification
     and recovery of the original annual run remain open.
+  - [x] [Check historical superannuation timing at all 25 workbook midpoints](#quarterly-payment-timing--19-december-2026).
 - [~] Resolve productive-time semantics and support, including values above one;
   version any scientifically justified model change rather than silently clipping.
   - [x] Implement and compare opt-in absolute fractions and baseline
@@ -951,3 +952,33 @@ pairwise bounds on the slope agreed with both compatibility checks
 on all published comparisons and 13,860 synthetic rounding cases.
 All 48 focused tests passed, along with Ruff, strict typing and Bandit.
 The original annual run and scientific acceptance remain open.
+
+### Quarterly payment timing — 19 December 2026
+
+At `beee4b4`, the installed [payment ledger](../workforce-conditions-costing-v2_20261106/plan.md#payments-across-cap-windows--19-december-2026)
+priced 25 workbook rows at the lower salary, midpoint and upper salary
+under two hypothetical years and two payment patterns. The 300 annual
+comparisons keep the same salary across patterns. Pay 4, 4, 4 and 4
+sixteenths at the start of the four local quarters from July, then
+repeat with 5, 3, 4 and 4. Treat salary alone as eligible and open
+each year with zero prior earnings.
+
+At the midpoints the [general caps](../workforce-source-coverage_20261106/plan.md#general-cap-evidence--19-december-2026)
+bind at J8, J14 and J32 in both years. Shifting pay also brings in J20
+and J26. The table gives changes in the expected equal-row annual mean
+in AUD. For each row subtract the comparator contribution from the sum
+of the four capped amounts. Average all 25 differences and multiply by
+`ln(1.05 / 0.95) / 0.10` for the legacy independent uniform time divisor.
+
+| Hypothetical year | Pattern | Versus uncapped general rate | Versus workbook J |
+| --- | --- | ---: | ---: |
+| 2022–23 | Even | −725.38 | −1,237.32 |
+| 2022–23 | Shifted | −862.54 | −1,374.48 |
+| 2023–24 | Even | −651.59 | −553.69 |
+| 2023–24 | Shifted | −795.28 | −697.39 |
+
+Only the first comparison isolates the cap. The workbook comparison also
+changes the rate for some rows, including all five Queensland entries.
+These scenarios leave the annual PSA inputs and published comparisons
+unchanged. Actual pay dates, applicable schemes, the original annual
+run and scientific selection of the priors remain unresolved.

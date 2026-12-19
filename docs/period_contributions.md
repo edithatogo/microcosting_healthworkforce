@@ -83,8 +83,8 @@ Load the reviewed wage candidate and use
 `candidate.superannuation.commonwealth.contribution_rule(...)` with the
 local payment period, declared earnings basis, eligible component names
 and known prior eligible earnings at the start of that period. The
-builder selects the published cap window. Supply a separate period and
-history for each cap window. The resulting rule requires an AUD release
+builder selects one published cap window. For a single rule, supply a
+period and history within that window. The rule requires an AUD release
 and explicit payroll postings through `cost_contribution_payments`. Use
 the scoped ATO rates source in that release and substantiate component
 classification from the dated earnings rules.
@@ -93,6 +93,46 @@ classification from the dated earnings rules.
 A posting can carry an earned interval before 1 July and a payment date
 on or after 1 July. Retain the earned interval in the ledger and select
 the statutory basis and cap history using the local payment period.
+
+For a continuous history that spans multiple windows, use the same
+schedule's `cost_payments` method. Each resource needs one local time zone
+across the relevant rates. The release must cover the worker and the
+source for each window. Declare every applicable earnings basis, even
+when a window contains no payments.
+
+```python
+from decimal import Decimal
+
+windows = candidate.superannuation.commonwealth.cost_payments(
+    release,
+    period,
+    payments,
+    components_by_basis={
+        "ordinary_time_earnings": ("salary",),
+        "qualifying_earnings": ("salary", "extra"),
+    },
+    prior_eligible_earnings=Decimal("62450"),
+)
+```
+
+This fictional Brisbane example treats `extra` as eligible only under
+the second basis. Confirm actual component classifications separately.
+Start one hour before 1 April 2026 with AUD 62,450 already used. A salary
+payment of 200 before midnight adds 6 in super. A salary payment of
+63,000 at midnight starts a new quarter and adds 7,500. An extra 100
+paid just before July stays in the ledger with no contribution. An
+extra 270,800 earned in June and paid at midnight on 1 July leaves
+30 of the annual cap. A salary payment of 200 on 1 October uses that
+remainder. The two payments together add 32,499.60 for the new year.
+
+Supply a complete history for one resource and allocation, including
+payments outside the chosen bases. Each local boundary belongs to the
+next window. Results retain empty periods, chronological postings and
+exact amounts. Payment IDs must be unique across the history, ignoring
+surrounding whitespace. Use exact component names without padding.
+The opening balance must be zero at a cap boundary. Split histories
+when the reviewed classification or payroll time zone changes and
+carry forward eligible earnings within any unfinished cap window.
 
 The eight linked award clauses retain separately stated paid-leave,
 work-related absence and legacy tertiary-scheme provisions. Apply those

@@ -1,20 +1,27 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Select dated Australian general super guarantee terms for reviewed payments."""
 
-from datetime import date, datetime, time
+from bisect import bisect_left
+from datetime import UTC, date, datetime, time
+from decimal import Decimal
 from typing import Literal, Self
 from zoneinfo import ZoneInfo
-lazy from decimal import Decimal
+lazy from collections.abc import Mapping
 
 from pydantic import Field, model_validator
 
-from microcosting_healthworkforce.costing import FrozenModel
+from microcosting_healthworkforce.costing import CostRelease, FrozenModel
 from microcosting_healthworkforce.period_contributions import (
     ContributionAlternative,
     ContributionCap,
     ContributionFactor,
+    ContributionPayment,
     ContributionPeriod,
     ContributionRule,
+    PaidContributionCost,
+    contribution_rates,
+    cost_contribution_payments,
+    ordered_payments,
 )
 lazy from microcosting_healthworkforce.source_registry import SourceRecord
 
@@ -72,6 +79,85 @@ class GeneralSuperannuationSchedule(FrozenModel):
             raise ValueError(msg)
         return self
 
+    def cap_window(self, paid_on: date) -> tuple[GeneralSuperannuationRate, date, date]:
+        """Return the dated terms and half-open local cap interval for a payday."""
+        rate = next(
+            (
+                item
+                for item in self.rates
+                if item.financial_year_start <= paid_on < item.financial_year_end
+            ),
+            None,
+        )
+        if rate is None:
+            msg = "The payment period requires its published dated earnings basis"
+            raise ValueError(msg)
+        cap_start = rate.financial_year_start
+        cap_end = rate.financial_year_end
+        if rate.cap_window == "calendar_quarter":
+            month = ((paid_on.month - 1) // 3) * 3 + 1
+            year_offset, next_month = divmod(month + 2, 12)
+            cap_start = date(paid_on.year, month, 1)
+            cap_end = date(paid_on.year + year_offset, next_month + 1, 1)
+        return rate, cap_start, cap_end
+
+    def cost_payments(
+        self,
+        release: CostRelease,
+        period: ContributionPeriod,
+        payments: tuple[ContributionPayment, ...],
+        *,
+        components_by_basis: Mapping[EarningsBasis, tuple[str, ...]],
+        prior_eligible_earnings: Decimal,
+    ) -> tuple[PaidContributionCost, ...]:
+        """Price a complete payment history, resetting only at local cap boundaries.
+
+        Supply reviewed component names for every earnings basis encountered.
+        The opening balance belongs to the first window only. Empty windows
+        retain their evidence and still require scope and basis coverage.
+        """
+        schedule = type(self).model_validate(self.model_dump())
+        period = ContributionPeriod.model_validate(period.model_dump())
+        release = CostRelease.model_validate(release.model_dump())
+        zones = {r.local_timezone for r in contribution_rates(release, period)}
+        if len(zones) != 1:
+            msg = "Supply a single local timezone for the payment history"
+            raise ValueError(msg)
+        zone = ZoneInfo(zones.pop())
+        ordered = ordered_payments(period, payments)
+        start = period.starts_at.astimezone(UTC)
+        end = period.ends_at.astimezone(UTC)
+        first = 0
+        results: list[PaidContributionCost] = []
+        while start < end:
+            rate, _, limit = schedule.cap_window(start.astimezone(zone).date())
+            stop = min(end, datetime.combine(limit, time(), zone).astimezone(UTC))
+            basis = rate.earnings_basis
+            if basis not in components_by_basis:
+                msg = f"Supply reviewed components for {basis}"
+                raise ValueError(msg)
+            window = period.model_copy(update={"starts_at": start, "ends_at": stop})
+            rule = schedule.contribution_rule(
+                window,
+                earnings_basis=basis,
+                bases=components_by_basis[basis],
+                prior_eligible_earnings=prior_eligible_earnings
+                if not results
+                else Decimal(0),
+                local_timezone=zone.key,
+            )
+            last = bisect_left(
+                ordered,
+                stop,
+                lo=first,
+                key=lambda p: p.paid_at.astimezone(UTC),
+            )
+            results.append(
+                cost_contribution_payments(release, window, rule, ordered[first:last]),
+            )
+            start, first = stop, last
+        return tuple(results)
+
     def contribution_rule(
         self,
         period: ContributionPeriod,
@@ -90,25 +176,12 @@ class GeneralSuperannuationSchedule(FrozenModel):
         """
         period = ContributionPeriod.model_validate(period.model_dump())
         zone = ZoneInfo(local_timezone)
-        paid_on = period.starts_at.astimezone(zone).date()
-        rate = next(
-            (
-                item
-                for item in self.rates
-                if item.financial_year_start <= paid_on < item.financial_year_end
-            ),
-            None,
+        rate, cap_start, cap_end = self.cap_window(
+            period.starts_at.astimezone(zone).date(),
         )
-        if rate is None or rate.earnings_basis != earnings_basis:
+        if rate.earnings_basis != earnings_basis:
             msg = "The payment period requires its published dated earnings basis"
             raise ValueError(msg)
-        cap_start = rate.financial_year_start
-        cap_end = rate.financial_year_end
-        if rate.cap_window == "calendar_quarter":
-            month = ((paid_on.month - 1) // 3) * 3 + 1
-            year_offset, next_month = divmod(month + 2, 12)
-            cap_start = date(paid_on.year, month, 1)
-            cap_end = date(paid_on.year + year_offset, next_month + 1, 1)
         starts_at = datetime.combine(cap_start, time(), zone)
         ends_at = datetime.combine(cap_end, time(), zone)
         if period.ends_at > ends_at:
