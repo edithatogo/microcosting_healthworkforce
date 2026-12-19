@@ -947,6 +947,7 @@ records the candidate extraction and its limits.
     recurring rate. The comparison registry is separate from the wage
     inventory. All employer and scheme assignments remain open.
   - [x] [Reconcile the historical and successor general superannuation cap windows](#general-cap-evidence--19-december-2026).
+  - [x] [Verify the prior-year target and separate it from recurring contributions](#queensland-adjustment-evidence--19-december-2026).
   - [x] Link the [September 2021 medical award](https://www.qirc.qld.gov.au/sites/default/files/medical_officers_010921.pdf#page=20)
     and the two medical agreements to the [three staff specialist comparisons](../../reviews/qld-eb11-workbook-reconciliation-20261106.md#staff-specialist-pay-points-and-award-floors).
     The inventory now holds 277 source records and 272 distinct fingerprints.
@@ -5255,3 +5256,19 @@ on 1 July 2026. The [installed comparison](../workforce-conditions-costing-v2_20
 used local payment dates. All ten source records retain unresolved
 applicability. No workbook year label establishes a payday or identifies
 an employee's scheme.
+
+### Queensland adjustment evidence — 19 December 2026
+
+The [July 2023 update](../../reviews/psa-prior-provenance-20261106.md#why-the-queensland-figures-cannot-be-added)
+is the held `qld-top-up` record. At `64dbab9`, two text readers produced
+the same passage after removing whitespace on PDF page 31. Verify the
+one-off paragraph separately from the recurring arrangement on that page.
+The [historical comparison](../../../docs/period_contributions.md#queensland-one-off-contribution-comparison)
+uses the non-police example only. The total target is 12.75% of 2022–23
+ordinary time earnings. The possible adjustment year is 2023–24.
+
+The source gives no appointment-specific eligibility, exact settlement
+date or evidence of payment. Require the earnings statement, disjoint
+employer and adjustment credits, scheme and appointment review, and
+evidence for any assumed dates. Keep all eight historical sources and
+both successor records unresolved for actual workers.
