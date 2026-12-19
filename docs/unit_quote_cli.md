@@ -1738,13 +1738,14 @@ The total including base cost is `9131187/23788` AUD.
 ### NT separate overtime
 
 Use `nt_separate_overtime` for a complete series of separate returns
-on one Darwin day. Use the [same PH2 appointment, annual quote and
-calendar](#nt-special-functions) as for continuous work. Confirm the
+on one or two consecutive Darwin dates in 2026. Use the same
+[PH2 appointment, annual quote and calendar](#nt-special-functions)
+as for continuous work. Confirm the
 [separate attendance rules](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-separate-attendance-evidence--19-december-2026)
-and select a single rate that applies throughout the series. Enter
-all actual work in order with distinct identifiers and time offsets.
-The end may coincide with midnight. Do not split a meal interruption
-into two visits or split a longer series into independent requests.
+and give the first date's schedule in `rate`. Enter the actual visits
+in order with distinct identifiers and time offsets. Keep a continuous
+return together across midnight. Do not split a meal interruption
+into two visits or a longer series into independent requests.
 
 For example, an employee returns twice for 30 minutes, with 30 minutes
 off between visits. At the fictional PH2.2 placement below the annual
@@ -1820,14 +1821,40 @@ Record the reason for the selected basis in `comparator_evidence`.
   (one hour) for each visit. Do not mix these with `separate`.
   For mixed restricted visits, `one_minimum` retains the longest
   applicable guarantee in each span.
-- Select `shift`, `general_day` on Sunday or a holiday, or
-  `five_day` on a non-holiday weekday after the specific schedule
-  review. Tier changes and unrelieved extensions are unsupported.
-  Check direction, calendar and eligible weekly minutes independently.
-- Confirm all visits are distinct and complete. Exclude customary
-  returns, emergency duty, salary additions, part-time work and
-  cross-midnight series. Review standby offsets, rest, meals,
-  travel and time off separately. A gap cannot establish eligibility.
+- Confirm direction, weekly hours and the roster for each date. Exclude
+  customary returns, emergency duty, unrelieved extensions, salary
+  additions and part-time work. Check standby offsets, rest, meals,
+  travel and time off separately.
+
+#### Tiered and overnight returns
+
+Use these [reviewed assumptions](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-overnight-attendance-evidence--19-december-2026)
+only when they fit the appointment. Record the decision in `rate_evidence`.
+
+- Set `tier_basis` to `per_attendance` for a tiered rate. Each distinct
+  return starts its own tier. Each hypothetical continuous span starts
+  a single tier at its first visit. The gap rows show the price of
+  each gap in isolation. Use the repriced `continuous_work_cost` for
+  the cap. Adding gap costs to actual costs can give a different answer.
+- Select `general_day` for the two-hour first tier Monday to Saturday,
+  or `five_day` for the reviewed Monday to Friday flat rate and
+  Saturday three-hour first tier. Use `general_day` for Sunday or a
+  public holiday, or `shift` for the ordinary shiftworker rule.
+- If the series ends **after** the first Darwin midnight, also supply
+  `following_rate` with the same fields as `rate`. Omit it for an end
+  exactly at midnight. Each day uses its own dated salary quote and
+  divisor. An uninterrupted span carries elapsed hours and keeps at
+  least its opening multiplier. The model compares the two daily
+  guarantees for the applicable minimum duration and keeps the larger
+  once. Midnight alone never creates another minimum.
+
+For a [worked comparison](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-overnight-attendance-replay--19-december-2026),
+change the example above to `general_day` with `per_attendance`.
+Use two 90-minute returns starting at 08:00 and 10:00. In units of
+the base overtime hourly rate, actual work costs 4.5. Continuous work
+from 08:00 to 11:30 costs 6 (two hours at 1.5 and 1.5 hours at 2).
+The four-hour guarantee costs 7. The payable factors are 6 under
+`actual_time` and 7 under `one_minimum`.
 
 ### January recreation loading
 

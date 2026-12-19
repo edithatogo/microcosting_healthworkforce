@@ -5086,3 +5086,26 @@ method and unresolved conditions. Its manifest SHA-256 is
 `47fbdb6c6bd90121daac0b20b41c66217ad03e8918d225feb7b0d50f3449469a`.
 This was an AI-assisted source check. Individual eligibility, pay
 periods and wider rule review remain open. No rate changed.
+
+### NT overnight attendance evidence — 19 December 2026
+
+Poppler and MuPDF reproduced the same 12 pages used for the
+[separate attendance review](#nt-separate-attendance-evidence--19-december-2026).
+The [installed comparison](../workforce-conditions-costing-v2_20261106/plan.md#nt-overnight-attendance-replay--19-december-2026)
+addresses two different questions in the retained NTPS agreement.
+
+- Under clauses 59.5 and 59.6 (PDF pp. 62–63), check actual hours,
+  the weekly divisor and continuity across midnight. The model carries
+  the higher opening multiplier forward and counts pre-midnight hours
+  towards the next tier. Salary and divisor follow the date of work.
+- Under 59.8 (pp. 63–64) and 62.5 (p. 67), check the guarantee for
+  one return and the cap over repeated returns. For an overnight
+  attendance the comparison applies the higher daily guarantee once.
+  For mixed restrictive visits, verify the longest applicable minimum.
+
+Starting a new tier for each separate return and pricing a minimum
+through that tier are explicit modelling choices. Verify these choices,
+the daily pay basis and the relevant schedule under 68.2(b) (pp. 69–70),
+74.7 (p. 73) or Schedule 3 clause 12.5 (p. 179) before operational use.
+The comparison covers up to two consecutive dates. It leaves standby
+offsets, meal breaks, rest and individual eligibility for separate review.

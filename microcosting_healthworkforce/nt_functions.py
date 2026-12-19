@@ -21,6 +21,7 @@ from microcosting_healthworkforce.nt_health import (
 from microcosting_healthworkforce.nt_specialist_callback import (
     NTCallbackAttendance,
     NTCallbackInterval,
+    NTContinuousPricing,
     NTOvertimeSeries,
     assess_nt_series,
 )
@@ -103,12 +104,17 @@ class _Rate(QuoteModel):
             return 0
         return 120
 
-    def weighted(self, day: date, elapsed: int, minutes: int) -> Fraction:
+    def weighted(
+        self,
+        day: date,
+        elapsed: int | Fraction,
+        minutes: int | Fraction,
+    ) -> Fraction:
         """Apply the approved tier without resetting at a change of duty."""
         if self.public_holiday:
             return Fraction(5 * minutes, 2)
         limit = self.first_tier_minutes(day)
-        first = min(minutes, max(0, limit - elapsed))
+        first = minutes if limit == _DAY else min(minutes, max(0, limit - elapsed))
         return 2 * minutes - Fraction(first, 2)
 
 
@@ -316,16 +322,9 @@ _MINIMUM = {"separate": 4, "restricted_workplace": 3, "restricted_remote": 1}
 
 
 class _SeparateRate(_Rate):
-    """One rate throughout actual, minimum and comparison hours."""
+    """The applicable overtime schedule for one local date."""
 
     rate_evidence: str
-
-    def constant_multiplier(self, day: date) -> Fraction:
-        """Reject unrelieved extensions and any basis with a rate transition."""
-        if self.first_tier_minutes(day) not in {0, _DAY}:
-            msg = "Separate attendance requires a constant rate, without tiers"
-            raise ValueError(msg)
-        return self.weighted(day, 0, 1)
 
 
 class _Visit(NTCallbackAttendance):
@@ -335,7 +334,7 @@ class _Visit(NTCallbackAttendance):
 
 
 class NTSeparateRequest(NTHealthScope):
-    """Reviewed complete same-day PH2 series under 59.8 and 62.5."""
+    """A complete PH2 series under 59.6, 59.8 and 62.5."""
 
     mode: Literal["nt_separate_overtime"]
     day: date = Field(ge=date(2026, 2, 6), lt=date(2027, 1, 1))
@@ -348,6 +347,14 @@ class NTSeparateRequest(NTHealthScope):
     separate_series_verified: Verified
     eligibility_evidence: str
     rate: _SeparateRate
+    following_rate: _SeparateRate | None = Field(
+        default=None,
+        exclude_if=lambda v: v is None,
+    )
+    tier_basis: Literal["per_attendance"] | None = Field(
+        default=None,
+        exclude_if=lambda v: v is None,
+    )
     restrictive_evidence: str | None
     continuous_comparator: Literal["actual_time", "one_minimum"]
     comparator_evidence: str
@@ -357,17 +364,35 @@ class NTSeparateRequest(NTHealthScope):
     @model_validator(mode="after")
     def check_series(self) -> Self:
         """Do not create separate minima at midnight or within a single visit."""
-        self.rate.check_rule(self.day, self.weekly_minutes)
-        self.rate.constant_multiplier(self.day)
         start = datetime.combine(self.day, time.min, _DARWIN)
-        end = start + timedelta(days=1)
+        midnight = start + timedelta(days=1)
+        end = midnight if self.following_rate is None else midnight + timedelta(days=1)
+        crosses = self.attendances[-1].ends_at.astimezone(UTC) > midnight
+        if (
+            self.attendances[0].starts_at.astimezone(UTC) >= midnight
+            or crosses != (self.following_rate is not None)
+            or end.date() > date(2027, 1, 1)
+        ):
+            msg = "Match each worked Darwin date to its 2026 overtime schedule"
+            raise ValueError(msg)
+        for day, rate in self.schedules():
+            rate.check_rule(day, self.weekly_minutes)
+            if rate.rule == "unrelieved":
+                msg = "Unrelieved shift extensions are not separate returns"
+                raise ValueError(msg)
+            if (
+                rate.first_tier_minutes(day) not in {0, _DAY}
+                and self.tier_basis is None
+            ):
+                msg = "Tiered overtime requires a reviewed per-attendance basis"
+                raise ValueError(msg)
         # Gap quantities share the ledger with payable work.
         ids = {f"gap-{index}" for index in range(len(self.attendances) - 1)}
         last = None
         for item in self.attendances:
             left, right = item.starts_at.astimezone(UTC), item.ends_at.astimezone(UTC)
             if not start <= left < right <= end or (last is not None and left <= last):
-                msg = "Provide positive, separate, ordered visits within one Darwin day"
+                msg = "Require positive, separate, ordered visits in the reviewed dates"
                 raise ValueError(msg)
             if item.attendance_id in ids:
                 msg = "Require distinct identities outside the gap series"
@@ -378,6 +403,22 @@ class NTSeparateRequest(NTHealthScope):
             ids.add(item.attendance_id)
             last = right
         return self
+
+    def schedules(self) -> tuple[tuple[date, _SeparateRate], ...]:
+        """Keep the next day explicit even if the nominal rule did not change."""
+        first = ((self.day, self.rate),)
+        if self.following_rate is None:
+            return first
+        return (*first, (self.day + timedelta(days=1), self.following_rate))
+
+
+@dataclass(frozen=True)
+class _Portion:
+    day: date
+    quote: UnitQuote
+    quantity: Fraction
+    highest_hourly: Fraction
+    minimum: Fraction
 
 
 @dataclass(frozen=True)
@@ -395,34 +436,85 @@ def price_nt_separate(
     release = UnitQuoteRelease.model_validate(release.model_dump())
     request = NTSeparateRequest.model_validate(request.model_dump())
     _check_ph2(release, request)
-    day = request.day
-    quote = _salary(release, "PH2", request.base_point, day)
-    divisor = request.rate.divisor(day, request.weekly_minutes)
-    per_hour = Fraction(360, 313 * divisor) * request.rate.constant_multiplier(day)
+    days = [
+        (day, rate, _salary(release, "PH2", request.base_point, day))
+        for day, rate in request.schedules()
+    ]
+
+    def portions(start: datetime, end: datetime, minimum: int) -> list[_Portion]:
+        elapsed = Fraction(0)
+        initial = Fraction(0)
+        rows: list[_Portion] = []
+        for day, rate, quote in days:
+            midnight = datetime.combine(day, time.min, _DARWIN)
+            left = max(start.astimezone(UTC), midnight)
+            right = min(end.astimezone(UTC), midnight + timedelta(days=1))
+            if left >= right:
+                continue
+            minutes = Fraction((right - left) // timedelta(microseconds=1), 60_000_000)
+            factor = Fraction(6, 313 * rate.divisor(day, request.weekly_minutes))
+            base = factor * Fraction(quote.amount)
+            # Clause 59.6 carries the higher opening multiplier and elapsed time.
+            # Keep each day's salary and weekly divisor with its own worked minutes.
+            opening = rate.weighted(day, 0, 1)
+            if not elapsed:
+                initial = opening
+            paid = max(initial * minutes, rate.weighted(day, elapsed, minutes))
+            elapsed += minutes
+            peak = max(initial, opening)
+            limit = rate.first_tier_minutes(day)
+            if 0 < limit < elapsed and limit != _DAY:
+                peak = max(peak, Fraction(2))
+            rows.append(
+                _Portion(
+                    day,
+                    quote,
+                    factor * paid,
+                    60 * base * peak,
+                    base * rate.weighted(day, 0, 60 * minimum),
+                ),
+            )
+        return rows
 
     def interval(start: datetime, end: datetime, identity: str) -> NTCallbackInterval:
-        duration = end.astimezone(UTC) - start.astimezone(UTC)
-        hours = Fraction(duration // timedelta(microseconds=1), 3_600_000_000)
-        quantity = QuoteQuantity(
-            quantity_id=f"{identity}-{day}",
-            quote_id=quote.quote_id,
-            unit=quote.unit,
-            quantity=hours * per_hour,
-            valued_on=day,
-            quantity_kind=request.quantity_kind,
-            basis=request.eligibility_evidence,
+        rows = portions(start, end, 0)
+        quantities = tuple(
+            QuoteQuantity(
+                quantity_id=f"{identity}-{r.day}",
+                quote_id=r.quote.quote_id,
+                unit=r.quote.unit,
+                quantity=r.quantity,
+                valued_on=r.day,
+                quantity_kind=request.quantity_kind,
+                basis=request.eligibility_evidence,
+            )
+            for r in rows
         )
         return NTCallbackInterval(
-            price_units(release, (quantity,)),
-            per_hour * Fraction(quote.amount),
+            price_units(release, quantities),
+            max(r.highest_hourly for r in rows),
         )
 
+    def span(first: int, last: int, minimum: int) -> tuple[Fraction, Fraction]:
+        rows = portions(
+            request.attendances[first].starts_at,
+            request.attendances[last].ends_at,
+            minimum,
+        )
+        cost = sum((r.quantity * Fraction(r.quote.amount) for r in rows), Fraction(0))
+        return cost, max(r.minimum for r in rows)
+
+    pricing = (
+        NTContinuousPricing(interval, span)
+        if request.following_rate or request.tier_basis
+        else interval
+    )
     return NTSeparateResult(
         request,
         *assess_nt_series(
             release,
             request.attendances,
-            interval,
+            pricing,
             request.continuous_comparator,
             tuple(_MINIMUM[item.duty] for item in request.attendances),
         ),

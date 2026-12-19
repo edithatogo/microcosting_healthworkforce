@@ -995,6 +995,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [special functions replay](#nt-special-functions-replay--19-december-2026).
   - [x] Check NT PH2 separate attendance, restrictive duty minima and repeat return ceilings.
     See the [separate attendance replay](#nt-separate-attendance-replay--19-december-2026).
+  - [x] Price repeated PH2 overtime across tiers and Darwin midnight.
+    See the [overnight comparison](#nt-overnight-attendance-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5720,3 +5722,31 @@ sources. They change no file status, wage or allowance. The
 covers both selections of the same 5,221 amounts. Continue to withhold
 the ten [amounts with unresolved units](#allowances-without-a-verified-unit--18-december-2026)
 from direct pricing.
+
+### NT overnight attendance replay — 19 December 2026
+
+Commit `84eb927f6787` adds [tiered and overnight returns](../../../docs/unit_quote_cli.md#tiered-and-overnight-returns)
+to the PH2 comparison. The existing calculation still limits overlapping
+minimum payments. When the [reviewed schedule](../workforce-source-coverage_20261106/plan.md#nt-overnight-attendance-evidence--19-december-2026)
+changes, it reprices each continuous span from its start. Actual work
+keeps its own dates and quotes. No appointment was approved.
+
+Six initial cases failed on the previous interface. All 49 focused
+tests passed on Python 3.15.2, including the August salary change
+and a single microsecond above the first tier. Ruff, strict typing
+and Bandit passed. The installed wheel reproduced 87 earlier CLI
+results byte for byte.
+
+An independent half-hour calculation matched 4,004 synthetic cases
+across 11 pairs of schedules, two weekly hours bases, all three PH2
+points and both comparators. It priced one to three visits and
+bounded extra pay by the available room under the overlapping caps.
+The comparison included 22 installed CLI runs.
+
+- In 1,688 of 3,080 repeated series, adding the visits and gaps
+  priced separately gave a different cost from uninterrupted work.
+- The final payments differed between `actual_time` and `one_minimum`
+  in 480 of 2,002 pairs. These counts describe the test inputs only.
+
+Private comparison SHA-256
+`69e8ad3222e9bb07f15f0bc5d4c135bbfbb598b2c2a77d05f8b5e29096d4d493`.
