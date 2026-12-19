@@ -1629,11 +1629,15 @@ terms = dict(
     applicability_evidence="Fictional full-time specialist with standard terms",
 )
 qld = QueenslandSpecialist(
-    employer="department", pay_point="MO2-3", **terms,
+    employer="department",
+    pay_point="MO2-3",
+    **terms,
 )
 wa = WASpecialist(
     employer="PathWest Laboratory Medicine WA",
-    arrangement="agreed_b", consultant_year=6, **terms,
+    arrangement="agreed_b",
+    consultant_year=6,
+    **terms,
 )
 for case in (qld, wa):
     result = compare_specialist_pay(catalog, sources, case)
