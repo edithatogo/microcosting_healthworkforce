@@ -1003,6 +1003,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [ordinary shift comparison](#nt-ordinary-shift-replay--19-december-2026).
   - [x] Check NT PH2 short-notice changes against the original roster.
     See the [short-notice comparison](#nt-short-notice-replay--19-december-2026).
+  - [x] Check NT dental assistant ordinary time against dated day duties.
+    See the [duty comparison](#nt-dental-duty-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5824,3 +5826,23 @@ three substituted hours on the first day and none on the second.
 
 Private comparison SHA-256
 `f91d957fe20186377411480401e9d9b959323e7111ea18b86ed722c83b4fadfb`.
+
+### NT dental duty replay — 19 December 2026
+
+Commit `693782de3712` accepts [dated duty times](../../../docs/unit_quote_cli.md#nt-dental-assistant-duty-times)
+in the existing T1 comparison. The [source check](../workforce-source-coverage_20261106/plan.md#nt-dental-duty-evidence--19-december-2026)
+keeps Saturday premiums and other entitlement decisions separate.
+
+Two examples initially failed on duty input. All 56 focused tests,
+Ruff, strict typing and Bandit passed on Python 3.15.2. A clean wheel
+reproduced all ten previous dental outputs byte for byte.
+
+The 56 full-week comparisons covered seven salary points, four
+columns and two timing patterns. Three additional weeks crossed
+both the August salary change and a fictional advancement to point
+three. All 354 daily costs matched a separate calculation using
+27 quarter hours per weekday and 12 on Saturday, out of 147 per
+week. Eleven of the 59 weeks also ran through the installed CLI.
+
+Private comparison SHA-256
+`b357dc4bb07bb250664c071decc46bf69562c2d763d3649d7090942ee6f637bf`.

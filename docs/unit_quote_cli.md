@@ -2216,6 +2216,39 @@ T1.1 at AUD 62,094 and T1.3 at AUD 66,575. Together they cost exactly
 }
 ```
 
+### NT dental assistant duty times
+
+To check a roster before pricing the [T1 salary](#nt-dental-assistant-progression),
+replace `ordinary_minutes` in every case with a `duty`. Supply one
+complete duty per date in increasing order, using offset-aware times.
+Each duty must fall on its Darwin `valued_on` date. For example,
+the first case above can use this object.
+
+```json
+{
+  "starts_at": "2026-08-12T09:00:00+09:30",
+  "ends_at": "2026-08-12T16:45:00+09:30",
+  "meal": {
+    "starts_at": "2026-08-12T12:00:00+09:30",
+    "ends_at": "2026-08-12T13:00:00+09:30"
+  }
+}
+```
+
+On weekdays use 09:00–16:45 with a one-hour unpaid `meal`. Keep both
+paid tea breaks in the 405 minutes. On Saturday use 09:00–12:00 and
+record the separate pay decision in `saturday_review`. For alternative
+times supply the `ceo_determination` reference and check the
+[time limits and exclusions](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-dental-duty-evidence--19-december-2026).
+The comparison prices ordinary base salary only. Review holidays
+and premiums separately. Use manual minutes for partial quantities.
+
+In the [six-day example](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-dental-duty-replay--19-december-2026)
+from 10 to 15 August 2026, the worker completes five recognised
+years of service on the 13th. The first three days use
+T1.1 at AUD 62,094 and the last three use T1.3 at AUD 66,575. The
+2,205 minutes cost exactly `18847128/15337` AUD before rounding.
+
 ## Health industry overtime and recall
 
 Use `price_health_overtime(release, request)` in

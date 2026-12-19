@@ -5208,3 +5208,25 @@ These are explicit comparison assumptions. Check any same-week
 alteration, agency variation, other salary inclusions, mixed claims
 and the actual direction and roster before operational use. This
 review establishes neither appointment coverage nor payroll approval.
+
+### NT dental duty evidence — 19 December 2026
+
+Two text readers agreed on seven pages of the [retained NT agreement](#nt-dental-assistant-qualification-and-salary-points--18-december-2026).
+The [roster comparison](../../../docs/unit_quote_cli.md#nt-dental-assistant-duty-times)
+uses the T1 base salary and full-time coverage checks on PDF pp. 39
+and 165. Keep the qualification, point and pay-period review.
+
+- Schedule 3 clause 11.2(c), p. 177, gives 405 minutes per weekday
+  and 180 on Saturday. A CEO determination may change the times
+  within 07:30–17:30 on weekdays or 07:30–13:00 on Saturday. This
+  comparison keeps the daily totals fixed.
+- Clause 57, p. 59, excludes meal time. Check one internal unpaid
+  meal of at least 30 minutes where needed and a maximum of five
+  continuous hours on each side. Refer authorised exceptions for
+  separate pricing. The two 15-minute tea breaks under Schedule 3
+  clause 15, p. 181, count as duty.
+- Read clauses 63.3 and 67–68, pp. 68–69, together with Schedule 3.
+  The Saturday rate in 67.2 names Schedules 1 and 7. Check the
+  interaction of the Saturday span and overtime separately for T1.
+  The ordinary comparison requires a review reference on Saturday
+  and adds no premium. No actual payroll decision was made.
