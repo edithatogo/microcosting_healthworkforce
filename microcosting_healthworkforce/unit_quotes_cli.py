@@ -74,7 +74,10 @@ from microcosting_healthworkforce.nt_dental import (
 from microcosting_healthworkforce.nt_functions import (
     NTFunctionsRequest,
     NTFunctionsResult,
+    NTSeparateRequest,
+    NTSeparateResult,
     price_nt_functions,
+    price_nt_separate,
 )
 from microcosting_healthworkforce.nt_health import (
     NTHealthEventsRequest,
@@ -246,6 +249,7 @@ type QuoteRequest = Annotated[
     | NTShiftSalaryRequest
     | NTAnnualRequest
     | NTFunctionsRequest
+    | NTSeparateRequest
     | NTHealthEventsRequest
     | NTRuralRetentionRequest
     | NTCallbackRequest
@@ -501,6 +505,15 @@ class NTFunctionsRun(_QuoteRun):
 
 
 @dataclass(frozen=True)
+class NTSeparateRun(_QuoteRun):
+    """Bind the exact input to the PH2 attendance comparison."""
+
+    mode: Literal["nt_separate_overtime"]
+    as_of: None
+    result: NTSeparateResult
+
+
+@dataclass(frozen=True)
 class NTAnnualRun(_QuoteRun):
     """Record the valuation date and annual reference separately from any payment."""
 
@@ -608,7 +621,8 @@ def _nt_allowance_run(
     | NTRuralRetentionRequest
     | NTShiftSalaryRequest
     | NTHealthEventsRequest
-    | NTFunctionsRequest,
+    | NTFunctionsRequest
+    | NTSeparateRequest,
     request_sha256: str,
 ) -> _QuoteRun:
     if isinstance(request, NTFunctionsRequest):
@@ -618,6 +632,14 @@ def _nt_allowance_run(
             None,
             request_sha256,
             price_nt_functions(release, request),
+        )
+    if isinstance(request, NTSeparateRequest):
+        return NTSeparateRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_separate(release, request),
         )
     if isinstance(request, NTHealthEventsRequest):
         return UnitQuoteRun(
@@ -974,7 +996,8 @@ def main(argv: list[str] | None = None) -> int:
             | NTRuralRetentionRequest
             | NTShiftSalaryRequest
             | NTHealthEventsRequest
-            | NTFunctionsRequest,
+            | NTFunctionsRequest
+            | NTSeparateRequest,
         ):
             run = _nt_allowance_run(release, request, request_sha256)
         elif isinstance(

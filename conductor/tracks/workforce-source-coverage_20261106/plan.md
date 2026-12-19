@@ -5028,3 +5028,31 @@ coverage, direction, placement and calendar before use.
 
 The [synthetic replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-special-functions-replay--19-december-2026)
 does not decide entitlement or exceptions for a real roster.
+
+### NT separate attendance evidence — 19 December 2026
+
+Poppler and MuPDF agreed on 12 pages of the [retained NTPS agreement](../../reviews/workforce-nt-public-role-sources.json)
+after normalising whitespace and moving the running page label.
+Use the [PH2 salary checks](#nt-special-functions-evidence--19-december-2026)
+with these additional decisions for the [same-day comparison](../../../docs/unit_quote_cli.md#nt-separate-overtime).
+
+- Check actual time, continuity across midnight and the weekly divisor
+  under clauses 59.5–6 (PDF pp. 62–63). Under 59.8 (pp. 63–64) review
+  the four-hour floor and the continuous span for repeated returns.
+  Disregard meal breaks when deciding whether visits are separate.
+  Exclude customary returns and assess emergency duty and travel
+  independently under 61 (pp. 64–65).
+- Check the restriction decision, exceptions and any variation under
+  62 (pp. 65, 67). Clauses 62.5(e)–(h) distinguish return to work
+  from remote work. Review the three-hour or one-hour minimum and
+  the repeated attendance cap together with Schedule 3 clause 14
+  (pp. 180–181), including 14.5(c). Do not add standby for time
+  already paid.
+- Select a constant rate under 68.2(b), 74.7 or Schedule 3 clause
+  12.5 (pp. 69–70, 73, 179). Check rest separately under 12.2–4,
+  including the under-three-hour actual-work test, and review crib
+  breaks and Sunday or holiday treatment (pp. 178–179).
+
+The [two comparison bases](../workforce-conditions-costing-v2_20261106/plan.md#nt-separate-attendance-replay--19-december-2026)
+differ on short returns. Record which basis applies before using an
+amount. The register still leaves actual appointments unresolved.

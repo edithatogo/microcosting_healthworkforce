@@ -1735,6 +1735,100 @@ The total including base cost is `9131187/23788` AUD.
   for `unrelieved` and exclude holidays. Review separate attendances,
   cross-midnight work, time off and other inclusions independently.
 
+### NT separate overtime
+
+Use `nt_separate_overtime` for a complete series of separate returns
+on one Darwin day. Use the [same PH2 appointment, annual quote and
+calendar](#nt-special-functions) as for continuous work. Confirm the
+[separate attendance rules](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-separate-attendance-evidence--19-december-2026)
+and select a single rate that applies throughout the series. Enter
+all actual work in order with distinct identifiers and time offsets.
+The end may coincide with midnight. Do not split a meal interruption
+into two visits or split a longer series into independent requests.
+
+For example, an employee returns twice for 30 minutes, with 30 minutes
+off between visits. At the fictional PH2.2 placement below the annual
+quote is AUD 65,468 and the overtime rate is double. The employee
+worked one hour. The two four-hour guarantees would give eight hours
+before applying the cap. The [checked comparison](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-separate-attendance-replay--19-december-2026)
+gives the following alternatives.
+
+| Reviewed basis | Paid equivalent | Calculation |
+| --- | ---: | --- |
+| `actual_time` | 90 minutes | Limit the guarantees to the elapsed span. |
+| `one_minimum` | 240 minutes | Retain one four-hour guarantee for the span. |
+
+The request below selects `actual_time`. The exact payable amount is
+`589212/5947` AUD. The result separates actual work, hypothetical
+gaps, uncapped guarantees, all contiguous caps and the final payment.
+Keep the gaps out of recorded hours. Neither comparison is a default.
+Record the reason for the selected basis in `comparator_evidence`.
+
+```json
+{
+  "calendar": {
+    "calendar_id": "NT",
+    "boundaries": [
+      "2026-07-30T00:00:00+09:30",
+      "2026-08-13T00:00:00+09:30",
+      "2026-08-27T00:00:00+09:30"
+    ],
+    "complete": true
+  },
+  "health_and_union_coverage_verified": true,
+  "commencement_eligibility_verified": true,
+  "mode": "nt_separate_overtime",
+  "day": "2026-08-13",
+  "base_point": 2,
+  "placement_evidence": "Fictional PH2 placement",
+  "weekly_minutes": 2280,
+  "full_time_verified": true,
+  "no_agency_override": true,
+  "other_salary_inclusions_excluded": true,
+  "separate_series_verified": true,
+  "eligibility_evidence": "Fictional complete series and eligibility review",
+  "rate": {
+    "rule": "shift",
+    "public_holiday": false,
+    "approval": "prior_direction",
+    "rate_evidence": "Fictional roster review"
+  },
+  "restrictive_evidence": null,
+  "continuous_comparator": "actual_time",
+  "comparator_evidence": "Fictional comparison decision",
+  "quantity_kind": "analyst_assumption",
+  "attendances": [
+    {
+      "attendance_id": "visit1",
+      "starts_at": "2026-08-13T08:00:00+09:30",
+      "ends_at": "2026-08-13T08:30:00+09:30",
+      "duty": "separate"
+    },
+    {
+      "attendance_id": "visit2",
+      "starts_at": "2026-08-13T09:00:00+09:30",
+      "ends_at": "2026-08-13T09:30:00+09:30",
+      "duty": "separate"
+    }
+  ]
+}
+```
+
+- Use `separate` for ordinary separate returns. For a reviewed
+  restrictive series, provide `restrictive_evidence` and choose
+  `restricted_workplace` (three hours) or `restricted_remote`
+  (one hour) for each visit. Do not mix these with `separate`.
+  For mixed restricted visits, `one_minimum` retains the longest
+  applicable guarantee in each span.
+- Select `shift`, `general_day` on Sunday or a holiday, or
+  `five_day` on a non-holiday weekday after the specific schedule
+  review. Tier changes and unrelieved extensions are unsupported.
+  Check direction, calendar and eligible weekly minutes independently.
+- Confirm all visits are distinct and complete. Exclude customary
+  returns, emergency duty, salary additions, part-time work and
+  cross-midnight series. Review standby offsets, rest, meals,
+  travel and time off separately. A gap cannot establish eligibility.
+
 ### January recreation loading
 
 Use `nt_annual` with `kind` set to `recreation` only for **1 January
