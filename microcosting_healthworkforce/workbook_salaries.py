@@ -13,6 +13,9 @@ from microcosting_healthworkforce.workbook_profile import (
     PRICE_ROLES,
     load_candidate_profile,
 )
+from microcosting_healthworkforce.workbook_weight_mapping import (
+    compare_enrolment_weight_literals,
+)
 
 if TYPE_CHECKING:
     from microcosting_healthworkforce.condition_candidates import PublishedWageCandidate
@@ -400,6 +403,17 @@ class SalaryMatches:
     upper: tuple[SalaryMatch, ...]
     shared_columns: tuple[SalaryColumn, ...]
 
+    @property
+    def outcome(self) -> str:
+        """Classify the row once, regardless of the number of matching grades."""
+        if self.shared_columns:
+            return "shared_column"
+        if self.lower and self.upper:
+            return "separate_columns"
+        if self.lower:
+            return "lower_only"
+        return "upper_only" if self.upper else "neither"
+
 
 @dataclass(frozen=True)
 class SalarySearch:
@@ -457,3 +471,53 @@ def find_salary_matches(
         common = {m.column for m in lower} & {m.column for m in upper}
         rows[cell] = SalaryMatches(lower, upper, tuple(sorted(common)))
     return SalarySearch(counts["year"], counts["week"], other_units, other_states, rows)
+
+
+def salary_match_weights(
+    catalog: WorkbookCatalog,
+    salaries: dict[str, SalaryRow],
+    search: SalarySearch,
+) -> dict[str, object]:
+    """Group historical eligible persons per role without changing wage selection."""
+    comparison = compare_enrolment_weight_literals(catalog)
+    counts: dict[str, int] = {}
+    for item in comparison.counts:
+        if item.reordered is None:
+            continue
+        value = item.reordered.source.value
+        if (
+            not item.original_matches
+            or not item.reordered_matches
+            or type(value) is not int
+        ):
+            msg = "Expected the original and reordered Medicare counts to agree"
+            raise ValueError(msg)
+        counts[item.jurisdiction] = value
+
+    expected = {(state, role) for state in counts for role in PRICE_ROLES}
+    identities = {(row.jurisdiction, row.personnel) for row in salaries.values()}
+    if (
+        identities != expected
+        or len(salaries) != len(expected)
+        or salaries.keys() != search.rows.keys()
+    ):
+        msg = "Expected all five-state salary identities exactly once"
+        raise ValueError(msg)
+    groups: list[str] = [
+        "shared_column",
+        "separate_columns",
+        "lower_only",
+        "upper_only",
+        "neither",
+    ]
+    totals = {role: dict.fromkeys(groups, 0) for role in PRICE_ROLES}
+    outcomes = {cell: found.outcome for cell, found in search.rows.items()}
+    for cell, row in salaries.items():
+        totals[row.personnel][outcomes[cell]] += counts[row.jurisdiction]
+    return {
+        "basis": "Medicare eligible persons at 31 December 2023, Weightings!G2:G6",
+        "denominator": comparison.reordered_five_state_total,
+        "counts_by_state": counts,
+        "outcome_by_cell": outcomes,
+        "counts_by_role": totals,
+    }

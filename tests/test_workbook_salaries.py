@@ -27,6 +27,7 @@ from microcosting_healthworkforce.workbook_salaries import (
     SalarySearch,
     find_salary_matches,
     review_salaries,
+    salary_match_weights,
 )
 from tests.checks import assert_that
 lazy from microcosting_healthworkforce.source_registry import SourceRegistry
@@ -258,6 +259,7 @@ def test_salary_search_options(tmp_path: Path) -> None:
     assert_that(not path.exists())
     main([*args, "--salary-crosswalk"])
     data = _DOC.validate_python(_DOC.validate_json(path.read_bytes())["data"])
+    assert_that("salary_match_weights" not in data)
     search = TypeAdapter(SalarySearch).validate_python(data["salary_matches"])
     assert_that(set(search.rows) == set(_DOC.validate_python(data["salary_crosswalk"])))
     assert_that((search.annual, search.weekly) == (51, 16))
@@ -316,3 +318,94 @@ def test_exact_salary_search(catalog: WorkbookCatalog, sources: SourceRegistry) 
         row.lower.selected.difference_aud != "0.00"
         and row.applicability == "unresolved",
     )
+
+
+def test_salary_enrolment_export(tmp_path: Path) -> None:
+    """Keep unmatched states and count repeated wage matches only once."""
+    path = tmp_path / "weighted.json"
+    main(
+        [
+            "--root",
+            str(_ROOT),
+            "--workbook",
+            str(_BOOK),
+            "--output",
+            str(path),
+            "--wage-candidates",
+            HISTORICAL_WAGES,
+            "--salary-crosswalk",
+            "--salary-matches",
+            "enrolment",
+        ],
+    )
+    data = _DOC.validate_python(_DOC.validate_json(path.read_bytes())["data"])
+    report = _DOC.validate_python(data["salary_match_weights"])
+    denominator = 25_542_702
+    roles = 5
+    assert_that(report["denominator"] == denominator)
+    groups = _DOC.validate_python(report["outcome_by_cell"])
+    assert_that(set(groups) == set(_DOC.validate_python(data["salary_crosswalk"])))
+    assert_that(groups["Labour - Prices!D18"] == "separate_columns")
+    assert_that(groups["Labour - Prices!D19"] == "upper_only")
+    totals = TypeAdapter(dict[str, dict[str, int]]).validate_python(
+        report["counts_by_role"],
+    )
+    assert_that(
+        len(totals) == roles
+        and all(sum(v.values()) == report["denominator"] for v in totals.values()),
+    )
+    assert_that(
+        totals["Bioinformatics staff"]
+        == {
+            "shared_column": 5_585_238 + 2_883_796,
+            "separate_columns": 0,
+            "lower_only": 0,
+            "upper_only": 8_429_163,
+            "neither": 6_796_743 + 1_847_762,
+        },
+    )
+
+
+def test_salary_enrolment_identities(
+    sources: SourceRegistry,
+) -> None:
+    """One-sided evidence still uses the whole population. Reject partial inputs."""
+    catalog = read_workbook_catalog(
+        _BOOK,
+        sheet_names=("Labour - Prices", "Medicare Enrolments", "Weightings"),
+    )
+    rows = review_salaries(catalog, _INPUT, sources)
+    cell = "Labour - Prices!D18"
+    batch = PublishedWageCandidates.model_validate_json(_INPUT)
+    wage = next(
+        w
+        for w in batch.records
+        if w.candidate_id == rows[cell].lower.alternatives[0].candidate_id
+    )
+    search = find_salary_matches(
+        rows,
+        {"one": PublishedWageCandidates(records=(wage,))},
+        sources,
+    )
+    report = salary_match_weights(catalog, rows, search)
+    groups = _DOC.validate_python(report["outcome_by_cell"])
+    assert_that(groups[cell] == "lower_only")
+    with pytest.raises(ValueError, match="salary identities"):
+        salary_match_weights(
+            catalog,
+            {**rows, cell: rows["Labour - Prices!D19"]},
+            search,
+        )
+    weights = next(sheet for sheet in catalog.sheets if sheet.name == "Weightings")
+    cells = tuple(
+        replace(c, value=1) if c.coordinate == "G2" else c for c in weights.cells
+    )
+    changed = tuple(
+        replace(sheet, cells=cells) if sheet is weights else sheet
+        for sheet in catalog.sheets
+    )
+    with pytest.raises(ValueError, match="Medicare counts"):
+        salary_match_weights(replace(catalog, sheets=changed), rows, search)
+    del search.rows[cell]
+    with pytest.raises(ValueError, match="salary identities"):
+        salary_match_weights(catalog, rows, search)
