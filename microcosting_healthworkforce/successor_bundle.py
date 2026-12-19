@@ -25,6 +25,7 @@ from microcosting_healthworkforce.workbook_salaries import (
     HISTORICAL_WAGES_SHA256,
     find_salary_matches,
     review_salaries,
+    salary_match_weights,
 )
 from microcosting_healthworkforce.workbook_superannuation import review_superannuation
 lazy from microcosting_healthworkforce.workbook_catalog import WorkbookCatalog
@@ -237,8 +238,10 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--salary-matches",
-        action="store_true",
-        help="search all selected wages for exact same-state salary amounts",
+        nargs="?",
+        const="unweighted",
+        choices=("unweighted", "enrolment"),
+        help="find same-state amounts, optionally grouped by Medicare counts",
     )
     args = parser.parse_args(argv)
     if args.include_candidate and args.verify_files is None:
@@ -279,11 +282,11 @@ def _add_crosswalks(
 
 def _salary_crosswalk(
     raw_wages: list[bytes],
-    search: dict[str, PublishedWageCandidates],
-    changes: list[str],
+    batches: dict[str, PublishedWageCandidates],
+    match_mode: str | None,
     catalog: WorkbookCatalog,
     files: CandidateSourceFiles,
-) -> dict[str, object]:
+) -> tuple[dict[str, object], list[str]]:
     """Use the same selected bytes for the crosswalk and the wage batch."""
     historical = next(
         (
@@ -303,18 +306,25 @@ def _salary_crosswalk(
     data: dict[str, object] = {
         "salary_crosswalk": {cell: asdict(row) for cell, row in salaries.items()},
     }
-    changes.append("Compare historical salary endpoints without selecting wages.")
-    if search:
+    changes = ["Compare historical salary endpoints without selecting wages."]
+    if match_mode:
         changes.append(
             "Find same-state salary matches across the selected wage batches.",
         )
-        matches = find_salary_matches(salaries, search, files.registry)
+        matches = find_salary_matches(salaries, batches, files.registry)
         data["salary_matches"] = asdict(matches)
+        if match_mode == "enrolment":
+            data["salary_match_weights"] = salary_match_weights(
+                catalog,
+                salaries,
+                matches,
+            )
+            changes.append("Group salary matches by historical Medicare enrolment.")
         for cell, found in matches.rows.items():
             ids = {m.column.source_id for m in (*found.lower, *found.upper)}
             for source_id in sorted(ids):
                 files.link(source_id, "salary_matches", cell)
-    return data
+    return data, changes
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -341,8 +351,15 @@ def main(argv: list[str] | None = None) -> None:
     _add_crosswalks(args, catalog, files, data, changes)
     validated, wage_changes = _wage_batches(raw_wages, files)
     if args.salary_crosswalk:
-        search = validated if args.salary_matches else {}
-        data.update(_salary_crosswalk(raw_wages, search, changes, catalog, files))
+        crosswalk, salary_changes = _salary_crosswalk(
+            raw_wages,
+            validated,
+            args.salary_matches,
+            catalog,
+            files,
+        )
+        data.update(crosswalk)
+        changes.extend(salary_changes)
     wage_batches = [
         {**batch.model_dump(mode="json"), "input_sha256": digest}
         for digest, batch in validated.items()
