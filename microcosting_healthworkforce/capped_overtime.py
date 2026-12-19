@@ -18,6 +18,7 @@ from microcosting_healthworkforce.conditions import (
     exact_hourly_components,
 )
 from microcosting_healthworkforce.costing import Activity
+lazy from microcosting_healthworkforce.conditions import Condition
 lazy from microcosting_healthworkforce.unit_quotes import NonnegativeQuantity
 
 
@@ -142,6 +143,26 @@ class CappedOvertimeResult:
     time_off_cash: Fraction | None = None
 
 
+def check_capped_salary_basis(
+    release: ConditionRelease,
+    salary: Condition,
+    review: PayrollBasisReview | None,
+) -> None:
+    """Check salary inclusions and payroll authority before computing either rate."""
+    if salary.included_components:
+        msg = "Capped overtime requires salary without bundled components"
+        raise ValueError(msg)
+    if salary.payroll_salary_divisor is not None and review is None:
+        msg = "Capped overtime requires a reviewed payroll salary basis"
+        raise ValueError(msg)
+    if salary.payroll_salary_divisor is None and review is not None:
+        msg = "A payroll basis review requires a declared salary divisor"
+        raise ValueError(msg)
+    if review is not None and (review.release_sha256 != release_sha256(release)):
+        msg = "Payroll basis review does not match the condition release"
+        raise ValueError(msg)
+
+
 def _uncapped_salary_rate(
     release: ConditionRelease,
     day: date,
@@ -151,20 +172,7 @@ def _uncapped_salary_rate(
         c for c in release.conditions if c.effective_from <= day < c.effective_to
     ]
     salary = next(c for c in current if c.kind == "salary")
-    if salary.included_components:
-        msg = "Capped overtime requires salary without bundled components"
-        raise ValueError(msg)
-    if salary.payroll_salary_divisor is not None and rule.payroll_basis_review is None:
-        msg = "Capped overtime requires a reviewed payroll salary basis"
-        raise ValueError(msg)
-    if salary.payroll_salary_divisor is None and rule.payroll_basis_review is not None:
-        msg = "A payroll basis review requires a declared salary divisor"
-        raise ValueError(msg)
-    if rule.payroll_basis_review is not None and (
-        rule.payroll_basis_review.release_sha256 != release_sha256(release)
-    ):
-        msg = "Payroll basis review does not match the condition release"
-        raise ValueError(msg)
+    check_capped_salary_basis(release, salary, rule.payroll_basis_review)
     return exact_hourly_components(release, day)[salary.component]
 
 

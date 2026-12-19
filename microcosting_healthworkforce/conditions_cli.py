@@ -77,6 +77,11 @@ from microcosting_healthworkforce.sa_medical_allowances import (
     SAMedicalRequest,
     cost_sa_medical,
 )
+from microcosting_healthworkforce.sa_scientist_overtime import (
+    SaScientistCost,
+    SaScientistDay,
+    cost_sa_scientist_overtime,
+)
 from microcosting_healthworkforce.tiered_overtime import (
     TieredOvertimeResult,
     TieredOvertimeRule,
@@ -160,6 +165,16 @@ class SAMedicalRun:
     schema_version: Literal[1]
     request_sha256: str
     calculation: SAMedicalCost
+
+
+@dataclass(frozen=True)
+class SaScientistRun:
+    """Bind the submitted day to the selected condition release."""
+
+    schema_version: Literal[1]
+    request_sha256: str
+    release_sha256: str
+    result: SaScientistCost
 
 
 class SnapshotRequest(SnapshotQuantity):
@@ -351,6 +366,7 @@ def _parser() -> argparse.ArgumentParser:
     inputs.add_argument("--roster", type=Path)
     inputs.add_argument("--periodic-allowance", type=Path)
     inputs.add_argument("--sa-medical", type=Path)
+    inputs.add_argument("--sa-scientist-overtime", type=Path)
     inputs.add_argument("--minimum-engagement", type=Path)
     inputs.add_argument("--minimum-tiered", type=Path)
     inputs.add_argument("--snapshot", type=Path)
@@ -492,6 +508,16 @@ def _minimum_engagement_output(release: ConditionRelease, path: Path) -> str:
 
 def _allowance_output(args: argparse.Namespace, release: ConditionRelease) -> str:
     """Separate medical exposure from the existing periodic payment ledger."""
+    if args.sa_scientist_overtime is not None:
+        payload = args.sa_scientist_overtime.read_bytes()
+        day = SaScientistDay.model_validate_json(payload)
+        receipt = SaScientistRun(
+            1,
+            sha256(payload).hexdigest(),
+            release_sha256(release),
+            cost_sa_scientist_overtime(release, day),
+        )
+        return TypeAdapter(SaScientistRun).dump_json(receipt).decode()
     if args.sa_medical is not None:
         payload = args.sa_medical.read_bytes()
         medical = SAMedicalRequest.model_validate_json(payload)
@@ -565,7 +591,11 @@ def _single_release_output(
                 roster.activities,
                 roster.timezone,
             ).model_dump_json()
-    elif args.sa_medical is not None or args.periodic_allowance is not None:
+    elif (
+        args.sa_medical is not None
+        or args.periodic_allowance is not None
+        or args.sa_scientist_overtime is not None
+    ):
         encoded = _allowance_output(args, release)
     elif args.capacity is not None or args.capacity_receipt is not None:
         path = args.capacity if args.capacity is not None else args.capacity_receipt
