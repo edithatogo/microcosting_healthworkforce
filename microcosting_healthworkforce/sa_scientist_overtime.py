@@ -7,8 +7,10 @@ from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from fractions import Fraction
 from itertools import pairwise
-from typing import Literal
+from typing import Annotated, Literal
 from zoneinfo import ZoneInfo
+
+from pydantic import Field
 
 from microcosting_healthworkforce.capped_overtime import (
     check_capped_salary_basis,
@@ -23,7 +25,10 @@ from microcosting_healthworkforce.unit_quotes import QuoteModel
 lazy from microcosting_healthworkforce.capped_overtime import PayrollBasisReview
 lazy from microcosting_healthworkforce.conditions import Condition
 lazy from microcosting_healthworkforce.roster_costing import HolidayCalendar
-lazy from microcosting_healthworkforce.started_units import StartedUnitWindow
+lazy from microcosting_healthworkforce.started_units import (
+    ExposureInterval,
+    StartedUnitWindow,
+)
 
 _ZONE = ZoneInfo("Australia/Adelaide")
 _SOURCE = "sa-medical-scientists-nov-2025"
@@ -32,9 +37,20 @@ _MS1_MAX = 77712  # Schedule 4, PDF p. 38, sixth increment
 _MS1 = {f"MS1 increment {n}" for n in range(1, 7)}
 _MS2 = {f"MS2 increment {n}" for n in range(1, 5)} | {"MS2 Scientific Excellence"}
 _HOUR = timedelta(hours=1)
+_EXTENSION_MINUTES = 450  # Clause 6.2.12, PDF p. 14
+_OVERTIME_TRIGGER = 8 * _HOUR
 _FIRST = Decimal("1.5")
 _DOUBLE = Decimal(2)
 _HOLIDAY = Decimal("2.5")
+
+
+class PartTimeTerms(QuoteModel):
+    """Reviewed contract time and explicit treatment of the half-hour gap."""
+
+    contract_minutes: int = Field(ge=0, le=_EXTENSION_MINUTES)
+    overtime_from: Literal["after_7h30_if_over_8h", "after_8h"]
+    agreement_evidence: str | None = None
+    short_cash: Literal["retain_salary", "no_cash"] | None = None
 
 
 class SaScientistDay(QuoteModel):
@@ -42,7 +58,10 @@ class SaScientistDay(QuoteModel):
 
     window: StartedUnitWindow
     calendar: HolidayCalendar
-    scope: Literal["authorised_full_time_no_recall_or_rest_override"]
+    scope: Literal[
+        "authorised_full_time_no_recall_or_rest_override",
+        "authorised_part_time_full_rate_no_recall_or_rest_override",
+    ]
     settlement: Literal[
         "daily_cash",
         "time_off_holiday_actual",
@@ -50,6 +69,20 @@ class SaScientistDay(QuoteModel):
     ]
     rounding_multiplier: Decimal | None = None
     payroll_basis_review: PayrollBasisReview | None = None
+    part_time: PartTimeTerms | None = Field(
+        default=None,
+        exclude_if=lambda v: v is None,
+    )
+
+
+@dataclass(frozen=True)
+class PartTimeHours:
+    """Disjoint parts of all actual work, before any rounding of cash."""
+
+    contract_hours: Fraction
+    extension_hours: Fraction
+    ordinary_above_extension_hours: Fraction
+    overtime_hours: Fraction
 
 
 @dataclass(frozen=True)
@@ -77,6 +110,10 @@ class SaScientistCost:
     cash: Fraction
     salary_adjustment: Fraction
     total: Fraction
+    part_time: Annotated[
+        PartTimeHours | None,
+        Field(exclude_if=lambda v: v is None),
+    ] = None
 
 
 def elapsed_hours(delta: timedelta) -> Fraction:
@@ -88,16 +125,19 @@ def check_scientist_scope(
     release: ConditionRelease,
     window: StartedUnitWindow,
     calendar: HolidayCalendar,
+    *,
+    expected: Literal["full_time", "part_time"] = "full_time",
 ) -> None:
     """Verify scope and knowledge at a reviewed Adelaide valuation date."""
     day = window.valued_on
     if (
         release.jurisdiction != "SA"
         or release.employment_basis is None
-        or release.employment_basis.kind != "full_time"
+        or release.employment_basis.kind != expected
         or release.classification not in _MS1 | _MS2
     ):
-        msg = "Expected an SA full-time MS1 or MS2 pay point"
+        label = expected.replace("_", "-")
+        msg = f"Expected an SA {label} MS1 or MS2 pay point"
         raise ValueError(msg)
     if (
         day < date(2025, 11, 6)
@@ -116,7 +156,18 @@ def check_scientist_scope(
 def _validate_day(release: ConditionRelease, request: SaScientistDay) -> None:
     window = request.window
     day = window.valued_on
-    check_scientist_scope(release, window, request.calendar)
+    part_time = (
+        request.scope == "authorised_part_time_full_rate_no_recall_or_rest_override"
+    )
+    if part_time != (request.part_time is not None):
+        msg = "Part-time terms must match the day scope"
+        raise ValueError(msg)
+    check_scientist_scope(
+        release,
+        window,
+        request.calendar,
+        expected="part_time" if part_time else "full_time",
+    )
     if window.starts_at != datetime.combine(
         day,
         time.min,
@@ -148,13 +199,70 @@ def scientist_multiplier(
     return _FIRST
 
 
-def _worked(request: SaScientistDay) -> dict[Decimal, timedelta]:
+def _ordinary_duration(terms: PartTimeTerms, actual: timedelta) -> timedelta:
+    """Require more than eight hours before applying either overtime convention."""
+    if timedelta(minutes=terms.contract_minutes) > actual:
+        msg = "The contract hours worked exceed the submitted day"
+        raise ValueError(msg)
+    if actual <= _OVERTIME_TRIGGER:
+        return actual
+    if terms.agreement_evidence is None:
+        msg = "Require part-time overtime agreement evidence for this day"
+        raise ValueError(msg)
+    return (
+        _OVERTIME_TRIGGER
+        if terms.overtime_from == "after_8h"
+        else timedelta(minutes=_EXTENSION_MINUTES)
+    )
+
+
+def _part_time_hours(
+    request: SaScientistDay,
+    ordinary: timedelta,
+    overtime: Fraction,
+    cash: Fraction,
+) -> PartTimeHours | None:
+    """Reconcile actual time and require a decision on a sub-minimum cash tail."""
+    terms = request.part_time
+    if terms is None:
+        return None
+    short = request.settlement == "daily_cash" and overtime > 0 and not cash
+    if short != (terms.short_cash is not None):
+        msg = "Specify short_cash only for overtime below the cash minimum"
+        raise ValueError(msg)
+    contract = Fraction(terms.contract_minutes, 60)
+    normal = elapsed_hours(ordinary)
+    extension_end = min(normal, Fraction(_EXTENSION_MINUTES, 60))
+    return PartTimeHours(
+        contract,
+        extension_end - contract,
+        normal - extension_end,
+        overtime,
+    )
+
+
+def _worked(
+    request: SaScientistDay,
+    intervals: tuple[ExposureInterval, ...],
+    ordinary: timedelta,
+) -> dict[Decimal, timedelta]:
     """Split at clock and holiday changes, advancing the daily clock only on work."""
     day = request.window.valued_on
     noon = datetime.combine(day, time(12), tzinfo=_ZONE).astimezone(UTC)
     elapsed = timedelta()
     worked: dict[Decimal, timedelta] = {}
-    for interval in request.window.checked_intervals():
+    for duty in intervals:
+        # Consume ordinary time on work only, preserving the actual overtime start.
+        duration = duty.ends_at - duty.starts_at
+        if duration <= ordinary:
+            ordinary -= duration
+            continue
+        interval = (
+            duty.model_copy(update={"starts_at": duty.starts_at + ordinary})
+            if ordinary
+            else duty
+        )
+        ordinary = timedelta()
         threshold = interval.starts_at + 3 * _HOUR - elapsed
         cuts = set(duty_cuts(interval, request.calendar))
         cuts.update(
@@ -247,8 +355,16 @@ def cost_sa_scientist_overtime(
     release = ConditionRelease.model_validate(release.model_dump())
     request = SaScientistDay.model_validate(request.model_dump())
     _validate_day(release, request)
-    worked = _worked(request)
-    hours = elapsed_hours(sum(worked.values(), timedelta()))
+    intervals = request.window.checked_intervals()
+    actual = sum((i.ends_at - i.starts_at for i in intervals), timedelta())
+    ordinary = (
+        _ordinary_duration(request.part_time, actual)
+        if request.part_time
+        else timedelta()
+    )
+    worked = _worked(request, intervals, ordinary)
+    hours = elapsed_hours(actual)
+    overtime = elapsed_hours(actual - ordinary)
     rates = scientist_rates(release, request.window, request.payroll_basis_review)
     base = {name: amount * hours for name, amount in rates.components.items()}
     payable = _payable(worked, request)
@@ -271,7 +387,10 @@ def cost_sa_scientist_overtime(
             ),
         )
     cash = sum((t.cash for t in tiers), Fraction())
-    adjustment = cash - hours * rates.salary
+    split = _part_time_hours(request, ordinary, overtime, cash)
+    adjustment = cash - overtime * rates.salary
+    if request.part_time and request.part_time.short_cash == "retain_salary":
+        adjustment = Fraction()
     total = sum(base.values(), adjustment)
     return SaScientistCost(
         request,
@@ -280,8 +399,9 @@ def cost_sa_scientist_overtime(
         rates.basis,
         tuple(tiers),
         hours,
-        hours if leave else Fraction(),
+        overtime if leave else Fraction(),
         cash,
         adjustment,
         total,
+        split,
     )

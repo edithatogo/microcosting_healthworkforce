@@ -532,3 +532,164 @@ def test_minimum_reprices_at_midnight_with_dated_salary_and_holiday() -> None:
     assert_that(after.worked_hours == 0 and after.cash == Fraction(200))
     assert_that(result.roster_cost == Fraction(915, 2))
     assert_that(result.total == Fraction(1437, 2))
+
+
+def _part_release(*, junior: bool = False) -> ConditionRelease:
+    """Use full-time reference rates, with actual duty supplied separately."""
+    return _release(junior=junior).model_copy(
+        update={
+            "employment_basis": EmploymentBasis(kind="part_time", fte=Fraction(3, 5)),
+        },
+    )
+
+
+def _part_day(minutes: int, **terms: object) -> SaScientistDay:
+    """Supply a reversed split day with a break and four contract hours."""
+    policy = {
+        "contract_minutes": 240,
+        "overtime_from": "after_7h30_if_over_8h",
+        "agreement_evidence": "Synthetic agreement for this day",
+    }
+    return _day(
+        _MON,
+        (750, minutes - 240),
+        (480, 240),
+        scope="authorised_part_time_full_rate_no_recall_or_rest_override",
+        part_time=policy | terms,
+    )
+
+
+def test_part_time_ordinary_extension_and_strict_trigger() -> None:
+    """Seven and a half hours and exactly eight both retain ordinary pay."""
+    for minutes in (405, 450, 465, 480):
+        result = cost_sa_scientist_overtime(
+            _part_release(),
+            _part_day(minutes, agreement_evidence=None),
+        )
+        split = result.part_time
+        if split is None:
+            pytest.fail("Expected part-time hours")
+        assert_that(split.contract_hours == Fraction(4))
+        assert_that(split.extension_hours == Fraction(min(450, minutes) - 240, 60))
+        assert_that(
+            split.ordinary_above_extension_hours == Fraction(max(0, minutes - 450), 60),
+        )
+        assert_that(split.overtime_hours == 0 and not result.tiers)
+        assert_that(result.total == Fraction(minutes, 60) * 51)
+        assert_that(result.cash == result.salary_adjustment == 0)
+
+
+def test_part_time_policy_changes_only_the_overtime_interval() -> None:
+    """Do not cap ordinary MS2 hours, charge the break or scale salary by FTE twice."""
+    release = _part_release()
+    early = cost_sa_scientist_overtime(release, _part_day(510))
+    late = cost_sa_scientist_overtime(release, _part_day(510, overtime_from="after_8h"))
+    if early.part_time is None or late.part_time is None:
+        pytest.fail("Expected both part-time splits")
+    assert_that(early.part_time.overtime_hours == 1)
+    assert_that(late.part_time.overtime_hours == Fraction(1, 2))
+    assert_that(
+        early.base_components
+        == late.base_components
+        == {"salary": Fraction(425), "extra": Fraction(17, 2)},
+    )
+    assert_that(early.cash == Fraction(60) and early.total == Fraction(887, 2))
+    assert_that(late.cash == Fraction(30) and late.total == Fraction(877, 2))
+
+
+def test_part_time_short_cash_requires_a_pay_decision() -> None:
+    """An excess under 30 minutes cannot silently erase a base salary amount."""
+    release = _part_release()
+    with pytest.raises(ValueError, match="minimum"):
+        cost_sa_scientist_overtime(release, _part_day(481, overtime_from="after_8h"))
+    for policy, paid in (("retain_salary", 481), ("no_cash", 480)):
+        result = cost_sa_scientist_overtime(
+            release,
+            _part_day(481, overtime_from="after_8h", short_cash=policy),
+        )
+        assert_that(result.cash == 0)
+        assert_that(result.total == Fraction(50 * paid + 481, 60))
+    with pytest.raises(ValueError, match="minimum"):
+        cost_sa_scientist_overtime(release, _part_day(510, short_cash="retain_salary"))
+
+
+def test_part_time_mixed_calendar_and_time_off() -> None:
+    """Only the final hour earns leave, half falling inside the declared holiday."""
+    day = _part_day(510)
+    start = datetime(2026, 6, 1, 16, 30, tzinfo=_ZONE)
+    holiday = PartDayHoliday(starts_at=start, ends_at=start + timedelta(minutes=30))
+    day = day.model_copy(
+        update={
+            "calendar": day.calendar.model_copy(
+                update={"part_day_holidays": (holiday,)},
+            ),
+        },
+    )
+    release = _part_release(junior=True)
+    cash = cost_sa_scientist_overtime(release, day)
+    assert_that(cash.cash == Fraction(72))
+    assert_that(cash.total == Fraction(701, 2))
+    leave = cost_sa_scientist_overtime(
+        release,
+        day.model_copy(update={"settlement": "time_off_holiday_actual"}),
+    )
+    assert_that(leave.time_off_hours == 1 and leave.cash == Fraction(27))
+    assert_that(leave.total == Fraction(611, 2))
+
+
+def test_part_time_authority_contract_and_scope(tmp_path: Path) -> None:
+    """No implicit consent, full-time fallback or invented contract hours."""
+    release = _part_release()
+    day = _part_day(510)
+    for invalid in (
+        _part_day(485, agreement_evidence=None),
+        _part_day(405, contract_minutes=410),
+        day.model_copy(update={"part_time": None}),
+        day.model_copy(
+            update={"scope": "authorised_full_time_no_recall_or_rest_override"},
+        ),
+        _day(_MON, (500, 60)),
+    ):
+        with pytest.raises(ValueError, match=r"agreement|contract|scope|full-time"):
+            cost_sa_scientist_overtime(release, invalid)
+    with pytest.raises(ValueError, match="part-time"):
+        cost_sa_scientist_overtime(_release(), day)
+    with pytest.raises(ValueError, match="full-time"):
+        cost_sa_scientist_recall(release, _case((120, 60)))
+    rates = tmp_path / "rates.json"
+    request = tmp_path / "day.json"
+    out = tmp_path / "cost.json"
+    rates.write_text(release.model_dump_json())
+    args = [
+        "--release",
+        str(rates),
+        "--sa-scientist-overtime",
+        str(request),
+        "--output",
+        str(out),
+    ]
+    request.write_text(_part_day(481, agreement_evidence=None).model_dump_json())
+    with pytest.raises(ValueError, match="agreement"):
+        main(args)
+    assert_that(not out.exists())
+    request.write_text(day.model_dump_json())
+    assert_that(main(args) == 0)
+    run = TypeAdapter(SaScientistRun).validate_json(out.read_bytes())
+    assert_that(run.request_sha256 == sha256(request.read_bytes()).hexdigest())
+    assert_that(run.result == cost_sa_scientist_overtime(release, day))
+
+
+def test_part_time_three_hour_tier_counts_overtime_only() -> None:
+    """Start the two cash tiers after the extension and round their combined tail."""
+    release = _part_release()
+    day = _part_day(698)
+    with pytest.raises(ValueError, match="rounding"):
+        cost_sa_scientist_overtime(release, day)
+    result = cost_sa_scientist_overtime(
+        release,
+        day.model_copy(update={"rounding_multiplier": Decimal(2)}),
+    )
+    assert_that([r.worked_hours for r in result.tiers] == [3, Fraction(17, 15)])
+    assert_that([r.payable_hours for r in result.tiers] == [3, Fraction(5, 4)])
+    assert_that(result.cash == Fraction(280))
+    assert_that(result.total == Fraction(375 + 280) + Fraction(698, 60))
