@@ -837,7 +837,7 @@ _PREMIUM = {
 }
 
 
-class _OrdinaryShift(TimedExposure):
+class _RosteredShift(TimedExposure):
     """A single ordinary attendance including its paid meal."""
 
     shift_id: str
@@ -863,6 +863,77 @@ class _OrdinaryShift(TimedExposure):
                 msg = "Separate unpaid breaks with work inside the shift"
                 raise ValueError(msg)
             cursor = p.ends_at
+        return self
+
+
+type _ChangeOutcome = Literal["substitution", "sufficient_notice", "unexpected_absence"]
+_NOTICE = timedelta(days=7)
+
+
+class _RosterChange(QuoteModel):
+    """One essential change with separate agency and employee notice evidence."""
+
+    original: _RosteredShift
+    notified_at: AwareDatetime
+    reason: Literal["essential", "absence"]
+    approval: Literal["prior_direction", "subsequent_written"]
+    absence_known_at: AwareDatetime | None = None
+    usual_band: Literal["original", "worked"]
+    holiday_floor: Literal["retained_only", "all_credited"] | None = None
+    review: str
+
+    @model_validator(mode="after")
+    def check_absence(self) -> Self:
+        """Check the agency's own notice before applying the exception."""
+        known = self.absence_known_at
+        if (self.reason == "absence") != (known is not None) or (
+            known and known.astimezone(UTC) > self.notified_at.astimezone(UTC)
+        ):
+            msg = "Require prior agency knowledge only for a sickness or absence change"
+            raise ValueError(msg)
+        return self
+
+    def assess(self, shift: _RosteredShift) -> tuple[timedelta, _ChangeOutcome]:
+        """Use the earlier start as the reviewed elapsed notice boundary."""
+        start = min(self.original.starts_at, shift.starts_at)
+        notice = start - self.notified_at.astimezone(UTC)
+        if notice >= _NOTICE:
+            return notice, "sufficient_notice"
+        if (
+            self.absence_known_at
+            and start - self.absence_known_at.astimezone(UTC) < _NOTICE
+        ):
+            return notice, "unexpected_absence"
+        return notice, "substitution"
+
+
+class _OrdinaryShift(_RosteredShift):
+    """The shift worked and any independently reviewed original roster."""
+
+    change: _RosterChange | None = Field(default=None, exclude_if=lambda v: v is None)
+
+    @property
+    def original(self) -> _RosteredShift:
+        """Recover the original sequence, including unchanged shifts."""
+        return self.change.original if self.change else self
+
+    @model_validator(mode="after")
+    def check_change(self) -> Self:
+        """Bind the original shift and reject a late or fictitious notice."""
+        if self.change:
+            old = self.original
+            if old.shift_id != self.shift_id or (old.starts_at, old.ends_at) == (
+                self.starts_at,
+                self.ends_at,
+            ):
+                msg = "Require the same shift ID with a changed start or finish"
+                raise ValueError(msg)
+            if self.change.notified_at.astimezone(UTC) > min(
+                old.starts_at,
+                self.starts_at,
+            ):
+                msg = "Record notice no later than either shift start"
+                raise ValueError(msg)
         return self
 
 
@@ -896,12 +967,22 @@ class NTHealthShiftsRequest(NTHealthScope):
         ):
             msg = "Use distinct IDs and separate ordered shifts"
             raise ValueError(msg)
-        if self.shifts[0].starts_at < datetime(
+        if any(
+            a.original.ends_at >= b.original.starts_at for a, b in pairwise(self.shifts)
+        ):
+            msg = "Provide an ordered original roster without overlapping shifts"
+            raise ValueError(msg)
+        if min(self.shifts[0].starts_at, self.shifts[0].original.starts_at) < datetime(
             2026,
             2,
             6,
             tzinfo=_DARWIN,
-        ) or self.shifts[-1].ends_at > datetime(2027, 1, 1, tzinfo=_DARWIN):
+        ) or max(self.shifts[-1].ends_at, self.shifts[-1].original.ends_at) > datetime(
+            2027,
+            1,
+            1,
+            tzinfo=_DARWIN,
+        ):
             msg = "Require 2026 health shifts within the PH2 comparison window"
             raise ValueError(msg)
         return self
@@ -922,12 +1003,26 @@ class NTShiftSegment:
 
 
 @dataclass(frozen=True)
+class NTShiftDecision:
+    """Notice and actual substituted hours for one changed attendance."""
+
+    shift_id: str
+    notice_hours: Fraction
+    outcome: _ChangeOutcome
+    substituted_hours: Fraction
+
+
+@dataclass(frozen=True)
 class NTHealthShiftsResult:
     """Additional pay alone, with the dated quote for every portion."""
 
     request: NTHealthShiftsRequest
     segments: tuple[NTShiftSegment, ...]
     prices: UnitQuoteResult
+    changes: Annotated[
+        tuple[NTShiftDecision, ...],
+        Field(exclude_if=lambda items: not items),
+    ] = ()
 
 
 @dataclass(frozen=True)
@@ -942,8 +1037,17 @@ class _PaidPart:
         return self.end - self.start
 
 
-def _paid_parts(shift: _OrdinaryShift, calendar: HolidayCalendar) -> list[_PaidPart]:
+def _paid_parts(shift: _RosteredShift, calendar: HolidayCalendar) -> list[_PaidPart]:
     cuts = duty_cuts(shift, calendar)
+    if (
+        isinstance(shift, _OrdinaryShift)
+        and shift.change
+        and shift.change.assess(shift)[1] == "substitution"
+    ):
+        limits = (shift.original.starts_at, shift.original.ends_at)
+        cuts = sorted(
+            set(cuts).union(t for t in limits if shift.starts_at < t < shift.ends_at),
+        )
     breaks = [(p.starts_at, p.ends_at) for p in shift.unpaid_breaks]
     parts: list[_PaidPart] = []
     for a, b in pairwise(cuts):
@@ -961,7 +1065,7 @@ def _paid_parts(shift: _OrdinaryShift, calendar: HolidayCalendar) -> list[_PaidP
     return parts
 
 
-def _weekday_band(shift: _OrdinaryShift, parts: list[_PaidPart]) -> str:
+def _weekday_band(shift: _RosteredShift, parts: list[_PaidPart]) -> str:
     night = timedelta()
     for p in parts:
         morning = datetime.combine(p.day, time(6), _DARWIN)
@@ -1027,6 +1131,76 @@ def _whole_shifts(
     return eligible
 
 
+_HOLIDAY_HOURS = 4
+
+
+def _change_rates(
+    request: NTHealthShiftsRequest,
+    shift: _OrdinaryShift,
+    parts: list[_PaidPart],
+    decisions: list[NTShiftDecision],
+) -> tuple[str, dict[datetime, Fraction]]:
+    """Replace only outside portions and credit the base already paid there."""
+    change = shift.change
+    if not change:
+        return _weekday_band(shift, parts), {}
+    notice, outcome = change.assess(shift)
+    old = change.original
+    original_parts = _paid_parts(old, request.holidays)
+
+    rates: dict[datetime, Fraction] = {}
+    worked = Fraction()
+    if outcome == "substitution":
+        # A break alone does not interrupt an outside portion. The original
+        # roster separates the early and late stretches into different runs.
+        openings: dict[bool, Fraction] = {}
+        for p in parts:
+            before = p.end <= old.starts_at
+            if not before and p.start < old.ends_at:
+                continue
+            rate = _Rate(
+                rule="shift",
+                public_holiday=p.kind == "holiday",
+                approval=change.approval,
+            )
+            factor = rate.weighted(p.day, 0, 1)
+            opening = openings.setdefault(before, factor)
+            week = request.weekly_minutes
+            rates[p.start] = max(opening, factor) * week / rate.divisor(p.day, week) - 1
+            worked += _hours(p.duration)
+    decisions.append(NTShiftDecision(shift.shift_id, _hours(notice), outcome, worked))
+    if outcome == "substitution" and change.usual_band == "original":
+        if shift.night_basis:
+            _weekday_band(shift, parts)
+        return _weekday_band(old, original_parts), rates
+    if old.night_basis:
+        _weekday_band(old, original_parts)
+    return _weekday_band(shift, parts), rates
+
+
+def _holiday_balance(
+    shift: _OrdinaryShift,
+    parts: list[_PaidPart],
+    special: tuple[date, str] | None,
+    replacements: dict[datetime, Fraction],
+) -> dict[datetime, Fraction]:
+    """Prefer retained actual holiday duty when dating the one premium balance."""
+    holiday = [p for p in parts if (special[1] if special else p.kind) == "holiday"]
+    retained = [p for p in holiday if p.start not in replacements]
+    total = sum((_hours(p.duration) for p in holiday), Fraction())
+    kept = sum((_hours(p.duration) for p in retained), Fraction())
+    basis = shift.change.holiday_floor if shift.change else None
+    differs = 0 < kept < total and kept < _HOLIDAY_HOURS
+    if differs != (basis is not None):
+        msg = "Choose a holiday floor basis only when substitution changes the minimum"
+        raise ValueError(msg)
+    credited = kept if basis == "retained_only" else total
+    if not retained or credited >= _HOLIDAY_HOURS:
+        return {}
+    first = next((p for p in retained if p.kind == "holiday"), retained[0])
+    return {first.start: _HOLIDAY_HOURS - credited}
+
+
 def price_nt_health_shifts(
     release: UnitQuoteRelease,
     request: NTHealthShiftsRequest,
@@ -1041,29 +1215,25 @@ def price_nt_health_shifts(
     segments: list[NTShiftSegment] = []
     quantities: list[QuoteQuantity] = []
     unit_per_hour = Fraction(360, 313 * request.weekly_minutes)
+    decisions: list[NTShiftDecision] = []
     for shift in request.shifts:
         parts = roster[shift.shift_id]
-        band = _weekday_band(shift, parts)
+        band, rates = _change_rates(request, shift, parts, decisions)
         special = whole.get(shift.shift_id)
-        paid_holiday = sum(
-            (
-                _hours(p.duration)
-                for p in parts
-                if (special[1] if special else p.kind) == "holiday"
-            ),
-            Fraction(),
-        )
-        balance = max(Fraction(), 4 - paid_holiday) if paid_holiday else Fraction()
+        balance = _holiday_balance(shift, parts, special, rates)
         for p in parts:
             kind = special[1] if special else p.kind
             if kind == "weekday":
                 kind = band
-            # Attribute a single floor to the first actual holiday portion.
-            top_up = Fraction()
-            if p.kind == "holiday":
-                top_up, balance = balance, Fraction()
+            top_up = balance.get(p.start, Fraction())
+            credited = special[0] if special else None
+            if p.start in rates:
+                kind = "roster_change"
+                rate = rates[p.start]
+                credited = None
+            else:
+                rate = _PREMIUM[kind]
             hours = _hours(p.duration)
-            rate = _PREMIUM[kind]
             quote = _salary(release, "PH2", request.base_point, p.day)
             segments.append(
                 NTShiftSegment(
@@ -1074,7 +1244,7 @@ def price_nt_health_shifts(
                     rate,
                     hours,
                     top_up,
-                    special[0] if special else None,
+                    credited,
                 ),
             )
             quantities.append(
@@ -1092,4 +1262,5 @@ def price_nt_health_shifts(
         request,
         tuple(segments),
         price_units(release, tuple(quantities)),
+        tuple(decisions),
     )
