@@ -1019,6 +1019,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
+    - [x] [Price part-time ordinary hours, extensions and agreed overtime](#sa-scientist-part-time-costs--19-december-2026).
     - [x] [Link repeat recall guarantees, actual work and next-shift recovery](#sa-scientist-recall-costs--19-december-2026).
     - [x] [Combine SA scientist overtime bouts, calendar rates and daily rounding](#sa-scientist-daily-cash--19-december-2026).
     - [x] [Price one protected SA salary through equality and catch-up](#sa-protected-salary-pricing--19-december-2026).
@@ -6267,3 +6268,26 @@ knowledge-date and pinned MS2 increment 1 results agreed. A stale
 pin, early date, unnecessary release and unverified history failed
 without producing output. Mixed duties and break compliance remain
 outside this calculation.
+
+### SA scientist part-time costs — 19 December 2026
+
+At `4c9876b`, all 30 focused tests passed on Python 3.15.2. Ruff,
+strict typing and Bandit passed. Five initial tests had confirmed
+that the old input rejected part-time days.
+
+The clean wheel matched 15 cases at each of 11 MS1 and MS2 pay
+points. All 165 snapshot and dated base comparisons agreed with
+the independently calculated components and adjusted totals.
+The [threshold examples](../../reviews/sa-scientist-overtime-capability-20261106.md#part-time-scientist-days--19-december-2026)
+include 450, 480 and 481 worked minutes, reversed intervals with an
+unpaid gap, both overtime conventions, short cash decisions, holiday
+leave and the three-hour tier. All 55 invalid cases were rejected.
+The [source review](../workforce-source-coverage_20261106/plan.md#scientist-part-time-evidence--19-december-2026)
+separates the evidence from the selected assumptions.
+
+All 11 part-time CLI examples matched the API. All 22 prior full-time
+daily and recall outputs were byte-identical. Direct, knowledge-date
+and pinned results matched for MS2 increment 1. A stale pin, early
+knowledge date, missing agreement and unverified window each failed
+before output. All appointments, agreements and calendar cases were
+synthetic. Mixed duties and break compliance still need separate work.

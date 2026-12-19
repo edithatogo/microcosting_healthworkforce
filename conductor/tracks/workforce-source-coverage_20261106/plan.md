@@ -978,6 +978,7 @@ records the candidate extraction and its limits.
     schedules are linked to a dated replay. The original workbook
     calculation and other source and appointment evidence remain open.
     [SA medical comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#casual-consultant-costing-and-the-workbook-salary-comparison)
+    - [x] [Check part-time salary, agreement and the two daily thresholds](#scientist-part-time-evidence--19-december-2026).
     - [x] [Review the scientist recall and recovery clauses together](#scientist-recall-evidence--19-december-2026).
     - [x] [Check the scientist award overtime clauses and MS1 maximum](#scientist-overtime-evidence--19-december-2026).
     - [x] [Verify the SA pegged salary rule against the dated tables](#sa-salary-protection--19-december-2026).
@@ -5623,3 +5624,17 @@ records the choice of repeat anchor, guarantee placement, rounding,
 directed basis and treatment after release. These require case review.
 No appointment or current applicability was established. Part-time
 consent and daily thresholds in 6.2.12 remain separate.
+
+### Scientist part-time evidence — 19 December 2026
+
+Poppler and MuPDF agreed on clause 4.2.4 on PDF page 6 of the
+[November 2025 award](#scientist-overtime-evidence--19-december-2026).
+The same retained edition links actual hours to the full-time rate.
+On page 14, clause 6.2.12 requires agreement for overtime, provides
+for ordinary extensions through 7½ hours and sets a payment trigger
+above eight hours. The daily rates and cash minimum are on page 13.
+
+The [two costing conventions](../../reviews/sa-scientist-overtime-capability-20261106.md#part-time-scientist-days--19-december-2026)
+keep the treatment of the intervening half-hour visible. Confirm the
+applicable instrument, employee agreement, conversion basis and
+treatment of short excess time before using a real appointment.
