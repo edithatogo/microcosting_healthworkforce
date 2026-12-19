@@ -56,6 +56,18 @@ def test_victorian_roles_are_conditional_and_dated_by_their_sources() -> None:
     )
     report = review_fine_scopes(decisions, inventory, sources)
     expected = {
+        "vic-state-reference-pharmacy-student": (
+            "Student Pharmacist",
+            "pharmacy",
+            "Student Pharmacist",
+            _PHARMACY_SOURCE,
+        ),
+        "vic-state-reference-pharmacy-intern": (
+            "Pharmacist Intern",
+            "pharmacy",
+            "Pharmacist Intern",
+            _PHARMACY_SOURCE,
+        ),
         "vic-monash-ot-grade2": (
             "Occupational Therapist",
             "allied_health",
@@ -88,7 +100,9 @@ def test_victorian_roles_are_conditional_and_dated_by_their_sources() -> None:
         ),
     }
     awards = [
-        item for item in inventory.targets if item.instrument_family == "MA000157"
+        item
+        for item in inventory.targets
+        if item.instrument_family == "MA000157" and item.pay_point is not None
     ]
     assert_that(len(awards) == len(_PHARMACY_WEEKS))
     assert_that(
@@ -100,7 +114,7 @@ def test_victorian_roles_are_conditional_and_dated_by_their_sources() -> None:
         == set(expected) | {row.scope_id for row in awards},
     )
     for item in inventory.targets:
-        if item.instrument_family == "MA000157":
+        if item in awards:
             family, source_id = "pharmacy", _PHARMACY_SOURCE
             assert_that(item.occupation == "Pharmacist")
         else:
@@ -135,6 +149,12 @@ def test_victorian_roles_are_conditional_and_dated_by_their_sources() -> None:
     by_id = {item.scope_id: item for item in inventory.targets}
     bendigo = by_id["vic-bendigo-hospital-pharmacist"]
     award = by_id["vic-state-reference-pharmacist-grade1"]
+    for term in ("student", "intern"):
+        trainee = by_id[f"vic-state-reference-pharmacy-{term}"]
+        assert_that(
+            trainee.instrument_family == "MA000157" and trainee.pay_point is None,
+        )
+        assert_that(trainee.source_ids == (_PHARMACY_SOURCE,))
     assert_that(bendigo.instrument_family is None and bendigo.pay_point is None)
     assert_that(bendigo.source_ids == ("vic-bendigo-pharmacy-4890-2026",))
     assert_that(award.instrument_family == "MA000157")
