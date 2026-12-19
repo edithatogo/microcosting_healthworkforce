@@ -384,7 +384,12 @@ _LANGUAGE: dict[str, object] = {
 }
 
 
-def _language_release(identity: str, tier: str) -> UnitQuoteRelease:
+def _scheduled_release(
+    identity: str,
+    component: str,
+    prices: tuple[int, int],
+    grade: str,
+) -> UnitQuoteRelease:
     """Bind two synthetic accepted quotes to the selected primary source."""
     root = Path(__file__).resolve().parents[1] / "conductor/reviews"
     name = "nt-public-role" if identity == _RULE else "public-sector"
@@ -396,26 +401,25 @@ def _language_release(identity: str, tier: str) -> UnitQuoteRelease:
     reviewed = record.model_copy(
         update={
             "employers": ("Synthetic",),
-            "classifications": ("Fictional role",),
+            "classifications": (grade,),
             "applicability": "verified",
             "verified_through": date(2027, 1, 1),
         },
     )
-    prices = (1545, 1591) if tier == "base" else (2472, 2546)
     start = date(2026, 4, 10)
     change = date(2026, 8, 13)
     return UnitQuoteRelease(
-        release_id="fictional-language",
+        release_id="fictional-annual",
         currency="AUD",
         as_known_on=_DAY,
         jurisdiction="NT",
         employer="Synthetic",
-        classification="Fictional role",
+        classification=grade,
         sources=SourceRegistry(records=(reviewed,)),
         quotes=tuple(
             quote(
                 quote_id=str(amount),
-                component=f"nt-2026-language-{tier}",
+                component=component,
                 unit="year",
                 amount=Decimal(amount),
                 source_id=identity,
@@ -429,6 +433,16 @@ def _language_release(identity: str, tier: str) -> UnitQuoteRelease:
                 (prices[1], change, date(2027, 1, 1)),
             ]
         ),
+    )
+
+
+def _language_release(identity: str, tier: str) -> UnitQuoteRelease:
+    prices = (1545, 1591) if tier == "base" else (2472, 2546)
+    return _scheduled_release(
+        identity,
+        f"nt-2026-language-{tier}",
+        prices,
+        "Fictional role",
     )
 
 
@@ -491,3 +505,151 @@ def test_language_requires_current_decision_and_correct_edition() -> None:
             release.model_copy(update={"quotes": (combined,)}),
             _request(_LANGUAGE),
         )
+
+
+_DUTY: dict[str, object] = {
+    "calendar": _LANGUAGE["calendar"],
+    "health_and_union_coverage_verified": True,
+    "commencement_eligibility_verified": True,
+    "full_time_duties_whole_period_verified": True,
+}
+_SONOGRAPHER = dict(
+    _DUTY,
+    kind="sonographer",
+    point=5,
+    minimum_p2_point=5,
+    point_evidence="Fictional placement and reviewed reading of fifth increment",
+)
+_MORTUARY = dict(
+    _DUTY,
+    kind="post_mortem_assistant",
+    qualification="specified_diploma",
+    qualification_evidence="Fictional diploma check",
+    non_lump_income_verified=True,
+)
+
+
+def _skills_release(grade: str = "P2") -> UnitQuoteRelease:
+    skills = _scheduled_release(_RULE, "nt-2026-sonographer", (6966, 7175), grade)
+    salary = _scheduled_release(_RULE, "P2.5", (106833, 110038), grade)
+    return skills.model_copy(update={"quotes": skills.quotes + salary.quotes})
+
+
+def test_sonographer_counts_skill_once() -> None:
+    """Compare two whole payroll periods against independent annual totals."""
+    release = _skills_release()
+    for day, annual, increment in [
+        ("2026-07-30", 113799, 6966),
+        ("2026-08-13", 117213, 7175),
+    ]:
+        result = price_nt_annual(release, _request(_SONOGRAPHER, as_of=day))
+        assert_that(result.payment == Fraction(increment * 12, 313))
+        salary = result.salary
+        if salary is None:
+            pytest.fail("Missing salary including skills")
+        assert_that(salary.base.component == "P2.5")
+        assert_that(salary.annual == annual)
+        assert_that(salary.fortnight == Fraction(annual * 12, 313))
+
+
+def test_sonographer_requires_reviewed_placement_and_price() -> None:
+    """Neither a high allowance nor an accepted quote can repair a wrong point."""
+    release = _skills_release()
+    request = _request(_SONOGRAPHER, as_of="2026-08-13")
+    for change in ({"minimum_p2_point": 6}, {"point": 4}, {"point": 7}):
+        with pytest.raises(ValueError, match="point"):
+            price_nt_annual(
+                release,
+                _request(_SONOGRAPHER | change, as_of="2026-08-13"),
+            )
+    with pytest.raises(ValueError, match="point"):
+        price_nt_annual(_skills_release("P1"), request)
+    for change in (
+        {"component": "P2.6"},
+        {"amount": Decimal(106833)},
+        {"ends_on": date(2026, 8, 26)},
+        {"unit": "fortnight"},
+    ):
+        base = release.quotes[-1].model_copy(update=change)
+        with pytest.raises(ValueError, match="annual quote"):
+            price_nt_annual(
+                release.model_copy(update={"quotes": (*release.quotes[:-1], base)}),
+                request,
+            )
+    for change in (
+        {"minimum_p2_point": 4},
+        {"minimum_p2_point": 5.0},
+        {"point_evidence": " "},
+        {"health_and_union_coverage_verified": 1},
+        {"commencement_eligibility_verified": False},
+    ):
+        with pytest.raises(ValidationError):
+            _request(_SONOGRAPHER | change)
+
+
+def test_mortuary_qualification_and_period() -> None:
+    """Keep the annual diploma allowance separate from per-examination events."""
+    release = _scheduled_release(
+        _RULE,
+        "nt-2026-post-mortem-assistant",
+        (561, 578),
+        "PH4",
+    )
+    for day, qualification, annual in [
+        ("2026-07-30", "specified_diploma", 561),
+        ("2026-08-13", "commissioner_equivalent", 578),
+    ]:
+        case = dict(_MORTUARY, qualification=qualification)
+        result = price_nt_annual(release, _request(case, as_of=day))
+        assert_that(result.payment == Fraction(annual * 12, 313))
+        assert_that(result.salary is None and result.claim is None)
+    for change in (
+        {"qualification": "unreviewed"},
+        {"qualification_evidence": " "},
+        {"non_lump_income_verified": False},
+        {"full_time_duties_whole_period_verified": False},
+    ):
+        with pytest.raises(ValidationError):
+            _request(_MORTUARY | change)
+    for day in ("2026-07-31", "2026-08-27", "2026-12-24"):
+        with pytest.raises(ValueError, match="fortnight"):
+            price_nt_annual(release, _request(_MORTUARY, as_of=day))
+    with pytest.raises(ValueError, match="Schedule 3"):
+        price_nt_annual(
+            _scheduled_release(
+                _RULE,
+                "nt-2026-post-mortem-assistant",
+                (561, 578),
+                "AO3",
+            ),
+            _request(_MORTUARY, as_of="2026-08-13"),
+        )
+
+
+def test_sonographer_requires_complete_fortnights_and_split_prices() -> None:
+    """The printed August change alone cannot validate a disconnected July date."""
+    bad_calendar = {
+        "calendar_id": "NT",
+        "complete": True,
+        "boundaries": [
+            "2026-07-02T00:00:00+09:30",
+            "2026-07-16T00:00:00+09:30",
+            "2026-08-13T00:00:00+09:30",
+            "2026-08-27T00:00:00+09:30",
+        ],
+    }
+    release = _skills_release()
+    with pytest.raises(ValueError, match="fortnight"):
+        price_nt_annual(
+            release,
+            _request(dict(_SONOGRAPHER, calendar=bad_calendar), as_of="2026-07-02"),
+        )
+    allowance, base = release.quotes[1::2]
+    for role in (allowance, base):
+        spanning = role.model_copy(update={"starts_on": date(2026, 7, 30)})
+        other = base if role == allowance else allowance
+        with pytest.raises(ValueError, match="Split"):
+            price_nt_annual(
+                release.model_copy(update={"quotes": (spanning, other)}),
+                _request(_SONOGRAPHER, as_of="2026-08-13"),
+            )
