@@ -138,6 +138,78 @@ _TERMINATION = (
 _MEMBER_BP = {2: 975, 3: 1075, 4: 1175, 5: _QLD_BP}
 
 
+type _Arrangement = Literal[
+    "part1_casual",
+    "part1_other",
+    "part2_basic",
+    "part2_comprehensive",
+]
+
+# Section 35 replaces the Notice's schedule 2. The HHS row names a statutory
+# class, so the reviewer must identify the actual employer separately.
+_UNITS = {
+    "qas_service_officer": ("Queensland Ambulance Service", 26),
+    "griffith_approved": ("Griffith University", 62),
+    "cqu_approved": ("Central Queensland University", 52),
+    "cqu_2014_transfer": ("Central Queensland University", 52),
+}
+
+
+class QueenslandAccumulation(QuoteModel):
+    """A reviewed scheme member under 75 on ordinary accumulation terms.
+
+    The basis declares the specific appointment evidence in coverage_evidence.
+    Never derive statutory status, approval or a transfer from the wage label.
+    """
+
+    employer: str
+    basis: Literal[
+        "statutory_hhs",
+        "qas_service_officer",
+        "griffith_approved",
+        "cqu_approved",
+        "cqu_2014_transfer",
+    ]
+    casual: bool
+
+    @model_validator(mode="after")
+    def check_unit(self) -> Self:
+        """Bind the declaration to one employer and a listed employee category."""
+        if self.basis == "statutory_hhs":
+            if any(self.employer == name for name, _ in _UNITS.values()):
+                msg = "Named schedule employer conflicts with the statutory HHS row"
+                raise ValueError(msg)
+        elif self.employer != _UNITS[self.basis][0]:
+            msg = "Use the exact schedule employer for this membership basis"
+            raise ValueError(msg)
+        if self.basis == "cqu_2014_transfer" and self.casual:
+            msg = "The 2014 transfer requires non-casual employment"
+            raise ValueError(msg)
+        return self
+
+    @property
+    def arrangements(self) -> tuple[_Arrangement, ...]:
+        """Return candidates only. Membership and actual choice need evidence."""
+        if self.basis in ("statutory_hhs", "qas_service_officer"):
+            return ("part1_casual",) if self.casual else ("part1_other",)
+        if self.basis == "griffith_approved":
+            if not self.casual:
+                return ("part2_comprehensive",)
+        elif self.casual:
+            return ("part2_basic",)
+        return ("part2_basic", "part2_comprehensive")
+
+    def citation_for(self, employer: str, arrangement: _Arrangement) -> str:
+        """Reject inconsistent pay scopes and retain the exact schedule row."""
+        row = type(self).model_validate(dict(self))
+        if employer != row.employer or arrangement not in row.arrangements:
+            msg = "Employer or arrangement conflicts with the accumulation row"
+            raise ValueError(msg)
+        page = 20 if row.basis == "statutory_hhs" else _UNITS[row.basis][1]
+        status = "casual" if row.casual else "non-casual"
+        return f"s 35, Notice schedule 2, p {page} ({row.basis}, {status})"
+
+
 class QueenslandPeriodSalary(QuoteModel):
     """One reviewed 2023-24 pay period under unmodified Queensland terms.
 
@@ -145,12 +217,7 @@ class QueenslandPeriodSalary(QuoteModel):
     comprehensive accumulation. No eligibility follows from a workbook row.
     """
 
-    arrangement: Literal[
-        "part1_casual",
-        "part1_other",
-        "part2_basic",
-        "part2_comprehensive",
-    ]
+    arrangement: _Arrangement
     member_percent: int | None
     reviewed_on: date
     coverage_evidence: str
@@ -174,15 +241,17 @@ class QueenslandPeriodSalary(QuoteModel):
         release: CostRelease,
         period: ContributionPeriod,
         payments: tuple[ContributionPayment, ...],
+        *,
+        membership: QueenslandAccumulation | None = None,
     ) -> PaidContributionCost:
         """Price disjoint salary components only, including explicit exclusions."""
         case = type(self).model_validate(dict(self))
         period = ContributionPeriod.model_validate(period.model_dump())
         release = CostRelease.model_validate(release.model_dump())
         zone = "Australia/Brisbane"
+        rates = contribution_rates(release, period)
         if any(
-            rate.jurisdiction != "QLD" or rate.local_timezone != zone
-            for rate in contribution_rates(release, period)
+            rate.jurisdiction != "QLD" or rate.local_timezone != zone for rate in rates
         ):
             msg = "Use Queensland rates on Brisbane payroll dates"
             raise ValueError(msg)
@@ -196,6 +265,12 @@ class QueenslandPeriodSalary(QuoteModel):
             "part2_comprehensive": "part 2 item 3",
         }[case.arrangement]
         reference = f"SL 2023 No. 47, ss 4-10 and schedule 1, {item}"
+
+        if membership is not None:
+            reference += ", " + membership.citation_for(
+                rates[0].employer,
+                case.arrangement,
+            )
 
         def alternative(
             name: str,

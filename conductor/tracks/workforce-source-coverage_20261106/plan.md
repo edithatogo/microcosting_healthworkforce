@@ -949,6 +949,7 @@ records the candidate extraction and its limits.
   - [x] [Reconcile the historical and successor general superannuation cap windows](#general-cap-evidence--19-december-2026).
   - [x] [Verify the prior-year target and separate it from recurring contributions](#queensland-adjustment-evidence--19-december-2026).
   - [x] [Trace Queensland period salary and the alternative member rates](#queensland-period-salary-evidence--19-december-2026).
+  - [x] [Reconcile later Queensland employer labels with four historical schedule entries](#queensland-employer-rows--19-december-2026).
   - [x] [Compare NT telephone and Second Roster columns with the retained clauses](#nt-advice-and-second-roster-evidence--19-december-2026).
   - [x] [Check ANU professional casual minimums against the loaded recruitment rate](#anu-professional-engagement-evidence--19-december-2026).
   - [x] [Reconcile the C42 calculation with its exact HPDO3 category and date](#dated-queensland-allowance-evidence--19-december-2026).
@@ -5363,3 +5364,32 @@ The [installed replay](../workforce-conditions-costing-v2_20261106/plan.md#queen
 used fictional verified scopes. The original eight historical records
 remain unresolved for actual workers. Confirm the applicable notice,
 amendments, membership and employer terms before any real use.
+
+### Queensland employer rows — 19 December 2026
+
+At `d2d23bf` two PDF readers checked the [pinned editions](../../reviews/workforce-historical-super-sources.json)
+on 21 pages including the [rate evidence](#queensland-period-salary-evidence--19-december-2026).
+Section 35 of the as-made regulation replaces the 2021 Notice's
+Schedule 2. Read the key on p. 19, part 1 on p. 20 and part 2 from
+p. 35. A blank compulsory column establishes no individual membership.
+Check the initial arrangement and subsequent transfers on pp. 15–16.
+
+| Later employer label | Scopes | Schedule page | Evidence to obtain for a historical scenario |
+| --- | ---: | ---: | --- |
+| Queensland Ambulance Service | 46 | 26 | Service officer status and casual status |
+| Metro South Health | 2 | 20 | Legal employer established under the Hospital and Health Boards Act 2011 |
+| Griffith University | 7 | 62 | Employer approval of scheme membership |
+| CQUniversity | 1 | 52 | Confirm Central Queensland University and approval or qualifying transfer |
+
+The transfer path requires non-casual employment since 1 July 2014
+and both scheme membership and employment by the Department of
+Education, Training and Employment immediately beforehand. Check
+the employee category independently. Fixed term alone cannot decide it.
+
+The 46 ambulance scopes start in September 2026. The other ten lack
+an effective start. Three missing originals affect five of the 56
+scopes, covering Griffith dental public health and paramedicine
+at two grades each and one nursing role at CQUniversity. Even recovery
+would leave the dated appointment, fund, category, actual arrangement
+and rate to establish. The [accumulation check](../../../docs/period_contributions.md#check-a-queensland-accumulation-row)
+promotes none of these later references.

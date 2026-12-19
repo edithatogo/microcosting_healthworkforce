@@ -427,3 +427,129 @@ def test_period_salary_checks_the_scoped_capture_date() -> None:
         (_posting("ordinary", 100),),
     )
     assert_that(result.contribution == Fraction(51, 4))
+
+
+@pytest.mark.parametrize(
+    ("basis", "employer", "casual", "expected"),
+    [
+        ("statutory_hhs", "Synthetic HHS", True, ("part1_casual",)),
+        ("statutory_hhs", "Synthetic HHS", False, ("part1_other",)),
+        (
+            "qas_service_officer",
+            "Queensland Ambulance Service",
+            False,
+            ("part1_other",),
+        ),
+        (
+            "qas_service_officer",
+            "Queensland Ambulance Service",
+            True,
+            ("part1_casual",),
+        ),
+        ("griffith_approved", "Griffith University", False, ("part2_comprehensive",)),
+        (
+            "griffith_approved",
+            "Griffith University",
+            True,
+            ("part2_basic", "part2_comprehensive"),
+        ),
+        ("cqu_approved", "Central Queensland University", True, ("part2_basic",)),
+        (
+            "cqu_approved",
+            "Central Queensland University",
+            False,
+            ("part2_basic", "part2_comprehensive"),
+        ),
+        (
+            "cqu_2014_transfer",
+            "Central Queensland University",
+            False,
+            ("part2_basic", "part2_comprehensive"),
+        ),
+    ],
+)
+def test_queensland_accumulation_rows(
+    basis: str,
+    employer: str,
+    *,
+    casual: bool,
+    expected: tuple[str, ...],
+) -> None:
+    """Check both employee categories without defaulting a member election."""
+    row = historical.QueenslandAccumulation.model_validate(
+        {"basis": basis, "employer": employer, "casual": casual},
+    )
+    assert_that(row.arrangements == expected)
+
+
+def test_queensland_accumulation_limits() -> None:
+    """Do not infer an identity, a transfer or a scheme approval from a label."""
+    with pytest.raises(ValueError, match="exact schedule employer"):
+        historical.QueenslandAccumulation(
+            employer="CQUniversity",
+            basis="cqu_approved",
+            casual=True,
+        )
+    with pytest.raises(ValueError, match="transfer"):
+        historical.QueenslandAccumulation(
+            employer="Central Queensland University",
+            basis="cqu_2014_transfer",
+            casual=True,
+        )
+    with pytest.raises(ValueError, match="conflicts"):
+        historical.QueenslandAccumulation(
+            employer="Griffith University",
+            basis="statutory_hhs",
+            casual=False,
+        )
+    with pytest.raises(ValueError, match="casual"):
+        historical.QueenslandAccumulation.model_validate(
+            {
+                "employer": "Griffith University",
+                "basis": "griffith_approved",
+                "casual": "fixed term",
+            },
+        )
+
+
+def test_accumulation_row_checked_before_payment() -> None:
+    """Bind membership to the costed resource and cite the row on the rule."""
+    row = historical.QueenslandAccumulation(
+        employer="Synthetic employer",
+        basis="statutory_hhs",
+        casual=False,
+    )
+    args = (_SOURCES, _prices(), _period(), (_posting("ordinary", 100),))
+    case = _terms(arrangement="part1_other", member_percent=None)
+    result = case.cost_payments(*args, membership=row)
+    assert_that(result.contribution == Fraction(51, 4))
+    assert_that("p 20 (statutory_hhs, non-casual)" in result.rule.citation)
+    assert_that(result.rows[0].factor.citation == result.rule.citation)
+    with pytest.raises(ValueError, match="accumulation row"):
+        _terms().cost_payments(*args, membership=row)
+    with pytest.raises(ValueError, match="accumulation row"):
+        case.cost_payments(
+            *args,
+            membership=row.model_copy(update={"employer": "Other"}),
+        )
+    with pytest.raises(ValueError, match="casual"):
+        case.cost_payments(*args, membership=row.model_copy(update={"casual": None}))
+
+
+def test_griffith_non_casual_requires_comprehensive() -> None:
+    """The basic arrangement in the next row applies to approved casuals."""
+    row = historical.QueenslandAccumulation(
+        employer="Griffith University",
+        basis="griffith_approved",
+        casual=False,
+    )
+    with pytest.raises(ValueError, match="accumulation row"):
+        row.citation_for(row.employer, "part2_basic")
+    assert_that("p 62" in row.citation_for(row.employer, "part2_comprehensive"))
+    assert_that(
+        "p 62"
+        in row.model_copy(update={"casual": True}).citation_for(
+            row.employer,
+            "part2_basic",
+        ),
+    )
