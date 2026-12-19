@@ -1019,6 +1019,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
+    - [x] [Combine SA scientist overtime bouts, calendar rates and daily rounding](#sa-scientist-daily-cash--19-december-2026).
     - [x] [Price one protected SA salary through equality and catch-up](#sa-protected-salary-pricing--19-december-2026).
     - [x] [Replay the SA salary tables and test pay-period timing](#south-australian-cycle-replay--19-december-2026).
   - [~] Preserve original wording/context privately, verify OCR against the page
@@ -6218,3 +6219,26 @@ the AUD 10 sensitivity. Integer bounds and exhaustive whole-dollar
 search agreed on all 28 cell and cycle combinations. The 33 focused
 tests, Ruff, strict typing and Bandit passed. These checks establish
 calculation behaviour only. Actual eligibility remains unresolved.
+
+### SA scientist daily cash — 19 December 2026
+
+At `d4639b7`, 22 focused tests, Ruff, strict typing and Bandit passed
+on Python 3.15.2. A low-precision comparison exposed a difference
+in the displayed base components. They now remain exact fractions.
+The two capped calculators share the payroll review check. A missing
+review and one bound to another release both fail.
+
+The clean wheel priced 12 scenarios at each of the 11
+[eligible schedule points](../workforce-source-coverage_20261106/plan.md#scientist-overtime-evidence--19-december-2026)
+using fictional appointments, paid hours of 1,950 per year and an
+extra AUD 1 per worked hour. All 132 static and dated base totals
+matched the hand calculations. Overtime and leave also matched,
+including both Adelaide clock changes, daily minimum, split bouts,
+weekends, holiday cash and the two time-off conventions. All 18 other
+grades failed the scope check. No employee or actual holiday was inferred.
+
+All 11 [CLI cases](../../reviews/sa-scientist-overtime-capability-20261106.md#submit-one-complete-day)
+matched the API. The installed console reproduced the MS2 increment 1
+case from a direct release, knowledge date and saved pin. A stale pin,
+early knowledge date, missing rounding decision and unverified scope
+all failed before output.

@@ -978,6 +978,7 @@ records the candidate extraction and its limits.
     schedules are linked to a dated replay. The original workbook
     calculation and other source and appointment evidence remain open.
     [SA medical comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#casual-consultant-costing-and-the-workbook-salary-comparison)
+    - [x] [Check the scientist award overtime clauses and MS1 maximum](#scientist-overtime-evidence--19-december-2026).
     - [x] [Verify the SA pegged salary rule against the dated tables](#sa-salary-protection--19-december-2026).
     - [x] [Check four dated columns across the six SA tables](#south-australian-pay-points--19-december-2026).
   - [~] Resolve NSW administration's blank award and the technician/scientist/
@@ -5595,3 +5596,16 @@ the other agreement failed the edition check. No source or employee
 was newly accepted. The [administration comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#what-the-administration-cells-can-tell-us)
 has multiple solutions for every cycle. Only independent worker and
 payroll records could establish the original rate and dates.
+
+### Scientist overtime evidence — 19 December 2026
+
+Poppler and MuPDF read the same retained November 2025 award identified
+in the [schedule review](#south-australian-scientist-schedule-dates--18-december-2026).
+Both confirmed the three-hour and weekend provisions, holiday rate,
+actual-work minimum and time-off clause on PDF page 13. Page 14
+separates recall, breaks and part-time conditions. All 11 MS1 and
+MS2 rows on page 38 agreed with the private wage batch, including
+the sixth MS1 increment used for MS2 overtime. The
+[daily calculation](../../reviews/sa-scientist-overtime-capability-20261106.md#daily-scientist-overtime--19-december-2026)
+requires an independently reviewed appointment and calendar. The
+registered edition remains unresolved for actual worker coverage.

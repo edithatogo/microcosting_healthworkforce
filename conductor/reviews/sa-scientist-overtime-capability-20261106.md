@@ -173,3 +173,70 @@ quarter-hour provision. The fixture supplies the allocation of the rounded
 remainder. A current payroll case needs evidence for that allocation,
 applicable transitions and worker eligibility.
 [SAET reprint, PDF p. 13](https://www.saet.sa.gov.au/app/uploads/2025/11/279p.pdf#page=13)
+
+## Daily scientist overtime — 19 December 2026
+
+The [November 2025 award](https://www.saet.sa.gov.au/app/uploads/2025/11/279p.pdf#page=13)
+sets out the daily tiers and cash or time-off choices in clauses 6.2.1
+to 6.2.6. Schedule 4 on PDF page 38 gives AUD 77,712 as the sixth and
+highest MS1 annual minimum. The calculation below models that schedule
+only. Confirm the governing instrument, any agreement changes, salary,
+divisor, period start and calendar before using a case.
+
+### Submit one complete day
+
+```sh
+microcosting-healthworkforce-v2 --release release.json \
+  --sa-scientist-overtime day.json --output result.json
+```
+
+The same request supports [knowledge-date selection and replay](../../docs/condition_release_history.md#select-or-replay-an-edition-from-the-cli).
+Keep the exact condition release and request alongside the output.
+The CLI returns the canonical release hash and the submitted request hash.
+
+- Use one full-time SA appointment at an MS1 increment (1 to 6),
+  MS2 increment (1 to 4) or MS2 Scientific Excellence. Follow the
+  candidate names, such as `MS1 increment 2`. Supply the unbundled
+  salary under `sa-medical-scientists-nov-2025` and the accepted paid
+  hours. The release supplies the reviewed salary. Check the amount
+  against its step separately. If it has a payroll divisor, include
+  `payroll_basis_review` with the release SHA-256 and review evidence.
+- Set `scope` to `authorised_full_time_no_recall_or_rest_override`
+  only after that eligibility review. Use a `window` covering midnight
+  to midnight in Adelaide on or after 6 November 2025. Set `valued_on`
+  to that local day and `quote_id` to the salary condition ID. Include
+  the worker, source of the assumption or observation, knowledge date,
+  complete history and disjoint authorised intervals. Omit unpaid breaks.
+  Supply a complete, source-backed `calendar` for the same timezone.
+- Split overnight work into separate day requests. Check break, rest,
+  recall and part-time rules separately (PDF pages 13–14). Do not
+  include those interactions or a second salary charge in this request.
+
+### Reconcile the payment
+
+For `settlement` equal to `daily_cash`, the example groups all eligible
+bouts on that day. Actual work advances the three-hour clock across gaps.
+The first three hours use 1.5, then 2. The Saturday noon to Sunday
+midnight period uses 2. Full or partial public holidays take precedence
+at 2.5. These grouping and precedence choices need review for each case.
+
+Apply the 30-minute minimum to actual work before rounding the daily
+total to the nearest quarter hour. Exact midpoint ties stop the
+calculation. If a nonzero payment needs rounding across different rates,
+supply `rounding_multiplier` for the one worked tier that absorbs the
+difference. Record the decision in the window basis. No allocation is
+allowed when the total needs no adjustment, only one rate applies or
+the day fails the minimum.
+
+For agreed leave, credit actual overtime. Use
+`time_off_holiday_actual` for additional cash at 1.5 on actual holiday
+hours, or `time_off_holiday_rounded` to apply the minimum and rounding
+to the holiday hours alone. These are alternative assumptions. Other
+hours earn leave only. The leave credit is separate from cash.
+
+The output retains each rate's worked and payable hours. The signed
+salary adjustment removes the salary already counted and adds the cash
+once. MS2 cash uses the MS1 ceiling with the same divisor. All other
+base components stay on actual hours. In the [worked example](#reviewed-cash-hours-by-tier),
+two bouts of 120 and 128 minutes reproduce AUD 280 cash and an exact
+total of 4,262/15 AUD. The original interval order does not affect cost.
