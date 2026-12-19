@@ -230,6 +230,7 @@ parity, the conditional precision diagnostic or the migration closure:
     priors or reproduce the original annual analysis.
 - [~] Define the target estimand and support any FTE, workload or other weights;
   the legacy result is an equal-weight 25-row basket.
+  - [x] [Export historical match counts for each role](#reproducing-the-role-counts--19-december-2026).
   - [x] [Measure salary matches under the historical enrolment weights](#historical-weight-on-salary-matches--19-december-2026).
   - [x] Bind caller-supplied statistical weights and their stated basis to
     the resolved workforce identities separately from PSA draws.
@@ -1169,3 +1170,15 @@ These shares describe the historical comparison only. The search
 cannot establish employer, grade or entitlement, and enrolment counts
 cannot establish workforce or workload shares. Keep all rows and the
 original PSA assumptions pending further evidence.
+
+### Reproducing the role counts — 19 December 2026
+
+Run the [enrolment option](../../../docs/source_candidate_links.md#group-salary-matches-by-historical-enrolment)
+with the same wage tables as the [paired replay](../workforce-conditions-costing-v2_20261106/plan.md#salary-match-weight-replay--19-december-2026).
+The installed result agreed with the independent workbook calculation
+[above](#historical-weight-on-salary-matches--19-december-2026)
+for all 25 addresses and all five role totals. With only the historical
+wage file, D19 has an upper match only. The wider selection adds a lower
+match in another column. The NSW count moves between those groups
+without changing the denominator. Evidence for staffing, workload
+and the annual PSA is still outstanding.

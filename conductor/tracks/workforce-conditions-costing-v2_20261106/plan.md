@@ -1277,6 +1277,7 @@ and hosted qualification are separate checkpoints.
 - [~] Task: Phase Verification & Checkpoint (refer to ../../workflow.md).
   - [~] Independently inspect sampled and material numeric/rule citations and full
     release diffs; report source verification separately from model-method acceptance.
+  - [x] [Check the optional salary match counts against both exports](#salary-match-weight-replay--19-december-2026).
   - [x] [Bind the candidate and its source report in one optional export](#paired-costing-export--19-december-2026).
 
 
@@ -6152,3 +6153,21 @@ the search count outside the five states by 147. After that adjustment,
 removing their dependencies and recomputing the data digest reproduced
 the smaller result exactly. The ten amounts with unresolved units remain
 outside direct pricing. No candidate became an accepted price.
+
+### Salary match weight replay — 19 December 2026
+
+At `4a9fc23` the clean Python 3.15.2 wheel reproduced both
+[paired outputs](#paired-costing-export--19-december-2026) byte for byte.
+With `--salary-matches enrolment`, both selections gave the same
+[role counts](../workforce-modernization_20261106/plan.md#reproducing-the-role-counts--19-december-2026).
+Of 25 rows, 14 shared a column, three matched in separate columns
+and eight matched neither endpoint. Removing the optional summary
+and its log entry and recomputing the digest restored the previous
+bytes. The full selection still exited 1 for the missing NT original.
+All 100 files in the smaller selection matched and the command exited 0.
+
+The first focused run exposed a single-sheet fixture assumption.
+After isolating the additional sheets, all eight salary tests passed,
+including rejection of inconsistent counts and incomplete identities.
+The other 15 bundle and role tests passed on the same implementation.
+Ruff, strict typing and Bandit passed on the changed files.

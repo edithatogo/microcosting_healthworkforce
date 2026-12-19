@@ -481,6 +481,36 @@ An empty list can mean a missing amount or matches confined to different
 columns. Inspect both lists before drawing conclusions. The search never
 changes a selection, prices a role or establishes an appointment.
 
+### Group salary matches by historical enrolment
+
+In the [same command](#find-exact-amounts-in-additional-wage-tables),
+replace `--salary-matches` with `--salary-matches enrolment` and use a new
+output path. To inspect a standalone candidate, run
+
+```sh
+jq '.data.salary_match_weights | {denominator, bioinformatics: .counts_by_role["Bioinformatics staff"]}' "$out/weighted.json"
+```
+
+Use `.candidate.data` in a [combined file report](#keep-the-candidate-and-report-together).
+The bare flag keeps the original output. The enrolment option adds the
+counts to the candidate and changes its data digest.
+
+For each role, divide each count by the full five-state denominator.
+The [historical Medicare counts](workbook_medicare_method_change.md#compare-a-single-role-in-the-exploratory-psa)
+describe eligible persons on 31 December 2023. Each state contributes
+once, including when several grades match. Use `outcome_by_cell` to
+find the D address and `counts_by_state` to check its contribution.
+
+| Outcome | What the selected wage tables contain |
+| --- | --- |
+| `shared_column` | Both endpoints in at least one common source, trigger date and date basis |
+| `separate_columns` | Both endpoints, with no common column |
+| `lower_only` or `upper_only` | Just the named endpoint |
+| `neither` | No exact match for either endpoint |
+
+These are numerical comparisons. The option leaves wage selections,
+staffing assumptions and PSA weights unchanged.
+
 ## Queensland nursing vehicle costs
 
 For excess private-vehicle travel, use EB12 clause 22 to establish the
