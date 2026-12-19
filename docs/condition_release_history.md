@@ -1015,6 +1015,40 @@ of professional experience. Review the applicable basis and any retained
 minimum, then supply the actual payroll change date before choosing the
 next quote.
 
+### Check credited hours for a pay point
+
+Use `check_credited_progression` to find the first date a reviewed
+part-time or casual history reaches the selected row's published
+hours threshold. The history must identify the wage candidate in
+`pay_point` and contain one total per credited day. Keep the appointment
+and source review with the history. The function checks the entire
+history against the knowledge date, including days after the crossing.
+
+This example uses the [published medical row](../conductor/reviews/workforce-national-award-source-rates.json),
+the [source registry](../conductor/reviews/workforce-national-award-sources.json)
+and fictional credits. The history contains 227 days at eight hours and
+one last day at eight hours. The final day is 16 November 2026.
+
+```python
+from datetime import date
+from microcosting_healthworkforce.condition_candidates import check_credited_progression
+
+check = check_credited_progression(
+    batch,
+    registry,
+    history,
+    wage_candidate_id="ma000031-resident-medical-practitioner-1-20260701",
+    as_known_on=date(2026, 12, 19),
+)
+```
+
+Here `check.reached_on` is 16 November. Reduce the last credit to 7.99
+hours and it returns `None`. A missing threshold, a history for another
+point or an incomplete record raises an error. Review `check.term` and
+[the applicable clause](../conductor/tracks/workforce-source-coverage_20261106/plan.md#credited-progression-evidence--19-december-2026)
+before applying a change. The calculation leaves skills, annual
+movement, eligibility and the operative pay date for separate review.
+
 The corrected MA000027 health-professional candidate uses the 1 October 2026
 first-full-period trigger and a new candidate identity. Previously generated
 bundles retain their original input hash and must be re-created from the
