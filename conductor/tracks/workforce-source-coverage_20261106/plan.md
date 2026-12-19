@@ -4995,3 +4995,36 @@ The [calculator](../../../docs/unit_quote_cli.md#nt-hourly-groups-and-weeks)
 requires an explicit day grouping or verified week. These choices and
 the independent [synthetic replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-hourly-and-weekly-replay--19-december-2026)
 leave actual payroll conventions and appointment eligibility open.
+
+### NT special functions evidence — 19 December 2026
+
+The [registered agreement](../../reviews/workforce-nt-public-role-sources.json)
+remains unresolved for an actual appointment. The two independent
+extractions of Schedule 11 Part A (PDF p. 239) agreed across 30
+salary cells, three points per grade over five columns. The
+[comparison](../../../docs/unit_quote_cli.md#nt-special-functions)
+uses the first two applicable 2026 rates for each point. Verify
+coverage, direction, placement and calendar before use.
+
+- Clauses 35.3(b), 35.5 and 35.8 (pp. 39–40) give the August change
+  and fortnight conversion. Check the first full pay period on or
+  after 10 August. Use the prescribed week under 56.1 (p. 59).
+- Schedule 3 clauses 5, 8.4 and 12.1 (pp. 172–173, 178) distinguish
+  a competent temporary higher-class assignment from directed
+  functions after assessment. Apply the higher salary once to the
+  day or just the eligible time respectively. Exclude other salary
+  inclusions, including 8.2 and 8.10, from this comparison.
+- Check direction and actual continuous time under 59.4–5
+  (pp. 61–62). Use the 38-hour overtime divisor except for a
+  36.75-hour week on Sunday or outside ordinary hours on a holiday.
+  Under 68.2(b) (pp. 69–70) the first two hours Monday to Saturday
+  attract 1.5 then 2. Review the separate five-day wording in
+  Schedule 3 clause 12.5 (p. 179) before selecting 1.5 on weekdays
+  or three hours at 1.5 then 2 on Saturday. Record the selection.
+- General Sunday and ordinary shift overtime attract 2, holidays
+  2.5. For 74.7(e) (pp. 72–73) review the unrelieved shift and
+  exclude employee arrangements, roster rotation and late relief
+  before applying 1.5 for the first eight hours then 2.
+
+The [synthetic replay](../workforce-conditions-costing-v2_20261106/plan.md#nt-special-functions-replay--19-december-2026)
+does not decide entitlement or exceptions for a real roster.
