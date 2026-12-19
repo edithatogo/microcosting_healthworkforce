@@ -999,6 +999,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [overnight comparison](#nt-overnight-attendance-replay--19-december-2026).
   - [x] Reconcile NT PH2 standby, next-roster rest and paid breaks with overtime.
     See the [roster comparison](#nt-roster-replay--19-december-2026).
+  - [x] Check NT PH2 ordinary shift premiums, weekends and holiday minima.
+    See the [ordinary shift comparison](#nt-ordinary-shift-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5774,3 +5776,25 @@ clean wheel reproduced 109 previous CLI outputs byte for byte.
 
 Private comparison SHA-256
 `4f5166132b9e4488bc6c77cb2f72fde639384b2dfb86c7a433fa0c8083c9d62e`.
+
+### NT ordinary shift replay — 19 December 2026
+
+Commit `e7b12033a0c7` adds [PH2 shift premiums](../../../docs/unit_quote_cli.md#nt-ordinary-shift-premiums)
+using the existing calendar, interval and dated quote calculations.
+The [source review](../workforce-source-coverage_20261106/plan.md#nt-ordinary-shift-evidence--19-december-2026)
+records the conflicting cross-reference and assumptions. Operational
+use remains subject to that review.
+
+The CLI initially rejected the new mode. All 95 focused tests passed
+on Python 3.15.2. Ruff, strict typing and Bandit passed. A clean wheel
+reproduced 123 earlier CLI results byte for byte.
+
+An independent minute calculation matched 21 shift patterns at all
+three points and both weekly bases. The four-shift example and two
+choices for competing Sunday shifts brought the count to 129 exact
+comparisons, including 14 CLI runs. The two Sunday choices produced
+13.75 and 14 equivalent base hours of additions respectively.
+The calculator requires the decision and preserves paid hours.
+
+Private comparison SHA-256
+`598bbdd32e6bfdb1b63c0bc87ee6b26fcbc23f73dec3ee257b986bdccef72e80`.
