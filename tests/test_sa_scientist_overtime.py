@@ -19,12 +19,18 @@ from microcosting_healthworkforce.conditions import (
     PayrollSalaryDivisor,
 )
 from microcosting_healthworkforce.conditions_cli import (
+    SaScientistDayOffRun,
     SaScientistDutyRun,
     SaScientistRecallRun,
     SaScientistRun,
     main,
 )
 from microcosting_healthworkforce.roster_costing import HolidayCalendar, PartDayHoliday
+from microcosting_healthworkforce.sa_scientist_allowances import (
+    SaScientistDayOff,
+    ScientistMeal,
+    cost_sa_scientist_day_off,
+)
 from microcosting_healthworkforce.sa_scientist_duty import (
     SaScientistDuty,
     cost_sa_scientist_duty,
@@ -916,3 +922,275 @@ def test_duty_overnight_reprices_and_preserves_break_clock() -> None:
     bad = second.model_copy(update={"window": other_worker})
     with pytest.raises(ValueError, match="worker"):
         cost_sa_scientist_duty(release, duty.model_copy(update={"days": (first, bad)}))
+
+
+def _meal(start: int, **options: object) -> ScientistMeal:
+    """Review a fictional half-hour meal caused by directed additional work."""
+    day = options.pop("day", _MON)
+    if not isinstance(day, date):
+        pytest.fail("Expected a local meal date")
+    at = datetime.combine(day, datetime.min.time(), _ZONE) + timedelta(minutes=start)
+    values: dict[str, object] = {
+        "starts_at": at,
+        "ends_at": at + timedelta(minutes=30),
+        "interval_id": f"meal-{start}",
+        "kind": "evening",
+        "trigger": "directed_late",
+        "employer_charge_cents": None,
+        "necessary_away_evidence": "Fictional meal away due to extra duty",
+    }
+    return ScientistMeal.model_validate(values | options)
+
+
+def test_two_directed_meals_are_additive_and_capped() -> None:
+    """The two-hour threshold includes equality at either end of the roster."""
+    duty = _duty(
+        _day(_MON, (360, 90), (990, 90)),
+        (480, 240),
+        (750, 210),
+        roster="standard",
+    )
+    early = _meal(450, kind="other", trigger="directed_early")
+    late = _meal(960, employer_charge_cents=845)
+    base = cost_sa_scientist_duty(_release(), duty)
+    result = cost_sa_scientist_duty(
+        _release(),
+        duty.model_copy(update={"meals": (late, early)}),
+    )
+    assert_that(result.days == base.days)
+    assert_that(
+        [c.amount for c in result.meals] == [Fraction(133, 10), Fraction(169, 20)],
+    )
+    assert_that(result.total == base.total + Fraction(87, 4))
+    for charge, amount in ((None, 19), (0, 0), (1999, 19)):
+        meal = late.model_copy(update={"employer_charge_cents": charge})
+        priced = cost_sa_scientist_duty(
+            _release(),
+            duty.model_copy(update={"meals": (meal,)}),
+        )
+        assert_that(priced.total == base.total + amount)
+
+
+def test_meal_boundary_and_duplicate_evidence() -> None:
+    """Reject 119 minutes and attempts to count a single occasion twice."""
+    meal = _meal(960)
+    for start, end, claim in (
+        (361, 1080, _meal(420, trigger="directed_early")),
+        (360, 1079, meal),
+    ):
+        day = _day(_MON, (start, 450 - start), (990, end - 990))
+        duty = _duty(day, (480, 240), (750, 210), meals=(claim,))
+        with pytest.raises(ValueError, match="two hours"):
+            cost_sa_scientist_duty(_release(), duty)
+    day = _day(_MON, (990, 90))
+    for duplicate in (meal, meal.model_copy(update={"interval_id": "renamed"})):
+        with pytest.raises(ValueError, match=r"duplicate|overlap"):
+            cost_sa_scientist_duty(
+                _release(),
+                _duty(day, (480, 240), (750, 210), meals=(meal, duplicate)),
+            )
+
+
+def test_exceptional_meal_requires_work_on_both_sides_of_unpaid_gap() -> None:
+    """Do not infer entitlement from a weekend date or an overtime payment."""
+    meal = _meal(
+        720,
+        day=_SAT,
+        kind="other",
+        trigger="directed_exceptional",
+        normal_special_duty=False,
+    )
+    duty = _duty(
+        _day(_SAT, (480, 240), (750, 180)),
+        roster="overtime_only",
+        meals=(meal,),
+    )
+    result = cost_sa_scientist_duty(_release(), duty)
+    assert_that(result.meals[0].amount == Fraction(133, 10))
+    for invalid in (
+        meal.model_copy(update={"normal_special_duty": True}),
+        meal.model_copy(update={"normal_special_duty": None}),
+        _meal(710, day=_SAT, trigger="directed_exceptional", normal_special_duty=False),
+        _meal(930, day=_SAT, trigger="directed_exceptional", normal_special_duty=False),
+    ):
+        with pytest.raises(ValueError, match=r"meal|special|gap"):
+            cost_sa_scientist_duty(
+                _release(),
+                duty.model_copy(update={"meals": (invalid,)}),
+            )
+
+
+def _off(**changes: object) -> SaScientistDayOff:
+    """Declare a complete synthetic holiday with no paid duty and known usual hours."""
+    day = _day(_MON, (480, 30))
+    window_off = day.window.model_copy(
+        update={"intervals": (), "no_exposure_confirmed": True},
+    )
+    fields: dict[str, object] = {
+        "window": window_off,
+        "calendar": day.calendar.model_copy(update={"holidays": (_MON,)}),
+        "employment": "full_time",
+        "scope": "seven_day_active_duty_rostered_off",
+        "usual_minutes": 450,
+        "pay_basis": "salary_only",
+        "review": "Fictional seven-day service and usual Monday schedule",
+    }
+    return SaScientistDayOff.model_validate(fields | changes)
+
+
+def test_day_off_uses_usual_hours_and_uncapped_pay(tmp_path: Path) -> None:
+    """Keep the additional day separate from a worked holiday and its premiums."""
+    release = _release()
+    request = _off()
+    result = cost_sa_scientist_day_off(release, request)
+    assert_that(result.cash == Fraction(375) and result.alternative_days == 0)
+    shorter = cost_sa_scientist_day_off(
+        _part_release(),
+        _off(
+            employment="part_time",
+            usual_minutes=240,
+            pay_basis="ordinary_components",
+        ),
+    )
+    assert_that(shorter.cash == Fraction(204))
+    rate = tmp_path / "release.json"
+    payload = tmp_path / "off.json"
+    out = tmp_path / "result.json"
+    rate.write_text(release.model_dump_json())
+    payload.write_text(request.model_dump_json())
+    assert_that(
+        main(
+            [
+                "--release",
+                str(rate),
+                "--sa-scientist-day-off",
+                str(payload),
+                "--output",
+                str(out),
+            ],
+        )
+        == 0,
+    )
+    run = TypeAdapter(SaScientistDayOffRun).validate_json(out.read_bytes())
+    assert_that(run.request_sha256 == sha256(payload.read_bytes()).hexdigest())
+    assert_that(run.release_sha256 == release_sha256(release) and run.result == result)
+
+
+def test_day_off_alternatives_require_agreement_and_timing() -> None:
+    """Check previous, next and reviewed later workdays without paying twice."""
+    previous = _MON - timedelta(days=3)
+    following = _MON + timedelta(days=2)
+    alternate = {
+        "previous_workday": previous,
+        "next_workday": following,
+        "agreement": "Fictional mutual agreement",
+    }
+    later = following + timedelta(days=1)
+    for day in (previous, following, later):
+        choice = alternate | {
+            "on": day,
+            "delay_review": "First practicable date" if day == later else None,
+        }
+        result = cost_sa_scientist_day_off(
+            _release(),
+            _off(pay_basis=None, alternative=choice),
+        )
+        assert_that(result.alternative_days == 1 and result.cash == 0)
+    for day in (_MON, later, previous + timedelta(days=1)):
+        with pytest.raises(ValueError, match=r"workday|timing"):
+            cost_sa_scientist_day_off(
+                _release(),
+                _off(pay_basis=None, alternative=alternate | {"on": day}),
+            )
+    with pytest.raises(ValueError, match="alternative"):
+        cost_sa_scientist_day_off(
+            _release(),
+            _off(alternative=alternate | {"on": following}),
+        )
+
+
+def test_day_off_needs_a_full_weekday_holiday_and_no_work() -> None:
+    """Refuse conflicting activity, unsupported dates and unqualified roles."""
+    day = _day(_MON, (480, 60))
+    saturday = _day(_SAT, (480, 60))
+    part = PartDayHoliday(
+        starts_at=day.window.starts_at,
+        ends_at=day.window.starts_at + timedelta(hours=1),
+    )
+    for case in (
+        _off(
+            window=saturday.window.model_copy(
+                update={"intervals": (), "no_exposure_confirmed": True},
+            ),
+            calendar=saturday.calendar.model_copy(update={"holidays": (_SAT,)}),
+        ),
+        _off(calendar=day.calendar.model_copy(update={"part_day_holidays": (part,)})),
+        _off(window=day.window),
+        _off(calendar=day.calendar),
+        _off(pay_basis=None),
+    ):
+        with pytest.raises(ValueError, match=r"holiday|off|alternative"):
+            cost_sa_scientist_day_off(_release(), case)
+    with pytest.raises(ValueError, match="part-time"):
+        cost_sa_scientist_day_off(_release(), _off(employment="part_time"))
+
+
+def test_meal_requires_actual_special_duty_around_gap() -> None:
+    """A timed holiday covering only the meal cannot establish exceptional duty."""
+    day = _day(_MON, (480, 240), (750, 120))
+    start = day.window.starts_at
+    meal = _meal(
+        720,
+        kind="other",
+        trigger="directed_exceptional",
+        normal_special_duty=False,
+    )
+
+    def price(a: int, b: int) -> Fraction:
+        holiday = PartDayHoliday(
+            starts_at=start + timedelta(minutes=a),
+            ends_at=start + timedelta(minutes=b),
+        )
+        calendar = day.calendar.model_copy(update={"part_day_holidays": (holiday,)})
+        duty = _duty(
+            day.model_copy(update={"calendar": calendar}),
+            roster="overtime_only",
+            meals=(meal,),
+        )
+        return cost_sa_scientist_duty(_release(), duty).meals[0].amount
+
+    assert_that(price(690, 780) == Fraction(133, 10))
+    with pytest.raises(ValueError, match="partial holiday"):
+        price(735, 780)
+    for a, b in ((720, 750), (690, 750), (720, 780)):
+        with pytest.raises(ValueError, match="gap"):
+            price(a, b)
+
+
+def test_meal_overnight_duty_needs_one_reviewed_local_date() -> None:
+    """Carry a weekend duty across midnight but reject a split-date meal."""
+    first = _day(_SAT, (1200, 225))
+    second = _day(_SUN, (30, 120))
+    cal = first.calendar.model_copy(
+        update={"effective_to": second.calendar.effective_to},
+    )
+    first = first.model_copy(update={"calendar": cal})
+    second = second.model_copy(
+        update={
+            "calendar": cal,
+            "window": second.window.model_copy(update={"window_id": "next"}),
+        },
+    )
+    meal = _meal(0, day=_SUN, trigger="directed_exceptional", normal_special_duty=False)
+    duty = _duty(first, days=(first, second), roster="overtime_only", meals=(meal,))
+    assert_that(
+        cost_sa_scientist_duty(_release(), duty).meals[0].amount == Fraction(19),
+    )
+    split = _meal(
+        1425,
+        day=_SAT,
+        trigger="directed_exceptional",
+        normal_special_duty=False,
+    )
+    with pytest.raises(ValueError, match="single local date"):
+        cost_sa_scientist_duty(_release(), duty.model_copy(update={"meals": (split,)}))

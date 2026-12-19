@@ -77,6 +77,11 @@ from microcosting_healthworkforce.sa_medical_allowances import (
     SAMedicalRequest,
     cost_sa_medical,
 )
+from microcosting_healthworkforce.sa_scientist_allowances import (
+    SaScientistDayOff,
+    SaScientistDayOffCost,
+    cost_sa_scientist_day_off,
+)
 from microcosting_healthworkforce.sa_scientist_duty import (
     SaScientistDuty,
     SaScientistDutyCost,
@@ -185,6 +190,16 @@ class SaScientistRun:
     request_sha256: str
     release_sha256: str
     result: SaScientistCost
+
+
+@dataclass(frozen=True)
+class SaScientistDayOffRun:
+    """Bind the day-off election to the submitted request and release."""
+
+    schema_version: Literal[1]
+    request_sha256: str
+    release_sha256: str
+    result: SaScientistDayOffCost
 
 
 @dataclass(frozen=True)
@@ -397,6 +412,7 @@ def _parser() -> argparse.ArgumentParser:
     inputs.add_argument("--periodic-allowance", type=Path)
     inputs.add_argument("--sa-medical", type=Path)
     inputs.add_argument("--sa-scientist-overtime", type=Path)
+    inputs.add_argument("--sa-scientist-day-off", type=Path)
     inputs.add_argument("--sa-scientist-duty", type=Path)
     inputs.add_argument("--sa-scientist-recall", type=Path)
     inputs.add_argument("--minimum-engagement", type=Path)
@@ -540,6 +556,16 @@ def _minimum_engagement_output(release: ConditionRelease, path: Path) -> str:
 
 def _allowance_output(args: argparse.Namespace, release: ConditionRelease) -> str:
     """Separate medical exposure from the existing periodic payment ledger."""
+    if args.sa_scientist_day_off is not None:
+        payload = args.sa_scientist_day_off.read_bytes()
+        day_off = SaScientistDayOff.model_validate_json(payload)
+        run_day_off = SaScientistDayOffRun(
+            1,
+            sha256(payload).hexdigest(),
+            release_sha256(release),
+            cost_sa_scientist_day_off(release, day_off),
+        )
+        return TypeAdapter(SaScientistDayOffRun).dump_json(run_day_off).decode()
     if args.sa_scientist_duty is not None:
         payload = args.sa_scientist_duty.read_bytes()
         duty = SaScientistDuty.model_validate_json(payload)
@@ -647,6 +673,7 @@ def _single_release_output(
         args.sa_medical is not None
         or args.periodic_allowance is not None
         or args.sa_scientist_overtime is not None
+        or args.sa_scientist_day_off is not None
         or args.sa_scientist_duty is not None
         or args.sa_scientist_recall is not None
     ):
