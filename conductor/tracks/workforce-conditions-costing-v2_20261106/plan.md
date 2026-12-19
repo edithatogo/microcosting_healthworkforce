@@ -993,6 +993,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [installed hourly and weekly replay](#nt-hourly-and-weekly-replay--19-december-2026).
   - [x] Check NT PH2 special functions, mixed duty days and salary inclusion on continuous overtime.
     See the [special functions replay](#nt-special-functions-replay--19-december-2026).
+  - [x] Check NT PH2 separate attendance, restrictive duty minima and repeat return ceilings.
+    See the [separate attendance replay](#nt-separate-attendance-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5666,3 +5668,24 @@ three exports and two file reports remained byte-identical. The
 existing missing-source report remains open.
 Private comparison SHA-256
 `9276ebe8180047f57d485a2ade305c7e2d7e149677417dfbac393fc709d5d7fd`.
+
+### NT separate attendance replay — 19 December 2026
+
+Commit `a638116` shares the calculation of overlapping attendance
+caps with the medical comparator. The [PH2 command](../../../docs/unit_quote_cli.md#nt-separate-overtime)
+uses its own [eligibility, salary, divisor and minimum rules](../workforce-source-coverage_20261106/plan.md#nt-separate-attendance-evidence--19-december-2026).
+No minimum can reduce actual earnings. Every contiguous group limits
+the total extra payment, so overlapping gaps cannot be paid twice.
+
+The missing import failed first. All 65 focused tests passed with
+strict typing, Ruff and Bandit. A clean Python 3.15.2 wheel agreed
+with exhaustive allocation of half-hour units for 1,884 synthetic
+series under both comparison bases. The bases differed for 166
+series. Another 20 examples covered three points at four dates
+and mixed restrictive returns across four rate settings. All 3,788
+comparisons agreed with their selected basis. The installed check
+included 20 CLI runs and rejected 21 invalid requests. The 67 prior
+CLI outputs, three exports and two file reports were byte-identical.
+Cross-midnight and tiered series still require review.
+Private comparison SHA-256
+`1dc6524cf3b35619bf11bf1f8c4db48f6cd513760172771eac6045b65d5b88f0`.
