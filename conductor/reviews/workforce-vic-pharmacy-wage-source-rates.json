@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "records": [
+    {
+      "candidate_id": "vic-ma000157-grade1-year1-2026-07-01",
+      "classification": "Pharmacist Grade I, First year of experience after registration",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist Grade I, First year of experience after registration. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1187.90"
+      }
+    },
+    {
+      "candidate_id": "vic-ma000157-grade1-year2-2026-07-01",
+      "classification": "Pharmacist Grade I, Second year",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist Grade I, Second year. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1241.20"
+      }
+    },
+    {
+      "candidate_id": "vic-ma000157-grade1-year3-2026-07-01",
+      "classification": "Pharmacist Grade I, Third year",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist Grade I, Third year. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1308.10"
+      }
+    },
+    {
+      "candidate_id": "vic-ma000157-grade1-year4-2026-07-01",
+      "classification": "Pharmacist Grade I, Fourth year",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist Grade I, Fourth year. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1359.30"
+      }
+    },
+    {
+      "candidate_id": "vic-ma000157-grade1-year5-plus-2026-07-01",
+      "classification": "Pharmacist Grade I, Fifth year and thereafter",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist Grade I, Fifth year and thereafter. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1411.10"
+      }
+    },
+    {
+      "candidate_id": "vic-ma000157-grade2-appointment-2026-07-01",
+      "classification": "Pharmacist Grade 2, On appointment",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist Grade 2, On appointment. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1411.10"
+      }
+    },
+    {
+      "candidate_id": "vic-ma000157-grade2-year2-2026-07-01",
+      "classification": "Pharmacist Grade 2, Second year",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist Grade 2, Second year. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1472.40"
+      }
+    },
+    {
+      "candidate_id": "vic-ma000157-grade2-year3-2026-07-01",
+      "classification": "Pharmacist Grade 2, Third year",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist Grade 2, Third year. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1531.70"
+      }
+    },
+    {
+      "candidate_id": "vic-ma000157-grade2-year4-plus-2026-07-01",
+      "classification": "Pharmacist Grade 2, Fourth year and thereafter",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist Grade 2, Fourth year and thereafter. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1596.30"
+      }
+    },
+    {
+      "candidate_id": "vic-ma000157-in-charge-appointment-2026-07-01",
+      "classification": "Pharmacist in Charge, On appointment",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist in Charge, On appointment. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1668.10"
+      }
+    },
+    {
+      "candidate_id": "vic-ma000157-in-charge-year2-2026-07-01",
+      "classification": "Pharmacist in Charge, 2nd year",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist in Charge, 2nd year. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1717.70"
+      }
+    },
+    {
+      "candidate_id": "vic-ma000157-in-charge-year3-plus-2026-07-01",
+      "classification": "Pharmacist in Charge, 3rd year and thereafter",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist in Charge, 3rd year and thereafter. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1755.80"
+      }
+    },
+    {
+      "candidate_id": "vic-ma000157-in-charge-group2-2026-07-01",
+      "classification": "Pharmacist in Charge, Group 2",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist in Charge, Group 2. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1873.80"
+      }
+    },
+    {
+      "candidate_id": "vic-ma000157-in-charge-group1b-2026-07-01",
+      "classification": "Pharmacist in Charge, Group 1B",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist in Charge, Group 1B. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1908.90"
+      }
+    },
+    {
+      "candidate_id": "vic-ma000157-in-charge-group1a-2026-07-01",
+      "classification": "Pharmacist in Charge, Group 1A",
+      "source_id": "vic-fwo-ma000157-20261219",
+      "source_sha256": "279daf523099ec8166bdc975a374c2ab840923d75fe9a02c0701352fe7921350",
+      "citation": "MA000157 clause 12.4(f), Pharmacist in Charge, Group 1A. PR799436. Check Schedule C.5 and the first full pay period.",
+      "trigger_on": "2026-07-01",
+      "date_basis": "first_full_pay_period",
+      "amounts_aud": {
+        "week": "1996.00"
+      }
+    }
+  ]
+}

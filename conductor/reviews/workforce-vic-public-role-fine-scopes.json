@@ -62,7 +62,190 @@
       "pay_point": "First year of experience after registration",
       "instrument_family": "MA000157",
       "source_ids": [
-        "vic-fwo-ma000157-20261202"
+        "vic-fwo-ma000157-20261202",
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade1-year2",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist Grade I",
+      "pay_point": "Second year",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade1-year3",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist Grade I",
+      "pay_point": "Third year",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade1-year4",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist Grade I",
+      "pay_point": "Fourth year",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade1-year5-plus",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist Grade I",
+      "pay_point": "Fifth year and thereafter",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade2-appointment",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist Grade 2",
+      "pay_point": "On appointment",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade2-year2",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist Grade 2",
+      "pay_point": "Second year",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade2-year3",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist Grade 2",
+      "pay_point": "Third year",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade2-year4-plus",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist Grade 2",
+      "pay_point": "Fourth year and thereafter",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-in-charge-appointment",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist in Charge",
+      "pay_point": "On appointment",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-in-charge-year2",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist in Charge",
+      "pay_point": "2nd year",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-in-charge-year3-plus",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist in Charge",
+      "pay_point": "3rd year and thereafter",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-in-charge-group2",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist in Charge",
+      "pay_point": "Group 2",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-in-charge-group1b",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist in Charge",
+      "pay_point": "Group 1B",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
+      ]
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-in-charge-group1a",
+      "jurisdiction": "VIC",
+      "industrial_system": "Fair Work Act state-reference public sector coverage",
+      "employer_class": "Victorian state-reference public-sector employer under MA000157 clauses 3 and 4",
+      "occupation": "Pharmacist",
+      "classification": "Pharmacist in Charge",
+      "pay_point": "Group 1A",
+      "instrument_family": "MA000157",
+      "source_ids": [
+        "vic-fwo-ma000157-20261219"
       ]
     }
   ],
@@ -109,6 +292,118 @@
     },
     {
       "scope_id": "vic-state-reference-pharmacist-grade1",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade1-year2",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade1-year3",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade1-year4",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade1-year5-plus",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade2-appointment",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade2-year2",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade2-year3",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-grade2-year4-plus",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-in-charge-appointment",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-in-charge-year2",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-in-charge-year3-plus",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-in-charge-group2",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-in-charge-group1b",
+      "broad": {
+        "jurisdiction": "VIC",
+        "profession_family": "pharmacy",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "vic-state-reference-pharmacist-in-charge-group1a",
       "broad": {
         "jurisdiction": "VIC",
         "profession_family": "pharmacy",
