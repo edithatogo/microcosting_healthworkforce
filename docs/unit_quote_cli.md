@@ -209,6 +209,63 @@ microcosting-healthworkforce-units \
   --output /tmp/anu-casual-support.json
 ```
 
+#### Direct hourly minimum
+
+The snapshot above assumes 2.5 **paid** hours. To start with 2.5
+**worked** hours instead, use `hourly_minimum`. Supply one activity for
+one resource on a single local date, an accepted `hour` quote and a
+[reviewed engagement rule](costing_v2_foundation.md#explicit-minimum-engagement)
+covering just that quote's component. The release must include the rate
+source and the rule source. Each must cover the date and appointment
+within the release's knowledge cutoff.
+
+The [ANU comparison](../conductor/tracks/workforce-source-coverage_20261106/plan.md#anu-professional-engagement-evidence--19-december-2026)
+illustrates two minimums. At AUD 75.68 per hour a one-hour minimum leaves
+AUD 189.20 payable. A three-hour minimum adds half an hour at the same rate,
+giving AUD 227.04. The rate already includes casual loading. Keep premiums,
+on-costs, overtime and separate attendances outside this calculation.
+
+The following example uses `jq` from the source root. It creates a fictional
+rule record only in a temporary release. The registered agreement and the
+original snapshot stay unchanged.
+
+```sh
+work=$(mktemp -d)
+jq --slurpfile registry conductor/reviews/workforce-anu-psychology-sources.json '
+  .release_id = "fictional-anu-minimum" |
+  . as $r |
+  .sources.records += [($registry[0].records[] |
+    select(.source_id == "anu-enterprise-agreement-2023-2026") |
+    {source_id: "fictional-anu-rule", title, uri, edition, sha256, retrieved_at,
+     kind: "synthetic", holding: "held", authority: "primary",
+     reason: "Assume the agreement applies to this fictional engagement only.",
+     jurisdiction: $r.jurisdiction, employers: [$r.employer],
+     classifications: [$r.classification], applicability: "verified",
+     effective_from: "2026-12-02", verified_through: "2026-12-03"})]' \
+  examples/dapane/act-anu-casual-support-synthetic-reference.json > "$work/release.json"
+jq '{
+  mode: "hourly_minimum", timezone: "Australia/Sydney",
+  quote_id: .quotes[0].quote_id, quantity_kind: "analyst_assumption",
+  basis: "Fictional 2.5 hours of ordinary work at the lower advertised rate.",
+  activity: {activity_id: "demo", resource_id: "casual", resources: "1",
+    starts_at: "2026-12-02T09:00:00+11:00", ends_at: "2026-12-02T11:30:00+11:00"},
+  rule: {rule_id: "regular-minimum", minimum_hours: "3",
+    included_components: ["gross_cash_wage"],
+    source_id: .sources.records[1].source_id, source_sha256: .sources.records[1].sha256,
+    citation: "ANU clause 14.15. Assume no exception or shorter agreement.",
+    effective_from: "2026-12-02", effective_to: "2026-12-03",
+    reviewed: true, eligibility_confirmed: true}
+}' "$work/release.json" > "$work/request.json"
+microcosting-healthworkforce-units --release "$work/release.json" \
+  --request "$work/request.json" --output "$work/result.json"
+jq '.result.total' "$work/result.json"
+```
+
+The exact total is `5676/25`. The receipt keeps the submitted activity and
+rule. The `worked` row retains the quantity kind. A `minimum_increment`
+row appears only for additional guaranteed hours and is labelled as an
+assumption. Exclude it from measures of service time.
+
 ### Flinders casual academic teaching example
 
 The dated example prices a fictional August 2025 casual allied-health

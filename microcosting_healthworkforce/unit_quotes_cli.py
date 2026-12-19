@@ -47,6 +47,10 @@ from microcosting_healthworkforce.highest_quotes import (
     HighestQuoteRule,
     price_highest_quotes,
 )
+from microcosting_healthworkforce.minimum_engagement import (
+    HourlyMinimumRequest,
+    price_hourly_minimum,
+)
 from microcosting_healthworkforce.nsw_nursing_on_call import (
     NswNursingOnCallRequest,
     NswNursingOnCallResult,
@@ -242,6 +246,7 @@ _PH2_REQUEST = (
 
 type QuoteRequest = Annotated[
     QuoteSnapshotRequest
+    | HourlyMinimumRequest
     | QasIncrementRequest
     | QasNightRequest
     | QasOrdinaryRequest
@@ -290,6 +295,16 @@ class UnitQuoteRun(_QuoteRun):
     """Explicit mode/date and exact request-byte hash beside the shared ledger."""
 
     mode: Literal["snapshot", "events", "nt_medical_meals", "nt_health_events"]
+    result: UnitQuoteResult
+
+
+@dataclass(frozen=True)
+class HourlyMinimumRun(_QuoteRun):
+    """Keep the reviewed rule and worked interval with the exact payment ledger."""
+
+    mode: Literal["hourly_minimum"]
+    as_of: None
+    request: HourlyMinimumRequest
     result: UnitQuoteResult
 
 
@@ -1001,6 +1016,30 @@ def _sa_run(
     )
 
 
+def _quantity_run(
+    release: UnitQuoteRelease,
+    request: QuoteSnapshotRequest | QuoteEventsRequest | HourlyMinimumRequest,
+    request_sha256: str,
+) -> UnitQuoteRun | HourlyMinimumRun:
+    """Price supplied quantities or a reviewed hourly engagement."""
+    if isinstance(request, HourlyMinimumRequest):
+        return HourlyMinimumRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            request,
+            price_hourly_minimum(release, request),
+        )
+    return UnitQuoteRun(
+        1,
+        request.mode,
+        request.as_of if isinstance(request, QuoteSnapshotRequest) else None,
+        request_sha256,
+        price_units(release, request.quantities),
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     """Validate a request, call the selected calculator and create one new output."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -1084,13 +1123,7 @@ def main(argv: list[str] | None = None) -> int:
         ):
             run = _sa_run(release, request, request_sha256)
         else:
-            run = UnitQuoteRun(
-                1,
-                request.mode,
-                request.as_of if isinstance(request, QuoteSnapshotRequest) else None,
-                request_sha256,
-                price_units(release, request.quantities),
-            )
+            run = _quantity_run(release, request, request_sha256)
         output_bytes = TypeAdapter(type(run)).dump_json(run, indent=2)
     except ValueError as error:
         parser.error(str(error))
