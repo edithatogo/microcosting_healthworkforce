@@ -3,11 +3,17 @@
 
 from dataclasses import replace
 from datetime import date
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
 from pydantic import JsonValue, TypeAdapter
 
+from microcosting_healthworkforce import workbook_development as development
+from microcosting_healthworkforce.reimbursement import (
+    ReimbursementClaim,
+    SaDirectedNonattendance,
+)
 from microcosting_healthworkforce.source_coverage_handoff import load_coverage_handoff
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.successor_bundle import main
@@ -331,3 +337,201 @@ def test_reject_unreviewed_workbook(
                 replace(catalog, sheets=(replace(sheet, cells=cells),)),
                 sources,
             )
+
+
+def _expense(key: str, amount: int) -> ReimbursementClaim:
+    return ReimbursementClaim(
+        claim_id=key,
+        charged_on=date(2023, 2, 1),
+        eligible_amount=Fraction(amount),
+        approval_evidence="Synthetic approval",
+    )
+
+
+def _terms(**changes: object) -> dict[str, object]:
+    return {
+        "starts_on": date(2023, 1, 1),
+        "ends_on": date(2023, 4, 1),
+        "reviewed_on": date(2026, 12, 19),
+        "applicability_evidence": "Fictional terms and balances",
+        "prior_use": Fraction(0),
+        "carry": Fraction(0),
+        "claims": (_expense("device", 4000), _expense("course", 26000)),
+        **changes,
+    }
+
+
+def test_sa_claims_need_balance_for_r14(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+) -> None:
+    """The workbook input can fit with reviewed carry, never as annual credit."""
+    case = development.SAConsultantClaims.model_validate(
+        _terms(nominal_half_days=Fraction(5), claims=(_expense("course", 26000),)),
+    )
+    quoted = development.cost_development_claims(catalog, sources, case)
+    assert_that(quoted.reference["cell"] == "R14")
+    assert_that(quoted.reference["workbook_aud"] == "26000.00")
+    assert_that(quoted.ledger.total == quoted.annual_credit == Fraction(22000))
+    carried = case.model_copy(update={"carry": Fraction(4000)})
+    assert_that(
+        development.cost_development_claims(catalog, sources, carried).ledger.total
+        == Fraction(26000),
+    )
+    reduced = case.model_copy(
+        update={"nominal_half_days": Fraction(9, 2), "carry": Fraction(11000)},
+    )
+    assert_that(
+        development.cost_development_claims(catalog, sources, reduced).ledger.total
+        == Fraction(22000),
+    )
+    with pytest.raises(ValueError, match="carry"):
+        development.cost_development_claims(
+            catalog,
+            sources,
+            reduced.model_copy(update={"carry": Fraction(11001)}),
+        )
+
+
+def test_vic_claims_share_fractional_cap(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+) -> None:
+    """An eligible device draws on both balances, including for a fractional doctor."""
+    case = development.VicSpecialistClaims.model_validate(
+        _terms(
+            weekly_hours=Fraction(14),
+            device_claim_ids=("device",),
+            device_prior_use=Fraction(100),
+            prior_use=Fraction(200),
+        ),
+    )
+    result = development.cost_development_claims(catalog, sources, case)
+    assert_that(result.reference["cell"] == "R8")
+    assert_that(result.annual_credit == Fraction("11600.064"))
+    assert_that([r.cost for r in result.ledger.rows] == [1900, Fraction("9500.064")])
+    assert_that(result.ledger.subcaps_remaining[0].remaining == 0)
+    with pytest.raises(ValueError, match="hours"):
+        development.cost_development_claims(
+            catalog,
+            sources,
+            case.model_copy(update={"weekly_hours": Fraction(36)}),
+        )
+
+
+def test_nsw_device_credit_does_not_increase_tesl(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+) -> None:
+    """The overall ceiling remains full-time for a part-time Level 1 appointment."""
+    case = development.NSWLevelOneClaims.model_validate(
+        _terms(
+            employment_fraction=Fraction(1, 2),
+            carry=Fraction(65000),
+            device_claim_ids=("device",),
+            device_prior_use=Fraction(338),
+            device_carry=Fraction(0),
+            prior_use=Fraction(1000),
+        ),
+    )
+    result = development.cost_development_claims(catalog, sources, case)
+    assert_that(result.reference["cell"] == "R20")
+    assert_that(result.annual_credit == Fraction(19000))
+    assert_that(result.ledger.period.cap == Fraction(76000))
+    assert_that([r.cost for r in result.ledger.rows] == [2000, 26000])
+    assert_that(result.ledger.rows[-1].remaining == Fraction(47000))
+    with pytest.raises(ValueError, match="device"):
+        development.cost_development_claims(
+            catalog,
+            sources,
+            case.model_copy(update={"device_carry": Fraction(4677)}),
+        )
+    empty = case.model_copy(update={"claims": (), "device_claim_ids": ()})
+    assert_that(
+        development.cost_development_claims(catalog, sources, empty).ledger.total == 0,
+    )
+
+
+def test_development_claims_recheck_period_and_source(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+) -> None:
+    """Require the dated comparison, known evidence and disjoint scope."""
+    case = development.VicSpecialistClaims.model_validate(
+        _terms(
+            weekly_hours=Fraction(35),
+            device_claim_ids=("device",),
+            device_prior_use=Fraction(0),
+        ),
+    )
+    for field, value, text in [
+        ("starts_on", date(2022, 11, 2), "window"),
+        ("ends_on", date(2023, 7, 2), "window"),
+        ("reviewed_on", date(2024, 1, 1), "retrieval"),
+        ("device_claim_ids", ("absent",), "subcap"),
+        ("device_prior_use", Fraction(1), "prior"),
+        ("claims", (_expense("x", 100), _expense(" x", 100)), "duplicate"),
+    ]:
+        with pytest.raises(ValueError, match=text):
+            development.cost_development_claims(
+                catalog,
+                sources,
+                case.model_copy(update={field: value}),
+            )
+
+
+def test_claims_need_only_the_selected_editions(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+) -> None:
+    """Keep missing and late sources local to the comparison that needs them."""
+    records = tuple(
+        r
+        for r in sources.records
+        if r.source_id == "vic-medical-specialists-agreement-2022-2026"
+    )
+    scope = SourceRegistry(records=records)
+    case = development.VicSpecialistClaims.model_validate(
+        _terms(
+            weekly_hours=Fraction(35),
+            device_prior_use=Fraction(0),
+            device_claim_ids=(),
+            claims=(_expense("course", 30000),),
+            carry=Fraction("29000.16"),
+        ),
+    )
+    result = development.cost_development_claims(catalog, scope, case)
+    assert_that(result.ledger.period.cap == Fraction("58000.32"))
+    with pytest.raises(ValueError, match="Victorian carry"):
+        development.cost_development_claims(
+            catalog,
+            scope,
+            case.model_copy(update={"carry": Fraction("29000.17")}),
+        )
+    altered = SourceRegistry(
+        records=(records[0].model_copy(update={"sha256": "1" * 64}),),
+    )
+    with pytest.raises(ValueError, match="R8 requires"):
+        development.cost_development_claims(catalog, altered, case)
+
+
+def test_reject_claim_from_another_agreement(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+) -> None:
+    """An approved expense must belong to the rule being priced."""
+    other = SaDirectedNonattendance(
+        clause="22.4",
+        participation_approval="Reviewed",
+        agreed_contribution="Approved",
+        employer_direction="Directed",
+        request_evidence="Example",
+        item="travel",
+        incurred_in_request=Fraction(300),
+    )
+    claim = _expense("travel", 300).model_copy(update={"sa_salaried_2021": other})
+    case = development.SAConsultantClaims.model_validate(
+        _terms(nominal_half_days=Fraction(5), claims=(claim,)),
+    )
+    with pytest.raises(ValueError, match="other instruments"):
+        development.cost_development_claims(catalog, sources, case)
