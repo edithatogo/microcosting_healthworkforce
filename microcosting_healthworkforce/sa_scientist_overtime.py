@@ -241,28 +241,39 @@ def _part_time_hours(
     )
 
 
+def _day_intervals(
+    request: SaScientistDay,
+) -> tuple[tuple[ExposureInterval, ...], tuple[ExposureInterval, ...]]:
+    """Split actual work once at the part-time cutoff, preserving unpaid gaps."""
+    intervals = request.window.checked_intervals()
+    if request.part_time is None:
+        return (), intervals
+    actual = sum((i.ends_at - i.starts_at for i in intervals), timedelta())
+    remaining = _ordinary_duration(request.part_time, actual)
+    for index, duty in enumerate(intervals):
+        duration = duty.ends_at - duty.starts_at
+        if remaining >= duration:
+            remaining -= duration
+            continue
+        if not remaining:
+            return intervals[:index], intervals[index:]
+        cut = duty.starts_at + remaining
+        first = duty.model_copy(update={"ends_at": cut})
+        last = duty.model_copy(update={"starts_at": cut})
+        return (*intervals[:index], first), (last, *intervals[index + 1 :])
+    return intervals, ()
+
+
 def _worked(
     request: SaScientistDay,
     intervals: tuple[ExposureInterval, ...],
-    ordinary: timedelta,
 ) -> dict[Decimal, timedelta]:
-    """Split at clock and holiday changes, advancing the daily clock only on work."""
+    """Split overtime at clock and holiday changes, advancing only on work."""
     day = request.window.valued_on
     noon = datetime.combine(day, time(12), tzinfo=_ZONE).astimezone(UTC)
     elapsed = timedelta()
     worked: dict[Decimal, timedelta] = {}
-    for duty in intervals:
-        # Consume ordinary time on work only, preserving the actual overtime start.
-        duration = duty.ends_at - duty.starts_at
-        if duration <= ordinary:
-            ordinary -= duration
-            continue
-        interval = (
-            duty.model_copy(update={"starts_at": duty.starts_at + ordinary})
-            if ordinary
-            else duty
-        )
-        ordinary = timedelta()
+    for interval in intervals:
         threshold = interval.starts_at + 3 * _HOUR - elapsed
         cuts = set(duty_cuts(interval, request.calendar))
         cuts.update(
@@ -347,6 +358,27 @@ def scientist_rates(
     return ScientistRates(conditions, rates, rate, basis)
 
 
+@dataclass(frozen=True)
+class ScientistWork:
+    """One checked partition and salary basis for the roster and daily ledgers."""
+
+    day: SaScientistDay
+    ordinary: tuple[ExposureInterval, ...]
+    overtime: tuple[ExposureInterval, ...]
+    rates: ScientistRates
+
+
+def prepare_scientist_day(
+    release: ConditionRelease,
+    request: SaScientistDay,
+) -> ScientistWork:
+    """Check the scope, partition actual work and select the dated salary once."""
+    _validate_day(release, request)
+    regular, extra = _day_intervals(request)
+    rates = scientist_rates(release, request.window, request.payroll_basis_review)
+    return ScientistWork(request, regular, extra, rates)
+
+
 def cost_sa_scientist_overtime(
     release: ConditionRelease,
     request: SaScientistDay,
@@ -354,18 +386,16 @@ def cost_sa_scientist_overtime(
     """Reconcile clause 6.2 overtime with the original straight-time ledger."""
     release = ConditionRelease.model_validate(release.model_dump())
     request = SaScientistDay.model_validate(request.model_dump())
-    _validate_day(release, request)
-    intervals = request.window.checked_intervals()
-    actual = sum((i.ends_at - i.starts_at for i in intervals), timedelta())
-    ordinary = (
-        _ordinary_duration(request.part_time, actual)
-        if request.part_time
-        else timedelta()
-    )
-    worked = _worked(request, intervals, ordinary)
-    hours = elapsed_hours(actual)
-    overtime = elapsed_hours(actual - ordinary)
-    rates = scientist_rates(release, request.window, request.payroll_basis_review)
+    return price_scientist_day(prepare_scientist_day(release, request))
+
+
+def price_scientist_day(work: ScientistWork) -> SaScientistCost:
+    """Price the checked intervals after any whole-roster checks."""
+    request, rates = work.day, work.rates
+    ordinary = sum((i.ends_at - i.starts_at for i in work.ordinary), timedelta())
+    worked = _worked(request, work.overtime)
+    overtime = elapsed_hours(sum(worked.values(), timedelta()))
+    hours = elapsed_hours(ordinary) + overtime
     base = {name: amount * hours for name, amount in rates.components.items()}
     payable = _payable(worked, request)
     leave = request.settlement != "daily_cash"
