@@ -156,6 +156,11 @@ from microcosting_healthworkforce.sa_medicare_recall import (
     SaMedicareRecallResult,
     price_sa_medicare_recall,
 )
+from microcosting_healthworkforce.sa_pegged_salary import (
+    SaPeggedSalaryRequest,
+    SaPeggedSalaryResult,
+    price_sa_pegged_salary,
+)
 from microcosting_healthworkforce.sa_recall_vehicle import (
     SaRecallVehicleRequest,
     SaRecallVehicleResult,
@@ -260,6 +265,7 @@ type QuoteRequest = Annotated[
     | NswNursingRestRequest
     | NswNursingShiftsRequest
     | SaFirstAidRequest
+    | SaPeggedSalaryRequest
     | SaRemoteContactRequest
     | SaRecallVehicleRequest
     | SaMedicareRecallRequest
@@ -450,6 +456,15 @@ class SaFirstAidRun(_QuoteRun):
     mode: Literal["sa_first_aid"]
     as_of: None
     result: SaFirstAidResult
+
+
+@dataclass(frozen=True)
+class SaPeggedSalaryRun(_QuoteRun):
+    """Retain the salary path and each dated quantity adjustment."""
+
+    mode: Literal["sa_pegged_salary"]
+    as_of: None
+    result: SaPeggedSalaryResult
 
 
 @dataclass(frozen=True)
@@ -978,6 +993,7 @@ def _qas_run(
 def _sa_run(
     release: UnitQuoteRelease,
     request: SaFirstAidRequest
+    | SaPeggedSalaryRequest
     | SaRecallVehicleRequest
     | SaMedicareRecallRequest
     | SaRemoteContactRequest,
@@ -990,6 +1006,14 @@ def _sa_run(
             None,
             request_sha256,
             price_sa_first_aid(release, request),
+        )
+    if isinstance(request, SaPeggedSalaryRequest):
+        return SaPeggedSalaryRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_sa_pegged_salary(release, request),
         )
     if isinstance(request, SaRecallVehicleRequest):
         return SaRecallVehicleRun(
@@ -1116,6 +1140,7 @@ def main(argv: list[str] | None = None) -> int:
             request,
             (
                 SaFirstAidRequest,
+                SaPeggedSalaryRequest,
                 SaRecallVehicleRequest,
                 SaMedicareRecallRequest,
                 SaRemoteContactRequest,

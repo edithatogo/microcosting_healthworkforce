@@ -1019,6 +1019,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
+    - [x] [Price one protected SA salary through equality and catch-up](#sa-protected-salary-pricing--19-december-2026).
     - [x] [Replay the SA salary tables and test pay-period timing](#south-australian-cycle-replay--19-december-2026).
   - [~] Preserve original wording/context privately, verify OCR against the page
     where needed, and record method/reviewer/uncertainty and ambiguous eligibility.
@@ -6199,3 +6200,21 @@ for the missing NT original. With the three affected batches removed,
 The additional 545 rows changed neither the individual matches nor the
 enrolment counts. Removing those rows and their uses, restoring the
 annual search count and recomputing the digest restored both prior exports.
+
+### SA protected salary pricing — 19 December 2026
+
+At `04a69d8` the clean Python 3.15.2 wheel applied
+[the protected rate](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#price-an-existing-peg)
+to 122 fictional unchanged pay points and the other 13 fortnightly
+offsets for ASO2 increment 1. Each path tested equality, a one-cent
+crossing and protection above the final column. All 405 pairs of
+dated costs and late snapshots agreed with independent exact totals
+and state transitions. The historical scope comes from the
+[source review](../workforce-source-coverage_20261106/plan.md#sa-salary-protection--19-december-2026).
+
+All 22 new CLI cases agreed with the library. All 30 previous CLI
+results were byte-identical. Two installed console runs reproduced
+the AUD 10 sensitivity. Integer bounds and exhaustive whole-dollar
+search agreed on all 28 cell and cycle combinations. The 33 focused
+tests, Ruff, strict typing and Bandit passed. These checks establish
+calculation behaviour only. Actual eligibility remains unresolved.

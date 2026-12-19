@@ -978,6 +978,7 @@ records the candidate extraction and its limits.
     schedules are linked to a dated replay. The original workbook
     calculation and other source and appointment evidence remain open.
     [SA medical comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#casual-consultant-costing-and-the-workbook-salary-comparison)
+    - [x] [Verify the SA pegged salary rule against the dated tables](#sa-salary-protection--19-december-2026).
     - [x] [Check four dated columns across the six SA tables](#south-australian-pay-points--19-december-2026).
   - [~] Resolve NSW administration's blank award and the technician/scientist/
     specialist classification and determination chains. Five historical
@@ -5583,3 +5584,14 @@ the 15 already in the historical file. The additional 477 salaried and
 workbook endpoint directly in the corresponding stream. The
 [pay cycle comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#check-the-timing-assumption)
 leaves the appointments, grading, protected pay and actual dates open.
+
+### SA salary protection — 19 December 2026
+
+Visual review of ET-21-05787 PDF page 11 confirmed the separate
+[catch-up and equality rules](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#protected-salary--19-december-2026).
+The private comparison used four dated amounts from each of 122 pay
+points on pages 53, 72, 78 and 79. All 18 consultant pay points from
+the other agreement failed the edition check. No source or employee
+was newly accepted. The [administration comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#what-the-administration-cells-can-tell-us)
+has multiple solutions for every cycle. Only independent worker and
+payroll records could establish the original rate and dates.

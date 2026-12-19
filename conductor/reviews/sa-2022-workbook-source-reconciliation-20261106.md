@@ -401,3 +401,66 @@ and uninterrupted cycles for comparison. There is no evidence here
 that the two agreements shared a payroll cycle. The analysis cannot
 identify the original calculation, actual pay periods, retrospective
 authority, individual classification or scheme.
+
+## Protected salary — 19 December 2026
+
+An existing protected rate could reproduce the two one-dollar differences
+in the administration row. The workbook gives no evidence that either
+employee had such a rate. Keep this as a sensitivity analysis.
+
+The 2021 salaried agreement linked above (ET-21-05787, PDF page 11,
+printed page 9, clauses 7.2 to 7.4.2) distinguishes the scheduled salary
+from the rate of a person whose salary is pegged. Hold their rate while
+the schedule is lower. Equality ends protection with no increase. If
+the schedule goes above the protected rate, pay only the difference.
+Subsequent changes follow the schedule for the unchanged pay point.
+
+### Price an existing peg
+
+Use `microcosting-healthworkforce-units --release release.json --request request.json --output result.json`.
+The [CLI inputs](../../docs/unit_quote_cli.md#request-and-release-dictionaries)
+use one reviewed SA release in AUD for a single employer and pay point.
+Supply only accepted `salary` quotes per `year` for the held edition
+`sa-public-salaried-agreement-2021`. Start with a reviewed opening
+balance between January and July 2022 inclusive. Include each subsequent
+step through the chosen horizon, at most 31 December 2024 inclusive.
+Quote end dates are exclusive. Follow the [wage import](#reuse-the-wage-imports)
+and verify the price and applicability of each column separately.
+
+Set the request mode to `sa_pegged_salary`. Supply `opening_on` as the
+first quote date, `pegged_rate` as a positive decimal string above the
+first quote, and `review_basis` giving the evidence or assumption for
+eligibility, amount and unchanged classification. Pass a `calendar`
+with a `calendar_id`, `complete` set to true and ordered timezone-aware
+`boundaries` covering each relevant 1 August trigger and the complete
+period that follows. Change dates must match the first qualifying
+period at Adelaide midnight. Give `quantities` as explicit shares of
+a year at named quotes and dates. For a late snapshot, keep the earlier
+quotes even if only one quantity is priced.
+
+The result records each quote and change in `history`. The `scheduled`
+ledger retains the unadjusted cost. Add the `supplement` in each
+quantity's adjustment once to obtain `total`. Personal rates stay
+outside the source schedule. Check step progression, breaks in service,
+allowances, backpay and actual payroll coverage separately.
+
+### What the administration cells can tell us
+
+Use the [printed mix](#financial-year-hypothesis--18-december-2026)
+with the first full period starting 1 August 2022. Give the opening
+column 31/365 of the year and the next column 334/365. For each cell
+test every whole-dollar peg above the opening amount through the next
+amount. Larger pegs would exceed the target. Round only the final cost
+to the nearest whole dollar.
+
+| Cell | Unprotected mix (AUD) | Workbook (AUD) | Extra annual AUD at opening that match |
+| --- | ---: | ---: | ---: |
+| V12 | 56,915 | 56,916 | 1 through 11 |
+| X12 | 69,831 | 69,832 | 3 through 14 |
+
+For example, adding AUD 10 to each opening rate changes each annual
+mix by only 310/365 AUD. Both round to the workbook values. Repeating
+the calculation for each of the [14 starts](#check-the-timing-assumption)
+gives eight to twelve possible extra amounts per cell and start.
+The study's original method and appointments remain unknown. Do not
+replace the workbook prices or infer a protected salary from this fit.
