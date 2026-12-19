@@ -274,6 +274,13 @@ def test_dental_alternate_duty() -> None:
     assert_that(prices.total == Fraction(63957 * 6 * (405 + 180), 313 * 2205))
 
 
+def test_alternate_weekday_needs_a_meal() -> None:
+    """An alternative start or finish leaves the continuous duty limit in place."""
+    duty = _duty("14", "09:00", "15:45", ceo_determination="Fictional earlier finish")
+    with pytest.raises(ValueError, match="five-hour"):
+        NTDentalCase.model_validate_json(json.dumps(_attendance(14, duty)))
+
+
 def test_dental_duty_scope() -> None:
     """Do not infer paid time, directions, breaks, or a Saturday loading."""
     meal = _duty("14", "12:00", "13:00")

@@ -5833,9 +5833,13 @@ Commit `693782de3712` accepts [dated duty times](../../../docs/unit_quote_cli.md
 in the existing T1 comparison. The [source check](../workforce-source-coverage_20261106/plan.md#nt-dental-duty-evidence--19-december-2026)
 keeps Saturday premiums and other entitlement decisions separate.
 
-Two examples initially failed on duty input. All 56 focused tests,
-Ruff, strict typing and Bandit passed on Python 3.15.2. A clean wheel
-reproduced all ten previous dental outputs byte for byte.
+Two examples initially failed on duty input. Review of `187e21df0f36`
+caught an alternative weekday duty that passed without a meal.
+The regression reproduced it with a continuous 09:00–15:45 duty.
+The fix checks the longest uninterrupted period even when no meal
+is recorded. All 57 focused tests, Ruff, strict typing and Bandit
+passed on Python 3.15.2. A clean wheel reproduced all ten previous
+dental outputs byte for byte.
 
 The 56 full-week comparisons covered seven salary points, four
 columns and two timing patterns. Three additional weeks crossed

@@ -40,6 +40,7 @@ _QUALIFIED_YEARS = 2
 _BARRIER = 5
 _DARWIN = ZoneInfo("Australia/Darwin")
 _SATURDAY = 5
+_MIN_MEAL = timedelta(minutes=30)
 
 
 class _DentalDuty(TimedExposure):
@@ -72,16 +73,17 @@ class _DentalDuty(TimedExposure):
             msg = "Check ordinary duty times and any alternative CEO determination"
             raise ValueError(msg)
         duration = end - start
+        longest = duration
         if meal := self.meal:
             length = meal.ends_at - meal.starts_at
-            if (
-                not start < meal.starts_at < meal.ends_at < end
-                or length < timedelta(minutes=30)
-                or max(meal.starts_at - start, end - meal.ends_at) > timedelta(hours=5)
-            ):
-                msg = "Check the unpaid meal and five-hour continuous duty limit"
+            if not start < meal.starts_at < meal.ends_at < end or length < _MIN_MEAL:
+                msg = "Require an unpaid meal of at least 30 minutes inside the duty"
                 raise ValueError(msg)
             duration -= length
+            longest = max(meal.starts_at - start, end - meal.ends_at)
+        if longest > timedelta(hours=5):
+            msg = "Check the unpaid meal and five-hour continuous duty limit"
+            raise ValueError(msg)
         expected = 180 if saturday else 405
         if duration != timedelta(minutes=expected):
             msg = "Check the meal and complete ordinary duty length"
