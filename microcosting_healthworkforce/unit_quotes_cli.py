@@ -74,9 +74,12 @@ from microcosting_healthworkforce.nt_dental import (
 from microcosting_healthworkforce.nt_functions import (
     NTFunctionsRequest,
     NTFunctionsResult,
+    NTRosterRequest,
+    NTRosterResult,
     NTSeparateRequest,
     NTSeparateResult,
     price_nt_functions,
+    price_nt_roster,
     price_nt_separate,
 )
 from microcosting_healthworkforce.nt_health import (
@@ -226,6 +229,9 @@ _HealthRequest = (
 )
 
 
+_PH2_REQUEST = NTFunctionsRequest | NTRosterRequest | NTSeparateRequest
+
+
 type QuoteRequest = Annotated[
     QuoteSnapshotRequest
     | QasIncrementRequest
@@ -248,8 +254,7 @@ type QuoteRequest = Annotated[
     | NTIncrementRequest
     | NTShiftSalaryRequest
     | NTAnnualRequest
-    | NTFunctionsRequest
-    | NTSeparateRequest
+    | _PH2_REQUEST
     | NTHealthEventsRequest
     | NTRuralRetentionRequest
     | NTCallbackRequest
@@ -505,6 +510,15 @@ class NTFunctionsRun(_QuoteRun):
 
 
 @dataclass(frozen=True)
+class NTRosterRun(_QuoteRun):
+    """Bind standby and next-roster pay to the same PH2 return series."""
+
+    mode: Literal["nt_health_roster"]
+    as_of: None
+    result: NTRosterResult
+
+
+@dataclass(frozen=True)
 class NTSeparateRun(_QuoteRun):
     """Bind the exact input to the PH2 attendance comparison."""
 
@@ -615,14 +629,9 @@ def _advancement_run(
     )
 
 
-def _nt_allowance_run(
+def _nt_ph2_run(
     release: UnitQuoteRelease,
-    request: NTAnnualRequest
-    | NTRuralRetentionRequest
-    | NTShiftSalaryRequest
-    | NTHealthEventsRequest
-    | NTFunctionsRequest
-    | NTSeparateRequest,
+    request: _PH2_REQUEST,
     request_sha256: str,
 ) -> _QuoteRun:
     if isinstance(request, NTFunctionsRequest):
@@ -633,14 +642,34 @@ def _nt_allowance_run(
             request_sha256,
             price_nt_functions(release, request),
         )
-    if isinstance(request, NTSeparateRequest):
-        return NTSeparateRun(
+    if isinstance(request, NTRosterRequest):
+        return NTRosterRun(
             1,
             request.mode,
             None,
             request_sha256,
-            price_nt_separate(release, request),
+            price_nt_roster(release, request),
         )
+    return NTSeparateRun(
+        1,
+        request.mode,
+        None,
+        request_sha256,
+        price_nt_separate(release, request),
+    )
+
+
+def _nt_allowance_run(
+    release: UnitQuoteRelease,
+    request: NTAnnualRequest
+    | NTRuralRetentionRequest
+    | NTShiftSalaryRequest
+    | NTHealthEventsRequest
+    | _PH2_REQUEST,
+    request_sha256: str,
+) -> _QuoteRun:
+    if isinstance(request, _PH2_REQUEST):
+        return _nt_ph2_run(release, request, request_sha256)
     if isinstance(request, NTHealthEventsRequest):
         return UnitQuoteRun(
             1,
@@ -996,8 +1025,7 @@ def main(argv: list[str] | None = None) -> int:
             | NTRuralRetentionRequest
             | NTShiftSalaryRequest
             | NTHealthEventsRequest
-            | NTFunctionsRequest
-            | NTSeparateRequest,
+            | _PH2_REQUEST,
         ):
             run = _nt_allowance_run(release, request, request_sha256)
         elif isinstance(

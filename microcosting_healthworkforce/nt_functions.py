@@ -9,7 +9,7 @@ from itertools import pairwise
 from typing import Annotated, Literal, Self
 from zoneinfo import ZoneInfo
 
-from pydantic import AfterValidator, Field, StrictBool, model_validator
+from pydantic import AfterValidator, AwareDatetime, Field, StrictBool, model_validator
 
 from microcosting_healthworkforce.nt_health import (
     AGREEMENT,
@@ -25,11 +25,19 @@ from microcosting_healthworkforce.nt_specialist_callback import (
     NTOvertimeSeries,
     assess_nt_series,
 )
+from microcosting_healthworkforce.nt_standby import (
+    NTStandbyRequest,
+    NTStandbyResult,
+    price_nt_standby,
+)
+from microcosting_healthworkforce.recall_windows import uncovered_intervals
+from microcosting_healthworkforce.started_units import ExposureInterval, TimedExposure
 from microcosting_healthworkforce.unit_quotes import (
     QuoteModel,
     QuoteQuantity,
     UnitQuote,
     UnitQuoteRelease,
+    UnitQuoteResult,
     price_units,
 )
 
@@ -118,9 +126,31 @@ class _Rate(QuoteModel):
         return 2 * minutes - Fraction(first, 2)
 
 
+class _BreakReview(QuoteModel):
+    """Standard continuous extension after ordinary duty under Schedule 3, 12.6."""
+
+    worked_minutes: int = Field(gt=0, le=_DAY)
+    standard_verified: Verified
+    evidence: str
+
+    @property
+    def crib_minutes(self) -> int:
+        """Only a four-hour boundary followed by further work earns a crib."""
+        return 20 * ((self.worked_minutes - 1) // 240)
+
+    @property
+    def meal_minutes(self) -> int:
+        """The meal precedes the extension and receives ordinary pay."""
+        return 20 if self.worked_minutes >= 2 * 60 else 0
+
+
 class _Overtime(_Rate):
     """One cash extension of ordinary duty on the same Darwin date."""
 
+    break_review: _BreakReview | None = Field(
+        default=None,
+        exclude_if=lambda v: v is None,
+    )
     continuous_cash_verified: Verified
     rate_evidence: str
     unrelieved_exclusions_verified: Verified | None = None
@@ -128,9 +158,17 @@ class _Overtime(_Rate):
 
     @model_validator(mode="after")
     def review_exclusions(self) -> Self:
-        """Only the specific unrelieved rate requires the additional review."""
+        """Check exclusions and reconcile reviewed cribs with paid time."""
         if (self.rule == "unrelieved") != (self.unrelieved_exclusions_verified is True):
             msg = "Review the exclusions in 74.7(e)(ii) for an unrelieved shift only"
+            raise ValueError(msg)
+        review = self.break_review
+        if (
+            review
+            and sum(b.minutes for b in self.blocks)
+            != review.worked_minutes + review.crib_minutes
+        ):
+            msg = "Overtime blocks must include worked minutes and each paid crib once"
             raise ValueError(msg)
         return self
 
@@ -151,7 +189,11 @@ class NTFunctionsDay(QuoteModel):
     def review(self) -> Self:
         """Keep higher-class work distinct from training and directed functions."""
         blocks = self.ordinary + (self.overtime.blocks if self.overtime else ())
-        if sum(b.minutes for b in blocks) > _DAY:
+        review = self.overtime.break_review if self.overtime else None
+        if (
+            sum(b.minutes for b in blocks) + (review.meal_minutes if review else 0)
+            > _DAY
+        ):
             msg = "Duty blocks must fit one Darwin date"
             raise ValueError(msg)
         duties = {b.duty for b in blocks}
@@ -199,6 +241,15 @@ class NTFunctionsRequest(NTHealthScope):
 
 
 @dataclass(frozen=True)
+class NTBreakCost:
+    """The meal cost is included in ordinary pay and cribs in the paid blocks."""
+
+    meal_minutes: int
+    crib_minutes: int
+    meal_cost: Fraction
+
+
+@dataclass(frozen=True)
 class NTFunctionsRow:
     """Keep baseline cost and each incremental cost separate from the total."""
 
@@ -210,6 +261,7 @@ class NTFunctionsRow:
     overtime_adjustment: Fraction
     adjustment: Fraction
     total: Fraction
+    breaks: Annotated[NTBreakCost | None, Field(exclude_if=lambda v: v is None)] = None
 
 
 @dataclass(frozen=True)
@@ -268,7 +320,18 @@ def _row(release: UnitQuoteRelease, item: NTFunctionsDay, week: int) -> NTFuncti
     )
     extra_delta = Fraction(0)
     extra = item.overtime
+    breaks = None
     if extra:
+        if review := extra.break_review:
+            meal = review.meal_minutes * ordinary_factor
+            share += meal
+            premium = difference if item.mixed_duty_evidence else Fraction(0)
+            ordinary_delta += meal * premium
+            breaks = NTBreakCost(
+                review.meal_minutes,
+                review.crib_minutes,
+                meal * (Fraction(base.amount) + premium),
+            )
         elapsed = 0
         factor = Fraction(6, 313 * extra.divisor(item.day, week))
         for block in extra.blocks:
@@ -288,6 +351,7 @@ def _row(release: UnitQuoteRelease, item: NTFunctionsDay, week: int) -> NTFuncti
         extra_delta,
         adjustment,
         baseline + adjustment,
+        breaks,
     )
 
 
@@ -519,3 +583,236 @@ def price_nt_separate(
             tuple(_MINIMUM[item.duty] for item in request.attendances),
         ),
     )
+
+
+class NTRestRoster(QuoteModel):
+    """One following Darwin roster, with unpaid breaks omitted."""
+
+    previous_end: AwareDatetime
+    intervals: tuple[TimedExposure, ...] = Field(min_length=1)
+    rule: Literal[
+        "standard",
+        "rotating_change",
+        "rotating_absence",
+        "employee_arrangement",
+    ]
+    action: Literal["normal", "released", "directed"]
+    directed_until: AwareDatetime | None = None
+    review: str
+    history_complete: Verified
+    plain_ordinary_rate_verified: Verified
+
+    @model_validator(mode="after")
+    def check_roster(self) -> Self:
+        """Limit the comparison to successive days and an explicit release instant."""
+        if self.previous_end.year not in {AUGUST_CHANGE.year - 1, AUGUST_CHANGE.year}:
+            msg = "Require a previous ordinary duty ending before the 2026 roster"
+            raise ValueError(msg)
+        previous = (
+            (self.previous_end.astimezone(UTC) - timedelta.resolution)
+            .astimezone(_DARWIN)
+            .date()
+        )
+        start = self.intervals[0].starts_at.astimezone(_DARWIN).date()
+        last = (
+            (self.intervals[-1].ends_at - timedelta.resolution)
+            .astimezone(_DARWIN)
+            .date()
+        )
+        if (
+            start - previous != timedelta(days=1)
+            or last != start
+            or start.year != AUGUST_CHANGE.year
+            or any(a.ends_at > b.starts_at for a, b in pairwise(self.intervals))
+        ):
+            msg = "Require ordered paid intervals on the following Darwin day in 2026"
+            raise ValueError(msg)
+        stop = self.directed_until
+        if (self.action == "directed") != (stop is not None) or (
+            stop and not any(p.starts_at < stop <= p.ends_at for p in self.intervals)
+        ):
+            msg = "Give a release within paid duty only for a directed resumption"
+            raise ValueError(msg)
+        return self
+
+
+class NTRosterRequest(QuoteModel):
+    """Apply Schedule 3 rest or standby to one complete separate series."""
+
+    mode: Literal["nt_health_roster"]
+    overtime: NTSeparateRequest
+    standby: NTStandbyRequest | None = None
+    rest: NTRestRoster | None = None
+
+    @model_validator(mode="after")
+    def check_window(self) -> Self:
+        """Match both assessments to one appointment, review basis and chronology."""
+        ot = self.overtime
+        left = ot.attendances[0].starts_at.astimezone(UTC)
+        right = ot.attendances[-1].ends_at.astimezone(UTC)
+        if standby := self.standby:
+            if (
+                not ot.restrictive_evidence
+                or standby.source_id != "nt-general-2025-2029-schedule-3-health"
+                or standby.quantity_kind != ot.quantity_kind
+                or standby.full_time_minutes_per_week not in {None, ot.weekly_minutes}
+                or (standby.standby.ends_at - timedelta.resolution)
+                .astimezone(_DARWIN)
+                .year
+                != AUGUST_CHANGE.year
+                or left < standby.standby.starts_at
+                or right > standby.standby.ends_at
+            ):
+                msg = "Match restricted returns to one Schedule 3 standby basis"
+                raise ValueError(msg)
+        elif self.rest is None:
+            msg = "Provide a standby or following roster assessment"
+            raise ValueError(msg)
+        if rest := self.rest:
+            start = rest.previous_end.astimezone(UTC)
+            end = rest.intervals[0].starts_at
+            if (
+                left <= start
+                or right >= end
+                or (
+                    standby
+                    and (
+                        standby.standby.starts_at < start
+                        or standby.standby.ends_at > end
+                    )
+                )
+            ):
+                msg = "Keep separate returns and standby between ordinary duties"
+                raise ValueError(msg)
+            if rest.rule.startswith("rotating_") and any(
+                rate.rule != "shift" for _, rate in ot.schedules()
+            ):
+                msg = "Eight hours requires a reviewed rotating shift schedule"
+                raise ValueError(msg)
+        return self
+
+
+@dataclass(frozen=True)
+class NTRestResult:
+    """Full following roster pay, with protected and double-rate time identified."""
+
+    request: NTRestRoster
+    longest_gap_hours: Fraction
+    protected_until: datetime | None
+    protected_hours: Fraction
+    double_hours: Fraction
+    prices: UnitQuoteResult
+
+
+@dataclass(frozen=True)
+class NTRosterResult:
+    """Count each component once, including the following roster when supplied."""
+
+    overtime: NTSeparateResult
+    standby: NTStandbyResult | None
+    rest: NTRestResult | None
+    total: Fraction
+
+
+def _hours(duration: timedelta) -> Fraction:
+    return Fraction(duration // timedelta.resolution, 3_600_000_000)
+
+
+def _rest_pay(
+    release: UnitQuoteRelease,
+    ot: NTSeparateRequest,
+    rest: NTRestRoster,
+    visits: tuple[ExposureInterval, ...],
+) -> NTRestResult:
+    start = rest.intervals[0].starts_at
+    gaps = uncovered_intervals(
+        rest.previous_end.astimezone(UTC),
+        start,
+        ((v.starts_at, v.ends_at) for v in visits),
+    )
+    longest = max(b - a for a, b in gaps)
+    required = timedelta(hours=8 if rest.rule.startswith("rotating_") else 10)
+    applies = rest.rule != "employee_arrangement" and any(
+        v.ends_at - v.starts_at >= timedelta(hours=3) for v in visits
+    )
+    short = applies and longest < required
+    if short != (rest.action != "normal"):
+        msg = "Match the roster action to actual recall durations and consecutive rest"
+        raise ValueError(msg)
+    stop = (
+        rest.directed_until.astimezone(UTC)
+        if rest.directed_until
+        else visits[-1].ends_at
+    )
+    until = stop + required if short else None
+    day = start.astimezone(_DARWIN).date()
+    quote = _salary(release, "PH2", ot.base_point, day)
+    hours = {"double": Fraction(0), "protected": Fraction(0), "normal": Fraction(0)}
+    for p in rest.intervals:
+        left, right = p.starts_at, p.ends_at
+        cuts = [t for t in (stop, until) if t and left < t < right]
+        for a, b in pairwise((left, *cuts, right)):
+            kind = (
+                "double"
+                if a < stop
+                else "protected"
+                if until and a < until
+                else "normal"
+            )
+            hours[kind] += _hours(b - a)
+    quantities = tuple(
+        QuoteQuantity(
+            quantity_id=kind,
+            quote_id=quote.quote_id,
+            unit=quote.unit,
+            quantity=h
+            * Fraction(360, 313 * ot.weekly_minutes)
+            * (2 if kind == "double" else 1),
+            valued_on=day,
+            quantity_kind=ot.quantity_kind,
+            basis=rest.review,
+        )
+        for kind, h in hours.items()
+        if h
+    )
+    return NTRestResult(
+        rest,
+        _hours(longest),
+        until,
+        hours["protected"],
+        hours["double"],
+        price_units(release, quantities),
+    )
+
+
+def price_nt_roster(
+    release: UnitQuoteRelease,
+    request: NTRosterRequest,
+) -> NTRosterResult:
+    """Reuse the capped series, subtract actual returns and price the next roster."""
+    request = NTRosterRequest.model_validate(request.model_dump())
+    release = UnitQuoteRelease.model_validate(release.model_dump())
+    ot = request.overtime
+    overtime = price_nt_separate(release, ot)
+    visits = tuple(
+        ExposureInterval(
+            interval_id=f"return-{i}",
+            starts_at=v.starts_at,
+            ends_at=v.ends_at,
+        )
+        for i, v in enumerate(ot.attendances)
+    )
+    total = overtime.payable
+    standby = None
+    if duty := request.standby:
+        covered = (*duty.other_paid_periods, *visits)
+        standby = price_nt_standby(
+            release,
+            duty.model_copy(update={"other_paid_periods": covered}),
+        )
+        total += standby.prices.total
+    rest = None
+    if request.rest:
+        rest = _rest_pay(release, ot, request.rest, visits)
+        total += rest.prices.total
+    return NTRosterResult(overtime, standby, rest, total)
