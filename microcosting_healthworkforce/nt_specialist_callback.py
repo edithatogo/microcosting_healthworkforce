@@ -508,6 +508,16 @@ class _NTPrices[Request: _AttendanceRequest | _SalaryDutyRequest]:
 
 
 type _IntervalPrice = Callable[[datetime, datetime, str], NTCallbackInterval]
+# Inclusive attendance indices and longest minimum in hours -> cost and guarantee.
+type _SpanPrice = Callable[[int, int, int], tuple[Fraction, Fraction]]
+
+
+@dataclass(frozen=True)
+class NTContinuousPricing:
+    """Price actual intervals and uninterrupted spans on different clocks."""
+
+    interval: _IntervalPrice
+    span: _SpanPrice
 
 
 def _reviewed_gaps(
@@ -528,6 +538,7 @@ def _ceiling_weights(
     gaps: tuple[NTCallbackInterval, ...],
     minimum_hours: tuple[int, ...],
     comparator: Literal["actual_time", "one_minimum"],
+    reprice: _SpanPrice | None,
 ) -> tuple[tuple[NTCallbackCeiling, ...], Fraction]:
     edges: list[list[tuple[int, Fraction]]] = [[] for _ in range(len(attendances) + 1)]
     ceilings: list[NTCallbackCeiling] = []
@@ -541,14 +552,20 @@ def _ceiling_weights(
             right = attendances[last]
             gap = gaps[last - 1]
             actual += right.work.prices.total
-            continuous += right.work.prices.total + gap.prices.total
-            highest = max(highest, gap.highest_hourly, right.work.highest_hourly)
             longest_minimum = max(longest_minimum, minimum_hours[last])
+            if reprice is None:
+                continuous += right.work.prices.total + gap.prices.total
+                highest = max(highest, gap.highest_hourly, right.work.highest_hourly)
+                minimum = highest * longest_minimum
+            else:
+                # With tiers or midnight carry, the gaps are not additive.
+                continuous, minimum = reprice(first, last, longest_minimum)
             ceiling = (
-                max(continuous, highest * longest_minimum)
-                if comparator == "one_minimum"
-                else continuous
+                max(continuous, minimum) if comparator == "one_minimum" else continuous
             )
+            if ceiling < actual:
+                msg = "A continuous comparison cannot reduce actual work"
+                raise ValueError(msg)
             edges[first].append((last + 1, ceiling - actual))
             ceilings.append(
                 NTCallbackCeiling(
@@ -590,7 +607,7 @@ def _maximum_topup(edges: list[list[tuple[int, Fraction]]]) -> Fraction:
 def assess_nt_series(
     release: UnitQuoteRelease,
     visits: tuple[NTCallbackAttendance, ...],
-    interval: _IntervalPrice,
+    interval: _IntervalPrice | NTContinuousPricing,
     comparator: Literal["actual_time", "one_minimum"],
     minimum_hours: tuple[int, ...],
 ) -> tuple[
@@ -602,14 +619,20 @@ def assess_nt_series(
     Fraction,
 ]:
     """Price actual work once and bound the guarantees above it."""
+    reprice = None
+    if isinstance(interval, NTContinuousPricing):
+        reprice = interval.span
+        interval = interval.interval
     reviewed: list[NTCallbackAttendanceCost] = []
-    for item, minimum in zip(visits, minimum_hours, strict=True):
+    for index, (item, minimum) in enumerate(zip(visits, minimum_hours, strict=True)):
         work = interval(item.starts_at, item.ends_at, item.attendance_id)
         reviewed.append(
             NTCallbackAttendanceCost(
                 item.attendance_id,
                 work,
-                work.highest_hourly * minimum,
+                work.highest_hourly * minimum
+                if reprice is None
+                else reprice(index, index, minimum)[1],
             ),
         )
     attendances = tuple(reviewed)
@@ -620,6 +643,7 @@ def assess_nt_series(
             gaps,
             minimum_hours,
             comparator,
+            reprice,
         )
     else:
         gaps, ceilings, topup = (), (), Fraction(0)

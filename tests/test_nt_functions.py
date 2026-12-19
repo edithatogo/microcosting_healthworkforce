@@ -471,3 +471,186 @@ def test_nt_separate_local_date_and_fraction() -> None:
         NTSeparateRequest.model_validate_json(
             _separate(dict(v, ends_at="2026-08-13T14:30:00.000001Z")),
         )
+
+
+_DAY_RATE = {
+    "rule": "general_day",
+    "public_holiday": False,
+    "approval": "prior_direction",
+    "rate_evidence": "Fictional review of tier per attendance",
+}
+_PH = dict(_DAY_RATE, public_holiday=True)
+_HOURLY = Fraction(65468 * 6, 313 * 38)
+
+
+def _next(day: str, start: str, end: str) -> dict[str, str]:
+    return {k: v.replace("2026-08-13", day) for k, v in _visit(start, end).items()}
+
+
+def test_tiered_continuous_cap(tmp_path: Path) -> None:
+    """Only one first tier applies to the hypothetical uninterrupted attendance."""
+    req = _separate(
+        _visit("08:00", "09:30"),
+        _visit("10:00", "11:30"),
+        rate=_DAY_RATE,
+        tier_basis="per_attendance",
+    )
+    args, out = inputs(tmp_path, req, _release())
+    assert_that(main(args) == 0)
+    result = TypeAdapter(NTSeparateRun).validate_json(out.read_bytes()).result
+    assert_that(result.actual == _HOURLY * Fraction(9, 2))
+    assert_that(result.before_ceilings == _HOURLY * 14)
+    assert_that(result.gaps[0].prices.total == _HOURLY * Fraction(3, 4))
+    assert_that(result.ceilings[0].continuous_work_cost == _HOURLY * 6)
+    assert_that(result.payable == _HOURLY * 6)
+    other = NTSeparateRequest.model_validate_json(
+        json.dumps(dict(json.loads(req), continuous_comparator="one_minimum")),
+    )
+    assert_that(price_nt_separate(_release(), other).payable == _HOURLY * 7)
+
+
+def test_midnight_tier_and_dated_salary() -> None:
+    """Join one and two hours over the August pay change without a tier reset."""
+    visit = dict(_visit("23:00", "02:00"), starts_at="2026-08-12T23:00:00+09:30")
+    req = NTSeparateRequest.model_validate_json(
+        _separate(
+            visit,
+            day="2026-08-12",
+            rate=_DAY_RATE,
+            following_rate=_DAY_RATE,
+            tier_basis="per_attendance",
+        ),
+    )
+    release = _release()
+    result = price_nt_separate(release, req)
+    first, second = result.attendances[0].work.prices.rows
+    assert_that(first.cost == Fraction(63561 * 9, 313 * 38))
+    assert_that(second.cost == _HOURLY * Fraction(7, 2))
+    assert_that(result.actual == first.cost + second.cost)
+    assert_that(result.payable == _HOURLY * 7)
+    assert_that(result.attendances[0].work.highest_hourly == 2 * _HOURLY)
+    partial = release.model_copy(
+        update={
+            "quotes": tuple(
+                q for q in release.quotes if q.starts_on < date(2026, 8, 13)
+            ),
+        },
+    )
+    with pytest.raises(ValueError, match="salary quote"):
+        price_nt_separate(partial, req)
+
+
+@pytest.mark.parametrize("first_holiday", [False, True])
+def test_holiday_return(*, first_holiday: bool) -> None:
+    """Carry a higher initial multiplier or apply a higher incoming rate."""
+    visit = dict(_visit("23:00", "01:00"), ends_at="2026-08-14T01:00:00+09:30")
+    req = NTSeparateRequest.model_validate_json(
+        _separate(
+            visit,
+            rate=_PH if first_holiday else _DAY_RATE,
+            following_rate=_DAY_RATE if first_holiday else _PH,
+            tier_basis="per_attendance",
+            weekly_minutes=2205,
+        ),
+    )
+    result = price_nt_separate(_release(), req)
+    holiday = Fraction(65468 * 900, 313 * 2205)
+    assert_that(
+        result.actual == holiday + _HOURLY * Fraction(5 if first_holiday else 3, 2),
+    )
+    assert_that(result.payable == holiday * 4)
+
+
+def test_overnight_gap_reprices_without_inventing_hours() -> None:
+    """A hypothetical holiday extension does not extend the second real visit."""
+    req = NTSeparateRequest.model_validate_json(
+        _separate(
+            _visit("23:30", "23:45"),
+            _next("2026-08-14", "00:15", "00:30"),
+            rate=_PH,
+            following_rate=_DAY_RATE,
+            tier_basis="per_attendance",
+        ),
+    )
+    result = price_nt_separate(_release(), req)
+    assert_that(result.actual == _HOURLY)
+    assert_that(result.payable == _HOURLY * Fraction(5, 2))
+    assert_that(
+        [row.quantity.valued_on for row in result.gaps[0].prices.rows]
+        == [date(2026, 8, 13), date(2026, 8, 14)],
+    )
+
+
+def test_nt_separate_schedule_and_guards() -> None:
+    """Keep the five-day Saturday tier and reject unreviewed adjacent dates."""
+    rate = dict(_DAY_RATE, rule="five_day")
+    visit = _next("2026-08-15", "18:00", "21:30")
+    req = NTSeparateRequest.model_validate_json(
+        _separate(visit, day="2026-08-15", rate=rate, tier_basis="per_attendance"),
+    )
+    result = price_nt_separate(_release(), req)
+    assert_that(result.actual == _HOURLY * Fraction(11, 2))
+    assert_that(result.payable == _HOURLY * Fraction(13, 2))
+    first = _visit("23:00", "23:15")
+    after = _next("2026-08-14", "02:00", "03:00")
+    for visits, changes in (
+        ([first], {"following_rate": _PH}),
+        ([after], {"following_rate": _PH}),
+        ([first, after], {"following_rate": _DAY_RATE}),
+        (
+            [first],
+            {
+                "rate": dict(_DAY_RATE, rule="unrelieved"),
+                "tier_basis": "per_attendance",
+            },
+        ),
+        ([first, _next("2026-08-15", "01:00", "02:00")], {"following_rate": _PH}),
+        (
+            [
+                _next("2026-12-31", "23:00", "23:15"),
+                _next("2027-01-01", "02:00", "03:00"),
+            ],
+            {"day": "2026-12-31", "following_rate": _PH},
+        ),
+    ):
+        with pytest.raises(ValidationError):
+            NTSeparateRequest.model_validate_json(_separate(*visits, **changes))
+
+
+def test_short_restricted_series_prices_each_subspan() -> None:
+    """A single remote minimum cannot fill both gaps around that visit."""
+    req = NTSeparateRequest.model_validate_json(
+        _separate(
+            _visit("08:00", "08:30", "restricted_workplace"),
+            _visit("09:00", "09:30", "restricted_remote"),
+            _visit("10:00", "10:30", "restricted_workplace"),
+            restrictive_evidence="Fictional restrictions on each return",
+            rate=_DAY_RATE,
+            tier_basis="per_attendance",
+        ),
+    )
+    result = price_nt_separate(_release(), req)
+    assert_that(result.actual == _HOURLY * Fraction(9, 4))
+    assert_that(result.before_ceilings == _HOURLY * Fraction(23, 2))
+    # The two adjacent caps constrain the outer top-ups more than the whole span.
+    assert_that(result.ceilings[1].ceiling == _HOURLY * 4)
+    assert_that(result.payable == _HOURLY * Fraction(15, 4))
+
+
+def test_fractional_tier_across_midnight() -> None:
+    """A single microsecond over two hours belongs to the second tier."""
+    visit = dict(
+        _visit("22:00", "00:00"),
+        ends_at="2026-08-13T14:30:00.000001Z",
+    )
+    req = NTSeparateRequest.model_validate_json(
+        _separate(
+            visit,
+            rate=_DAY_RATE,
+            following_rate=_DAY_RATE,
+            tier_basis="per_attendance",
+        ),
+    )
+    result = price_nt_separate(_release(), req)
+    assert_that(result.actual == _HOURLY * (3 + Fraction(1, 1_800_000_000)))
+    assert_that(result.payable == 7 * _HOURLY)
