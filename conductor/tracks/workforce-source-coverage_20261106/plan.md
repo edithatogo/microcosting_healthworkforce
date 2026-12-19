@@ -950,6 +950,7 @@ records the candidate extraction and its limits.
   - [x] [Verify the prior-year target and separate it from recurring contributions](#queensland-adjustment-evidence--19-december-2026).
   - [x] [Compare NT telephone and Second Roster columns with the retained clauses](#nt-advice-and-second-roster-evidence--19-december-2026).
   - [x] [Check ANU professional casual minimums against the loaded recruitment rate](#anu-professional-engagement-evidence--19-december-2026).
+  - [x] [Reconcile the C42 calculation with its exact HPDO3 category and date](#dated-queensland-allowance-evidence--19-december-2026).
   - [x] Link the [September 2021 medical award](https://www.qirc.qld.gov.au/sites/default/files/medical_officers_010921.pdf#page=20)
     and the two medical agreements to the [three staff specialist comparisons](../../reviews/qld-eb11-workbook-reconciliation-20261106.md#staff-specialist-pay-points-and-award-floors).
     The inventory now holds 277 source records and 272 distinct fingerprints.
@@ -5322,3 +5323,18 @@ compares that percentage with the statutory minimum. The
 [worked comparison](../workforce-conditions-costing-v2_20261106/plan.md#direct-hourly-minimum-replay--19-december-2026)
 excludes superannuation. The agreement's operation, engagement, rate step
 and other terms remain unresolved. No default price changed.
+
+### Dated Queensland allowance evidence — 19 December 2026
+
+Implementation `369cff67d449`. Poppler and MuPDF confirmed the nine
+HPDO3 amounts in clause 64 (pp. 25–26) against the [June 2022 C42 table](#historical-queensland-development-table--18-december-2026)
+in section 1.1. Section 1.3 gives the annual part-time calculation
+for the $1,781 amount from 17 October 2021. This identifies the basis
+for one amount in the row for other eligible employees. The next
+printed change on 17 April 2022 ends that column.
+
+Of ten amounts checked, eight others in HPDO3 and the separate
+October 2024 policy's Category D amount lack this dated evidence.
+All ten remain excluded from direct pricing. The [two-source replay](../workforce-conditions-costing-v2_20261106/plan.md#dated-allowance-example-replay--19-december-2026)
+also refused selection when either source lacked verified coverage.
+The registered scopes and their eligibility decisions are unchanged.
