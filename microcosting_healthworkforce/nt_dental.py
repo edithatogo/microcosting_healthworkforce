@@ -2,17 +2,20 @@
 """NTPS Schedule 3 dental assistant advancement within Technical 1."""
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, time, timedelta
 from fractions import Fraction
-from typing import Annotated, Literal
+from itertools import pairwise
+from typing import Annotated, Literal, Self
+from zoneinfo import ZoneInfo
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from microcosting_healthworkforce.nt_increments import (
     AGREEMENT,
     DIGEST,
     NTIncrementHistory,
 )
+from microcosting_healthworkforce.started_units import TimedExposure
 from microcosting_healthworkforce.unit_quotes import (
     QuoteModel,
     QuoteQuantity,
@@ -35,6 +38,55 @@ _PER_MINUTE = Fraction(12, 313 * 4410)
 _EXPERIENCE_YEARS = 5
 _QUALIFIED_YEARS = 2
 _BARRIER = 5
+_DARWIN = ZoneInfo("Australia/Darwin")
+_SATURDAY = 5
+
+
+class _DentalDuty(TimedExposure):
+    """A complete Schedule 3 day, including paid tea and excluding a declared meal."""
+
+    meal: TimedExposure | None = None
+    ceo_determination: str | None = None
+    saturday_review: str | None = None
+
+    def minutes(self, day: date) -> int:
+        """Check local spans and meal limits before using the ordinary day length."""
+        start = self.starts_at.astimezone(_DARWIN)
+        end = self.ends_at.astimezone(_DARWIN)
+        if start.date() != day or end.date() != day or day.weekday() > _SATURDAY:
+            msg = "Require one Monday to Saturday duty on the Darwin valuation date"
+            raise ValueError(msg)
+        saturday = day.weekday() == _SATURDAY
+        if saturday != (self.saturday_review is not None):
+            msg = "Record the separate Saturday pay review for Saturday duty only"
+            raise ValueError(msg)
+        if self.ceo_determination:
+            valid = time(7, 30) <= start.time() and end.time() <= (
+                time(13) if saturday else time(17, 30)
+            )
+        else:
+            valid = start.time() == time(9) and end.time() == (
+                time(12) if saturday else time(16, 45)
+            )
+        if not valid:
+            msg = "Check ordinary duty times and any alternative CEO determination"
+            raise ValueError(msg)
+        duration = end - start
+        if meal := self.meal:
+            length = meal.ends_at - meal.starts_at
+            if (
+                not start < meal.starts_at < meal.ends_at < end
+                or length < timedelta(minutes=30)
+                or max(meal.starts_at - start, end - meal.ends_at) > timedelta(hours=5)
+            ):
+                msg = "Check the unpaid meal and five-hour continuous duty limit"
+                raise ValueError(msg)
+            duration -= length
+        expected = 180 if saturday else 405
+        if duration != timedelta(minutes=expected):
+            msg = "Check the meal and complete ordinary duty length"
+            raise ValueError(msg)
+        return expected
 
 
 class NTDentalCase(QuoteModel):
@@ -42,7 +94,11 @@ class NTDentalCase(QuoteModel):
 
     quantity_id: str
     valued_on: date
-    ordinary_minutes: int = Field(ge=0)
+    ordinary_minutes: int | None = Field(
+        default=None,
+        ge=0,
+        exclude_if=lambda v: v is None,
+    )
     quantity_kind: Literal["observed_use", "analyst_assumption"]
     baseline_point: Annotated[int, Field(ge=1, le=7)] | NTIncrementHistory
     credential: Literal["none", "certificate", "recognised_equivalent"]
@@ -51,6 +107,22 @@ class NTDentalCase(QuoteModel):
     evidence_id: str
     reviewed: bool
     known_on: date
+    duty: _DentalDuty | None = Field(default=None, exclude_if=lambda v: v is None)
+
+    @model_validator(mode="after")
+    def check_time(self) -> Self:
+        """Validate each assessment even before collecting it into a request."""
+        self.paid_minutes()
+        return self
+
+    def paid_minutes(self) -> int:
+        """Use exactly one source of ordinary minutes."""
+        if self.duty is not None and self.ordinary_minutes is None:
+            return self.duty.minutes(self.valued_on)
+        if self.ordinary_minutes is not None and self.duty is None:
+            return self.ordinary_minutes
+        msg = "Supply ordinary minutes or one full duty, exclusively"
+        raise ValueError(msg)
 
     def pay_point(self) -> int:
         """Apply the higher applicable floor without undoing prior increments."""
@@ -89,6 +161,18 @@ class NTDentalRequest(QuoteModel):
     calendar_evidence: str
     cases: tuple[NTDentalCase, ...] = Field(min_length=1)
 
+    @model_validator(mode="after")
+    def check_duties(self) -> Self:
+        """Keep dated full duties separate from aggregate quantity requests."""
+        timed = self.cases[0].duty is not None
+        if any(timed != (case.duty is not None) for case in self.cases):
+            msg = "Keep duty and aggregate minutes in separate requests"
+            raise ValueError(msg)
+        if timed and any(a.valued_on >= b.valued_on for a, b in pairwise(self.cases)):
+            msg = "Use distinct, increasing duty dates"
+            raise ValueError(msg)
+        return self
+
 
 @dataclass(frozen=True)
 class NTDentalResult:
@@ -124,7 +208,7 @@ def _quantity(release: UnitQuoteRelease, case: NTDentalCase) -> QuoteQuantity:
                 quantity_id=case.quantity_id,
                 quote_id=rate.quote_id,
                 unit="year",
-                quantity=case.ordinary_minutes * _PER_MINUTE,
+                quantity=case.paid_minutes() * _PER_MINUTE,
                 valued_on=case.valued_on,
                 quantity_kind=case.quantity_kind,
                 basis=case.evidence_id,
