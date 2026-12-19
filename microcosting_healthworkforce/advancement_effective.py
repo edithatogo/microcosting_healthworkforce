@@ -130,6 +130,43 @@ class CreditedHoursHistory(QuoteModel):
     complete: bool
     credits: tuple[DailyServiceCredit, ...]
 
+    def threshold_day(
+        self,
+        threshold_hours: Decimal | int,
+        *,
+        as_known_on: date,
+    ) -> date | None:
+        """Find the first credited day without deciding a payroll commencement."""
+        history = CreditedHoursHistory.model_validate(self.model_dump())
+        if not (history.reviewed and history.complete):
+            msg = "Credited hours require reviewed scope and complete history"
+            raise ValueError(msg)
+        if (
+            type(threshold_hours) not in (int, Decimal)
+            or (
+                isinstance(threshold_hours, Decimal) and not threshold_hours.is_finite()
+            )
+            or threshold_hours <= 0
+        ):
+            msg = "Require a positive finite credit threshold"
+            raise ValueError(msg)
+        target = Fraction(threshold_hours)
+        dates = {credit.day for credit in history.credits}
+        if len(dates) != len(history.credits):
+            msg = "Credited hours require one total per date"
+            raise ValueError(msg)
+        if history.known_on > as_known_on or any(
+            day > history.known_on for day in dates
+        ):
+            msg = "Credited hours exceed the knowledge horizon"
+            raise ValueError(msg)
+        total = Fraction(0)
+        for credit in sorted(history.credits, key=lambda item: item.day):
+            total += Fraction(credit.hours)
+            if total >= target:
+                return credit.day
+        return None
+
 
 class CreditedHoursRule(AdvancementRule):
     """Reviewed scope and the hours needed for same-day progression."""
@@ -155,31 +192,18 @@ def resolve_credited_hours_commencement(
 ) -> CreditedHoursCommencement | None:
     """Find the first crossing date for reviewed credits at the current pay point."""
     rule = CreditedHoursRule.model_validate(rule.model_dump())
-    history = CreditedHoursHistory.model_validate(history.model_dump())
     sources = SourceRegistry.model_validate(sources.model_dump())
-    if not (rule.reviewed and history.reviewed and history.complete):
+    if not rule.reviewed:
         msg = "Credited hours require reviewed scope and complete history"
         raise ValueError(msg)
     if history.employment_basis not in rule.eligible_employment_bases:
         msg = "Employment basis is outside the reviewed progression rule"
         raise ValueError(msg)
-    dates = {credit.day for credit in history.credits}
-    if len(dates) != len(history.credits):
-        msg = "Credited hours require one total per date"
-        raise ValueError(msg)
-    if history.known_on > rule.as_known_on or any(
-        day > history.known_on for day in dates
-    ):
-        msg = "Credited hours exceed the knowledge horizon"
-        raise ValueError(msg)
-    total = Fraction(0)
-    for credit in sorted(history.credits, key=lambda item: item.day):
-        total += Fraction(credit.hours)
-        if total < Fraction(rule.threshold_hours):
-            continue
-        source = _require_progression_source(rule, credit.day, sources)
-        return CreditedHoursCommencement(rule, history, source, credit.day)
-    return None
+    day = history.threshold_day(rule.threshold_hours, as_known_on=rule.as_known_on)
+    if day is None:
+        return None
+    source = _require_progression_source(rule, day, sources)
+    return CreditedHoursCommencement(rule, history, source, day)
 
 
 def _require_progression_source(
