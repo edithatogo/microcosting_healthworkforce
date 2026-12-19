@@ -978,6 +978,7 @@ records the candidate extraction and its limits.
     schedules are linked to a dated replay. The original workbook
     calculation and other source and appointment evidence remain open.
     [SA medical comparison](../../reviews/sa-2022-workbook-source-reconciliation-20261106.md#casual-consultant-costing-and-the-workbook-salary-comparison)
+    - [x] [Review the scientist recall and recovery clauses together](#scientist-recall-evidence--19-december-2026).
     - [x] [Check the scientist award overtime clauses and MS1 maximum](#scientist-overtime-evidence--19-december-2026).
     - [x] [Verify the SA pegged salary rule against the dated tables](#sa-salary-protection--19-december-2026).
     - [x] [Check four dated columns across the six SA tables](#south-australian-pay-points--19-december-2026).
@@ -5609,3 +5610,16 @@ the sixth MS1 increment used for MS2 overtime. The
 [daily calculation](../../reviews/sa-scientist-overtime-capability-20261106.md#daily-scientist-overtime--19-december-2026)
 requires an independently reviewed appointment and calendar. The
 registered edition remains unresolved for actual worker coverage.
+
+### Scientist recall evidence — 19 December 2026
+
+The two retained readings of the [November 2025 award](#scientist-overtime-evidence--19-december-2026)
+agree on clauses 6.2.7–8 on PDF page 13 and 6.2.9–11 on page 14.
+The three-hour recall minimum and repeat exclusion concern payment.
+The rest threshold uses accumulated actual work. At exactly three
+hours, check the full gap between shifts for eight consecutive hours
+off. The [worked example](../../reviews/sa-scientist-overtime-capability-20261106.md#workplace-recall-and-recovery--19-december-2026)
+records the choice of repeat anchor, guarantee placement, rounding,
+directed basis and treatment after release. These require case review.
+No appointment or current applicability was established. Part-time
+consent and daily thresholds in 6.2.12 remain separate.

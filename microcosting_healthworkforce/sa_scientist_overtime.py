@@ -79,12 +79,17 @@ class SaScientistCost:
     total: Fraction
 
 
-def _hours(delta: timedelta) -> Fraction:
+def elapsed_hours(delta: timedelta) -> Fraction:
+    """Return exact hours from elapsed UTC time."""
     return Fraction(delta // timedelta.resolution, _HOUR // timedelta.resolution)
 
 
-def _validate_day(release: ConditionRelease, request: SaScientistDay) -> None:
-    window = request.window
+def check_scientist_scope(
+    release: ConditionRelease,
+    window: StartedUnitWindow,
+    calendar: HolidayCalendar,
+) -> None:
+    """Verify scope and knowledge at a reviewed Adelaide valuation date."""
     day = window.valued_on
     if (
         release.jurisdiction != "SA"
@@ -95,20 +100,52 @@ def _validate_day(release: ConditionRelease, request: SaScientistDay) -> None:
         msg = "Expected an SA full-time MS1 or MS2 pay point"
         raise ValueError(msg)
     if (
-        window.starts_at != datetime.combine(day, time.min, tzinfo=_ZONE)
-        or window.ends_at
-        != datetime.combine(day + timedelta(days=1), time.min, tzinfo=_ZONE)
-        or day < date(2025, 11, 6)
+        day < date(2025, 11, 6)
         or release.as_known_at is None
         or window.known_on > release.as_known_at
         or (window.input_kind == "observed_case_evidence" and window.known_on < day)
     ):
         msg = "Require one complete Adelaide day and known evidence under clause 6.2"
         raise ValueError(msg)
-    request.calendar.check_scope(release, _ZONE.key)
-    if not request.calendar.effective_from <= day < request.calendar.effective_to:
+    calendar.check_scope(release, _ZONE.key)
+    if not calendar.effective_from <= day < calendar.effective_to:
         msg = "Calendar must cover the overtime day"
         raise ValueError(msg)
+
+
+def _validate_day(release: ConditionRelease, request: SaScientistDay) -> None:
+    window = request.window
+    day = window.valued_on
+    check_scientist_scope(release, window, request.calendar)
+    if window.starts_at != datetime.combine(
+        day,
+        time.min,
+        tzinfo=_ZONE,
+    ) or window.ends_at != datetime.combine(
+        day + timedelta(days=1),
+        time.min,
+        tzinfo=_ZONE,
+    ):
+        msg = "Require one complete Adelaide day"
+        raise ValueError(msg)
+
+
+def scientist_multiplier(
+    start: datetime,
+    prior: timedelta,
+    calendar: HolidayCalendar,
+) -> Decimal:
+    """Price one portion split at the daily threshold, noon and holiday edges."""
+    local = start.astimezone(_ZONE)
+    if holiday_at(start, calendar):
+        return _HOLIDAY
+    if (
+        prior >= 3 * _HOUR
+        or local.weekday() == SUNDAY
+        or (local.weekday() == SATURDAY and local.time() >= time(12))
+    ):
+        return _DOUBLE
+    return _FIRST
 
 
 def _worked(request: SaScientistDay) -> dict[Decimal, timedelta]:
@@ -124,15 +161,11 @@ def _worked(request: SaScientistDay) -> dict[Decimal, timedelta]:
             t for t in (threshold, noon) if interval.starts_at < t < interval.ends_at
         )
         for start, end in pairwise(sorted(cuts)):
-            rate = _FIRST
-            if holiday_at(start, request.calendar):
-                rate = _HOLIDAY
-            elif (
-                start >= threshold
-                or day.weekday() == SUNDAY
-                or (day.weekday() == SATURDAY and start >= noon)
-            ):
-                rate = _DOUBLE
+            rate = scientist_multiplier(
+                start,
+                elapsed + (start - interval.starts_at),
+                request.calendar,
+            )
             worked[rate] = worked.get(rate, timedelta()) + (end - start)
         elapsed += interval.ends_at - interval.starts_at
     return worked
@@ -165,16 +198,30 @@ def _payable(
     return worked | {selected: worked[selected] + paid - actual}
 
 
-def _basis(
+@dataclass(frozen=True)
+class ScientistRates:
+    """Reviewed straight-time components and capped salary for one pay point."""
+
+    conditions: tuple[Condition, ...]
+    components: dict[str, Fraction]
+    salary: Fraction
+    basis: Fraction
+
+
+def scientist_rates(
     release: ConditionRelease,
-    conditions: tuple[Condition, ...],
-    rates: dict[str, Fraction],
-    request: SaScientistDay,
-) -> tuple[Fraction, Fraction]:
+    window: StartedUnitWindow,
+    review: PayrollBasisReview | None,
+) -> ScientistRates:
     """Use the same reviewed divisor for counted salary and the MS1 maximum."""
+    conditions, rates = price_validated_condition_hours(
+        release,
+        window.valued_on,
+        Fraction(1),
+    )
     salary = next(c for c in conditions if c.kind == "salary")
     if (
-        salary.condition_id != request.window.quote_id
+        salary.condition_id != window.quote_id
         or salary.source_id != _SOURCE
         or salary.source_sha256 != _DIGEST
         or salary.value <= 0
@@ -182,14 +229,14 @@ def _basis(
     ):
         msg = "Verify the unbundled salary, pay point and November 2025 award edition"
         raise ValueError(msg)
-    check_capped_salary_basis(release, salary, request.payroll_basis_review)
+    check_capped_salary_basis(release, salary, review)
     rate = rates[salary.component]
     basis = (
         rate * _MS1_MAX / Fraction(salary.value)
         if release.classification in _MS2
         else rate
     )
-    return rate, basis
+    return ScientistRates(conditions, rates, rate, basis)
 
 
 def cost_sa_scientist_overtime(
@@ -201,19 +248,14 @@ def cost_sa_scientist_overtime(
     request = SaScientistDay.model_validate(request.model_dump())
     _validate_day(release, request)
     worked = _worked(request)
-    hours = _hours(sum(worked.values(), timedelta()))
-    conditions, rates = price_validated_condition_hours(
-        release,
-        request.window.valued_on,
-        Fraction(1),
-    )
-    rate, basis = _basis(release, conditions, rates, request)
-    base = {name: amount * hours for name, amount in rates.items()}
+    hours = elapsed_hours(sum(worked.values(), timedelta()))
+    rates = scientist_rates(release, request.window, request.payroll_basis_review)
+    base = {name: amount * hours for name, amount in rates.components.items()}
     payable = _payable(worked, request)
     leave = request.settlement != "daily_cash"
     tiers: list[ScientistTier] = []
     for multiplier, actual in worked.items():
-        paid = _hours(payable.get(multiplier, timedelta()))
+        paid = elapsed_hours(payable.get(multiplier, timedelta()))
         cash_rate = (
             multiplier
             if not leave
@@ -223,19 +265,19 @@ def cost_sa_scientist_overtime(
             ScientistTier(
                 multiplier,
                 cash_rate,
-                _hours(actual),
+                elapsed_hours(actual),
                 paid,
-                paid * basis * Fraction(cash_rate),
+                paid * rates.basis * Fraction(cash_rate),
             ),
         )
     cash = sum((t.cash for t in tiers), Fraction())
-    adjustment = cash - hours * rate
+    adjustment = cash - hours * rates.salary
     total = sum(base.values(), adjustment)
     return SaScientistCost(
         request,
-        conditions,
+        rates.conditions,
         base,
-        basis,
+        rates.basis,
         tuple(tiers),
         hours,
         hours if leave else Fraction(),
