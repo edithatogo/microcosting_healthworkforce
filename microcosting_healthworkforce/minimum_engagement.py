@@ -4,8 +4,8 @@
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from fractions import Fraction
-from typing import Self
-from zoneinfo import ZoneInfo
+from typing import Literal, Self
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -16,6 +16,13 @@ from microcosting_healthworkforce.conditions import (
 )
 from microcosting_healthworkforce.costing import Activity
 from microcosting_healthworkforce.numeric import fraction_to_decimal
+from microcosting_healthworkforce.unit_quotes import (
+    QuoteModel,
+    QuoteQuantity,
+    UnitQuoteRelease,
+    UnitQuoteResult,
+    price_units,
+)
 
 
 class MinimumEngagementRule(BaseModel):
@@ -74,22 +81,23 @@ class MinimumEngagementResult(BaseModel):
     citation: str
 
 
-def cost_minimum_engagement(
-    release: ConditionRelease,
+def _engagement_hours(
+    release: ConditionRelease | UnitQuoteRelease,
     rule: MinimumEngagementRule,
     activity: Activity,
     local_timezone: str,
-) -> MinimumEngagementResult:
-    """Price one local-day engagement without assuming interaction with premiums.
-
-    The caller confirms eligibility and the components included in the minimum.
-    Additional guaranteed hours are priced at the activity's local-day rates;
-    there is no inferred timing, overtime, premium stacking or rounding.
-    """
-    release = ConditionRelease.model_validate(release.model_dump())
-    rule = MinimumEngagementRule.model_validate(rule.model_dump())
-    activity = Activity.model_validate(activity.model_dump())
-    zone = ZoneInfo(local_timezone)
+) -> tuple[date, Fraction, Fraction]:
+    """Check one engagement and return local date, elapsed and payable hours."""
+    try:
+        zone = ZoneInfo(local_timezone)
+    except ZoneInfoNotFoundError as exc:
+        msg = "Unknown engagement timezone"
+        raise ValueError(msg) from exc
+    cutoff = (
+        release.as_known_on
+        if isinstance(release, UnitQuoteRelease)
+        else release.as_known_at
+    )
     if activity.resources != Decimal(1):
         msg = "Minimum engagement requires exactly one resource"
         raise ValueError(msg)
@@ -111,20 +119,44 @@ def cost_minimum_engagement(
         release.jurisdiction,
         release.employer,
         release.classification,
-    ).require_published_by(release.as_known_at)
-    source.require_retrieved_by(release.as_known_at)
+    ).require_published_by(cutoff)
+    source.require_retrieved_by(cutoff)
     if source.sha256 != rule.source_sha256:
         msg = "Minimum engagement rule source hash mismatch"
         raise ValueError(msg)
+    elapsed = activity.ends_at.astimezone(UTC) - activity.starts_at.astimezone(UTC)
+    micros = (elapsed.days * 86400 + elapsed.seconds) * 1000000 + elapsed.microseconds
+    exact_hours = Fraction(micros, 3600000000)
+    guaranteed_hours = max(exact_hours, Fraction(rule.minimum_hours))
+    return day, exact_hours, guaranteed_hours
+
+
+def cost_minimum_engagement(
+    release: ConditionRelease,
+    rule: MinimumEngagementRule,
+    activity: Activity,
+    local_timezone: str,
+) -> MinimumEngagementResult:
+    """Price one local-day engagement without assuming interaction with premiums.
+
+    The caller confirms eligibility and the components included in the minimum.
+    Additional guaranteed hours are priced at the activity's local-day rates;
+    there is no inferred timing, overtime, premium stacking or rounding.
+    """
+    release = ConditionRelease.model_validate(release.model_dump())
+    rule = MinimumEngagementRule.model_validate(rule.model_dump())
+    activity = Activity.model_validate(activity.model_dump())
+    day, exact_hours, guaranteed_hours = _engagement_hours(
+        release,
+        rule,
+        activity,
+        local_timezone,
+    )
     rates = exact_hourly_components(release, day)
     if not set(rule.included_components).issubset(rates):
         msg = "Minimum engagement references an unknown component"
         raise ValueError(msg)
     result = cost_condition_activity(release, activity, local_timezone)
-    elapsed = activity.ends_at.astimezone(UTC) - activity.starts_at.astimezone(UTC)
-    micros = (elapsed.days * 86400 + elapsed.seconds) * 1000000 + elapsed.microseconds
-    exact_hours = Fraction(micros, 3600000000)
-    guaranteed_hours = max(exact_hours, Fraction(rule.minimum_hours))
     extra_hours = guaranteed_hours - exact_hours
     increment = extra_hours * sum(
         (rates[name] for name in rule.included_components),
@@ -156,3 +188,58 @@ def cost_minimum_engagement(
         source_sha256=rule.source_sha256,
         citation=rule.citation,
     )
+
+
+class HourlyMinimumRequest(QuoteModel):
+    """One reviewed engagement at a directly quoted hourly rate."""
+
+    mode: Literal["hourly_minimum"]
+    timezone: str
+    activity: Activity
+    quote_id: str
+    rule: MinimumEngagementRule
+    quantity_kind: Literal["observed_use", "analyst_assumption"]
+    basis: str
+
+
+def price_hourly_minimum(
+    release: UnitQuoteRelease,
+    request: HourlyMinimumRequest,
+) -> UnitQuoteResult:
+    """Price worked time and any guaranteed difference at the same hourly quote."""
+    release = UnitQuoteRelease.model_validate(release.model_dump())
+    request = HourlyMinimumRequest.model_validate(request.model_dump())
+    day, worked, payable = _engagement_hours(
+        release,
+        request.rule,
+        request.activity,
+        request.timezone,
+    )
+    quantities = [
+        QuoteQuantity(
+            quantity_id="worked",
+            quote_id=request.quote_id,
+            unit="hour",
+            quantity=worked,
+            valued_on=day,
+            quantity_kind=request.quantity_kind,
+            basis=request.basis,
+        ),
+    ]
+    if payable > worked:
+        quantities.append(
+            QuoteQuantity(
+                quantity_id="minimum_increment",
+                quote_id=request.quote_id,
+                unit="hour",
+                quantity=payable - worked,
+                valued_on=day,
+                quantity_kind="analyst_assumption",
+                basis=request.rule.citation,
+            ),
+        )
+    result = price_units(release, tuple(quantities))
+    if request.rule.included_components != (result.rows[0].quote.component,):
+        msg = "The minimum must cover only the selected hourly component"
+        raise ValueError(msg)
+    return result

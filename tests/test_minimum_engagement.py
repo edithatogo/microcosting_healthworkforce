@@ -4,9 +4,13 @@
 from datetime import UTC, date, datetime
 from decimal import Decimal, localcontext
 from fractions import Fraction
+from hashlib import sha256
+lazy from pathlib import Path
 
 import pytest
+from pydantic import TypeAdapter
 
+from microcosting_healthworkforce import minimum_engagement as minimum
 from microcosting_healthworkforce.conditions import ConditionRelease
 from microcosting_healthworkforce.costing import Activity
 from microcosting_healthworkforce.minimum_engagement import (
@@ -14,9 +18,11 @@ from microcosting_healthworkforce.minimum_engagement import (
     cost_minimum_engagement,
 )
 from microcosting_healthworkforce.source_registry import SourceRegistry
+from microcosting_healthworkforce.unit_quotes_cli import HourlyMinimumRun, main
 from tests.checks import assert_that
 from tests.test_conditions import condition
 from tests.test_source_registry import source
+from tests.test_unit_quotes import quote, release
 
 
 def example_release() -> ConditionRelease:
@@ -158,3 +164,83 @@ def test_minimum_projects_the_exact_top_up_and_total() -> None:
         Fraction(result.exact_total_numerator, result.exact_total_denominator)
         == Fraction(100),
     )
+
+
+def hourly_request(hours: str = "3") -> minimum.HourlyMinimumRequest:
+    """One short engagement at an already loaded hourly cash rate."""
+    return minimum.HourlyMinimumRequest(
+        mode="hourly_minimum",
+        timezone="Australia/Sydney",
+        activity=Activity(
+            activity_id="teaching",
+            resource_id="casual",
+            starts_at=datetime(2026, 6, 1, 23, tzinfo=UTC),
+            ends_at=datetime(2026, 6, 2, 1, 30, tzinfo=UTC),
+            resources=Decimal(1),
+        ),
+        quote_id="period-1",
+        rule=rule().model_copy(update={"minimum_hours": Decimal(hours)}),
+        quantity_kind="observed_use",
+        basis="Fictional attendance",
+    )
+
+
+def test_hourly_quote_minimum_preserves_work_and_loaded_cash() -> None:
+    """The rate includes loading and any guarantee is separate from use."""
+    rates = release(quote(unit="hour", component="salary", amount=Decimal("75.68")))
+    result = minimum.price_hourly_minimum(rates, hourly_request())
+    worked, extra = result.rows
+    assert_that(worked.quantity.valued_on == date(2026, 6, 2))
+    assert_that(worked.quantity.quantity == Fraction(5, 2))
+    assert_that(worked.quantity.quantity_kind == "observed_use")
+    assert_that(extra.quantity.quantity == Fraction(1, 2))
+    assert_that(extra.quantity.quantity_kind == "analyst_assumption")
+    assert_that(result.total == Fraction("227.04"))
+    shorter = minimum.price_hourly_minimum(rates, hourly_request("1"))
+    assert_that(shorter.rows == (worked,))
+    assert_that(shorter.total == Fraction("189.20"))
+
+
+def test_hourly_quote_minimum_requires_hourly_rate_and_covered_component() -> None:
+    """Require exactly one hourly component explicitly selected for the minimum."""
+    case = hourly_request()
+    with pytest.raises(ValueError, match="unit"):
+        minimum.price_hourly_minimum(release(), case)
+    with pytest.raises(ValueError, match="component"):
+        minimum.price_hourly_minimum(release(quote(unit="hour")), case)
+
+
+def test_hourly_engagement_cli_keeps_rule_and_rejects_unconfirmed_input(
+    tmp_path: Path,
+) -> None:
+    """A quote alone cannot establish a minimum and failures create no output."""
+    rates = release(quote(unit="hour", component="salary", amount=Decimal("75.68")))
+    release_path = tmp_path / "rates.json"
+    request_path = tmp_path / "request.json"
+    output = tmp_path / "cost.json"
+    release_path.write_text(rates.model_dump_json())
+    args = [
+        "--release",
+        str(release_path),
+        "--request",
+        str(request_path),
+        "--output",
+        str(output),
+    ]
+    case = hourly_request()
+    for update in (
+        {"timezone": "Unknown/Zone"},
+        {"rule": case.rule.model_copy(update={"eligibility_confirmed": False})},
+        {"rule": case.rule.model_copy(update={"source_sha256": "d" * 64})},
+        {"activity": case.activity.model_copy(update={"resources": Decimal(2)})},
+    ):
+        request_path.write_text(case.model_copy(update=update).model_dump_json())
+        with pytest.raises(SystemExit, match="2"):
+            main(args)
+        assert_that(not output.exists())
+    request_path.write_text(case.model_dump_json())
+    assert_that(main(args) == 0)
+    run = TypeAdapter(HourlyMinimumRun).validate_json(output.read_bytes())
+    assert_that(run.request == case)
+    assert_that(run.request_sha256 == sha256(request_path.read_bytes()).hexdigest())
+    assert_that(run.result.total == Fraction("227.04"))
