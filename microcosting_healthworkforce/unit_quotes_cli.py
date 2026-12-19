@@ -71,6 +71,11 @@ from microcosting_healthworkforce.nt_dental import (
     NTDentalResult,
     price_nt_dental,
 )
+from microcosting_healthworkforce.nt_functions import (
+    NTFunctionsRequest,
+    NTFunctionsResult,
+    price_nt_functions,
+)
 from microcosting_healthworkforce.nt_health import (
     NTHealthEventsRequest,
     price_nt_health_events,
@@ -240,6 +245,7 @@ type QuoteRequest = Annotated[
     | NTIncrementRequest
     | NTShiftSalaryRequest
     | NTAnnualRequest
+    | NTFunctionsRequest
     | NTHealthEventsRequest
     | NTRuralRetentionRequest
     | NTCallbackRequest
@@ -486,6 +492,15 @@ class NTDentalRun(_QuoteRun):
 
 
 @dataclass(frozen=True)
+class NTFunctionsRun(_QuoteRun):
+    """Bind the exact input to the PH2 salary comparison."""
+
+    mode: Literal["nt_special_functions"]
+    as_of: None
+    result: NTFunctionsResult
+
+
+@dataclass(frozen=True)
 class NTAnnualRun(_QuoteRun):
     """Record the valuation date and annual reference separately from any payment."""
 
@@ -592,9 +607,18 @@ def _nt_allowance_run(
     request: NTAnnualRequest
     | NTRuralRetentionRequest
     | NTShiftSalaryRequest
-    | NTHealthEventsRequest,
+    | NTHealthEventsRequest
+    | NTFunctionsRequest,
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, NTFunctionsRequest):
+        return NTFunctionsRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_functions(release, request),
+        )
     if isinstance(request, NTHealthEventsRequest):
         return UnitQuoteRun(
             1,
@@ -949,7 +973,8 @@ def main(argv: list[str] | None = None) -> int:
             NTAnnualRequest
             | NTRuralRetentionRequest
             | NTShiftSalaryRequest
-            | NTHealthEventsRequest,
+            | NTHealthEventsRequest
+            | NTFunctionsRequest,
         ):
             run = _nt_allowance_run(release, request, request_sha256)
         elif isinstance(
