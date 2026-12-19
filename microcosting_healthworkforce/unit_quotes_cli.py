@@ -71,6 +71,10 @@ from microcosting_healthworkforce.nt_dental import (
     NTDentalResult,
     price_nt_dental,
 )
+from microcosting_healthworkforce.nt_health import (
+    NTHealthEventsRequest,
+    price_nt_health_events,
+)
 from microcosting_healthworkforce.nt_increments import (
     NTIncrementRequest,
     NTIncrementResult,
@@ -236,6 +240,7 @@ type QuoteRequest = Annotated[
     | NTIncrementRequest
     | NTShiftSalaryRequest
     | NTAnnualRequest
+    | NTHealthEventsRequest
     | NTRuralRetentionRequest
     | NTCallbackRequest
     | NTStandbyRequest
@@ -260,7 +265,7 @@ class _QuoteRun:
 class UnitQuoteRun(_QuoteRun):
     """Explicit mode/date and exact request-byte hash beside the shared ledger."""
 
-    mode: Literal["snapshot", "events", "nt_medical_meals"]
+    mode: Literal["snapshot", "events", "nt_medical_meals", "nt_health_events"]
     result: UnitQuoteResult
 
 
@@ -584,9 +589,20 @@ def _advancement_run(
 
 def _nt_allowance_run(
     release: UnitQuoteRelease,
-    request: NTAnnualRequest | NTRuralRetentionRequest | NTShiftSalaryRequest,
+    request: NTAnnualRequest
+    | NTRuralRetentionRequest
+    | NTShiftSalaryRequest
+    | NTHealthEventsRequest,
     request_sha256: str,
 ) -> _QuoteRun:
+    if isinstance(request, NTHealthEventsRequest):
+        return UnitQuoteRun(
+            1,
+            request.mode,
+            None,
+            request_sha256,
+            price_nt_health_events(release, request),
+        )
     if isinstance(request, NTShiftSalaryRequest):
         return NTShiftSalaryRun(
             1,
@@ -930,7 +946,10 @@ def main(argv: list[str] | None = None) -> int:
             run = _nt_duty_run(release, request, request_sha256)
         elif isinstance(
             request,
-            NTAnnualRequest | NTRuralRetentionRequest | NTShiftSalaryRequest,
+            NTAnnualRequest
+            | NTRuralRetentionRequest
+            | NTShiftSalaryRequest
+            | NTHealthEventsRequest,
         ):
             run = _nt_allowance_run(release, request, request_sha256)
         elif isinstance(
