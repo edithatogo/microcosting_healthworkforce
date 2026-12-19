@@ -5288,7 +5288,7 @@ both successor records unresolved for actual workers.
 
 Rechecked the [NT medical allowance schedules](#northern-territory-medical-allowance-schedules--3-december-2026)
 against the retained AE534347 text and prior extraction. All 352 amounts
-agree with those derivatives across 147 wage, 160 callback and 45 other
+agree with those derivatives across 147 wage, 45 callback and 160 other
 allowance entries. The registered PDF remains unavailable. Keep all
 three grids unresolved and 2025 for comparison only.
 
