@@ -1019,6 +1019,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
+    - [x] [Link repeat recall guarantees, actual work and next-shift recovery](#sa-scientist-recall-costs--19-december-2026).
     - [x] [Combine SA scientist overtime bouts, calendar rates and daily rounding](#sa-scientist-daily-cash--19-december-2026).
     - [x] [Price one protected SA salary through equality and catch-up](#sa-protected-salary-pricing--19-december-2026).
     - [x] [Replay the SA salary tables and test pay-period timing](#south-australian-cycle-replay--19-december-2026).
@@ -6242,3 +6243,27 @@ matched the API. The installed console reproduced the MS2 increment 1
 case from a direct release, knowledge date and saved pin. A stale pin,
 early knowledge date, missing rounding decision and unverified scope
 all failed before output.
+
+### SA scientist recall costs — 19 December 2026
+
+At `ef93452`, 24 focused tests, Ruff, strict typing and Bandit
+passed on Python 3.15.2. One overnight case changed the salary
+condition and introduced a two-hour partial holiday at midnight.
+The obsolete quote failed and the new one priced both days exactly.
+
+The clean wheel matched 121 hand-calculated examples across the 11
+[pay points](../workforce-source-coverage_20261106/plan.md#scientist-recall-evidence--19-december-2026).
+The cases covered alternative repeat anchors, the exact boundary,
+partial extensions, 179 and 180 actual minutes, both directed
+bases, an earlier eight-hour gap, the daily tier and a synthetic
+holiday. All 55 invalid inputs failed. Appointments, paid hours,
+calendars and scenarios were fictional. Each paid ordinary hour
+retained the fixed component through protected absence.
+
+The [recall CLI](../../reviews/sa-scientist-overtime-capability-20261106.md#workplace-recall-and-recovery--19-december-2026)
+matched all 11 API results for the chained example. The prior daily
+overtime outputs were byte-identical at all 11 points. Direct,
+knowledge-date and pinned MS2 increment 1 results agreed. A stale
+pin, early date, unnecessary release and unverified history failed
+without producing output. Mixed duties and break compliance remain
+outside this calculation.

@@ -240,3 +240,63 @@ once. MS2 cash uses the MS1 ceiling with the same divisor. All other
 base components stay on actual hours. In the [worked example](#reviewed-cash-hours-by-tier),
 two bouts of 120 and 128 minutes reproduce AUD 280 cash and an exact
 total of 4,262/15 AUD. The original interval order does not affect cost.
+
+## Workplace recall and recovery — 19 December 2026
+
+Use the same [reviewed salary and calendar](#submit-one-complete-day)
+for a full-time MS1 or MS2 scientist. The [rest clauses](https://www.saet.sa.gov.au/app/uploads/2025/11/279p.pdf#page=13)
+and [recall clauses](https://www.saet.sa.gov.au/app/uploads/2025/11/279p.pdf#page=14)
+have different clocks. This example prices authorised cash recalls
+after leaving work, with no other overtime between ordinary shifts.
+Confirm those facts, the appointment, break compliance, ordinary pay
+components and payroll assumptions separately. Exclude customary returns,
+continuous duty, remote work, leave settlements and part-time contracts.
+
+```sh
+microcosting-healthworkforce-v2 --release release.json \
+  --sa-scientist-recall returns.json --output cost.json
+```
+
+Use two complete windows with distinct IDs for the same worker.
+
+- `gap` starts at the previous ordinary finish and ends at the next
+  ordinary start. Include one actual interval per separate return.
+  Require room for at least eight hours off before allowing for recalls.
+- `following` starts at that next start on the next Adelaide date.
+  End it with the last paid interval on that date. Include all paid
+  ordinary intervals, omitting unpaid breaks. Each window's `valued_on`
+  and salary `quote_id` must match its own day. Supply the complete
+  `calendar` for both dates and any required `payroll_basis_review`.
+- Set `scope` to `authorised_full_time_workplace_recalls_only`.
+  Choose `previous_commencement_half_open_v1` as `method` to compare
+  each start with the preceding start, including excluded recalls.
+  Use `first_commencement_half_open_v1` to compare with the first
+  start of the current group instead. Document the choice. A start
+  exactly three hours later opens a new minimum under either convention.
+- The `minimum` choice `elapsed_from_start_daily_tail_at_last_rate`
+  places a three-hour guarantee from each qualifying start. Require
+  separate review if it reaches into the following shift. Exclude
+  extra cash inside a repeat exclusion period. Pay eligible excess
+  time once, rounding only the combined extensions per day to the nearest
+  quarter hour at the last extension rate. Midpoint ties and an
+  insufficient last rate bucket stop the calculation. Split guarantees
+  at midnight and calendar changes. Only actual work advances daily tiers.
+
+For recovery, count all actual minutes, even inside an exclusion.
+Use `action` equal to `normal` if the total is under three hours or
+any uninterrupted eight-hour gap exists. Otherwise use `released`
+for paid protection through eight hours after the final return ends.
+For `directed`, supply the supervisor's release instant `directed_until`
+within paid duty and choose `directed_basis` of `ordinary_salary` or
+`overtime_basis` for double time. This example restarts protection
+at release. Record those interpretations and the selected basis.
+
+For example, two 90-minute returns at 22:40 and 00:30 between a
+17:00 finish and 08:00 start reach three actual hours. The minimum
+ends at 01:40 and the remaining 20 minutes round to 15. With a
+fictional capped rate of AUD 40 and weekday multiplier of 1.5, cash
+is AUD 195. Release protects 08:00 to 10:00. The total includes
+recall cash, other components on actual work and the following
+paid roster once, preserving fixed components during protection.
+It excludes the earlier shift. Do not add a daily overtime calculation
+or a second roster charge for the same intervals.
