@@ -951,6 +951,7 @@ records the candidate extraction and its limits.
   - [x] [Trace Queensland period salary and the alternative member rates](#queensland-period-salary-evidence--19-december-2026).
   - [x] [Reconcile later Queensland employer labels with four historical schedule entries](#queensland-employer-rows--19-december-2026).
   - [x] [Verify the accumulation and device rules for R8, R14 and R20](#development-balances--19-december-2026).
+  - [x] [Check Queensland specialist grades and WA private practice choices](#specialist-pay-sources--19-december-2026).
   - [x] [Compare NT telephone and Second Roster columns with the retained clauses](#nt-advice-and-second-roster-evidence--19-december-2026).
   - [x] [Check ANU professional casual minimums against the loaded recruitment rate](#anu-professional-engagement-evidence--19-december-2026).
   - [x] [Reconcile the C42 calculation with its exact HPDO3 category and date](#dated-queensland-allowance-evidence--19-december-2026).
@@ -5427,3 +5428,40 @@ was checked visually against its retained OCR.
 All three comparisons require separate evidence of balances and spending.
 The [installed checks](../workforce-conditions-costing-v2_20261106/plan.md#development-claim-replay--19-december-2026)
 qualify the calculation only.
+
+### Specialist pay sources — 19 December 2026
+
+At `aece73d` the [installed comparison](../../../docs/condition_release_history.md#compare-specialist-salary-and-development-pay)
+uses seven [registered editions](../../reviews/workforce-public-sector-sources.json)
+for verification. Two PDF readers checked 27 pages including 96 printed
+annual entries. The comparison selects only the editions for the date.
+
+* Queensland, 1 July 2022 through 30 June 2023. Compare the 12 staff
+  specialist points MO1-1 through MO4-1 in clause 13.6 on PDF p. 20
+  of each award. Switch from September 2021 to September 2022 on
+  1 September, then to the unchanged March reprint on 1 March 2023.
+  MOCA5 pp. 9, 12–13, 22, 40–42 and MOCA6 pp. 1, 11, 17–18, 33,
+  55–56 and 59 give the grade, floor, salary and AUD 21,500 allowance.
+  Use the higher printed annual figure. Switch agreements on certification
+  on 2 June 2023. Preserve the July 2022 date of the MOCA6 column
+  separately. Check retrospective entitlement and pay cycles before use.
+  The MOCA5 L21 fortnightly entry reads `7,818,20`. Its annual entry
+  is distinct and no fortnightly rate was inferred.
+* The [grade conflict](../../reviews/qld-eb11-workbook-reconciliation-20261106.md#staff-specialist-pay-points-and-award-floors)
+  remains at E26. The upper amount matches L29 in the September 2022
+  award and exceeds L27 by AUD 23,063. C2-1 and MO1-1 also have equal
+  L18 amounts. Only the latter is a staff specialist.
+* WA, 2 September 2022 registration through 30 June 2023. Use the five
+  named Schedule 1 employers in the example API. Check the increment,
+  pay period, election and any alternative terms. Clauses 26–30 and
+  Tables 2–3 of the registered text cover the comparison. On PDF p. 31
+  clause 27(13) requires actual absence of an election to deem A.
+  Missing records cannot prove this. A includes private practice income
+  in salary. Do not add it again. B requires written employer agreement.
+  The annual amounts on pp. 36–37 are AUD 28,909 for A and 3% of the
+  Year 6 base for B. Tables on pp. 77–78 supply all nine increments.
+  The 2024 variation pp. 79–80 corroborates the July 2022 columns.
+
+Country schedules, alternative terms, clinical academics, executive
+appointments, private earnings, facility charges and actual payments
+remain outside this comparison. No new appointment was verified.

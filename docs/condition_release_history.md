@@ -1602,6 +1602,54 @@ the appointment, rate trigger, approvals, eligible carry and claims before
 use. This comparison excludes special increases, advances, recovery and
 the paid allowances in R26 and R32. It changes no workbook or PSA defaults.
 
+## Compare specialist salary and development pay
+
+Use `compare_specialist_pay` to compare a fictional full-time appointment
+with the salary midpoint in W and the annual allowance in R. Supply the
+reviewed workbook and [source registry](../conductor/reviews/workforce-public-sector-sources.json).
+The function preserves the original grade and endpoints. It leaves both
+rows excluded from default costing.
+
+```python
+from datetime import date
+from microcosting_healthworkforce.source_coverage_handoff import load_coverage_handoff
+from microcosting_healthworkforce.workbook_catalog import read_workbook_catalog
+from microcosting_healthworkforce.workbook_development import (
+    QueenslandSpecialist,
+    WASpecialist,
+    compare_specialist_pay,
+)
+
+# root and workbook are paths to the review bundle and its original workbook.
+catalog = read_workbook_catalog(workbook, sheet_names=("Labour - Prices",))
+sources = load_coverage_handoff(root).portfolio.sources
+terms = dict(
+    as_of=date(2023, 6, 2),
+    reviewed_on=date(2026, 12, 19),
+    applicability_evidence="Fictional full-time specialist with standard terms",
+)
+qld = QueenslandSpecialist(
+    employer="department", pay_point="MO2-3", **terms,
+)
+wa = WASpecialist(
+    employer="PathWest Laboratory Medicine WA",
+    arrangement="agreed_b", consultant_year=6, **terms,
+)
+for case in (qld, wa):
+    result = compare_specialist_pay(catalog, sources, case)
+    print(result.row["cell"], result.component, f"{result.annual_subtotal:.2f}")
+```
+
+The examples return R26 professional development pay with a subtotal
+of AUD 270,452 and R32 professional expenses with a subtotal of AUD
+246,432.65. `workbook_midpoint_delta` gives the signed change before
+on-costs. For WA use `elected_a`, `verified_no_election` or `agreed_b`
+only with evidence of that basis. For Queensland use `department` or
+`statutory_hhs` and the exact specialist pay point. See the
+[dates and limits](../conductor/tracks/workforce-source-coverage_20261106/plan.md#specialist-pay-sources--19-december-2026)
+before interpreting a result. These annual comparisons confer no
+payroll eligibility and create no condition release.
+
 ## Reimbursements with a shared sub-limit
 
 `ReimbursementPeriod` can include explicitly reviewed `subcaps`. Each subcap

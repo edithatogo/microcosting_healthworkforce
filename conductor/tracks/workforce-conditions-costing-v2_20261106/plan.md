@@ -1010,6 +1010,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] [Price Queensland period salary on the applicable contribution bases](#queensland-period-salary-replay--19-december-2026).
   - [x] [Check Queensland accumulation arrangements against the employer schedule](#queensland-accumulation-check--19-december-2026).
   - [x] [Cost approved development expenses against three historical limits](#development-claim-replay--19-december-2026).
+  - [x] [Compare paid development and salary together for R26 and R32](#specialist-pay-replay--19-december-2026).
   - [x] [Price NT clinical advice periods and assess exceptional workplace returns](#nt-clinical-advice-replay--19-december-2026).
   - [x] [Price a reviewed minimum engagement directly from an hourly quote](#direct-hourly-minimum-replay--19-december-2026).
   - [x] [Bind a dated annual example to one allowance amount](#dated-allowance-example-replay--19-december-2026).
@@ -6041,3 +6042,28 @@ and combined exports matched the prior installation byte for byte.
 No [historical appointment](../workforce-source-coverage_20261106/plan.md#development-balances--19-december-2026)
 was approved. The [sensitivity comparison](../workforce-modernization_20261106/plan.md#development-expense-sensitivity--19-december-2026)
 keeps annual allocation separate from spending.
+
+### Specialist pay replay — 19 December 2026
+
+At `aece73d` review caught a changed E26 label that left the amounts
+intact. The [comparison](../../../docs/condition_release_history.md#compare-specialist-salary-and-development-pay)
+now checks the grade, allowance, endpoints and midpoint formula.
+All 31 workbook development tests passed with Ruff, strict typing
+and Bandit. The default, development and combined exports matched
+the earlier installation byte for byte.
+
+A clean Python 3.15.2 wheel matched 462 comparisons against the
+[printed tables](../workforce-source-coverage_20261106/plan.md#specialist-pay-sources--19-december-2026).
+For Queensland cross 12 points and two employer types with the first
+and last day of four intervals beginning 1 July and 1 September 2022,
+1 March and 2 June 2023. For WA cross nine years, five employers and
+three declaration types with the first and last reviewed day.
+
+For the three Queensland changes at each grade and a fictional WA
+A-to-B change on 1 March at each increment, assign the pair to a
+synthetic release. Use 52 times 38 or 40 paid hours respectively.
+All 90 one-hour snapshots matched the exact subtotal divided by
+paid hours. All 45 two-hour activities across local midnight matched
+the sum of the two snapshots. These illustrative divisors establish
+neither pay-period rules nor private receipts. See the
+[workbook effect](../workforce-modernization_20261106/plan.md#specialist-pay-sensitivity--19-december-2026).
