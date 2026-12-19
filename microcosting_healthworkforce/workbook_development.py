@@ -1,10 +1,12 @@
 # Copyright 2026 Dylan. SPDX-License-Identifier: Apache-2.0
 """Compare historical annual inputs with published limits, funding and pay."""
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import date
 from fractions import Fraction
 from typing import Literal
+
+from pydantic import Field
 
 from microcosting_healthworkforce.config import LABOUR_PRICES_SHEET
 from microcosting_healthworkforce.reimbursement import (
@@ -52,6 +54,8 @@ class _Reference:
 
 
 _NSW_FULL_CREDIT = Fraction(38000)
+_QLD_DEVELOPMENT = Fraction(21500)
+_WA_DEVELOPMENT = Fraction(28909)
 _PATHOLOGISTS = (
     _Reference(
         8,
@@ -111,7 +115,7 @@ _PATHOLOGISTS = (
         26,
         "QLD",
         "paid_allowance",
-        Fraction(21500),
+        _QLD_DEVELOPMENT,
         "Confirm employer, SMO, MSPP or MOPP status, award interaction and pay period. "
         "Resolve retrospective treatment at MOCA6 certification on 2 June 2023.",
         (
@@ -133,7 +137,7 @@ _PATHOLOGISTS = (
         32,
         "WA",
         "paid_allowance",
-        Fraction(28909),
+        _WA_DEVELOPMENT,
         "Confirm employer, appointment, fraction and pay period. Check any alternative "
         "arrangement and establish Arrangement A by election or verified no election "
         "under clause 27(13). Missing records cannot establish either basis.",
@@ -364,6 +368,15 @@ def review_development(
     return _review_rows(catalog, sources, _references())
 
 
+def _price_cells(catalog: WorkbookCatalog) -> dict[str, object]:
+    return {
+        c.coordinate: c.value
+        for sheet in catalog.sheets
+        if sheet.name == LABOUR_PRICES_SHEET
+        for c in sheet.cells
+    }
+
+
 def _review_rows(
     catalog: WorkbookCatalog,
     sources: SourceRegistry,
@@ -377,12 +390,7 @@ def _review_rows(
         for s in sources.records
         if s.holding == "held" and s.authority == "primary"
     }
-    cells = {
-        c.coordinate: c.value
-        for sheet in catalog.sheets
-        if sheet.name == LABOUR_PRICES_SHEET
-        for c in sheet.cells
-    }
+    cells = _price_cells(catalog)
     results: list[dict[str, object]] = []
     for ref in references:
         address = f"R{ref.row}"
@@ -526,6 +534,30 @@ def _limits(
     return "R20", annual, available, (case.device_limit(device),)
 
 
+def _dated_row(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+    ref: _Reference,
+    reviewed_on: date,
+    as_of: date | None = None,
+) -> dict[str, object]:
+    (row,) = _review_rows(catalog, sources, (ref,))
+    by_id = {s.source_id: s for s in sources.records}
+    for edition in ref.sources:
+        source = by_id[edition.source_id]
+        source.require_published_by(reviewed_on)
+        source.require_retrieved_by(reviewed_on)
+        if as_of is not None and (
+            source.effective_from is None
+            or source.effective_from > as_of
+            or (source.effective_to is not None and source.effective_to <= as_of)
+            or source.applicability == "not_applicable"
+        ):
+            msg = "Specialist comparison requires operative primary sources"
+            raise ValueError(msg)
+    return row
+
+
 def cost_development_claims(
     catalog: WorkbookCatalog,
     sources: SourceRegistry,
@@ -545,12 +577,7 @@ def cost_development_claims(
         msg = "Keep expenses in the reviewed historical window"
         raise ValueError(msg)
     ref = next(r for r in _PATHOLOGISTS if f"R{r.row}" == cell)
-    (row,) = _review_rows(catalog, sources, (ref,))
-    by_id = {s.source_id: s for s in sources.records}
-    for edition in ref.sources:
-        source = by_id[edition.source_id]
-        source.require_published_by(case.reviewed_on)
-        source.require_retrieved_by(case.reviewed_on)
+    row = _dated_row(catalog, sources, ref, case.reviewed_on)
     if len({c.claim_id.strip() for c in case.claims}) != len(case.claims):
         msg = "Reject duplicate expense identities"
         raise ValueError(msg)
@@ -570,3 +597,223 @@ def cost_development_claims(
         subcaps=subcaps,
     )
     return DevelopmentComparison(case, row, annual, build_reimbursement_ledger(period))
+
+
+class _FullTimeSpecialist(QuoteModel):
+    """Historical, unmodified full-time terms for one reviewed appointment."""
+
+    as_of: date
+    reviewed_on: date
+    applicability_evidence: str
+
+
+class QueenslandSpecialist(_FullTimeSpecialist):
+    """A Queensland Health staff specialist identified by stream and pay point."""
+
+    employer: Literal["department", "statutory_hhs"]
+    pay_point: Literal[
+        "MO1-1",
+        "MO1-2",
+        "MO1-3",
+        "MO1-4",
+        "MO1-5",
+        "MO1-6",
+        "MO1-7",
+        "MO2-1",
+        "MO2-2",
+        "MO2-3",
+        "MO3-1",
+        "MO4-1",
+    ]
+
+
+class WASpecialist(_FullTimeSpecialist):
+    """A Schedule 1 consultant with a documented private practice basis."""
+
+    employer: Literal[
+        "PathWest Laboratory Medicine WA",
+        "Child and Adolescent Health Service",
+        "East Metropolitan Health Service",
+        "North Metropolitan Health Service",
+        "South Metropolitan Health Service",
+    ]
+    arrangement: Literal["elected_a", "verified_no_election", "agreed_b"]
+    consultant_year: int = Field(ge=1, le=9)
+
+
+# Printed annual references, L18 to L29. Columns are the September 2021
+# and September 2022 awards, MOCA5 January 2022 and MOCA6 July 2022.
+_QLD_ANNUAL = {
+    "MO1-1": (181084, 189406, 188800, 196353),
+    "MO1-2": (185858, 194415, 193859, 201613),
+    "MO1-3": (191311, 200103, 199664, 207650),
+    "MO1-4": (195354, 204329, 203971, 212129),
+    "MO1-5": (200024, 209234, 209030, 217392),
+    "MO1-6": (204773, 214191, 214094, 222656),
+    "MO1-7": (209677, 219330, 219301, 228073),
+    "MO2-1": (215756, 225670, 225777, 234809),
+    "MO2-2": (222174, 232401, 232625, 241931),
+    "MO2-3": (228514, 239027, 239377, 248952),
+    "MO3-1": (237932, 248889, 249482, 259461),
+    "MO4-1": (250559, 262090, 262978, 273497),
+}
+_AWARD_21 = _Edition(
+    "qld-medical-officers-award-20210901",
+    "0f5983116322e7b7c10e6383e738d9aa9474e728c0c5c2c482ac31f5b91cb4f2",
+    "Clause 13.6, PDF p. 20. September 2021 annual references.",
+)
+_AWARD_22 = _Edition(
+    "qld-medical-officers-award-20220901",
+    "01c43d5264cce81d3e5e898a1c93025cb805748539a3bf8c8415b3e5140cf68e",
+    "Clause 13.6, PDF p. 20. September 2022 annual references.",
+)
+_AWARD_23 = _Edition(
+    "qld-medical-officers-award-20230301",
+    "715ba5bdea86e7038071bb924d3a732c42b55044cb06ba71c913331e9ec07ace",
+    "Clause 13.6, PDF p. 20. March 2023 reprint, unchanged annual references.",
+)
+# Schedule 1, Tables 2 and 3. Each pair is one July 2022 Consultant increment.
+_WA_ANNUAL = (
+    (297757, 187895),
+    (307053, 197192),
+    (316811, 206950),
+    (327061, 217200),
+    (337820, 227959),
+    (349116, 239255),
+    (360979, 251118),
+    (373435, 263574),
+    (386515, 276654),
+)
+
+
+@dataclass(frozen=True)
+class SpecialistPay:
+    """Two linked annual inputs in AUD. No private receipts or payroll conversion."""
+
+    case: QueenslandSpecialist | WASpecialist
+    row: dict[str, object]
+    workbook_grade: str
+    workbook_salary_range: tuple[int, int]
+    workbook_allowance: Fraction
+    agreement: int
+    award: int | None
+    salary_source: str
+    component: str
+    allowance: Fraction
+
+    @property
+    def salary(self) -> int:
+        """Use the higher printed annual amount for the historical comparison."""
+        return max(self.agreement, self.award or 0)
+
+    @property
+    def annual_subtotal(self) -> Fraction:
+        """Sum salary and the single applicable allowance before other inputs."""
+        return self.salary + self.allowance
+
+    @property
+    def workbook_midpoint_delta(self) -> Fraction:
+        """Signed change against W plus R before salary-dependent effects."""
+        return (
+            self.annual_subtotal
+            - Fraction(sum(self.workbook_salary_range), 2)
+            - self.workbook_allowance
+        )
+
+
+def _qld_pay(case: QueenslandSpecialist) -> tuple[_Reference, int, int]:
+    ref = next(r for r in _PATHOLOGISTS if r.jurisdiction == "QLD")
+    old, current, fifth, sixth = _QLD_ANNUAL[case.pay_point]
+    award, floor = _AWARD_22, current
+    if case.as_of < date(2022, 9, 1):
+        award, floor = _AWARD_21, old
+    elif case.as_of >= date(2023, 3, 1):
+        award = _AWARD_23
+    if case.as_of < date(2023, 6, 2):
+        edition, rate, pages = ref.sources[0], fifth, "9, 12-13 and 40-41"
+    else:
+        edition, rate, pages = ref.sources[1], sixth, "11, 17-18 and 55-56"
+    agreement = replace(
+        edition,
+        citation=f"{edition.citation} Clause 2.1.4 and salary tables, PDF pp. {pages}.",
+    )
+    return replace(ref, sources=(agreement, award)), rate, floor
+
+
+def _wa_pay(case: WASpecialist) -> tuple[_Reference, int]:
+    ref = next(r for r in _PATHOLOGISTS if r.jurisdiction == "WA")
+    registered = ref.sources[0]
+    a, b = _WA_ANNUAL[case.consultant_year - 1]
+    if case.arrangement == "agreed_b":
+        expenses = Fraction(3, 100) * _WA_ANNUAL[5][1]
+        edition = replace(
+            registered,
+            citation="Registered text, clauses 26-30, especially 30(9), "
+            "and Table 3, PDF pp. 28-33, 37 and 78.",
+        )
+        return replace(
+            ref,
+            sources=(edition,),
+            amount=expenses,
+            evidence_needed="Confirm written employer agreement to B, full-time "
+            "service, increment and pay period. Review private finances separately.",
+        ), b
+    edition = replace(
+        registered,
+        citation=registered.citation + " Clause 26 and Table 2, PDF pp. 28-29 and 77.",
+    )
+    return replace(ref, sources=(edition,)), a
+
+
+def compare_specialist_pay(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+    scenario: QueenslandSpecialist | WASpecialist,
+) -> SpecialistPay:
+    """Compare one dated full-time case without backdating or accepting a release."""
+    case = type(scenario).model_validate(dict(scenario))
+    start = (
+        date(2022, 7, 1) if isinstance(case, QueenslandSpecialist) else date(2022, 9, 2)
+    )
+    if not start <= case.as_of < date(2023, 7, 1):
+        msg = "Keep specialist pay in the reviewed historical window"
+        raise ValueError(msg)
+    component = "professional_development_allowance"
+    award = None
+    if isinstance(case, QueenslandSpecialist):
+        ref, agreement, award = _qld_pay(case)
+        endpoints = (189406, 262090)
+        grade, original = "L18-L27", _QLD_DEVELOPMENT
+    else:
+        ref, agreement = _wa_pay(case)
+        endpoints = (297757, 386515)
+        grade, original = "Consultant Year 1-9", _WA_DEVELOPMENT
+        if case.arrangement == "agreed_b":
+            component = "professional_expenses_allowance"
+    row = _dated_row(catalog, sources, ref, case.reviewed_on, case.as_of)
+    cells = _price_cells(catalog)
+    n = ref.row
+    if (
+        ref.amount is None
+        or (cells.get(f"V{n}"), cells.get(f"X{n}")) != endpoints
+        or cells.get(f"W{n}") != f"=V{n}+((X{n}-V{n})/2)"
+        or cells.get(f"E{n}") != grade
+        or cells.get(f"R{n}") != original
+    ):
+        msg = "Expected specialist endpoints, grade, midpoint and allowance"
+        raise ValueError(msg)
+    selected = (
+        ref.sources[1] if award is not None and award > agreement else ref.sources[0]
+    )
+    return SpecialistPay(
+        case,
+        row,
+        grade,
+        endpoints,
+        original,
+        agreement,
+        award,
+        selected.source_id,
+        component,
+        ref.amount,
+    )

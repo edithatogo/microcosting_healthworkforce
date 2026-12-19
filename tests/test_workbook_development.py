@@ -535,3 +535,174 @@ def test_reject_claim_from_another_agreement(
     )
     with pytest.raises(ValueError, match="other instruments"):
         development.cost_development_claims(catalog, sources, case)
+
+
+def _specialist(**changes: object) -> dict[str, object]:
+    return {
+        "as_of": date(2023, 6, 1),
+        "reviewed_on": date(2026, 12, 19),
+        "applicability_evidence": "Fictional full-time specialist, terms reviewed",
+        **changes,
+    }
+
+
+@pytest.mark.parametrize(
+    "example",
+    [
+        (date(2022, 7, 1), "MO1-1", 181084, 188800, "20210901"),
+        (date(2022, 9, 1), "MO1-1", 189406, 188800, "20220901"),
+        (date(2023, 3, 1), "MO1-4", 204329, 203971, "20230301"),
+        (date(2023, 6, 1), "MO2-3", 239027, 239377, "20230301"),
+        (date(2023, 6, 1), "MO4-1", 262090, 262978, "20230301"),
+        (date(2023, 6, 2), "MO2-3", 239027, 248952, "20230301"),
+    ],
+)
+def test_specialist_floor(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+    example: tuple[date, str, int, int, str],
+) -> None:
+    """Retain the workbook conflict and the award alongside each agreement."""
+    day, point, award, agreement, edition = example
+    case = development.QueenslandSpecialist.model_validate(
+        _specialist(employer="department", as_of=day, pay_point=point),
+    )
+    result = development.compare_specialist_pay(catalog, sources, case)
+    assert_that((result.award, result.agreement) == (award, agreement))
+    assert_that(result.salary == max(award, agreement))
+    assert_that(result.annual_subtotal == max(award, agreement) + 21500)
+    assert_that(result.row["cell"] == "R26")
+    assert_that(result.row["applicability"] == "unresolved")
+    assert_that(result.workbook_grade == "L18-L27")
+    assert_that(result.workbook_salary_range == (189406, 262090))
+    assert_that(result.workbook_midpoint_delta == result.salary - 225748)
+    assert_that(result.salary_source.endswith(edition) == (award > agreement))
+
+
+@pytest.mark.parametrize(
+    "example",
+    [
+        ("elected_a", 1, 297757, "28909"),
+        ("verified_no_election", 9, 386515, "28909"),
+        ("agreed_b", 1, 187895, "7177.65"),
+        ("agreed_b", 9, 276654, "7177.65"),
+    ],
+)
+def test_specialist_private_practice(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+    example: tuple[str, int, int, str],
+) -> None:
+    """Pair B with Table 3 and the Year 6 base whatever the consultant year."""
+    basis, year, salary, allowance = example
+    case = development.WASpecialist.model_validate(
+        _specialist(
+            employer="PathWest Laboratory Medicine WA",
+            arrangement=basis,
+            consultant_year=year,
+            as_of=date(2022, 9, 2),
+        ),
+    )
+    selected = SourceRegistry(
+        records=tuple(
+            s
+            for s in sources.records
+            if s.source_id
+            in {
+                "wa-health-ama-medical-practitioners-agreement-2022-registered",
+                "wa-health-ama-medical-practitioners-agreement-2016",
+            }
+        ),
+    )
+    result = development.compare_specialist_pay(catalog, selected, case)
+    assert_that(result.award is None)
+    assert_that(result.salary == salary)
+    assert_that(result.allowance == Fraction(allowance))
+    assert_that(result.row["cell"] == "R32")
+    assert_that(result.row["default_costing"] == "excluded")
+    assert_that(result.row["reference_aud"] == f"{Fraction(allowance):.2f}")
+    assert_that(
+        (result.component == "professional_expenses_allowance")
+        == (basis == "agreed_b"),
+    )
+    assert_that(result.workbook_midpoint_delta == salary + Fraction(allowance) - 371045)
+
+
+def test_specialist_scope(catalog: WorkbookCatalog, sources: SourceRegistry) -> None:
+    """Fail closed on an unreviewed employer, election, grade, date or source."""
+    terms = _specialist(employer="PathWest Laboratory Medicine WA", consultant_year=1)
+    with pytest.raises(ValueError, match="arrangement"):
+        development.WASpecialist.model_validate(terms)
+    wa = development.WASpecialist.model_validate({**terms, "arrangement": "agreed_b"})
+    for change in (
+        {"consultant_year": True},
+        {"consultant_year": 10},
+        {"arrangement": "unknown"},
+        {"employer": "WA Country Health Service"},
+        {"applicability_evidence": " "},
+    ):
+        with pytest.raises(ValueError, match="validation error"):
+            development.compare_specialist_pay(
+                catalog,
+                sources,
+                wa.model_copy(update=change),
+            )
+    with pytest.raises(ValueError, match="window"):
+        development.compare_specialist_pay(
+            catalog,
+            sources,
+            wa.model_copy(update={"as_of": date(2022, 9, 1)}),
+        )
+    qld = development.QueenslandSpecialist.model_validate(
+        _specialist(employer="statutory_hhs", pay_point="MO1-1"),
+    )
+    for change, reason in (
+        ({"pay_point": "C2-1"}, "pay_point"),
+        ({"as_of": date(2023, 7, 1)}, "window"),
+        ({"reviewed_on": date(2023, 6, 1)}, "retrieval"),
+    ):
+        with pytest.raises(ValueError, match=reason):
+            development.compare_specialist_pay(
+                catalog,
+                sources,
+                qld.model_copy(update=change),
+            )
+    award = "qld-medical-officers-award-20230301"
+    for change, reason in (
+        ({"sha256": "0" * 64}, "primary"),
+        ({"effective_to": qld.as_of}, "operative"),
+    ):
+        changed = SourceRegistry(
+            records=tuple(
+                s.model_copy(update=change) if s.source_id == award else s
+                for s in sources.records
+            ),
+        )
+        with pytest.raises(ValueError, match=reason):
+            development.compare_specialist_pay(catalog, changed, qld)
+
+
+@pytest.mark.parametrize(
+    ("address", "value"),
+    [("E26", "L18-L29"), ("X26", 239027), ("W26", 225748), ("R26", 0)],
+)
+def test_specialist_workbook_conflict(
+    catalog: WorkbookCatalog,
+    sources: SourceRegistry,
+    address: str,
+    value: str | int,
+) -> None:
+    """Do not silently correct either side of the original classification conflict."""
+    qld = development.QueenslandSpecialist.model_validate(
+        _specialist(employer="department", pay_point="MO2-3"),
+    )
+    (sheet,) = catalog.sheets
+    cells = tuple(
+        replace(c, value=value) if c.coordinate == address else c for c in sheet.cells
+    )
+    with pytest.raises(ValueError, match="endpoints"):
+        development.compare_specialist_pay(
+            replace(catalog, sheets=(replace(sheet, cells=cells),)),
+            sources,
+            qld,
+        )
