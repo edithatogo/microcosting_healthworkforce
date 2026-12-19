@@ -985,6 +985,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [installed review](#annualised-wage-replay--19-december-2026).
   - [x] Check the two NT community language allowance references with separate tier and date evidence.
     See the [installed community language replay](#nt-community-language-replay--19-december-2026).
+  - [x] Check NT Schedule 3 sonographer and post mortem assistant annual allowances.
+    See the [installed health duty replay](#nt-health-duty-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5573,3 +5575,24 @@ and both file reports remained byte-identical. Actual payroll approval,
 testing exceptions and coverage decisions remain outside this result.
 Private comparison SHA-256
 `0561186418a7d8976786564426b927a8b223b08e3e946455977ab472e80e050d`.
+
+### NT health duty replay — 19 December 2026
+
+Commit `2291d67` adds [two annual cases](../../../docs/unit_quote_cli.md#nt-health-duties)
+with the same payroll calendar and price checks. See the
+[Schedule 3 evidence](../workforce-source-coverage_20261106/plan.md#nt-health-duty-evidence--19-december-2026).
+The three initial regression tests failed on unsupported case tags.
+The updated file passed 36 tests, strict typing, Ruff and Bandit.
+
+The clean Python 3.15.2 wheel matched both fortnights starting
+30 July and 13 August. Per date, the synthetic run checked 12 salary
+points with a P2 row 5 floor, 11 with a row 6 floor and two assistant
+qualification routes. All 50 exact calculations matched. Ten CLI
+results matched the API. Twenty invalid cases failed, including two
+CLI partial periods with no output. Both pricing routes still refused
+each of the ten comparison entries. Eight language examples, the
+default export, both successor exports and both file reports remained
+byte-identical. No progression, actual payroll, part-period treatment
+or additional overtime was inferred.
+Private comparison SHA-256
+`17a986a29d8f7e70d91f401e571f304c0842cd4bee91c2f6ef179b7a05f437bb`.

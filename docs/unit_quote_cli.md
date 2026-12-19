@@ -1273,7 +1273,7 @@ Use `nt_annual` with the units CLI for an independently reviewed NT
 appointment. The development, electricity and preserved cases below
 apply from 9 April through 31 December 2026. For 1 January, see
 [recreation loading](#january-recreation-loading). Set `as_of` to the
-first day of the electricity fortnight, the charge date of the single
+first day of the electricity or health duties fortnight, the charge date of the single
 development claim or the date of an annual reference check.
 
 For development, electricity and preserved cases, the AUD release needs
@@ -1395,6 +1395,70 @@ any change in role, authority or tier. For paid leave use
 otherwise receive the allowance. Keep testing exceptions, work already
 requiring the language, written translation and complex interpreting
 outside this example.
+
+### NT health duties
+
+Use `nt_annual` for one regular full-time fortnight wholly within
+6 February to 31 December 2026. Review [Schedule 3 coverage](../conductor/tracks/workforce-source-coverage_20261106/plan.md#nt-health-duty-evidence--19-december-2026),
+the duties for the entire period, commencement eligibility and agency
+overrides. Use the NT general agreement `nt-general-2025-2029-schedule-11`
+and an NT AUD release scoped to the reviewed employer and grade.
+Each accepted `year` quote must cover the fortnight. Split prices on
+13 August. Include consecutive Darwin fortnight boundaries covering
+the requested dates, the 10 August trigger and the first full period
+after it.
+
+| Duty | Component | Before 13 August | From 13 August |
+| --- | --- | ---: | ---: |
+| Sonographer | `nt-2026-sonographer` | 6,966 | 7,175 |
+| Qualified post mortem assistant | `nt-2026-post-mortem-assistant` | 561 | 578 |
+
+For sonographers, supply a second annual quote named for the grade
+and one-based salary row, such as `P2.5`. The reviewer must document
+the actual placement and how the fifth increment maps to P2 row 5
+or 6. The calculator checks the floor and the printed salary for
+P2, P3, SP1 or SP2. It never chooses a higher point for the employee.
+
+```json
+{
+  "mode": "nt_annual",
+  "as_of": "2026-08-13",
+  "eligibility_evidence": "Fictional appointment",
+  "no_agency_override": true,
+  "case": {
+    "kind": "sonographer",
+    "health_and_union_coverage_verified": true,
+    "commencement_eligibility_verified": true,
+    "full_time_duties_whole_period_verified": true,
+    "point": 5,
+    "minimum_p2_point": 5,
+    "point_evidence": "Fictional placement and reviewed minimum",
+    "calendar": {
+      "calendar_id": "NT",
+      "complete": true,
+      "boundaries": [
+        "2026-07-30T00:00:00+09:30",
+        "2026-08-13T00:00:00+09:30",
+        "2026-08-27T00:00:00+09:30"
+      ]
+    }
+  }
+}
+```
+
+With a fictional P2 appointment and an AUD 110,038 base, the
+[installed example](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#nt-health-duty-replay--19-december-2026)
+returns `salary.annual` of AUD 117,213 and `salary.fortnight` of
+`1406556/313` AUD. The allowance-only `payment` of `86100/313` AUD
+is already included. Adding it again would double count the allowance.
+
+For `post_mortem_assistant`, replace the three point fields with
+`qualification` (`specified_diploma` or `commissioner_equivalent`),
+`qualification_evidence` and `non_lump_income_verified` set to true
+after review. Use the reviewed Schedule 3 grade (PH2–PH9, T1–T6,
+P1–P3, SP1–SP2 or AO2). Only the annual allowance quote is needed.
+The result gives its fortnightly payment at 12/313 of the annual rate.
+It omits the salary breakdown and any per-body or examination charges.
 
 ### January recreation loading
 
