@@ -11,6 +11,12 @@ lazy from pathlib import Path
 import pytest
 from pydantic import TypeAdapter
 
+from microcosting_healthworkforce.assignment_costing import AssignmentTimeline
+from microcosting_healthworkforce.assignment_requests import (
+    AssignmentActivitiesRequest,
+    AssignmentSnapshotRequest,
+    cost_assignment_with_reimbursements,
+)
 from microcosting_healthworkforce.capped_overtime import PayrollBasisReview
 from microcosting_healthworkforce.condition_history import release_sha256
 from microcosting_healthworkforce.conditions import (
@@ -24,6 +30,10 @@ from microcosting_healthworkforce.conditions_cli import (
     SaScientistRecallRun,
     SaScientistRun,
     main,
+)
+from microcosting_healthworkforce.reimbursement import (
+    ReimbursementPeriod,
+    build_reimbursement_ledger,
 )
 from microcosting_healthworkforce.roster_costing import HolidayCalendar, PartDayHoliday
 from microcosting_healthworkforce.sa_scientist_allowances import (
@@ -46,6 +56,7 @@ from microcosting_healthworkforce.sa_scientist_recall import (
 from microcosting_healthworkforce.source_registry import SourceRegistry
 from microcosting_healthworkforce.started_units import ExposureInterval
 from tests.checks import assert_that
+from tests.test_assignment_costing import CHANGE, activity, timeline
 from tests.test_conditions import condition
 from tests.test_source_registry import source
 from tests.test_started_units import window
@@ -1194,3 +1205,119 @@ def test_meal_overnight_duty_needs_one_reviewed_local_date() -> None:
     )
     with pytest.raises(ValueError, match="single local date"):
         cost_sa_scientist_duty(_release(), duty.model_copy(update={"meals": (split,)}))
+
+
+def _course_path() -> AssignmentTimeline:
+    """Declare a fictional Adelaide appointment across the expense and training."""
+    path = timeline()
+    state = path.states[0].model_copy(
+        update={
+            "timezone": _ZONE.key,
+            "release": _release(),
+            "ends_at": path.states[-1].ends_at,
+        },
+    )
+    return AssignmentTimeline.model_validate(
+        {**dict(path), "states": (state,), "as_known_on": date(2026, 12, 15)},
+    )
+
+
+def _course(**updates: object) -> ReimbursementPeriod:
+    """One required course with the qualification gained after the instruction."""
+    facts: dict[str, object] = {
+        "clause": "5.3.2.1",
+        "required_from": CHANGE - timedelta(hours=3),
+        "attained_at": CHANGE,
+        "incurred_at": CHANGE - timedelta(hours=2),
+        "state_id": "first",
+        "expense_id": "line-1",
+        "out_of_pocket": Decimal("95.25"),
+        "training_review": "Fictional course completed during paid hours",
+    }
+    return ReimbursementPeriod.model_validate(
+        {
+            "currency": "AUD",
+            "starts_on": _MON,
+            "ends_on": _MON + timedelta(days=2),
+            "cap": None,
+            "prior_use": Decimal(0),
+            "applicability_evidence": "Fictional required certificate",
+            "claims": (
+                {
+                    "claim_id": "test",
+                    "charged_on": _MON,
+                    "eligible_amount": Decimal("95.25"),
+                    "approval_evidence": "Approved fictional expense",
+                    "sa_first_aid": facts | updates,
+                },
+            ),
+        },
+    )
+
+
+@pytest.mark.parametrize("renewal", [False, True])
+def test_first_aid_course_adds_actual_cost_once(*, renewal: bool) -> None:
+    """Compare paid training as two hours of labour and one separate invoice."""
+    period = (
+        _course(
+            clause="5.3.2.2",
+            required_from=None,
+            renewal_agreement="Officer agreed to renew",
+        )
+        if renewal
+        else _course()
+    )
+    path = _course_path()
+    for request in (
+        AssignmentSnapshotRequest(mode="snapshot", when=CHANGE, hours=Decimal(2)),
+        AssignmentActivitiesRequest(mode="activities", activities=(activity(),)),
+    ):
+        result = cost_assignment_with_reimbursements(
+            path,
+            request,
+            period,
+            reviewed_subject_id=path.subject_id,
+        )
+        assert_that(result.assignment.total == Fraction(102))
+        assert_that(result.reimbursements.total == Fraction(381, 4))
+        assert_that(result.total == Fraction(789, 4))
+
+
+def test_first_aid_refuses_existing_or_unreviewed_certificate() -> None:
+    """Exclude prior qualifications, missing consent and incompatible evidence."""
+    for patch in (
+        {"required_from": CHANGE + timedelta(seconds=1)},
+        {"required_from": None},
+        {"clause": "5.3.2.2", "required_from": None},
+        {"renewal_agreement": "Fictional"},
+        {"training_review": " "},
+        {"out_of_pocket": Decimal(101)},
+    ):
+        with pytest.raises(ValueError, match=r"first aid|blank"):
+            _course(**patch)
+    ledger = build_reimbursement_ledger(
+        _course(required_from=CHANGE),
+        timeline=_course_path(),
+    )
+    assert_that(ledger.total == Fraction(381, 4))
+
+
+def test_first_aid_checks_incurring_state_and_timing() -> None:
+    """Refuse future, foreign, duplicate, capped or unbound course claims."""
+    path = _course_path()
+    period = _course()
+    with pytest.raises(ValueError, match="timeline"):
+        build_reimbursement_ledger(period)
+    claim = period.claims[0]
+    duplicate = claim.model_copy(update={"claim_id": "other"})
+    for case in (
+        _course(state_id="other"),
+        _course(incurred_at=CHANGE + timedelta(hours=3)),
+        _course(attained_at=CHANGE + timedelta(hours=3)),
+        period.model_copy(update={"cap": Decimal(100)}),
+        period.model_copy(update={"claims": (claim, duplicate)}),
+    ):
+        with pytest.raises(ValueError, match=r"expense|first aid|uncapped"):
+            build_reimbursement_ledger(case, timeline=path)
+    with pytest.raises(ValueError, match="first aid"):
+        build_reimbursement_ledger(period, timeline=timeline())

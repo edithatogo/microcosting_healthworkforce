@@ -3,6 +3,7 @@
 
 from calendar import monthrange
 from dataclasses import dataclass, field
+from datetime import UTC
 from fractions import Fraction
 from typing import Annotated, Literal, Self
 lazy from datetime import date
@@ -27,6 +28,7 @@ lazy from microcosting_healthworkforce.health_overtime import (
     HEALTH_AWARD_ID,
     HEALTH_AWARD_SHA256,
 )
+lazy from microcosting_healthworkforce.sa_scientist_overtime import scientist_salary
 lazy from microcosting_healthworkforce.unit_quotes import (
     QuoteQuantity,
     UnitQuoteRelease,
@@ -112,13 +114,63 @@ type _Confirmed = Annotated[Literal[True], _CHECK_BOOL]
 type _Excluded = Annotated[Literal[False], _CHECK_BOOL]
 
 
-class HealthExpense(QuoteModel, revalidate_instances="always"):
-    """One reviewed, unreimbursed expense line under MA000027 clause 23.3."""
+class DatedExpense(QuoteModel, revalidate_instances="always"):
+    """One unreimbursed invoice line bound to an assignment instant."""
 
     expense_id: str
     state_id: str
     incurred_at: AwareDatetime
     out_of_pocket: NonnegativeQuantity
+
+
+class SaFirstAidExpense(DatedExpense):
+    """One reviewed certificate acquisition or agreed officer renewal."""
+
+    clause: Literal["5.3.2.1", "5.3.2.2"]
+    attained_at: AwareDatetime
+    training_review: str
+    required_from: AwareDatetime | None = None
+    renewal_agreement: str | None = None
+
+    @model_validator(mode="after")
+    def check_training(self) -> Self:
+        """Exclude certificates already held when the duty requirement arose."""
+        if self.clause == "5.3.2.1":
+            if (
+                self.renewal_agreement is not None
+                or self.required_from is None
+                or self.attained_at.astimezone(UTC) < self.required_from.astimezone(UTC)
+            ):
+                msg = "Require first aid acquisition on or after the duty requirement"
+                raise ValueError(msg)
+        elif self.required_from is not None or self.renewal_agreement is None:
+            msg = "Require the first aid officer's agreement to renew"
+            raise ValueError(msg)
+        return self
+
+    def check_scope(self, timeline: AssignmentTimeline, charged_on: date) -> None:
+        """Bind both cost and completion to the same reviewed Adelaide assignment."""
+        state = timeline.state_at(self.incurred_at)
+        if (
+            state.state_id != self.state_id
+            or state.timezone != "Australia/Adelaide"
+            or timeline.state_at(self.attained_at).state_id != self.state_id
+            or charged_on > timeline.as_known_on
+        ):
+            msg = "Require one SA first aid assignment and a known charge"
+            raise ValueError(msg)
+        zone = ZoneInfo(state.timezone)
+        for day in {
+            v.astimezone(zone).date() for v in (self.incurred_at, self.attained_at)
+        }:
+            if day > charged_on:
+                msg = "Charge the first aid claim only after expense and completion"
+                raise ValueError(msg)
+            scientist_salary(state.release, day)
+
+
+class HealthExpense(DatedExpense):
+    """One reviewed, unreimbursed expense line under MA000027 clause 23.3."""
 
     def check_scope(self, timeline: AssignmentTimeline, charged_on: date) -> None:
         """Resolve the assignment when the employee incurred the expense."""
@@ -209,6 +261,10 @@ class ReimbursementClaim(QuoteModel):
         exclude_if=lambda value: value is None,
     )
 
+    sa_first_aid: SaFirstAidExpense | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
     health_2026: (
         HealthBloodCount
         | HealthEquipment
@@ -222,16 +278,23 @@ class ReimbursementClaim(QuoteModel):
         exclude_if=lambda value: value is None,
     )
 
+    @property
+    def dated_expense(self) -> SaFirstAidExpense | HealthExpense | None:
+        """Return the single invoice line requiring a dated assignment."""
+        return self.sa_first_aid or self.health_2026
+
     @model_validator(mode="after")
     def check_expense(self) -> Self:
         """Keep a reasonable approved share distinct from a full incurred cost."""
         review = self.sa_salaried_2021
-        if self.health_2026 is not None and (
-            review is not None
+        expense = self.dated_expense
+        if expense is not None and (
+            (self.sa_first_aid is not None and self.health_2026 is not None)
+            or review is not None
             or self.eligible_amount <= 0
-            or self.eligible_amount != self.health_2026.out_of_pocket
+            or self.eligible_amount != expense.out_of_pocket
         ):
-            msg = "Use only the full positive MA000027 expense for this claim"
+            msg = "Use only the full positive MA000027 or first aid expense"
             raise ValueError(msg)
         if (
             isinstance(review, SaRegistrationExpense)
@@ -355,26 +418,26 @@ def cost_reimbursements(
     return build_reimbursement_ledger(period).rows
 
 
-def _check_health_expenses(
+def _check_dated_expenses(
     period: ReimbursementPeriod,
     timeline: AssignmentTimeline | None,
 ) -> None:
     items = {
-        c.claim_id: (c.health_2026, c.charged_on)
+        c.claim_id: (item, c.charged_on)
         for c in period.claims
-        if c.health_2026 is not None
+        if (item := c.dated_expense) is not None
     }
     if not items:
         return
     if timeline is None:
-        msg = "MA000027 expenses require an assignment timeline"
+        msg = "MA000027 and first aid expenses require an assignment timeline"
         raise ValueError(msg)
     if (
         period.currency != "AUD"
         or period.cap is not None
         or any(items.keys() & cap.claim_ids for cap in period.subcaps)
     ):
-        msg = "MA000027 expenses require an uncapped AUD ledger"
+        msg = "MA000027 and first aid expenses require an uncapped AUD ledger"
         raise ValueError(msg)
     timeline = AssignmentTimeline.model_validate(timeline.model_dump())
     seen: set[str] = set()
@@ -399,7 +462,7 @@ def build_reimbursement_ledger(
             "subcaps": tuple(dict(subcap) for subcap in period.subcaps),
         },
     )
-    _check_health_expenses(period, timeline)
+    _check_dated_expenses(period, timeline)
     remaining = (
         None
         if period.cap is None
