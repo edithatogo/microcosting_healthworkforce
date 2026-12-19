@@ -1009,6 +1009,7 @@ reproduced the documented synthetic receipt and the three source examples.
   - [x] [Reconcile the one-off Queensland adjustment after employer credits](#queensland-adjustment-replay--19-december-2026).
   - [x] [Price Queensland period salary on the applicable contribution bases](#queensland-period-salary-replay--19-december-2026).
   - [x] [Check Queensland accumulation arrangements against the employer schedule](#queensland-accumulation-check--19-december-2026).
+  - [x] [Cost approved development expenses against three historical limits](#development-claim-replay--19-december-2026).
   - [x] [Price NT clinical advice periods and assess exceptional workplace returns](#nt-clinical-advice-replay--19-december-2026).
   - [x] [Price a reviewed minimum engagement directly from an hourly quote](#direct-hourly-minimum-replay--19-december-2026).
   - [x] [Bind a dated annual example to one allowance amount](#dated-allowance-example-replay--19-december-2026).
@@ -6015,3 +6016,28 @@ retained the distinction between approval and election.
 The two workbook exports matched the preceding installation byte
 for byte. The 76 focused tests and one additional Griffith test passed
 with Ruff, strict typing and Bandit. No appointment was qualified.
+
+### Development claim replay — 19 December 2026
+
+At `d60d5af` the [historical claims API](../../../docs/condition_release_history.md#compare-development-claims-with-workbook-limits)
+reuses the ordered expense ledger and shared device limits. Review
+caught an unrelated R4 source requirement when pricing R8. Each
+comparison now requires only the selected editions. The existing
+25-cell export still checks them all.
+
+On a clean Python 3.15.2 wheel, 60 cases covered five Victorian
+schedules, four SA appointments and three NSW fractions with two
+device balances. Cross each with two prior-use and two carry amounts.
+For each prefix of the three claims, cap eligible device spending
+before combining it with the course. Apply the remaining overall
+limit, then difference consecutive cumulative costs. All 180 claim
+amounts and final device balances matched exactly. An initial AUD
+6,000 prior-use input exceeded the seven-hour Victorian benchmark and
+was rejected. The valid grid used AUD 100 and 5,500.
+
+All 16 development tests and 31 existing reimbursement tests passed,
+along with Ruff, strict typing and Bandit. Default, development-only
+and combined exports matched the prior installation byte for byte.
+No [historical appointment](../workforce-source-coverage_20261106/plan.md#development-balances--19-december-2026)
+was approved. The [sensitivity comparison](../workforce-modernization_20261106/plan.md#development-expense-sensitivity--19-december-2026)
+keeps annual allocation separate from spending.

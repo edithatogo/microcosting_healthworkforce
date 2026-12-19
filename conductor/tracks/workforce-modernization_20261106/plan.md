@@ -161,6 +161,7 @@ parity, the conditional precision diagnostic or the migration closure:
   - [x] [Separate payment timing and prior-year adjustments on J22 to J26](#prior-year-credit-sensitivity--19-december-2026).
   - [x] [Compare salary bases and payment timing for J22 to J26](#queensland-loading-timing--19-december-2026).
   - [x] [Bound J22 to J26 scenarios by reviewed accumulation choices](#queensland-accumulation-bounds--19-december-2026).
+  - [x] [Separate claim costs from the three workbook development limits](#development-expense-sensitivity--19-december-2026).
   - [x] [Check the annual allowance example against the exploratory support](#part-time-allowance-support--19-december-2026).
 - [~] Resolve productive-time semantics and support, including values above one;
   version any scientifically justified model change rather than silently clipping.
@@ -1077,3 +1078,31 @@ reach the same 11% floor in these examples.
 These are conditional comparisons before the time divisor. They
 assign no probabilities or employment histories to J22–J26 and do
 not reproduce the published annual PSA.
+
+### Development expense sensitivity — 19 December 2026
+
+At `d60d5af` the [three claim scenarios](../workforce-conditions-costing-v2_20261106/plan.md#development-claim-replay--19-december-2026)
+replace R8, R14 and R20 only. Their combined workbook value is
+AUD 93,000.16. Treat the fictional claims as all the year's spending,
+with no prior use. Retain R26 and R32 as separate paid inputs and
+use the [previous row selection](#baselines-and-psa-distribution-support--18-december-2026)
+for the other 20 rows.
+
+| Assumption | Annual difference across three rows | Change in 25-row mean before time adjustment |
+| --- | ---: | ---: |
+| No claims | −$93,000.16 | −$3,720.0064 |
+| Claims equal workbook inputs, full benchmarks and no carry | −$4,000 | −$160 |
+| As above with AUD 4,000 eligible SA carry | $0 | $0 |
+| Smaller SA appointment with AUD 11,000 eligible carry | −$4,000 | −$160 |
+
+Divide the annual difference by 25 or by five for a pathologist-only
+mean, then by each retained productive-time draw. Both unmodified
+means matched the archived series. Across both weighting schemes,
+five scenarios including the original and three seed-77 draws, the
+30 installed means agreed with the independent differences within
+AUD 0.000000001. Without carry the full-benchmark reduction in the
+25-row mean ranged from AUD 159.19 to 166.83 after time adjustment.
+
+A matching balance is a possible explanation only. No recorded
+claims, probabilities, original annual PSA or historical eligibility
+follow from this sensitivity check.
