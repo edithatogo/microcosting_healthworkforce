@@ -4828,3 +4828,26 @@ The held edition remains unresolved for actual appointments.
 - Schedules C.2.1 and C.2.3 give the ordinary, weekend, holiday and
   weekday shift columns. The review compared all 160 printed cells.
   Levels 2 to 4 under 17.2 require separate classification evidence.
+
+### Health professional retained minimum evidence — 19 December 2026
+
+The [held MA000027 edition](../../reviews/workforce-national-award-sources.json)
+contains a previous classification table in J.4.3(b). The private
+extraction verified its original HTML file against the registered
+SHA-256. The two printed columns for each of 12 points matched the
+prior text extraction. The weekly column is for full-time employees.
+The [candidate comparison](../workforce-conditions-costing-v2_20261106/plan.md#health-professional-retained-minimum-replay--19-december-2026)
+keeps those rows separate from the 45 ordinary wage rows.
+
+| September classification | Evidence needed for translation |
+| --- | --- |
+| Level 1 points 1–6 or Level 2 points 1–4 | Review Schedule B and professional experience under J.4.1. The 14 examples (a)–(n) have 118 mappings. J.4.1(n) gives two outcomes for Level 2 point 4. |
+| Level 3 point 5 | Review the duties and experience in J.4.2 before selecting Level 2.1, Level 2.2 or Level 3. |
+| Level 4 point 4 | Check the Level 4 translation under J.4.2. |
+
+For the [minimum comparison](../../../docs/condition_release_history.md#compare-a-retained-health-professional-minimum),
+use J.4.3(a) and (b) and record the first full pay period on or after
+1 October 2026 under PR814029. Check for a continuing clause 22
+arrangement under J.4.4 for a previous Level 2 employee. The replay
+provides computational evidence only. Actual duties, appointment
+history, pay cycle and instrument applicability remain unresolved.

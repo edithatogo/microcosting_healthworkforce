@@ -386,6 +386,55 @@ the award as a health professional on that date. Selection then stops
 for Schedule J.4 review. Leave unknown cases pending. The selector
 cannot establish appointment eligibility or infer a promotion from hours.
 
+### Compare a retained health professional minimum
+
+Use this comparison for a worker classified as a health professional
+under MA000027 on 30 September 2026. Review the old level and pay point
+and the new classification independently. A single old point can lead to
+different bands. Refer any continuing annualised wage arrangement for
+separate review under J.4.4.
+
+Keep the clause 17 wage batch in `current`. [Import a separate batch](#import-a-private-wage-table)
+for J.4.3 with both the weekly and hourly columns. For the previous
+Level 2 pay point 4, use the classification `J.4.3 Level 2 pay point 4`
+and ID `ma000027-j4-3-2-4-20261001`. Substitute the previous level and
+point in both fields for other rows. Use the same held edition and
+1 October 2026 first full pay period trigger as the translated table.
+[Review both starts](#bind-a-first-full-pay-period-to-a-wage) separately
+against the same calendar. Each review binds its own row fingerprint.
+
+In this fictional J.4.1(n) example the employee is in the sixth year.
+The two review objects cover a payroll boundary on 5 October.
+
+```python
+from datetime import date
+from microcosting_healthworkforce.health_wages import HealthProfessionalTransition
+
+transition = HealthProfessionalTransition(
+    previous_level=2,
+    previous_pay_point=4,
+    translated_classification="AQF Level 9—4th – 6th year",
+    employment_type="full_time",
+    continuing_annualised_arrangement=False,
+    evidence="Fictional September classification and translated duties",
+    reviewed_on=date(2026, 12, 19),
+    translated_start=current_start,
+    retained_start=prior_start,
+    period=(date(2026, 12, 1), date(2026, 12, 8)),
+    known_from=date(2026, 12, 19),
+    unit="hour",
+)
+result = transition.compare(current, retained, registry)
+```
+
+The [comparison](../conductor/tracks/workforce-conditions-costing-v2_20261106/plan.md#health-professional-retained-minimum-replay--19-december-2026)
+selects AUD 43.98 per hour. `result.selected` is one candidate before
+loadings and penalties. Keep both `result.translated` and
+`result.retained` with `result.review`. A tie selects the translated row
+once and sets `result.tied`. For a full-time weekly comparison use
+`unit="week"`. Split at any change in the applicable rate or grade and
+review each period. Establish actual scope and eligibility separately.
+
 ### Follow a pay point across rate changes
 
 `published_wage_quotes` takes a complete wage batch and a half-open

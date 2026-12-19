@@ -977,6 +977,8 @@ reproduced the documented synthetic receipt and the three source examples.
     See the [installed leave comparison](#health-industry-annual-leave-replay--19-december-2026).
   - [x] Select MA000027 Level 1 professional wages from reviewed qualification and experience.
     See the [installed wage comparison](#health-professional-wage-replay--19-december-2026).
+  - [x] Compare retained and translated MA000027 minimum rates under J.4.3.
+    See the [installed minimum comparison](#health-professional-retained-minimum-replay--19-december-2026).
   - [~] Extract salary/pay points, ordinary hours/employment fractions, leave/loading,
     superannuation, penalties/overtime, on-call/recall/minimum engagements, allowances,
     progression and date rules with exact clause/page/table evidence.
@@ -5464,3 +5466,33 @@ does not establish an employer's pay calendar. The workbook, candidate
 amounts, source decisions and uncertainty assumptions are unchanged.
 Private comparison SHA-256
 `e4b88048ee6417d7e42767335421d327687130ec899579222a4edff2a05da5ab`.
+
+### Health professional retained minimum replay — 19 December 2026
+
+Commit `c03cbea` compares the translated and previous minimum in one
+[reviewed unit](../../../docs/condition_release_history.md#compare-a-retained-health-professional-minimum).
+The [source check](../workforce-source-coverage_20261106/plan.md#health-professional-retained-minimum-evidence--19-december-2026)
+covers the 12 previous points in Schedule J.4.3.
+
+A clean Python 3.15.2 installation reproduced all 244 earlier
+highest-quote comparisons. Each unit covered 118 printed examples and
+four assumed J.4.2 translations. In each unit the translated amount won
+99 times, the retained amount won 21 times and the two amounts tied
+twice. Eight invalid or incomplete requests were rejected.
+
+| J.4.1(n), previous Level 2 point 4 | Retained AUD | Translated AUD | Selected AUD |
+| --- | ---: | ---: | ---: |
+| Sixth year, hour | 43.98 | 43.67 | 43.98 |
+| Seventh year onward, hour | 43.98 | 46.18 | 46.18 |
+| Sixth year, full-time week | 1671.40 | 1659.30 | 1671.40 |
+| Seventh year onward, full-time week | 1671.40 | 1755.00 | 1755.00 |
+
+The installed wage importer added a separate private batch to the
+successor export. The selection with 99 matched source files now has
+4,409 wage rows including 12 retained minima and 228 allowance rows.
+The full selection has 4,556 wage rows and 270 allowance rows. One of
+100 source files remains unavailable. All 25 salary match rows were
+unchanged. The other-jurisdictions count increased by 12 and the default
+export remained byte-identical. No candidate was accepted for payroll.
+Private comparison SHA-256
+`8d8b3cdf384c8e758e625b91357fbb25a599641dea689c2e5abeb21889d9489e`.
