@@ -36,7 +36,7 @@ from tests.checks import assert_that
 from tests.test_source_gaps import SCOPED_REFERENCES, SCREENED_TARGETS
 from tests.test_source_registry import source
 
-_FINE_SCOPE_COUNT = 505
+_FINE_SCOPE_COUNT = 515
 _SOURCE_RECORD_COUNT = 328
 _NSW_LAB_AWARDS = (
     "nsw-professional-salaries-2021-archive",
@@ -57,7 +57,7 @@ _SA_MEDICAL_REVISIONS = (
 )
 _BASELINE_COUNTS = (
     _FINE_SCOPE_COUNT,
-    777,
+    787,
     SCOPED_REFERENCES,
     _SOURCE_RECORD_COUNT,
     321,
@@ -442,6 +442,18 @@ def test_wa_pathologist_edition_chain() -> None:
         for scope in portfolio.targets_for(GapTarget("WA", "medical", "public"))
         if scope.scope_id == "wa-study-pathologist-arrangement-a-2022"
     )
+    alternate = next(
+        scope
+        for scope in portfolio.targets_for(GapTarget("WA", "medical", "public"))
+        if scope.scope_id == "wa-pathologist-arrangement-b-2022"
+    )
+    assert_that(alternate.classification == "Consultant under Arrangement B")
+    assert_that(alternate.occupation == pathologist.occupation == "Pathologist")
+    assert_that(alternate.employment_type == pathologist.employment_type == "full-time")
+    assert_that(alternate.employer is None and alternate.pay_point is None)
+    assert_that(alternate.source_ids == pathologist.source_ids)
+    assert_that(alternate.effective_from == pathologist.effective_from)
+    assert_that(alternate.effective_to == pathologist.effective_to == date(2023, 7, 1))
     registered, original, varied = (
         sources[source] for source in pathologist.source_ids
     )
@@ -855,7 +867,7 @@ def test_qld_c42_history_keeps_capture_separate_from_operation() -> None:
 
 
 def test_qld_medical_grade_source_chains() -> None:
-    """Three staff specialist comparisons keep award and agreement histories."""
+    """Trace each staff specialist grade independently of the C2 stream."""
     portfolio = load_coverage_handoff(Path(__file__).resolve().parents[1]).portfolio
     records = {r.source_id: r for r in portfolio.sources.records}
     prior = records["qld-medical-officers-award-20210901"]
@@ -874,19 +886,43 @@ def test_qld_medical_grade_source_chains() -> None:
         "qld-medical-officers-agreement-6-2022",
     }
     assert_that(all(records[key].applicability == "unresolved" for key in chain))
-    points = {
-        "qld-public-medical-officer-l18-mo1-1": ("L18", "MO1-1"),
-        "qld-2022-medical-l27-mo2-3": ("L27", "MO2-3"),
-        "qld-2022-medical-l29-mo4-1": ("L29", "MO4-1"),
-    }
     scopes = {
         t.scope_id: t
         for t in portfolio.targets_for(GapTarget("QLD", "medical", "public"))
     }
-    for identity, grade in points.items():
+    points = (
+        "MO1-1",
+        "MO1-2",
+        "MO1-3",
+        "MO1-4",
+        "MO1-5",
+        "MO1-6",
+        "MO1-7",
+        "MO2-1",
+        "MO2-2",
+        "MO2-3",
+        "MO3-1",
+        "MO4-1",
+    )
+    existing = {
+        "MO1-1": "qld-public-medical-officer-l18-mo1-1",
+        "MO2-3": "qld-2022-medical-l27-mo2-3",
+        "MO4-1": "qld-2022-medical-l29-mo4-1",
+    }
+    for level, point in enumerate(points, start=18):
+        identity = existing.get(
+            point,
+            f"qld-staff-specialist-2022-l{level}-{point.lower()}",
+        )
         scope = scopes[identity]
-        assert_that((scope.classification, scope.pay_point) == grade)
+        assert_that((scope.classification, scope.pay_point) == (f"L{level}", point))
         assert_that(set(portfolio.related_source_chain(identity)) == chain)
+        assert_that(scope.employer is None)
+        if point not in existing:
+            assert_that(scope.occupation == "Staff Specialist")
+            assert_that(scope.employment_type == "full-time")
+            assert_that(scope.effective_from == date(2022, 7, 1))
+            assert_that(scope.effective_to == date(2023, 7, 1))
     assert_that(scopes["qld-2022-medical-l18-c2-1"].pay_point == "C2-1")
 
 

@@ -699,6 +699,203 @@
         "qld-medical-officers-agreement-5-reprint-2020",
         "qld-medical-officers-agreement-6-2022"
       ]
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l19-mo1-2",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Queensland Department of Health or statutory Hospital and Health Service",
+      "occupation": "Staff Specialist",
+      "classification": "L19",
+      "pay_point": "MO1-2",
+      "instrument_family": "Medical Officers (Queensland Health) Award – State 2015 and MOCA5 or MOCA6",
+      "source_ids": [
+        "qld-medical-officers-award-20210901",
+        "qld-medical-officers-award-20220901",
+        "qld-medical-officers-award-20230301",
+        "qld-medical-officers-agreement-5-reprint-2020",
+        "qld-medical-officers-agreement-6-2022"
+      ],
+      "employment_type": "full-time",
+      "effective_from": "2022-07-01",
+      "effective_to": "2023-07-01"
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l20-mo1-3",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Queensland Department of Health or statutory Hospital and Health Service",
+      "occupation": "Staff Specialist",
+      "classification": "L20",
+      "pay_point": "MO1-3",
+      "instrument_family": "Medical Officers (Queensland Health) Award – State 2015 and MOCA5 or MOCA6",
+      "source_ids": [
+        "qld-medical-officers-award-20210901",
+        "qld-medical-officers-award-20220901",
+        "qld-medical-officers-award-20230301",
+        "qld-medical-officers-agreement-5-reprint-2020",
+        "qld-medical-officers-agreement-6-2022"
+      ],
+      "employment_type": "full-time",
+      "effective_from": "2022-07-01",
+      "effective_to": "2023-07-01"
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l21-mo1-4",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Queensland Department of Health or statutory Hospital and Health Service",
+      "occupation": "Staff Specialist",
+      "classification": "L21",
+      "pay_point": "MO1-4",
+      "instrument_family": "Medical Officers (Queensland Health) Award – State 2015 and MOCA5 or MOCA6",
+      "source_ids": [
+        "qld-medical-officers-award-20210901",
+        "qld-medical-officers-award-20220901",
+        "qld-medical-officers-award-20230301",
+        "qld-medical-officers-agreement-5-reprint-2020",
+        "qld-medical-officers-agreement-6-2022"
+      ],
+      "employment_type": "full-time",
+      "effective_from": "2022-07-01",
+      "effective_to": "2023-07-01"
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l22-mo1-5",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Queensland Department of Health or statutory Hospital and Health Service",
+      "occupation": "Staff Specialist",
+      "classification": "L22",
+      "pay_point": "MO1-5",
+      "instrument_family": "Medical Officers (Queensland Health) Award – State 2015 and MOCA5 or MOCA6",
+      "source_ids": [
+        "qld-medical-officers-award-20210901",
+        "qld-medical-officers-award-20220901",
+        "qld-medical-officers-award-20230301",
+        "qld-medical-officers-agreement-5-reprint-2020",
+        "qld-medical-officers-agreement-6-2022"
+      ],
+      "employment_type": "full-time",
+      "effective_from": "2022-07-01",
+      "effective_to": "2023-07-01"
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l23-mo1-6",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Queensland Department of Health or statutory Hospital and Health Service",
+      "occupation": "Staff Specialist",
+      "classification": "L23",
+      "pay_point": "MO1-6",
+      "instrument_family": "Medical Officers (Queensland Health) Award – State 2015 and MOCA5 or MOCA6",
+      "source_ids": [
+        "qld-medical-officers-award-20210901",
+        "qld-medical-officers-award-20220901",
+        "qld-medical-officers-award-20230301",
+        "qld-medical-officers-agreement-5-reprint-2020",
+        "qld-medical-officers-agreement-6-2022"
+      ],
+      "employment_type": "full-time",
+      "effective_from": "2022-07-01",
+      "effective_to": "2023-07-01"
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l24-mo1-7",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Queensland Department of Health or statutory Hospital and Health Service",
+      "occupation": "Staff Specialist",
+      "classification": "L24",
+      "pay_point": "MO1-7",
+      "instrument_family": "Medical Officers (Queensland Health) Award – State 2015 and MOCA5 or MOCA6",
+      "source_ids": [
+        "qld-medical-officers-award-20210901",
+        "qld-medical-officers-award-20220901",
+        "qld-medical-officers-award-20230301",
+        "qld-medical-officers-agreement-5-reprint-2020",
+        "qld-medical-officers-agreement-6-2022"
+      ],
+      "employment_type": "full-time",
+      "effective_from": "2022-07-01",
+      "effective_to": "2023-07-01"
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l25-mo2-1",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Queensland Department of Health or statutory Hospital and Health Service",
+      "occupation": "Staff Specialist",
+      "classification": "L25",
+      "pay_point": "MO2-1",
+      "instrument_family": "Medical Officers (Queensland Health) Award – State 2015 and MOCA5 or MOCA6",
+      "source_ids": [
+        "qld-medical-officers-award-20210901",
+        "qld-medical-officers-award-20220901",
+        "qld-medical-officers-award-20230301",
+        "qld-medical-officers-agreement-5-reprint-2020",
+        "qld-medical-officers-agreement-6-2022"
+      ],
+      "employment_type": "full-time",
+      "effective_from": "2022-07-01",
+      "effective_to": "2023-07-01"
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l26-mo2-2",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Queensland Department of Health or statutory Hospital and Health Service",
+      "occupation": "Staff Specialist",
+      "classification": "L26",
+      "pay_point": "MO2-2",
+      "instrument_family": "Medical Officers (Queensland Health) Award – State 2015 and MOCA5 or MOCA6",
+      "source_ids": [
+        "qld-medical-officers-award-20210901",
+        "qld-medical-officers-award-20220901",
+        "qld-medical-officers-award-20230301",
+        "qld-medical-officers-agreement-5-reprint-2020",
+        "qld-medical-officers-agreement-6-2022"
+      ],
+      "employment_type": "full-time",
+      "effective_from": "2022-07-01",
+      "effective_to": "2023-07-01"
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l28-mo3-1",
+      "jurisdiction": "QLD",
+      "industrial_system": "Queensland public health system",
+      "employer_class": "Queensland Department of Health or statutory Hospital and Health Service",
+      "occupation": "Staff Specialist",
+      "classification": "L28",
+      "pay_point": "MO3-1",
+      "instrument_family": "Medical Officers (Queensland Health) Award – State 2015 and MOCA5 or MOCA6",
+      "source_ids": [
+        "qld-medical-officers-award-20210901",
+        "qld-medical-officers-award-20220901",
+        "qld-medical-officers-award-20230301",
+        "qld-medical-officers-agreement-5-reprint-2020",
+        "qld-medical-officers-agreement-6-2022"
+      ],
+      "employment_type": "full-time",
+      "effective_from": "2022-07-01",
+      "effective_to": "2023-07-01"
+    },
+    {
+      "scope_id": "wa-pathologist-arrangement-b-2022",
+      "jurisdiction": "WA",
+      "industrial_system": "Western Australian public health system",
+      "employer_class": "WA public health Schedule 1 employers under clause 3, excluding WA Country Health Service",
+      "occupation": "Pathologist",
+      "classification": "Consultant under Arrangement B",
+      "employment_type": "full-time",
+      "instrument_family": "WA Health System - Medical Practitioners - AMA Industrial Agreement 2022",
+      "effective_from": "2022-09-02",
+      "effective_to": "2023-07-01",
+      "source_ids": [
+        "wa-health-ama-medical-practitioners-agreement-2022-registration",
+        "wa-health-ama-medical-practitioners-agreement-2022-registered",
+        "wa-health-ama-medical-practitioners-agreement-2022-varied-2024"
+      ]
     }
   ],
   "links": [
@@ -1154,6 +1351,86 @@
       "scope_id": "qld-2022-medical-l29-mo4-1",
       "broad": {
         "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l19-mo1-2",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l20-mo1-3",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l21-mo1-4",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l22-mo1-5",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l23-mo1-6",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l24-mo1-7",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l25-mo2-1",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l26-mo2-2",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "qld-staff-specialist-2022-l28-mo3-1",
+      "broad": {
+        "jurisdiction": "QLD",
+        "profession_family": "medical",
+        "sector": "public"
+      }
+    },
+    {
+      "scope_id": "wa-pathologist-arrangement-b-2022",
+      "broad": {
+        "jurisdiction": "WA",
         "profession_family": "medical",
         "sector": "public"
       }

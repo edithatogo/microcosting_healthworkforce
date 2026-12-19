@@ -1230,6 +1230,7 @@ interpretation and need applicable case review.
     with case-specific employer, classification and dated instrument evidence.
   - [ ] Enumerate actual occupational/classification targets within families and
     identify separate awards, agreements, policies and wage schedules as needed.
+    - [x] [Link all specialist grades and both WA arrangements to source review](#specialist-review-targets--19-december-2026).
   - [ ] Record permanent/part-time/casual, trainee, executive, on-call/visiting and
     other relevant employment bases; do not imply every cell is applicable.
 - [x] Task: Deliver verified public-sector batches with remaining-gap receipts.
@@ -5465,3 +5466,27 @@ annual entries. The comparison selects only the editions for the date.
 Country schedules, alternative terms, clinical academics, executive
 appointments, private earnings, facility charges and actual payments
 remain outside this comparison. No new appointment was verified.
+
+### Specialist review targets — 19 December 2026
+
+Commit `2e67367` links the [specialist comparisons](#specialist-pay-sources--19-december-2026)
+to the [public review targets](../../reviews/workforce-public-sector-fine-scopes.json).
+Queensland retains the original L18, L27 and L29 references. The nine
+additional full-time scenarios cover L19–L26 and L28 from 1 July 2022
+through 30 June 2023. Each links to the three awards and two agreements.
+Their separate identifiers keep them out of the historical workbook
+endpoint set. C2-1 remains separate from the staff specialist stream.
+
+The new WA target covers a full-time Arrangement B consultant from
+2 September 2022 through 30 June 2023. It shares the registration,
+registered text and variation with A. Actual employer, increment, work
+pattern, written agreement and pay period still require review.
+
+The 41 portfolio tests passed. Using the clean Python 3.15.2 installation,
+the [file check](../../../docs/source_candidate_links.md#check-the-retained-source-files)
+matched 289 of 321 originals. It returned 1 for the same 32 missing
+files affecting 40 targets. The 505 existing targets were unchanged.
+The report now has 515 targets and 787 links. Only the two public medical
+screens gained dependencies. All 462 comparisons mapped to exactly one
+of 14 review targets and retained their required source editions. All
+576 broad screens remain excluded from default costing.
