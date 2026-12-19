@@ -205,7 +205,12 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         "--verify-files",
         type=Path,
         metavar="CSV",
-        help="write a source file report instead of the candidate, exit 1 on gaps",
+        help="write a source file report and exit 1 on gaps",
+    )
+    parser.add_argument(
+        "--include-candidate",
+        action="store_true",
+        help="embed the full candidate, including amounts, in the private file report",
     )
     for kind in ("wage", "allowance", "funding"):
         parser.add_argument(
@@ -236,6 +241,8 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         help="search all selected wages for exact same-state salary amounts",
     )
     args = parser.parse_args(argv)
+    if args.include_candidate and args.verify_files is None:
+        parser.error("--include-candidate requires --verify-files")
     if args.salary_matches and not args.salary_crosswalk:
         parser.error("--salary-matches requires --salary-crosswalk")
     return args
@@ -311,7 +318,7 @@ def _salary_crosswalk(
 
 
 def main(argv: list[str] | None = None) -> None:
-    """Write a candidate or its source report without replacing an existing file."""
+    """Write the candidate, file report or both without replacing prior output."""
     args = _parse_args(argv)
     raw_wages = _read_candidates(
         args.root,
@@ -369,6 +376,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.verify_files is not None:
         bundle = {
             **files.report(args.verify_files),
+            **({"candidate": bundle} if args.include_candidate else {}),
             "data_release_sha256": bundle["data_release_sha256"],
             "workbook_lineage_sha256": bundle["workbook_lineage_sha256"],
         }
