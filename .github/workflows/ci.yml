@@ -181,13 +181,13 @@ jobs:
             tests/test_minimum_tiered_interaction.py tests/test_minimum_tiered_cli.py \
             tests/test_workbook_component_shares.py tests/test_workbook_component_amounts.py -q
       - name: Upload coverage using GitHub OIDC
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           use_oidc: true
           files: coverage.xml
           fail_ci_if_error: true
       - name: Complete coverage report using GitHub OIDC
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           use_oidc: true
           run_command: send-notifications
