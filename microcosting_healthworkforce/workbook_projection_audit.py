@@ -235,7 +235,7 @@ def compare_projection_rows(
                         ProjectionComparison(
                             jurisdiction,
                             personnel,
-                            cell.coordinate,
+                            cell.coordinate,  # ty: ignore[invalid-attribute-access]
                             year,
                             measure,
                             tier,

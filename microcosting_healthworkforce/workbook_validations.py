@@ -96,9 +96,7 @@ def read_workbook_validations(path: Path | BytesIO) -> tuple[WorkbookValidation,
             member = target.lstrip("/") if target.startswith("/") else f"xl/{target}"
             xml = fromstring(_read_xml_part(archive, normpath(member)))
             for rule in xml.findall(".//{*}dataValidation"):
-                payload: object = tostring(rule)
-                if isinstance(payload, bytes):
-                    payload = payload.decode("utf-8")
+                payload = tostring(rule, encoding="unicode")
                 target_ranges = rule.get("sqref") or rule.findtext("{*}sqref") or ""
                 rules.append(
                     WorkbookValidation(
