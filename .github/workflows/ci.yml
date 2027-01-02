@@ -43,7 +43,7 @@ jobs:
         run: uv run --no-sync pytest --disable-socket --allow-unix-socket --timeout=120 --cov=microcosting_healthworkforce --cov-report=xml --cov-fail-under=75
       - run: uv run --no-sync ruff format --check --diff .
       - run: uv run --no-sync ruff check .
-      - run: uv run --no-sync basedpyright
+      - run: uv run --no-sync ty check microcosting_healthworkforce
       - run: uv run --no-sync bandit -r microcosting_healthworkforce
       - run: uv build --wheel
       - name: Exercise installed wheel outside the checkout

@@ -248,7 +248,7 @@ def compare_component_shares(
     if not comparisons:
         msg = "At least one component comparison is required"
         raise ValueError(msg)
-    counts = dict(Counter(item.status for item in comparisons))
+    counts: dict[str, int] = dict(Counter(item.status for item in comparisons))
     return ComponentShareAudit(
         workbook_sha256=records.workbook_sha256,
         base_case_sha256=sha256(base_case).hexdigest(),
@@ -338,7 +338,7 @@ def compare_component_amounts(
                     status=component_comparison_status(observed, expected),
                 ),
             )
-    counts = dict(Counter(item.status for item in comparisons))
+    counts: dict[str, int] = dict(Counter(item.status for item in comparisons))
     return ComponentAmountAudit(
         workbook_sha256=records.workbook_sha256,
         base_case_sha256=sha256(base_case).hexdigest(),

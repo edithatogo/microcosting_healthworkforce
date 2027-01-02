@@ -150,7 +150,7 @@ def compare_annual_bridge(
                 status=status,
             ),
         )
-    statuses = dict(Counter(item.status for item in comparisons))
+    statuses: dict[str, int] = dict(Counter(item.status for item in comparisons))
     return AnnualBridgeAudit(
         workbook_sha256=amounts.workbook_sha256,
         base_case_sha256=amounts.base_case_sha256,
