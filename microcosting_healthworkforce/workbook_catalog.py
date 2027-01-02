@@ -207,7 +207,7 @@ def _sheet(sheet: Worksheet, cached: Worksheet) -> SheetCatalog:
         sheet.calculate_dimension(),
         cells,
         _regions(cells),
-        tuple(str(r) for r in sheet.merged_cells.ranges),
+        tuple(str(r) for r in sheet.merged_cells.ranges),  # ty: ignore[not-iterable]
         {key: str(value.attr_text) for key, value in sheet.defined_names.items()},
         {table.name: table.ref for table in sheet.tables.values()},
     )

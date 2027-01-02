@@ -484,7 +484,7 @@ class _NTPrices[Request: _AttendanceRequest | _SalaryDutyRequest]:
             penalty = _EMERGENCY_RATE_MULTIPLIER
         elif (
             isinstance(request, NTExcessTravelCashRequest)
-            or request.attendances[0].duty == "training"
+            or request.attendances[0].duty == "training"  # ty: ignore[missing-attribute]
         ):
             penalty = Fraction(1)
         else:
